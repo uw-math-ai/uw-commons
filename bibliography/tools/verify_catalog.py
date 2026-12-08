@@ -49,7 +49,13 @@ def verify(root):
     assert manifest["records_by_source"] == dict(sources)
     assert manifest["records_by_evidence"] == dict(bases)
     assert manifest["link_coverage"] == dict(links)
-    assert all(v.get("complete", True) for v in manifest["sources"].values())
+    partial = sorted(k for k, v in manifest["sources"].items() if v.get("complete") is False)
+    assert partial == manifest.get("partial_sources", [])
+    for key in partial:
+        source = manifest["sources"][key]
+        assert 0 < source["retrieved"] < source["reported"], key
+    if partial:
+        print(f"Coverage includes {len(partial)} explicitly marked partial source slices.")
     print(f"Validated {len(seen):,} unique records in {len(files)} files.")
 
 

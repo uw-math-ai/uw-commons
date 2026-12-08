@@ -1,44 +1,58 @@
 {
   "files": {
-    "1890s.jsonl": 1,
-    "1900s.jsonl": 6,
-    "1910s.jsonl": 12,
-    "1920s.jsonl": 18,
-    "1930s.jsonl": 18,
+    "1900s.jsonl": 11,
+    "1910s.jsonl": 44,
+    "1920s.jsonl": 98,
+    "1930s.jsonl": 38,
     "1940s.jsonl": 32,
-    "1950s.jsonl": 201,
-    "1960s.jsonl": 655,
-    "1970s.jsonl": 1134,
-    "1980s.jsonl": 1506,
-    "1990s.jsonl": 2727,
-    "2000s.jsonl": 4744,
-    "2010s.jsonl": 7226,
-    "2020s.jsonl": 7415,
+    "1950s.jsonl": 203,
+    "1960s.jsonl": 665,
+    "1970s.jsonl": 1205,
+    "1980s.jsonl": 1822,
+    "1990s.jsonl": 3488,
+    "2000s.jsonl": 6451,
+    "2010s.jsonl": 8811,
+    "2020s.jsonl": 8004,
     "undated.jsonl": 168
   },
   "link_coverage": {
-    "venue_only": 255,
-    "work_url": 25608
+    "venue_only": 396,
+    "work_url": 30644
   },
-  "records": 25863,
+  "partial_sources": [
+    "department-applied-mathematics",
+    "department-biostatistics-2000-2014",
+    "department-biostatistics-2015-2020",
+    "department-biostatistics-after-2020",
+    "department-mathematics",
+    "department-statistics"
+  ],
+  "records": 31040,
   "records_by_evidence": {
+    "appointment-window": 147,
     "author-bibliography": 281,
-    "degree-roster": 451,
+    "degree-roster": 547,
     "faculty-publication-list": 67,
-    "indexed-affiliation": 24476,
+    "indexed-affiliation": 24474,
     "institutional-repository": 968,
+    "printed-math-affiliation": 5247,
+    "publisher-series-list": 17,
     "uw-report-series": 80,
     "uw-research-program": 269,
-    "verified-bibliographic-source": 72
+    "verified-bibliographic-source": 76
   },
   "records_by_source": {
     "amath-books": 15,
     "applied-dissertations": 209,
-    "curated": 72,
+    "curated": 93,
     "lee-publications": 23,
     "math-ai": 14,
+    "math-graduating-class": 14,
+    "math-newsletter": 82,
     "math-publications": 8,
-    "openalex": 24476,
+    "openalex": 24474,
+    "openalex-author-window": 147,
+    "openalex-math-byline": 5247,
     "researchworks": 968,
     "reu": 255,
     "rtr": 258,
@@ -47,25 +61,25 @@
     "stat-theses": 242
   },
   "records_by_type": {
-    "article": 15847,
-    "book": 329,
-    "book-chapter": 2439,
-    "book-review": 177,
-    "conference-abstract": 320,
-    "conference-paper": 2063,
+    "article": 20291,
+    "book": 337,
+    "book-chapter": 2553,
+    "book-review": 194,
+    "conference-abstract": 381,
+    "conference-paper": 2199,
     "data-paper": 3,
-    "dissertation": 343,
-    "doctoral-dissertation": 851,
-    "editorial": 211,
-    "erratum": 114,
+    "dissertation": 342,
+    "doctoral-dissertation": 930,
+    "editorial": 225,
+    "erratum": 131,
     "lecture-notes": 4,
-    "letter": 132,
-    "masters-thesis": 157,
-    "other": 93,
-    "preprint": 1683,
-    "reference-entry": 180,
-    "report": 425,
-    "review": 407,
+    "letter": 176,
+    "masters-thesis": 158,
+    "other": 94,
+    "preprint": 1760,
+    "reference-entry": 186,
+    "report": 439,
+    "review": 552,
     "software-paper": 16,
     "thesis": 64,
     "undergraduate-thesis": 5
@@ -97,6 +111,22 @@
       "extracted": 213,
       "source": "applied-dissertations",
       "url": "https://amath.washington.edu/phd-dissertations"
+    },
+    "bell": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://api.openalex.org/works?filter=authorships.author.id%3AA5103429554%2Cpublication_year%3A1912-1926&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 105,
+      "retrieved": 105,
+      "source": "openalex-author-window"
+    },
+    "carpenter": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://api.openalex.org/works?filter=authorships.author.id%3AA5040047988%2Cpublication_year%3A1909-1931&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 2,
+      "retrieved": 2,
+      "source": "openalex-author-window"
     },
     "col_1773_11640": {
       "collection": "Biostatistics faculty papers",
@@ -194,6 +224,114 @@
       "retrieved": 4,
       "source": "researchworks"
     },
+    "department-applied-mathematics": {
+      "complete": false,
+      "pages": 7,
+      "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Aapplied+mathematics&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 2759,
+      "retrieved": 1400,
+      "same_author_uw_math_match": 888,
+      "source": "openalex-math-byline"
+    },
+    "department-biostatistics-2000-2014": {
+      "complete": false,
+      "pages": 12,
+      "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Abiostatistics%2Cpublication_year%3A2000-2014&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 4642,
+      "retrieved": 2400,
+      "same_author_uw_math_match": 1506,
+      "source": "openalex-math-byline"
+    },
+    "department-biostatistics-2015-2020": {
+      "complete": false,
+      "pages": 6,
+      "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Abiostatistics%2Cpublication_year%3A2015-2020&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 4767,
+      "retrieved": 1200,
+      "same_author_uw_math_match": 554,
+      "source": "openalex-math-byline"
+    },
+    "department-biostatistics-after-2020": {
+      "complete": false,
+      "pages": 7,
+      "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Abiostatistics%2Cpublication_year%3A%3E2020&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 6888,
+      "retrieved": 1400,
+      "same_author_uw_math_match": 465,
+      "source": "openalex-math-byline"
+    },
+    "department-biostatistics-before-2000": {
+      "complete": true,
+      "pages": 6,
+      "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Abiostatistics%2Cpublication_year%3A%3C2000&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 1034,
+      "retrieved": 1034,
+      "same_author_uw_math_match": 861,
+      "source": "openalex-math-byline"
+    },
+    "department-biostatistics-null": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Abiostatistics%2Cpublication_year%3Anull&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 0,
+      "retrieved": 0,
+      "same_author_uw_math_match": 0,
+      "source": "openalex-math-byline"
+    },
+    "department-math-education": {
+      "complete": true,
+      "pages": 2,
+      "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Amathematics+education&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 316,
+      "retrieved": 316,
+      "same_author_uw_math_match": 56,
+      "source": "openalex-math-byline"
+    },
+    "department-math-sciences": {
+      "complete": true,
+      "pages": 5,
+      "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Amathematical+sciences&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 890,
+      "retrieved": 890,
+      "same_author_uw_math_match": 137,
+      "source": "openalex-math-byline"
+    },
+    "department-mathematics": {
+      "complete": false,
+      "pages": 8,
+      "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Adepartment+of+mathematics&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 5439,
+      "retrieved": 1600,
+      "same_author_uw_math_match": 762,
+      "source": "openalex-math-byline"
+    },
+    "department-operations-research": {
+      "complete": true,
+      "pages": 3,
+      "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Aoperations+research&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 478,
+      "retrieved": 478,
+      "same_author_uw_math_match": 68,
+      "source": "openalex-math-byline"
+    },
+    "department-quantitative-ecology": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Aquantitative+ecology&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 167,
+      "retrieved": 167,
+      "same_author_uw_math_match": 117,
+      "source": "openalex-math-byline"
+    },
+    "department-statistics": {
+      "complete": false,
+      "pages": 8,
+      "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Adepartment+of+statistics&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 4559,
+      "retrieved": 1600,
+      "same_author_uw_math_match": 756,
+      "source": "openalex-math-byline"
+    },
     "lee-publications": {
       "extracted": 23,
       "source": "lee-publications",
@@ -236,6 +374,134 @@
       "retrieved": 2963,
       "source": "openalex"
     },
+    "math-graduating-class": {
+      "by_year": {
+        "2019": {
+          "available": true,
+          "extracted": 1,
+          "url": "https://math.washington.edu/news/2019/12/04/2019-graduating-class"
+        },
+        "2020": {
+          "available": true,
+          "extracted": 1,
+          "url": "https://math.washington.edu/news/2021/01/29/2020-graduating-class"
+        },
+        "2021": {
+          "available": true,
+          "extracted": 1,
+          "url": "https://math.washington.edu/news/2021/12/14/2021-graduating-class"
+        },
+        "2022": {
+          "available": true,
+          "extracted": 11,
+          "url": "https://math.washington.edu/news/2023/01/20/2022-graduating-class"
+        },
+        "2026": {
+          "available": true,
+          "extracted": 0,
+          "url": "https://math.washington.edu/news/2026/10/02/2026-phd-and-masters-graduation-celebration"
+        }
+      },
+      "source": "math-graduating-class"
+    },
+    "math-newsletter": {
+      "by_year": {
+        "2000": {
+          "available": true,
+          "extracted": 0,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/0001nl.pdf"
+        },
+        "2001": {
+          "available": true,
+          "extracted": 0,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/0102nl.pdf"
+        },
+        "2002": {
+          "available": true,
+          "extracted": 0,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/0203nl.pdf"
+        },
+        "2003": {
+          "available": true,
+          "extracted": 5,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/0304nl.pdf"
+        },
+        "2004": {
+          "available": true,
+          "extracted": 10,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/0405nl.pdf"
+        },
+        "2005": {
+          "available": true,
+          "extracted": 8,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/0506nl.pdf"
+        },
+        "2006": {
+          "available": false,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/0607nl.pdf"
+        },
+        "2007": {
+          "available": true,
+          "extracted": 9,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/0708nl.pdf"
+        },
+        "2008": {
+          "available": true,
+          "extracted": 6,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/0809nl.pdf"
+        },
+        "2009": {
+          "available": true,
+          "extracted": 13,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/0910nl.pdf"
+        },
+        "2010": {
+          "available": true,
+          "extracted": 15,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/1011nl.pdf"
+        },
+        "2011": {
+          "available": true,
+          "extracted": 9,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/1112nl.pdf"
+        },
+        "2012": {
+          "available": true,
+          "extracted": 7,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/1213nl.pdf"
+        },
+        "2013": {
+          "available": false,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/1314nl.pdf"
+        },
+        "2014": {
+          "available": true,
+          "extracted": 0,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/2014_newsletter.pdf"
+        },
+        "2015": {
+          "available": true,
+          "extracted": 0,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/2015.pdf"
+        },
+        "2016": {
+          "available": true,
+          "extracted": 0,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/2016.pdf"
+        },
+        "2017": {
+          "available": true,
+          "extracted": 0,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/2017_newsletter.pdf"
+        },
+        "2018": {
+          "available": true,
+          "extracted": 0,
+          "url": "https://math.washington.edu/sites/math/files/documents/newsletters/2018.pdf"
+        }
+      },
+      "source": "math-newsletter"
+    },
     "math-publications": {
       "extracted": 8,
       "source": "math-publications",
@@ -248,6 +514,30 @@
       "reported": 56,
       "retrieved": 56,
       "source": "openalex"
+    },
+    "moritz": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://api.openalex.org/works?filter=authorships.author.id%3AA5050399135%7CA5148359086%2Cpublication_year%3A1904-1940&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 68,
+      "retrieved": 68,
+      "source": "openalex-author-window"
+    },
+    "neikirk": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://api.openalex.org/works?filter=authorships.author.id%3AA5024175120%2Cpublication_year%3A1911-1930&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 3,
+      "retrieved": 3,
+      "source": "openalex-author-window"
+    },
+    "ranum": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://api.openalex.org/works?filter=authorships.author.id%3AA5067455924%2Cpublication_year%3A1897-1904&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "openalex-author-window"
     },
     "reu": {
       "extracted": 303,
@@ -273,6 +563,14 @@
       "extracted": 242,
       "source": "stat-theses",
       "url": "https://stat.uw.edu/academics/theses"
+    },
+    "winger": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://api.openalex.org/works?filter=authorships.author.id%3AA5048540362%7CA5148183308%2Cpublication_year%3A1919-1931&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
+      "reported": 16,
+      "retrieved": 16,
+      "source": "openalex-author-window"
     }
   }
 }

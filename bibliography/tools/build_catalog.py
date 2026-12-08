@@ -5,10 +5,12 @@ from collections import Counter, defaultdict
 from datetime import date
 import json
 from pathlib import Path
+import re
 import xml.etree.ElementTree as ET
 from urllib.parse import urlencode
 
 from department_sources import department_records
+from graduation_sources import mathematics_degrees
 from harvest_researchworks import ENDPOINT, SETS
 from records import clean, evidence, identify, normalized, record, valid_url
 
@@ -28,10 +30,44 @@ THESIS_TYPES = {"thesis", "doctoral-dissertation", "dissertation", "masters-thes
                 "undergraduate-thesis"}
 
 
+
+UW_PRINTED = re.compile(r"\b(?:univ(?:ersity)?\.?\s+(?:of\s+)?washington(?!\s+and\s+lee)\b"
+                        r"|(?:washington|uw)\.edu\b)", re.I)
+MATHEMATICAL_UNITS = {
+    "Applied Mathematics": r"\bapplied mathematics\b",
+    "Mathematics": r"\b(?:dept\.?|department|division|school) (?:of )?(?:pure )?mathematics\b",
+    "Mathematical Sciences": r"\bmathematical sciences\b",
+    "Statistics": r"\b(?:dept\.?|department|division|school) (?:of )?statistics\b",
+    "Biostatistics": r"\bbiostatistics\b",
+    "Operations Research": r"\boperations research\b",
+    "Quantitative Ecology": r"\bquantitative ecology\b",
+    "Mathematics Education": r"\b(?:mathematics|math) education\b",
+}
+
+
+def printed_affiliations(authorships):
+    """Require the institution and subject to occur in the same byline affiliation."""
+    matches = []
+    for author in authorships:
+        units = {
+            label for text in author.get("raw_affiliation_strings", []) if UW_PRINTED.search(text)
+            for label, pattern in MATHEMATICAL_UNITS.items() if re.search(pattern, text, re.I)
+        }
+        if units:
+            matches.append({"author": author["author"]["display_name"], "units": sorted(units)})
+    return matches
+
 def openalex_records(raw, coverage):
-    for folder in sorted(raw.iterdir()):
-        if not folder.is_dir() or not folder.name.startswith(("math-", "adjacent-")):
-            continue
+    profiles = json.loads((CATALOG / "author-windows.json").read_text())
+    sources = [(p, None) for p in sorted(raw.iterdir())
+               if p.is_dir() and p.name.startswith(("math-", "adjacent-"))]
+    sources.extend((raw / "author-windows" / name, profile) for name, profile in profiles.items())
+    if (raw / "departments").is_dir():
+        sources.extend((folder, None) for folder in sorted((raw / "departments").iterdir())
+                       if folder.is_dir())
+    for folder, profile in sources:
+        byline_query = folder.parent.name == "departments"
+        accepted_byline = 0
         pages = sorted(folder.glob("page-*.json"))
         if not pages:
             continue
@@ -43,7 +79,13 @@ def openalex_records(raw, coverage):
             expected = data["meta"]["count"]
             for work in data["results"]:
                 seen.add(work["id"])
-                if work["type"] not in PAPER_TYPES or not clean(work["display_name"]):
+                title = clean(work["display_name"])
+                if work["type"] not in PAPER_TYPES or not any(c.isalpha() for c in title):
+                    continue
+                if profile and title.casefold().startswith(("questions and discussions", "recent publications")):
+                    continue
+                if title == "The October meeting of the American Mathematical Society" and work.get("publication_year") == 1898:
+                    # Its venue report lists UW among attendees; the byline does not establish UW authorship.
                     continue
                 authors = [a["author"]["display_name"] for a in work["authorships"]]
                 matches = []
@@ -75,15 +117,33 @@ def openalex_records(raw, coverage):
                     detail["primary_topic"] = label
                 if work.get("is_authors_truncated"):
                     detail["author_list_truncated"] = True
-                proof = evidence("openalex", work["id"], "indexed-affiliation",
-                                 classification=classification, authorships=matches)
+                if byline_query:
+                    unit_matches = printed_affiliations(work["authorships"])
+                    if not unit_matches:
+                        continue
+                    accepted_byline += 1
+                    proof = evidence("openalex-math-byline", work["id"], "printed-math-affiliation",
+                                     authorships=unit_matches,
+                                     classification="departmental-mathematics-candidate")
+                elif profile:
+                    proof = evidence("openalex-author-window", work["id"], "appointment-window",
+                                     author=profile["author"], appointment_sources=profile["sources"],
+                                     first_year=profile["first"], last_year=profile["last"])
+                else:
+                    proof = evidence("openalex", work["id"], "indexed-affiliation",
+                                     classification=classification, authorships=matches)
                 yield record(work["id"].rsplit("/", 1)[-1], work["display_name"], authors,
                              work.get("publication_year"), work["type"], source.get("display_name"),
                              [proof], links, **detail)
-        coverage[folder.name] = {
-            "source": "openalex", "query": query, "reported": expected,
+        source_key = f"department-{folder.name}" if byline_query else folder.name
+        coverage[source_key] = {
+            "source": "openalex-math-byline" if byline_query else
+            "openalex-author-window" if profile else "openalex",
+            "query": query, "reported": expected,
             "retrieved": len(seen), "pages": len(pages), "complete": len(seen) == expected,
         }
+        if byline_query:
+            coverage[source_key]["same_author_uw_math_match"] = accepted_byline
 
 
 def year_from(value):
@@ -238,7 +298,30 @@ def write_book_index(output, batches):
                 reference = f" {location.rstrip('.')}." if location else ""
                 stream.write(f"- {authors} ({year}). {title}.{reference}\n")
 
-def write_records(output, items, coverage, captured):
+def check_coverage(output, coverage, allow_partial):
+    manifest = output / "coverage.json"
+    published = json.loads(manifest.read_text())["sources"] if manifest.exists() else {}
+    missing = sorted(published.keys() - coverage.keys())
+    if missing:
+        raise SystemExit("Missing sources from the published catalog: " + ", ".join(missing))
+    incomplete = sorted(name for name, entry in coverage.items() if entry.get("complete") is False)
+    if incomplete and not allow_partial:
+        raise SystemExit("Incomplete source snapshots: " + ", ".join(incomplete))
+    for name in incomplete:
+        previous = published.get(name, {})
+        if previous.get("complete") or coverage[name].get("retrieved", 0) < previous.get("retrieved", 0):
+            raise SystemExit(f"{name}: partial snapshots cannot replace broader published coverage")
+    for name, entry in published.items():
+        prior_years = {year for year, data in entry.get("by_year", {}).items() if data.get("available")}
+        current_years = {year for year, data in coverage[name].get("by_year", {}).items()
+                         if data.get("available")}
+        if prior_years - current_years:
+            raise SystemExit(f"{name}: missing source files for " + ", ".join(sorted(prior_years - current_years)))
+    return incomplete
+
+
+def write_records(output, items, coverage, captured, *, allow_partial=False):
+    partial = check_coverage(output, coverage, allow_partial)
     records_dir = output / "records"
     records_dir.mkdir(parents=True, exist_ok=True)
     batches = defaultdict(list)
@@ -262,14 +345,20 @@ def write_records(output, items, coverage, captured):
                 links["work_url" if item["links"] else
                       "venue_only" if item["venue"] else "citation_only"] += 1
                 stream.write(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n")
+    manifest_path = output / "coverage.json"
+    if manifest_path.exists():
+        prior = json.loads(manifest_path.read_text())
+        for name in prior["files"].keys() - files.keys():
+            if name == Path(name).name and name.endswith(".jsonl"):
+                (records_dir / name).unlink(missing_ok=True)
     write_book_index(output, batches)
     meta = {
         "snapshot_date": captured, "records": sum(files.values()), "files": files,
         "link_coverage": dict(links), "records_by_type": dict(all_types),
         "records_by_source": dict(sources), "records_by_evidence": dict(all_sources),
-        "sources": coverage,
+        "sources": coverage, "partial_sources": partial,
     }
-    (output / "coverage.json").write_text(json.dumps(meta, ensure_ascii=False,
+    manifest_path.write_text(json.dumps(meta, ensure_ascii=False,
                                                      sort_keys=True, indent=2) + "\n")
     print(json.dumps({k: v for k, v in meta.items() if k != "sources"}, ensure_ascii=False))
 
@@ -279,12 +368,15 @@ def main():
     parser.add_argument("raw", type=Path)
     parser.add_argument("--output", type=Path, default=CATALOG)
     parser.add_argument("--date", default=date.today().isoformat())
+    parser.add_argument("--allow-partial", action="store_true",
+                        help="Add explicitly marked source slices while preserving published coverage")
     args = parser.parse_args()
     coverage = {}
     curated = [json.loads(line) for line in (CATALOG / "curated.jsonl").read_text().splitlines() if line]
     items = combine((curated, researchworks_records(args.raw, coverage),
-                     department_records(args.raw, coverage), openalex_records(args.raw, coverage)))
-    write_records(args.output, items, coverage, args.date)
+                     department_records(args.raw, coverage), mathematics_degrees(args.raw, coverage),
+                     openalex_records(args.raw, coverage)))
+    write_records(args.output, items, coverage, args.date, allow_partial=args.allow_partial)
 
 
 if __name__ == "__main__":

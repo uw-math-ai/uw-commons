@@ -4,11 +4,21 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 ## 1910s
 
-- Robert E. Moritz (1913). **A Text-Book on Spherical Trigonometry**. John Wiley & Sons and Chapman & Hall.
+- Robert E. Moritz (1911). [College mathematics notebook : for classes in advanced algebra, trigonometry, analytical geometry, and calculus](<https://ci.nii.ac.jp/ncid/BA57187550>). Ginn eBooks.
+- Robert E. Moritz (1911). [Elements of plane trigonometry (with five-place tables) : a text-book for high schools, technical schools and colleges](<https://ci.nii.ac.jp/ncid/BA43821931>). Wiley eBooks.
+- Robert E. Moritz (1913). [A Text-Book on Spherical Trigonometry](<https://ci.nii.ac.jp/ncid/BA55609253>). John Wiley & Sons and Chapman & Hall.
 - Robert E. Moritz (1913). [Plane and Spherical Trigonometry (with Five-Place Tables): A Text-Book for Technical Schools and Colleges](<https://archive.org/details/planesphericaltr00mori>). John Wiley & Sons and Chapman & Hall.
+- Robert E. Moritz (1913). [Plane and spherical trigonometry : a text-book for technical schools and colleges](<https://ci.nii.ac.jp/ncid/BA2180842X>). Wiley eBooks.
 - Robert E. Moritz (1914). [Memorabilia Mathematica, or The Philomath’s Quotation-Book](<https://www.gutenberg.org/ebooks/44730>). Macmillan.
+- Eric Temple Bell (1915). [An arithmetical theory of certain numerical functions](<https://ci.nii.ac.jp/ncid/BA64349481>). University of Washington Press eBooks.
 - Robert E. Moritz (1915). [Elements of Plane Trigonometry: A Text-Book for High Schools, Technical Schools and Colleges](<https://books.google.com/books?id=UalPAAAAYAAJ>). John Wiley & Sons.
 - Robert E. Moritz (1919). **A Short Course in College Mathematics: Comprising Thirty-Six Lessons on Algebra, Coordinate Methods, and Plane Trigonometry**. Macmillan.
+
+## 1920s
+
+- Roy Martin Winger (1923). [An Introduction to Projective Geometry](<https://books.google.com/books?id=gM9AAAAAIAAJ>). D. C. Heath & Company.
+- Robert Édouard Moritz (1923). [Cyclic-harmonic curves; a study in polar coordinates,](<http://hdl.handle.net/2027/uc1.31210002816690>). University of Michigan Library Repository.
+- Eric Temple Bell, Roy Martin Winger, Allen Fuller Carpenter, Lewis Irving Neikirk, Robert Édouard Moritz (1926). [Five studies in mathematics,](<http://hdl.handle.net/2027/uc1.31210006207953>). University of Michigan Library Repository.
 
 ## 1950s
 
@@ -192,6 +202,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Fotis Lazarinis, Efthimis N. Efthimiadis, Jesús Vilares, John Irving Tait (2008). [Proceedings of the 2nd ACM workshop on Improving non english web searching](<https://doi.org/10.1145/1460027>).
 - Gerald B. Folland (2008). [Quantum Field Theory](<https://doi.org/10.1090/surv/149>). Mathematical surveys and monographs.
 - Gerald B. Folland (2008). **Quantum Field Theory: A Tourist Guide for Mathematicians**. American Mathematical Society.
+- Neal Koblitz (2008). [Random Curves](<https://doi.org/10.1007/978-3-540-74078-0>). Springer eBooks.
 - Peter D. Hoff (2009). [A First Course in Bayesian Statistical Methods](<https://link.springer.com/book/10.1007/978-0-387-92407-6>). Springer texts in statistics.
 - Gerald B. Folland (2009). [A Guide to Advanced Real Analysis](<https://doi.org/10.5948/upo9780883859155>). Mathematical Association of America.
 - Caren Marzban, Sue Ellen Haupt, Antonello Pasini (2009). [Artificial Intelligence Methods in the Environmental Sciences](<https://link.springer.com/book/10.1007/978-1-4020-9119-3>).
