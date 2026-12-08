@@ -90,6 +90,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Edward D. Lazowska, John Zahorjan, G. Scott Graham, Kenneth C. Sevcik (1984). [Quantitative system performance: computer system analysis using queueing network models](<https://www.cmg.org/?s2member_file_download=/proceedings/1984/84INT118.pdf>). Prentice-Hall, Inc eBooks.
 - Gerald B. Folland (1984). [Real Analysis: Modern Techniques and Their Applications](<https://books.google.com/books/about/Real_Analysis.html?id=AnIPAQAAMAAJ>). John Wiley & Sons.
 - Jürgen Franke, Wolfgang Karl Härdle, Doug Martin, Sonderforschungsbereich-Stochastische Mathematische Modelle. (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
+- Galen R. Shorack, Jon A. Wellner (1986). [Empirical Processes with Applications to Statistics](<https://lccn.loc.gov/85012428>). John Wiley & Sons.
 - Gunther Uhlmann (1986). [Microlocal Analysis and Scattering Theory](<https://hdl.handle.net/1783.1/63294>). VIII Escuela Latinoamericana de Matemáticas.
 - Elizabeth Thompson (1986). [Pedigree Analysis in Human Genetics](<https://stat.uw.edu/node/10207>).
 - Branko Grünbaum, G. C. Shephard (1986). [Tilings and Patterns](<https://ci.nii.ac.jp/ncid/BA00245362>). W. H. Freeman.
@@ -115,7 +116,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Peter Guttorp (1991). [Statistical Inference for Branching Processes](<https://stat.uw.edu/node/10206>).
 - Gerald B. Folland (1992). [Fourier Analysis and Its Applications](<https://katalog.bibliothek.kit.edu/bib/9674>). Wadsworth & Brooks/Cole.
 - Robert S. Gibbons (1992). [Game Theory for Applied Economists](<https://doi.org/10.1515/9781400835881>). Princeton University Press eBooks.
-- Jon A Wellner, Piet Groeneboom (1992). [Information Bounds and Nonparametric Maximum Likelihood Estimation](<https://link.springer.com/book/10.1007/978-3-0348-8621-5>). Birkhäuser Basel eBooks.
+- Piet Groeneboom, Jon A. Wellner (1992). [Information Bounds and Nonparametric Maximum Likelihood Estimation](<https://link.springer.com/book/10.1007/978-3-0348-8621-5>). Birkhäuser Basel.
 - Randall J. LeVeque (1992). [Numerical Methods for Conservation Laws](<https://doi.org/10.1007/978-3-0348-8629-1>). Birkhäuser Basel eBooks.
 - Bruce Konrad Armstrong, Emily White, Rodolfo Saracci (1992). [Principles of Exposure Measurement in Epidemiology](<https://doi.org/10.1093/oso/9780192617057.001.0001>).
 - Peter Guttorp, Andrew T. Walden (1992). [Statistics in the Environmental and Earth Sciences](<https://stat.uw.edu/node/10205>).
@@ -123,6 +124,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Paul G. Goerss, John F. Jardine (1993). [Algebraic K-Theory and Algebraic Topology](<https://doi.org/10.1007/978-94-017-0695-7>). Springer eBooks.
 - Richard A. Brualdi, Shmuel Friedland, Victor L. Klee (1993). [Combinatorial and Graph-Theoretical Problems in Linear Algebra](<https://doi.org/10.1007/978-1-4613-8354-3>). The IMA volumes in mathematics and its applications.
 - R. R. Phelps (1993). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-540-46077-0>). Lecture notes in mathematics.
+- Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1993). [Efficient and Adaptive Estimation for Semiparametric Models](<https://lccn.loc.gov/92033799>). Johns Hopkins University Press.
 - Neal Koblitz (1993). [Introduction to Elliptic Curves and Modular Forms, Second Edition](<https://doi.org/10.1007/978-1-4612-0909-6>). Springer.
 - J. D. Murray (1993). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08542-4>). Springer eBooks.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992](<https://doi.org/10.1007/978-1-4612-0339-1>). Birkhäuser Boston eBooks.
@@ -139,7 +141,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
 - J. Kevorkian, Julian D. Cole (1996). [Multiple Scale and Singular Perturbation Methods](<https://doi.org/10.1007/978-1-4612-3968-0>). Applied mathematical sciences.
 - Christopher V. Jones (1996). [Visualization and Optimization](<https://doi.org/10.1007/978-1-4615-4121-9>). Operations research, computer science. Interface series.
-- Aad van der Vaart, Jon A. Wellner (1996). [Weak Convergence and Empirical Processes](<https://doi.org/10.1007/978-1-4757-2545-2>). Springer series in statistics.
+- Aad van der Vaart, Jon A. Wellner (1996). [Weak Convergence and Empirical Processes: With Applications to Statistics](<https://doi.org/10.1007/978-1-4757-2545-2>). Springer series in statistics.
 - Victor L. Klee, Stan Wagon (1997). [Alte und neue ungelöste Probleme in der Zahlentheorie und Geometrie der Ebene](<https://doi.org/10.1007/978-3-0348-6073-4>). Birkhäuser Basel eBooks.
 - R. Blümel, William P. Reinhardt (1997). [Chaos in Atomic Physics](<https://doi.org/10.1017/cbo9780511524509>). Cambridge University Press eBooks.
 - Elizabeth Thompson, Ivar-Harry Pawlowtzki, J. G. Edwards (1997). [Genetic Mapping of Disease Genes](<https://shop.elsevier.com/books/genetic-mapping-of-disease-genes/pawlowtzki/978-0-08-057270-3>).
@@ -152,7 +154,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Neal Koblitz (1998). [Algebraic Aspects of Cryptography](<https://doi.org/10.1007/978-3-662-03642-6>). Springer.
 - Randall LeVeque, D. Mihalas, E. Dorfi, E. Mueller (1998). [Computational Methods for Astrophysical Fluid Flow](<https://amath.washington.edu/research/publications/computational-methods-astrophysical-fluid-flow>). Springer-Verlag.
 - Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer eBooks.
-- Jon A Wellner, Peter J. Bickel, Chris A.J. Klaassen, Ya'Acov Ritov (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>).
+- Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>). Springer.
 - R. Tyrrell Rockafellar, Roger J.-B. Wets (1998). [Variational Analysis](<https://doi.org/10.1007/978-3-642-02431-3>). Springer.
 - Jane Cronin, O’Malley, Robert, Jr. (1999). [Analyzing Multiscale Phenomena Using Singular Perturbation Methods](<https://doi.org/10.1090/psapm/056>). Proceedings of symposia in applied mathematics.
 - John H. Coates, Kenneth A. Ribet, Ralph Greenberg, Karl Rubin (1999). [Arithmetic Theory of Elliptic Curves](<https://doi.org/10.1007/bfb0093451>). Springer.
@@ -248,7 +250,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Branko Grünbaum (2009). [Configurations of Points and Lines](<https://doi.org/10.1090/gsm/103>). Graduate studies in mathematics.
 - Giovanni Parmigiani, Lurdes Y. T. Inoue (2009). [Decision Theory: Principles and Approaches](<https://doi.org/10.1002/9780470746684>). Wiley series in probability and statistics.
 - M. Elizabeth Halloran, Ira M. Longini, Claudio José Struchiner (2009). [Design and Analysis of Vaccine Studies](<https://doi.org/10.1007/978-0-387-68636-3>). Statistics for biology and health.
-- Galen R. Shorack, Jon A Wellner (2009). [Empirical Processes with Applications to Statistics](<https://my.siam.org/Store/Product/viewproduct/?ProductId=798>). Society for Industrial and Applied Mathematics eBooks.
+- Galen R. Shorack, Jon A. Wellner (2009). [Empirical Processes with Applications to Statistics](<https://my.siam.org/Store/Product/viewproduct/?ProductId=798>). Society for Industrial and Applied Mathematics.
 - Bryan R. Kestenbaum (2009). [Epidemiology and Biostatistics](<https://doi.org/10.1007/978-0-387-88433-2>). Springer eBooks.
 - John Sylvester (2009). [Fixed Frequency Inverse Source Problems](<https://sites.math.washington.edu/~sylvest/papers/delaware-summer-notes.pdf>). Delaware Summer School on Inverse Scattering.
 - Asen L. Dontchev, Ralph Tyrrell Rockafellar (2009). [Implicit Functions and Solution Mappings: A View from Variational Analysis](<https://doi.org/10.1007/978-0-387-87821-8>). Springer monographs in mathematics.
@@ -390,7 +392,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Michael Hinze, Jose Nathan Kutz, Olga Mula, Karsten Urban (2023). [Model Order Reduction and Applications: Cetraro, Italy 2021](<https://doi.org/10.1007/978-3-031-29563-8>). Lecture notes in mathematics.
 - Adrian E Raftery, Luca Scrucca, Chris Fraley, T. Brendan Murphy (2023). [Model-Based Clustering, Classification, and Density Estimation Using mclust in R](<https://www.routledge.com/Model-Based-Clustering-Classification-and-Density-Estimation-Using-mclust/Scrucca-Fraley-Murphy-Adrian-E/p/book/9781032234953>).
 - Archis Ghate (2023). [Optimal Fractionation in Radiotherapy](<https://doi.org/10.1017/9781009341110>). Cambridge University Press eBooks.
-- Jon A Wellner, Aad W. van der Vaart (2023). [Weak Convergence and Empirical Processes With Applications to Statistics](<https://link.springer.com/book/10.1007/978-3-031-29040-4>). Springer series in statistics.
+- A. W. van der Vaart, Jon A. Wellner (2023). [Weak Convergence and Empirical Processes: With Applications to Statistics](<https://link.springer.com/book/10.1007/978-3-031-29040-4>). Springer series in statistics.
 - Gerald B. Folland (2024). [Advanced Calculus, Second Edition](<https://sites.math.washington.edu/~folland/AdvCalc24.pdf>). University of Washington author-hosted edition.
 - Maria del Rosario Zavala, Julia Maria Aguirre (2024). [Cultivating Mathematical Hearts: Culturally Responsive Mathematics Teaching in Elementary Classrooms](<https://www.corwin.com/books/mathematical-heart-277718>). Corwin.
 - John M. Lee (2024). [Introduction to Complex Manifolds](<https://sites.math.washington.edu/~lee/Books/ICM/>). Springer.
