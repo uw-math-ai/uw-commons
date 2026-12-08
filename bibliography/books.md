@@ -335,6 +335,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ruth Etzioni, Micha Mandel, Roman Gulati (2020). [Statistics for Health Data Science: An Organic Approach](<https://doi.org/10.1007/978-3-030-59889-1>). Springer texts in statistics.
 - Pablo A. Parrilo, Rekha R. Thomas (2020). [Sum of Squares: Theory and Applications](<https://doi.org/10.1090/psapm/077>). Proceedings of symposia in applied mathematics.
 - Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani (2021). [An Introduction to Statistical Learning with Applications in R](<https://link.springer.com/book/10.1007/978-1-0716-1418-1>). Springer texts in statistics.
+- Tim Leung (2021). [Employee Stock Options](<https://doi.org/10.1142/10437>). Modern Trends in Financial Engineering.
 - Tim Leung (2021). [Employee Stock Options, Exercise Timing, Hedging, and Valuation](<https://amath.washington.edu/research/publications/employee-stock-options-exercise-timing-hedging-and-valuation>). World Scientific.
 - Timothy E. Essington (2021). [Introduction to Quantitative Ecology: Mathematical and Statistical Modelling for Beginners](<https://doi.org/10.1093/oso/9780192843470.001.0001>).
 - José Manuel Magallanes Reyes (2022). [Data Visualization for Social and Policy Research: A Step-by-Step Approach Using R and Python](<https://doi.org/10.1017/9781108625425>). Cambridge University Press eBooks.
@@ -360,6 +361,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John E. Schaufelberger, Len Holm (2024). [Management of Construction Projects: A Constructor's Perspective](<https://doi.org/10.1201/9781003394570>). Routledge eBooks.
 - Tim Leung, Theodore Zhao (2024). [Multiscale Financial Data Analytics and Machine Learning](<https://doi.org/10.1142/13923>). WORLD SCIENTIFIC eBooks.
 - Brown, K., Timothy J. Hodges, Vancliff, M., Zhang, J. (2024). [Recent Advances in Noncommutative Algebra and Geometry](<https://doi.org/10.1090/conm/801>). Contemporary mathematics - American Mathematical Society.
+- Tim Leung, Yang Zhou (2024). [Stochastic Control Approach to Futures Trading](<https://doi.org/10.1142/13579>). Modern Trends in Financial Engineering.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2024). [The Impact of Identity in K–12 Mathematics: Rethinking Equity-Based Practices](<https://eric.ed.gov/?id=ED651280>). National Council of Teachers of Mathematics.
 - Jayadev S. Athreya, Howard Masur (2024). [Translation Surfaces](<https://doi.org/10.1090/gsm/242>). Graduate studies in mathematics.
 - Yong-Woo Kim (2025). [Fundamentals of Construction Project Delivery Systems](<https://doi.org/10.1201/9781003628842>). Routledge eBooks.
