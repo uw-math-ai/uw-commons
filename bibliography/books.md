@@ -394,6 +394,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Archis Ghate (2023). [Optimal Fractionation in Radiotherapy](<https://doi.org/10.1017/9781009341110>). Cambridge University Press eBooks.
 - A. W. van der Vaart, Jon A. Wellner (2023). [Weak Convergence and Empirical Processes: With Applications to Statistics](<https://link.springer.com/book/10.1007/978-3-031-29040-4>). Springer series in statistics.
 - Gerald B. Folland (2024). [Advanced Calculus, Second Edition](<https://sites.math.washington.edu/~folland/AdvCalc24.pdf>). University of Washington author-hosted edition.
+- Fang Han (2024). [An Introduction to Permutation Processes (version 0.5)](<https://arxiv.org/abs/2407.09664>). arXiv.
 - Maria del Rosario Zavala, Julia Maria Aguirre (2024). [Cultivating Mathematical Hearts: Culturally Responsive Mathematics Teaching in Elementary Classrooms](<https://www.corwin.com/books/mathematical-heart-277718>). Corwin.
 - John M. Lee (2024). [Introduction to Complex Manifolds](<https://sites.math.washington.edu/~lee/Books/ICM/>). Springer.
 - John E. Schaufelberger, Len Holm (2024). [Management of Construction Projects: A Constructor's Perspective](<https://doi.org/10.1201/9781003394570>). Routledge eBooks.
