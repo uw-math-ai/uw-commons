@@ -327,7 +327,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew Clark, Basel Alomair, Linda G. Bushnell, Radha Poovendran (2015). [Submodularity in Dynamics and Control of Networked Systems](<https://doi.org/10.1007/978-3-319-26977-1>). Communications and control engineering/Communications and control engineering series.
 - Gerald B. Folland (2016). [A Course in Abstract Harmonic Analysis, Second Edition](<https://doi.org/10.1201/b19172>). CRC Press.
 - Josh Swanson (2016). [Algebraic Groups Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Algebraic_Groups_UW2014.pdf>). University of Washington.
-- J. Nathan Kutz, Steven L. Brunton, Bingni W. Brunton, Joshua Proctor (2016). [Dynamic Mode Decomposition: Data-Driven Modeling of Complex Systems](<https://amath.washington.edu/research/publications/dynamic-mode-decomposition-data-driven-modeling-complex-system>). SIAM.
+- J. Nathan Kutz, Steven L. Brunton, Bingni W. Brunton, Joshua L. Proctor (2016). [Dynamic Mode Decomposition: Data-Driven Modeling of Complex Systems](<https://amath.washington.edu/research/publications/dynamic-mode-decomposition-data-driven-modeling-complex-system>). SIAM.
 - Johannes G. Hoogeveen, Andrew Dabalen, Elvis Mushi, Alvin Etang, Youdi Schipper, Johannes von Engelhardt (2016). [Mobile Phone Panel Surveys in Developing Countries: A Practical Guide for Microdata Collection](<https://doi.org/10.1596/978-1-4648-0904-0>). World Bank, Washington, DC eBooks.
 - Krzysztof Burdzy (2016). [Resonance: From Probability to Epistemology and Back](<https://doi.org/10.1142/p1073>). Imperial College Press.
 - Asher Auel, Brendan Hassett, Anthony Várilly‐Alvarado, Bianca Viray (2017). [Brauer Groups and Obstruction Problems: Moduli Spaces and Arithmetic](<https://doi.org/10.1007/978-3-319-46852-5>). Progress in mathematics.
@@ -359,7 +359,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John E. Schaufelberger, Giovanni Ciro Migliaccio (2019). [Construction Equipment Management](<https://doi.org/10.1201/9781351117463>). Routledge eBooks.
 - Len Holm, John E. Schaufelberger (2019). [Construction Superintendents: Essential Skills for the Next Generation](<https://doi.org/10.1201/9780429400575>). Routledge eBooks.
 - Susan S. Ellenberg, Thomas R. Fleming, David L. DeMets (2019). [Data Monitoring Committees in Clinical Trials: A Practical Perspective](<https://doi.org/10.1002/9781119512684>). Wiley eBooks.
-- Steven L. Brunton, Jose Nathan Kutz (2019). [Data-driven science and engineering : machine learning, dynamical systems, and control](<https://bvbr.bib-bvb.de:443/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=033598744&sequence=000001&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA>). Cambridge University Press eBooks.
+- Steven L. Brunton, J. Nathan Kutz (2019). [Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control](<https://www.cambridge.org/core/books/datadriven-science-and-engineering/77D52B171B60A496EAFE4DB662ADC36E>). Cambridge University Press.
 - Adrian E Raftery, Charles Bouveyron, Gilles Celeux, T. Brendan Murphy (2019). [Model-Based Clustering and Classification for Data Science With Applications in R](<https://www.cambridge.org/core/books/modelbased-clustering-and-classification-for-data-science/E92503A3984DC4F1F2006382D0E3A2D7>). Cambridge University Press eBooks.
 - Abdelmonem A. Afifi, Susanne J. May, Robin A. Donatello, Virginia A. Clark (2019). [Practical Multivariate Analysis](<https://doi.org/10.1201/9781315203737>). Chapman & Hall/CRC eBooks.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2019). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2019.pdf>). University of Washington.
@@ -383,8 +383,10 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Tim Leung (2021). [Employee Stock Options](<https://doi.org/10.1142/10437>). Modern Trends in Financial Engineering.
 - Tim Leung (2021). [Employee Stock Options, Exercise Timing, Hedging, and Valuation](<https://amath.washington.edu/research/publications/employee-stock-options-exercise-timing-hedging-and-valuation>). World Scientific.
 - Timothy E. Essington (2021). [Introduction to Quantitative Ecology: Mathematical and Statistical Modelling for Beginners](<https://doi.org/10.1093/oso/9780192843470.001.0001>).
+- Steven L. Brunton, J. Nathan Kutz (2021). [Анализ данных в науке и технике](<https://www.dmkpress.com/catalog/computer/data/978-5-97060-910-1/>). ДМК Пресс.
+- Steven L. Brunton, J. Nathan Kutz (2021). [数据驱动的科学和工程：机器学习、动力系统与控制详解](<https://www.96192.com/product/detail/874182>). 机械工业出版社.
 - José Manuel Magallanes Reyes (2022). [Data Visualization for Social and Policy Research: A Step-by-Step Approach Using R and Python](<https://doi.org/10.1017/9781108625425>). Cambridge University Press eBooks.
-- Steven L. Brunton, J. Nathan Kutz (2022). [Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control](<https://doi.org/10.1017/9781009089517>). Cambridge University Press eBooks.
+- Steven L. Brunton, J. Nathan Kutz (2022). [Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control](<https://www.cambridge.org/highereducation/books/data-driven-science-and-engineering/6F9A730B7A9A9F43F68CF21A24BEC339>). Cambridge University Press.
 - Zhen-Qing Chen, Masayoshi Takeda, Toshihiro Uemura (2022). [Dirichlet Forms and Related Topics: In Honor of Masatoshi Fukushima’s Beiju, IWDFRT 2022, Osaka, Japan, August 22–26](<https://doi.org/10.1007/978-981-19-4672-1>). Springer proceedings in mathematics & statistics.
 - Allison Hintz, Antony T. Smith (2022). [Mathematizing Children’s Literature: Sparking Connections, Joy, and Wonder Through Read-Alouds and Discussion](<https://www.routledge.com/Mathematizing-Childrens-Literature-Sparking-Connections-Joy-and-Won/Hintz-Smith/p/book/9781625311580>). Stenhouse Publishers.
 - Margo Bergman (2022). [Quantitative Analysis for Business](<https://uw.pressbooks.pub/quantbusiness/>). University of Washington.
@@ -396,7 +398,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Zhen-Qing Chen, Takashi Kumagai, Laurent Saloff‐Coste, Jian Wang, Tianyi Zheng (2023). [Limit Theorems for Some Long Range Random Walks on Torsion Free Nilpotent Groups](<https://doi.org/10.1007/978-3-031-43332-0>). SpringerBriefs in mathematics.
 - Raymond Guo, Haoming Ning, Bashir Abdel-Fattah, Justin Bloom, William Dudarov, Soham Ghosh, Leo Mayer, Jackson Morris, Ranjan Pradeep, Nelson Niu, Eric Zhang, Goutham Seshadri (2023). [Math 508 – Lie Algebras](<https://sites.math.washington.edu/~julia/notes/Lie_Algebras_UW2023.pdf>). University of Washington.
 - Haoming Ning, Bashir Abdel-Fattah, Eric Zhang, Soham Ghosh, Ansel Goh, Ting Gong, Raymond Guo, Nathan Louie, Jackson Morris, Nelson Niu, Gavin Pettigrew, Joseph Rogge, William Dudarov (2023). [Math 509 – Homological Algebra](<https://sites.math.washington.edu/~julia/notes/Homological_Algebra_UW2023.pdf>). University of Washington.
-- Michael Hinze, Jose Nathan Kutz, Olga Mula, Karsten Urban (2023). [Model Order Reduction and Applications: Cetraro, Italy 2021](<https://doi.org/10.1007/978-3-031-29563-8>). Lecture notes in mathematics.
+- Michael Hinze, J. Nathan Kutz, Olga Mula, Karsten Urban (2023). [Model Order Reduction and Applications: Cetraro, Italy 2021](<https://doi.org/10.1007/978-3-031-29563-8>). Lecture notes in mathematics.
 - Adrian E Raftery, Luca Scrucca, Chris Fraley, T. Brendan Murphy (2023). [Model-Based Clustering, Classification, and Density Estimation Using mclust in R](<https://www.routledge.com/Model-Based-Clustering-Classification-and-Density-Estimation-Using-mclust/Scrucca-Fraley-Murphy-Adrian-E/p/book/9781032234953>).
 - Archis Ghate (2023). [Optimal Fractionation in Radiotherapy](<https://doi.org/10.1017/9781009341110>). Cambridge University Press eBooks.
 - A. W. van der Vaart, Jon A. Wellner (2023). [Weak Convergence and Empirical Processes: With Applications to Statistics](<https://link.springer.com/book/10.1007/978-3-031-29040-4>). Springer series in statistics.
@@ -430,12 +432,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Chirag Shah (2026). [A Hands-On Introduction to Data Science with Python](<https://doi.org/10.1017/9781009588911>). Cambridge University Press eBooks.
 - Chirag Shah (2026). [A Hands-On Introduction to Data Science with R](<https://doi.org/10.1017/9781009589024>). Cambridge University Press eBooks.
 - Jonathan D. Bakker (2026). [Applied Multivariate Statistics in R](<https://uw.pressbooks.pub/appliedmultivariatestatistics/>). University of Washington.
-- Jose Nathan Kutz (2026). [Data-Driven Modeling & Scientific Computation: Methods for Complex Systems & Big Data](<https://doi.org/10.1093/oso/9780198929093.001.0001>).
+- J. Nathan Kutz (2026). [Data-Driven Modeling & Scientific Computation: Methods for Complex Systems & Big Data](<https://doi.org/10.1093/oso/9780198929093.001.0001>). Oxford University Press.
 - Patricia A. Areán, Michael D. Pullmann (2026). [High-Quality Psychosocial Interventions Research: From Conception to Piloting to Population Based Trials](<https://doi.org/10.1093/oso/9780197681923.001.0001>).
 - Krzysztof Burdzy (2026). [Hypocrisy++: On Philosophy of Probability and Sociology of Ideologies](<https://doi.org/10.1142/14105>). World Scientific.
 - Steven L. Brunton (2026). [Optimization: A Bootcamp for Machine Learning, Inverse Problems, and Control](<https://doi.org/10.1017/9781009755856>). Cambridge University Press eBooks.
 - Tiernan Kennedy, Thomas A. Mayer, Friedrich Christian Simmel, Chris Thachuk (2026). [Systematic incorporation of non-natural base pairs for increased toehold-mediated strand displacement kinetics in random DNA pools — NAR 2026 submission](<https://doi.org/10.5281/zenodo.20469406>). Zenodo (CERN European Organization for Nuclear Research).
 - Daniel Seung Kim (2026). [US vs. Global Site Enrollment and Participation-to-Prevalence Ratios in Practice-Informing Cardiovascular-Kidney-Metabolic Guideline Trials - DATA AND CODE](<https://doi.org/10.5281/zenodo.22756556>). Zenodo (CERN European Organization for Nuclear Research).
+- Steven L. Brunton, J. Nathan Kutz (2026). [数据驱动的科学和工程：机器学习、动力系统与控制详解（原书第2版）](<https://item.xhsd.com/items/110000104814497>). 机械工业出版社.
 
 ## Undated
 
