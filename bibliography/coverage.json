@@ -11,14 +11,14 @@
     "1980s.jsonl": 1879,
     "1990s.jsonl": 3587,
     "2000s.jsonl": 6523,
-    "2010s.jsonl": 9076,
-    "2020s.jsonl": 8363,
+    "2010s.jsonl": 9086,
+    "2020s.jsonl": 8399,
     "undated.jsonl": 173
   },
   "link_coverage": {
     "citation_only": 5,
     "venue_only": 573,
-    "work_url": 31496
+    "work_url": 31542
   },
   "partial_sources": [
     "department-applied-mathematics",
@@ -28,7 +28,7 @@
     "department-mathematics",
     "department-statistics"
   ],
-  "records": 32074,
+  "records": 32120,
   "records_by_evidence": {
     "appointment-window": 355,
     "author-affiliation": 41,
@@ -53,9 +53,11 @@
     "publisher-byline": 7,
     "publisher-contributor-credit": 2,
     "publisher-edition": 2,
-    "publisher-metadata": 488,
+    "publisher-metadata": 514,
     "publisher-series-list": 27,
+    "repository-citation": 22,
     "repository-subject": 1147,
+    "uw-award-publication": 322,
     "uw-course-materials": 4,
     "uw-report-series": 107,
     "uw-research-program": 344,
@@ -73,7 +75,7 @@
     "canadian-mathematical-bulletin": 1,
     "cinii": 2,
     "coauthor-research-page": 1,
-    "crossref": 481,
+    "crossref": 507,
     "crossref-orcid": 6,
     "crossref-uw-ror": 144,
     "curated": 93,
@@ -103,6 +105,7 @@
     "mathnet-author-affiliation": 1,
     "michael-bibliography": 97,
     "nasa-ntrs": 1,
+    "nsf-par": 322,
     "open-library": 1,
     "openalex": 24474,
     "openalex-author-window": 147,
@@ -144,12 +147,12 @@
     "work-title-page": 7
   },
   "records_by_type": {
-    "article": 20720,
+    "article": 20750,
     "book": 360,
     "book-chapter": 2623,
     "book-review": 197,
     "conference-abstract": 438,
-    "conference-paper": 2201,
+    "conference-paper": 2215,
     "data-paper": 3,
     "dissertation": 256,
     "doctoral-dissertation": 1219,
@@ -159,7 +162,7 @@
     "letter": 175,
     "masters-thesis": 298,
     "other": 102,
-    "preprint": 1789,
+    "preprint": 1791,
     "reference-entry": 186,
     "report": 493,
     "review": 552,
