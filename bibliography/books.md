@@ -49,7 +49,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Werner Krabs (1975). [Optimierung und Approximation](<https://doi.org/10.1007/978-3-322-94887-8>). Vieweg+Teubner eBooks.
 - John Rainwater (1976). **A theorem of Ekeland and Lebourg on Fréchet differentiability of convex functions on Banach spaces**. Rainwater Seminar Notes, University of Washington.
 - Allen Louis Edwards (1976). [An Introduction to Linear Regression and Correlation](<http://bvbr.bib-bvb.de:8991/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=000136650&sequence=000002&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA>).
-- Gerald B. Folland (1976). **Introduction to Partial Differential Equations**. Princeton University Press.
+- Gerald B. Folland (1976). [Introduction to Partial Differential Equations](<https://openlibrary.org/books/OL4876057M/Introduction_to_partial_differential_equations>). Princeton University Press.
 - Robert B. Warfield (1976). [Nilpotent Groups](<https://doi.org/10.1007/bfb0080152>). Lecture notes in mathematics.
 - Branko Grünbaum, G. C. Shephard (1978). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf>). University of Washington.
 - Nicolas R. Coleff, Miguel E. Herrera (1978). [Les Courants Résiduels Associés à une Forme Méromorphe](<https://doi.org/10.1007/bfb0068349>). Lecture notes in mathematics.
@@ -63,17 +63,17 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - J. Kevorkian, Julian D. Cole (1981). [Perturbation Methods in Applied Mathematics](<https://doi.org/10.1007/978-1-4757-4213-8>). Applied mathematical sciences.
 - Sibe Mardešić, Jack Segal (1981). [Shape Theory and Geometric Topology](<https://doi.org/10.1007/bfb0089702>). Lecture notes in mathematics.
 - H. S. M. Coxeter, Chandler Davis, Branko Grünbaum, F. A. Sherk (1981). [The Geometric Vein](<https://doi.org/10.1007/978-1-4612-5648-9>). Springer eBooks.
-- Gerald B. Folland, Elias M. Stein (1982). **Hardy Spaces on Homogeneous Groups**. Princeton University Press.
+- Gerald B. Folland, Elias M. Stein (1982). [Hardy Spaces on Homogeneous Groups](<https://press.princeton.edu/books/ebook/9780691222455/hardy-spaces-on-homogeneous-groups-pdf>). Princeton University Press.
 - Neal Koblitz (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the conference sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Progress in mathematics.
 - Cliff Lunneborg, Robert D. Abbott (1983). [Elementary Multivariate Analysis for the Behavioral Sciences: Applications of Basic Structure](<https://stat.uw.edu/node/10208>).
-- Gerald B. Folland (1983). **Lectures on Partial Differential Equations**. Tata Institute of Fundamental Research.
+- Gerald B. Folland (1983). [Lectures on Partial Differential Equations](<https://doi.org/10.1007/978-3-662-00729-7>). Tata Institute of Fundamental Research.
 - Bruce R. Kowalski (1984). [Chemometrics](<https://doi.org/10.1007/978-94-017-1026-8>). Springer eBooks.
 - Neal Koblitz (1984). [Introduction to Elliptic Curves and Modular Forms](<https://doi.org/10.1007/978-1-4684-0255-1>). Springer.
 - Palle E. T. Jørgensen, Robert T. Moore (1984). [Operator Commutation Relations](<https://doi.org/10.1007/978-94-009-6328-3>). Springer eBooks.
 - Neal Koblitz (1984). [p-adic Numbers, p-adic Analysis, and Zeta-Functions](<https://doi.org/10.1007/978-1-4612-1112-9>). Graduate texts in mathematics.
 - Neal Koblitz (1984). **p-adic Numbers, p-adic Analysis, and Zeta-Functions, Second Edition**. Springer.
 - Edward D. Lazowska, John Zahorjan, G. Scott Graham, Kenneth C. Sevcik (1984). [Quantitative system performance: computer system analysis using queueing network models](<https://www.cmg.org/?s2member_file_download=/proceedings/1984/84INT118.pdf>). Prentice-Hall, Inc eBooks.
-- Gerald B. Folland (1984). **Real Analysis: Modern Techniques and Their Applications**. John Wiley & Sons.
+- Gerald B. Folland (1984). [Real Analysis: Modern Techniques and Their Applications](<https://books.google.com/books/about/Real_Analysis.html?id=AnIPAQAAMAAJ>). John Wiley & Sons.
 - Jürgen Franke, Wolfgang Karl Härdle, Doug Martin, Sonderforschungsbereich-Stochastische Mathematische Modelle. (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
 - Elizabeth Thompson (1986). [Pedigree Analysis in Human Genetics](<https://stat.uw.edu/node/10207>).
 - Branko Grünbaum, G. C. Shephard (1986). [Tilings and Patterns](<https://ci.nii.ac.jp/ncid/BA00245362>). W. H. Freeman.
@@ -82,7 +82,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ramesh Gangolli, Veeravalli S. Varadarajan (1988). [Harmonic Analysis of Spherical Functions on Real Reductive Groups](<https://doi.org/10.1007/978-3-642-72956-0>). Springer eBooks.
 - Leon Jay Gleser, Michael D. Perlman, S. James Press, Allan R. Sampson (1989). [Contributions to Probability and Statistics](<https://doi.org/10.1007/978-1-4612-3678-8>). Springer eBooks.
 - R. R. Phelps (1989). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-662-21569-2>). Lecture notes in mathematics.
-- Gerald B. Folland (1989). **Harmonic Analysis in Phase Space**. Princeton University Press.
+- Gerald B. Folland (1989). [Harmonic Analysis in Phase Space](<https://press.princeton.edu/books/paperback/9780691085289/harmonic-analysis-in-phase-space>). Princeton University Press.
 - Branko Grünbaum, G. C. Shephard (1989). [Tilings and Patterns: An Introduction](<https://obnb.uk/p8094519-tilings-and-patterns-an-introduction>). W. H. Freeman.
 
 ## 1990s
@@ -96,7 +96,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - George F. Carrier, Carl E. Pearson (1991). [Ordinary Differential Equations](<https://doi.org/10.1137/1.9781611971293>). Society for Industrial and Applied Mathematics eBooks.
 - Robert E. O’Malley (1991). [Singular Perturbation Methods for Ordinary Differential Equations](<https://doi.org/10.1007/978-1-4612-0977-5>). Applied mathematical sciences.
 - Peter Guttorp (1991). [Statistical Inference for Branching Processes](<https://stat.uw.edu/node/10206>).
-- Gerald B. Folland (1992). **Fourier Analysis and Its Applications**. Wadsworth & Brooks/Cole.
+- Gerald B. Folland (1992). [Fourier Analysis and Its Applications](<https://katalog.bibliothek.kit.edu/bib/9674>). Wadsworth & Brooks/Cole.
 - Robert S. Gibbons (1992). [Game Theory for Applied Economists](<https://doi.org/10.1515/9781400835881>). Princeton University Press eBooks.
 - Jon A Wellner, Piet Groeneboom (1992). [Information Bounds and Nonparametric Maximum Likelihood Estimation](<https://link.springer.com/book/10.1007/978-3-0348-8621-5>). Birkhäuser Basel eBooks.
 - Randall J. LeVeque (1992). [Numerical Methods for Conservation Laws](<https://doi.org/10.1007/978-3-0348-8629-1>). Birkhäuser Basel eBooks.
@@ -116,9 +116,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Neal Koblitz (1994). **A Course in Number Theory and Cryptography, Second Edition**. Springer.
 - James B. Bassingthwaighte, Larry S. Liebovitch, Bruce J. West (1994). [Fractal Physiology](<https://doi.org/10.1093/oso/9780195080131.001.0001>).
 - Mark S. Handcock, Samprit Chatterjee, Jeffrey S. Simonoff (1995). [A Casebook for a First Course in Statistics and Data Analysis](<https://pages.stern.nyu.edu/~jsimonof/Casebook/Welcome.html>).
-- Gerald B. Folland (1995). **A Course in Abstract Harmonic Analysis**. CRC Press.
+- Gerald B. Folland (1995). [A Course in Abstract Harmonic Analysis](<https://www.finna.fi/Record/oy.997906793906252?lng=en-gb>). CRC Press.
 - Douglas A. Lind, Brian H. Marcus (1995). [An Introduction to Symbolic Dynamics and Coding](<https://doi.org/10.1017/9781108899727>). Cambridge University Press eBooks.
-- Gerald B. Folland (1995). **Introduction to Partial Differential Equations, Second Edition**. Princeton University Press.
+- Gerald B. Folland (1995). [Introduction to Partial Differential Equations, Second Edition](<https://doi.org/10.1515/9780691213033>). Princeton University Press.
 - Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://www.routledge.com/Stochastic-Modeling-of-Scientific-Data/Guttorp/p/book/9780367449001>). Springer eBooks.
 - Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
 - J. Kevorkian, Julian D. Cole (1996). [Multiple Scale and Singular Perturbation Methods](<https://doi.org/10.1007/978-1-4612-3968-0>). Applied mathematical sciences.
@@ -164,7 +164,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince (2001). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2001.pdf>). University of Washington.
 - Adrian E Raftery, Martin A. Tanner, Martin T. Wells (2001). [Statistics in the 21st Century](<https://www.routledge.com/Statistics-in-the-21st-Century/Raftery-Tanner-Wells/p/book/9781584882725>).
 - Jean-Pierre Cole, Andrew J. Schaefer, Joyce W. Yen (2002). [A stochastic intra-ring synchronous optimal network design problem](<https://doi.org/10.18452/2901>). edoc Publication server (Humboldt University of Berlin).
-- Gerald B. Folland (2002). **Advanced Calculus**. Prentice Hall.
+- Gerald B. Folland (2002). [Advanced Calculus](<https://openlibrary.org/books/OL22741197M/Advanced_calculus>). Prentice Hall.
 - Andrzej Białynicki-Birula, James B. Carrell, William Montgomery McGovern (2002). [Algebraic Quotients. Torus Actions and Cohomology. The Adjoint Representation and the Adjoint Action](<https://doi.org/10.1007/978-3-662-05071-2>). Encyclopaedia of mathematical sciences.
 - Peter John Diggle, Patrick J. Heagerty, Kung‐Yee Liang, Scott L. Zeger (2002). [Analysis of Longitudinal Data](<https://doi.org/10.1093/oso/9780198524847.001.0001>).
 - David Madigan, Martha Nason (2002). [Data reduction: sampling](<https://dl.acm.org/citation.cfm?id=778212.778244>). Oxford University Press eBooks.
@@ -214,8 +214,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Noriko Yui, Helena A. Verrill, Doran, Charles (2008). [Modular Forms and String Duality](<https://doi.org/10.1090/fic/054>). American Mathematical Society eBooks.
 - David H. Collingwood, K. David Prince (2008). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2008-9.pdf>). University of Washington.
 - Fotis Lazarinis, Efthimis N. Efthimiadis, Jesús Vilares, John Irving Tait (2008). [Proceedings of the 2nd ACM workshop on Improving non english web searching](<https://doi.org/10.1145/1460027>).
-- Gerald B. Folland (2008). [Quantum Field Theory](<https://doi.org/10.1090/surv/149>). Mathematical surveys and monographs.
-- Gerald B. Folland (2008). **Quantum Field Theory: A Tourist Guide for Mathematicians**. American Mathematical Society.
+- Gerald B. Folland (2008). [Quantum Field Theory: A Tourist Guide for Mathematicians](<https://doi.org/10.1090/surv/149>). American Mathematical Society.
 - Neal Koblitz (2008). [Random Curves](<https://doi.org/10.1007/978-3-540-74078-0>). Springer eBooks.
 - Peter D. Hoff (2009). [A First Course in Bayesian Statistical Methods](<https://link.springer.com/book/10.1007/978-0-387-92407-6>). Springer texts in statistics.
 - Gerald B. Folland (2009). [A Guide to Advanced Real Analysis](<https://doi.org/10.5948/upo9780883859155>). Mathematical Association of America.
@@ -286,7 +285,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Barry Mazur, William A. Stein (2015). [Prime Numbers and the Riemann Hypothesis](<https://doi.org/10.1017/cbo9781316182277>). Cambridge University Press eBooks.
 - Narendra Agrawal, Stephen A. Smith (2015). [Retail Supply Chain Management: Quantitative Models and Empirical Studies](<https://doi.org/10.1007/978-1-4899-7562-1>). International series in management science/operations research/International series in operations research & management science.
 - Andrew Clark, Basel Alomair, Linda G. Bushnell, Radha Poovendran (2015). [Submodularity in Dynamics and Control of Networked Systems](<https://doi.org/10.1007/978-3-319-26977-1>). Communications and control engineering/Communications and control engineering series.
-- Gerald B. Folland (2016). **A Course in Abstract Harmonic Analysis, Second Edition**. CRC Press.
+- Gerald B. Folland (2016). [A Course in Abstract Harmonic Analysis, Second Edition](<https://doi.org/10.1201/b19172>). CRC Press.
 - Josh Swanson (2016). [Algebraic Groups Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Algebraic_Groups_UW2014.pdf>). University of Washington.
 - J. Nathan Kutz, Steven L. Brunton, Bingni W. Brunton, Joshua Proctor (2016). [Dynamic Mode Decomposition: Data-Driven Modeling of Complex Systems](<https://amath.washington.edu/research/publications/dynamic-mode-decomposition-data-driven-modeling-complex-system>). SIAM.
 - Johannes G. Hoogeveen, Andrew Dabalen, Elvis Mushi, Alvin Etang, Youdi Schipper, Johannes von Engelhardt (2016). [Mobile Phone Panel Surveys in Developing Countries: A Practical Guide for Microdata Collection](<https://doi.org/10.1596/978-1-4648-0904-0>). World Bank, Washington, DC eBooks.
@@ -371,8 +370,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Nelson Niu, David I. Spivak (2025). [Polynomial Functors: A Mathematical Theory of Interaction](<https://doi.org/10.1017/9781009576734>). Cambridge University Press eBooks.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2025). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2025.pdf>). University of Washington.
 - Tim Leung (2025). [Stochastic Control Approach to Futures Trading](<https://amath.washington.edu/research/publications/stochastic-control-approach-futures-trading>). World Scientific.
-- Gerald B. Folland (2025). [The Heisenberg Group](<https://doi.org/10.1090/coll/068>). Colloquium Publications - American Mathematical Society/Colloquium Publications.
-- Gerald B. Folland (2025). **The Heisenberg Group: A Survey**. American Mathematical Society.
+- Gerald B. Folland (2025). [The Heisenberg Group: A Survey](<https://doi.org/10.1090/coll/068>). American Mathematical Society.
 - Percy A. Deift, Guillaume Dubach, Carlos Tomei, Thomas Trogdon (2025). [The Toda Lattice and Universality for the Computation of the Eigenvalues of a Random Matrix](<https://doi.org/10.1017/9781009664332>). Cambridge University Press eBooks.
 - Stefan Steinerberger (2025). [The Unreasonable Elegance of Mathematics](<https://doi.org/10.1007/978-3-032-03815-9>). Springer undergraduate mathematics series.
 - Chirag Shah (2026). [A Hands-On Introduction to Data Science with Python](<https://doi.org/10.1017/9781009588911>). Cambridge University Press eBooks.
