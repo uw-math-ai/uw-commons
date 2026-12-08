@@ -145,7 +145,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jon A Wellner, Peter J. Bickel, Chris A.J. Klaassen, Ya'Acov Ritov (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>).
 - R. Tyrrell Rockafellar, Roger J.-B. Wets (1998). [Variational Analysis](<https://doi.org/10.1007/978-3-642-02431-3>). Springer.
 - Jane Cronin, O’Malley, Robert, Jr. (1999). [Analyzing Multiscale Phenomena Using Singular Perturbation Methods](<https://doi.org/10.1090/psapm/056>). Proceedings of symposia in applied mathematics.
-- John Coates, Kenneth A. Ribet, Ralph Greenberg, Karl Rubin (1999). [Arithmetic Theory of Elliptic Curves](<https://doi.org/10.1007/bfb0093451>). Lecture notes in mathematics.
+- John H. Coates, Kenneth A. Ribet, Ralph Greenberg, Karl Rubin (1999). [Arithmetic Theory of Elliptic Curves](<https://doi.org/10.1007/bfb0093451>). Springer.
 - Richard F. Bass, Krzysztof Burdzy (1999). [Cutting Brownian Paths](<https://doi.org/10.1090/memo/0657>). Memoirs of the American Mathematical Society.
 - E. Anderson, Zhaojun Bai, Christian H Bischof, L. S. Blackford, James Weldon Demmel, Jack J. Dongarra, Jeremy Du Croz, Sven J. Hammarling, Adam B. Greenbaum, A. McKenney, Dan C. Sorensen (1999). [LAPACK Users' guide (third ed.)](<http://dl.acm.org/citation.cfm?id=323215>). Society for Industrial and Applied Mathematics eBooks.
 - Gerald B. Folland (1999). [Real Analysis: Modern Techniques and Their Applications, Second Edition](<https://www.wiley.com/en-us/shop/general-introductory-mathematics/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166>). John Wiley & Sons.
@@ -208,6 +208,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Warner, Garth (2006). [Mathematical Aspects of General Relativity](<https://hdl.handle.net/1773/2637>).
 - Eric W. Zivot, Jiahui Wang (2006). [Modeling Financial Time Series with S-PLUS®](<https://doi.org/10.1007/0-387-32348-1>). Springer eBooks.
 - David H. Collingwood, K. David Prince (2006). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2006-7.pdf>). University of Washington.
+- Ralph Greenberg (2006). [Topics in Iwasawa Theory](<https://sites.math.washington.edu/~greenber/iwasawabook1.pdf>). University of Washington.
 - Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). SIAM.
 - Leslie Hogben, Richard Brualdi, Anne Greenbaum, Roy Mathias (2007). [Handbook of Linear Algebra](<https://doi.org/10.1201/9781420010572>). Chapman and Hall/CRC.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079/01>). American Mathematical Society.
@@ -249,6 +250,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince (2010). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2010-11.pdf>). University of Washington.
 - Randall J. LeVeque (2011). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/uwamath583s11/sphinx/notes/html/index.html>). University of Washington.
 - John M. Lee (2011). [Introduction to Topological Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-7940-7>). Springer.
+- Ralph Greenberg (2011). [Iwasawa Theory, projective modules, and modular representations](<https://doi.org/10.1090/s0065-9266-2010-00608-2>). Memoirs of the American Mathematical Society.
 - Bakhadyr Khoussainov, Nodira Khoussainova (2011). [Lectures on Discrete Mathematics for Computer Science](<https://doi.org/10.1142/8084>). Algebra and discrete mathematics.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
 - Warner, Garth (2011). [Reconstruction Theory](<https://hdl.handle.net/1773/16351>).
