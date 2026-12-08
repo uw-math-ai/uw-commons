@@ -1,0 +1,366 @@
+# Books, textbooks, and lecture notes
+
+The [catalog records](records/) contain additional sources and links. Index classifications can include mathematical works from adjacent fields.
+
+## 1910s
+
+- Robert E. Moritz (1913). **A Text-Book on Spherical Trigonometry**. John Wiley & Sons and Chapman & Hall.
+- Robert E. Moritz (1913). [Plane and Spherical Trigonometry (with Five-Place Tables): A Text-Book for Technical Schools and Colleges](<https://archive.org/details/planesphericaltr00mori>). John Wiley & Sons and Chapman & Hall.
+- Robert E. Moritz (1914). [Memorabilia Mathematica, or The Philomath’s Quotation-Book](<https://www.gutenberg.org/ebooks/44730>). Macmillan.
+- Robert E. Moritz (1915). [Elements of Plane Trigonometry: A Text-Book for High Schools, Technical Schools and Colleges](<https://books.google.com/books?id=UalPAAAAYAAJ>). John Wiley & Sons.
+- Robert E. Moritz (1919). **A Short Course in College Mathematics: Comprising Thirty-Six Lessons on Algebra, Coordinate Methods, and Plane Trigonometry**. Macmillan.
+
+## 1950s
+
+- Allen Louis Edwards (1957). [Techniques of attitude scale construction.](<https://doi.org/10.1037/14423-000>). Appleton-Century-Crofts eBooks.
+
+## 1960s
+
+- John L. Kelley, I. Namioka, William F. Donoghue, Kenneth R. Lucas, B. J. Pettis, Ebbe Thue Poulsen, G. Baley Price, Wendy J. Robertson, W. R. Scott, Kennan T. Smith (1963). [Linear Topological Spaces](<https://doi.org/10.1007/978-3-662-41914-4>). Graduate texts in mathematics.
+- Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
+- Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-662-29794-0>). Springer eBooks.
+- Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-642-88044-5>). Springer eBooks.
+- Branko Grünbaum (1967). **Convex Polytopes**. Interscience.
+- Martin Arkowitz, C. R. Curjel (1967). [Groups of Homotopy Classes](<https://doi.org/10.1007/bfb0099647>). Lecture notes in mathematics.
+
+## 1970s
+
+- R. Tyrrell Rockafellar (1970). [Convex Analysis](<https://press.princeton.edu/books/paperback/9780691015866/convex-analysis>). Princeton University Press.
+- Branko Grünbaum (1972). [Arrangements and Spreads](<https://doi.org/10.1090/cbms/010>). American Mathematical Society and CBMS.
+- Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups I](<https://doi.org/10.1007/978-3-642-50275-0>). Springer eBooks.
+- Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups II](<https://doi.org/10.1007/978-3-642-51640-5>). Springer eBooks.
+- Ralph Tyrrell Rockafellar (1974). [Conjugate Duality and Optimization](<https://doi.org/10.1137/1.9781611970524>). Society for Industrial and Applied Mathematics eBooks.
+- Branko Grünbaum (1974). [Lectures on Arrangements](<https://hdl.handle.net/1773/15699>). University of Washington.
+- Elizabeth Thompson (1975). [Human Evolutionary Trees](<https://www.cambridge.org/us/universitypress/subjects/life-sciences/evolutionary-biology/human-evolutionary-trees?format=PB&isbn=9780521099455>).
+- Werner Krabs (1975). [Optimierung und Approximation](<https://doi.org/10.1007/978-3-322-94887-8>). Vieweg+Teubner eBooks.
+- Allen Louis Edwards (1976). [An Introduction to Linear Regression and Correlation](<http://bvbr.bib-bvb.de:8991/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=000136650&sequence=000002&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA>).
+- Gerald B. Folland (1976). **Introduction to Partial Differential Equations**. Princeton University Press.
+- Robert B. Warfield (1976). [Nilpotent Groups](<https://doi.org/10.1007/bfb0080152>). Lecture notes in mathematics.
+- Nicolas R. Coleff, Miguel E. Herrera (1978). [Les Courants Résiduels Associés à une Forme Méromorphe](<https://doi.org/10.1007/bfb0068349>). Lecture notes in mathematics.
+- Jerzy Dydak, Jack Segal (1978). [Shape Theory](<https://doi.org/10.1007/bfb0067572>). Lecture notes in mathematics.
+- Author unrecorded (1978). [The Measurement of Biological Shape and Shape Change](<https://link.springer.com/book/10.1007/978-3-642-93093-5>).
+
+## 1980s
+
+- Neal Koblitz (1980). **p-adic Analysis: A Short Course on Recent Work**. Cambridge University Press.
+- Elizabeth Thompson, Christopher Cannings (1981). [Genealogical Genetic Structure](<https://www.cambridge.org/us/universitypress/subjects/mathematics/mathematical-biology/genealogical-genetic-structure?format=PB&isbn=9780521283632>).
+- J. Kevorkian, Julian D. Cole (1981). [Perturbation Methods in Applied Mathematics](<https://doi.org/10.1007/978-1-4757-4213-8>). Applied mathematical sciences.
+- Sibe Mardešić, Jack Segal (1981). [Shape Theory and Geometric Topology](<https://doi.org/10.1007/bfb0089702>). Lecture notes in mathematics.
+- H. S. M. Coxeter, Chandler Davis, Branko Grünbaum, F. A. Sherk (1981). [The Geometric Vein](<https://doi.org/10.1007/978-1-4612-5648-9>). Springer eBooks.
+- Gerald B. Folland, Elias M. Stein (1982). **Hardy Spaces on Homogeneous Groups**. Princeton University Press.
+- Neal Koblitz (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the conference sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Progress in mathematics.
+- Cliff Lunneborg, Robert D. Abbott (1983). [Elementary Multivariate Analysis for the Behavioral Sciences: Applications of Basic Structure](<https://stat.uw.edu/node/10208>).
+- Gerald B. Folland (1983). **Lectures on Partial Differential Equations**. Tata Institute of Fundamental Research.
+- Bruce R. Kowalski (1984). [Chemometrics](<https://doi.org/10.1007/978-94-017-1026-8>). Springer eBooks.
+- Neal Koblitz (1984). [Introduction to Elliptic Curves and Modular Forms](<https://doi.org/10.1007/978-1-4684-0255-1>). Springer.
+- Palle E. T. Jørgensen, Robert T. Moore (1984). [Operator Commutation Relations](<https://doi.org/10.1007/978-94-009-6328-3>). Springer eBooks.
+- Neal Koblitz (1984). [p-adic Numbers, p-adic Analysis, and Zeta-Functions](<https://doi.org/10.1007/978-1-4612-1112-9>). Graduate texts in mathematics.
+- Neal Koblitz (1984). **p-adic Numbers, p-adic Analysis, and Zeta-Functions, Second Edition**. Springer.
+- Edward D. Lazowska, John Zahorjan, G. Scott Graham, Kenneth C. Sevcik (1984). [Quantitative system performance: computer system analysis using queueing network models](<https://www.cmg.org/?s2member_file_download=/proceedings/1984/84INT118.pdf>). Prentice-Hall, Inc eBooks.
+- Gerald B. Folland (1984). **Real Analysis: Modern Techniques and Their Applications**. John Wiley & Sons.
+- Jürgen Franke, Wolfgang Karl Härdle, Doug Martin, Sonderforschungsbereich-Stochastische Mathematische Modelle. (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
+- Elizabeth Thompson (1986). [Pedigree Analysis in Human Genetics](<https://stat.uw.edu/node/10207>).
+- Neal Koblitz (1987). [A Course in Number Theory and Cryptography](<https://doi.org/10.1007/978-1-4684-0310-7>). Springer.
+- Sibe Mardešić, Jack Segal (1987). [Geometric Topology and Shape Theory](<https://doi.org/10.1007/bfb0081412>). Lecture notes in mathematics.
+- Branko Grünbaum, G. C. Shephard (1987). **Tilings and Patterns**. W. H. Freeman.
+- Ramesh Gangolli, Veeravalli S. Varadarajan (1988). [Harmonic Analysis of Spherical Functions on Real Reductive Groups](<https://doi.org/10.1007/978-3-642-72956-0>). Springer eBooks.
+- Leon Jay Gleser, Michael D. Perlman, S. James Press, Allan R. Sampson (1989). [Contributions to Probability and Statistics](<https://doi.org/10.1007/978-1-4612-3678-8>). Springer eBooks.
+- R. R. Phelps (1989). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-662-21569-2>). Lecture notes in mathematics.
+- Gerald B. Folland (1989). **Harmonic Analysis in Phase Space**. Princeton University Press.
+- Branko Grünbaum, G. C. Shephard (1989). [Tilings and Patterns: An Introduction](<https://obnb.uk/a00303277-branko-grunbaum>). W. H. Freeman.
+
+## 1990s
+
+- Carl E. Pearson (1990). [Handbook of Applied Mathematics](<https://doi.org/10.1007/978-1-4684-1423-3>). Springer eBooks.
+- Randall LeVeque (1990). [Numerical Methods for Conservation Laws](<https://amath.washington.edu/research/publications/numerical-methods-conservation-laws>). Birkhauser-Verlag Basel.
+- F. James Rohlf (1990). [Proceedings of the Michigan Morphometrics Workshop](<https://deepblue.lib.umich.edu/handle/2027.42/49535>).
+- Robert J. Marks (1991). [Introduction to Shannon Sampling and Interpolation Theory](<https://doi.org/10.1007/978-1-4613-9708-3>). Springer texts in electrical engineering.
+- Author unrecorded (1991). [Morphometric Tools for Landmark Data: Geometry and Biology](<https://www.cambridge.org/core/books/morphometric-tools-for-landmark-data/A18AD895945610BAD6396E76CEB512CD>).
+- Victor L. Klee, Stan Wagon (1991). [Old and New Unsolved Problems in Plane Geometry and Number Theory](<https://doi.org/10.1090/dol/011>). American Mathematical Society eBooks.
+- George F. Carrier, Carl E. Pearson (1991). [Ordinary Differential Equations](<https://doi.org/10.1137/1.9781611971293>). Society for Industrial and Applied Mathematics eBooks.
+- Robert E. O’Malley (1991). [Singular Perturbation Methods for Ordinary Differential Equations](<https://doi.org/10.1007/978-1-4612-0977-5>). Applied mathematical sciences.
+- Peter Guttorp (1991). [Statistical Inference for Branching Processes](<https://stat.uw.edu/node/10206>).
+- Gerald B. Folland (1992). **Fourier Analysis and Its Applications**. Wadsworth & Brooks/Cole.
+- Robert S. Gibbons (1992). [Game Theory for Applied Economists](<https://doi.org/10.1515/9781400835881>). Princeton University Press eBooks.
+- Jon A Wellner, Piet Groeneboom (1992). [Information Bounds and Nonparametric Maximum Likelihood Estimation](<https://link.springer.com/book/10.1007/978-3-0348-8621-5>). Birkhäuser Basel eBooks.
+- Randall J. LeVeque (1992). [Numerical Methods for Conservation Laws](<https://doi.org/10.1007/978-3-0348-8629-1>). Birkhäuser Basel eBooks.
+- Bruce Konrad Armstrong, Emily White, Rodolfo Saracci (1992). [Principles of Exposure Measurement in Epidemiology](<https://doi.org/10.1093/oso/9780192617057.001.0001>).
+- Peter Guttorp, Andrew T. Walden (1992). [Statistics in the Environmental and Earth Sciences](<https://stat.uw.edu/node/10205>).
+- John B. Thomas, Robert J. Marks (1993). [Advanced Topics in Shannon Sampling and Interpolation Theory](<https://doi.org/10.1007/978-1-4613-9757-1>). Springer texts in electrical engineering.
+- Paul G. Goerss, John F. Jardine (1993). [Algebraic K-Theory and Algebraic Topology](<https://doi.org/10.1007/978-94-017-0695-7>). Springer eBooks.
+- Richard A. Brualdi, Shmuel Friedland, Victor L. Klee (1993). [Combinatorial and Graph-Theoretical Problems in Linear Algebra](<https://doi.org/10.1007/978-1-4613-8354-3>). The IMA volumes in mathematics and its applications.
+- R. R. Phelps (1993). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-540-46077-0>). Lecture notes in mathematics.
+- Neal Koblitz (1993). [Introduction to Elliptic Curves and Modular Forms](<https://doi.org/10.1007/978-1-4612-0909-6>). Graduate texts in mathematics.
+- Neal Koblitz (1993). **Introduction to Elliptic Curves and Modular Forms, Second Edition**. Springer.
+- J. D. Murray (1993). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08542-4>). Springer eBooks.
+- Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992](<https://doi.org/10.1007/978-1-4612-0339-1>). Birkhäuser Boston eBooks.
+- Donald B Percival, Andrew T. Walden (1993). [Spectral Analysis for Physical Applications](<https://www.cambridge.org/core/books/spectral-analysis-for-physical-applications/A9195239A8965A2C53D43EB2D1B80A33>). Cambridge University Press eBooks.
+- Paul D. Sampson, Ann P. Streissguth, Helen M. Barr (1993). [The enduring effects of prenatal alcohol exposure on child development: Birth through seven years, a partial least squares solution.](<https://stat.uw.edu/node/10248>).
+- Neal Koblitz (1994). [A Course in Number Theory and Cryptography](<https://doi.org/10.1007/978-1-4419-8592-7>). Graduate texts in mathematics.
+- Neal Koblitz (1994). **A Course in Number Theory and Cryptography, Second Edition**. Springer.
+- James B. Bassingthwaighte, Larry S. Liebovitch, Bruce J. West (1994). [Fractal Physiology](<https://doi.org/10.1093/oso/9780195080131.001.0001>).
+- Mark S. Handcock, Samprit Chatterjee, Jeffrey S. Simonoff (1995). [A Casebook for a First Course in Statistics and Data Analysis](<https://pages.stern.nyu.edu/~jsimonof/Casebook/Welcome.html>).
+- Gerald B. Folland (1995). **A Course in Abstract Harmonic Analysis**. CRC Press.
+- Douglas A. Lind, Brian H. Marcus (1995). [An Introduction to Symbolic Dynamics and Coding](<https://doi.org/10.1017/9781108899727>). Cambridge University Press eBooks.
+- Gerald B. Folland (1995). **Introduction to Partial Differential Equations, Second Edition**. Princeton University Press.
+- Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://www.routledge.com/Stochastic-Modeling-of-Scientific-Data/Guttorp/p/book/9780367449001>). Springer eBooks.
+- Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
+- J. Kevorkian, Julian D. Cole (1996). [Multiple Scale and Singular Perturbation Methods](<https://doi.org/10.1007/978-1-4612-3968-0>). Applied mathematical sciences.
+- Christopher V. Jones (1996). [Visualization and Optimization](<https://doi.org/10.1007/978-1-4615-4121-9>). Operations research, computer science. Interface series.
+- Aad van der Vaart, Jon A. Wellner (1996). [Weak Convergence and Empirical Processes](<https://doi.org/10.1007/978-1-4757-2545-2>). Springer series in statistics.
+- Victor L. Klee, Stan Wagon (1997). [Alte und neue ungelöste Probleme in der Zahlentheorie und Geometrie der Ebene](<https://doi.org/10.1007/978-3-0348-6073-4>). Birkhäuser Basel eBooks.
+- R. Blümel, William P. Reinhardt (1997). [Chaos in Atomic Physics](<https://doi.org/10.1017/cbo9780511524509>). Cambridge University Press eBooks.
+- Elizabeth Thompson, Ivar-Harry Pawlowtzki, J. G. Edwards (1997). [Genetic Mapping of Disease Genes](<https://shop.elsevier.com/books/genetic-mapping-of-disease-genes/pawlowtzki/978-0-08-057270-3>).
+- Anne Greenbaum (1997). [Iterative Methods for Solving Linear Systems](<https://doi.org/10.1137/1.9781611970937>). SIAM.
+- Werner Krabs (1997). [Mathematische Modellierung](<https://doi.org/10.1007/978-3-322-91135-3>). Vieweg+Teubner eBooks.
+- Danyu Y. Lin, Thomas R. Fleming (1997). [Proceedings of the First Seattle Symposium in Biostatistics: Survival Analysis](<https://doi.org/10.1007/978-1-4684-6316-3>). Lecture notes in statistics.
+- Paul W. Beame, Samuel R. Buss (1997). [Proof Complexity and Feasible Arithmetics](<https://doi.org/10.1090/dimacs/039>). DIMACS series in discrete mathematics and theoretical computer science.
+- John M. Lee (1997). [Riemannian Manifolds: An Introduction to Curvature](<https://doi.org/10.1007/b98852>). Springer.
+- Robert E. O’Malley (1997). [Thinking about Ordinary Differential Equations](<https://doi.org/10.1017/cbo9781139172936>). Cambridge University Press eBooks.
+- Neal Koblitz (1998). [Algebraic Aspects of Cryptography](<https://doi.org/10.1007/978-3-662-03642-6>). Springer.
+- Randall LeVeque, D. Mihalas, E. Dorfi, E. Mueller (1998). [Computational Methods for Astrophysical Fluid Flow](<https://amath.washington.edu/research/publications/computational-methods-astrophysical-fluid-flow>). Springer-Verlag.
+- Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer eBooks.
+- Jon A Wellner, Peter J. Bickel, Chris A.J. Klaassen, Ya'Acov Ritov (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>).
+- R. Tyrrell Rockafellar, Roger J.-B. Wets (1998). [Variational Analysis](<https://doi.org/10.1007/978-3-642-02431-3>). Springer.
+- Jane Cronin, O’Malley, Robert, Jr. (1999). [Analyzing Multiscale Phenomena Using Singular Perturbation Methods](<https://doi.org/10.1090/psapm/056>). Proceedings of symposia in applied mathematics.
+- John Coates, Kenneth A. Ribet, Ralph Greenberg, Karl Rubin (1999). [Arithmetic Theory of Elliptic Curves](<https://doi.org/10.1007/bfb0093451>). Lecture notes in mathematics.
+- E. Anderson, Zhaojun Bai, Christian H Bischof, L. S. Blackford, James Weldon Demmel, Jack J. Dongarra, Jeremy Du Croz, Sven J. Hammarling, Adam B. Greenbaum, A. McKenney, Dan C. Sorensen (1999). [LAPACK Users' guide (third ed.)](<http://dl.acm.org/citation.cfm?id=323215>). Society for Industrial and Applied Mathematics eBooks.
+- Gerald B. Folland (1999). [Real Analysis: Modern Techniques and Their Applications, Second Edition](<https://www.wiley.com/en-us/shop/general-introductory-mathematics/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166>). John Wiley & Sons.
+- Martina Morris, Mark S. Handcock (1999). [Relative Distribution Methods in the Social Sciences](<https://link.springer.com/book/10.1007/b97852>).
+- Paul G. Goerss, John F. Jardine (1999). [Simplicial Homotopy Theory](<https://doi.org/10.1007/978-3-0348-8707-6>). Birkhäuser Basel eBooks.
+
+## 2000s
+
+- M. Scott Osborne (2000). [Basic Homological Algebra](<https://doi.org/10.1007/978-1-4612-1278-2>). Graduate texts in mathematics.
+- Cliff Lunneborg (2000). [Data Analysis by Resampling: Concepts and Applications](<https://stat.uw.edu/node/10180>).
+- Lee, John M (2000). [Introduction to Topological Manifolds](<https://doi.org/10.1007/b98853>). Springer eBooks.
+- Edward B. Curtis, James A. Morrow (2000). [Inverse Problems for Electrical Networks](<https://sites.math.washington.edu/~curtis/book.pdf>). World Scientific.
+- Cliff Lunneborg (2000). [Modeling Experimental and Observational Data](<https://www.iuniverse.com/en/bookstore/bookdetails/130714-Modeling-Experimental-and-Observational-Data>).
+- Galen R. Shorack (2000). [Probability for Statisticians](<https://doi.org/10.1007/b98901>). Springer eBooks.
+- Jon Wakefield, Paul Elliott, Nicola Best, David Briggs (2000). [Spatial Epidemiology: Methods and Applications](<https://academic.oup.com/book/8189>).
+- Elizabeth Thompson (2000). [Statistical Inference from Genetic Data on Pedigrees](<https://services.projecteuclid.org/9780940600492>).
+- Neal Koblitz (2000). [Towards a Quarter-Century of Public Key Cryptography: A Special Issue of DESIGNS, CODES AND CRYPTOGRAPHY An International Journal. Volume 19, No. 2/3 (2000)](<https://doi.org/10.1007/978-1-4757-6856-5>). Springer eBooks.
+- Donald B Percival, Andrew T. Walden (2000). [Wavelet Methods for Time Series Analysis](<https://www.cambridge.org/core/books/wavelet-methods-for-time-series-analysis/A2018601E6907DE4953EEF7A5D0359E5>). Cambridge University Press eBooks.
+- Martina Morris, Annette Bernhardt, Mark S. Handcock, Marc A. Scott (2001). [Divergent Paths Economic Mobility in the New American Labor Market](<https://www.russellsage.org/publications/divergent-paths>).
+- Mark Kot (2001). [Elements of Mathematical Ecology](<https://amath.washington.edu/research/publications/elements-mathematical-ecology>). Cambridge University Press.
+- R. R. Phelps (2001). [Lectures on Choquet’s Theorem](<https://doi.org/10.1007/b76887>). Springer eBooks.
+- Adrian E Raftery, Martin A. Tanner, Martin T. Wells (2001). [Statistics in the 21st Century](<https://www.routledge.com/Statistics-in-the-21st-Century/Raftery-Tanner-Wells/p/book/9781584882725>).
+- Jean-Pierre Cole, Andrew J. Schaefer, Joyce W. Yen (2002). [A stochastic intra-ring synchronous optimal network design problem](<https://doi.org/10.18452/2901>). edoc Publication server (Humboldt University of Berlin).
+- Gerald B. Folland (2002). **Advanced Calculus**. Prentice Hall.
+- Andrzej Białynicki-Birula, James B. Carrell, William Montgomery McGovern (2002). [Algebraic Quotients. Torus Actions and Cohomology. The Adjoint Representation and the Adjoint Action](<https://doi.org/10.1007/978-3-662-05071-2>). Encyclopaedia of mathematical sciences.
+- Peter John Diggle, Patrick J. Heagerty, Kung‐Yee Liang, Scott L. Zeger (2002). [Analysis of Longitudinal Data](<https://doi.org/10.1093/oso/9780198524847.001.0001>).
+- David Madigan, Martha Nason (2002). [Data reduction: sampling](<https://dl.acm.org/citation.cfm?id=778212.778244>). Oxford University Press eBooks.
+- Randall LeVeque (2002). [Finite Volume Methods for Hyperbolic Problems](<https://amath.washington.edu/research/publications/finite-volume-methods-hyperbolic-problems>). Cambridge University Press.
+- J. D. Murray (2002). [Mathematical Biology: I. An Introduction](<https://doi.org/10.1007/b98868>). Interdisciplinary applied mathematics.
+- Shanti S. Gupta, Shanker Shyam S. Panchapakesan (2002). [Multiple Decision Procedures: Theory and Methodology of Selecting and Ranking Populations](<https://doi.org/10.1137/1.9780898719161>). Society for Industrial and Applied Mathematics eBooks.
+- David Madigan, Martha Nason (2002). [Statistics perspective on data and knowledge](<http://dl.acm.org/citation.cfm?id=778212.778237>). Oxford University Press eBooks.
+- Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Springer.
+- J. L. Nazareth (2003). [Differentiable Optimization and Equation Solving](<https://doi.org/10.1007/b97521>). Springer eBooks.
+- László Lovász, József Pelikán, Katalin Vesztergombi (2003). [Discrete Mathematics](<https://doi.org/10.1007/b97469>). Undergraduate texts in mathematics.
+- J. Hoffmann-Jørgensen, Jon A. Wellner, Michael B. Marcus (2003). [High Dimensional Probability III](<https://doi.org/10.1007/978-3-0348-8059-6>). Birkhäuser Basel eBooks.
+- John Michael Lee Jr. (2003). [Introduction to Smooth Manifolds](<https://doi.org/10.1007/978-0-387-21752-9>). Graduate texts in mathematics.
+- J. D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Interdisciplinary applied mathematics.
+- Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs that Really Count](<https://doi.org/10.5948/9781614442080>). American Mathematical Society eBooks.
+- Zelda B. Zabinsky (2003). [Stochastic Adaptive Search for Global Optimization](<https://doi.org/10.1007/978-1-4419-9182-9>). Nonconvex optimization and its applications.
+- Christopher B. Croke, Michael S. Vogelius, Gunther A. Uhlmann, Irena Lasiecka (2004). [Geometric Methods in Inverse Problems and PDE Control](<https://doi.org/10.1007/978-1-4684-9375-7>). The IMA volumes in mathematics and its applications.
+- Ronald S. Irving (2004). [Integers, Polynomials, and Rings](<https://doi.org/10.1007/b97633>). Springer eBooks.
+- Dan Yu Lin, Patrick James Heagerty (2004). [Proceedings of the Second Seattle Symposium in Biostatistics: Analysis of Correlated Data](<https://doi.org/10.1007/978-1-4419-9076-1>). Lecture notes in statistics.
+- Harvey Checkoway, Neil E. Pearce, David Kriebel (2004). [Research Methods in Occupational Epidemiology](<https://doi.org/10.1093/acprof:oso/9780195092424.001.0001>). Oxford University Press eBooks.
+- Serkan Hoşten, Jon Lee, Rekha R. Thomas (2004). [Trends in Optimization](<https://doi.org/10.1090/psapm/061>). Proceedings of symposia in applied mathematics.
+- George F. Carrier, Max Krook, Carl E. Pearson (2005). [Functions of a Complex Variable: Theory and Technique](<https://doi.org/10.1137/1.9780898719116>). Society for Industrial and Applied Mathematics eBooks.
+- John B. Garnett, Donald E. Marshall (2005). [Harmonic Measure](<https://doi.org/10.1017/cbo9780511546617>). Cambridge University Press eBooks.
+- Doug Martin, Bernd Scherer (2005). [Modern Portfolio Optimization with NuOPT™, S-PLUS®, and S+Bayes™](<https://link.springer.com/book/10.1007/978-0-387-27586-4>). Springer eBooks.
+- Werner Krabs (2005). [Spieltheorie](<https://doi.org/10.1007/978-3-322-80087-9>). Vieweg+Teubner eBooks.
+- Warner, Garth (2005). [Topics in Topology and Homotopy Theory](<https://hdl.handle.net/1773/2641>). Hopf Topology Archive.
+- Venkatesan Guruswami (2006). [Algorithmic Results in List Decoding](<https://doi.org/10.1561/9781601980052>). now publishers, Inc. eBooks.
+- James R. Morrow, K. Kodaira (2006). [Complex Manifolds](<https://doi.org/10.1090/chel/355>). American Mathematical Society eBooks.
+- Bruce A. Finlayson (2006). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/0471776688>). Wiley eBooks.
+- Rekha R. Thomas (2006). [Lectures in Geometric Combinatorics](<https://doi.org/10.1090/stml/033>). Student mathematical library.
+- Warner, Garth (2006). [Mathematical Aspects of General Relativity](<https://hdl.handle.net/1773/2637>).
+- Eric W. Zivot, Jiahui Wang (2006). [Modeling Financial Time Series with S-PLUS®](<https://doi.org/10.1007/0-387-32348-1>). Springer eBooks.
+- Randall LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations](<https://amath.washington.edu/research/publications/finite-difference-methods-ordinary-and-partial-differential-equations>). SIAM.
+- Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). Society for Industrial and Applied Mathematics eBooks.
+- William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079/01>). American Mathematical Society.
+- William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
+- Edgar Lee Stout (2007). [Polynomial Convexity](<https://doi.org/10.1007/978-0-8176-4538-0>). Birkhäuser Boston eBooks.
+- Ka-Kit Tung (2007). [Topics in Mathematical Modeling](<https://amath.washington.edu/research/publications/topics-mathematical-modeling>). Princeton University Press.
+- Brian C. Fabien (2008). [Analytical System Dynamics: Modeling and Simulation](<https://doi.org/10.1007/978-0-387-85605-6>). Springer eBooks.
+- Warner, Garth (2008). [Bosonic Quantum Field Theory](<https://hdl.handle.net/1773/3710>).
+- Hong Qian, Daniel Beard (2008). [Chemical Biophysics: Quantitative Analysis of Cellular Systems](<https://amath.washington.edu/research/publications/chemical-biophysics-quantitative-analysis-cellular-systems>). Cambridge University Press.
+- David Levin, Yuval Peres, Elizabeth L. Wilmer (2008). [Markov Chains and Mixing Times](<https://doi.org/10.1090/mbk/058>). American Mathematical Society eBooks.
+- Noriko Yui, Helena A. Verrill, Doran, Charles (2008). [Modular Forms and String Duality](<https://doi.org/10.1090/fic/054>). American Mathematical Society eBooks.
+- Fotis Lazarinis, Efthimis N. Efthimiadis, Jesús Vilares, John Irving Tait (2008). [Proceedings of the 2nd ACM workshop on Improving non english web searching](<https://doi.org/10.1145/1460027>).
+- Gerald B. Folland (2008). [Quantum Field Theory](<https://doi.org/10.1090/surv/149>). Mathematical surveys and monographs.
+- Gerald B. Folland (2008). **Quantum Field Theory: A Tourist Guide for Mathematicians**. American Mathematical Society.
+- Peter D. Hoff (2009). [A First Course in Bayesian Statistical Methods](<https://link.springer.com/book/10.1007/978-0-387-92407-6>). Springer texts in statistics.
+- Gerald B. Folland (2009). [A Guide to Advanced Real Analysis](<https://doi.org/10.5948/upo9780883859155>). Mathematical Association of America.
+- Caren Marzban, Sue Ellen Haupt, Antonello Pasini (2009). [Artificial Intelligence Methods in the Environmental Sciences](<https://link.springer.com/book/10.1007/978-1-4020-9119-3>).
+- Branko Grünbaum (2009). [Configurations of Points and Lines](<https://www.ams.org/books/gsm/103/>). American Mathematical Society.
+- Branko Grünbaum (2009). [Configurations of Points and Lines](<https://doi.org/10.1090/gsm/103>). Graduate studies in mathematics.
+- Giovanni Parmigiani, Lurdes Y. T. Inoue (2009). [Decision Theory: Principles and Approaches](<https://doi.org/10.1002/9780470746684>). Wiley series in probability and statistics.
+- M. Elizabeth Halloran, Ira M. Longini, Claudio José Struchiner (2009). [Design and Analysis of Vaccine Studies](<https://doi.org/10.1007/978-0-387-68636-3>). Statistics for biology and health.
+- Galen R. Shorack, Jon A Wellner (2009). [Empirical Processes with Applications to Statistics](<https://my.siam.org/Store/Product/viewproduct/?ProductId=798>). Society for Industrial and Applied Mathematics eBooks.
+- Bryan R. Kestenbaum (2009). [Epidemiology and Biostatistics](<https://doi.org/10.1007/978-0-387-88433-2>). Springer eBooks.
+- Asen L. Dontchev, Ralph Tyrrell Rockafellar (2009). [Implicit Functions and Solution Mappings: A View from Variational Analysis](<https://doi.org/10.1007/978-0-387-87821-8>). Springer monographs in mathematics.
+- Warner, Garth (2009). [Lagrangian Mechanics](<https://hdl.handle.net/1773/4606>).
+- Warner, Garth (2009). [Positivity](<https://hdl.handle.net/1773/15549>).
+- Krzysztof Burdzy (2009). [The Search for Certainty: On the Clash of Science and Philosophy of Probability](<https://doi.org/10.1142/7312>). WORLD SCIENTIFIC eBooks.
+
+## 2010s
+
+- Warner, Garth (2010). [C*-Algebras](<https://hdl.handle.net/1773/16302>).
+- Christopher D. Hacon, Sándor J. Kovács (2010). [Classification of Higher Dimensional Algebraic Varieties](<https://doi.org/10.1007/978-3-0346-0290-7>). Birkhäuser Basel eBooks.
+- Alan E. Gelfand, Peter John Diggle, Peter M. Guttorp, Montserrat Fuentes (2010). [Handbook of Spatial Statistics](<https://doi.org/10.1201/9781420072884>). CRC Press eBooks.
+- Grünbaum, Branko (2010). [Lectures on Lost Mathematics](<https://hdl.handle.net/1773/15700>).
+- John M. Lee (2011). [Introduction to Topological Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-7940-7>). Springer.
+- Bakhadyr Khoussainov, Nodira Khoussainova (2011). [Lectures on Discrete Mathematics for Computer Science](<https://doi.org/10.1142/8084>). Algebra and discrete mathematics.
+- Warner, Garth (2011). [Reconstruction Theory](<https://hdl.handle.net/1773/16351>).
+- Xiao‐Hua Zhou, Jiarui Sun, Gene A. Pennello, Nancy A. Obuchowski, Donna K. McClish (2011). [Statistical Methods in Diagnostic Medicine](<https://doi.org/10.1002/9781394220243>). Wiley series in probability and statistics.
+- Guillaume Bal, David V. Finch, Peter Kuchment, John C. Schotland, Plamen D. Stefanov, Gunther A. Uhlmann (2011). [Tomography and Inverse Transport Theory](<https://doi.org/10.1090/conm/559>). Contemporary mathematics - American Mathematical Society.
+- Warner, Garth (2012). [Categorical Homotopy Theory](<https://hdl.handle.net/1773/19589>).
+- Gerald van Belle, Kathleen F. Kerr (2012). [Design and Analysis of Experiments in the Health Sciences](<https://doi.org/10.1002/9781118279724>). Wiley eBooks.
+- Warner, Garth (2012). [Fibrations and Sheaves](<https://hdl.handle.net/1773/20977>).
+- Warner, Garth (2012). [Homotopical Topos Theory](<https://hdl.handle.net/1773/19722>).
+- Bruce A. Finlayson (2012). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/9781118309599>). Wiley eBooks.
+- Pere Ara, Brown, K., Thomas H. Lenagan, Edward S. Letzter, J. Toby Stafford, J. Zhang (2012). [New Trends in Noncommutative Algebra](<https://doi.org/10.1090/conm/562>). Contemporary mathematics - American Mathematical Society.
+- Anne Greenbaum, Timothy P. Chartier (2012). [Numerical Methods: Design, Analysis, and Computer Implementation of Algorithms](<https://amath.washington.edu/research/publications/numerical-methods-design-analysis-and-computer-implementation-algorithms>). Princeton University Press.
+- Wash. Seattle Symposium in Biostatistics: Clinical Trials 2010 Seattle, Fleming, Thomas R. (2012). [Proceedings of the Fourth Seattle Symposium in Biostatistics: Clinical Trials](<https://doi.org/10.1007/978-1-4614-5245-4>). Lecture notes in statistics.
+- Ties Hoomans, Justine Seidenfeld, Anirban Basu, David Meltzer (2012). [Systematizing the Use of Value of Information Analysis in Prioritizing Systematic Reviews](<https://pubmed.ncbi.nlm.nih.gov/23035303>). PubMed.
+- Gareth M. James, Daniela Witten, Trevor J. Hastie, Robert John Tibshirani (2013). [An Introduction to Statistical Learning](<https://doi.org/10.1007/978-1-4614-7138-7>). Springer texts in statistics.
+- John M. Lee (2013). [Axiomatic Geometry](<https://sites.math.washington.edu/~lee/Books/AG/>). American Mathematical Society.
+- Jon Wakefield (2013). [Bayesian and Frequentist Regression Methods](<https://link.springer.com/book/10.1007/978-1-4419-0925-1>). Springer series in statistics.
+- Ron Irving (2013). [Beyond the Quadratic Formula](<https://doi.org/10.5948/9781614441120>). American Mathematical Society eBooks.
+- J. Nathan Kutz (2013). [Data-Driven Modeling & Scientific Computation: Methods for Complex Systems & Big Data](<https://amath.washington.edu/research/publications/data-driven-modeling-scientific-computation-methods-complex-systems-big-data>). Oxford University Press.
+- John Byron Manchak (2013). [Global Space Time Structure](<https://doi.org/10.1093/oxfordhb/9780195392043.013.0017>). Oxford University Press eBooks.
+- Christian Houdré, David M. Mason, Jan Rosiński, Jon A. Wellner (2013). [High Dimensional Probability VI: The Banff Volume](<https://doi.org/10.1007/978-3-0348-0490-5>). Progress in probability.
+- Ursula Hamenstädt, Alan W. Reid, Rubi RodrÃ­guez, Steffen Rohde, Michael Wolf (2013). [In the Tradition of Ahlfors-Bers, VI](<https://doi.org/10.1090/conm/590>). Contemporary mathematics - American Mathematical Society.
+- John M. Lee (2013). [Introduction to Smooth Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-9982-5>). Springer.
+- M. Scott Osborne (2013). [Locally Convex Spaces](<https://doi.org/10.1007/978-3-319-02045-7>). Graduate texts in mathematics.
+- Abel Rodriguez, Peter Müller (2013). [Nonparametric Bayesian Inference](<https://projecteuclid.org/eBooks/nsf-cbms-regional-conference-series-in-probability-and-statistics/Nonparametric-Bayesian-Inference/toc/10.1214/cbms/1362163742>).
+- Janós Kollár, Sándor J. Kovács (2013). [Singularities of the Minimal Model Program](<https://doi.org/10.1017/cbo9781139547895>). Cambridge University Press eBooks.
+- Bruce A. Finlayson (2013). [The Method of Weighted Residuals and Variational Principles](<https://doi.org/10.1137/1.9781611973242>). Society for Industrial and Applied Mathematics eBooks.
+- Mark Kot (2014). [A First Course in the Calculus of Variations](<https://amath.washington.edu/research/publications/first-course-calculus-variations>). American Mathematical Society.
+- Krzysztof Burdzy (2014). [Brownian Motion and its Applications to Mathematical Analysis](<https://doi.org/10.1007/978-3-319-04394-4>). Lecture notes in mathematics.
+- Zhen-Qing Chen, Niels Jacob, Masayoshi Takeda, Toshihiro Uemura (2014). [Festschrift Masatoshi Fukushima](<https://doi.org/10.1142/9129>). Interdisciplinary mathematical sciences.
+- Elena A. Erosheva, Edoardo M. Airoldi, David Blei, Stephen E. Fienberg (2014). [Handbook of Mixed Membership Models and Their Applications](<https://www.routledge.com/Handbook-of-Mixed-Membership-Models-and-Their-Applications/Airoldi-Blei-Erosheva-Fienberg/p/book/9780367330842>).
+- Robert E. O’Malley (2014). [Historical Developments in Singular Perturbations](<https://doi.org/10.1007/978-3-319-11924-3>). Springer eBooks.
+- Jonathon D. Brown (2014). [Linear Models in Matrix Form: A Hands-On Approach for the Behavioral Sciences](<https://doi.org/10.1007/978-3-319-11734-8>). Springer eBooks.
+- Author unrecorded (2014). [Measuring and Reasoning: Numerical Inference in the Sciences](<https://www.cambridge.org/core/books/measuring-and-reasoning/775EFAD64D7B71950D303427732D6ABD>).
+- Anshu Narang-Siddarth, John Valasek (2014). [Nonlinear Time Scale Systems in Standard and Nonstandard Forms: Analysis and Control](<https://doi.org/10.1137/1.9781611973341>). Society for Industrial and Applied Mathematics eBooks.
+- George E. Mobus, Michael C. Kalton (2014). [Principles of Systems Science](<https://doi.org/10.1007/978-1-4939-1920-8>). Understanding complex systems.
+- Christopher W. Zobel, Nezih Altay, Mark P. Haselkorn (2015). [Advances in Managing Humanitarian Operations](<https://doi.org/10.1007/978-3-319-24418-1>). International series in management science/operations research/International series in operations research & management science.
+- Matthew M. Conroy, Jennifer L. Taggart (2015). [An Introduction to Mathematical Reasoning](<https://sites.math.washington.edu/~conroy/2019/m300-win2019/conroyTaggart300.pdf>). University of Washington.
+- Marina Meila, Christian Hennig, Fionn Murtagh, Roberto Rocci (2015). [Handbook of Cluster Analysis](<https://www.routledge.com/Handbook-of-Cluster-Analysis/Hennig-Meila-Murtagh-Rocci/p/book/9780367570408>).
+- Barry Mazur, William A. Stein (2015). [Prime Numbers and the Riemann Hypothesis](<https://doi.org/10.1017/cbo9781316182277>). Cambridge University Press eBooks.
+- Narendra Agrawal, Stephen A. Smith (2015). [Retail Supply Chain Management: Quantitative Models and Empirical Studies](<https://doi.org/10.1007/978-1-4899-7562-1>). International series in management science/operations research/International series in operations research & management science.
+- Andrew Clark, Basel Alomair, Linda G. Bushnell, Radha Poovendran (2015). [Submodularity in Dynamics and Control of Networked Systems](<https://doi.org/10.1007/978-3-319-26977-1>). Communications and control engineering/Communications and control engineering series.
+- Gerald B. Folland (2016). **A Course in Abstract Harmonic Analysis, Second Edition**. CRC Press.
+- J. Nathan Kutz, Steven L. Brunton, Bingni W. Brunton, Joshua Proctor (2016). [Dynamic Mode Decomposition: Data-Driven Modeling of Complex Systems](<https://amath.washington.edu/research/publications/dynamic-mode-decomposition-data-driven-modeling-complex-system>). SIAM.
+- Johannes G. Hoogeveen, Andrew Dabalen, Elvis Mushi, Alvin Etang, Youdi Schipper, Johannes von Engelhardt (2016). [Mobile Phone Panel Surveys in Developing Countries: A Practical Guide for Microdata Collection](<https://doi.org/10.1596/978-1-4648-0904-0>). World Bank, Washington, DC eBooks.
+- Asher Auel, Brendan Hassett, Anthony Várilly‐Alvarado, Bianca Viray (2017). [Brauer Groups and Obstruction Problems: Moduli Spaces and Arithmetic](<https://doi.org/10.1007/978-3-319-46852-5>). Progress in mathematics.
+- Anna R. Karlin, Yuval Peres (2017). [Game Theory, Alive](<https://doi.org/10.1090/mbk/101>). American Mathematical Society eBooks.
+- José Manuel Magallanes Reyes (2017). [Introduction to Data Science for Social and Policy Research: Collecting and Organizing Data with R and Python](<https://doi.org/10.1017/9781316338599>). Cambridge University Press eBooks.
+- John E. Schaufelberger, Len Holm (2017). [Management of Construction Projects: A Constructor’s Perspective](<https://doi.org/10.4324/9781315529097>). Routledge eBooks.
+- Hong Qian (2017). [Mathematical Kinetic Models: Applications in Biophysics and Biochemistry](<https://amath.washington.edu/research/publications/mathematical-kinetic-models-applications-biophysics-and-biochemistry>). Peking University Press.
+- Galen R. Shorack (2017). [Probability for Statisticians](<https://link.springer.com/book/10.1007/978-3-319-52207-4#about-this-book>). Springer texts in statistics.
+- James B. Ayers, Mary Ann Odegaard (2017). [Retail Supply Chain Management, Second Edition](<https://doi.org/10.1201/9781315151410>). CRC Press eBooks.
+- Dmitriy Drusvyatskiy, Henry Wolkowicz (2017). [The Many Faces of Degeneracy in Conic Optimization](<https://doi.org/10.1561/9781680833911>). now publishers, Inc. eBooks.
+- Len Holm (2018). [101 Case Studies in Construction Management](<https://doi.org/10.1201/9781351113632>). Routledge eBooks.
+- Author unrecorded (2018). [A Course in Morphometrics for Biologists: Geometry and Statistics for Studies of Organismal Form](<https://www.cambridge.org/core/books/course-in-morphometrics-for-biologists/EE106EFD78E83D4105D511AFE21854E3>).
+- Fred L. Bookstein (2018). [A Course in Morphometrics for Biologists: Geometry and Statistics for Studies of Organismal Form](<https://doi.org/10.1017/9781108120418>). Cambridge University Press eBooks.
+- Jonathon D. Brown (2018). [Advanced Statistics for the Behavioral Sciences: A Computational Approach with R](<https://doi.org/10.1007/978-3-319-93549-2>). Springer eBooks.
+- Len Holm (2018). [Cost Accounting and Financial Management for Construction Project Managers](<https://doi.org/10.1201/9781315147307>). Routledge eBooks.
+- Bryan R. Kestenbaum (2018). [Epidemiology and Biostatistics: An Introduction to Clinical Research](<https://doi.org/10.1007/978-3-319-96644-1>). Springer eBooks.
+- Bryan R. Kestenbaum (2018). [Epidemiology and Biostatistics: Practice Problem Workbook](<https://doi.org/10.1007/978-3-319-97433-0>). Springer eBooks.
+- Jon F Carlson, Srikanth B. Iyengar, Julia Pevtsova (2018). [Geometric and Topological Aspects of the Representation Theory of Finite Groups](<https://doi.org/10.1007/978-3-319-94033-5>). Springer proceedings in mathematics & statistics.
+- Ørnulf Borgan, Norman E. Breslow, Nilanjan Chatterjee, Mitchell H. Gail, Alastair Scott, C. J. Wild (2018). [Handbook of Statistical Methods for Case-Control Studies](<https://doi.org/10.1201/9781315154084>). Chapman & Hall/CRC eBooks.
+- Giovanni Ciro Migliaccio, Len Holm (2018). [Introduction to Construction Project Engineering](<https://doi.org/10.1201/9781315185811>). Routledge eBooks.
+- John M. Lee (2018). [Introduction to Riemannian Manifolds, Second Edition](<https://doi.org/10.1007/978-3-319-91755-9>). Springer.
+- Abel Rodriguez, Bruno Mendes (2018). [Probability, Decisions and Games: A Gentle Introduction using R](<https://www.wiley.com/en-ie/Probability,+Decisions+and+Games:+A+Gentle+Introduction+using+R-p-9781119302643>).
+- Doug Martin, Ricardo A. Maronna, Victor J. Yohai, Matías Salibián-Barrera (2018). [Robust Statistics: Theory and Methods (with R)](<https://www.wiley.com/en-ae/Robust+Statistics%3A+Theory+and+Methods+(with+R)%2C+2nd+Edition-p-9781119214687>).
+- Peter M. Guttorp (2018). [Stochastic Modeling of Scientific Data](<https://doi.org/10.1201/9780203738252>). Chapman & Hall/CRC eBooks.
+- William O. Criminale Jr., Thomas Luther Jackson, R. D. Joslin (2018). [Theory and Computation in Hydrodynamic Stability](<https://doi.org/10.1017/9781108566834>). Cambridge University Press eBooks.
+- Donald E. Marshall (2019). [Complex Analysis](<https://doi.org/10.1017/9781316471227>). Cambridge University Press eBooks.
+- John E. Schaufelberger, Giovanni Ciro Migliaccio (2019). [Construction Equipment Management](<https://doi.org/10.1201/9781351117463>). Routledge eBooks.
+- Len Holm, John E. Schaufelberger (2019). [Construction Superintendents: Essential Skills for the Next Generation](<https://doi.org/10.1201/9780429400575>). Routledge eBooks.
+- Susan S. Ellenberg, Thomas R. Fleming, David L. DeMets (2019). [Data Monitoring Committees in Clinical Trials: A Practical Perspective](<https://doi.org/10.1002/9781119512684>). Wiley eBooks.
+- Steven L. Brunton, Jose Nathan Kutz (2019). [Data-driven science and engineering : machine learning, dynamical systems, and control](<https://bvbr.bib-bvb.de:443/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=033598744&sequence=000001&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA>). Cambridge University Press eBooks.
+- Adrian E Raftery, Charles Bouveyron, Gilles Celeux, T. Brendan Murphy (2019). [Model-Based Clustering and Classification for Data Science With Applications in R](<https://www.cambridge.org/core/books/modelbased-clustering-and-classification-for-data-science/E92503A3984DC4F1F2006382D0E3A2D7>). Cambridge University Press eBooks.
+- Abdelmonem A. Afifi, Susanne J. May, Robin A. Donatello, Virginia A. Clark (2019). [Practical Multivariate Analysis](<https://doi.org/10.1201/9781315203737>). Chapman & Hall/CRC eBooks.
+- Tonya Gau Bartell, Corey Drake, Amy Roth McDuffie, Julia Aguirre, Erin E. Turner, Mary Q. Foote (2019). [Transforming Mathematics Teacher Education: An Equity-Based Approach](<https://doi.org/10.1007/978-3-030-21017-5>). Springer eBooks.
+
+## 2020s
+
+- Chirag Suresh Shah (2020). [A Hands-On Introduction to Data Science](<https://doi.org/10.1017/9781108560412>). Cambridge University Press eBooks.
+- Ron Irving (2020). [Beyond the Quadratic Formula](<https://doi.org/10.1090/clrm/062>). American Mathematical Society eBooks.
+- Giovanni Ciro Migliaccio, Pramen Prasad Shrestha (2020). [Building a Body of Knowledge in Construction Project Delivery, Procurement and Contracting](<https://doi.org/10.1142/11952>). WORLD SCIENTIFIC eBooks.
+- Anup Rao, Amir Yehudayoff (2020). [Communication Complexity: and Applications](<https://doi.org/10.1017/9781108671644>). Cambridge University Press eBooks.
+- Carlos E. Kenig, Lin, Fang Hua, Svitlana Mayboroda, Tatiana Toro (2020). [Harmonic Analysis and Applications](<https://doi.org/10.1090/pcms/027>). IAS/Park City mathematics series.
+- Rachel Heath, Mansuri Ghazala, Bob Rijkers, William Seitz, Dhiraj Sharma (2020). [Measuring Employment: Experimental Evidence from Urban Ghana](<https://doi.org/10.1596/40858>).
+- Narayanarao Samba Kumar, Kota Ullas Karanth, James David Nichols, Srinivas Vaidyanathan, Beth Gardner, Jagdish Krishnaswamy (2020). [Spatial Dynamics and Ecology of Large Ungulate Populations in Tropical Forests of India](<https://doi.org/10.1007/978-981-15-6934-0>). Springer eBooks.
+- Donald B Percival, Andrew T. Walden (2020). [Spectral Analysis for Univariate Time Series](<https://www.cambridge.org/us/universitypress/subjects/statistics-probability/statistics-physical-sciences-and-engineering/spectral-analysis-univariate-time-series>). Cambridge University Press eBooks.
+- Ruth Etzioni, Micha Mandel, Roman Gulati (2020). [Statistics for Health Data Science: An Organic Approach](<https://doi.org/10.1007/978-3-030-59889-1>). Springer texts in statistics.
+- Pablo A. Parrilo, Rekha R. Thomas (2020). [Sum of Squares: Theory and Applications](<https://doi.org/10.1090/psapm/077>). Proceedings of symposia in applied mathematics.
+- Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani (2021). [An Introduction to Statistical Learning with Applications in R](<https://link.springer.com/book/10.1007/978-1-0716-1418-1>). Springer texts in statistics.
+- Tim Leung (2021). [Employee Stock Options, Exercise Timing, Hedging, and Valuation](<https://amath.washington.edu/research/publications/employee-stock-options-exercise-timing-hedging-and-valuation>). World Scientific.
+- Timothy E. Essington (2021). [Introduction to Quantitative Ecology: Mathematical and Statistical Modelling for Beginners](<https://doi.org/10.1093/oso/9780192843470.001.0001>).
+- José Manuel Magallanes Reyes (2022). [Data Visualization for Social and Policy Research: A Step-by-Step Approach Using R and Python](<https://doi.org/10.1017/9781108625425>). Cambridge University Press eBooks.
+- Steven L. Brunton, J. Nathan Kutz (2022). [Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control](<https://doi.org/10.1017/9781009089517>). Cambridge University Press eBooks.
+- Zhen-Qing Chen, Masayoshi Takeda, Toshihiro Uemura (2022). [Dirichlet Forms and Related Topics: In Honor of Masatoshi Fukushima’s Beiju, IWDFRT 2022, Osaka, Japan, August 22–26](<https://doi.org/10.1007/978-981-19-4672-1>). Springer proceedings in mathematics & statistics.
+- Zhen-Qing Chen, Masatoshi Fukushima, Takuya Murayama (2022). [Stochastic Komatu–Loewner Evolutions](<https://doi.org/10.1142/13038>). WORLD SCIENTIFIC eBooks.
+- Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani, Jonathan Taylor (2023). [An Introduction to Statistical Learning with Applications in Python](<https://link.springer.com/book/10.1007/978-3-031-38747-0>). Springer texts in statistics.
+- J. L. Nazareth (2023). [Concise Guide to Numerical Algorithmics: The Foundations and Spirit of Scientific Computing](<https://doi.org/10.1007/978-3-031-21762-3>). SpringerBriefs in computer science.
+- Gabriel P. Paternain, Mikko Salo, Gunther A. Uhlmann (2023). [Geometric Inverse Problems: With Emphasis on Two Dimensions](<https://doi.org/10.1017/9781009039901>). Cambridge University Press eBooks.
+- Armeen Taeb, Daniel Sanz-Alonso, Andrew Stuart (2023). [Inverse Problems and Data Assimilation](<https://www.cambridge.org/core/books/inverse-problems-and-data-assimilation/CD12492AFB6C17FA0440813C8FD445A3>). Cambridge University Press eBooks.
+- Zhen-Qing Chen, Takashi Kumagai, Laurent Saloff‐Coste, Jian Wang, Tianyi Zheng (2023). [Limit Theorems for Some Long Range Random Walks on Torsion Free Nilpotent Groups](<https://doi.org/10.1007/978-3-031-43332-0>). SpringerBriefs in mathematics.
+- Michael Hinze, Jose Nathan Kutz, Olga Mula, Karsten Urban (2023). [Model Order Reduction and Applications: Cetraro, Italy 2021](<https://doi.org/10.1007/978-3-031-29563-8>). Lecture notes in mathematics.
+- Adrian E Raftery, Luca Scrucca, Chris Fraley, T. Brendan Murphy (2023). [Model-Based Clustering, Classification, and Density Estimation Using mclust in R](<https://www.routledge.com/Model-Based-Clustering-Classification-and-Density-Estimation-Using-mclust/Scrucca-Fraley-Murphy-Adrian-E/p/book/9781032234953>).
+- Archis Ghate (2023). [Optimal Fractionation in Radiotherapy](<https://doi.org/10.1017/9781009341110>). Cambridge University Press eBooks.
+- Jon A Wellner, Aad W. van der Vaart (2023). [Weak Convergence and Empirical Processes With Applications to Statistics](<https://link.springer.com/book/10.1007/978-3-031-29040-4>). Springer series in statistics.
+- Gerald B. Folland (2024). [Advanced Calculus, Second Edition](<https://sites.math.washington.edu/~folland/AdvCalc24.pdf>). University of Washington author-hosted edition.
+- John M. Lee (2024). [Introduction to Complex Manifolds](<https://sites.math.washington.edu/~lee/Books/ICM/>). Springer.
+- John E. Schaufelberger, Len Holm (2024). [Management of Construction Projects: A Constructor's Perspective](<https://doi.org/10.1201/9781003394570>). Routledge eBooks.
+- Tim Leung, Theodore Zhao (2024). [Multiscale Financial Data Analytics and Machine Learning](<https://doi.org/10.1142/13923>). WORLD SCIENTIFIC eBooks.
+- Brown, K., Timothy J. Hodges, Vancliff, M., Zhang, J. (2024). [Recent Advances in Noncommutative Algebra and Geometry](<https://doi.org/10.1090/conm/801>). Contemporary mathematics - American Mathematical Society.
+- Jayadev S. Athreya, Howard Masur (2024). [Translation Surfaces](<https://doi.org/10.1090/gsm/242>). Graduate studies in mathematics.
+- Yong-Woo Kim (2025). [Fundamentals of Construction Project Delivery Systems](<https://doi.org/10.1201/9781003628842>). Routledge eBooks.
+- Miguel Alfonso Mendez, Alessandro Parente (2025). [Machine Learning for Fluid Dynamics](<http://hdl.handle.net/2013/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/417519>). Dépôt institutionnel de l'Université libre de Bruxelles (Université Libre de Bruxelles).
+- Alexei V. Chvetsov (2025). [Optimization Problems in Radiotherapy for Hypoxic Tumors](<https://doi.org/10.1007/978-981-96-7001-7>). Biological and medical physics, biomedical engineering.
+- Nelson Niu, David I. Spivak (2025). [Polynomial Functors: A Mathematical Theory of Interaction](<https://doi.org/10.1017/9781009576734>). Cambridge University Press eBooks.
+- Tim Leung (2025). [Stochastic Control Approach to Futures Trading](<https://amath.washington.edu/research/publications/stochastic-control-approach-futures-trading>). World Scientific.
+- Gerald B. Folland (2025). [The Heisenberg Group](<https://doi.org/10.1090/coll/068>). Colloquium Publications - American Mathematical Society/Colloquium Publications.
+- Gerald B. Folland (2025). **The Heisenberg Group: A Survey**. American Mathematical Society.
+- Percy A. Deift, Guillaume Dubach, Carlos Tomei, Thomas Trogdon (2025). [The Toda Lattice and Universality for the Computation of the Eigenvalues of a Random Matrix](<https://doi.org/10.1017/9781009664332>). Cambridge University Press eBooks.
+- Stefan Steinerberger (2025). [The Unreasonable Elegance of Mathematics](<https://doi.org/10.1007/978-3-032-03815-9>). Springer undergraduate mathematics series.
+- Chirag Shah (2026). [A Hands-On Introduction to Data Science with Python](<https://doi.org/10.1017/9781009588911>). Cambridge University Press eBooks.
+- Chirag Shah (2026). [A Hands-On Introduction to Data Science with R](<https://doi.org/10.1017/9781009589024>). Cambridge University Press eBooks.
+- Jose Nathan Kutz (2026). [Data-Driven Modeling & Scientific Computation: Methods for Complex Systems & Big Data](<https://doi.org/10.1093/oso/9780198929093.001.0001>).
+- Patricia A. Areán, Michael D. Pullmann (2026). [High-Quality Psychosocial Interventions Research: From Conception to Piloting to Population Based Trials](<https://doi.org/10.1093/oso/9780197681923.001.0001>).
+- Steven L. Brunton (2026). [Optimization: A Bootcamp for Machine Learning, Inverse Problems, and Control](<https://doi.org/10.1017/9781009755856>). Cambridge University Press eBooks.
+- Tiernan Kennedy, Thomas A. Mayer, Friedrich Christian Simmel, Chris Thachuk (2026). [Systematic incorporation of non-natural base pairs for increased toehold-mediated strand displacement kinetics in random DNA pools — NAR 2026 submission](<https://doi.org/10.5281/zenodo.20469406>). Zenodo (CERN European Organization for Nuclear Research).
+- Daniel Seung Kim (2026). [US vs. Global Site Enrollment and Participation-to-Prevalence Ratios in Practice-Informing Cardiovascular-Kidney-Metabolic Guideline Trials - DATA AND CODE](<https://doi.org/10.5281/zenodo.22756556>). Zenodo (CERN European Organization for Nuclear Research).
+
+## Undated
+
+- Garth Warner (undated). [Abelian Theory](<https://sites.math.washington.edu/~warner/Abelian_Theory.pdf>). University of Washington.
+- Garth Warner (undated). [Bosonic Quantum Field Theory](<https://sites.math.washington.edu/~warner/BQFT_Warner.pdf>). University of Washington.
+- Garth Warner (undated). [C*-Algebras](<https://sites.math.washington.edu/~warner/C-star.pdf>). University of Washington.
+- Garth Warner (undated). [Categorical Homotopy Theory](<https://sites.math.washington.edu/~warner/CHT_Warner.pdf>). University of Washington.
+- Garth Warner (undated). [Curves and Length](<https://sites.math.washington.edu/~warner/curves_and_length.pdf>). University of Washington.
+- Garth Warner (undated). **Fibrations and Sheaves**. University of Washington.
+- Garth Warner (undated). [Functions of a Single Variable](<https://sites.math.washington.edu/~warner/functions_of_a_single_variable.pdf>). University of Washington.
+- Garth Warner (undated). [Functions of Several Variables](<https://sites.math.washington.edu/~warner/functions_of_several_variables.pdf>). University of Washington.
+- Garth Warner (undated). [Homotopical Topos Theory](<https://sites.math.washington.edu/~warner/HTT_Warner.pdf>). University of Washington.
+- Garth Warner (undated). [Lagrangian Mechanics](<https://sites.math.washington.edu/~warner/LM_Warner.pdf>). University of Washington.
+- Garth Warner (undated). [Local and Global Analysis](<https://sites.math.washington.edu/~warner/Local_and_Global_Analysis.pdf>). University of Washington.
+- Garth Warner (undated). [Mathematical Aspects of General Relativity](<https://sites.math.washington.edu/~warner/MAGR_Warner.pdf>). University of Washington.
+- Garth Warner (undated). [Periods and Real Numbers](<https://sites.math.washington.edu/~warner/periods_and_real_numbers.pdf>). University of Washington.
+- Garth Warner (undated). [Positivity](<https://sites.math.washington.edu/~warner/Positivity_Warner.pdf>). University of Washington.
+- Garth Warner (undated). [Quantum Field Theory Seminar](<https://sites.math.washington.edu/~warner/QFTSeminar_Warner.pdf>). University of Washington.
+- Garth Warner (undated). [Quantum Gauge Theory Seminar](<https://sites.math.washington.edu/~warner/QGTSeminar_Warner.pdf>). University of Washington.
+- Garth Warner (undated). [Reconstruction Theory](<https://sites.math.washington.edu/~warner/ReconTh_Warner.pdf>). University of Washington.
+- Garth Warner (undated). [Sets and Classes: Operational Theory](<https://sites.math.washington.edu/~warner/Sets_and_Classes.pdf>). University of Washington.
+- Garth Warner (undated). [Surfaces and Area](<https://sites.math.washington.edu/~warner/a101_surfaces_and_area.pdf>). University of Washington.
+- Garth Warner (undated). [The Exponential World](<https://sites.math.washington.edu/~warner/the_exponential_world.pdf>). University of Washington.
+- Garth Warner (undated). [Topics in Topology and Homotopy Theory](<https://sites.math.washington.edu/~warner/TTHT_Warner.pdf>). University of Washington.
+- Garth Warner (undated). [Zeros](<https://sites.math.washington.edu/~warner/Warner_Zeros.pdf>). University of Washington.

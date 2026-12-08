@@ -1,6 +1,6 @@
 # UW Commons
 
-UW Commons is the [UW Math AI Lab](https://ai.math.uw.edu/)'s Lean 4 library for formalizing the mathematics developed at the University of Washington. Its scope spans research papers, books, lecture notes, and earlier UW formalization projects. The repository starts with the library and its build infrastructure.
+UW Commons is the [UW Math AI Lab](https://ai.math.uw.edu/)'s Lean 4 library for formalizing the mathematics developed at the University of Washington. Its scope spans research papers, books, lecture notes, and earlier UW formalization projects. The [UW mathematics bibliography](bibliography/) records the publications and other mathematical works in scope.
 
 ## Build
 
