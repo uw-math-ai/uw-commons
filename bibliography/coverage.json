@@ -5,7 +5,7 @@
     "1920s.jsonl": 117,
     "1930s.jsonl": 55,
     "1940s.jsonl": 49,
-    "1950s.jsonl": 275,
+    "1950s.jsonl": 282,
     "1960s.jsonl": 769,
     "1970s.jsonl": 1288,
     "1980s.jsonl": 2086,
@@ -18,7 +18,7 @@
   "link_coverage": {
     "citation_only": 6,
     "venue_only": 722,
-    "work_url": 33999
+    "work_url": 34006
   },
   "partial_sources": [
     "department-applied-mathematics",
@@ -28,7 +28,7 @@
     "department-mathematics",
     "department-statistics"
   ],
-  "records": 34727,
+  "records": 34734,
   "records_by_evidence": {
     "abstract-and-published-byline": 141,
     "abstract-byline-and-affiliations": 3,
@@ -278,13 +278,15 @@
     "proceedings-paper-identifies-original-invited-lecture": 1,
     "proceedings-publication": 79,
     "proceedings-record": 1,
+    "program-affiliated-speaker-and-session": 2,
     "program-byline-and-affiliation": 6,
     "program-byline-and-affiliations": 6,
     "program-link-correction": 1,
     "program-listing": 47,
+    "program-title-and-affiliated-speaker": 5,
     "program-title-and-byline": 14,
     "project-advisor-credit": 1,
-    "publication-affiliation": 1,
+    "publication-affiliation": 2,
     "publication-affiliations": 12,
     "publication-and-pagination": 1,
     "publication-byline-and-pagination": 1,
@@ -443,6 +445,7 @@
     "ams-jmm-program": 141,
     "ams-journal": 1,
     "ams-notices": 2,
+    "ams-notices-printed-program": 7,
     "ams-published-citation": 1,
     "annals-of-mathematics": 2,
     "applied-dissertations": 209,
@@ -472,6 +475,7 @@
     "berkeley-logic-library": 1,
     "berkeley-symposium": 1,
     "bernoulli-society": 1,
+    "biometrika-publisher": 1,
     "biorxiv": 1,
     "bordeaux-fischer": 1,
     "british-national-bibliography": 1,
@@ -843,7 +847,7 @@
     "commentary": 1,
     "conference-abstract": 1112,
     "conference-paper": 2282,
-    "conference-presentation": 52,
+    "conference-presentation": 59,
     "data-paper": 3,
     "dissertation": 256,
     "doctoral-dissertation": 1248,
