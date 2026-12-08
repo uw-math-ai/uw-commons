@@ -3,7 +3,7 @@
     "1900s.jsonl": 11,
     "1910s.jsonl": 46,
     "1920s.jsonl": 115,
-    "1930s.jsonl": 47,
+    "1930s.jsonl": 54,
     "1940s.jsonl": 48,
     "1950s.jsonl": 275,
     "1960s.jsonl": 769,
@@ -17,7 +17,7 @@
   },
   "link_coverage": {
     "citation_only": 6,
-    "venue_only": 625,
+    "venue_only": 632,
     "work_url": 31800
   },
   "partial_sources": [
@@ -28,7 +28,7 @@
     "department-mathematics",
     "department-statistics"
   ],
-  "records": 32431,
+  "records": 32438,
   "records_by_evidence": {
     "appointment-window": 355,
     "archival-reprint-inventory": 55,
@@ -46,7 +46,7 @@
     "contributor-affiliation": 1,
     "degree-confirmation": 1,
     "degree-record": 44,
-    "degree-roster": 707,
+    "degree-roster": 714,
     "department-graduate-publications": 64,
     "department-submission-citation": 3,
     "dissertation-bibliography": 2,
@@ -259,7 +259,7 @@
     "university-of-graz": 1,
     "university-of-jyvaskyla-library": 1,
     "university-of-naples-library": 1,
-    "us-office-of-education": 6,
+    "us-office-of-education": 13,
     "uw-bothell-faculty-cv": 32,
     "uw-bothell-library-bibliography": 6,
     "uw-bothell-reu": 16,
@@ -300,7 +300,7 @@
     "erratum": 132,
     "lecture-notes": 26,
     "letter": 175,
-    "masters-thesis": 298,
+    "masters-thesis": 305,
     "other": 102,
     "preprint": 1800,
     "reference-entry": 186,
