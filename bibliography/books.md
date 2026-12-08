@@ -400,6 +400,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Fang Han (2024). [An Introduction to Permutation Processes (version 0.5)](<https://arxiv.org/abs/2407.09664>). arXiv.
 - Maria del Rosario Zavala, Julia Maria Aguirre (2024). [Cultivating Mathematical Hearts: Culturally Responsive Mathematics Teaching in Elementary Classrooms](<https://www.corwin.com/books/mathematical-heart-277718>). Corwin.
 - John M. Lee (2024). [Introduction to Complex Manifolds](<https://sites.math.washington.edu/~lee/Books/ICM/>). Springer.
+- Daniel Hanson (2024). [Learning Modern C++ for Finance: Foundations for Quantitative Programming](<https://www.oreilly.com/library/view/learning-modern-c/9781098100797/>). O’Reilly Media.
 - John E. Schaufelberger, Len Holm (2024). [Management of Construction Projects: A Constructor's Perspective](<https://doi.org/10.1201/9781003394570>). Routledge eBooks.
 - Eric Todd Quinto, Plamen D. Stefanov, Gunther Uhlmann, editors (2024). [Microlocal Analysis and Inverse Problems in Tomography and Geometry](<https://doi.org/10.1515/9783111337487>). De Gruyter.
 - Tim Leung, Theodore Zhao (2024). [Multiscale Financial Data Analytics and Machine Learning](<https://doi.org/10.1142/13923>). WORLD SCIENTIFIC eBooks.
@@ -407,8 +408,11 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Tim Leung, Yang Zhou (2024). [Stochastic Control Approach to Futures Trading](<https://doi.org/10.1142/13579>). Modern Trends in Financial Engineering.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2024). [The Impact of Identity in K–12 Mathematics: Rethinking Equity-Based Practices](<https://eric.ed.gov/?id=ED651280>). National Council of Teachers of Mathematics.
 - Jayadev S. Athreya, Howard Masur (2024). [Translation Surfaces](<https://doi.org/10.1090/gsm/242>). Graduate studies in mathematics.
+- Daniel Hanson (2025). [Apprendre le C++ moderne pour la finance](<https://www.oreilly.com/library/view/apprendre-le-c/9798341630925/>). O’Reilly Media.
+- Daniel Hanson (2025). [Aprender C++ moderno para finanzas](<https://www.oreilly.com/library/view/aprender-c-moderno/9798341629745/>). O’Reilly Media.
 - Yong-Woo Kim (2025). [Fundamentals of Construction Project Delivery Systems](<https://doi.org/10.1201/9781003628842>). Routledge eBooks.
 - Miguel Alfonso Mendez, Alessandro Parente (2025). [Machine Learning for Fluid Dynamics](<http://hdl.handle.net/2013/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/417519>). Dépôt institutionnel de l'Université libre de Bruxelles (Université Libre de Bruxelles).
+- Daniel Hanson (2025). [Modernes C++ für die Finanzwelt lernen](<https://www.oreilly.com/library/view/modernes-c-fur/9798341628304/>). O’Reilly Media.
 - Alexei V. Chvetsov (2025). [Optimization Problems in Radiotherapy for Hypoxic Tumors](<https://doi.org/10.1007/978-981-96-7001-7>). Biological and medical physics, biomedical engineering.
 - Nelson Niu, David I. Spivak (2025). [Polynomial Functors: A Mathematical Theory of Interaction](<https://doi.org/10.1017/9781009576734>). Cambridge University Press eBooks.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2025). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2025.pdf>). University of Washington.
@@ -417,6 +421,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland (2025). [The Heisenberg Group: A Survey](<https://doi.org/10.1090/coll/068>). American Mathematical Society.
 - Percy A. Deift, Guillaume Dubach, Carlos Tomei, Thomas Trogdon (2025). [The Toda Lattice and Universality for the Computation of the Eigenvalues of a Random Matrix](<https://doi.org/10.1017/9781009664332>). Cambridge University Press eBooks.
 - Stefan Steinerberger (2025). [The Unreasonable Elegance of Mathematics](<https://doi.org/10.1007/978-3-032-03815-9>). Springer undergraduate mathematics series.
+- Daniel Hanson (2025). [金融のためのモダンC++を学ぶ](<https://www.oreilly.com/library/view/jin-rong-notamenomodanc-woxue-bu/9798341633612/>). O’Reilly Media.
 - Chirag Shah (2026). [A Hands-On Introduction to Data Science with Python](<https://doi.org/10.1017/9781009588911>). Cambridge University Press eBooks.
 - Chirag Shah (2026). [A Hands-On Introduction to Data Science with R](<https://doi.org/10.1017/9781009589024>). Cambridge University Press eBooks.
 - Jonathan D. Bakker (2026). [Applied Multivariate Statistics in R](<https://uw.pressbooks.pub/appliedmultivariatestatistics/>). University of Washington.
