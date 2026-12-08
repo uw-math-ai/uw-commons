@@ -10,15 +10,15 @@
     "1970s.jsonl": 1287,
     "1980s.jsonl": 2079,
     "1990s.jsonl": 3809,
-    "2000s.jsonl": 6783,
-    "2010s.jsonl": 9212,
+    "2000s.jsonl": 6852,
+    "2010s.jsonl": 9258,
     "2020s.jsonl": 8417,
     "undated.jsonl": 183
   },
   "link_coverage": {
     "citation_only": 6,
     "venue_only": 633,
-    "work_url": 32449
+    "work_url": 32564
   },
   "partial_sources": [
     "department-applied-mathematics",
@@ -28,7 +28,7 @@
     "department-mathematics",
     "department-statistics"
   ],
-  "records": 33088,
+  "records": 33203,
   "records_by_evidence": {
     "appointment-window": 355,
     "archival-reprint-inventory": 55,
@@ -96,7 +96,7 @@
     "publisher-table-of-contents": 1,
     "registered-work-identifier": 16,
     "related-dissertation-publication": 1,
-    "report-title-page": 85,
+    "report-title-page": 225,
     "reported-award-publication": 326,
     "repository-citation": 22,
     "repository-subject": 1147,
@@ -107,7 +107,7 @@
     "uw-course-materials": 4,
     "uw-faculty-coauthorship": 1,
     "uw-report-citation": 1,
-    "uw-report-series": 755,
+    "uw-report-series": 870,
     "uw-research-program": 352,
     "verified-bibliographic-source": 103,
     "work-archive": 1,
@@ -274,6 +274,7 @@
     "uw-bothell-reu": 16,
     "uw-course-text": 20,
     "uw-cse-technical-reports": 27,
+    "uw-csss-working-papers": 151,
     "uw-general-catalog": 70,
     "uw-general-catalog-faculty-publications": 4,
     "uw-math-reu": 1,
@@ -316,7 +317,7 @@
     "other": 102,
     "preprint": 1800,
     "reference-entry": 186,
-    "report": 1137,
+    "report": 1252,
     "review": 552,
     "software-paper": 16,
     "thesis": 61,
