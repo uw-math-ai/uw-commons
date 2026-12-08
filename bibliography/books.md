@@ -58,20 +58,19 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 ## 1980s
 
-- Neal Koblitz (1980). **p-adic Analysis: A Short Course on Recent Work**. Cambridge University Press.
+- Neal Koblitz (1980). [p-adic Analysis: A Short Course on Recent Work](<https://doi.org/10.1017/CBO9780511526107>). Cambridge University Press.
 - Elizabeth Thompson, Christopher Cannings (1981). [Genealogical Genetic Structure](<https://www.cambridge.org/us/universitypress/subjects/mathematics/mathematical-biology/genealogical-genetic-structure?format=PB&isbn=9780521283632>).
 - J. Kevorkian, Julian D. Cole (1981). [Perturbation Methods in Applied Mathematics](<https://doi.org/10.1007/978-1-4757-4213-8>). Applied mathematical sciences.
 - Sibe Mardešić, Jack Segal (1981). [Shape Theory and Geometric Topology](<https://doi.org/10.1007/bfb0089702>). Lecture notes in mathematics.
 - H. S. M. Coxeter, Chandler Davis, Branko Grünbaum, F. A. Sherk (1981). [The Geometric Vein](<https://doi.org/10.1007/978-1-4612-5648-9>). Springer eBooks.
 - Gerald B. Folland, Elias M. Stein (1982). [Hardy Spaces on Homogeneous Groups](<https://press.princeton.edu/books/ebook/9780691222455/hardy-spaces-on-homogeneous-groups-pdf>). Princeton University Press.
-- Neal Koblitz (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the conference sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Progress in mathematics.
+- Neal Koblitz (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the Conference Sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Birkhäuser.
 - Cliff Lunneborg, Robert D. Abbott (1983). [Elementary Multivariate Analysis for the Behavioral Sciences: Applications of Basic Structure](<https://stat.uw.edu/node/10208>).
 - Gerald B. Folland (1983). [Lectures on Partial Differential Equations](<https://doi.org/10.1007/978-3-662-00729-7>). Tata Institute of Fundamental Research.
 - Bruce R. Kowalski (1984). [Chemometrics](<https://doi.org/10.1007/978-94-017-1026-8>). Springer eBooks.
 - Neal Koblitz (1984). [Introduction to Elliptic Curves and Modular Forms](<https://doi.org/10.1007/978-1-4684-0255-1>). Springer.
 - Palle E. T. Jørgensen, Robert T. Moore (1984). [Operator Commutation Relations](<https://doi.org/10.1007/978-94-009-6328-3>). Springer eBooks.
-- Neal Koblitz (1984). [p-adic Numbers, p-adic Analysis, and Zeta-Functions](<https://doi.org/10.1007/978-1-4612-1112-9>). Graduate texts in mathematics.
-- Neal Koblitz (1984). **p-adic Numbers, p-adic Analysis, and Zeta-Functions, Second Edition**. Springer.
+- Neal Koblitz (1984). [p-adic Numbers, p-adic Analysis, and Zeta-Functions, Second Edition](<https://doi.org/10.1007/978-1-4612-1112-9>). Springer.
 - Edward D. Lazowska, John Zahorjan, G. Scott Graham, Kenneth C. Sevcik (1984). [Quantitative system performance: computer system analysis using queueing network models](<https://www.cmg.org/?s2member_file_download=/proceedings/1984/84INT118.pdf>). Prentice-Hall, Inc eBooks.
 - Gerald B. Folland (1984). [Real Analysis: Modern Techniques and Their Applications](<https://books.google.com/books/about/Real_Analysis.html?id=AnIPAQAAMAAJ>). John Wiley & Sons.
 - Jürgen Franke, Wolfgang Karl Härdle, Doug Martin, Sonderforschungsbereich-Stochastische Mathematische Modelle. (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
@@ -106,20 +105,19 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Paul G. Goerss, John F. Jardine (1993). [Algebraic K-Theory and Algebraic Topology](<https://doi.org/10.1007/978-94-017-0695-7>). Springer eBooks.
 - Richard A. Brualdi, Shmuel Friedland, Victor L. Klee (1993). [Combinatorial and Graph-Theoretical Problems in Linear Algebra](<https://doi.org/10.1007/978-1-4613-8354-3>). The IMA volumes in mathematics and its applications.
 - R. R. Phelps (1993). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-540-46077-0>). Lecture notes in mathematics.
-- Neal Koblitz (1993). [Introduction to Elliptic Curves and Modular Forms](<https://doi.org/10.1007/978-1-4612-0909-6>). Graduate texts in mathematics.
-- Neal Koblitz (1993). **Introduction to Elliptic Curves and Modular Forms, Second Edition**. Springer.
+- Neal Koblitz (1993). [Introduction to Elliptic Curves and Modular Forms, Second Edition](<https://doi.org/10.1007/978-1-4612-0909-6>). Springer.
 - J. D. Murray (1993). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08542-4>). Springer eBooks.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992](<https://doi.org/10.1007/978-1-4612-0339-1>). Birkhäuser Boston eBooks.
 - Donald B Percival, Andrew T. Walden (1993). [Spectral Analysis for Physical Applications](<https://www.cambridge.org/core/books/spectral-analysis-for-physical-applications/A9195239A8965A2C53D43EB2D1B80A33>). Cambridge University Press eBooks.
 - Paul D. Sampson, Ann P. Streissguth, Helen M. Barr (1993). [The enduring effects of prenatal alcohol exposure on child development: Birth through seven years, a partial least squares solution.](<https://stat.uw.edu/node/10248>).
-- Neal Koblitz (1994). [A Course in Number Theory and Cryptography](<https://doi.org/10.1007/978-1-4419-8592-7>). Graduate texts in mathematics.
-- Neal Koblitz (1994). **A Course in Number Theory and Cryptography, Second Edition**. Springer.
+- Neal Koblitz (1994). [A Course in Number Theory and Cryptography, Second Edition](<https://doi.org/10.1007/978-1-4419-8592-7>). Springer.
 - James B. Bassingthwaighte, Larry S. Liebovitch, Bruce J. West (1994). [Fractal Physiology](<https://doi.org/10.1093/oso/9780195080131.001.0001>).
 - Mark S. Handcock, Samprit Chatterjee, Jeffrey S. Simonoff (1995). [A Casebook for a First Course in Statistics and Data Analysis](<https://pages.stern.nyu.edu/~jsimonof/Casebook/Welcome.html>).
 - Gerald B. Folland (1995). [A Course in Abstract Harmonic Analysis](<https://www.finna.fi/Record/oy.997906793906252?lng=en-gb>). CRC Press.
 - Douglas A. Lind, Brian H. Marcus (1995). [An Introduction to Symbolic Dynamics and Coding](<https://doi.org/10.1017/9781108899727>). Cambridge University Press eBooks.
 - Gerald B. Folland (1995). [Introduction to Partial Differential Equations, Second Edition](<https://doi.org/10.1515/9780691213033>). Princeton University Press.
 - Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://www.routledge.com/Stochastic-Modeling-of-Scientific-Data/Guttorp/p/book/9780367449001>). Springer eBooks.
+- Neal Koblitz (1996). [Advances in Cryptology – CRYPTO ’96](<https://doi.org/10.1007/3-540-68697-5>). Springer.
 - Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
 - J. Kevorkian, Julian D. Cole (1996). [Multiple Scale and Singular Perturbation Methods](<https://doi.org/10.1007/978-1-4612-3968-0>). Applied mathematical sciences.
 - Christopher V. Jones (1996). [Visualization and Optimization](<https://doi.org/10.1007/978-1-4615-4121-9>). Operations research, computer science. Interface series.
@@ -156,7 +154,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Galen R. Shorack (2000). [Probability for Statisticians](<https://doi.org/10.1007/b98901>). Springer eBooks.
 - Jon Wakefield, Paul Elliott, Nicola Best, David Briggs (2000). [Spatial Epidemiology: Methods and Applications](<https://academic.oup.com/book/8189>).
 - Elizabeth Thompson (2000). [Statistical Inference from Genetic Data on Pedigrees](<https://services.projecteuclid.org/9780940600492>).
-- Neal Koblitz (2000). [Towards a Quarter-Century of Public Key Cryptography: A Special Issue of DESIGNS, CODES AND CRYPTOGRAPHY An International Journal. Volume 19, No. 2/3 (2000)](<https://doi.org/10.1007/978-1-4757-6856-5>). Springer eBooks.
+- Neal Koblitz (2000). [Towards a Quarter-Century of Public Key Cryptography](<https://doi.org/10.1007/978-1-4757-6856-5>). Springer.
 - Donald B Percival, Andrew T. Walden (2000). [Wavelet Methods for Time Series Analysis](<https://www.cambridge.org/core/books/wavelet-methods-for-time-series-analysis/A2018601E6907DE4953EEF7A5D0359E5>). Cambridge University Press eBooks.
 - Martina Morris, Annette Bernhardt, Mark S. Handcock, Marc A. Scott (2001). [Divergent Paths Economic Mobility in the New American Labor Market](<https://www.russellsage.org/publications/divergent-paths>).
 - Mark Kot (2001). [Elements of Mathematical Ecology](<https://amath.washington.edu/research/publications/elements-mathematical-ecology>). Cambridge University Press.
@@ -206,6 +204,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
 - Edgar Lee Stout (2007). [Polynomial Convexity](<https://doi.org/10.1007/978-0-8176-4538-0>). Birkhäuser Boston eBooks.
 - David H. Collingwood, K. David Prince (2007). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2007-8.pdf>). University of Washington.
+- Neal Koblitz (2007). [Random Curves: Journeys of a Mathematician](<https://doi.org/10.1007/978-3-540-74078-0>). Springer.
 - Ka-Kit Tung (2007). [Topics in Mathematical Modeling](<https://amath.washington.edu/research/publications/topics-mathematical-modeling>). Princeton University Press.
 - Brian C. Fabien (2008). [Analytical System Dynamics: Modeling and Simulation](<https://doi.org/10.1007/978-0-387-85605-6>). Springer eBooks.
 - Warner, Garth (2008). [Bosonic Quantum Field Theory](<https://hdl.handle.net/1773/3710>).
@@ -215,7 +214,6 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince (2008). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2008-9.pdf>). University of Washington.
 - Fotis Lazarinis, Efthimis N. Efthimiadis, Jesús Vilares, John Irving Tait (2008). [Proceedings of the 2nd ACM workshop on Improving non english web searching](<https://doi.org/10.1145/1460027>).
 - Gerald B. Folland (2008). [Quantum Field Theory: A Tourist Guide for Mathematicians](<https://doi.org/10.1090/surv/149>). American Mathematical Society.
-- Neal Koblitz (2008). [Random Curves](<https://doi.org/10.1007/978-3-540-74078-0>). Springer eBooks.
 - Peter D. Hoff (2009). [A First Course in Bayesian Statistical Methods](<https://link.springer.com/book/10.1007/978-0-387-92407-6>). Springer texts in statistics.
 - Gerald B. Folland (2009). [A Guide to Advanced Real Analysis](<https://doi.org/10.5948/upo9780883859155>). Mathematical Association of America.
 - Caren Marzban, Sue Ellen Haupt, Antonello Pasini (2009). [Artificial Intelligence Methods in the Environmental Sciences](<https://link.springer.com/book/10.1007/978-1-4020-9119-3>).
