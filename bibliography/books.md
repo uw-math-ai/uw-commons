@@ -36,7 +36,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 ## 1970s
 
+- John Rainwater (1970). **A characterization of certain dual unit balls**. Rainwater Seminar Notes, University of Washington.
 - R. Tyrrell Rockafellar (1970). [Convex Analysis](<https://press.princeton.edu/books/paperback/9780691015866/convex-analysis>). Princeton University Press.
+- John Rainwater (1972). **A non-reflexive Banach space has non-smooth third conjugate space**. Rainwater Seminar Notes, University of Washington.
 - B. Grünbaum (1972). [Arrangements and Spreads](<https://doi.org/10.1090/cbms/010>). CBMS Regional Conference Series in Mathematics.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups I](<https://doi.org/10.1007/978-3-642-50275-0>). Springer eBooks.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups II](<https://doi.org/10.1007/978-3-642-51640-5>). Springer eBooks.
@@ -45,6 +47,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Elizabeth Thompson (1975). [Human Evolutionary Trees](<https://www.cambridge.org/us/universitypress/subjects/life-sciences/evolutionary-biology/human-evolutionary-trees?format=PB&isbn=9780521099455>).
 - Branko Grünbaum (1975). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf#page=15>). University of Washington.
 - Werner Krabs (1975). [Optimierung und Approximation](<https://doi.org/10.1007/978-3-322-94887-8>). Vieweg+Teubner eBooks.
+- John Rainwater (1976). **A theorem of Ekeland and Lebourg on Fréchet differentiability of convex functions on Banach spaces**. Rainwater Seminar Notes, University of Washington.
 - Allen Louis Edwards (1976). [An Introduction to Linear Regression and Correlation](<http://bvbr.bib-bvb.de:8991/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=000136650&sequence=000002&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA>).
 - Gerald B. Folland (1976). **Introduction to Partial Differential Equations**. Princeton University Press.
 - Robert B. Warfield (1976). [Nilpotent Groups](<https://doi.org/10.1007/bfb0080152>). Lecture notes in mathematics.
@@ -360,16 +363,19 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (undated). [Bosonic Quantum Field Theory](<https://sites.math.washington.edu/~warner/BQFT_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [C*-Algebras](<https://sites.math.washington.edu/~warner/C-star.pdf>). University of Washington.
 - Garth Warner (undated). [Categorical Homotopy Theory](<https://sites.math.washington.edu/~warner/CHT_Warner.pdf>). University of Washington.
+- John Rainwater (undated). **Collected Works of John Rainwater**. Department of Mathematics, University of Washington.
 - Garth Warner (undated). [Curves and Length](<https://sites.math.washington.edu/~warner/curves_and_length.pdf>). University of Washington.
 - Garth Warner (undated). **Fibrations and Sheaves**. University of Washington.
 - Garth Warner (undated). [Functions of a Single Variable](<https://sites.math.washington.edu/~warner/functions_of_a_single_variable.pdf>). University of Washington.
 - Garth Warner (undated). [Functions of Several Variables](<https://sites.math.washington.edu/~warner/functions_of_several_variables.pdf>). University of Washington.
 - Garth Warner (undated). [Homotopical Topos Theory](<https://sites.math.washington.edu/~warner/HTT_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Lagrangian Mechanics](<https://sites.math.washington.edu/~warner/LM_Warner.pdf>). University of Washington.
+- John Rainwater (undated). **Lindenstrauss spaces which are Asplund spaces**. Rainwater Seminar Notes, University of Washington.
 - Garth Warner (undated). [Local and Global Analysis](<https://sites.math.washington.edu/~warner/Local_and_Global_Analysis.pdf>). University of Washington.
 - Garth Warner (undated). [Mathematical Aspects of General Relativity](<https://sites.math.washington.edu/~warner/MAGR_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Periods and Real Numbers](<https://sites.math.washington.edu/~warner/periods_and_real_numbers.pdf>). University of Washington.
 - Garth Warner (undated). [Positivity](<https://sites.math.washington.edu/~warner/Positivity_Warner.pdf>). University of Washington.
+- John Rainwater (undated). **Problems/Solutions of John Rainwater**.
 - Garth Warner (undated). [Quantum Field Theory Seminar](<https://sites.math.washington.edu/~warner/QFT2Seminar_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Quantum Gauge Theory Seminar](<https://sites.math.washington.edu/~warner/QGTSeminar_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Reconstruction Theory](<https://sites.math.washington.edu/~warner/ReconTh_Warner.pdf>). University of Washington.
