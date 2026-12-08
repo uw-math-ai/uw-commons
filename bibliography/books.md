@@ -271,6 +271,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Sara Billey, James Burke, Tim Chartier, Anne Greenbaum, Randy LeVeque (2010). [Discrete Mathematical Modeling: Math 381 Course Notes](<https://sites.math.washington.edu/~conroy/m381-general/pdfResources/381notes_new.pdf>). University of Washington.
 - Alan E. Gelfand, Peter John Diggle, Peter M. Guttorp, Montserrat Fuentes (2010). [Handbook of Spatial Statistics](<https://doi.org/10.1201/9781420072884>). CRC Press eBooks.
 - Grünbaum, Branko (2010). [Lectures on Lost Mathematics](<https://hdl.handle.net/1773/15700>).
+- Julia Pevtsova (2010). [Lectures on π-points and Applications to Cohomology and Representation Theory](<https://sites.math.washington.edu/~julia/Lectures_UGA/UGA_Spring2010_Lec1.pdf>). University of Georgia VIGRE Summer School on Homological Methods in Representation Theory.
 - David H. Collingwood, K. David Prince (2010). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2010-11.pdf>). University of Washington.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part I](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-1.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part II](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-2.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
@@ -285,14 +286,21 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Sigal Gottlieb, David Ketcheson, Chi-Wang Shu (2011). [Strong Stability Preserving Runge-Kutta and Multistep Time Discretizations](<https://lccn.loc.gov/2010048026>). World Scientific.
 - Guillaume Bal, David V. Finch, Peter Kuchment, John C. Schotland, Plamen D. Stefanov, Gunther Uhlmann, editors (2011). [Tomography and Inverse Transport Theory](<https://doi.org/10.1090/conm/559>). American Mathematical Society.
 - Warner, Garth (2012). [Categorical Homotopy Theory](<https://hdl.handle.net/1773/19589>).
+- Srikanth B. Iyengar, Reiner Hermann (2012). [Commutative algebra for modular representations of finite groups](<https://sites.math.washington.edu/~pischool/Notes/Iyengar-Notes.pdf>). Seattle Summer π-School on Cohomology and Support in Representation Theory.
+- Daniel K. Nakano (2012). [Complexity for Modules over the Lie Superalgebra gl(m|n)](<https://sites.math.washington.edu/~pischool/Notes/Nakano.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
+- Paul Balmer, Moritz Groth (2012). [Descent techniques in modular representation theory](<https://sites.math.washington.edu/~pischool/Notes/Balmer-Notes.pdf>). Seattle Summer π-School on Cohomology and Support in Representation Theory.
 - Gerald van Belle, Kathleen F. Kerr (2012). [Design and Analysis of Experiments in the Health Sciences](<https://doi.org/10.1002/9781118279724>). Wiley eBooks.
+- Jon F. Carlson, Eric M. Friedlander, Julia Pevtsova (2012). [Elementary subalgebras of Lie algebras](<https://sites.math.washington.edu/~pischool/Notes/Friedlander.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
 - Warner, Garth (2012). [Fibrations and Sheaves](<https://hdl.handle.net/1773/20977>).
+- Jon F. Carlson (2012). [Generic kernels and other constructions](<https://sites.math.washington.edu/~pischool/Notes/Carlson.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
 - Warner, Garth (2012). [Homotopical Topos Theory](<https://hdl.handle.net/1773/19722>).
 - Bruce A. Finlayson (2012). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/9781118309599>). Wiley eBooks.
 - Gunther Uhlmann, editor (2012). [Inverse Problems and Applications: Inside Out II](<https://doi.org/10.1017/9781139424417>). Cambridge University Press.
+- Dave Benson (2012). [Modules of constant Jordan type and vector bundles on projective space](<https://sites.math.washington.edu/~pischool/Notes/Benson-Notes.pdf>). Seattle Summer π-School on Cohomology and Support in Representation Theory.
 - Pere Ara, Brown, K., Thomas H. Lenagan, Edward S. Letzter, J. Toby Stafford, J. Zhang (2012). [New Trends in Noncommutative Algebra](<https://doi.org/10.1090/conm/562>). Contemporary mathematics - American Mathematical Society.
 - Anne Greenbaum, Timothy P. Chartier (2012). [Numerical Methods: Design, Analysis, and Computer Implementation of Algorithms](<https://amath.washington.edu/research/publications/numerical-methods-design-analysis-and-computer-implementation-algorithms>). Princeton University Press.
 - Wash. Seattle Symposium in Biostatistics: Clinical Trials 2010 Seattle, Fleming, Thomas R. (2012). [Proceedings of the Fourth Seattle Symposium in Biostatistics: Clinical Trials](<https://doi.org/10.1007/978-1-4614-5245-4>). Lecture notes in statistics.
+- Christopher M. Drupieski (2012). [Second cohomology for finite groups of Lie type](<https://sites.math.washington.edu/~pischool/Notes/Drupieski.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
 - Ties Hoomans, Justine Seidenfeld, Anirban Basu, David Meltzer (2012). [Systematizing the Use of Value of Information Analysis in Prioritizing Systematic Reviews](<https://pubmed.ncbi.nlm.nih.gov/23035303>). PubMed.
 - Cody Holdaway, Kevin Zatloukal (2012). [The Stable Category of a Frobenius Category Is Triangulated](<https://sites.math.washington.edu/~julia/teaching/581D_Fall2012/StableFrobIsTriang.pdf>). University of Washington.
 - Gareth M. James, Daniela Witten, Trevor J. Hastie, Robert John Tibshirani (2013). [An Introduction to Statistical Learning](<https://doi.org/10.1007/978-1-4614-7138-7>). Springer texts in statistics.
