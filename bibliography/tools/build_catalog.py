@@ -310,6 +310,10 @@ def merge_into(existing, incoming):
     for key, value in incoming.items():
         if not existing.get(key):
             existing[key] = value
+    # An indexed alternate location may belong to a separately cataloged work.
+    if existing.get("related_works"):
+        related_urls = {relation["url"] for relation in existing["related_works"]}
+        existing["links"] = [url for url in existing["links"] if url not in related_urls]
 
 
 def separate_thesis_locations(item, lookup, items):
