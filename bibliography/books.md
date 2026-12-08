@@ -255,6 +255,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Anne Greenbaum, Timothy P. Chartier (2012). [Numerical Methods: Design, Analysis, and Computer Implementation of Algorithms](<https://amath.washington.edu/research/publications/numerical-methods-design-analysis-and-computer-implementation-algorithms>). Princeton University Press.
 - Wash. Seattle Symposium in Biostatistics: Clinical Trials 2010 Seattle, Fleming, Thomas R. (2012). [Proceedings of the Fourth Seattle Symposium in Biostatistics: Clinical Trials](<https://doi.org/10.1007/978-1-4614-5245-4>). Lecture notes in statistics.
 - Ties Hoomans, Justine Seidenfeld, Anirban Basu, David Meltzer (2012). [Systematizing the Use of Value of Information Analysis in Prioritizing Systematic Reviews](<https://pubmed.ncbi.nlm.nih.gov/23035303>). PubMed.
+- Cody Holdaway, Kevin Zatloukal (2012). [The Stable Category of a Frobenius Category Is Triangulated](<https://sites.math.washington.edu/~julia/teaching/581D_Fall2012/StableFrobIsTriang.pdf>). University of Washington.
 - Gareth M. James, Daniela Witten, Trevor J. Hastie, Robert John Tibshirani (2013). [An Introduction to Statistical Learning](<https://doi.org/10.1007/978-1-4614-7138-7>). Springer texts in statistics.
 - John M. Lee (2013). [Axiomatic Geometry](<https://sites.math.washington.edu/~lee/Books/AG/>). American Mathematical Society.
 - Jon Wakefield (2013). [Bayesian and Frequentist Regression Methods](<https://link.springer.com/book/10.1007/978-1-4419-0925-1>). Springer series in statistics.
@@ -272,6 +273,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mark Kot (2014). [A First Course in the Calculus of Variations](<https://amath.washington.edu/research/publications/first-course-calculus-variations>). American Mathematical Society.
 - Krzysztof Burdzy (2014). [Brownian Motion and its Applications to Mathematical Analysis](<https://doi.org/10.1007/978-3-319-04394-4>). Lecture notes in mathematics.
 - Zhen-Qing Chen, Niels Jacob, Masayoshi Takeda, Toshihiro Uemura (2014). [Festschrift Masatoshi Fukushima](<https://doi.org/10.1142/9129>). Interdisciplinary mathematical sciences.
+- Josh Swanson (2014). [Group Cohomology Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Group_Cohomology_UW2014.pdf>). University of Washington.
 - Elena A. Erosheva, Edoardo M. Airoldi, David Blei, Stephen E. Fienberg (2014). [Handbook of Mixed Membership Models and Their Applications](<https://www.routledge.com/Handbook-of-Mixed-Membership-Models-and-Their-Applications/Airoldi-Blei-Erosheva-Fienberg/p/book/9780367330842>).
 - Robert E. O’Malley (2014). [Historical Developments in Singular Perturbations](<https://doi.org/10.1007/978-3-319-11924-3>). Springer eBooks.
 - Jonathon D. Brown (2014). [Linear Models in Matrix Form: A Hands-On Approach for the Behavioral Sciences](<https://doi.org/10.1007/978-3-319-11734-8>). Springer eBooks.
@@ -285,6 +287,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Narendra Agrawal, Stephen A. Smith (2015). [Retail Supply Chain Management: Quantitative Models and Empirical Studies](<https://doi.org/10.1007/978-1-4899-7562-1>). International series in management science/operations research/International series in operations research & management science.
 - Andrew Clark, Basel Alomair, Linda G. Bushnell, Radha Poovendran (2015). [Submodularity in Dynamics and Control of Networked Systems](<https://doi.org/10.1007/978-3-319-26977-1>). Communications and control engineering/Communications and control engineering series.
 - Gerald B. Folland (2016). **A Course in Abstract Harmonic Analysis, Second Edition**. CRC Press.
+- Josh Swanson (2016). [Algebraic Groups Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Algebraic_Groups_UW2014.pdf>). University of Washington.
 - J. Nathan Kutz, Steven L. Brunton, Bingni W. Brunton, Joshua Proctor (2016). [Dynamic Mode Decomposition: Data-Driven Modeling of Complex Systems](<https://amath.washington.edu/research/publications/dynamic-mode-decomposition-data-driven-modeling-complex-system>). SIAM.
 - Johannes G. Hoogeveen, Andrew Dabalen, Elvis Mushi, Alvin Etang, Youdi Schipper, Johannes von Engelhardt (2016). [Mobile Phone Panel Surveys in Developing Countries: A Practical Guide for Microdata Collection](<https://doi.org/10.1596/978-1-4648-0904-0>). World Bank, Washington, DC eBooks.
 - Asher Auel, Brendan Hassett, Anthony Várilly‐Alvarado, Bianca Viray (2017). [Brauer Groups and Obstruction Problems: Moduli Spaces and Arithmetic](<https://doi.org/10.1007/978-3-319-46852-5>). Progress in mathematics.
@@ -319,6 +322,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Adrian E Raftery, Charles Bouveyron, Gilles Celeux, T. Brendan Murphy (2019). [Model-Based Clustering and Classification for Data Science With Applications in R](<https://www.cambridge.org/core/books/modelbased-clustering-and-classification-for-data-science/E92503A3984DC4F1F2006382D0E3A2D7>). Cambridge University Press eBooks.
 - Abdelmonem A. Afifi, Susanne J. May, Robin A. Donatello, Virginia A. Clark (2019). [Practical Multivariate Analysis](<https://doi.org/10.1201/9781315203737>). Chapman & Hall/CRC eBooks.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2019). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2019.pdf>). University of Washington.
+- Tvrtko Tadić (2019). [Time-Like Graphical Models](<https://doi.org/10.1090/memo/1262>). Memoirs of the American Mathematical Society.
 - Tonya G. Bartell, Corey Drake, Amy Roth McDuffie, Julia M. Aguirre, Erin E. Turner, Mary Q. Foote (2019). [Transforming Mathematics Teacher Education: An Equity-Based Approach](<https://doi.org/10.1007/978-3-030-21017-5>). Springer.
 
 ## 2020s
@@ -347,6 +351,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gabriel P. Paternain, Mikko Salo, Gunther A. Uhlmann (2023). [Geometric Inverse Problems: With Emphasis on Two Dimensions](<https://doi.org/10.1017/9781009039901>). Cambridge University Press eBooks.
 - Armeen Taeb, Daniel Sanz-Alonso, Andrew Stuart (2023). [Inverse Problems and Data Assimilation](<https://www.cambridge.org/core/books/inverse-problems-and-data-assimilation/CD12492AFB6C17FA0440813C8FD445A3>). Cambridge University Press eBooks.
 - Zhen-Qing Chen, Takashi Kumagai, Laurent Saloff‐Coste, Jian Wang, Tianyi Zheng (2023). [Limit Theorems for Some Long Range Random Walks on Torsion Free Nilpotent Groups](<https://doi.org/10.1007/978-3-031-43332-0>). SpringerBriefs in mathematics.
+- Raymond Guo, Haoming Ning, Bashir Abdel-Fattah, Justin Bloom, William Dudarov, Soham Ghosh, Leo Mayer, Jackson Morris, Ranjan Pradeep, Nelson Niu, Eric Zhang, Goutham Seshadri (2023). [Math 508 – Lie Algebras](<https://sites.math.washington.edu/~julia/notes/Lie_Algebras_UW2023.pdf>). University of Washington.
+- Haoming Ning, Bashir Abdel-Fattah, Eric Zhang, Soham Ghosh, Ansel Goh, Ting Gong, Raymond Guo, Nathan Louie, Jackson Morris, Nelson Niu, Gavin Pettigrew, Joseph Rogge, William Dudarov (2023). [Math 509 – Homological Algebra](<https://sites.math.washington.edu/~julia/notes/Homological_Algebra_UW2023.pdf>). University of Washington.
 - Michael Hinze, Jose Nathan Kutz, Olga Mula, Karsten Urban (2023). [Model Order Reduction and Applications: Cetraro, Italy 2021](<https://doi.org/10.1007/978-3-031-29563-8>). Lecture notes in mathematics.
 - Adrian E Raftery, Luca Scrucca, Chris Fraley, T. Brendan Murphy (2023). [Model-Based Clustering, Classification, and Density Estimation Using mclust in R](<https://www.routledge.com/Model-Based-Clustering-Classification-and-Density-Estimation-Using-mclust/Scrucca-Fraley-Murphy-Adrian-E/p/book/9781032234953>).
 - Archis Ghate (2023). [Optimal Fractionation in Radiotherapy](<https://doi.org/10.1017/9781009341110>). Cambridge University Press eBooks.

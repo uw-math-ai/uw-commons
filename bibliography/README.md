@@ -21,6 +21,8 @@ A record gives the title, known authors, publication year, work type, and venue 
 
 An `indexed-affiliation` match uses OpenAlex’s affiliation and topic inference. These records are discovery leads when the title, subject, or UW connection is ambiguous. Other evidence includes a printed UW mathematics affiliation, a degree roster, an institutional deposit, a program’s publication record, and a bibliography in a documented appointment window. These sources can overlap. Distinct editions, preprints, and published versions can have separate entries. [OpenAlex authorship documentation](https://help.openalex.org/data/authorships/)
 
+An entry can list `related_works` with the other catalog ID, the URL, and the basis for the association. When the index lists a UW thesis as a repository location for a separate DOI-identified work, the thesis link is recorded there and the works retain their own citations.
+
 ## Update the catalog
 
 Keep hand-researched entries in `curated.jsonl`. Retain a source link that supports the UW connection and work identity. Where only a citation or holding is available, include it. For a reviewable batch, report retrieved and published counts and note any ambiguous source matches.
