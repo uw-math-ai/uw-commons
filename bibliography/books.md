@@ -413,6 +413,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Yong-Woo Kim (2025). [Fundamentals of Construction Project Delivery Systems](<https://doi.org/10.1201/9781003628842>). Routledge eBooks.
 - Miguel Alfonso Mendez, Alessandro Parente (2025). [Machine Learning for Fluid Dynamics](<http://hdl.handle.net/2013/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/417519>). Dépôt institutionnel de l'Université libre de Bruxelles (Université Libre de Bruxelles).
 - Daniel Hanson (2025). [Modernes C++ für die Finanzwelt lernen](<https://www.oreilly.com/library/view/modernes-c-fur/9798341628304/>). O’Reilly Media.
+- Daniel Hanson (2025). [Nowoczesny C++ do zastosowań finansowych. Podstawy programowania ilościowego](<https://ksiazki.promise.pl/produkt/nowoczesny-c-do-zastosowan-finansowych-podstawy-programowania-ilosciowego/>). APN Promise.
 - Alexei V. Chvetsov (2025). [Optimization Problems in Radiotherapy for Hypoxic Tumors](<https://doi.org/10.1007/978-981-96-7001-7>). Biological and medical physics, biomedical engineering.
 - Nelson Niu, David I. Spivak (2025). [Polynomial Functors: A Mathematical Theory of Interaction](<https://doi.org/10.1017/9781009576734>). Cambridge University Press eBooks.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2025). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2025.pdf>). University of Washington.
