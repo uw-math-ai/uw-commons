@@ -11,6 +11,7 @@ from records import valid_url
 def verify(root):
     manifest = json.loads((root / "coverage.json").read_text())
     seen = set()
+    related_ids = set()
     files = {}
     types = Counter()
     sources = Counter()
@@ -32,6 +33,10 @@ def verify(root):
                 ordered.append((year or 0, row["title"].casefold(), identifier))
                 assert len(row["links"]) == len(set(row["links"]))
                 assert all(valid_url(u) for u in row["links"]), (path, count, row["links"])
+                for related in row.get("related_works", ()):
+                    assert related["id"] != identifier and related["basis"] and valid_url(related["url"])
+                    assert related["url"] not in row["links"], (path, count, related)
+                    related_ids.add(related["id"])
                 assert row["evidence"] and all(
                     e["source"] and e["basis"] and valid_url(e["url"]) for e in row["evidence"]
                 ), (path, count, "missing evidence")
@@ -45,6 +50,7 @@ def verify(root):
         files[path.name] = count
     assert manifest["files"] == files
     assert len(seen) == manifest["records"]
+    assert related_ids <= seen, related_ids - seen
     assert manifest["records_by_type"] == dict(types)
     assert manifest["records_by_source"] == dict(sources)
     assert manifest["records_by_evidence"] == dict(bases)

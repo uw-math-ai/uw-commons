@@ -302,13 +302,37 @@ def merge_into(existing, incoming):
         variants = existing.setdefault("alternate_titles", [])
         if incoming["title"] not in variants:
             variants.append(incoming["title"])
-    for key in ("links", "evidence"):
-        for value in incoming[key]:
-            if value not in existing[key]:
-                existing[key].append(value)
+    for key in ("links", "evidence", "related_works"):
+        for value in incoming.get(key, ()):
+            values = existing.setdefault(key, [])
+            if value not in values:
+                values.append(value)
     for key, value in incoming.items():
         if not existing.get(key):
             existing[key] = value
+
+
+def separate_thesis_locations(item, lookup, items):
+    """Keep indexed copies of a thesis separate from a DOI-identified work."""
+    if item["type"] in THESIS_TYPES or not item["links"]:
+        return
+    primary = identify(item["links"][0])
+    if not primary or not primary.startswith("doi:"):
+        return
+
+    work_links = []
+    related = []
+    for url in item["links"]:
+        identifier = identify(url)
+        match = lookup.get(identifier)
+        if (identifier and identifier.startswith(("handle:", "researchworks-item:"))
+                and match and match != item["id"] and items[match]["type"] in THESIS_TYPES):
+            related.append({"id": match, "url": url, "basis": "indexed-repository-location"})
+        else:
+            work_links.append(url)
+    if related:
+        item["links"] = work_links
+        item["related_works"] = related
 
 
 def combine(iterables):
@@ -316,6 +340,7 @@ def combine(iterables):
     lookup = {}
     for group in iterables:
         for row in group:
+            separate_thesis_locations(row, lookup, items)
             keys = set(work_keys(row))
             matches = {lookup[k] for k in keys if k in lookup}
             if len(matches) > 1:
