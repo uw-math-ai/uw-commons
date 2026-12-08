@@ -3,8 +3,8 @@ import Lean.Elab.ParseImportsFast
 
 open Lean System
 
-/-- Walk outside mathlib until we reach modules covered by its cache.
-The cache executable handles the closure within mathlib itself. -/
+/-- Collect Mathlib cache entry points and detect use of the other cached libraries.
+The Mathlib cache executable handles imports within Mathlib itself. -/
 partial def collectImports (srcPath : Lean.SearchPath) (file : FilePath) :
     StateT (Std.HashSet Name × Std.HashSet Name) IO Unit := do
   let header ← parseImports' (← IO.FS.readFile file) file.toString
@@ -15,8 +15,12 @@ partial def collectImports (srcPath : Lean.SearchPath) (file : FilePath) :
     set (visited.insert imp.module, roots)
     if Cache.IO.isPartOfMathlibCache imp.module then
       modify fun (visited, roots) => (visited, roots.insert imp.module)
-    else if let some source ← srcPath.findWithExt "lean" imp.module then
-      collectImports srcPath source
+    else
+      let library := imp.module.getRoot
+      if library == `TauCeti || library == `PaperLib then
+        modify fun (visited, roots) => (visited, roots.insert library)
+      if let some source ← srcPath.findWithExt "lean" imp.module then
+        collectImports srcPath source
 
 def main (sources : List String) : IO Unit := do
   let srcPath ← getSrcSearchPath
