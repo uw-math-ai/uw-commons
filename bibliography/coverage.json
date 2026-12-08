@@ -12,13 +12,13 @@
     "1990s.jsonl": 3864,
     "2000s.jsonl": 7149,
     "2010s.jsonl": 9674,
-    "2020s.jsonl": 8991,
+    "2020s.jsonl": 8990,
     "undated.jsonl": 120
   },
   "link_coverage": {
     "citation_only": 6,
     "venue_only": 721,
-    "work_url": 33767
+    "work_url": 33766
   },
   "partial_sources": [
     "department-applied-mathematics",
@@ -28,7 +28,7 @@
     "department-mathematics",
     "department-statistics"
   ],
-  "records": 34494,
+  "records": 34493,
   "records_by_evidence": {
     "abstract-and-published-byline": 10,
     "advisor-bibliography": 1,
@@ -746,7 +746,7 @@
     "book-review": 199,
     "commentary": 1,
     "conference-abstract": 928,
-    "conference-paper": 2283,
+    "conference-paper": 2282,
     "conference-presentation": 49,
     "data-paper": 3,
     "dissertation": 256,
