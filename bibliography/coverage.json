@@ -8,17 +8,17 @@
     "1950s.jsonl": 275,
     "1960s.jsonl": 769,
     "1970s.jsonl": 1287,
-    "1980s.jsonl": 1898,
-    "1990s.jsonl": 3633,
-    "2000s.jsonl": 6602,
-    "2010s.jsonl": 9128,
-    "2020s.jsonl": 8416,
-    "undated.jsonl": 174
+    "1980s.jsonl": 2079,
+    "1990s.jsonl": 3809,
+    "2000s.jsonl": 6783,
+    "2010s.jsonl": 9212,
+    "2020s.jsonl": 8417,
+    "undated.jsonl": 183
   },
   "link_coverage": {
     "citation_only": 6,
     "venue_only": 633,
-    "work_url": 31817
+    "work_url": 32449
   },
   "partial_sources": [
     "department-applied-mathematics",
@@ -28,14 +28,14 @@
     "department-mathematics",
     "department-statistics"
   ],
-  "records": 32456,
+  "records": 33088,
   "records_by_evidence": {
     "appointment-window": 355,
     "archival-reprint-inventory": 55,
     "archived-journal-reprint": 1,
     "archived-uw-report-title-page": 1,
     "author-account": 2,
-    "author-affiliation": 42,
+    "author-affiliation": 43,
     "author-bibliography": 1203,
     "author-byline": 1,
     "author-citation-of-uw-report": 2,
@@ -96,6 +96,7 @@
     "publisher-table-of-contents": 1,
     "registered-work-identifier": 16,
     "related-dissertation-publication": 1,
+    "report-title-page": 85,
     "reported-award-publication": 326,
     "repository-citation": 22,
     "repository-subject": 1147,
@@ -106,11 +107,11 @@
     "uw-course-materials": 4,
     "uw-faculty-coauthorship": 1,
     "uw-report-citation": 1,
-    "uw-report-series": 107,
+    "uw-report-series": 755,
     "uw-research-program": 352,
     "verified-bibliographic-source": 103,
     "work-archive": 1,
-    "work-citation": 53
+    "work-citation": 54
   },
   "records_by_source": {
     "aim-bibliography": 1,
@@ -127,7 +128,7 @@
     "author-bibliography": 1,
     "author-citation": 1,
     "author-cv": 1,
-    "author-manuscript": 8,
+    "author-manuscript": 9,
     "author-publications": 2,
     "author-seminar-slides": 1,
     "author-text-or-holding": 4,
@@ -144,6 +145,7 @@
     "cambridge-university-press": 6,
     "canadian-mathematical-bulletin": 1,
     "cinii": 2,
+    "citing-paper": 1,
     "coauthor-research-page": 1,
     "comap": 1,
     "crossref": 951,
@@ -284,6 +286,8 @@
     "uw-report-catalog": 1,
     "uw-special-collections": 57,
     "uw-statistics": 65,
+    "uw-statistics-spectral-research-group": 1,
+    "uw-statistics-technical-reports": 648,
     "uw-tacoma-author-bibliography": 18,
     "uw-tacoma-faculty-bibliography": 28,
     "uw-theses-series-contents": 3,
@@ -312,7 +316,7 @@
     "other": 102,
     "preprint": 1800,
     "reference-entry": 186,
-    "report": 505,
+    "report": 1137,
     "review": 552,
     "software-paper": 16,
     "thesis": 61,
