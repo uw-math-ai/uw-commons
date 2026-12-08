@@ -13,12 +13,12 @@
     "2000s.jsonl": 7149,
     "2010s.jsonl": 9674,
     "2020s.jsonl": 8990,
-    "undated.jsonl": 120
+    "undated.jsonl": 119
   },
   "link_coverage": {
     "citation_only": 6,
     "venue_only": 721,
-    "work_url": 33766
+    "work_url": 33765
   },
   "partial_sources": [
     "department-applied-mathematics",
@@ -28,7 +28,7 @@
     "department-mathematics",
     "department-statistics"
   ],
-  "records": 34493,
+  "records": 34492,
   "records_by_evidence": {
     "abstract-and-published-byline": 10,
     "advisor-bibliography": 1,
@@ -160,6 +160,7 @@
     "host-volume-holding": 1,
     "host-volume-library-record": 1,
     "indexed-affiliation": 24474,
+    "indexed-mirror-identifies-same-arxiv-source": 1,
     "indexed-publication-and-affiliation": 1,
     "indexed-uw-authorship-of-matching-preprint": 1,
     "institutional-appointment": 1,
@@ -549,6 +550,7 @@
     "open-library": 2,
     "openalex": 24474,
     "openalex-author-window": 147,
+    "openalex-citeseerx-location": 1,
     "openalex-math-byline": 5247,
     "optica": 5,
     "optica-journal": 2,
@@ -757,7 +759,7 @@
     "letter": 175,
     "masters-thesis": 305,
     "other": 116,
-    "preprint": 2160,
+    "preprint": 2159,
     "proceedings-article": 3,
     "reference-entry": 190,
     "report": 1504,
