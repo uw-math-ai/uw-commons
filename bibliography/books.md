@@ -161,6 +161,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John H. Coates, Kenneth A. Ribet, Ralph Greenberg, Karl Rubin (1999). [Arithmetic Theory of Elliptic Curves](<https://doi.org/10.1007/bfb0093451>). Springer.
 - Richard F. Bass, Krzysztof Burdzy (1999). [Cutting Brownian Paths](<https://doi.org/10.1090/memo/0657>). Memoirs of the American Mathematical Society.
 - E. Anderson, Zhaojun Bai, Christian H Bischof, L. S. Blackford, James Weldon Demmel, Jack J. Dongarra, Jeremy Du Croz, Sven J. Hammarling, Adam B. Greenbaum, A. McKenney, Dan C. Sorensen (1999). [LAPACK Users' guide (third ed.)](<http://dl.acm.org/citation.cfm?id=323215>). Society for Industrial and Applied Mathematics eBooks.
+- Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (1999). [Linear Algebra: Modules for Interactive Learning Using Maple](<https://openlibrary.org/books/OL10168665M>). Addison-Wesley.
 - Gerald B. Folland (1999). [Real Analysis: Modern Techniques and Their Applications, Second Edition](<https://www.wiley.com/en-us/shop/general-introductory-mathematics/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166>). John Wiley & Sons.
 - Martina Morris, Mark S. Handcock (1999). [Relative Distribution Methods in the Social Sciences](<https://link.springer.com/book/10.1007/b97852>).
 - Paul G. Goerss, John F. Jardine (1999). [Simplicial Homotopy Theory](<https://doi.org/10.1007/978-3-0348-8707-6>). Birkhäuser Basel eBooks.
@@ -176,11 +177,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Galen R. Shorack (2000). [Probability for Statisticians](<https://doi.org/10.1007/b98901>). Springer eBooks.
 - Jon Wakefield, Paul Elliott, Nicola Best, David Briggs (2000). [Spatial Epidemiology: Methods and Applications](<https://academic.oup.com/book/8189>).
 - Elizabeth A. Thompson (2000). [Statistical Inference from Genetic Data on Pedigrees](<https://doi.org/10.1214/cbms/1462106037>). Institute of Mathematical Statistics and American Statistical Association.
+- Caspar Curjel, Rose L. Pugh (2000). **Teacher's manual for geometric reasoning in 3-space**.
 - Neal Koblitz, editor (2000). [Towards a Quarter-Century of Public Key Cryptography](<https://doi.org/10.1007/978-1-4757-6856-5>). Springer.
 - Donald B Percival, Andrew T. Walden (2000). [Wavelet Methods for Time Series Analysis](<https://www.cambridge.org/core/books/wavelet-methods-for-time-series-analysis/A2018601E6907DE4953EEF7A5D0359E5>). Cambridge University Press eBooks.
 - Martina Morris, Annette Bernhardt, Mark S. Handcock, Marc A. Scott (2001). [Divergent Paths Economic Mobility in the New American Labor Market](<https://www.russellsage.org/publications/divergent-paths>).
 - Mark Kot (2001). [Elements of Mathematical Ecology](<https://amath.washington.edu/research/publications/elements-mathematical-ecology>). Cambridge University Press.
 - R. R. Phelps (2001). [Lectures on Choquet’s Theorem](<https://doi.org/10.1007/b76887>). Springer eBooks.
+- Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (2001). [Linear Algebra: Modules for Interactive Learning Using Maple 6](<https://lccn.loc.gov/00061852>). Addison-Wesley.
 - David H. Collingwood, K. David Prince (2001). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2001.pdf>). University of Washington.
 - Adrian E Raftery, Martin A. Tanner, Martin T. Wells (2001). [Statistics in the 21st Century](<https://www.routledge.com/Statistics-in-the-21st-Century/Raftery-Tanner-Wells/p/book/9781584882725>).
 - Jean-Pierre Cole, Andrew J. Schaefer, Joyce W. Yen (2002). [A stochastic intra-ring synchronous optimal network design problem](<https://doi.org/10.18452/2901>). edoc Publication server (Humboldt University of Berlin).
