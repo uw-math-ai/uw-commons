@@ -276,6 +276,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
 - Warner, Garth (2011). [Reconstruction Theory](<https://hdl.handle.net/1773/16351>).
 - Xiao‐Hua Zhou, Jiarui Sun, Gene A. Pennello, Nancy A. Obuchowski, Donna K. McClish (2011). [Statistical Methods in Diagnostic Medicine](<https://doi.org/10.1002/9781394220243>). Wiley series in probability and statistics.
+- Sigal Gottlieb, David Ketcheson, Chi-Wang Shu (2011). [Strong Stability Preserving Runge-Kutta and Multistep Time Discretizations](<https://lccn.loc.gov/2010048026>). World Scientific.
 - Guillaume Bal, David V. Finch, Peter Kuchment, John C. Schotland, Plamen D. Stefanov, Gunther Uhlmann, editors (2011). [Tomography and Inverse Transport Theory](<https://doi.org/10.1090/conm/559>). American Mathematical Society.
 - Warner, Garth (2012). [Categorical Homotopy Theory](<https://hdl.handle.net/1773/19589>).
 - Gerald van Belle, Kathleen F. Kerr (2012). [Design and Analysis of Experiments in the Health Sciences](<https://doi.org/10.1002/9781118279724>). Wiley eBooks.
