@@ -297,6 +297,13 @@ def work_keys(item):
 
 
 def merge_into(existing, incoming):
+    # A curated correction may identify a degree-roster citation as a report.
+    # Keep the audited citation in its evidence without restoring thesis metadata.
+    if (existing["id"] == incoming["id"] and existing["type"] == "report"
+            and incoming["type"] in THESIS_TYPES
+            and any(source["basis"] == "degree-roster-misattributed-report"
+                    for source in existing["evidence"])):
+        return
     if (existing["type"] in THESIS_TYPES and incoming["type"] in THESIS_TYPES
             and normalized(existing["title"]) != normalized(incoming["title"])):
         variants = existing.setdefault("alternate_titles", [])
