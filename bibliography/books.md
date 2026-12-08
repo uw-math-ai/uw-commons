@@ -92,7 +92,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jürgen Franke, Wolfgang Karl Härdle, Doug Martin, Sonderforschungsbereich-Stochastische Mathematische Modelle. (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
 - Galen R. Shorack, Jon A. Wellner (1986). [Empirical Processes with Applications to Statistics](<https://lccn.loc.gov/85012428>). John Wiley & Sons.
 - Gunther Uhlmann (1986). [Microlocal Analysis and Scattering Theory](<https://hdl.handle.net/1783.1/63294>). VIII Escuela Latinoamericana de Matemáticas.
-- Elizabeth Thompson (1986). [Pedigree Analysis in Human Genetics](<https://stat.uw.edu/node/10207>).
+- Elizabeth Alison Thompson (1986). [Pedigree Analysis in Human Genetics](<https://lccn.loc.gov/85009821>). Johns Hopkins University Press.
 - Branko Grünbaum, G. C. Shephard (1986). [Tilings and Patterns](<https://ci.nii.ac.jp/ncid/BA00245362>). W. H. Freeman.
 - Neal Koblitz (1987). [A Course in Number Theory and Cryptography](<https://doi.org/10.1007/978-1-4684-0310-7>). Springer.
 - Sibe Mardešić, Jack Segal (1987). [Geometric Topology and Shape Theory](<https://doi.org/10.1007/bfb0081412>). Lecture notes in mathematics.
@@ -139,6 +139,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://www.routledge.com/Stochastic-Modeling-of-Scientific-Data/Guttorp/p/book/9780367449001>). Springer eBooks.
 - Neal Koblitz, editor (1996). [Advances in Cryptology – CRYPTO ’96](<https://doi.org/10.1007/3-540-68697-5>). Springer.
 - Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
+- Peter Guttorp (1996). [Lecture Notes Summaries for Spring 1996](<https://sites.stat.washington.edu/peter/581/notes3.html>). University of Washington.
 - J. Kevorkian, Julian D. Cole (1996). [Multiple Scale and Singular Perturbation Methods](<https://doi.org/10.1007/978-1-4612-3968-0>). Applied mathematical sciences.
 - Christopher V. Jones (1996). [Visualization and Optimization](<https://doi.org/10.1007/978-1-4615-4121-9>). Operations research, computer science. Interface series.
 - Aad van der Vaart, Jon A. Wellner (1996). [Weak Convergence and Empirical Processes: With Applications to Statistics](<https://doi.org/10.1007/978-1-4757-2545-2>). Springer series in statistics.
@@ -174,7 +175,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince (2000). **Precalculus: A First Course in Problem Solving**. University of Washington.
 - Galen R. Shorack (2000). [Probability for Statisticians](<https://doi.org/10.1007/b98901>). Springer eBooks.
 - Jon Wakefield, Paul Elliott, Nicola Best, David Briggs (2000). [Spatial Epidemiology: Methods and Applications](<https://academic.oup.com/book/8189>).
-- Elizabeth Thompson (2000). [Statistical Inference from Genetic Data on Pedigrees](<https://services.projecteuclid.org/9780940600492>).
+- Elizabeth A. Thompson (2000). [Statistical Inference from Genetic Data on Pedigrees](<https://doi.org/10.1214/cbms/1462106037>). Institute of Mathematical Statistics and American Statistical Association.
 - Neal Koblitz, editor (2000). [Towards a Quarter-Century of Public Key Cryptography](<https://doi.org/10.1007/978-1-4757-6856-5>). Springer.
 - Donald B Percival, Andrew T. Walden (2000). [Wavelet Methods for Time Series Analysis](<https://www.cambridge.org/core/books/wavelet-methods-for-time-series-analysis/A2018601E6907DE4953EEF7A5D0359E5>). Cambridge University Press eBooks.
 - Martina Morris, Annette Bernhardt, Mark S. Handcock, Marc A. Scott (2001). [Divergent Paths Economic Mobility in the New American Labor Market](<https://www.russellsage.org/publications/divergent-paths>).
@@ -210,6 +211,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Dan Yu Lin, Patrick James Heagerty (2004). [Proceedings of the Second Seattle Symposium in Biostatistics: Analysis of Correlated Data](<https://doi.org/10.1007/978-1-4419-9076-1>). Lecture notes in statistics.
 - Harvey Checkoway, Neil E. Pearce, David Kriebel (2004). [Research Methods in Occupational Epidemiology](<https://doi.org/10.1093/acprof:oso/9780195092424.001.0001>). Oxford University Press eBooks.
 - Serkan Hoşten, Jon Lee, Rekha R. Thomas (2004). [Trends in Optimization](<https://doi.org/10.1090/psapm/061>). Proceedings of symposia in applied mathematics.
+- Jon A. Wellner (2005). [Empirical Processes: Theory and Applications](<https://sites.stat.washington.edu/jaw/RESEARCH/TALKS/Delft/emp-proc-delft-big.pdf>). University of Washington.
 - George F. Carrier, Max Krook, Carl E. Pearson (2005). [Functions of a Complex Variable: Theory and Technique](<https://doi.org/10.1137/1.9780898719116>). Society for Industrial and Applied Mathematics eBooks.
 - John B. Garnett, Donald E. Marshall (2005). [Harmonic Measure](<https://doi.org/10.1017/cbo9780511546617>). Cambridge University Press eBooks.
 - Doug Martin, Bernd Scherer (2005). [Modern Portfolio Optimization with NuOPT™, S-PLUS®, and S+Bayes™](<https://link.springer.com/book/10.1007/978-0-387-27586-4>). Springer eBooks.
@@ -337,6 +339,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Author unrecorded (2018). [A Course in Morphometrics for Biologists: Geometry and Statistics for Studies of Organismal Form](<https://www.cambridge.org/core/books/course-in-morphometrics-for-biologists/EE106EFD78E83D4105D511AFE21854E3>).
 - Fred L. Bookstein (2018). [A Course in Morphometrics for Biologists: Geometry and Statistics for Studies of Organismal Form](<https://doi.org/10.1017/9781108120418>). Cambridge University Press eBooks.
 - Jonathon D. Brown (2018). [Advanced Statistics for the Behavioral Sciences: A Computational Approach with R](<https://doi.org/10.1007/978-3-319-93549-2>). Springer eBooks.
+- Fang Han (2018). [Advanced Theory of Statistical Inference](<https://sites.stat.washington.edu/people/fanghan/teaching/STAT583.html>). University of Washington.
 - Len Holm (2018). [Cost Accounting and Financial Management for Construction Project Managers](<https://doi.org/10.1201/9781315147307>). Routledge eBooks.
 - Bryan R. Kestenbaum (2018). [Epidemiology and Biostatistics: An Introduction to Clinical Research](<https://doi.org/10.1007/978-3-319-96644-1>). Springer eBooks.
 - Bryan R. Kestenbaum (2018). [Epidemiology and Biostatistics: Practice Problem Workbook](<https://doi.org/10.1007/978-3-319-97433-0>). Springer eBooks.
@@ -437,6 +440,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (undated). [Functions of a Single Variable](<https://sites.math.washington.edu/~warner/functions_of_a_single_variable.pdf>). University of Washington.
 - Garth Warner (undated). [Functions of Several Variables](<https://sites.math.washington.edu/~warner/functions_of_several_variables.pdf>). University of Washington.
 - Garth Warner (undated). [Homotopical Topos Theory](<https://sites.math.washington.edu/~warner/HTT_Warner.pdf>). University of Washington.
+- Jon A. Wellner (undated). [Jon Wellner’s Lecture Notes](<https://sites.stat.washington.edu/peter/581/jaw/jaw.html>). University of Washington.
 - Garth Warner (undated). [Lagrangian Mechanics](<https://sites.math.washington.edu/~warner/LM_Warner.pdf>). University of Washington.
 - John Rainwater (undated). **Lindenstrauss spaces which are Asplund spaces**. Rainwater Seminar Notes, University of Washington.
 - Garth Warner (undated). [Local and Global Analysis](<https://sites.math.washington.edu/~warner/Local_and_Global_Analysis.pdf>). University of Washington.
