@@ -108,21 +108,26 @@ jobs:
             uw-lean-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ matrix.shard }}-
 
       - name: Build Lean modules
+        id: lean-build
         env:
           SHARD: ${{ matrix.shard }}
-          EXACT_CACHE: ${{ steps.build-cache.outputs.cache-hit }}
           LAKE_CACHE_DIR: ${{ runner.temp }}/uw-commons-lake
           MATHLIB_CACHE_DIR: ${{ runner.temp }}/uw-commons-mathlib
         run: |
           python3 scripts/ci.py files "$SHARD" > "$RUNNER_TEMP/uw-commons-targets"
           mapfile -d '' -t modules < "$RUNNER_TEMP/uw-commons-targets"
-          if [[ "$EXACT_CACHE" != true ]] || ! lake build --no-build "${modules[@]}"; then
+          if lake build --no-build "${modules[@]}" > "$RUNNER_TEMP/uw-commons-traces" 2>&1; then
+            cat "$RUNNER_TEMP/uw-commons-traces"
+            # Avoid publishing duplicate snapshots for shards unaffected by this revision.
+            echo 'rebuilt=false' >> "$GITHUB_OUTPUT"
+          else
             scripts/cache.sh "${modules[@]}"
             lake build "${modules[@]}"
+            echo 'rebuilt=true' >> "$GITHUB_OUTPUT"
           fi
 
       - name: Save compiled artifacts
-        if: github.ref == 'refs/heads/main' && steps.build-cache.outputs.cache-hit != 'true'
+        if: github.ref == 'refs/heads/main' && steps.lean-build.outputs.rebuilt == 'true' && steps.build-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
         with:
           path: |

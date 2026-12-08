@@ -13,7 +13,7 @@ scripts/cache.sh
 lake build
 ```
 
-Lake checks out the revisions in `lake-manifest.json` automatically. For one work, pass its Lean source paths to `scripts/cache.sh` and `lake build`. The cache script fetches Mathlib artifacts for the selected sources' imports and installs Tau Ceti and PaperLib cache mappings when available. Lake builds missing artifacts from source. Lean Pool compiles the modules actually imported.
+Lake checks out the revisions in `lake-manifest.json` automatically. For one work, pass its Lean source paths to `scripts/cache.sh` and `lake build`. The cache script fetches Mathlib artifacts for the selected sources' imports and installs Tau Ceti and PaperLib cache mappings when available. For PaperLib revisions without a published index, the script tries a published ancestor. Lake reuses those artifacts only when their input hashes match. Lake builds missing artifacts from source. Lean Pool compiles the modules actually imported.
 
 The direct dependencies are [Mathlib](https://github.com/leanprover-community/mathlib4), [Tau Ceti](https://github.com/TauCetiProject/TauCeti), [Lean Pool](https://github.com/LeanPool/lean-pool), and Google DeepMind's [PaperLib](https://github.com/google-deepmind/formal-papers) (the `FormalPapers` Lake package). All four are pinned on Lean 4.36.0.
 
@@ -25,7 +25,7 @@ Import individual modules. Lake discovers modules under `UWCommons/` automatical
 
 ## CI and cache
 
-Pull requests, merge groups, and pushes to `main` run the same Lean checks. CI assigns every tracked module to a shard and builds its imports. Each work stays on the same shard at a given shard count. Shard 0 also checks real imports from all four dependencies. The **Build project** check reflects the result of every shard.
+Pull requests, merge groups, and pushes to `main` run the same Lean checks. CI assigns every tracked module to a shard and builds its imports. Each work stays on the same shard at a given shard count. Shard 0 also checks real imports from all four dependencies. The **Build project** check reflects the result of every shard. Pull requests targeting `main` enter the squash merge queue after this check passes.
 
 The workflow starts with one shard and adds shards as the library grows. Maintainers can set the `UW_COMMONS_CI_SHARDS` repository variable to an integer from 1 to 32. Superseded runs for an individual pull request are canceled. Successful builds on `main` populate the shared GitHub Actions caches for toolchains, dependency checkouts, and compiled artifacts. PRs and merge groups restore the caches and Lake revalidates build traces against their inputs.
 
