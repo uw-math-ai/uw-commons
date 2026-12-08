@@ -31,6 +31,7 @@ The import tools keep source snapshots outside the tracked catalog. Completed do
 python3 -m pip install -r bibliography/tools/requirements.txt
 snapshot=".lake/bibliography-sources-$(date -u +%Y-%m-%d)"
 python3 bibliography/tools/harvest_researchworks.py "$snapshot/researchworks"
+python3 bibliography/tools/harvest_researchworks.py "$snapshot/researchworks-subjects" --subjects
 python3 bibliography/tools/department_sources.py "$snapshot"
 # Harvest each OpenAlex partition and historical source listed in SOURCES.md.
 python3 bibliography/tools/build_catalog.py "$snapshot"

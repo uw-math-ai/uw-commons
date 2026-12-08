@@ -2,7 +2,7 @@
 
 import re
 
-from bs4 import BeautifulSoup, NavigableString
+from bs4 import BeautifulSoup
 
 from records import clean, evidence, record, stable_id
 
@@ -11,33 +11,42 @@ THESIS_PATTERN = re.compile(
     r"(.{2,150}?),?\s+and\s+(?:his|her|their)\s+thesis\s+title\s+was\s+[“\"]([^”\"]+)[”\"]",
     re.I | re.S,
 )
+DOCTORATE = re.compile(r"^Doctorate:?$", re.I)
+NEXT_DEGREE = re.compile(r"^(?:Master|Bachelor)[’']s\s*:?$", re.I)
+AUTHOR_ADVISORS = re.compile(r"^([^()|]+?)\s*\((.+)\)\s*(?:\|.*)?$")
 
 
 def dissertation(author, advisor, title, year, url, source):
     title = clean(title).strip(".,“”\"")
     author = clean(author)
+    advisor = re.sub(r"\s*\([^()]*@[^()]*\)", "", advisor)
+    advisors = [clean(name) for name in re.split(r"\s+(?:&|and)\s+", advisor) if clean(name)]
     return record(stable_id(source, author, title), title, [author], year,
                   "doctoral-dissertation", "University of Washington",
                   [evidence(source, url, "degree-roster", program="Mathematics")],
-                  advisors=[clean(advisor)] if advisor else [])
+                  advisors=advisors)
 
 
 def from_announcement(path, year, url):
     soup = BeautifulSoup(path.read_bytes(), "html.parser")
-    for tag in soup.find_all(string=lambda v: v and re.match(r"^\s*Dissertation:", v)):
-        if not isinstance(tag, NavigableString):
-            continue
-        line = tag.find_parent(["p", "div"])
-        if line is None:
-            continue
-        previous = line.find_previous_sibling()
-        while previous and not clean(previous.get_text(" ", strip=True)):
-            previous = previous.find_previous_sibling()
-        author_line = clean(previous.get_text(" ", strip=True)) if previous else ""
-        author = re.match(r"([^()|]+?)\s*\(\s*advisor[s]?:\s*([^)]+)\)", author_line, re.I)
-        title = clean(line.get_text(" ", strip=True)).removeprefix("Dissertation:").strip()
-        if author and title:
-            yield dissertation(*author.groups(), title, year, url, "math-graduating-class")
+    heading = soup.find(["h2", "h3", "h4"], string=DOCTORATE)
+    if not heading:
+        return
+    section = heading.parent
+    for block in section.find_all(["p", "div", "h2", "h3", "h4", "br"]):
+        block.insert_before("\n")
+        block.insert_after("\n")
+    lines = [clean(line) for line in section.get_text().splitlines() if clean(line)]
+    start = next(i for i, line in enumerate(lines) if DOCTORATE.fullmatch(line))
+    end = next((i for i in range(start + 1, len(lines)) if NEXT_DEGREE.fullmatch(lines[i])), len(lines))
+    for author_line, title_line in zip(lines[start + 1:end:2], lines[start + 2:end:2]):
+        match = AUTHOR_ADVISORS.fullmatch(author_line.split("|", 1)[0].strip())
+        if match:
+            author, advisor = match.groups()
+            advisor = re.sub(r"^advisors?:\s*", "", advisor, flags=re.I)
+            title = re.sub(r"^Dissertation:\s*", "", title_line, flags=re.I).replace(r"\$", "$")
+            if title:
+                yield dissertation(author, advisor, title, year, url, "math-graduating-class")
 
 
 def from_newsletter(path, year, url):

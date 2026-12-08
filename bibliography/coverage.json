@@ -5,19 +5,19 @@
     "1920s.jsonl": 98,
     "1930s.jsonl": 38,
     "1940s.jsonl": 32,
-    "1950s.jsonl": 203,
-    "1960s.jsonl": 665,
-    "1970s.jsonl": 1205,
-    "1980s.jsonl": 1822,
-    "1990s.jsonl": 3488,
-    "2000s.jsonl": 6451,
-    "2010s.jsonl": 8811,
-    "2020s.jsonl": 8004,
-    "undated.jsonl": 168
+    "1950s.jsonl": 229,
+    "1960s.jsonl": 715,
+    "1970s.jsonl": 1251,
+    "1980s.jsonl": 1863,
+    "1990s.jsonl": 3542,
+    "2000s.jsonl": 6465,
+    "2010s.jsonl": 8940,
+    "2020s.jsonl": 8185,
+    "undated.jsonl": 170
   },
   "link_coverage": {
-    "venue_only": 396,
-    "work_url": 30644
+    "venue_only": 515,
+    "work_url": 31068
   },
   "partial_sources": [
     "department-applied-mathematics",
@@ -27,33 +27,48 @@
     "department-mathematics",
     "department-statistics"
   ],
-  "records": 31040,
+  "records": 31583,
   "records_by_evidence": {
     "appointment-window": 147,
-    "author-bibliography": 281,
-    "degree-roster": 547,
+    "author-bibliography": 694,
+    "degree-roster": 581,
     "faculty-publication-list": 67,
     "indexed-affiliation": 24474,
     "institutional-repository": 968,
+    "library-catalog": 3,
     "printed-math-affiliation": 5247,
+    "publisher-advertisement": 1,
+    "publisher-metadata": 222,
     "publisher-series-list": 17,
+    "repository-subject": 1147,
     "uw-report-series": 80,
     "uw-research-program": 269,
-    "verified-bibliographic-source": 76
+    "verified-bibliographic-source": 78,
+    "work-archive": 1
   },
   "records_by_source": {
     "amath-books": 15,
+    "ams": 1,
     "applied-dissertations": 209,
+    "british-national-bibliography": 1,
+    "cinii": 2,
+    "crossref": 220,
     "curated": 93,
+    "grunbaum-bibliography": 200,
+    "jstor": 1,
+    "klee-bibliography": 119,
     "lee-publications": 23,
     "math-ai": 14,
-    "math-graduating-class": 14,
+    "math-graduating-class": 48,
     "math-newsletter": 82,
     "math-publications": 8,
+    "michael-bibliography": 97,
     "openalex": 24474,
     "openalex-author-window": 147,
     "openalex-math-byline": 5247,
+    "publisher": 2,
     "researchworks": 968,
+    "researchworks-subject": 1147,
     "reu": 255,
     "rtr": 258,
     "stat-faculty-books": 44,
@@ -61,27 +76,27 @@
     "stat-theses": 242
   },
   "records_by_type": {
-    "article": 20291,
-    "book": 337,
-    "book-chapter": 2553,
+    "article": 20484,
+    "book": 338,
+    "book-chapter": 2582,
     "book-review": 194,
     "conference-abstract": 381,
-    "conference-paper": 2199,
+    "conference-paper": 2200,
     "data-paper": 3,
-    "dissertation": 342,
-    "doctoral-dissertation": 930,
+    "dissertation": 258,
+    "doctoral-dissertation": 1214,
     "editorial": 225,
     "erratum": 131,
-    "lecture-notes": 4,
+    "lecture-notes": 6,
     "letter": 176,
-    "masters-thesis": 158,
-    "other": 94,
+    "masters-thesis": 267,
+    "other": 96,
     "preprint": 1760,
     "reference-entry": 186,
-    "report": 439,
+    "report": 444,
     "review": 552,
     "software-paper": 16,
-    "thesis": 64,
+    "thesis": 65,
     "undergraduate-thesis": 5
   },
   "snapshot_date": "2026-12-08",
@@ -378,17 +393,17 @@
       "by_year": {
         "2019": {
           "available": true,
-          "extracted": 1,
+          "extracted": 12,
           "url": "https://math.washington.edu/news/2019/12/04/2019-graduating-class"
         },
         "2020": {
           "available": true,
-          "extracted": 1,
+          "extracted": 10,
           "url": "https://math.washington.edu/news/2021/01/29/2020-graduating-class"
         },
         "2021": {
           "available": true,
-          "extracted": 1,
+          "extracted": 18,
           "url": "https://math.washington.edu/news/2021/12/14/2021-graduating-class"
         },
         "2022": {
@@ -538,6 +553,357 @@
       "reported": 0,
       "retrieved": 0,
       "source": "openalex-author-window"
+    },
+    "researchworks-subject-algebra": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Algebra%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Algebra"
+    },
+    "researchworks-subject-algebraic-geometry": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Algebraic+geometry%2Cequals&page=0&size=100",
+      "reported": 3,
+      "retrieved": 3,
+      "source": "researchworks-subject",
+      "subject": "Algebraic geometry"
+    },
+    "researchworks-subject-algebraic-topology": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Algebraic+topology%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Algebraic topology"
+    },
+    "researchworks-subject-analysis": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Analysis%2Cequals&page=0&size=100",
+      "reported": 5,
+      "retrieved": 5,
+      "source": "researchworks-subject",
+      "subject": "Analysis"
+    },
+    "researchworks-subject-applied-mathematics": {
+      "complete": true,
+      "pages": 3,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Applied+mathematics%2Cequals&page=0&size=100",
+      "reported": 233,
+      "retrieved": 233,
+      "source": "researchworks-subject",
+      "subject": "Applied mathematics"
+    },
+    "researchworks-subject-biostatistics": {
+      "complete": true,
+      "pages": 3,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Biostatistics%2Cequals&page=0&size=100",
+      "reported": 282,
+      "retrieved": 282,
+      "source": "researchworks-subject",
+      "subject": "Biostatistics"
+    },
+    "researchworks-subject-combinatorics": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Combinatorics%2Cequals&page=0&size=100",
+      "reported": 4,
+      "retrieved": 4,
+      "source": "researchworks-subject",
+      "subject": "Combinatorics"
+    },
+    "researchworks-subject-computational-mathematics": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Computational+mathematics%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Computational mathematics"
+    },
+    "researchworks-subject-control-theory": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Control+theory%2Cequals&page=0&size=100",
+      "reported": 2,
+      "retrieved": 2,
+      "source": "researchworks-subject",
+      "subject": "Control theory"
+    },
+    "researchworks-subject-cryptography": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Cryptography%2Cequals&page=0&size=100",
+      "reported": 2,
+      "retrieved": 2,
+      "source": "researchworks-subject",
+      "subject": "Cryptography"
+    },
+    "researchworks-subject-differential-equations": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Differential+equations%2Cequals&page=0&size=100",
+      "reported": 1,
+      "retrieved": 1,
+      "source": "researchworks-subject",
+      "subject": "Differential equations"
+    },
+    "researchworks-subject-differential-geometry": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Differential+geometry%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Differential geometry"
+    },
+    "researchworks-subject-discrete-mathematics": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Discrete+mathematics%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Discrete mathematics"
+    },
+    "researchworks-subject-dynamical-systems": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Dynamical+systems%2Cequals&page=0&size=100",
+      "reported": 8,
+      "retrieved": 8,
+      "source": "researchworks-subject",
+      "subject": "Dynamical systems"
+    },
+    "researchworks-subject-econometrics": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Econometrics%2Cequals&page=0&size=100",
+      "reported": 3,
+      "retrieved": 3,
+      "source": "researchworks-subject",
+      "subject": "Econometrics"
+    },
+    "researchworks-subject-functional-analysis": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Functional+analysis%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Functional analysis"
+    },
+    "researchworks-subject-geometry": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Geometry%2Cequals&page=0&size=100",
+      "reported": 7,
+      "retrieved": 7,
+      "source": "researchworks-subject",
+      "subject": "Geometry"
+    },
+    "researchworks-subject-graph-theory": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Graph+theory%2Cequals&page=0&size=100",
+      "reported": 5,
+      "retrieved": 5,
+      "source": "researchworks-subject",
+      "subject": "Graph theory"
+    },
+    "researchworks-subject-group-theory": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Group+theory%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Group theory"
+    },
+    "researchworks-subject-mathematical-biology": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Mathematical+biology%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Mathematical biology"
+    },
+    "researchworks-subject-mathematical-logic": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Mathematical+logic%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Mathematical logic"
+    },
+    "researchworks-subject-mathematical-modeling": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Mathematical+modeling%2Cequals&page=0&size=100",
+      "reported": 3,
+      "retrieved": 3,
+      "source": "researchworks-subject",
+      "subject": "Mathematical modeling"
+    },
+    "researchworks-subject-mathematical-physics": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Mathematical+physics%2Cequals&page=0&size=100",
+      "reported": 1,
+      "retrieved": 1,
+      "source": "researchworks-subject",
+      "subject": "Mathematical physics"
+    },
+    "researchworks-subject-mathematics": {
+      "complete": true,
+      "pages": 3,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Mathematics%2Cequals&page=0&size=100",
+      "reported": 285,
+      "retrieved": 285,
+      "source": "researchworks-subject",
+      "subject": "Mathematics"
+    },
+    "researchworks-subject-mathematics-education": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Mathematics+education%2Cequals&page=0&size=100",
+      "reported": 19,
+      "retrieved": 19,
+      "source": "researchworks-subject",
+      "subject": "Mathematics education"
+    },
+    "researchworks-subject-number-theory": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Number+theory%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Number theory"
+    },
+    "researchworks-subject-numerical-analysis": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Numerical+analysis%2Cequals&page=0&size=100",
+      "reported": 1,
+      "retrieved": 1,
+      "source": "researchworks-subject",
+      "subject": "Numerical analysis"
+    },
+    "researchworks-subject-operations-research": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Operations+research%2Cequals&page=0&size=100",
+      "reported": 66,
+      "retrieved": 66,
+      "source": "researchworks-subject",
+      "subject": "Operations research"
+    },
+    "researchworks-subject-optimization": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Optimization%2Cequals&page=0&size=100",
+      "reported": 36,
+      "retrieved": 36,
+      "source": "researchworks-subject",
+      "subject": "Optimization"
+    },
+    "researchworks-subject-partial-differential-equations": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Partial+differential+equations%2Cequals&page=0&size=100",
+      "reported": 3,
+      "retrieved": 3,
+      "source": "researchworks-subject",
+      "subject": "Partial differential equations"
+    },
+    "researchworks-subject-probability": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Probability%2Cequals&page=0&size=100",
+      "reported": 4,
+      "retrieved": 4,
+      "source": "researchworks-subject",
+      "subject": "Probability"
+    },
+    "researchworks-subject-probability-theory": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Probability+theory%2Cequals&page=0&size=100",
+      "reported": 1,
+      "retrieved": 1,
+      "source": "researchworks-subject",
+      "subject": "Probability theory"
+    },
+    "researchworks-subject-quantitative-ecology": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Quantitative+ecology%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Quantitative ecology"
+    },
+    "researchworks-subject-representation-theory": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Representation+theory%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Representation theory"
+    },
+    "researchworks-subject-scientific-computing": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Scientific+computing%2Cequals&page=0&size=100",
+      "reported": 1,
+      "retrieved": 1,
+      "source": "researchworks-subject",
+      "subject": "Scientific computing"
+    },
+    "researchworks-subject-statistics": {
+      "complete": true,
+      "pages": 4,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Statistics%2Cequals&page=0&size=100",
+      "reported": 347,
+      "retrieved": 347,
+      "source": "researchworks-subject",
+      "subject": "Statistics"
+    },
+    "researchworks-subject-stochastic-processes": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Stochastic+processes%2Cequals&page=0&size=100",
+      "reported": 2,
+      "retrieved": 2,
+      "source": "researchworks-subject",
+      "subject": "Stochastic processes"
+    },
+    "researchworks-subject-theoretical-computer-science": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Theoretical+Computer+Science%2Cequals&page=0&size=100",
+      "reported": 0,
+      "retrieved": 0,
+      "source": "researchworks-subject",
+      "subject": "Theoretical Computer Science"
+    },
+    "researchworks-subject-topology": {
+      "complete": true,
+      "pages": 1,
+      "query": "https://digital.lib.washington.edu/server/api/discover/search/objects?f.subject=Topology%2Cequals&page=0&size=100",
+      "reported": 7,
+      "retrieved": 7,
+      "source": "researchworks-subject",
+      "subject": "Topology"
     },
     "reu": {
       "extracted": 303,

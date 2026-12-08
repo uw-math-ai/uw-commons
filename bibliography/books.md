@@ -30,22 +30,25 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
 - Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-662-29794-0>). Springer eBooks.
 - Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-642-88044-5>). Springer eBooks.
-- Branko Grünbaum (1967). **Convex Polytopes**. Interscience.
+- Branko Grünbaum (1967). [Convex Polytopes](<https://ci.nii.ac.jp/ncid/BA27599082>). John Wiley–Interscience.
 - Martin Arkowitz, C. R. Curjel (1967). [Groups of Homotopy Classes](<https://doi.org/10.1007/bfb0099647>). Lecture notes in mathematics.
+- Branko Grünbaum, L. Danzer, V. Klee (1968). **Helly's Theorem and its Applications**. Translated by S. I. Zalgaller, edited by I. M. Yaglom. Mir Publ., Moscow 1968. 160 pp.
 
 ## 1970s
 
 - R. Tyrrell Rockafellar (1970). [Convex Analysis](<https://press.princeton.edu/books/paperback/9780691015866/convex-analysis>). Princeton University Press.
-- Branko Grünbaum (1972). [Arrangements and Spreads](<https://doi.org/10.1090/cbms/010>). American Mathematical Society and CBMS.
+- B. Grünbaum (1972). [Arrangements and Spreads](<https://doi.org/10.1090/cbms/010>). CBMS Regional Conference Series in Mathematics.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups I](<https://doi.org/10.1007/978-3-642-50275-0>). Springer eBooks.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups II](<https://doi.org/10.1007/978-3-642-51640-5>). Springer eBooks.
 - Ralph Tyrrell Rockafellar (1974). [Conjugate Duality and Optimization](<https://doi.org/10.1137/1.9781611970524>). Society for Industrial and Applied Mathematics eBooks.
 - Branko Grünbaum (1974). [Lectures on Arrangements](<https://hdl.handle.net/1773/15699>). University of Washington.
 - Elizabeth Thompson (1975). [Human Evolutionary Trees](<https://www.cambridge.org/us/universitypress/subjects/life-sciences/evolutionary-biology/human-evolutionary-trees?format=PB&isbn=9780521099455>).
+- Branko Grünbaum (1975). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf#page=15>). University of Washington.
 - Werner Krabs (1975). [Optimierung und Approximation](<https://doi.org/10.1007/978-3-322-94887-8>). Vieweg+Teubner eBooks.
 - Allen Louis Edwards (1976). [An Introduction to Linear Regression and Correlation](<http://bvbr.bib-bvb.de:8991/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=000136650&sequence=000002&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA>).
 - Gerald B. Folland (1976). **Introduction to Partial Differential Equations**. Princeton University Press.
 - Robert B. Warfield (1976). [Nilpotent Groups](<https://doi.org/10.1007/bfb0080152>). Lecture notes in mathematics.
+- Branko Grünbaum, G. C. Shephard (1978). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf>). University of Washington.
 - Nicolas R. Coleff, Miguel E. Herrera (1978). [Les Courants Résiduels Associés à une Forme Méromorphe](<https://doi.org/10.1007/bfb0068349>). Lecture notes in mathematics.
 - Jerzy Dydak, Jack Segal (1978). [Shape Theory](<https://doi.org/10.1007/bfb0067572>). Lecture notes in mathematics.
 - Author unrecorded (1978). [The Measurement of Biological Shape and Shape Change](<https://link.springer.com/book/10.1007/978-3-642-93093-5>).
@@ -70,14 +73,14 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland (1984). **Real Analysis: Modern Techniques and Their Applications**. John Wiley & Sons.
 - Jürgen Franke, Wolfgang Karl Härdle, Doug Martin, Sonderforschungsbereich-Stochastische Mathematische Modelle. (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
 - Elizabeth Thompson (1986). [Pedigree Analysis in Human Genetics](<https://stat.uw.edu/node/10207>).
+- Branko Grünbaum, G. C. Shephard (1986). [Tilings and Patterns](<https://ci.nii.ac.jp/ncid/BA00245362>). W. H. Freeman.
 - Neal Koblitz (1987). [A Course in Number Theory and Cryptography](<https://doi.org/10.1007/978-1-4684-0310-7>). Springer.
 - Sibe Mardešić, Jack Segal (1987). [Geometric Topology and Shape Theory](<https://doi.org/10.1007/bfb0081412>). Lecture notes in mathematics.
-- Branko Grünbaum, G. C. Shephard (1987). **Tilings and Patterns**. W. H. Freeman.
 - Ramesh Gangolli, Veeravalli S. Varadarajan (1988). [Harmonic Analysis of Spherical Functions on Real Reductive Groups](<https://doi.org/10.1007/978-3-642-72956-0>). Springer eBooks.
 - Leon Jay Gleser, Michael D. Perlman, S. James Press, Allan R. Sampson (1989). [Contributions to Probability and Statistics](<https://doi.org/10.1007/978-1-4612-3678-8>). Springer eBooks.
 - R. R. Phelps (1989). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-662-21569-2>). Lecture notes in mathematics.
 - Gerald B. Folland (1989). **Harmonic Analysis in Phase Space**. Princeton University Press.
-- Branko Grünbaum, G. C. Shephard (1989). [Tilings and Patterns: An Introduction](<https://obnb.uk/a00303277-branko-grunbaum>). W. H. Freeman.
+- Branko Grünbaum, G. C. Shephard (1989). [Tilings and Patterns: An Introduction](<https://obnb.uk/p8094519-tilings-and-patterns-an-introduction>). W. H. Freeman.
 
 ## 1990s
 
@@ -164,7 +167,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - J. D. Murray (2002). [Mathematical Biology: I. An Introduction](<https://doi.org/10.1007/b98868>). Interdisciplinary applied mathematics.
 - Shanti S. Gupta, Shanker Shyam S. Panchapakesan (2002). [Multiple Decision Procedures: Theory and Methodology of Selecting and Ranking Populations](<https://doi.org/10.1137/1.9780898719161>). Society for Industrial and Applied Mathematics eBooks.
 - David Madigan, Martha Nason (2002). [Statistics perspective on data and knowledge](<http://dl.acm.org/citation.cfm?id=778212.778237>). Oxford University Press eBooks.
-- Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Springer.
+- Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Graduate Texts in Mathematics 221, Springer, 2003.
 - J. L. Nazareth (2003). [Differentiable Optimization and Equation Solving](<https://doi.org/10.1007/b97521>). Springer eBooks.
 - László Lovász, József Pelikán, Katalin Vesztergombi (2003). [Discrete Mathematics](<https://doi.org/10.1007/b97469>). Undergraduate texts in mathematics.
 - J. Hoffmann-Jørgensen, Jon A. Wellner, Michael B. Marcus (2003). [High Dimensional Probability III](<https://doi.org/10.1007/978-3-0348-8059-6>). Birkhäuser Basel eBooks.
@@ -367,7 +370,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (undated). [Mathematical Aspects of General Relativity](<https://sites.math.washington.edu/~warner/MAGR_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Periods and Real Numbers](<https://sites.math.washington.edu/~warner/periods_and_real_numbers.pdf>). University of Washington.
 - Garth Warner (undated). [Positivity](<https://sites.math.washington.edu/~warner/Positivity_Warner.pdf>). University of Washington.
-- Garth Warner (undated). [Quantum Field Theory Seminar](<https://sites.math.washington.edu/~warner/QFTSeminar_Warner.pdf>). University of Washington.
+- Garth Warner (undated). [Quantum Field Theory Seminar](<https://sites.math.washington.edu/~warner/QFT2Seminar_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Quantum Gauge Theory Seminar](<https://sites.math.washington.edu/~warner/QGTSeminar_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Reconstruction Theory](<https://sites.math.washington.edu/~warner/ReconTh_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Sets and Classes: Operational Theory](<https://sites.math.washington.edu/~warner/Sets_and_Classes.pdf>). University of Washington.

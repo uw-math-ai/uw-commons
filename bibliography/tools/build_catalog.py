@@ -11,7 +11,8 @@ from urllib.parse import urlencode
 
 from department_sources import department_records
 from graduation_sources import mathematics_degrees
-from harvest_researchworks import ENDPOINT, SETS
+from harvest_researchworks import (ENDPOINT, SETS, SUBJECTS, search_result, subject_slug,
+                                   subject_snapshot, subject_url)
 from records import clean, evidence, identify, normalized, record, valid_url
 
 CATALOG = Path(__file__).resolve().parents[1]
@@ -152,6 +153,34 @@ def year_from(value):
     return None
 
 
+def repository_record(info, handle, source, links=(), *, undergraduate=False, fallback_type=None):
+    title = next(iter(info["title"]), "")
+    kind = RESEARCHWORKS_TYPES.get(next(iter(info["type"]), "").lower(), fallback_type)
+    if not title or not kind:
+        return None
+    note = next(iter(info["description"]), "")
+    if kind == "thesis":
+        if undergraduate:
+            kind = "undergraduate-thesis"
+        elif "ph.d" in note.lower() or re.search(r"thesis \(doctor", note, re.I):
+            kind = "doctoral-dissertation"
+        elif any(x in note.lower() for x in ("m.s.", "m.a.", "master")):
+            kind = "masters-thesis"
+    links = list(links) + [u.replace("http://hdl.handle.net/", "https://hdl.handle.net/")
+                           for u in info["identifier.uri"]]
+    for doi in info["identifier.doi"]:
+        links.append(doi if valid_url(doi) else "https://doi.org/" + doi)
+    year = next(iter(info["date.submitted"] or info["date.issued"]), "")
+    venue = next(iter(info["publisher"]), None)
+    extra = {"degree": note} if kind in THESIS_TYPES and note else {}
+    if info["contributor.advisor"]:
+        extra["advisors"] = info["contributor.advisor"]
+    return record("rw:" + handle, title, info["contributor.author"] or info["creator"],
+                  year_from(year), kind,
+                  venue or ("University of Washington" if kind in THESIS_TYPES else None),
+                  [source], links, **extra)
+
+
 def researchworks_records(raw, coverage):
     for collection, label in SETS.items():
         paths = sorted((raw / "researchworks" / collection).glob("*.xml"))
@@ -181,38 +210,60 @@ def researchworks_records(raw, coverage):
                         key += "." + qualifier
                     if field.text:
                         info[key].append(clean(field.text))
-                title = next(iter(info["title"]), "")
-                kind = RESEARCHWORKS_TYPES.get(next(iter(info["type"]), "").lower())
-                if not title or not kind:
-                    continue
-                note = next(iter(info["description"]), "")
-                if kind == "thesis":
-                    if collection == "col_1773_36939":
-                        kind = "undergraduate-thesis"
-                    elif "ph.d" in note.lower():
-                        kind = "doctoral-dissertation"
-                    elif any(x in note.lower() for x in ("m.s.", "m.a.", "master")):
-                        kind = "masters-thesis"
                 url = ENDPOINT + "?" + urlencode({"verb": "GetRecord",
                                                   "metadataPrefix": "dim", "identifier": oid})
-                links = [u.replace("http://hdl.handle.net/", "https://hdl.handle.net/")
-                         for u in info["identifier.uri"]]
-                for doi in info["identifier.doi"]:
-                    links.append(doi if valid_url(doi) else "https://doi.org/" + doi)
-                year = next(iter(info["date.submitted"] or info["date.issued"]), "")
-                venue = next(iter(info["publisher"]), None)
-                extra = {"degree": note} if kind in THESIS_TYPES and note else {}
-                if info["contributor.advisor"]:
-                    extra["advisors"] = info["contributor.advisor"]
-                yield record("rw:" + oid.rsplit(":", 1)[-1], title,
-                             info["contributor.author"] or info["creator"], year_from(year), kind,
-                             venue or ("University of Washington" if kind in THESIS_TYPES else None),
-                             [evidence("researchworks", url, "institutional-repository",
-                                       collection=label)], links, **extra)
+                source = evidence("researchworks", url, "institutional-repository", collection=label)
+                row = repository_record(info, oid.rsplit(":", 1)[-1], source,
+                                        undergraduate=collection == "col_1773_36939")
+                if row:
+                    yield row
         coverage[collection] = {
             "source": "researchworks", "collection": label, "pages": len(paths),
             "retrieved": count, "reported": expected,
             "complete": not bool(token is not None and token.text),
+        }
+
+
+def researchworks_subjects(raw, coverage):
+    root = raw / "researchworks-subjects"
+    for subject in SUBJECTS:
+        first = subject_snapshot(root, subject, 0)
+        if not first.exists():
+            continue
+        header = search_result(first.read_bytes())["page"]
+        total = header["totalElements"]
+        seen = set()
+        pages = 0
+        for number in range(max(1, header["totalPages"])):
+            path = subject_snapshot(root, subject, number)
+            if not path.exists():
+                break
+            results = search_result(path.read_bytes())
+            page = results["page"]
+            if page["number"] != number or page["totalElements"] != total:
+                raise ValueError(f"{path}: inconsistent repository pagination")
+            pages += 1
+            for result in results.get("_embedded", {}).get("objects", []):
+                item = result["_embedded"]["indexableObject"]
+                handle = item["handle"]
+                if handle in seen:
+                    continue
+                seen.add(handle)
+                info = defaultdict(list, {
+                    name.removeprefix("dc."): [clean(entry["value"]) for entry in values]
+                    for name, values in item["metadata"].items() if name.startswith("dc.")
+                })
+                info["title"] = info["title"] or [item["name"]]
+                url = f"https://digital.lib.washington.edu/researchworks/items/{item['uuid']}"
+                source = evidence("researchworks-subject", url, "repository-subject", subject=subject)
+                row = repository_record(info, handle, source, [f"https://hdl.handle.net/{handle}"],
+                                        fallback_type="other")
+                if row:
+                    yield row
+        coverage["researchworks-subject-" + subject_slug(subject)] = {
+            "source": "researchworks-subject", "subject": subject, "query": subject_url(subject),
+            "pages": pages, "retrieved": len(seen), "reported": total,
+            "complete": len(seen) == total,
         }
 
 
@@ -235,9 +286,22 @@ def work_keys(item):
         title = normalized(item["title"])
         if len(title) >= 22:
             yield f"thesis:{normalized(surname)}:{title}"
+        if item["type"] == "doctoral-dissertation" and item["year"] and any(
+            e.get("program") == "Mathematics" or e.get("collection") == SETS["col_1773_4939"]
+            for e in item["evidence"]
+        ):
+            if "," in author:
+                last, first = author.split(",", 1)
+                author = first + " " + last
+            yield f"math-doctorate:{item['year']}:{normalized(author)}"
 
 
 def merge_into(existing, incoming):
+    if (existing["type"] in THESIS_TYPES and incoming["type"] in THESIS_TYPES
+            and normalized(existing["title"]) != normalized(incoming["title"])):
+        variants = existing.setdefault("alternate_titles", [])
+        if incoming["title"] not in variants:
+            variants.append(incoming["title"])
     for key in ("links", "evidence"):
         for value in incoming[key]:
             if value not in existing[key]:
@@ -375,7 +439,7 @@ def main():
     curated = [json.loads(line) for line in (CATALOG / "curated.jsonl").read_text().splitlines() if line]
     items = combine((curated, researchworks_records(args.raw, coverage),
                      department_records(args.raw, coverage), mathematics_degrees(args.raw, coverage),
-                     openalex_records(args.raw, coverage)))
+                     researchworks_subjects(args.raw, coverage), openalex_records(args.raw, coverage)))
     write_records(args.output, items, coverage, args.date, allow_partial=args.allow_partial)
 
 
