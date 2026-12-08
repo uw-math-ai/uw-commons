@@ -37,6 +37,13 @@ def people(text):
     return [p for p in parts if p and p != "and"]
 
 
+def citation_authors(text):
+    names = re.sub(r"[, ]+et al\.?$", "", clean(text), flags=re.I).rstrip(".")
+    if re.fullmatch(r"[^,;]+, [A-Z][^,;]+", names) and " and " not in names:
+        return [names]
+    return people(names)
+
+
 def links_in(node, base):
     for link in node.select("a[href]"):
         target = link.get("href", "").strip()
@@ -189,7 +196,7 @@ def math_publications(soup, url, raw_dir):
         match = re.match(r'^(.+?)[.,]\s*["“](.+?)["”]\s*(.*)$', raw)
         if match:
             author, title, location = match.groups()
-            authors = [author] if re.fullmatch(r"[^,]+, [^,]+", author) else people(author)
+            authors = citation_authors(author)
         else:
             # The entry URL supplies a specific title when citation punctuation varies.
             path = raw_dir / f"math-publication-{number:02d}.html"
@@ -202,7 +209,7 @@ def math_publications(soup, url, raw_dir):
                 sample = re.search(re.escape(title), raw, re.I)
                 prefix = raw[:sample.start()].rstrip(" .,")
                 if prefix:
-                    authors = people(prefix)
+                    authors = citation_authors(prefix)
                 else:
                     after = raw[sample.end():].lstrip("., ")
                     authors = people(after.split(",")[0]) if " and " in after.split(",")[0] else []

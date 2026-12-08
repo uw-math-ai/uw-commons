@@ -25,13 +25,14 @@ An `indexed-affiliation` match uses OpenAlex’s affiliation and topic inference
 
 Keep hand-researched entries in `curated.jsonl`. Retain a source link that supports the UW connection and work identity. Where only a citation or holding is available, include it. For a reviewable batch, report retrieved and published counts and note any ambiguous source matches.
 
-The import tools keep their source snapshots outside the tracked catalog. The repository contains citations and links.
+The import tools keep source snapshots outside the tracked catalog. Completed downloads resume from their checkpoints if rerun in the same directory. To refresh the catalog, start with a new, empty snapshot directory and harvest the full set of sources documented in the previous coverage manifest. Build against a separate output directory when exploring a partial source snapshot. The publication build checks completeness before changing the catalog.
 
 ```sh
 python3 -m pip install -r bibliography/tools/requirements.txt
-python3 bibliography/tools/harvest_researchworks.py .lake/bibliography-sources/researchworks
-python3 bibliography/tools/department_sources.py .lake/bibliography-sources
-# See SOURCES.md for the OpenAlex filters and year partitions.
-python3 bibliography/tools/build_catalog.py .lake/bibliography-sources
+snapshot=".lake/bibliography-sources-$(date -u +%Y-%m-%d)"
+python3 bibliography/tools/harvest_researchworks.py "$snapshot/researchworks"
+python3 bibliography/tools/department_sources.py "$snapshot"
+# Harvest each OpenAlex partition and historical source listed in SOURCES.md.
+python3 bibliography/tools/build_catalog.py "$snapshot"
 python3 bibliography/tools/verify_catalog.py
 ```

@@ -38,10 +38,10 @@ def number_of_pages(response):
     return (response["meta"]["count"] + 199) // 200
 
 
-def harvest(out, criteria):
+def harvest(out, criteria, *, use_uw_filter=True):
     out.mkdir(parents=True, exist_ok=True)
     parameters = {
-        "filter": f"{UW},{criteria}",
+        "filter": f"{UW},{criteria}" if use_uw_filter else criteria,
         "per_page": 200,
         "sort": "publication_year:asc",
         "select": FIELDS,
@@ -80,5 +80,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("criteria", help="Filter clauses appended to UW's institutional lineage")
+    parser.add_argument("--author-window", action="store_true",
+                        help="Use explicit author IDs and documented dates instead of the UW affiliation filter")
     args = parser.parse_args()
-    harvest(args.output, args.criteria)
+    harvest(args.output, args.criteria, use_uw_filter=not args.author_window)

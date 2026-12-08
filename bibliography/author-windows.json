@@ -1,0 +1,62 @@
+{
+  "bell": {
+    "author": "Eric Temple Bell",
+    "openalex": ["A5103429554"],
+    "first": 1912,
+    "last": 1926,
+    "sources": [
+      "https://www.nasonline.org/wp-content/uploads/2024/06/bell-et.pdf#page=7",
+      "https://www.washington.edu/students/gencat/archive/GenCat1920-22v1.pdf#page=14"
+    ]
+  },
+  "moritz": {
+    "author": "Robert Edouard Moritz",
+    "openalex": ["A5050399135", "A5148359086"],
+    "first": 1904,
+    "last": 1940,
+    "sources": [
+      "https://www.washington.edu/students/gencat/archive/GenCat1935-36v1.pdf#page=30",
+      "https://doi.org/10.1090/S0002-9904-1941-07403-3"
+    ]
+  },
+  "ranum": {
+    "author": "Arthur Ranum",
+    "openalex": ["A5067455924"],
+    "first": 1897,
+    "last": 1904,
+    "sources": [
+      "https://www2.math.cornell.edu/m/node/6952",
+      "https://www.washington.edu/students/gencat/archive/GenCat1902-04v1.pdf#page=14"
+    ]
+  },
+  "neikirk": {
+    "author": "Lewis Irving Neikirk",
+    "openalex": ["A5024175120"],
+    "first": 1911,
+    "last": 1930,
+    "sources": [
+      "https://www.washington.edu/students/gencat/archive/GenCat1913-15v1.pdf#page=30",
+      "https://www.washington.edu/students/gencat/archive/GenCat1930-31v1.pdf#page=23"
+    ]
+  },
+  "carpenter": {
+    "author": "Allen Fuller Carpenter",
+    "openalex": ["A5040047988"],
+    "first": 1909,
+    "last": 1931,
+    "sources": [
+      "https://www.washington.edu/students/gencat/archive/GenCat1909-11v1.pdf#page=155",
+      "https://www.washington.edu/students/gencat/archive/GenCat1931-32v1.pdf#page=312"
+    ]
+  },
+  "winger": {
+    "author": "Roy Martin Winger",
+    "openalex": ["A5048540362", "A5148183308"],
+    "first": 1919,
+    "last": 1931,
+    "sources": [
+      "https://www.washington.edu/students/gencat/archive/GenCat1919-21v1.pdf#page=21",
+      "https://www.washington.edu/students/gencat/archive/GenCat1931-32v1.pdf#page=312"
+    ]
+  }
+}
