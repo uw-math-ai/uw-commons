@@ -10,15 +10,15 @@
     "1970s.jsonl": 1287,
     "1980s.jsonl": 1897,
     "1990s.jsonl": 3633,
-    "2000s.jsonl": 6575,
+    "2000s.jsonl": 6586,
     "2010s.jsonl": 9127,
     "2020s.jsonl": 8416,
     "undated.jsonl": 174
   },
   "link_coverage": {
     "citation_only": 6,
-    "venue_only": 616,
-    "work_url": 31798
+    "venue_only": 625,
+    "work_url": 31800
   },
   "partial_sources": [
     "department-applied-mathematics",
@@ -28,7 +28,7 @@
     "department-mathematics",
     "department-statistics"
   ],
-  "records": 32420,
+  "records": 32431,
   "records_by_evidence": {
     "appointment-window": 355,
     "archival-reprint-inventory": 55,
@@ -44,11 +44,14 @@
     "author-work-affiliation-note": 1,
     "campus-publication-list": 10,
     "contributor-affiliation": 1,
+    "degree-confirmation": 1,
     "degree-record": 44,
-    "degree-roster": 670,
+    "degree-roster": 707,
     "department-graduate-publications": 64,
     "department-submission-citation": 3,
-    "dissertation-bibliography": 1,
+    "dissertation-bibliography": 2,
+    "dissertation-defense": 17,
+    "dissertation-title-page": 1,
     "doctoral-degree": 2,
     "doctoral-dissertation-citation": 4,
     "faculty-appointment": 724,
@@ -109,6 +112,7 @@
     "work-citation": 52
   },
   "records_by_source": {
+    "aim-bibliography": 1,
     "amath-books": 15,
     "amath-graduate-self-study": 128,
     "american-mathematical-society": 1,
@@ -188,7 +192,7 @@
     "maa-convergence": 7,
     "math-ai": 14,
     "math-graduating-class": 48,
-    "math-newsletter": 149,
+    "math-newsletter": 186,
     "math-publications": 8,
     "mathematics-genealogy-project": 44,
     "mathnet-author-affiliation": 1,
@@ -221,6 +225,7 @@
     "publisher-front-matter": 2,
     "publisher-or-library": 14,
     "publisher-preview": 1,
+    "qerm-program-review": 1,
     "rainwater-bibliography": 18,
     "researchworks": 979,
     "researchworks-campus": 15,
@@ -266,6 +271,7 @@
     "uw-mathematics": 5,
     "uw-mathematics-history": 37,
     "uw-mathematics-newsletter": 57,
+    "uw-official-notices": 17,
     "uw-pressbooks": 2,
     "uw-project-report": 6,
     "uw-report-catalog": 1,
@@ -289,7 +295,7 @@
     "conference-paper": 2237,
     "data-paper": 3,
     "dissertation": 256,
-    "doctoral-dissertation": 1233,
+    "doctoral-dissertation": 1246,
     "editorial": 225,
     "erratum": 132,
     "lecture-notes": 26,
@@ -301,7 +307,7 @@
     "report": 504,
     "review": 552,
     "software-paper": 16,
-    "thesis": 63,
+    "thesis": 61,
     "undergraduate-thesis": 5
   },
   "snapshot_date": "2026-12-08",
@@ -657,7 +663,8 @@
           "url": "https://math.washington.edu/sites/math/files/documents/newsletters/0506nl.pdf"
         },
         "2006": {
-          "available": false,
+          "available": true,
+          "extracted": 9,
           "url": "https://math.washington.edu/sites/math/files/documents/newsletters/0607nl.pdf"
         },
         "2007": {
