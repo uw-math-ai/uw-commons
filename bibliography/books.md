@@ -198,8 +198,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Warner, Garth (2006). [Mathematical Aspects of General Relativity](<https://hdl.handle.net/1773/2637>).
 - Eric W. Zivot, Jiahui Wang (2006). [Modeling Financial Time Series with S-PLUS®](<https://doi.org/10.1007/0-387-32348-1>). Springer eBooks.
 - David H. Collingwood, K. David Prince (2006). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2006-7.pdf>). University of Washington.
-- Randall LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations](<https://amath.washington.edu/research/publications/finite-difference-methods-ordinary-and-partial-differential-equations>). SIAM.
-- Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). Society for Industrial and Applied Mathematics eBooks.
+- Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). SIAM.
 - Leslie Hogben, Richard Brualdi, Anne Greenbaum, Roy Mathias (2007). [Handbook of Linear Algebra](<https://doi.org/10.1201/9781420010572>). Chapman and Hall/CRC.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079/01>). American Mathematical Society.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
@@ -238,6 +237,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Alan E. Gelfand, Peter John Diggle, Peter M. Guttorp, Montserrat Fuentes (2010). [Handbook of Spatial Statistics](<https://doi.org/10.1201/9781420072884>). CRC Press eBooks.
 - Grünbaum, Branko (2010). [Lectures on Lost Mathematics](<https://hdl.handle.net/1773/15700>).
 - David H. Collingwood, K. David Prince (2010). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2010-11.pdf>). University of Washington.
+- Randall J. LeVeque (2011). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/uwamath583s11/sphinx/notes/html/index.html>). University of Washington.
 - John M. Lee (2011). [Introduction to Topological Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-7940-7>). Springer.
 - Bakhadyr Khoussainov, Nodira Khoussainova (2011). [Lectures on Discrete Mathematics for Computer Science](<https://doi.org/10.1142/8084>). Algebra and discrete mathematics.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
@@ -261,6 +261,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - J. Nathan Kutz (2013). [Data-Driven Modeling & Scientific Computation: Methods for Complex Systems & Big Data](<https://amath.washington.edu/research/publications/data-driven-modeling-scientific-computation-methods-complex-systems-big-data>). Oxford University Press.
 - John Byron Manchak (2013). [Global Space Time Structure](<https://doi.org/10.1093/oxfordhb/9780195392043.013.0017>). Oxford University Press eBooks.
 - Christian Houdré, David M. Mason, Jan Rosiński, Jon A. Wellner (2013). [High Dimensional Probability VI: The Banff Volume](<https://doi.org/10.1007/978-3-0348-0490-5>). Progress in probability.
+- Randall J. LeVeque (2013). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/classes/am583s2013/notes/>). University of Washington.
+- Randall J. LeVeque (2013). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/uwhpsc-coursera/>). University of Washington.
 - Ursula Hamenstädt, Alan W. Reid, Rubi RodrÃ­guez, Steffen Rohde, Michael Wolf (2013). [In the Tradition of Ahlfors-Bers, VI](<https://doi.org/10.1090/conm/590>). Contemporary mathematics - American Mathematical Society.
 - John M. Lee (2013). [Introduction to Smooth Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-9982-5>). Springer.
 - M. Scott Osborne (2013). [Locally Convex Spaces](<https://doi.org/10.1007/978-3-319-02045-7>). Graduate texts in mathematics.
@@ -273,6 +275,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Zhen-Qing Chen, Niels Jacob, Masayoshi Takeda, Toshihiro Uemura (2014). [Festschrift Masatoshi Fukushima](<https://doi.org/10.1142/9129>). Interdisciplinary mathematical sciences.
 - Josh Swanson (2014). [Group Cohomology Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Group_Cohomology_UW2014.pdf>). University of Washington.
 - Elena A. Erosheva, Edoardo M. Airoldi, David Blei, Stephen E. Fienberg (2014). [Handbook of Mixed Membership Models and Their Applications](<https://www.routledge.com/Handbook-of-Mixed-Membership-Models-and-Their-Applications/Airoldi-Blei-Erosheva-Fienberg/p/book/9780367330842>).
+- Randall J. LeVeque (2014). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/classes/am583s2014/notes/>). University of Washington.
 - Robert E. O’Malley (2014). [Historical Developments in Singular Perturbations](<https://doi.org/10.1007/978-3-319-11924-3>). Springer eBooks.
 - Jonathon D. Brown (2014). [Linear Models in Matrix Form: A Hands-On Approach for the Behavioral Sciences](<https://doi.org/10.1007/978-3-319-11734-8>). Springer eBooks.
 - Author unrecorded (2014). [Measuring and Reasoning: Numerical Inference in the Sciences](<https://www.cambridge.org/core/books/measuring-and-reasoning/775EFAD64D7B71950D303427732D6ABD>).
@@ -331,6 +334,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Anup Rao, Amir Yehudayoff (2020). [Communication Complexity: and Applications](<https://doi.org/10.1017/9781108671644>). Cambridge University Press eBooks.
 - Carlos E. Kenig, Lin, Fang Hua, Svitlana Mayboroda, Tatiana Toro (2020). [Harmonic Analysis and Applications](<https://doi.org/10.1090/pcms/027>). IAS/Park City mathematics series.
 - Rachel Heath, Mansuri Ghazala, Bob Rijkers, William Seitz, Dhiraj Sharma (2020). [Measuring Employment: Experimental Evidence from Urban Ghana](<https://doi.org/10.1596/40858>).
+- David I. Ketcheson, Randall J. LeVeque, Mauricio J. del Razo (2020). [Riemann Problems and Jupyter Solutions: Theory and Approximate Solvers for Hyperbolic PDEs](<https://doi.org/10.1137/1.9781611976212>). Society for Industrial and Applied Mathematics.
 - Narayanarao Samba Kumar, Kota Ullas Karanth, James David Nichols, Srinivas Vaidyanathan, Beth Gardner, Jagdish Krishnaswamy (2020). [Spatial Dynamics and Ecology of Large Ungulate Populations in Tropical Forests of India](<https://doi.org/10.1007/978-981-15-6934-0>). Springer eBooks.
 - Donald B Percival, Andrew T. Walden (2020). [Spectral Analysis for Univariate Time Series](<https://www.cambridge.org/us/universitypress/subjects/statistics-probability/statistics-physical-sciences-and-engineering/spectral-analysis-univariate-time-series>). Cambridge University Press eBooks.
 - Ruth Etzioni, Micha Mandel, Roman Gulati (2020). [Statistics for Health Data Science: An Organic Approach](<https://doi.org/10.1007/978-3-030-59889-1>). Springer texts in statistics.
