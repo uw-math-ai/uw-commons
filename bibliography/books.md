@@ -18,7 +18,16 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 - Roy Martin Winger (1923). [An Introduction to Projective Geometry](<https://books.google.com/books?id=gM9AAAAAIAAJ>). D. C. Heath & Company.
 - Robert Édouard Moritz (1923). [Cyclic-harmonic curves; a study in polar coordinates,](<http://hdl.handle.net/2027/uc1.31210002816690>). University of Michigan Library Repository.
+- George Irving Gavett (1925). [A First Course in Statistical Method](<https://catalog.hathitrust.org/Record/006598271>). McGraw-Hill Book Company.
 - Eric Temple Bell, Roy Martin Winger, Allen Fuller Carpenter, Lewis Irving Neikirk, Robert Édouard Moritz (1926). [Five studies in mathematics,](<http://hdl.handle.net/2027/uc1.31210006207953>). University of Michigan Library Repository.
+
+## 1930s
+
+- George Irving Gavett (1937). [A First Course in Statistical Method](<https://catalog.hathitrust.org/Record/001306252>). McGraw-Hill Book Company.
+
+## 1940s
+
+- George Irving Gavett (1941). **Principios de metodología estadística**. Universidad Nacional Autónoma de México, Escuela Nacional de Economía.
 
 ## 1950s
 
