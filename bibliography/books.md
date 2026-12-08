@@ -56,7 +56,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Allen Louis Edwards (1976). [An Introduction to Linear Regression and Correlation](<http://bvbr.bib-bvb.de:8991/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=000136650&sequence=000002&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA>).
 - Gerald B. Folland (1976). [Introduction to Partial Differential Equations](<https://openlibrary.org/books/OL4876057M/Introduction_to_partial_differential_equations>). Princeton University Press.
 - Robert B. Warfield (1976). [Nilpotent Groups](<https://doi.org/10.1007/bfb0080152>). Lecture notes in mathematics.
-- Robert E. Odeh, D. B. Owen, Z. W. Birnbaum, L. Fisher (1977). [Pocket Book of Statistical Tables](<https://books.google.com/books/about/Pocket_Book_of_Statistical_Tables.html?id=yI64AAAAIAAJ>). Marcel Dekker.
+- Robert E. Odeh, D. B. Owen, Z. W. Birnbaum, L. Fisher, compilers (1977). [Pocket Book of Statistical Tables](<https://books.google.com/books/about/Pocket_Book_of_Statistical_Tables.html?id=yI64AAAAIAAJ>). Marcel Dekker.
 - Branko Grünbaum, G. C. Shephard (1978). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf>). University of Washington.
 - Nicolas R. Coleff, Miguel E. Herrera (1978). [Les Courants Résiduels Associés à une Forme Méromorphe](<https://doi.org/10.1007/bfb0068349>). Lecture notes in mathematics.
 - Jerzy Dydak, Jack Segal (1978). [Shape Theory](<https://doi.org/10.1007/bfb0067572>). Lecture notes in mathematics.
@@ -71,7 +71,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Sibe Mardešić, Jack Segal (1981). [Shape Theory and Geometric Topology](<https://doi.org/10.1007/bfb0089702>). Lecture notes in mathematics.
 - H. S. M. Coxeter, Chandler Davis, Branko Grünbaum, F. A. Sherk (1981). [The Geometric Vein](<https://doi.org/10.1007/978-1-4612-5648-9>). Springer eBooks.
 - Gerald B. Folland, Elias M. Stein (1982). [Hardy Spaces on Homogeneous Groups](<https://press.princeton.edu/books/ebook/9780691222455/hardy-spaces-on-homogeneous-groups-pdf>). Princeton University Press.
-- Neal Koblitz (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the Conference Sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Birkhäuser.
+- Neal Koblitz, editor (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the Conference Sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Birkhäuser.
 - Cliff Lunneborg, Robert D. Abbott (1983). [Elementary Multivariate Analysis for the Behavioral Sciences: Applications of Basic Structure](<https://stat.uw.edu/node/10208>).
 - Gerald B. Folland (1983). [Lectures on Partial Differential Equations](<https://doi.org/10.1007/978-3-662-00729-7>). Tata Institute of Fundamental Research.
 - Bruce R. Kowalski (1984). [Chemometrics](<https://doi.org/10.1007/978-94-017-1026-8>). Springer eBooks.
@@ -125,7 +125,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Douglas A. Lind, Brian H. Marcus (1995). [An Introduction to Symbolic Dynamics and Coding](<https://doi.org/10.1017/9781108899727>). Cambridge University Press eBooks.
 - Gerald B. Folland (1995). [Introduction to Partial Differential Equations, Second Edition](<https://doi.org/10.1515/9780691213033>). Princeton University Press.
 - Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://www.routledge.com/Stochastic-Modeling-of-Scientific-Data/Guttorp/p/book/9780367449001>). Springer eBooks.
-- Neal Koblitz (1996). [Advances in Cryptology – CRYPTO ’96](<https://doi.org/10.1007/3-540-68697-5>). Springer.
+- Neal Koblitz, editor (1996). [Advances in Cryptology – CRYPTO ’96](<https://doi.org/10.1007/3-540-68697-5>). Springer.
 - Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
 - J. Kevorkian, Julian D. Cole (1996). [Multiple Scale and Singular Perturbation Methods](<https://doi.org/10.1007/978-1-4612-3968-0>). Applied mathematical sciences.
 - Christopher V. Jones (1996). [Visualization and Optimization](<https://doi.org/10.1007/978-1-4615-4121-9>). Operations research, computer science. Interface series.
@@ -157,13 +157,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - M. Scott Osborne (2000). [Basic Homological Algebra](<https://doi.org/10.1007/978-1-4612-1278-2>). Graduate texts in mathematics.
 - Cliff Lunneborg (2000). [Data Analysis by Resampling: Concepts and Applications](<https://stat.uw.edu/node/10180>).
 - Lee, John M (2000). [Introduction to Topological Manifolds](<https://doi.org/10.1007/b98853>). Springer eBooks.
-- Edward B. Curtis, James A. Morrow (2000). [Inverse Problems for Electrical Networks](<https://sites.math.washington.edu/~curtis/book.pdf>). World Scientific.
+- Edward B. Curtis, James A. Morrow (2000). [Inverse Problems for Electrical Networks](<https://doi.org/10.1142/4306>). World Scientific.
 - Cliff Lunneborg (2000). [Modeling Experimental and Observational Data](<https://www.iuniverse.com/en/bookstore/bookdetails/130714-Modeling-Experimental-and-Observational-Data>).
 - David H. Collingwood, K. David Prince (2000). **Precalculus: A First Course in Problem Solving**. University of Washington.
 - Galen R. Shorack (2000). [Probability for Statisticians](<https://doi.org/10.1007/b98901>). Springer eBooks.
 - Jon Wakefield, Paul Elliott, Nicola Best, David Briggs (2000). [Spatial Epidemiology: Methods and Applications](<https://academic.oup.com/book/8189>).
 - Elizabeth Thompson (2000). [Statistical Inference from Genetic Data on Pedigrees](<https://services.projecteuclid.org/9780940600492>).
-- Neal Koblitz (2000). [Towards a Quarter-Century of Public Key Cryptography](<https://doi.org/10.1007/978-1-4757-6856-5>). Springer.
+- Neal Koblitz, editor (2000). [Towards a Quarter-Century of Public Key Cryptography](<https://doi.org/10.1007/978-1-4757-6856-5>). Springer.
 - Donald B Percival, Andrew T. Walden (2000). [Wavelet Methods for Time Series Analysis](<https://www.cambridge.org/core/books/wavelet-methods-for-time-series-analysis/A2018601E6907DE4953EEF7A5D0359E5>). Cambridge University Press eBooks.
 - Martina Morris, Annette Bernhardt, Mark S. Handcock, Marc A. Scott (2001). [Divergent Paths Economic Mobility in the New American Labor Market](<https://www.russellsage.org/publications/divergent-paths>).
 - Mark Kot (2001). [Elements of Mathematical Ecology](<https://amath.washington.edu/research/publications/elements-mathematical-ecology>). Cambridge University Press.
@@ -185,12 +185,15 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - J. L. Nazareth (2003). [Differentiable Optimization and Equation Solving](<https://doi.org/10.1007/b97521>). Springer eBooks.
 - László Lovász, József Pelikán, Katalin Vesztergombi (2003). [Discrete Mathematics](<https://doi.org/10.1007/b97469>). Undergraduate texts in mathematics.
 - J. Hoffmann-Jørgensen, Jon A. Wellner, Michael B. Marcus (2003). [High Dimensional Probability III](<https://doi.org/10.1007/978-3-0348-8059-6>). Birkhäuser Basel eBooks.
+- Gunther Uhlmann, editor (2003). [Inside Out: Inverse Problems and Applications](<https://doi.org/10.1017/9781009701310>). Cambridge University Press.
 - John Michael Lee Jr. (2003). [Introduction to Smooth Manifolds](<https://doi.org/10.1007/978-0-387-21752-9>). Graduate texts in mathematics.
+- Giovanni Alessandrini, Gunther Uhlmann, editors (2003). [Inverse Problems: Theory and Applications](<https://doi.org/10.1090/conm/333>). American Mathematical Society.
 - J. D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Interdisciplinary applied mathematics.
 - Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs that Really Count](<https://doi.org/10.5948/9781614442080>). American Mathematical Society eBooks.
 - Zelda B. Zabinsky (2003). [Stochastic Adaptive Search for Global Optimization](<https://doi.org/10.1007/978-1-4419-9182-9>). Nonconvex optimization and its applications.
-- Christopher B. Croke, Michael S. Vogelius, Gunther A. Uhlmann, Irena Lasiecka (2004). [Geometric Methods in Inverse Problems and PDE Control](<https://doi.org/10.1007/978-1-4684-9375-7>). The IMA volumes in mathematics and its applications.
+- Christopher B. Croke, Michael S. Vogelius, Gunther Uhlmann, Irena Lasiecka, editors (2004). [Geometric Methods in Inverse Problems and PDE Control](<https://doi.org/10.1007/978-1-4684-9375-7>). Springer.
 - Ronald S. Irving (2004). [Integers, Polynomials, and Rings](<https://doi.org/10.1007/b97633>). Springer eBooks.
+- Carlos Conca, Raul Manasevich, Gunther Uhlmann, Michael S. Vogelius, editors (2004). [Partial Differential Equations and Inverse Problems](<https://doi.org/10.1090/conm/362>). American Mathematical Society.
 - David H. Collingwood, K. David Prince (2004). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2004-5.pdf>). University of Washington.
 - Dan Yu Lin, Patrick James Heagerty (2004). [Proceedings of the Second Seattle Symposium in Biostatistics: Analysis of Correlated Data](<https://doi.org/10.1007/978-1-4419-9076-1>). Lecture notes in statistics.
 - Harvey Checkoway, Neil E. Pearce, David Kriebel (2004). [Research Methods in Occupational Epidemiology](<https://doi.org/10.1093/acprof:oso/9780195092424.001.0001>). Oxford University Press eBooks.
@@ -210,13 +213,14 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince (2006). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2006-7.pdf>). University of Washington.
 - Ralph Greenberg (2006). [Topics in Iwasawa Theory](<https://sites.math.washington.edu/~greenber/iwasawabook1.pdf>). University of Washington.
 - Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). SIAM.
-- Leslie Hogben, Richard Brualdi, Anne Greenbaum, Roy Mathias (2007). [Handbook of Linear Algebra](<https://doi.org/10.1201/9781420010572>). Chapman and Hall/CRC.
+- Leslie Hogben, Richard Brualdi, Anne Greenbaum, Roy Mathias, editor and associate editors (2007). [Handbook of Linear Algebra](<https://doi.org/10.1201/9781420010572>). Chapman and Hall/CRC.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079/01>). American Mathematical Society.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
 - Edgar Lee Stout (2007). [Polynomial Convexity](<https://doi.org/10.1007/978-0-8176-4538-0>). Birkhäuser Boston eBooks.
 - David H. Collingwood, K. David Prince (2007). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2007-8.pdf>). University of Washington.
 - Neal Koblitz (2007). [Random Curves: Journeys of a Mathematician](<https://doi.org/10.1007/978-3-540-74078-0>). Springer.
 - Ka-Kit Tung (2007). [Topics in Mathematical Modeling](<https://amath.washington.edu/research/publications/topics-mathematical-modeling>). Princeton University Press.
+- Richard B. Melrose, Gunther Uhlmann (2008). [An Introduction to Microlocal Analysis](<https://math.mit.edu/~rbm/books/imaast.pdf>). Massachusetts Institute of Technology, Department of Mathematics.
 - Brian C. Fabien (2008). [Analytical System Dynamics: Modeling and Simulation](<https://doi.org/10.1007/978-0-387-85605-6>). Springer eBooks.
 - Warner, Garth (2008). [Bosonic Quantum Field Theory](<https://hdl.handle.net/1773/3710>).
 - Hong Qian, Daniel Beard (2008). [Chemical Biophysics: Quantitative Analysis of Cellular Systems](<https://amath.washington.edu/research/publications/chemical-biophysics-quantitative-analysis-cellular-systems>). Cambridge University Press.
@@ -255,12 +259,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
 - Warner, Garth (2011). [Reconstruction Theory](<https://hdl.handle.net/1773/16351>).
 - Xiao‐Hua Zhou, Jiarui Sun, Gene A. Pennello, Nancy A. Obuchowski, Donna K. McClish (2011). [Statistical Methods in Diagnostic Medicine](<https://doi.org/10.1002/9781394220243>). Wiley series in probability and statistics.
-- Guillaume Bal, David V. Finch, Peter Kuchment, John C. Schotland, Plamen D. Stefanov, Gunther A. Uhlmann (2011). [Tomography and Inverse Transport Theory](<https://doi.org/10.1090/conm/559>). Contemporary mathematics - American Mathematical Society.
+- Guillaume Bal, David V. Finch, Peter Kuchment, John C. Schotland, Plamen D. Stefanov, Gunther Uhlmann, editors (2011). [Tomography and Inverse Transport Theory](<https://doi.org/10.1090/conm/559>). American Mathematical Society.
 - Warner, Garth (2012). [Categorical Homotopy Theory](<https://hdl.handle.net/1773/19589>).
 - Gerald van Belle, Kathleen F. Kerr (2012). [Design and Analysis of Experiments in the Health Sciences](<https://doi.org/10.1002/9781118279724>). Wiley eBooks.
 - Warner, Garth (2012). [Fibrations and Sheaves](<https://hdl.handle.net/1773/20977>).
 - Warner, Garth (2012). [Homotopical Topos Theory](<https://hdl.handle.net/1773/19722>).
 - Bruce A. Finlayson (2012). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/9781118309599>). Wiley eBooks.
+- Gunther Uhlmann, editor (2012). [Inverse Problems and Applications: Inside Out II](<https://doi.org/10.1017/9781139424417>). Cambridge University Press.
 - Pere Ara, Brown, K., Thomas H. Lenagan, Edward S. Letzter, J. Toby Stafford, J. Zhang (2012). [New Trends in Noncommutative Algebra](<https://doi.org/10.1090/conm/562>). Contemporary mathematics - American Mathematical Society.
 - Anne Greenbaum, Timothy P. Chartier (2012). [Numerical Methods: Design, Analysis, and Computer Implementation of Algorithms](<https://amath.washington.edu/research/publications/numerical-methods-design-analysis-and-computer-implementation-algorithms>). Princeton University Press.
 - Wash. Seattle Symposium in Biostatistics: Clinical Trials 2010 Seattle, Fleming, Thomas R. (2012). [Proceedings of the Fourth Seattle Symposium in Biostatistics: Clinical Trials](<https://doi.org/10.1007/978-1-4614-5245-4>). Lecture notes in statistics.
@@ -337,7 +342,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Abdelmonem A. Afifi, Susanne J. May, Robin A. Donatello, Virginia A. Clark (2019). [Practical Multivariate Analysis](<https://doi.org/10.1201/9781315203737>). Chapman & Hall/CRC eBooks.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2019). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2019.pdf>). University of Washington.
 - Tvrtko Tadić (2019). [Time-Like Graphical Models](<https://doi.org/10.1090/memo/1262>). Memoirs of the American Mathematical Society.
-- Tonya G. Bartell, Corey Drake, Amy Roth McDuffie, Julia M. Aguirre, Erin E. Turner, Mary Q. Foote (2019). [Transforming Mathematics Teacher Education: An Equity-Based Approach](<https://doi.org/10.1007/978-3-030-21017-5>). Springer.
+- Tonya G. Bartell, Corey Drake, Amy Roth McDuffie, Julia M. Aguirre, Erin E. Turner, Mary Q. Foote, editors (2019). [Transforming Mathematics Teacher Education: An Equity-Based Approach](<https://doi.org/10.1007/978-3-030-21017-5>). Springer.
 
 ## 2020s
 
@@ -364,7 +369,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Zhen-Qing Chen, Masatoshi Fukushima, Takuya Murayama (2022). [Stochastic Komatu–Loewner Evolutions](<https://doi.org/10.1142/13038>). WORLD SCIENTIFIC eBooks.
 - Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani, Jonathan Taylor (2023). [An Introduction to Statistical Learning with Applications in Python](<https://link.springer.com/book/10.1007/978-3-031-38747-0>). Springer texts in statistics.
 - J. L. Nazareth (2023). [Concise Guide to Numerical Algorithmics: The Foundations and Spirit of Scientific Computing](<https://doi.org/10.1007/978-3-031-21762-3>). SpringerBriefs in computer science.
-- Gabriel P. Paternain, Mikko Salo, Gunther A. Uhlmann (2023). [Geometric Inverse Problems: With Emphasis on Two Dimensions](<https://doi.org/10.1017/9781009039901>). Cambridge University Press eBooks.
+- Gabriel P. Paternain, Mikko Salo, Gunther Uhlmann (2023). [Geometric Inverse Problems: With Emphasis on Two Dimensions](<https://doi.org/10.1017/9781009039901>). Cambridge University Press.
 - Armeen Taeb, Daniel Sanz-Alonso, Andrew Stuart (2023). [Inverse Problems and Data Assimilation](<https://www.cambridge.org/core/books/inverse-problems-and-data-assimilation/CD12492AFB6C17FA0440813C8FD445A3>). Cambridge University Press eBooks.
 - Zhen-Qing Chen, Takashi Kumagai, Laurent Saloff‐Coste, Jian Wang, Tianyi Zheng (2023). [Limit Theorems for Some Long Range Random Walks on Torsion Free Nilpotent Groups](<https://doi.org/10.1007/978-3-031-43332-0>). SpringerBriefs in mathematics.
 - Raymond Guo, Haoming Ning, Bashir Abdel-Fattah, Justin Bloom, William Dudarov, Soham Ghosh, Leo Mayer, Jackson Morris, Ranjan Pradeep, Nelson Niu, Eric Zhang, Goutham Seshadri (2023). [Math 508 – Lie Algebras](<https://sites.math.washington.edu/~julia/notes/Lie_Algebras_UW2023.pdf>). University of Washington.
@@ -377,6 +382,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Maria del Rosario Zavala, Julia Maria Aguirre (2024). [Cultivating Mathematical Hearts: Culturally Responsive Mathematics Teaching in Elementary Classrooms](<https://www.corwin.com/books/mathematical-heart-277718>). Corwin.
 - John M. Lee (2024). [Introduction to Complex Manifolds](<https://sites.math.washington.edu/~lee/Books/ICM/>). Springer.
 - John E. Schaufelberger, Len Holm (2024). [Management of Construction Projects: A Constructor's Perspective](<https://doi.org/10.1201/9781003394570>). Routledge eBooks.
+- Eric Todd Quinto, Plamen D. Stefanov, Gunther Uhlmann, editors (2024). [Microlocal Analysis and Inverse Problems in Tomography and Geometry](<https://doi.org/10.1515/9783111337487>). De Gruyter.
 - Tim Leung, Theodore Zhao (2024). [Multiscale Financial Data Analytics and Machine Learning](<https://doi.org/10.1142/13923>). WORLD SCIENTIFIC eBooks.
 - Brown, K., Timothy J. Hodges, Vancliff, M., Zhang, J. (2024). [Recent Advances in Noncommutative Algebra and Geometry](<https://doi.org/10.1090/conm/801>). Contemporary mathematics - American Mathematical Society.
 - Tim Leung, Yang Zhou (2024). [Stochastic Control Approach to Futures Trading](<https://doi.org/10.1142/13579>). Modern Trends in Financial Engineering.
@@ -388,6 +394,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Nelson Niu, David I. Spivak (2025). [Polynomial Functors: A Mathematical Theory of Interaction](<https://doi.org/10.1017/9781009576734>). Cambridge University Press eBooks.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2025). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2025.pdf>). University of Washington.
 - Tim Leung (2025). [Stochastic Control Approach to Futures Trading](<https://amath.washington.edu/research/publications/stochastic-control-approach-futures-trading>). World Scientific.
+- Joel Feldman, Mikko Salo, Gunther Uhlmann (2025). [The Calderón Problem: An Introduction](<https://doi.org/10.1090/gsm/253>). American Mathematical Society.
 - Gerald B. Folland (2025). [The Heisenberg Group: A Survey](<https://doi.org/10.1090/coll/068>). American Mathematical Society.
 - Percy A. Deift, Guillaume Dubach, Carlos Tomei, Thomas Trogdon (2025). [The Toda Lattice and Universality for the Computation of the Eigenvalues of a Random Matrix](<https://doi.org/10.1017/9781009664332>). Cambridge University Press eBooks.
 - Stefan Steinerberger (2025). [The Unreasonable Elegance of Mathematics](<https://doi.org/10.1007/978-3-032-03815-9>). Springer undergraduate mathematics series.
