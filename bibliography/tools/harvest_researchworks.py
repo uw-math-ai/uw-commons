@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import json
 from pathlib import Path
 from urllib.parse import urlencode
 import xml.etree.ElementTree as ET
@@ -9,6 +10,18 @@ import xml.etree.ElementTree as ET
 from harvest_openalex import request_page
 
 ENDPOINT = "https://digital.lib.washington.edu/server/oai/request"
+DISCOVERY = "https://digital.lib.washington.edu/server/api/discover/search/objects"
+SUBJECTS = (
+    "Algebra", "Algebraic geometry", "Algebraic topology", "Analysis", "Applied mathematics",
+    "Biostatistics", "Combinatorics", "Computational mathematics", "Control theory", "Cryptography",
+    "Differential equations", "Differential geometry", "Discrete mathematics", "Dynamical systems",
+    "Econometrics", "Functional analysis", "Geometry", "Graph theory", "Group theory",
+    "Mathematical biology", "Mathematical logic", "Mathematical modeling", "Mathematical physics",
+    "Mathematics", "Mathematics education", "Number theory", "Numerical analysis",
+    "Operations research", "Optimization", "Partial differential equations", "Probability",
+    "Probability theory", "Quantitative ecology", "Representation theory", "Scientific computing",
+    "Statistics", "Stochastic processes", "Theoretical Computer Science", "Topology",
+)
 SETS = {
     "col_1773_4939": "Mathematics dissertations and theses",
     "col_1773_4891": "Applied Mathematics dissertations and theses",
@@ -23,6 +36,43 @@ SETS = {
     "col_1773_11640": "Biostatistics faculty papers",
     "col_1773_11645": "Information Systems and Operations Management collection",
 }
+
+
+def subject_slug(subject):
+    return subject.lower().replace(" ", "-")
+
+
+def subject_url(subject, page=0):
+    return DISCOVERY + "?" + urlencode({"f.subject": subject + ",equals", "page": page, "size": 100})
+
+
+def subject_snapshot(out, subject, page):
+    slug = subject_slug(subject)
+    suffix = f"-page-{page:02d}" if page else ""
+    return out / f"{slug}{suffix}.json"
+
+
+def search_result(data):
+    return json.loads(data)["_embedded"]["searchResult"]
+
+
+def harvest_subject(out, subject):
+    out.mkdir(parents=True, exist_ok=True)
+    number = 0
+    while True:
+        path = subject_snapshot(out, subject, number)
+        raw = path.read_bytes() if path.exists() else request_page(subject_url(subject, number))
+        page = search_result(raw)["page"]
+        if page["number"] != number:
+            raise RuntimeError(f"{subject}: expected page {number}, got {page['number']}")
+        if not path.exists():
+            pending = path.with_suffix(".tmp")
+            pending.write_bytes(raw)
+            pending.replace(path)
+        number += 1
+        if number >= page["totalPages"]:
+            print(f"{subject}: {page['totalElements']} matches, {number} page(s)", flush=True)
+            return
 
 
 def harvest(out, collection):
@@ -57,6 +107,8 @@ def harvest(out, collection):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--subjects", action="store_true", help="Harvest repository subject facets")
     args = parser.parse_args()
     with ThreadPoolExecutor(max_workers=3) as pool:
-        list(pool.map(lambda name: harvest(args.output, name), SETS))
+        action, labels = (harvest_subject, SUBJECTS) if args.subjects else (harvest, SETS)
+        list(pool.map(lambda name: action(args.output, name), labels))
