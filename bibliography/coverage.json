@@ -7,18 +7,18 @@
     "1940s.jsonl": 48,
     "1950s.jsonl": 275,
     "1960s.jsonl": 769,
-    "1970s.jsonl": 1287,
-    "1980s.jsonl": 2079,
-    "1990s.jsonl": 3809,
-    "2000s.jsonl": 6852,
-    "2010s.jsonl": 9258,
+    "1970s.jsonl": 1288,
+    "1980s.jsonl": 2080,
+    "1990s.jsonl": 3813,
+    "2000s.jsonl": 6983,
+    "2010s.jsonl": 9322,
     "2020s.jsonl": 8417,
     "undated.jsonl": 183
   },
   "link_coverage": {
     "citation_only": 6,
     "venue_only": 633,
-    "work_url": 32564
+    "work_url": 32765
   },
   "partial_sources": [
     "department-applied-mathematics",
@@ -28,7 +28,7 @@
     "department-mathematics",
     "department-statistics"
   ],
-  "records": 33203,
+  "records": 33404,
   "records_by_evidence": {
     "appointment-window": 355,
     "archival-reprint-inventory": 55,
@@ -99,6 +99,7 @@
     "report-title-page": 225,
     "reported-award-publication": 326,
     "repository-citation": 22,
+    "repository-metadata": 247,
     "repository-subject": 1147,
     "reprinted-authors-preface": 1,
     "research-conducted-at-uw": 8,
@@ -107,7 +108,7 @@
     "uw-course-materials": 4,
     "uw-faculty-coauthorship": 1,
     "uw-report-citation": 1,
-    "uw-report-series": 870,
+    "uw-report-series": 1117,
     "uw-research-program": 352,
     "verified-bibliographic-source": 103,
     "work-archive": 1,
@@ -269,6 +270,7 @@
     "university-of-naples-library": 1,
     "us-office-of-education": 13,
     "uw-applied-mathematics": 2,
+    "uw-biostatistics-working-papers": 247,
     "uw-bothell-faculty-cv": 32,
     "uw-bothell-library-bibliography": 6,
     "uw-bothell-reu": 16,
@@ -300,7 +302,7 @@
     "worldcat": 2
   },
   "records_by_type": {
-    "article": 20943,
+    "article": 20897,
     "book": 380,
     "book-chapter": 2661,
     "book-review": 197,
@@ -317,7 +319,7 @@
     "other": 102,
     "preprint": 1800,
     "reference-entry": 186,
-    "report": 1252,
+    "report": 1499,
     "review": 552,
     "software-paper": 16,
     "thesis": 61,
