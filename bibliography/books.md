@@ -269,6 +269,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Alan E. Gelfand, Peter John Diggle, Peter M. Guttorp, Montserrat Fuentes (2010). [Handbook of Spatial Statistics](<https://doi.org/10.1201/9781420072884>). CRC Press eBooks.
 - Grünbaum, Branko (2010). [Lectures on Lost Mathematics](<https://hdl.handle.net/1773/15700>).
 - David H. Collingwood, K. David Prince (2010). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2010-11.pdf>). University of Washington.
+- Randall J. LeVeque (2011). [Clawpack Tutorial Part I](<https://pims.math.ca/files/final_report/SCHEDULE%2BCHAIRS.pdf#page=40>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
+- Randall J. LeVeque (2011). [Clawpack Tutorial Part II](<https://pims.math.ca/files/final_report/SCHEDULE%2BCHAIRS.pdf#page=44>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
+- Randall J. LeVeque (2011). [Clawpack Tutorial Part III](<https://pims.math.ca/files/final_report/SCHEDULE%2BCHAIRS.pdf#page=47>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
 - Randall J. LeVeque (2011). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/uwamath583s11/sphinx/notes/html/index.html>). University of Washington.
 - John M. Lee (2011). [Introduction to Topological Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-7940-7>). Springer.
 - Ralph Greenberg (2011). [Iwasawa Theory, projective modules, and modular representations](<https://doi.org/10.1090/s0065-9266-2010-00608-2>). Memoirs of the American Mathematical Society.
