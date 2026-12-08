@@ -1,0 +1,142 @@
+name: Lean CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UW_COMMONS_CI_SHARDS: ${{ vars.UW_COMMONS_CI_SHARDS }}
+  MATHLIB_NO_CACHE_ON_UPDATE: "1"
+
+jobs:
+  plan:
+    name: Plan shards
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      sources: ${{ steps.plan.outputs.sources }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - id: plan
+        run: |
+          printf 'shards=%s\n' "$(python3 scripts/ci.py matrix)" >> "$GITHUB_OUTPUT"
+          git ls-tree HEAD UWCommons.lean UWCommons scripts |
+            git hash-object --stdin | sed 's/^/sources=/' >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Lean shard ${{ matrix.shard }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    env:
+      LAKE_CONFIG: ${{ github.workspace }}/scripts/lake-cache.toml
+      LAKE_RESTORE_ARTIFACTS: "true"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Restore the Lean toolchain
+        id: toolchain
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: ~/.elan/toolchains
+          key: lean-toolchain-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}
+
+      - name: Install Lean tooling
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+
+      - name: Restore dependency checkouts
+        id: sources
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: .lake/packages
+          key: lean-sources-v1-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}
+
+      - name: Materialize pinned dependencies
+        run: lake env true
+
+      - name: Save the Lean toolchain
+        if: github.ref == 'refs/heads/main' && matrix.shard == 0 && steps.toolchain.outputs.cache-hit != 'true'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: ~/.elan/toolchains
+          key: ${{ steps.toolchain.outputs.cache-primary-key }}
+
+      - name: Save dependency checkouts
+        if: github.ref == 'refs/heads/main' && matrix.shard == 0 && steps.sources.outputs.cache-hit != 'true'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: .lake/packages
+          key: ${{ steps.sources.outputs.cache-primary-key }}
+
+      - name: Restore compiled artifacts
+        id: build-cache
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: |
+            .lake/build
+            .lake/packages/*/.lake/build
+          key: uw-lean-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ matrix.shard }}-${{ needs.plan.outputs.sources }}
+          restore-keys: |
+            uw-lean-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-${{ matrix.shard }}-
+
+      - name: Build Lean modules
+        env:
+          SHARD: ${{ matrix.shard }}
+          EXACT_CACHE: ${{ steps.build-cache.outputs.cache-hit }}
+          LAKE_CACHE_DIR: ${{ runner.temp }}/uw-commons-lake
+          MATHLIB_CACHE_DIR: ${{ runner.temp }}/uw-commons-mathlib
+        run: |
+          python3 scripts/ci.py files "$SHARD" > "$RUNNER_TEMP/uw-commons-targets"
+          mapfile -d '' -t modules < "$RUNNER_TEMP/uw-commons-targets"
+          if [[ "$EXACT_CACHE" != true ]] || ! lake build --no-build "${modules[@]}"; then
+            scripts/cache.sh "${modules[@]}"
+            lake build "${modules[@]}"
+          fi
+
+      - name: Save compiled artifacts
+        if: github.ref == 'refs/heads/main' && steps.build-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: |
+            .lake/build
+            .lake/packages/*/.lake/build
+          key: ${{ steps.build-cache.outputs.cache-primary-key }}
+
+  build-project:
+    name: Build project
+    if: always()
+    needs: [plan, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every build shard to pass
+        if: needs.plan.result != 'success' || needs.build.result != 'success'
+        run: exit 1

@@ -1,0 +1,11 @@
+[[cache.service]]
+name = "tauceti"
+type = "s3"
+artifactEndpoint = "https://cache.taucetiproject.org/artifacts"
+revisionEndpoint = "https://cache.taucetiproject.org/revisions"
+
+[[cache.service]]
+name = "paperlib"
+type = "s3"
+artifactEndpoint = "https://storage.googleapis.com/formal-papers-cache/artifacts"
+revisionEndpoint = "https://storage.googleapis.com/formal-papers-cache/revisions"

@@ -1,0 +1,36 @@
+name = "uw-commons"
+version = "0.1.0"
+defaultTargets = ["UWCommons"]
+requiresModuleSystem = true
+platformIndependent = true
+
+[[require]]
+name = "FormalPapers"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "e40841e338ca701766205118b02a9f4339ceef94"
+
+[[require]]
+name = "lean-pool"
+git = "https://github.com/LeanPool/lean-pool"
+rev = "31d0a61798db2e960caa174c04ab7ba440a7962d"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "UWCommons"
+globs = ["UWCommons.*"]
+leanOptions = { autoImplicit = false, warn.sorry = true, warningAsError = true }
+
+# CI exercises one concrete module from each directly pinned dependency.
+[[lean_lib]]
+name = "DependencySmoke"
+srcDir = "scripts"
+leanOptions = { warningAsError = true }
