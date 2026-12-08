@@ -27,6 +27,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1960s
 
 - Edwin Hewitt (1960). **Theory of Functions of a Real Variable**. Holt, Rinehart and Winston.
+- Z. W. Birnbaum (1962). [Introduction to Probability and Mathematical Statistics](<https://iucat.iu.edu/iub/3892274>). Harper.
 - Edwin Hewitt, Kenneth A. Ross (1963). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-3-662-40409-6>). Springer.
 - John L. Kelley, I. Namioka, William F. Donoghue, Kenneth R. Lucas, B. J. Pettis, Ebbe Thue Poulsen, G. Baley Price, Wendy J. Robertson, W. R. Scott, Kennan T. Smith (1963). [Linear Topological Spaces](<https://doi.org/10.1007/978-3-662-41914-4>). Graduate texts in mathematics.
 - Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
@@ -55,6 +56,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Allen Louis Edwards (1976). [An Introduction to Linear Regression and Correlation](<http://bvbr.bib-bvb.de:8991/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=000136650&sequence=000002&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA>).
 - Gerald B. Folland (1976). [Introduction to Partial Differential Equations](<https://openlibrary.org/books/OL4876057M/Introduction_to_partial_differential_equations>). Princeton University Press.
 - Robert B. Warfield (1976). [Nilpotent Groups](<https://doi.org/10.1007/bfb0080152>). Lecture notes in mathematics.
+- Robert E. Odeh, D. B. Owen, Z. W. Birnbaum, L. Fisher (1977). [Pocket Book of Statistical Tables](<https://books.google.com/books/about/Pocket_Book_of_Statistical_Tables.html?id=yI64AAAAIAAJ>). Marcel Dekker.
 - Branko Grünbaum, G. C. Shephard (1978). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf>). University of Washington.
 - Nicolas R. Coleff, Miguel E. Herrera (1978). [Les Courants Résiduels Associés à une Forme Méromorphe](<https://doi.org/10.1007/bfb0068349>). Lecture notes in mathematics.
 - Jerzy Dydak, Jack Segal (1978). [Shape Theory](<https://doi.org/10.1007/bfb0067572>). Lecture notes in mathematics.
