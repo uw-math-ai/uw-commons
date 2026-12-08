@@ -1,0 +1,291 @@
+"""Merge source snapshots and verified citations into searchable JSON Lines."""
+
+import argparse
+from collections import Counter, defaultdict
+from datetime import date
+import json
+from pathlib import Path
+import xml.etree.ElementTree as ET
+from urllib.parse import urlencode
+
+from department_sources import department_records
+from harvest_researchworks import ENDPOINT, SETS
+from records import clean, evidence, identify, normalized, record, valid_url
+
+CATALOG = Path(__file__).resolve().parents[1]
+UW_ID = "https://openalex.org/I201448701"
+PAPER_TYPES = {
+    "article", "book", "book-chapter", "book-review", "conference-abstract",
+    "conference-paper", "data-paper", "dissertation", "editorial", "erratum",
+    "letter", "other", "preprint", "reference-entry", "report", "review", "software-paper",
+}
+RESEARCHWORKS_TYPES = {
+    "article": "article", "book": "book", "book chapter": "book-chapter",
+    "lecture notes": "lecture-notes", "other": "other", "preprint": "preprint",
+    "technical report": "report", "thesis": "thesis",
+}
+THESIS_TYPES = {"thesis", "doctoral-dissertation", "dissertation", "masters-thesis",
+                "undergraduate-thesis"}
+
+
+def openalex_records(raw, coverage):
+    for folder in sorted(raw.iterdir()):
+        if not folder.is_dir() or not folder.name.startswith(("math-", "adjacent-")):
+            continue
+        pages = sorted(folder.glob("page-*.json"))
+        if not pages:
+            continue
+        query = (folder / "query.txt").read_text().strip()
+        expected = None
+        seen = set()
+        for page in pages:
+            data = json.loads(page.read_text())
+            expected = data["meta"]["count"]
+            for work in data["results"]:
+                seen.add(work["id"])
+                if work["type"] not in PAPER_TYPES or not clean(work["display_name"]):
+                    continue
+                authors = [a["author"]["display_name"] for a in work["authorships"]]
+                matches = []
+                for author in work["authorships"]:
+                    institutions = [i["display_name"] for i in author["institutions"]
+                                    if i["id"] == UW_ID or UW_ID in i.get("lineage", [])]
+                    if institutions:
+                        matches.append({"author": author["author"]["display_name"],
+                                        "institutions": institutions})
+                primary = work.get("primary_location") or {}
+                source = primary.get("source") or {}
+                topic = work.get("primary_topic") or {}
+                field = (topic.get("field") or {}).get("id", "").rsplit("/", 1)[-1]
+                links = [work.get("doi"), primary.get("landing_page_url")]
+                for loc in [work.get("best_oa_location"), *work.get("locations", [])]:
+                    if not loc:
+                        continue
+                    landing = loc.get("landing_page_url")
+                    if loc.get("is_oa") or identify(landing):
+                        links.extend((landing, loc.get("pdf_url")))
+                classification = (
+                    "math-primary" if field == "26" else "math-secondary"
+                    if folder.name.startswith("math-") else "math-adjacent"
+                )
+                detail = {k: clean(v) for k, v in (work.get("biblio") or {}).items() if clean(v)}
+                if publisher := clean(source.get("host_organization_name")):
+                    detail["publisher"] = publisher
+                if label := clean(topic.get("display_name")):
+                    detail["primary_topic"] = label
+                if work.get("is_authors_truncated"):
+                    detail["author_list_truncated"] = True
+                proof = evidence("openalex", work["id"], "indexed-affiliation",
+                                 classification=classification, authorships=matches)
+                yield record(work["id"].rsplit("/", 1)[-1], work["display_name"], authors,
+                             work.get("publication_year"), work["type"], source.get("display_name"),
+                             [proof], links, **detail)
+        coverage[folder.name] = {
+            "source": "openalex", "query": query, "reported": expected,
+            "retrieved": len(seen), "pages": len(pages), "complete": len(seen) == expected,
+        }
+
+
+def year_from(value):
+    if len(value) >= 4 and value[:4].isdigit():
+        return int(value[:4])
+    return None
+
+
+def researchworks_records(raw, coverage):
+    for collection, label in SETS.items():
+        paths = sorted((raw / "researchworks" / collection).glob("*.xml"))
+        if not paths:
+            continue
+        count = 0
+        expected = None
+        for path in paths:
+            root = ET.parse(path)
+            token = root.find(".//{*}resumptionToken")
+            if token is not None and token.get("completeListSize"):
+                expected = int(token.get("completeListSize"))
+            for entry in root.findall(".//{*}record"):
+                count += 1
+                header = entry.find("{*}header")
+                if header is None or header.get("status") == "deleted":
+                    continue
+                oid = header.findtext("{*}identifier")
+                info = defaultdict(list)
+                for field in entry.findall(".//{*}field"):
+                    schema = field.get("mdschema")
+                    qualifier = field.get("qualifier")
+                    if schema != "dc":
+                        continue
+                    key = field.get("element")
+                    if qualifier:
+                        key += "." + qualifier
+                    if field.text:
+                        info[key].append(clean(field.text))
+                title = next(iter(info["title"]), "")
+                kind = RESEARCHWORKS_TYPES.get(next(iter(info["type"]), "").lower())
+                if not title or not kind:
+                    continue
+                note = next(iter(info["description"]), "")
+                if kind == "thesis":
+                    if collection == "col_1773_36939":
+                        kind = "undergraduate-thesis"
+                    elif "ph.d" in note.lower():
+                        kind = "doctoral-dissertation"
+                    elif any(x in note.lower() for x in ("m.s.", "m.a.", "master")):
+                        kind = "masters-thesis"
+                url = ENDPOINT + "?" + urlencode({"verb": "GetRecord",
+                                                  "metadataPrefix": "dim", "identifier": oid})
+                links = [u.replace("http://hdl.handle.net/", "https://hdl.handle.net/")
+                         for u in info["identifier.uri"]]
+                for doi in info["identifier.doi"]:
+                    links.append(doi if valid_url(doi) else "https://doi.org/" + doi)
+                year = next(iter(info["date.submitted"] or info["date.issued"]), "")
+                venue = next(iter(info["publisher"]), None)
+                extra = {"degree": note} if kind in THESIS_TYPES and note else {}
+                if info["contributor.advisor"]:
+                    extra["advisors"] = info["contributor.advisor"]
+                yield record("rw:" + oid.rsplit(":", 1)[-1], title,
+                             info["contributor.author"] or info["creator"], year_from(year), kind,
+                             venue or ("University of Washington" if kind in THESIS_TYPES else None),
+                             [evidence("researchworks", url, "institutional-repository",
+                                       collection=label)], links, **extra)
+        coverage[collection] = {
+            "source": "researchworks", "collection": label, "pages": len(paths),
+            "retrieved": count, "reported": expected,
+            "complete": not bool(token is not None and token.text),
+        }
+
+
+def work_keys(item):
+    yield "record:" + item["id"]
+    for url in item["links"]:
+        if (key := identify(url)) and not key.startswith("arxiv:"):
+            yield key
+    # A dissertation and its journal spin-offs remain independent records.
+    # Exact thesis titles identify a degree work even when the index uses its deposit year.
+    if item["type"] == "book" and item["year"] and item["authors"]:
+        title = normalized(item["title"])
+        if len(title) >= 20:
+            for author in item["authors"]:
+                surname = author.split(",", 1)[0] if "," in author else author.split()[-1]
+                yield f"book:{item['year']}:{normalized(surname)}:{title}"
+    if item["type"] in THESIS_TYPES and len(item["authors"]) == 1:
+        author = item["authors"][0]
+        surname = author.split(",", 1)[0] if "," in author else author.split()[-1]
+        title = normalized(item["title"])
+        if len(title) >= 22:
+            yield f"thesis:{normalized(surname)}:{title}"
+
+
+def merge_into(existing, incoming):
+    for key in ("links", "evidence"):
+        for value in incoming[key]:
+            if value not in existing[key]:
+                existing[key].append(value)
+    for key, value in incoming.items():
+        if not existing.get(key):
+            existing[key] = value
+
+
+def combine(iterables):
+    items = {}
+    lookup = {}
+    for group in iterables:
+        for row in group:
+            keys = set(work_keys(row))
+            matches = {lookup[k] for k in keys if k in lookup}
+            if len(matches) > 1:
+                # Ambiguous metadata should not merge separate already-cataloged works.
+                if row["id"] in items:
+                    merge_into(items[row["id"]], row)
+                else:
+                    items[row["id"]] = row
+                continue
+            if matches:
+                identifier = next(iter(matches))
+                left = {k for k in work_keys(items[identifier]) if k.startswith("doi:")}
+                right = {k for k in keys if k.startswith("doi:")}
+                if left and right and left.isdisjoint(right):
+                    items[row["id"]] = row
+                    continue
+                merge_into(items[identifier], row)
+            else:
+                identifier = row["id"]
+                items[identifier] = row
+            lookup.update({k: identifier for k in keys})
+    return items.values()
+
+
+
+def write_book_index(output, batches):
+    kinds = {"book", "lecture-notes"}
+    with (output / "books.md").open("w", encoding="utf-8") as stream:
+        stream.write("# Books, textbooks, and lecture notes\n\n")
+        stream.write("The [catalog records](records/) contain additional sources and links. "
+                     "Index classifications can include mathematical works from adjacent fields.\n")
+        for shard, batch in sorted(batches.items()):
+            entries = [item for item in batch if item["type"] in kinds]
+            if not entries:
+                continue
+            stream.write(f"\n## {shard.capitalize()}\n\n")
+            for row in sorted(entries, key=lambda item: (item["year"] or 0, item["title"].casefold())):
+                title = row["title"].replace("[", "\\[").replace("]", "\\]")
+                preferred = row["links"][0] if row["links"] else None
+                title = f"[{title}](<{preferred}>)" if preferred else f"**{title}**"
+                authors = ", ".join(row["authors"]) or "Author unrecorded"
+                location = row["venue"] or row.get("publisher")
+                year = str(row["year"]) if row["year"] else "undated"
+                reference = f" {location.rstrip('.')}." if location else ""
+                stream.write(f"- {authors} ({year}). {title}.{reference}\n")
+
+def write_records(output, items, coverage, captured):
+    records_dir = output / "records"
+    records_dir.mkdir(parents=True, exist_ok=True)
+    batches = defaultdict(list)
+    for item in items:
+        year = item["year"]
+        shard = f"{year // 10 * 10}s" if year else "undated"
+        batches[shard].append(item)
+    all_types = Counter()
+    all_sources = Counter()
+    sources = Counter()
+    links = Counter()
+    files = {}
+    for shard, batch in sorted(batches.items()):
+        path = records_dir / f"{shard}.jsonl"
+        files[path.name] = len(batch)
+        with path.open("w", encoding="utf-8") as stream:
+            for item in sorted(batch, key=lambda r: (r["year"] or 0, r["title"].casefold(), r["id"])):
+                all_types[item["type"]] += 1
+                sources.update({entry["source"] for entry in item["evidence"]})
+                all_sources.update({entry["basis"] for entry in item["evidence"]})
+                links["work_url" if item["links"] else
+                      "venue_only" if item["venue"] else "citation_only"] += 1
+                stream.write(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n")
+    write_book_index(output, batches)
+    meta = {
+        "snapshot_date": captured, "records": sum(files.values()), "files": files,
+        "link_coverage": dict(links), "records_by_type": dict(all_types),
+        "records_by_source": dict(sources), "records_by_evidence": dict(all_sources),
+        "sources": coverage,
+    }
+    (output / "coverage.json").write_text(json.dumps(meta, ensure_ascii=False,
+                                                     sort_keys=True, indent=2) + "\n")
+    print(json.dumps({k: v for k, v in meta.items() if k != "sources"}, ensure_ascii=False))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("raw", type=Path)
+    parser.add_argument("--output", type=Path, default=CATALOG)
+    parser.add_argument("--date", default=date.today().isoformat())
+    args = parser.parse_args()
+    coverage = {}
+    curated = [json.loads(line) for line in (CATALOG / "curated.jsonl").read_text().splitlines() if line]
+    items = combine((curated, researchworks_records(args.raw, coverage),
+                     department_records(args.raw, coverage), openalex_records(args.raw, coverage)))
+    write_records(args.output, items, coverage, args.date)
+
+
+if __name__ == "__main__":
+    main()
