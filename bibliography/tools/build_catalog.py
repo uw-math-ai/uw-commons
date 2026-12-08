@@ -381,11 +381,13 @@ def write_book_index(output, batches):
                 title = row["title"].replace("[", "\\[").replace("]", "\\]")
                 preferred = row["links"][0] if row["links"] else None
                 title = f"[{title}](<{preferred}>)" if preferred else f"**{title}**"
-                authors = ", ".join(row["authors"]) or "Author unrecorded"
+                credits = ", ".join(row["authors"]) or "Author unrecorded"
+                if row["authors"] and (role := row.get("contributor_role")):
+                    credits = f"{credits}, {role}"
                 location = row["venue"] or row.get("publisher")
                 year = str(row["year"]) if row["year"] else "undated"
                 reference = f" {location.rstrip('.')}." if location else ""
-                stream.write(f"- {authors} ({year}). {title}.{reference}\n")
+                stream.write(f"- {credits} ({year}). {title}.{reference}\n")
 
 def check_coverage(output, coverage, allow_partial):
     manifest = output / "coverage.json"
