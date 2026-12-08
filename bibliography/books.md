@@ -26,17 +26,20 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 ## 1960s
 
+- Edwin Hewitt (1960). **Theory of Functions of a Real Variable**. Holt, Rinehart and Winston.
+- Edwin Hewitt, Kenneth A. Ross (1963). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-3-662-40409-6>). Springer.
 - John L. Kelley, I. Namioka, William F. Donoghue, Kenneth R. Lucas, B. J. Pettis, Ebbe Thue Poulsen, G. Baley Price, Wendy J. Robertson, W. R. Scott, Kennan T. Smith (1963). [Linear Topological Spaces](<https://doi.org/10.1007/978-3-662-41914-4>). Graduate texts in mathematics.
 - Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
-- Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-662-29794-0>). Springer eBooks.
-- Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-642-88044-5>). Springer eBooks.
+- Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-642-88044-5>). Springer.
 - Branko Grünbaum (1967). [Convex Polytopes](<https://ci.nii.ac.jp/ncid/BA27599082>). John Wiley–Interscience.
 - Martin Arkowitz, C. R. Curjel (1967). [Groups of Homotopy Classes](<https://doi.org/10.1007/bfb0099647>). Lecture notes in mathematics.
 - Branko Grünbaum, L. Danzer, V. Klee (1968). **Helly's Theorem and its Applications**. Translated by S. I. Zalgaller, edited by I. M. Yaglom. Mir Publ., Moscow 1968. 160 pp.
+- Edwin Hewitt, Karl R. Stromberg (1969). [Real and Abstract Analysis. Second Printing, Corrected](<https://doi.org/10.1007/978-3-662-29794-0>). Springer.
 
 ## 1970s
 
 - John Rainwater (1970). **A characterization of certain dual unit balls**. Rainwater Seminar Notes, University of Washington.
+- Edwin Hewitt, Kenneth A. Ross (1970). [Abstract Harmonic Analysis. Volume II](<https://doi.org/10.1007/978-3-662-26755-4>). Springer.
 - R. Tyrrell Rockafellar (1970). [Convex Analysis](<https://press.princeton.edu/books/paperback/9780691015866/convex-analysis>). Princeton University Press.
 - John Rainwater (1972). **A non-reflexive Banach space has non-smooth third conjugate space**. Rainwater Seminar Notes, University of Washington.
 - B. Grünbaum (1972). [Arrangements and Spreads](<https://doi.org/10.1090/cbms/010>). CBMS Regional Conference Series in Mathematics.
@@ -47,6 +50,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Elizabeth Thompson (1975). [Human Evolutionary Trees](<https://www.cambridge.org/us/universitypress/subjects/life-sciences/evolutionary-biology/human-evolutionary-trees?format=PB&isbn=9780521099455>).
 - Branko Grünbaum (1975). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf#page=15>). University of Washington.
 - Werner Krabs (1975). [Optimierung und Approximation](<https://doi.org/10.1007/978-3-322-94887-8>). Vieweg+Teubner eBooks.
+- Edwin Hewitt, Karl R. Stromberg (1975). [Real and Abstract Analysis. Third Printing](<https://doi.org/10.1007/978-1-4684-9888-2>). Springer.
 - John Rainwater (1976). **A theorem of Ekeland and Lebourg on Fréchet differentiability of convex functions on Banach spaces**. Rainwater Seminar Notes, University of Washington.
 - Allen Louis Edwards (1976). [An Introduction to Linear Regression and Correlation](<http://bvbr.bib-bvb.de:8991/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=000136650&sequence=000002&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA>).
 - Gerald B. Folland (1976). [Introduction to Partial Differential Equations](<https://openlibrary.org/books/OL4876057M/Introduction_to_partial_differential_equations>). Princeton University Press.
@@ -55,6 +59,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Nicolas R. Coleff, Miguel E. Herrera (1978). [Les Courants Résiduels Associés à une Forme Méromorphe](<https://doi.org/10.1007/bfb0068349>). Lecture notes in mathematics.
 - Jerzy Dydak, Jack Segal (1978). [Shape Theory](<https://doi.org/10.1007/bfb0067572>). Lecture notes in mathematics.
 - Author unrecorded (1978). [The Measurement of Biological Shape and Shape Change](<https://link.springer.com/book/10.1007/978-3-642-93093-5>).
+- Edwin Hewitt, Kenneth A. Ross (1979). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-1-4419-8638-2>). Springer.
 
 ## 1980s
 
