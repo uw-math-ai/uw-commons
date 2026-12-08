@@ -202,6 +202,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Fotis Lazarinis, Efthimis N. Efthimiadis, Jesús Vilares, John Irving Tait (2008). [Proceedings of the 2nd ACM workshop on Improving non english web searching](<https://doi.org/10.1145/1460027>).
 - Gerald B. Folland (2008). [Quantum Field Theory](<https://doi.org/10.1090/surv/149>). Mathematical surveys and monographs.
 - Gerald B. Folland (2008). **Quantum Field Theory: A Tourist Guide for Mathematicians**. American Mathematical Society.
+- Neal Koblitz (2008). [Random Curves](<https://doi.org/10.1007/978-3-540-74078-0>). Springer eBooks.
 - Peter D. Hoff (2009). [A First Course in Bayesian Statistical Methods](<https://link.springer.com/book/10.1007/978-0-387-92407-6>). Springer texts in statistics.
 - Gerald B. Folland (2009). [A Guide to Advanced Real Analysis](<https://doi.org/10.5948/upo9780883859155>). Mathematical Association of America.
 - Caren Marzban, Sue Ellen Haupt, Antonello Pasini (2009). [Artificial Intelligence Methods in the Environmental Sciences](<https://link.springer.com/book/10.1007/978-1-4020-9119-3>).

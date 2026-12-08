@@ -19,13 +19,13 @@ jq -r 'select(.type == "doctoral-dissertation") | [.year, .title, .links[0], .ve
 
 A record gives the title, known authors, publication year, work type, and venue or holding institution when known. Work links can point to a DOI, publisher, preprint, archive copy, or stable library record. Access depends on the destination. With no work link, the entry still gives its venue or whatever citation facts the source supplies. The `evidence` array always gives the source used to identify or associate the work with UW. Unknown dates, author lists, and venues use `null` or an empty list.
 
-An `indexed-affiliation` match uses OpenAlex’s affiliation and topic inference. These records are discovery leads when the title, subject, or UW connection is ambiguous. Departmental and archival evidence gives a different basis, such as a degree roster, an institutional deposit, a program’s publication record, or a bibliography in a documented appointment window. These sources can overlap. Distinct editions, preprints, and published versions can have separate entries. [OpenAlex authorship documentation](https://help.openalex.org/data/authorships/)
+An `indexed-affiliation` match uses OpenAlex’s affiliation and topic inference. These records are discovery leads when the title, subject, or UW connection is ambiguous. Other evidence includes a printed UW mathematics affiliation, a degree roster, an institutional deposit, a program’s publication record, and a bibliography in a documented appointment window. These sources can overlap. Distinct editions, preprints, and published versions can have separate entries. [OpenAlex authorship documentation](https://help.openalex.org/data/authorships/)
 
 ## Update the catalog
 
 Keep hand-researched entries in `curated.jsonl`. Retain a source link that supports the UW connection and work identity. Where only a citation or holding is available, include it. For a reviewable batch, report retrieved and published counts and note any ambiguous source matches.
 
-The import tools keep source snapshots outside the tracked catalog. Completed downloads resume from their checkpoints if rerun in the same directory. To refresh the catalog, start with a new, empty snapshot directory and harvest the full set of sources documented in the previous coverage manifest. Build against a separate output directory when exploring a partial source snapshot. The publication build checks completeness before changing the catalog.
+The import tools keep source snapshots outside the tracked catalog. Completed downloads resume from their checkpoints if rerun in the same directory. To refresh the catalog, start with a new, empty snapshot directory and harvest the full set of sources documented in the previous coverage manifest. Build against a separate output directory when exploring a partial source snapshot. The publication build checks completeness before changing the catalog. Use `--allow-partial` only for an explicitly recorded source slice. A partial slice cannot overwrite broader published coverage.
 
 ```sh
 python3 -m pip install -r bibliography/tools/requirements.txt
