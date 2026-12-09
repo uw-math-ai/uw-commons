@@ -245,6 +245,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (2001). [Notes on Serre fibrations](<https://sites.math.washington.edu/~mitchell/Atopc/serre.pdf>). University of Washington.
 - David H. Collingwood, K. David Prince (2001). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2001.pdf>). University of Washington.
 - Jack Macki, editor (2001). [Proceedings of the Fifth Annual PIMS Industrial Problem Solving Workshop](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/ipsw5.pdf>). Pacific Institute for the Mathematical Sciences.
+- Chris Bose, editor (2001). [Proceedings of the Fourth PIMS Graduate Industrial Math Modelling Camp](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/gimmc4.pdf>). Pacific Institute for the Mathematical Sciences.
 - Adrian E Raftery, Martin A. Tanner, Martin T. Wells (2001). [Statistics in the 21st Century](<https://www.routledge.com/Statistics-in-the-21st-Century/Raftery-Tanner-Wells/p/book/9781584882725>).
 - Jean-Pierre Cole, Andrew J. Schaefer, Joyce W. Yen (2002). [A stochastic intra-ring synchronous optimal network design problem](<https://doi.org/10.18452/2901>). edoc Publication server (Humboldt University of Berlin).
 - Gerald B. Folland (2002). [Advanced Calculus](<https://openlibrary.org/books/OL22741197M/Advanced_calculus>). Prentice Hall.
