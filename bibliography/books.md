@@ -179,6 +179,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Randall LeVeque, D. Mihalas, E. Dorfi, E. Mueller (1998). [Computational Methods for Astrophysical Fluid Flow](<https://amath.washington.edu/research/publications/computational-methods-astrophysical-fluid-flow>). Springer-Verlag.
 - Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer eBooks.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>). Springer.
+- Alejandro Adem, Jon Carlson, Stewart Priddy, Peter Webb, editors (1998). [Group Representations: Cohomology, Group Actions and Topology](<https://lccn.loc.gov/97039874>). American Mathematical Society.
 - R. Tyrrell Rockafellar, Roger J.-B. Wets (1998). [Variational Analysis](<https://doi.org/10.1007/978-3-642-02431-3>). Springer.
 - Jane Cronin, O’Malley, Robert, Jr. (1999). [Analyzing Multiscale Phenomena Using Singular Perturbation Methods](<https://doi.org/10.1090/psapm/056>). Proceedings of symposia in applied mathematics.
 - John H. Coates, Kenneth A. Ribet, Ralph Greenberg, Karl Rubin (1999). [Arithmetic Theory of Elliptic Curves](<https://doi.org/10.1007/bfb0093451>). Springer.
@@ -324,6 +325,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Robert M. Blumenthal (2012). [Excursions of Markov Processes. Softcover Reprint](<https://books.google.com/books?id=M2QunwEACAAJ>). Birkhäuser Boston.
 - Warner, Garth (2012). [Fibrations and Sheaves](<https://hdl.handle.net/1773/20977>).
 - Jon F. Carlson (2012). [Generic kernels and other constructions](<https://sites.math.washington.edu/~pischool/Notes/Carlson.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
+- Alejandro Adem, Jon Carlson, Stewart Priddy, Peter Webb, editors (2012). [Group Representations: Cohomology, Group Actions and Topology. Electronic edition](<https://doi.org/10.1090/pspum/063>). American Mathematical Society.
 - Warner, Garth (2012). [Homotopical Topos Theory](<https://hdl.handle.net/1773/19722>).
 - Bruce A. Finlayson (2012). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/9781118309599>). Wiley eBooks.
 - Gunther Uhlmann, editor (2012). [Inverse Problems and Applications: Inside Out II](<https://doi.org/10.1017/9781139424417>). Cambridge University Press.
