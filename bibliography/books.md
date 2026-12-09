@@ -227,6 +227,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Shanti S. Gupta, Shanker Shyam S. Panchapakesan (2002). [Multiple Decision Procedures: Theory and Methodology of Selecting and Ranking Populations](<https://doi.org/10.1137/1.9780898719161>). Society for Industrial and Applied Mathematics eBooks.
 - Frank Beatrous, Caspar R. Curjel (2002). [Multivariable Calculus: A Geometric Approach](<https://kansalliskirjasto.finna.fi/Record/vaari.1593304>). Prentice Hall.
 - David H. Collingwood, K. David Prince (2002). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/gnubook02.pdf>). University of Washington.
+- Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2002). [Statistical Methods in Diagnostic Medicine](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470317082>). John Wiley & Sons.
 - Gerald van Belle (2002). [Statistical Rules of Thumb](<https://ci.nii.ac.jp/ncid/BA56544583>). Wiley-Interscience.
 - David Madigan, Martha Nason (2002). [Statistics perspective on data and knowledge](<http://dl.acm.org/citation.cfm?id=778212.778237>). Oxford University Press eBooks.
 - Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Graduate Texts in Mathematics 221, Springer, 2003.
@@ -330,7 +331,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Bakhadyr Khoussainov, Nodira Khoussainova (2011). [Lectures on Discrete Mathematics for Computer Science](<https://doi.org/10.1142/8084>). Algebra and discrete mathematics.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
 - Warner, Garth (2011). [Reconstruction Theory](<https://hdl.handle.net/1773/16351>).
-- Xiao‐Hua Zhou, Jiarui Sun, Gene A. Pennello, Nancy A. Obuchowski, Donna K. McClish (2011). [Statistical Methods in Diagnostic Medicine](<https://doi.org/10.1002/9781394220243>). Wiley series in probability and statistics.
+- Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2011). [Statistical Methods in Diagnostic Medicine](<https://doi.org/10.1002/9780470906514>). Wiley series in probability and statistics.
 - Sigal Gottlieb, David Ketcheson, Chi-Wang Shu (2011). [Strong Stability Preserving Runge-Kutta and Multistep Time Discretizations](<https://lccn.loc.gov/2010048026>). World Scientific.
 - Guillaume Bal, David V. Finch, Peter Kuchment, John C. Schotland, Plamen D. Stefanov, Gunther Uhlmann, editors (2011). [Tomography and Inverse Transport Theory](<https://doi.org/10.1090/conm/559>). American Mathematical Society.
 - Warner, Garth (2012). [Categorical Homotopy Theory](<https://hdl.handle.net/1773/19589>).
