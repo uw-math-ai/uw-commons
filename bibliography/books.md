@@ -231,7 +231,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ivan Niven, Herbert S. Zuckerman, Hugh L. Montgomery (2000). [An Introduction to the Theory of Numbers. Fifth Edition, 2000 Reprint](<https://openlibrary.org/books/OL37873205M>). John Wiley & Sons.
 - M. Scott Osborne (2000). [Basic Homological Algebra](<https://doi.org/10.1007/978-1-4612-1278-2>). Graduate texts in mathematics.
 - Cliff Lunneborg (2000). [Data Analysis by Resampling: Concepts and Applications](<https://stat.uw.edu/node/10180>).
-- Lee, John M (2000). [Introduction to Topological Manifolds](<https://doi.org/10.1007/b98853>). Springer eBooks.
+- John M. Lee (2000). [Introduction to Topological Manifolds](<https://doi.org/10.1007/b98853>). Springer eBooks.
 - Edward B. Curtis, James A. Morrow (2000). [Inverse Problems for Electrical Networks](<https://doi.org/10.1142/4306>). World Scientific.
 - Cliff Lunneborg (2000). [Modeling Experimental and Observational Data](<https://www.iuniverse.com/en/bookstore/bookdetails/130714-Modeling-Experimental-and-Observational-Data>).
 - Andrew F. Siegel (2000). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA45290574>). Irwin/McGraw-Hill.

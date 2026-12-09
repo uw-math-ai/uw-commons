@@ -10,7 +10,7 @@
     "1970s.jsonl": 1671,
     "1980s.jsonl": 2585,
     "1990s.jsonl": 4367,
-    "2000s.jsonl": 8403,
+    "2000s.jsonl": 8416,
     "2010s.jsonl": 13272,
     "2020s.jsonl": 12287,
     "undated.jsonl": 132
@@ -18,13 +18,13 @@
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 854,
-    "work_url": 44015
+    "work_url": 44028
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 44877,
+  "records": 44890,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "a-fellow-contributor-cites-the-event-dates-and-location": 1,
@@ -138,6 +138,7 @@
     "author-archive-of-three-parts": 3,
     "author-attributed-chapter-index": 1,
     "author-bibliography": 1218,
+    "author-bibliography-and-uw-appointment": 28,
     "author-bibliography-collected-papers": 1,
     "author-bibliography-confirms-edition-sequence-and-years": 4,
     "author-bibliography-confirms-proceedings-year-and-pagination": 1,
@@ -1808,6 +1809,7 @@
     "publisher-contents-confirm-volume-editor-and-chapter-pagination": 1,
     "publisher-contents-supply-chapter-and-page-range": 12,
     "publisher-contents-verifies-chapter-sequence-and-edition": 17,
+    "publisher-contents-verifies-chapter-title-doi-and-pagination": 26,
     "publisher-contributed-paper-citation-and-uw-affiliation": 1,
     "publisher-contributor-credit": 2,
     "publisher-copy-deposit-confirms-author-order": 1,
@@ -1866,6 +1868,7 @@
     "publisher-doi-and-original-pagination": 1,
     "publisher-edition": 11,
     "publisher-edition-and-author-affiliations": 5,
+    "publisher-edition-and-book-bibliographic-metadata": 2,
     "publisher-edition-and-uw-author-affiliation": 1,
     "publisher-edition-byline": 1,
     "publisher-edition-date-isbn-and-uw-affiliation": 1,
@@ -3173,7 +3176,7 @@
     "spie-paper-in-institutional-archive": 1,
     "spie-proceedings-title-list": 1,
     "spie-technical-program": 7,
-    "springer": 198,
+    "springer": 226,
     "springer-book": 6,
     "springer-book-catalog": 1,
     "springer-book-contents": 4,
@@ -3422,6 +3425,7 @@
     "uw-kutz-cv": 3,
     "uw-kutz-publications": 40,
     "uw-kutz-research-group": 2,
+    "uw-lee-curriculum-vitae": 28,
     "uw-leveque-research-group": 1,
     "uw-libraries-catalog": 2514,
     "uw-library-thesis": 1,
@@ -3629,7 +3633,7 @@
     "abstract": 1,
     "article": 24933,
     "book": 500,
-    "book-chapter": 3053,
+    "book-chapter": 3066,
     "book-review": 216,
     "bulletin-article": 3,
     "commentary": 2,
