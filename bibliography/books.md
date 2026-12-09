@@ -250,6 +250,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2002). [Statistical Methods in Diagnostic Medicine](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470317082>). John Wiley & Sons.
 - Gerald van Belle (2002). [Statistical Rules of Thumb](<https://ci.nii.ac.jp/ncid/BA56544583>). Wiley-Interscience.
 - David Madigan, Martha Nason (2002). [Statistics perspective on data and knowledge](<http://dl.acm.org/citation.cfm?id=778212.778237>). Oxford University Press eBooks.
+- John M. Gottman, James D. Murray, Catherine C. Swanson, Rebecca Tyson, Kristin R. Swanson (2002). [The Mathematics of Marriage: Dynamic Nonlinear Models](<https://doi.org/10.7551/mitpress/4499.001.0001>). The MIT Press.
 - John D. Kalbfleisch, Ross L. Prentice (2002). [The Statistical Analysis of Failure Time Data](<https://doi.org/10.1002/9781118032985>). Wiley.
 - Andrew F. Siegel (2002). [Практическая бизнес-статистика](<https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=F&I21DBN=IBIS_PRINT&LNG=ru&P21DBN=IBIS&S21FMT=fullw_print&Z21MFN=5972>). Вильямс.
 - Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Graduate Texts in Mathematics 221, Springer, 2003.
@@ -281,6 +282,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince (2005). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2005-6.pdf>). University of Washington.
 - Werner Krabs (2005). [Spieltheorie](<https://doi.org/10.1007/978-3-322-80087-9>). Vieweg+Teubner eBooks.
 - Thomas Lumley (2005). [Survey Examples from UCLA ATS](<https://faculty.washington.edu/tlumley/old-survey/ucla-examples.pdf>). University of Washington.
+- John M. Gottman, James D. Murray, Catherine C. Swanson, Rebecca Tyson, Kristin R. Swanson (2005). [The Mathematics of Marriage: Dynamic Nonlinear Models](<https://mitpress.mit.edu/9780262572309/the-mathematics-of-marriage/>). The MIT Press.
 - John Sylvester (2005). [The Support of a Far Field](<https://sites.math.washington.edu/~sylvest/papers/AIP2005.pdf>). Conference on Applied Inverse Problems.
 - Warner, Garth (2005). [Topics in Topology and Homotopy Theory](<https://hdl.handle.net/1773/2641>). Hopf Topology Archive.
 - Haynes R. Miller, Douglas C. Ravenel, editors (2006). [Algebraic Topology. Seattle 1985. Electronic edition](<https://doi.org/10.1007/bfb0078737>). Springer-Verlag.
