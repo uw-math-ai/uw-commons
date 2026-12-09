@@ -97,6 +97,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 - Ivan Niven, Herbert S. Zuckerman (1980). [An Introduction to the Theory of Numbers. Fourth Edition](<https://lccn.loc.gov/79024869>). John Wiley & Sons.
 - Neal Koblitz (1980). [p-adic Analysis: A Short Course on Recent Work](<https://doi.org/10.1017/CBO9780511526107>). Cambridge University Press.
+- John D. Kalbfleisch, Ross L. Prentice (1980). [The Statistical Analysis of Failure Time Data](<https://archive.org/details/statisticalanaly0000unse_o1e6>). Wiley.
 - Elizabeth Thompson, Christopher Cannings (1981). [Genealogical Genetic Structure](<https://www.cambridge.org/us/universitypress/subjects/mathematics/mathematical-biology/genealogical-genetic-structure?format=PB&isbn=9780521283632>).
 - J. Kevorkian, Julian D. Cole (1981). [Perturbation Methods in Applied Mathematics](<https://doi.org/10.1007/978-1-4757-4213-8>). Applied mathematical sciences.
 - Sibe Mardešić, Jack Segal (1981). [Shape Theory and Geometric Topology](<https://doi.org/10.1007/bfb0089702>). Lecture notes in mathematics.
@@ -236,6 +237,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2002). [Statistical Methods in Diagnostic Medicine](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470317082>). John Wiley & Sons.
 - Gerald van Belle (2002). [Statistical Rules of Thumb](<https://ci.nii.ac.jp/ncid/BA56544583>). Wiley-Interscience.
 - David Madigan, Martha Nason (2002). [Statistics perspective on data and knowledge](<http://dl.acm.org/citation.cfm?id=778212.778237>). Oxford University Press eBooks.
+- John D. Kalbfleisch, Ross L. Prentice (2002). [The Statistical Analysis of Failure Time Data](<https://doi.org/10.1002/9781118032985>). Wiley.
 - Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Graduate Texts in Mathematics 221, Springer, 2003.
 - J. L. Nazareth (2003). [Differentiable Optimization and Equation Solving](<https://doi.org/10.1007/b97521>). Springer eBooks.
 - László Lovász, József Pelikán, Katalin Vesztergombi (2003). [Discrete Mathematics](<https://doi.org/10.1007/b97469>). Undergraduate texts in mathematics.
