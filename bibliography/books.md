@@ -172,6 +172,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Paul D. Sampson, Ann P. Streissguth, Helen M. Barr (1993). [The enduring effects of prenatal alcohol exposure on child development: Birth through seven years, a partial least squares solution.](<https://stat.uw.edu/node/10248>).
 - Neal Koblitz (1994). [A Course in Number Theory and Cryptography, Second Edition](<https://doi.org/10.1007/978-1-4419-8592-7>). Springer.
 - James B. Bassingthwaighte, Larry S. Liebovitch, Bruce J. West (1994). [Fractal Physiology](<https://doi.org/10.1093/oso/9780195080131.001.0001>).
+- Simon A. Levin, editor (1994). [Frontiers in Mathematical Biology](<https://doi.org/10.1007/978-3-642-50124-1>). Springer-Verlag Berlin Heidelberg.
 - Andrew F. Siegel (1994). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA24985691>). Irwin.
 - Mark S. Handcock, Samprit Chatterjee, Jeffrey S. Simonoff (1995). [A Casebook for a First Course in Statistics and Data Analysis](<https://pages.stern.nyu.edu/~jsimonof/Casebook/Welcome.html>).
 - Gerald B. Folland (1995). [A Course in Abstract Harmonic Analysis](<https://www.finna.fi/Record/oy.997906793906252?lng=en-gb>). CRC Press.
