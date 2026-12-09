@@ -235,6 +235,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mark Kot (2001). [Elements of Mathematical Ecology](<https://amath.washington.edu/research/publications/elements-mathematical-ecology>). Cambridge University Press.
 - R. R. Phelps (2001). [Lectures on Choquet’s Theorem. Second Edition](<https://doi.org/10.1007/b76887>). Springer Berlin Heidelberg.
 - Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (2001). [Linear Algebra: Modules for Interactive Learning Using Maple 6](<https://lccn.loc.gov/00061852>). Addison-Wesley.
+- Philip K. Maini, Hans G. Othmer, editor (2001). [Mathematical Models for Biological Pattern Formation](<https://doi.org/10.1007/978-1-4613-0133-2>). Springer-Verlag New York.
 - Stephen A. Mitchell (2001). [Notes on Serre fibrations](<https://sites.math.washington.edu/~mitchell/Atopc/serre.pdf>). University of Washington.
 - David H. Collingwood, K. David Prince (2001). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2001.pdf>). University of Washington.
 - Adrian E Raftery, Martin A. Tanner, Martin T. Wells (2001). [Statistics in the 21st Century](<https://www.routledge.com/Statistics-in-the-21st-Century/Raftery-Tanner-Wells/p/book/9781584882725>).
