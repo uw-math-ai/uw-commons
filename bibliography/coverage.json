@@ -10,7 +10,7 @@
     "1970s.jsonl": 1614,
     "1980s.jsonl": 2417,
     "1990s.jsonl": 4220,
-    "2000s.jsonl": 7545,
+    "2000s.jsonl": 7585,
     "2010s.jsonl": 12268,
     "2020s.jsonl": 12000,
     "undated.jsonl": 126
@@ -18,13 +18,13 @@
   "link_coverage": {
     "citation_only": 7,
     "venue_only": 646,
-    "work_url": 41468
+    "work_url": 41508
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 42121,
+  "records": 42161,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "abstract-and-program-byline": 37,
@@ -405,6 +405,7 @@
     "matching-abstract-byline-and-affiliations": 1,
     "matching-conference-presentation": 1,
     "matching-dissertation-chapter": 2,
+    "matching-official-online-abstract": 1,
     "matching-preprint-affiliation-evidence": 18,
     "matching-presentation-and-affiliation": 1,
     "matching-proceedings-author-affiliations": 1,
@@ -523,6 +524,7 @@
     "printed-abstract-and-affiliation": 1,
     "printed-abstract-and-affiliations": 25,
     "printed-abstract-and-presenter-affiliation": 1,
+    "printed-abstract-byline-and-uw-affiliation": 40,
     "printed-acknowledgment-of-uw-dissertation-advisor": 1,
     "printed-affiliation-variant": 1,
     "printed-article-byline": 1,
@@ -557,6 +559,7 @@
     "printed-proceedings-publication-year": 1,
     "printed-program": 1,
     "printed-program-presenter-and-affiliation": 15,
+    "printed-program-speaker-and-title": 1,
     "printed-program-title-and-byline": 54,
     "printed-report-credits-2005-symposium": 1,
     "printed-report-number-byline-and-date": 1,
@@ -608,6 +611,7 @@
     "proceedings-record": 1,
     "proceedings-scientific-program-title": 1,
     "program-affiliated-speaker-and-session": 2,
+    "program-and-abstract-affiliation-variant": 1,
     "program-byline-and-affiliation": 9,
     "program-byline-and-affiliations": 6,
     "program-link-correction": 1,
@@ -890,6 +894,7 @@
     "amath-graduate-self-study": 128,
     "american-mathematical-society": 3,
     "american-statistical-association": 2,
+    "american-statistical-association-jsm-2007": 40,
     "amp-vancouver-satellite-workshop": 1,
     "ams": 10,
     "ams-abstracts-publication": 1,
@@ -1561,7 +1566,7 @@
     "book-chapter": 2801,
     "book-review": 201,
     "commentary": 1,
-    "conference-abstract": 1559,
+    "conference-abstract": 1599,
     "conference-paper": 2439,
     "conference-presentation": 97,
     "data-paper": 4,
