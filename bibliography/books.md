@@ -153,7 +153,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Robert J. Marks (1991). [Introduction to Shannon Sampling and Interpolation Theory](<https://doi.org/10.1007/978-1-4613-9708-3>). Springer texts in electrical engineering.
 - Author unrecorded (1991). [Morphometric Tools for Landmark Data: Geometry and Biology](<https://www.cambridge.org/core/books/morphometric-tools-for-landmark-data/A18AD895945610BAD6396E76CEB512CD>).
 - Victor L. Klee, Stan Wagon (1991). [Old and New Unsolved Problems in Plane Geometry and Number Theory](<https://doi.org/10.1090/dol/011>). American Mathematical Society eBooks.
-- George F. Carrier, Carl E. Pearson (1991). [Ordinary Differential Equations](<https://doi.org/10.1137/1.9781611971293>). Society for Industrial and Applied Mathematics eBooks.
+- George F. Carrier, Carl E. Pearson (1991). [Ordinary Differential Equations](<https://doi.org/10.1137/1.9781611971293>). Society for Industrial and Applied Mathematics.
 - Robert E. O’Malley (1991). [Singular Perturbation Methods for Ordinary Differential Equations](<https://doi.org/10.1007/978-1-4612-0977-5>). Applied mathematical sciences.
 - Peter Guttorp (1991). [Statistical Inference for Branching Processes](<https://stat.uw.edu/node/10206>).
 - Robert M. Blumenthal (1992). [Excursions of Markov Processes](<https://lccn.loc.gov/91038702>). Birkhäuser Boston.
