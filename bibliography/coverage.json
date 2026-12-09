@@ -4,7 +4,7 @@
     "1910s.jsonl": 46,
     "1920s.jsonl": 118,
     "1930s.jsonl": 56,
-    "1940s.jsonl": 49,
+    "1940s.jsonl": 51,
     "1950s.jsonl": 302,
     "1960s.jsonl": 775,
     "1970s.jsonl": 1420,
@@ -17,14 +17,14 @@
   },
   "link_coverage": {
     "citation_only": 7,
-    "venue_only": 1006,
+    "venue_only": 1008,
     "work_url": 39448
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 40461,
+  "records": 40463,
   "records_by_evidence": {
     "abstract-and-program-byline": 37,
     "abstract-and-published-byline": 242,
@@ -355,6 +355,7 @@
     "print-edition": 1,
     "print-edition-citation-and-affiliation": 1,
     "print-holding": 1,
+    "print-series-holding": 2,
     "printed-abstract": 15,
     "printed-abstract-and-affiliation": 1,
     "printed-abstract-and-affiliations": 25,
@@ -432,6 +433,7 @@
     "published-paper-affiliations": 1,
     "published-program-affiliations": 1,
     "published-technical-digest-and-paper-number": 1,
+    "published-title-prefix-and-first-page": 2,
     "published-uw-byline": 28,
     "published-uw-dissertation-edition": 1,
     "published-work-citation": 11,
@@ -736,6 +738,7 @@
     "ems-proceedings-index": 1,
     "epoka-university-library": 1,
     "eth-library": 1,
+    "finnish-national-repository-library": 2,
     "folland-cv": 42,
     "fpsac": 1,
     "fred-hutch-faculty-profile": 1,
@@ -743,6 +746,7 @@
     "georgia-tech-seminar": 1,
     "gerad": 1,
     "google-books": 4,
+    "google-books-contents": 2,
     "graduate-coauthor-citation": 1,
     "greenbaum-cv": 22,
     "greenberg-bibliography": 35,
@@ -1156,7 +1160,7 @@
     "ymc-proceedings": 1
   },
   "records_by_type": {
-    "article": 24922,
+    "article": 24924,
     "book": 401,
     "book-chapter": 2717,
     "book-review": 201,
