@@ -131,6 +131,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Leon Jay Gleser, Michael D. Perlman, S. James Press, Allan R. Sampson (1989). [Contributions to Probability and Statistics](<https://doi.org/10.1007/978-1-4612-3678-8>). Springer eBooks.
 - R. R. Phelps (1989). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-662-21569-2>). Lecture notes in mathematics.
 - Gerald B. Folland (1989). [Harmonic Analysis in Phase Space](<https://press.princeton.edu/books/paperback/9780691085289/harmonic-analysis-in-phase-space>). Princeton University Press.
+- James D. Murray (1989). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08539-4>). Springer Berlin Heidelberg.
 - Branko Grünbaum, G. C. Shephard (1989). [Tilings and Patterns: An Introduction](<https://obnb.uk/p8094519-tilings-and-patterns-an-introduction>). W. H. Freeman.
 
 ## 1990s
@@ -163,7 +164,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - R. R. Phelps (1993). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-540-46077-0>). Lecture notes in mathematics.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1993). [Efficient and Adaptive Estimation for Semiparametric Models](<https://lccn.loc.gov/92033799>). Johns Hopkins University Press.
 - Neal Koblitz (1993). [Introduction to Elliptic Curves and Modular Forms, Second Edition](<https://doi.org/10.1007/978-1-4612-0909-6>). Springer.
-- J. D. Murray (1993). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08542-4>). Springer eBooks.
+- James D. Murray (1993). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08542-4>). Springer Berlin Heidelberg.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992](<https://lccn.loc.gov/93022016>). Birkhäuser Boston.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992. Electronic edition](<https://doi.org/10.1007/978-1-4612-0339-1>). Birkhäuser Boston.
 - Donald B Percival, Andrew T. Walden (1993). [Spectral Analysis for Physical Applications](<https://www.cambridge.org/core/books/spectral-analysis-for-physical-applications/A9195239A8965A2C53D43EB2D1B80A33>). Cambridge University Press eBooks.
@@ -200,6 +201,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer eBooks.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>). Springer.
 - Alejandro Adem, Jon Carlson, Stewart Priddy, Peter Webb, editors (1998). [Group Representations: Cohomology, Group Actions and Topology](<https://lccn.loc.gov/97039874>). American Mathematical Society.
+- James D. Murray (1998). [Mathematical Biology](<https://www.abebooks.co.uk/9787506237376/Mathematical-Biology-Second-Corrected-Edition-7506237377/plp>). 世界图书出版公司.
 - R. Tyrrell Rockafellar, Roger J.-B. Wets (1998). [Variational Analysis](<https://doi.org/10.1007/978-3-642-02431-3>). Springer.
 - Jane Cronin, O’Malley, Robert, Jr. (1999). [Analyzing Multiscale Phenomena Using Singular Perturbation Methods](<https://doi.org/10.1090/psapm/056>). Proceedings of symposia in applied mathematics.
 - John H. Coates, Kenneth A. Ribet, Ralph Greenberg, Karl Rubin (1999). [Arithmetic Theory of Elliptic Curves](<https://doi.org/10.1007/bfb0093451>). Springer.
@@ -241,7 +243,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Peter John Diggle, Patrick J. Heagerty, Kung‐Yee Liang, Scott L. Zeger (2002). [Analysis of Longitudinal Data](<https://doi.org/10.1093/oso/9780198524847.001.0001>).
 - David Madigan, Martha Nason (2002). [Data reduction: sampling](<https://dl.acm.org/citation.cfm?id=778212.778244>). Oxford University Press eBooks.
 - Randall LeVeque (2002). [Finite Volume Methods for Hyperbolic Problems](<https://amath.washington.edu/research/publications/finite-volume-methods-hyperbolic-problems>). Cambridge University Press.
-- J. D. Murray (2002). [Mathematical Biology: I. An Introduction](<https://doi.org/10.1007/b98868>). Interdisciplinary applied mathematics.
+- James D. Murray (2002). [Mathematical Biology: I. An Introduction](<https://doi.org/10.1007/b98868>). Springer New York.
 - Shanti S. Gupta, Shanker Shyam S. Panchapakesan (2002). [Multiple Decision Procedures: Theory and Methodology of Selecting and Ranking Populations](<https://doi.org/10.1137/1.9780898719161>). Society for Industrial and Applied Mathematics eBooks.
 - Frank Beatrous, Caspar R. Curjel (2002). [Multivariable Calculus: A Geometric Approach](<https://kansalliskirjasto.finna.fi/Record/vaari.1593304>). Prentice Hall.
 - David H. Collingwood, K. David Prince (2002). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/gnubook02.pdf>). University of Washington.
@@ -258,7 +260,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Michael Lee Jr. (2003). [Introduction to Smooth Manifolds](<https://doi.org/10.1007/978-0-387-21752-9>). Graduate texts in mathematics.
 - Giovanni Alessandrini, Gunther Uhlmann, editors (2003). [Inverse Problems: Theory and Applications](<https://doi.org/10.1090/conm/333>). American Mathematical Society.
 - R. R. Phelps (2003). [Lectures on Choquet’s Theorem. Second Edition, Electronic Issue](<https://search.library.upatras.gr/Record/978-3-540-48719-7/Details>). Springer Berlin Heidelberg.
-- J. D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Interdisciplinary applied mathematics.
+- James D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Springer New York.
 - Andrew F. Siegel (2003). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA75173343>). McGraw-Hill/Irwin.
 - Andrew F. Siegel (2003). **Practical Business Statistics (Chinese translation of edition 5)**. McGraw-Hill/Irwin.
 - Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs that Really Count](<https://doi.org/10.5948/9781614442080>). American Mathematical Society eBooks.
@@ -294,6 +296,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - William A. Stein (2006). [The Congruent Number Problem: A Thousand Year Old Unsolved Problem](<https://wstein.org/simuw06/notes/notes.pdf>). Summer Institute for Mathematics at the University of Washington.
 - Ralph Greenberg (2006). [Topics in Iwasawa Theory](<https://sites.math.washington.edu/~greenber/iwasawabook1.pdf>). University of Washington.
 - Author unrecorded (2006). [Why Are They Called Elliptic Curves?](<https://wstein.org/simuw06/handouts/why_elliptic/index.html>). Summer Institute for Mathematics at the University of Washington.
+- James D. Murray (2006). [Wprowadzenie do biomatematyki](<https://biblioteka.student.akademiazamojska.edu.pl/pl/search_results/1035404309>). Wydawnictwo Naukowe PWN.
 - Thomas Lumley (2007). [Complex Survey Samples in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss.pdf>). Washington Statistical Society.
 - Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). SIAM.
 - Leslie Hogben, Richard Brualdi, Anne Greenbaum, Roy Mathias, editor and associate editors (2007). [Handbook of Linear Algebra](<https://doi.org/10.1201/9781420010572>). Chapman and Hall/CRC.
@@ -338,6 +341,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince (2009). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2009-10.pdf>). University of Washington.
 - Thomas Lumley (2009). [Survey Analysis in R](<https://faculty.washington.edu/tlumley/tutorials/survey-user.pdf>). useR! 2009.
 - Krzysztof Burdzy (2009). [The Search for Certainty: On the Clash of Science and Philosophy of Probability](<https://doi.org/10.1142/7312>). WORLD SCIENTIFIC eBooks.
+- James D. Murray (2009). [Математическая биология. Том I. Введение](<https://www.mathnet.ru/links/b2dd17e694ceb61e6af4ec6c1a0d05ca/nd104.pdf#page=2>). НИЦ «Регулярная и хаотическая динамика» / Институт компьютерных исследований.
 
 ## 2010s
 
@@ -366,6 +370,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2011). [Statistical Methods in Diagnostic Medicine](<https://doi.org/10.1002/9780470906514>). Wiley series in probability and statistics.
 - Sigal Gottlieb, David Ketcheson, Chi-Wang Shu (2011). [Strong Stability Preserving Runge-Kutta and Multistep Time Discretizations](<https://lccn.loc.gov/2010048026>). World Scientific.
 - Guillaume Bal, David V. Finch, Peter Kuchment, John C. Schotland, Plamen D. Stefanov, Gunther Uhlmann, editors (2011). [Tomography and Inverse Transport Theory](<https://doi.org/10.1090/conm/559>). American Mathematical Society.
+- James D. Murray (2011). [Математическая биология. Том II. Пространственные модели и их приложения в биомедицине](<https://urss.ru/cgi-bin/db.pl?blang=ru&id=123802&lang=Ru&page=Book>). НИЦ «Регулярная и хаотическая динамика» / Институт компьютерных исследований.
 - Warner, Garth (2012). [Categorical Homotopy Theory](<https://hdl.handle.net/1773/19589>).
 - Srikanth B. Iyengar, Reiner Hermann (2012). [Commutative algebra for modular representations of finite groups](<https://sites.math.washington.edu/~pischool/Notes/Iyengar-Notes.pdf>). Seattle Summer π-School on Cohomology and Support in Representation Theory.
 - Daniel K. Nakano (2012). [Complexity for Modules over the Lie Superalgebra gl(m|n)](<https://sites.math.washington.edu/~pischool/Notes/Nakano.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
@@ -405,6 +410,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Janós Kollár, Sándor J. Kovács (2013). [Singularities of the Minimal Model Program](<https://doi.org/10.1017/cbo9781139547895>). Cambridge University Press eBooks.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2013). [The Impact of Identity in K–8 Mathematics: Rethinking Equity-Based Practices](<https://discover.library.unt.edu/catalog/b7387997>). National Council of Teachers of Mathematics.
 - Bruce A. Finlayson (2013). [The Method of Weighted Residuals and Variational Principles](<https://doi.org/10.1137/1.9781611973242>). Society for Industrial and Applied Mathematics eBooks.
+- James D. Murray (2013). [生物数学: 第1卷 第3版](<https://www.sanmin.com.tw/product/index/003603295>). 世界图书出版公司.
+- James D. Murray (2013). [生物数学: 第2卷 第3版](<https://megbook.com.tw/mall/detail.jsp?proID=2029643>). 世界图书出版公司.
 - Mark Kot (2014). [A First Course in the Calculus of Variations](<https://amath.washington.edu/research/publications/first-course-calculus-variations>). American Mathematical Society.
 - Stephen A. Mitchell (2014). [An application of Morse theory to group cohomology](<https://sites.math.washington.edu/~mitchell/Morse/rag.pdf>). University of Washington.
 - Krzysztof Burdzy (2014). [Brownian Motion and its Applications to Mathematical Analysis](<https://doi.org/10.1007/978-3-319-04394-4>). Lecture notes in mathematics.
@@ -420,6 +427,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Anshu Narang-Siddarth, John Valasek (2014). [Nonlinear Time Scale Systems in Standard and Nonstandard Forms: Analysis and Control](<https://doi.org/10.1137/1.9781611973341>). Society for Industrial and Applied Mathematics eBooks.
 - George E. Mobus, Michael C. Kalton (2014). [Principles of Systems Science](<https://doi.org/10.1007/978-1-4939-1920-8>). Understanding complex systems.
 - Stephen A. Mitchell (2014). [The Poincaré Conjecture and the h-cobordism theorem](<https://sites.math.washington.edu/~mitchell/Morse/pc.pdf>). University of Washington.
+- James D. Murray (2014). [マレー数理生物学入門](<https://ndlsearch.ndl.go.jp/books/R100000002-I025130595>). 丸善出版.
 - Christopher W. Zobel, Nezih Altay, Mark P. Haselkorn (2015). [Advances in Managing Humanitarian Operations](<https://doi.org/10.1007/978-3-319-24418-1>). International series in management science/operations research/International series in operations research & management science.
 - Matthew M. Conroy, Jennifer L. Taggart (2015). [An Introduction to Mathematical Reasoning](<https://sites.math.washington.edu/~conroy/2019/m300-win2019/conroyTaggart300.pdf>). University of Washington.
 - Marina Meila, Christian Hennig, Fionn Murtagh, Roberto Rocci (2015). [Handbook of Cluster Analysis](<https://www.routledge.com/Handbook-of-Cluster-Analysis/Hennig-Meila-Murtagh-Rocci/p/book/9780367570408>).
@@ -438,6 +446,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Johannes G. Hoogeveen, Andrew Dabalen, Elvis Mushi, Alvin Etang, Youdi Schipper, Johannes von Engelhardt (2016). [Mobile Phone Panel Surveys in Developing Countries: A Practical Guide for Microdata Collection](<https://doi.org/10.1596/978-1-4648-0904-0>). World Bank, Washington, DC eBooks.
 - Andrew F. Siegel (2016). [Practical Business Statistics](<https://shop.elsevier.com/books/practical-business-statistics/siegel/978-0-12-804250-2>). Academic Press.
 - Krzysztof Burdzy (2016). [Resonance: From Probability to Epistemology and Back](<https://doi.org/10.1142/p1073>). Imperial College Press.
+- James D. Murray (2016). [マレー数理生物学 応用編: パターン形成の数理とバイオメディカルへの応用](<https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1152929456>). 丸善出版.
 - Asher Auel, Brendan Hassett, Anthony Várilly‐Alvarado, Bianca Viray (2017). [Brauer Groups and Obstruction Problems: Moduli Spaces and Arithmetic](<https://doi.org/10.1007/978-3-319-46852-5>). Progress in mathematics.
 - Joseph P. Romano, Andrew F. Siegel (2017). [Counterexamples in Probability and Statistics](<https://doi.org/10.1201/9781315140421>). Chapman & Hall/CRC.
 - Anna R. Karlin, Yuval Peres (2017). [Game Theory, Alive](<https://doi.org/10.1090/mbk/101>). American Mathematical Society eBooks.
