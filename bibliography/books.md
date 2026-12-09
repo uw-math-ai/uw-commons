@@ -146,6 +146,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Peter Guttorp, Andrew T. Walden (1992). [Statistics in the Environmental and Earth Sciences](<https://stat.uw.edu/node/10205>).
 - John B. Thomas, Robert J. Marks (1993). [Advanced Topics in Shannon Sampling and Interpolation Theory](<https://doi.org/10.1007/978-1-4613-9757-1>). Springer texts in electrical engineering.
 - Paul G. Goerss, John F. Jardine (1993). [Algebraic K-Theory and Algebraic Topology](<https://doi.org/10.1007/978-94-017-0695-7>). Springer eBooks.
+- Lloyd D. Fisher, Gerald van Belle (1993). [Biostatistics: A Methodology for the Health Sciences](<https://ci.nii.ac.jp/ncid/BA40931718>). John Wiley & Sons.
 - Richard A. Brualdi, Shmuel Friedland, Victor L. Klee (1993). [Combinatorial and Graph-Theoretical Problems in Linear Algebra](<https://doi.org/10.1007/978-1-4613-8354-3>). The IMA volumes in mathematics and its applications.
 - R. R. Phelps (1993). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-540-46077-0>). Lecture notes in mathematics.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1993). [Efficient and Adaptive Estimation for Semiparametric Models](<https://lccn.loc.gov/92033799>). Johns Hopkins University Press.
@@ -236,6 +237,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - J. D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Interdisciplinary applied mathematics.
 - Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs that Really Count](<https://doi.org/10.5948/9781614442080>). American Mathematical Society eBooks.
 - Zelda B. Zabinsky (2003). [Stochastic Adaptive Search for Global Optimization](<https://doi.org/10.1007/978-1-4419-9182-9>). Nonconvex optimization and its applications.
+- Gerald van Belle, Lloyd D. Fisher, Patrick J. Heagerty, Thomas Lumley (2004). [Biostatistics: A Methodology for the Health Sciences](<https://onlinelibrary.wiley.com/doi/book/10.1002/0471602396>). John Wiley & Sons.
 - Christopher B. Croke, Michael S. Vogelius, Gunther Uhlmann, Irena Lasiecka, editors (2004). [Geometric Methods in Inverse Problems and PDE Control](<https://doi.org/10.1007/978-1-4684-9375-7>). Springer.
 - Ronald S. Irving (2004). [Integers, Polynomials, and Rings](<https://doi.org/10.1007/b97633>). Springer eBooks.
 - Carlos Conca, Raul Manasevich, Gunther Uhlmann, Michael S. Vogelius, editors (2004). [Partial Differential Equations and Inverse Problems](<https://doi.org/10.1090/conm/362>). American Mathematical Society.

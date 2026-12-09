@@ -314,8 +314,13 @@ def merge_into(existing, incoming):
             values = existing.setdefault(key, [])
             if value not in values:
                 values.append(value)
+    excluded_fields = {
+        field for source in existing["evidence"]
+        if source["basis"] == "misattributed-indexed-citation-fields"
+        for field in source["indexed_fields"]
+    }
     for key, value in incoming.items():
-        if not existing.get(key):
+        if key not in excluded_fields and not existing.get(key):
             existing[key] = value
     # An indexed alternate location may belong to a separately cataloged work.
     if existing.get("related_works"):
@@ -351,6 +356,11 @@ def combine(iterables):
     lookup = {}
     for group in iterables:
         for row in group:
+            # A curated record can identify links that the index attached to the wrong work.
+            if previous := items.get(row["id"]):
+                excluded = set(previous.get("misattributed_links", ()))
+                if excluded:
+                    row["links"] = [url for url in row["links"] if url not in excluded]
             separate_thesis_locations(row, lookup, items)
             keys = set(work_keys(row))
             matches = {lookup[k] for k in keys if k in lookup}
