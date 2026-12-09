@@ -173,7 +173,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Elizabeth Thompson, Ivar-Harry Pawlowtzki, J. G. Edwards (1997). [Genetic Mapping of Disease Genes](<https://shop.elsevier.com/books/genetic-mapping-of-disease-genes/pawlowtzki/978-0-08-057270-3>).
 - Anne Greenbaum (1997). [Iterative Methods for Solving Linear Systems](<https://doi.org/10.1137/1.9781611970937>). SIAM.
 - Werner Krabs (1997). [Mathematische Modellierung](<https://doi.org/10.1007/978-3-322-91135-3>). Vieweg+Teubner eBooks.
-- Danyu Y. Lin, Thomas R. Fleming (1997). [Proceedings of the First Seattle Symposium in Biostatistics: Survival Analysis](<https://doi.org/10.1007/978-1-4684-6316-3>). Lecture notes in statistics.
+- Danyu Y. Lin, Thomas R. Fleming, editors (1997). [Proceedings of the First Seattle Symposium in Biostatistics: Survival Analysis](<https://doi.org/10.1007/978-1-4684-6316-3>). Springer.
 - Paul W. Beame, Samuel R. Buss (1997). [Proof Complexity and Feasible Arithmetics](<https://doi.org/10.1090/dimacs/039>). DIMACS series in discrete mathematics and theoretical computer science.
 - John M. Lee (1997). [Riemannian Manifolds: An Introduction to Curvature](<https://doi.org/10.1007/b98852>). Springer.
 - Robert E. O’Malley (1997). [Thinking about Ordinary Differential Equations](<https://doi.org/10.1017/cbo9781139172936>). Cambridge University Press eBooks.
@@ -240,7 +240,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ronald S. Irving (2004). [Integers, Polynomials, and Rings](<https://doi.org/10.1007/b97633>). Springer eBooks.
 - Carlos Conca, Raul Manasevich, Gunther Uhlmann, Michael S. Vogelius, editors (2004). [Partial Differential Equations and Inverse Problems](<https://doi.org/10.1090/conm/362>). American Mathematical Society.
 - David H. Collingwood, K. David Prince (2004). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2004-5.pdf>). University of Washington.
-- Dan Yu Lin, Patrick James Heagerty (2004). [Proceedings of the Second Seattle Symposium in Biostatistics: Analysis of Correlated Data](<https://doi.org/10.1007/978-1-4419-9076-1>). Lecture notes in statistics.
+- Danyu Y. Lin, Patrick J. Heagerty, editors (2004). [Proceedings of the Second Seattle Symposium in Biostatistics: Analysis of Correlated Data](<https://doi.org/10.1007/978-1-4419-9076-1>). Springer.
 - Harvey Checkoway, Neil E. Pearce, David Kriebel (2004). [Research Methods in Occupational Epidemiology](<https://doi.org/10.1093/acprof:oso/9780195092424.001.0001>). Oxford University Press eBooks.
 - Serkan Hoşten, Jon Lee, Rekha R. Thomas (2004). [Trends in Optimization](<https://doi.org/10.1090/psapm/061>). Proceedings of symposia in applied mathematics.
 - Jon A. Wellner (2005). [Empirical Processes: Theory and Applications](<https://sites.stat.washington.edu/jaw/RESEARCH/TALKS/Delft/emp-proc-delft-big.pdf>). University of Washington.
@@ -334,7 +334,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Dave Benson (2012). [Modules of constant Jordan type and vector bundles on projective space](<https://sites.math.washington.edu/~pischool/Notes/Benson-Notes.pdf>). Seattle Summer π-School on Cohomology and Support in Representation Theory.
 - Pere Ara, Brown, K., Thomas H. Lenagan, Edward S. Letzter, J. Toby Stafford, J. Zhang (2012). [New Trends in Noncommutative Algebra](<https://doi.org/10.1090/conm/562>). Contemporary mathematics - American Mathematical Society.
 - Anne Greenbaum, Timothy P. Chartier (2012). [Numerical Methods: Design, Analysis, and Computer Implementation of Algorithms](<https://amath.washington.edu/research/publications/numerical-methods-design-analysis-and-computer-implementation-algorithms>). Princeton University Press.
-- Wash. Seattle Symposium in Biostatistics: Clinical Trials 2010 Seattle, Fleming, Thomas R. (2012). [Proceedings of the Fourth Seattle Symposium in Biostatistics: Clinical Trials](<https://doi.org/10.1007/978-1-4614-5245-4>). Lecture notes in statistics.
+- Thomas R. Fleming, Bruce S. Weir, editors (2012). [Proceedings of the Fourth Seattle Symposium in Biostatistics: Clinical Trials](<https://doi.org/10.1007/978-1-4614-5245-4>). Springer.
 - Christopher M. Drupieski (2012). [Second cohomology for finite groups of Lie type](<https://sites.math.washington.edu/~pischool/Notes/Drupieski.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (2012). [Seminar on Stochastic Processes, 1992. Softcover reprint](<https://link.springer.com/content/pdf/bfm:978-1-4612-0339-1/1#page=4>). Birkhäuser Boston.
 - Ties Hoomans, Justine Seidenfeld, Anirban Basu, David Meltzer (2012). [Systematizing the Use of Value of Information Analysis in Prioritizing Systematic Reviews](<https://pubmed.ncbi.nlm.nih.gov/23035303>). PubMed.
