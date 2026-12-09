@@ -227,6 +227,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Shanti S. Gupta, Shanker Shyam S. Panchapakesan (2002). [Multiple Decision Procedures: Theory and Methodology of Selecting and Ranking Populations](<https://doi.org/10.1137/1.9780898719161>). Society for Industrial and Applied Mathematics eBooks.
 - Frank Beatrous, Caspar R. Curjel (2002). [Multivariable Calculus: A Geometric Approach](<https://kansalliskirjasto.finna.fi/Record/vaari.1593304>). Prentice Hall.
 - David H. Collingwood, K. David Prince (2002). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/gnubook02.pdf>). University of Washington.
+- Gerald van Belle (2002). [Statistical Rules of Thumb](<https://ci.nii.ac.jp/ncid/BA56544583>). Wiley-Interscience.
 - David Madigan, Martha Nason (2002). [Statistics perspective on data and knowledge](<http://dl.acm.org/citation.cfm?id=778212.778237>). Oxford University Press eBooks.
 - Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Graduate Texts in Mathematics 221, Springer, 2003.
 - J. L. Nazareth (2003). [Differentiable Optimization and Equation Solving](<https://doi.org/10.1007/b97521>). Springer eBooks.
@@ -288,6 +289,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince (2008). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2008-9.pdf>). University of Washington.
 - Fotis Lazarinis, Efthimis N. Efthimiadis, Jesús Vilares, John Irving Tait (2008). [Proceedings of the 2nd ACM workshop on Improving non english web searching](<https://doi.org/10.1145/1460027>).
 - Gerald B. Folland (2008). [Quantum Field Theory: A Tourist Guide for Mathematicians](<https://doi.org/10.1090/surv/149>). American Mathematical Society.
+- Gerald van Belle (2008). [Statistical Rules of Thumb, Second Edition](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470377963>). John Wiley & Sons.
 - Peter D. Hoff (2009). [A First Course in Bayesian Statistical Methods](<https://link.springer.com/book/10.1007/978-0-387-92407-6>). Springer texts in statistics.
 - Gerald B. Folland (2009). [A Guide to Advanced Real Analysis](<https://doi.org/10.5948/upo9780883859155>). Mathematical Association of America.
 - Thomas Lumley (2009). [An Introduction to R](<https://faculty.washington.edu/tlumley/old-survey/aapoR.pdf>). American Association for Public Opinion Research annual conference.
