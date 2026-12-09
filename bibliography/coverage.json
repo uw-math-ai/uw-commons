@@ -7,8 +7,8 @@
     "1940s.jsonl": 79,
     "1950s.jsonl": 390,
     "1960s.jsonl": 1039,
-    "1970s.jsonl": 1566,
-    "1980s.jsonl": 2325,
+    "1970s.jsonl": 1565,
+    "1980s.jsonl": 2324,
     "1990s.jsonl": 4138,
     "2000s.jsonl": 7508,
     "2010s.jsonl": 12217,
@@ -17,14 +17,14 @@
   },
   "link_coverage": {
     "citation_only": 7,
-    "venue_only": 557,
-    "work_url": 41066
+    "venue_only": 556,
+    "work_url": 41065
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 41630,
+  "records": 41628,
   "records_by_evidence": {
     "abstract-and-program-byline": 37,
     "abstract-and-published-byline": 242,
@@ -1216,7 +1216,7 @@
     "conference-presentation": 95,
     "data-paper": 4,
     "dissertation": 255,
-    "doctoral-dissertation": 1973,
+    "doctoral-dissertation": 1971,
     "editorial": 244,
     "erratum": 179,
     "lecture-notes": 42,
