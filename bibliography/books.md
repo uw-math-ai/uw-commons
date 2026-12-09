@@ -518,6 +518,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Adrian E Raftery, Charles Bouveyron, Gilles Celeux, T. Brendan Murphy (2019). [Model-Based Clustering and Classification for Data Science With Applications in R](<https://www.cambridge.org/core/books/modelbased-clustering-and-classification-for-data-science/E92503A3984DC4F1F2006382D0E3A2D7>). Cambridge University Press eBooks.
 - Abdelmonem A. Afifi, Susanne J. May, Robin A. Donatello, Virginia A. Clark (2019). [Practical Multivariate Analysis](<https://doi.org/10.1201/9781315203737>). Chapman & Hall/CRC eBooks.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2019). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2019.pdf>). University of Washington.
+- Ross L. Prentice, Shanshan Zhao (2019). [The Statistical Analysis of Multivariate Failure Time Data: A Marginal Modeling Approach](<https://doi.org/10.1201/9780429162367>). Chapman & Hall/CRC.
 - Tvrtko Tadić (2019). [Time-Like Graphical Models](<https://doi.org/10.1090/memo/1262>). Memoirs of the American Mathematical Society.
 - Tonya G. Bartell, Corey Drake, Amy Roth McDuffie, Julia M. Aguirre, Erin E. Turner, Mary Q. Foote, editors (2019). [Transforming Mathematics Teacher Education: An Equity-Based Approach](<https://doi.org/10.1007/978-3-030-21017-5>). Springer.
 
