@@ -11,20 +11,20 @@
     "1980s.jsonl": 2587,
     "1990s.jsonl": 4370,
     "2000s.jsonl": 8477,
-    "2010s.jsonl": 13621,
+    "2010s.jsonl": 13628,
     "2020s.jsonl": 12447,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 855,
-    "work_url": 44603
+    "work_url": 44610
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 45466,
+  "records": 45473,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -1086,6 +1086,7 @@
     "official-meeting-report-byline-and-date": 1,
     "official-proceedings-confirm-title-byline-volume-and-doi": 1,
     "official-program-archive-listing": 8,
+    "official-program-confirms-scheduled-title-and-presenter": 6,
     "official-program-date": 2,
     "official-program-date-and-uw-instructors": 1,
     "official-program-entry": 1,
@@ -1104,6 +1105,7 @@
     "organizer-abstract-and-affiliation": 93,
     "organizer-abstract-and-presenter-byline": 617,
     "organizer-abstract-confirms-title-and-byline": 2,
+    "organizer-abstract-confirms-uw-byline-and-title": 7,
     "organizer-abstract-identifies-presentation-and-research-topic": 92,
     "organizer-abstract-verifies-title-and-byline": 1,
     "organizer-archive": 29,
@@ -1121,6 +1123,7 @@
     "organizer-confirms-conference-location-and-dates": 145,
     "organizer-confirms-course-dates-and-uw-affiliation": 2,
     "organizer-confirms-date-range-and-host-city": 48,
+    "organizer-confirms-dates-and-city": 7,
     "organizer-confirms-dates-and-virtual-meeting": 13,
     "organizer-confirms-event-dates-and-host": 3,
     "organizer-confirms-host-dates-and-uw-plenary-speakers": 3,
@@ -2995,7 +2998,7 @@
     "international-biometric-society": 1,
     "international-biometric-society-archive": 2,
     "international-biometric-society-conference-announcement": 1,
-    "international-biometric-society-conference-archive": 13,
+    "international-biometric-society-conference-archive": 20,
     "international-biometric-society-enar-2004": 15,
     "international-biometric-society-enar-2005": 13,
     "international-biometric-society-enar-2006": 13,
@@ -3016,6 +3019,7 @@
     "international-biometric-society-ibc-2008": 6,
     "international-biometric-society-ibc-2010": 5,
     "international-biometric-society-ibc-2012": 2,
+    "international-biometric-society-ibc-2018": 7,
     "international-biometric-society-wnar-2021": 13,
     "international-biometric-society-wnar-2022": 18,
     "international-biometric-society-wnar-2023": 7,
@@ -3941,7 +3945,7 @@
     "book-review": 216,
     "bulletin-article": 3,
     "commentary": 2,
-    "conference-abstract": 2989,
+    "conference-abstract": 2996,
     "conference-paper": 2555,
     "conference-poster": 4,
     "conference-presentation": 782,
