@@ -11,20 +11,20 @@
     "1980s.jsonl": 2585,
     "1990s.jsonl": 4367,
     "2000s.jsonl": 8416,
-    "2010s.jsonl": 13272,
+    "2010s.jsonl": 13273,
     "2020s.jsonl": 12287,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 854,
-    "work_url": 44028
+    "work_url": 44029
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 44890,
+  "records": 44891,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "a-fellow-contributor-cites-the-event-dates-and-location": 1,
@@ -827,6 +827,7 @@
     "icase-period-bibliography-confirms-report-date-and-number": 1,
     "identified-as-resolution-of-open-question-9-8-3": 1,
     "identifies-paper-as-publication-of-uw-dissertation": 1,
+    "imprint-metadata-with-isbn-date-format-and-uw-byline": 1,
     "independent-citation-corrects-volume-number": 1,
     "independent-contemporary-reference-to-uw-technical-report": 1,
     "independent-source-verifies-presenter-uw-affiliation": 4,
@@ -1275,6 +1276,7 @@
     "original-program-solution-packet-author-credit": 4,
     "original-publication-announcement": 1,
     "original-publisher-and-isbn": 18,
+    "original-publisher-announcement-with-isbn-author-and-uw-affiliation": 1,
     "original-publisher-citation": 2,
     "original-publisher-citation-and-uw-affiliation": 1,
     "original-publisher-verifies-byline-pages-and-citation-of-uw-dissertation": 1,
@@ -1556,6 +1558,7 @@
     "printed-statement-paper-written-during-uw-visit": 1,
     "printed-student-roster-identifies-three-uw-participants": 1,
     "printed-student-roster-identifies-uw-team-members": 8,
+    "printed-table-of-contents-from-author": 1,
     "printed-table-of-contents-locator": 1,
     "printed-technical-report-title-and-accession": 1,
     "printed-thesis-roster-and-advisor": 127,
@@ -2370,7 +2373,7 @@
     "amath-graduate-self-study": 128,
     "american-chemical-society": 1,
     "american-geophysical-union": 1,
-    "american-mathematical-society": 16,
+    "american-mathematical-society": 17,
     "american-physical-society": 2,
     "american-sociological-association": 1,
     "american-statistical-association": 2,
@@ -2977,6 +2980,7 @@
     "orcid-author-window": 187,
     "oregon-department-of-transportation": 1,
     "oregon-state-mathematics": 1,
+    "orient-blackswan": 1,
     "oriented-matroids-bibliography": 1,
     "original-applied-statistics-article": 2,
     "original-applied-statistics-discussion": 2,
@@ -3307,6 +3311,7 @@
     "university-of-rhode-island-lab-publications": 1,
     "university-of-tokyo-mathematics-library": 1,
     "university-of-utah-notices-bibliography": 1,
+    "university-of-washington-author": 1,
     "university-research-report": 1,
     "urban-data-science-toolkit": 1,
     "urss-book-catalog": 1,
@@ -3634,7 +3639,7 @@
   "records_by_type": {
     "abstract": 1,
     "article": 24933,
-    "book": 500,
+    "book": 501,
     "book-chapter": 3066,
     "book-review": 216,
     "bulletin-article": 3,

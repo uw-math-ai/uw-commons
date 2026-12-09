@@ -471,6 +471,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew F. Siegel (2016). [Practical Business Statistics](<https://shop.elsevier.com/books/practical-business-statistics/siegel/978-0-12-804250-2>). Academic Press.
 - Krzysztof Burdzy (2016). [Resonance: From Probability to Epistemology and Back](<https://doi.org/10.1142/p1073>). Imperial College Press.
 - James D. Murray (2016). [マレー数理生物学 応用編: パターン形成の数理とバイオメディカルへの応用](<https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1152929456>). 丸善出版.
+- John M. Lee (2017). [Axiomatic Geometry](<https://orientblackswan.com/details?obsin=304>). Universities Press.
 - Asher Auel, Brendan Hassett, Anthony Várilly‐Alvarado, Bianca Viray (2017). [Brauer Groups and Obstruction Problems: Moduli Spaces and Arithmetic](<https://doi.org/10.1007/978-3-319-46852-5>). Progress in mathematics.
 - Joseph P. Romano, Andrew F. Siegel (2017). [Counterexamples in Probability and Statistics](<https://doi.org/10.1201/9781315140421>). Chapman & Hall/CRC.
 - Anna R. Karlin, Yuval Peres (2017). [Game Theory, Alive](<https://doi.org/10.1090/mbk/101>). American Mathematical Society eBooks.
