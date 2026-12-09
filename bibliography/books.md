@@ -552,7 +552,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland (2024). [Advanced Calculus, Second Edition](<https://sites.math.washington.edu/~folland/AdvCalc24.pdf>). University of Washington author-hosted edition.
 - Fang Han (2024). [An Introduction to Permutation Processes (version 0.5)](<https://arxiv.org/abs/2407.09664>). arXiv.
 - Maria del Rosario Zavala, Julia Maria Aguirre (2024). [Cultivating Mathematical Hearts: Culturally Responsive Mathematics Teaching in Elementary Classrooms](<https://www.corwin.com/books/mathematical-heart-277718>). Corwin.
-- John M. Lee (2024). [Introduction to Complex Manifolds](<https://sites.math.washington.edu/~lee/Books/ICM/>). Springer.
+- John M. Lee (2024). [Introduction to Complex Manifolds](<https://sites.math.washington.edu/~lee/Books/ICM/>). American Mathematical Society.
 - Daniel Hanson (2024). [Learning Modern C++ for Finance: Foundations for Quantitative Programming](<https://www.oreilly.com/library/view/learning-modern-c/9781098100797/>). O’Reilly Media.
 - John E. Schaufelberger, Len Holm (2024). [Management of Construction Projects: A Constructor's Perspective](<https://doi.org/10.1201/9781003394570>). Routledge eBooks.
 - Eric Todd Quinto, Plamen D. Stefanov, Gunther Uhlmann, editors (2024). [Microlocal Analysis and Inverse Problems in Tomography and Geometry](<https://doi.org/10.1515/9783111337487>). De Gruyter.
