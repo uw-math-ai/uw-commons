@@ -139,6 +139,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - F. James Rohlf (1990). [Proceedings of the Michigan Morphometrics Workshop](<https://deepblue.lib.umich.edu/handle/2027.42/49535>).
 - Stephen A. Mitchell (1990). **Quillen's work on the Atiyah-Swan Conjecture**. University of Washington.
 - Ivan Niven, Herbert S. Zuckerman, Hugh L. Montgomery (1991). [An Introduction to the Theory of Numbers. Fifth Edition](<https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/mathematics-16ma/number-theory-16mac/an-introduction-to-the-theory-of-numbers-978-0-471-62546-9>). John Wiley & Sons.
+- Thomas R. Fleming, David P. Harrington (1991). [Counting Processes and Survival Analysis](<https://archive.org/details/countingprocesse0000flem>). Wiley.
 - Robert J. Marks (1991). [Introduction to Shannon Sampling and Interpolation Theory](<https://doi.org/10.1007/978-1-4613-9708-3>). Springer texts in electrical engineering.
 - Author unrecorded (1991). [Morphometric Tools for Landmark Data: Geometry and Biology](<https://www.cambridge.org/core/books/morphometric-tools-for-landmark-data/A18AD895945610BAD6396E76CEB512CD>).
 - Victor L. Klee, Stan Wagon (1991). [Old and New Unsolved Problems in Plane Geometry and Number Theory](<https://doi.org/10.1090/dol/011>). American Mathematical Society eBooks.
@@ -259,6 +260,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Danyu Y. Lin, Patrick J. Heagerty, editors (2004). [Proceedings of the Second Seattle Symposium in Biostatistics: Analysis of Correlated Data](<https://doi.org/10.1007/978-1-4419-9076-1>). Springer.
 - Harvey Checkoway, Neil E. Pearce, David Kriebel (2004). [Research Methods in Occupational Epidemiology](<https://doi.org/10.1093/acprof:oso/9780195092424.001.0001>). Oxford University Press eBooks.
 - Serkan Hoşten, Jon Lee, Rekha R. Thomas (2004). [Trends in Optimization](<https://doi.org/10.1090/psapm/061>). Proceedings of symposia in applied mathematics.
+- Thomas R. Fleming, David P. Harrington (2005). [Counting Processes and Survival Analysis](<https://doi.org/10.1002/9781118150672>). Wiley.
 - Jon A. Wellner (2005). [Empirical Processes: Theory and Applications](<https://sites.stat.washington.edu/jaw/RESEARCH/TALKS/Delft/emp-proc-delft-big.pdf>). University of Washington.
 - George F. Carrier, Max Krook, Carl E. Pearson (2005). [Functions of a Complex Variable: Theory and Technique](<https://doi.org/10.1137/1.9780898719116>). Society for Industrial and Applied Mathematics eBooks.
 - John B. Garnett, Donald E. Marshall (2005). [Harmonic Measure](<https://doi.org/10.1017/cbo9780511546617>). Cambridge University Press eBooks.
