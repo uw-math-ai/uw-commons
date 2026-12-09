@@ -11,24 +11,20 @@
     "1980s.jsonl": 2094,
     "1990s.jsonl": 3895,
     "2000s.jsonl": 7281,
-    "2010s.jsonl": 9879,
-    "2020s.jsonl": 9423,
-    "undated.jsonl": 120
+    "2010s.jsonl": 12159,
+    "2020s.jsonl": 11967,
+    "undated.jsonl": 124
   },
   "link_coverage": {
     "citation_only": 7,
     "venue_only": 740,
-    "work_url": 34591
+    "work_url": 39419
   },
   "partial_sources": [
-    "department-applied-mathematics",
     "department-biostatistics-2000-2014",
-    "department-biostatistics-2015-2020",
-    "department-biostatistics-after-2020",
-    "department-mathematics",
-    "department-statistics"
+    "department-biostatistics-after-2020"
   ],
-  "records": 35338,
+  "records": 40166,
   "records_by_evidence": {
     "abstract-and-program-byline": 37,
     "abstract-and-published-byline": 242,
@@ -351,7 +347,7 @@
     "printed-contents-author-and-first-page": 1,
     "printed-journal-citation": 15,
     "printed-lecture-title-and-uw-affiliation": 2,
-    "printed-math-affiliation": 5247,
+    "printed-math-affiliation": 10413,
     "printed-memoir-cover": 1,
     "printed-paper-and-page-range": 1,
     "printed-problem-session-title-and-author": 3,
@@ -829,7 +825,7 @@
     "openalex": 24474,
     "openalex-author-window": 147,
     "openalex-citeseerx-location": 1,
-    "openalex-math-byline": 5247,
+    "openalex-math-byline": 10413,
     "optica": 5,
     "optica-journal": 2,
     "optica-proceedings": 2,
@@ -1100,36 +1096,36 @@
     "ymc-proceedings": 1
   },
   "records_by_type": {
-    "article": 21028,
-    "book": 399,
-    "book-chapter": 2683,
-    "book-review": 199,
+    "article": 24919,
+    "book": 400,
+    "book-chapter": 2717,
+    "book-review": 201,
     "commentary": 1,
-    "conference-abstract": 1298,
-    "conference-paper": 2284,
+    "conference-abstract": 1492,
+    "conference-paper": 2374,
     "conference-presentation": 95,
-    "data-paper": 3,
+    "data-paper": 4,
     "dissertation": 256,
     "doctoral-dissertation": 1252,
-    "editorial": 226,
-    "erratum": 132,
+    "editorial": 244,
+    "erratum": 179,
     "lecture-notes": 42,
-    "letter": 175,
+    "letter": 206,
     "masters-thesis": 306,
-    "other": 115,
-    "preprint": 2198,
+    "other": 116,
+    "preprint": 2461,
     "problem-set": 3,
     "proceedings-article": 10,
     "reference-entry": 190,
-    "report": 1506,
-    "review": 554,
+    "report": 1507,
+    "review": 807,
     "seminar-abstract": 229,
     "seminar-presentation": 73,
-    "software-paper": 16,
+    "software-paper": 17,
     "thesis": 60,
     "undergraduate-thesis": 5
   },
-  "snapshot_date": "2026-12-08",
+  "snapshot_date": "2026-12-09",
   "sources": {
     "adjacent-subfields": {
       "complete": true,
@@ -1270,39 +1266,39 @@
       "source": "researchworks"
     },
     "department-applied-mathematics": {
-      "complete": false,
-      "pages": 7,
+      "complete": true,
+      "pages": 14,
       "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Aapplied+mathematics&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
       "reported": 2759,
-      "retrieved": 1400,
-      "same_author_uw_math_match": 888,
+      "retrieved": 2759,
+      "same_author_uw_math_match": 1541,
       "source": "openalex-math-byline"
     },
     "department-biostatistics-2000-2014": {
       "complete": false,
-      "pages": 12,
+      "pages": 24,
       "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Abiostatistics%2Cpublication_year%3A2000-2014&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
-      "reported": 4642,
-      "retrieved": 2400,
-      "same_author_uw_math_match": 1506,
+      "reported": 4652,
+      "retrieved": 4646,
+      "same_author_uw_math_match": 2691,
       "source": "openalex-math-byline"
     },
     "department-biostatistics-2015-2020": {
-      "complete": false,
-      "pages": 6,
+      "complete": true,
+      "pages": 24,
       "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Abiostatistics%2Cpublication_year%3A2015-2020&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
-      "reported": 4767,
-      "retrieved": 1200,
-      "same_author_uw_math_match": 554,
+      "reported": 4771,
+      "retrieved": 4771,
+      "same_author_uw_math_match": 1911,
       "source": "openalex-math-byline"
     },
     "department-biostatistics-after-2020": {
       "complete": false,
-      "pages": 7,
+      "pages": 35,
       "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Abiostatistics%2Cpublication_year%3A%3E2020&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
-      "reported": 6888,
-      "retrieved": 1400,
-      "same_author_uw_math_match": 465,
+      "reported": 6886,
+      "retrieved": 6884,
+      "same_author_uw_math_match": 2108,
       "source": "openalex-math-byline"
     },
     "department-biostatistics-before-2000": {
@@ -1342,12 +1338,12 @@
       "source": "openalex-math-byline"
     },
     "department-mathematics": {
-      "complete": false,
-      "pages": 8,
+      "complete": true,
+      "pages": 28,
       "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Adepartment+of+mathematics&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
-      "reported": 5439,
-      "retrieved": 1600,
-      "same_author_uw_math_match": 762,
+      "reported": 5438,
+      "retrieved": 5438,
+      "same_author_uw_math_match": 1835,
       "source": "openalex-math-byline"
     },
     "department-operations-research": {
@@ -1369,12 +1365,12 @@
       "source": "openalex-math-byline"
     },
     "department-statistics": {
-      "complete": false,
-      "pages": 8,
+      "complete": true,
+      "pages": 23,
       "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Adepartment+of+statistics&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
       "reported": 4559,
-      "retrieved": 1600,
-      "same_author_uw_math_match": 756,
+      "retrieved": 4559,
+      "same_author_uw_math_match": 1727,
       "source": "openalex-math-byline"
     },
     "lee-publications": {

@@ -394,6 +394,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani (2021). [An Introduction to Statistical Learning with Applications in R](<https://link.springer.com/book/10.1007/978-1-0716-1418-1>). Springer texts in statistics.
 - Tim Leung (2021). [Employee Stock Options](<https://doi.org/10.1142/10437>). Modern Trends in Financial Engineering.
 - Tim Leung (2021). [Employee Stock Options, Exercise Timing, Hedging, and Valuation](<https://amath.washington.edu/research/publications/employee-stock-options-exercise-timing-hedging-and-valuation>). World Scientific.
+- Yunbao Ge (2021). [From Geocentric to Heliocentric: How Discoveries Are Made](<https://doi.org/10.1007/978-981-16-7779-3>). Springer eBooks.
 - Timothy E. Essington (2021). [Introduction to Quantitative Ecology: Mathematical and Statistical Modelling for Beginners](<https://doi.org/10.1093/oso/9780192843470.001.0001>).
 - Steven L. Brunton, J. Nathan Kutz (2021). [Анализ данных в науке и технике](<https://www.dmkpress.com/catalog/computer/data/978-5-97060-910-1/>). ДМК Пресс.
 - Steven L. Brunton, J. Nathan Kutz (2021). [数据驱动的科学和工程：机器学习、动力系统与控制详解](<https://www.96192.com/product/detail/874182>). 机械工业出版社.
