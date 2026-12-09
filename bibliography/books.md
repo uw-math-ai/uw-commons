@@ -148,7 +148,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1993). [Efficient and Adaptive Estimation for Semiparametric Models](<https://lccn.loc.gov/92033799>). Johns Hopkins University Press.
 - Neal Koblitz (1993). [Introduction to Elliptic Curves and Modular Forms, Second Edition](<https://doi.org/10.1007/978-1-4612-0909-6>). Springer.
 - J. D. Murray (1993). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08542-4>). Springer eBooks.
-- Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992](<https://doi.org/10.1007/978-1-4612-0339-1>). Birkhäuser Boston eBooks.
+- Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992](<https://lccn.loc.gov/93022016>). Birkhäuser Boston.
+- Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992. Electronic edition](<https://doi.org/10.1007/978-1-4612-0339-1>). Birkhäuser Boston.
 - Donald B Percival, Andrew T. Walden (1993). [Spectral Analysis for Physical Applications](<https://www.cambridge.org/core/books/spectral-analysis-for-physical-applications/A9195239A8965A2C53D43EB2D1B80A33>). Cambridge University Press eBooks.
 - Paul D. Sampson, Ann P. Streissguth, Helen M. Barr (1993). [The enduring effects of prenatal alcohol exposure on child development: Birth through seven years, a partial least squares solution.](<https://stat.uw.edu/node/10248>).
 - Neal Koblitz (1994). [A Course in Number Theory and Cryptography, Second Edition](<https://doi.org/10.1007/978-1-4419-8592-7>). Springer.
@@ -329,6 +330,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Anne Greenbaum, Timothy P. Chartier (2012). [Numerical Methods: Design, Analysis, and Computer Implementation of Algorithms](<https://amath.washington.edu/research/publications/numerical-methods-design-analysis-and-computer-implementation-algorithms>). Princeton University Press.
 - Wash. Seattle Symposium in Biostatistics: Clinical Trials 2010 Seattle, Fleming, Thomas R. (2012). [Proceedings of the Fourth Seattle Symposium in Biostatistics: Clinical Trials](<https://doi.org/10.1007/978-1-4614-5245-4>). Lecture notes in statistics.
 - Christopher M. Drupieski (2012). [Second cohomology for finite groups of Lie type](<https://sites.math.washington.edu/~pischool/Notes/Drupieski.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
+- Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (2012). [Seminar on Stochastic Processes, 1992. Softcover reprint](<https://link.springer.com/content/pdf/bfm:978-1-4612-0339-1/1#page=4>). Birkhäuser Boston.
 - Ties Hoomans, Justine Seidenfeld, Anirban Basu, David Meltzer (2012). [Systematizing the Use of Value of Information Analysis in Prioritizing Systematic Reviews](<https://pubmed.ncbi.nlm.nih.gov/23035303>). PubMed.
 - Cody Holdaway, Kevin Zatloukal (2012). [The Stable Category of a Frobenius Category Is Triangulated](<https://sites.math.washington.edu/~julia/teaching/581D_Fall2012/StableFrobIsTriang.pdf>). University of Washington.
 - Gareth M. James, Daniela Witten, Trevor J. Hastie, Robert John Tibshirani (2013). [An Introduction to Statistical Learning](<https://doi.org/10.1007/978-1-4614-7138-7>). Springer texts in statistics.
