@@ -132,6 +132,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Carl E. Pearson (1990). [Handbook of Applied Mathematics](<https://doi.org/10.1007/978-1-4684-1423-3>). Springer eBooks.
 - Randall LeVeque (1990). [Numerical Methods for Conservation Laws](<https://amath.washington.edu/research/publications/numerical-methods-conservation-laws>). Birkhauser-Verlag Basel.
 - F. James Rohlf (1990). [Proceedings of the Michigan Morphometrics Workshop](<https://deepblue.lib.umich.edu/handle/2027.42/49535>).
+- Stephen A. Mitchell (1990). **Quillen's work on the Atiyah-Swan Conjecture**. University of Washington.
 - Ivan Niven, Herbert S. Zuckerman, Hugh L. Montgomery (1991). [An Introduction to the Theory of Numbers. Fifth Edition](<https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/mathematics-16ma/number-theory-16mac/an-introduction-to-the-theory-of-numbers-978-0-471-62546-9>). John Wiley & Sons.
 - Robert J. Marks (1991). [Introduction to Shannon Sampling and Interpolation Theory](<https://doi.org/10.1007/978-1-4613-9708-3>). Springer texts in electrical engineering.
 - Author unrecorded (1991). [Morphometric Tools for Landmark Data: Geometry and Biology](<https://www.cambridge.org/core/books/morphometric-tools-for-landmark-data/A18AD895945610BAD6396E76CEB512CD>).
@@ -172,7 +173,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Christopher V. Jones (1996). [Visualization and Optimization](<https://doi.org/10.1007/978-1-4615-4121-9>). Operations research, computer science. Interface series.
 - Aad van der Vaart, Jon A. Wellner (1996). [Weak Convergence and Empirical Processes: With Applications to Statistics](<https://doi.org/10.1007/978-1-4757-2545-2>). Springer series in statistics.
 - Victor L. Klee, Stan Wagon (1997). [Alte und neue ungelöste Probleme in der Zahlentheorie und Geometrie der Ebene](<https://doi.org/10.1007/978-3-0348-6073-4>). Birkhäuser Basel eBooks.
+- Stephen A. Mitchell (1997). [An Outline of Homology Theory](<https://sites.math.washington.edu/~mitchell/Morse/hom.pdf>). University of Washington.
 - R. Blümel, William P. Reinhardt (1997). [Chaos in Atomic Physics](<https://doi.org/10.1017/cbo9780511524509>). Cambridge University Press eBooks.
+- Stephen A. Mitchell (1997). [CW-complexes](<https://sites.math.washington.edu/~mitchell/Morse/cw.pdf>). University of Washington.
 - Elizabeth Thompson, Ivar-Harry Pawlowtzki, J. G. Edwards (1997). [Genetic Mapping of Disease Genes](<https://shop.elsevier.com/books/genetic-mapping-of-disease-genes/pawlowtzki/978-0-08-057270-3>).
 - Anne Greenbaum (1997). [Iterative Methods for Solving Linear Systems](<https://doi.org/10.1137/1.9781611970937>). SIAM.
 - Werner Krabs (1997). [Mathematische Modellierung](<https://doi.org/10.1007/978-3-322-91135-3>). Vieweg+Teubner eBooks.
@@ -215,6 +218,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mark Kot (2001). [Elements of Mathematical Ecology](<https://amath.washington.edu/research/publications/elements-mathematical-ecology>). Cambridge University Press.
 - R. R. Phelps (2001). [Lectures on Choquet’s Theorem. Second Edition](<https://doi.org/10.1007/b76887>). Springer Berlin Heidelberg.
 - Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (2001). [Linear Algebra: Modules for Interactive Learning Using Maple 6](<https://lccn.loc.gov/00061852>). Addison-Wesley.
+- Stephen A. Mitchell (2001). [Notes on Serre fibrations](<https://sites.math.washington.edu/~mitchell/Atopc/serre.pdf>). University of Washington.
 - David H. Collingwood, K. David Prince (2001). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2001.pdf>). University of Washington.
 - Adrian E Raftery, Martin A. Tanner, Martin T. Wells (2001). [Statistics in the 21st Century](<https://www.routledge.com/Statistics-in-the-21st-Century/Raftery-Tanner-Wells/p/book/9781584882725>).
 - Jean-Pierre Cole, Andrew J. Schaefer, Joyce W. Yen (2002). [A stochastic intra-ring synchronous optimal network design problem](<https://doi.org/10.18452/2901>). edoc Publication server (Humboldt University of Berlin).
@@ -332,6 +336,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (2011). [Notes on principal bundles and classifying spaces](<https://sites.math.washington.edu/~mitchell/Notes/prin.pdf>). University of Washington.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
 - Warner, Garth (2011). [Reconstruction Theory](<https://hdl.handle.net/1773/16351>).
+- Stephen A. Mitchell (2011). [Some background material](<https://sites.math.washington.edu/~mitchell/Quillen/outline.pdf>). University of Washington.
 - Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2011). [Statistical Methods in Diagnostic Medicine](<https://doi.org/10.1002/9780470906514>). Wiley series in probability and statistics.
 - Sigal Gottlieb, David Ketcheson, Chi-Wang Shu (2011). [Strong Stability Preserving Runge-Kutta and Multistep Time Discretizations](<https://lccn.loc.gov/2010048026>). World Scientific.
 - Guillaume Bal, David V. Finch, Peter Kuchment, John C. Schotland, Plamen D. Stefanov, Gunther Uhlmann, editors (2011). [Tomography and Inverse Transport Theory](<https://doi.org/10.1090/conm/559>). American Mathematical Society.
@@ -374,26 +379,35 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2013). [The Impact of Identity in K–8 Mathematics: Rethinking Equity-Based Practices](<https://discover.library.unt.edu/catalog/b7387997>). National Council of Teachers of Mathematics.
 - Bruce A. Finlayson (2013). [The Method of Weighted Residuals and Variational Principles](<https://doi.org/10.1137/1.9781611973242>). Society for Industrial and Applied Mathematics eBooks.
 - Mark Kot (2014). [A First Course in the Calculus of Variations](<https://amath.washington.edu/research/publications/first-course-calculus-variations>). American Mathematical Society.
+- Stephen A. Mitchell (2014). [An application of Morse theory to group cohomology](<https://sites.math.washington.edu/~mitchell/Morse/rag.pdf>). University of Washington.
 - Krzysztof Burdzy (2014). [Brownian Motion and its Applications to Mathematical Analysis](<https://doi.org/10.1007/978-3-319-04394-4>). Lecture notes in mathematics.
 - Zhen-Qing Chen, Niels Jacob, Masayoshi Takeda, Toshihiro Uemura (2014). [Festschrift Masatoshi Fukushima](<https://doi.org/10.1142/9129>). Interdisciplinary mathematical sciences.
 - Josh Swanson (2014). [Group Cohomology Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Group_Cohomology_UW2014.pdf>). University of Washington.
 - Elena A. Erosheva, Edoardo M. Airoldi, David Blei, Stephen E. Fienberg (2014). [Handbook of Mixed Membership Models and Their Applications](<https://www.routledge.com/Handbook-of-Mixed-Membership-Models-and-Their-Applications/Airoldi-Blei-Erosheva-Fienberg/p/book/9780367330842>).
 - Randall J. LeVeque (2014). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/classes/am583s2014/notes/>). University of Washington.
 - Robert E. O’Malley (2014). [Historical Developments in Singular Perturbations](<https://doi.org/10.1007/978-3-319-11924-3>). Springer eBooks.
+- Stephen A. Mitchell (2014). [Homology of adjoint orbits via Morse theory](<https://sites.math.washington.edu/~mitchell/Morse/adjoint.pdf>). University of Washington.
 - R. R. Phelps (2014). [Lectures on Choquet’s Theorem. Springer MyCopy Printing](<https://books.google.com/books?id=7MfDoQEACAAJ>). Springer My Copy UK.
 - Jonathon D. Brown (2014). [Linear Models in Matrix Form: A Hands-On Approach for the Behavioral Sciences](<https://doi.org/10.1007/978-3-319-11734-8>). Springer eBooks.
 - Author unrecorded (2014). [Measuring and Reasoning: Numerical Inference in the Sciences](<https://www.cambridge.org/core/books/measuring-and-reasoning/775EFAD64D7B71950D303427732D6ABD>).
 - Anshu Narang-Siddarth, John Valasek (2014). [Nonlinear Time Scale Systems in Standard and Nonstandard Forms: Analysis and Control](<https://doi.org/10.1137/1.9781611973341>). Society for Industrial and Applied Mathematics eBooks.
 - George E. Mobus, Michael C. Kalton (2014). [Principles of Systems Science](<https://doi.org/10.1007/978-1-4939-1920-8>). Understanding complex systems.
+- Stephen A. Mitchell (2014). [The Poincaré Conjecture and the h-cobordism theorem](<https://sites.math.washington.edu/~mitchell/Morse/pc.pdf>). University of Washington.
 - Christopher W. Zobel, Nezih Altay, Mark P. Haselkorn (2015). [Advances in Managing Humanitarian Operations](<https://doi.org/10.1007/978-3-319-24418-1>). International series in management science/operations research/International series in operations research & management science.
 - Matthew M. Conroy, Jennifer L. Taggart (2015). [An Introduction to Mathematical Reasoning](<https://sites.math.washington.edu/~conroy/2019/m300-win2019/conroyTaggart300.pdf>). University of Washington.
 - Marina Meila, Christian Hennig, Fionn Murtagh, Roberto Rocci (2015). [Handbook of Cluster Analysis](<https://www.routledge.com/Handbook-of-Cluster-Analysis/Hennig-Meila-Murtagh-Rocci/p/book/9780367570408>).
+- Stephen A. Mitchell (2015). [Injectives and Ext](<https://sites.math.washington.edu/~mitchell/Algh/ext.pdf>). University of Washington.
+- Stephen A. Mitchell (2015). [Lecture on CW-complexes](<https://sites.math.washington.edu/~mitchell/Atop/cw.pdf>). University of Washington.
+- Angus Chung (2015). [Notes on Homological Algebra](<https://sites.math.washington.edu/~mitchell/Algh/chung.pdf>). University of Washington.
 - Barry Mazur, William A. Stein (2015). [Prime Numbers and the Riemann Hypothesis](<https://doi.org/10.1017/cbo9781316182277>). Cambridge University Press eBooks.
 - Narendra Agrawal, Stephen A. Smith (2015). [Retail Supply Chain Management: Quantitative Models and Empirical Studies](<https://doi.org/10.1007/978-1-4899-7562-1>). International series in management science/operations research/International series in operations research & management science.
 - Andrew Clark, Basel Alomair, Linda G. Bushnell, Radha Poovendran (2015). [Submodularity in Dynamics and Control of Networked Systems](<https://doi.org/10.1007/978-3-319-26977-1>). Communications and control engineering/Communications and control engineering series.
+- Stephen A. Mitchell (2015). [The Jacobson radical](<https://sites.math.washington.edu/~mitchell/Algh/jac.pdf>). University of Washington.
 - Gerald B. Folland (2016). [A Course in Abstract Harmonic Analysis, Second Edition](<https://doi.org/10.1201/b19172>). CRC Press.
 - Josh Swanson (2016). [Algebraic Groups Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Algebraic_Groups_UW2014.pdf>). University of Washington.
+- Stephen A. Mitchell (2016). [An essay on spectral sequences](<https://sites.math.washington.edu/~mitchell/Atopc/spectral.pdf>). University of Washington.
 - J. Nathan Kutz, Steven L. Brunton, Bingni W. Brunton, Joshua L. Proctor (2016). [Dynamic Mode Decomposition: Data-Driven Modeling of Complex Systems](<https://amath.washington.edu/research/publications/dynamic-mode-decomposition-data-driven-modeling-complex-system>). SIAM.
+- Stephen A. Mitchell (2016). [Fundamental groupoid and local coefficient systems](<https://sites.math.washington.edu/~mitchell/Atopc/lecture.pdf>). University of Washington.
 - Johannes G. Hoogeveen, Andrew Dabalen, Elvis Mushi, Alvin Etang, Youdi Schipper, Johannes von Engelhardt (2016). [Mobile Phone Panel Surveys in Developing Countries: A Practical Guide for Microdata Collection](<https://doi.org/10.1596/978-1-4648-0904-0>). World Bank, Washington, DC eBooks.
 - Krzysztof Burdzy (2016). [Resonance: From Probability to Epistemology and Back](<https://doi.org/10.1142/p1073>). Imperial College Press.
 - Asher Auel, Brendan Hassett, Anthony Várilly‐Alvarado, Bianca Viray (2017). [Brauer Groups and Obstruction Problems: Moduli Spaces and Arithmetic](<https://doi.org/10.1007/978-3-319-46852-5>). Progress in mathematics.
@@ -527,6 +541,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Rainwater (undated). **Lindenstrauss spaces which are Asplund spaces**. Rainwater Seminar Notes, University of Washington.
 - Garth Warner (undated). [Local and Global Analysis](<https://sites.math.washington.edu/~warner/Local_and_Global_Analysis.pdf>). University of Washington.
 - Garth Warner (undated). [Mathematical Aspects of General Relativity](<https://sites.math.washington.edu/~warner/MAGR_Warner.pdf>). University of Washington.
+- Stephen A. Mitchell (undated). [Notes on the K-theory of Finite Fields](<https://sites.math.northwestern.edu/~jnkf/Mitchell-finitefieldsKtheory.pdf>). University of Washington.
 - Garth Warner (undated). [Periods and Real Numbers](<https://sites.math.washington.edu/~warner/periods_and_real_numbers.pdf>). University of Washington.
 - Garth Warner (undated). [Positivity](<https://sites.math.washington.edu/~warner/Positivity_Warner.pdf>). University of Washington.
 - John Rainwater (undated). **Problems/Solutions of John Rainwater**.
