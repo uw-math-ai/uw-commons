@@ -47,6 +47,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-642-88044-5>). Springer.
 - Ivan Niven, Herbert S. Zuckerman (1966). [An Introduction to the Theory of Numbers. Second Edition](<https://lccn.loc.gov/66017623>). John Wiley & Sons.
 - Branko Grünbaum (1967). [Convex Polytopes](<https://ci.nii.ac.jp/ncid/BA27599082>). John Wiley–Interscience.
+- Branko Grünbaum (1967). **Graphs and complexes**. University of Washington.
 - Martin Arkowitz, C. R. Curjel (1967). [Groups of Homotopy Classes](<https://doi.org/10.1007/bfb0099647>). Lecture notes in mathematics.
 - Ivan Niven, Herbert S. Zuckerman (1968). [An Introduction to the Theory of Numbers. Second Edition, First Corrected Printing](<https://archive.org/details/introductiontoth0000nive_c6n6>). John Wiley & Sons.
 - Branko Grünbaum, L. Danzer, V. Klee (1968). **Helly's Theorem and its Applications**. Translated by S. I. Zalgaller, edited by I. M. Yaglom. Mir Publ., Moscow 1968. 160 pp.
