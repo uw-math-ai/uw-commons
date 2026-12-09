@@ -12,19 +12,19 @@
     "1990s.jsonl": 4370,
     "2000s.jsonl": 8471,
     "2010s.jsonl": 13614,
-    "2020s.jsonl": 12387,
+    "2020s.jsonl": 12405,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 855,
-    "work_url": 44530
+    "work_url": 44548
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 45393,
+  "records": 45411,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "a-fellow-contributor-cites-the-event-dates-and-location": 1,
@@ -1106,9 +1106,11 @@
     "organizer-confirms-host-dates-and-uw-plenary-speakers": 3,
     "organizer-confirms-joint-meeting-location-and-dates": 3,
     "organizer-confirms-keynote-title-and-uw-byline": 1,
+    "organizer-confirms-meeting-dates-and-virtual-location": 18,
     "organizer-confirms-move-to-virtual-conference-and-dates": 15,
     "organizer-confirms-seattle-venue-and-meeting-dates": 1,
     "organizer-confirms-speaker-date-and-room": 3,
+    "organizer-confirms-student-competition-award": 2,
     "organizer-confirms-the-actual-session-dates-and-location": 1,
     "organizer-confirms-the-montréal-meeting-and-conference-dates": 48,
     "organizer-confirms-workshop-date-and-uw-organizer-affiliation": 3,
@@ -1174,7 +1176,7 @@
     "original-abstract-and-uw-presenter": 33,
     "original-abstract-byline-and-uw-affiliation": 16,
     "original-abstract-byline-and-uw-affiliations": 1,
-    "original-abstract-confirms-byline-and-uw-affiliation": 6,
+    "original-abstract-confirms-byline-and-uw-affiliation": 24,
     "original-abstract-confirms-full-title-and-presenter": 2,
     "original-abstract-confirms-title-and-affiliations": 20,
     "original-abstract-confirms-title-byline-and-author-affiliations": 12,
@@ -1334,6 +1336,7 @@
     "original-proceedings-verifies-title-byline-and-affiliation": 2,
     "original-program-abstract-confirms-title-byline-and-uw-affiliation": 3,
     "original-program-affiliations-and-byline": 4,
+    "original-program-confirms-presenter-and-date": 18,
     "original-program-confirms-title-and-presenter": 6,
     "original-program-identifies-title-and-uw-presenter": 7,
     "original-program-problem-packet-title-page": 4,
@@ -2958,6 +2961,7 @@
     "international-biometric-society-enar-2019": 9,
     "international-biometric-society-enar-2020": 15,
     "international-biometric-society-wnar-2021": 13,
+    "international-biometric-society-wnar-2022": 18,
     "international-press": 1,
     "international-press-volume-contents": 1,
     "internet-archive": 2,
@@ -3873,7 +3877,7 @@
     "book-review": 216,
     "bulletin-article": 3,
     "commentary": 2,
-    "conference-abstract": 2971,
+    "conference-abstract": 2989,
     "conference-paper": 2554,
     "conference-poster": 3,
     "conference-presentation": 730,
