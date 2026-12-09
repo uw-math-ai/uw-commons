@@ -6,7 +6,7 @@
     "1930s.jsonl": 93,
     "1940s.jsonl": 79,
     "1950s.jsonl": 405,
-    "1960s.jsonl": 1115,
+    "1960s.jsonl": 1116,
     "1970s.jsonl": 1572,
     "1980s.jsonl": 2325,
     "1990s.jsonl": 4140,
@@ -18,13 +18,13 @@
   "link_coverage": {
     "citation_only": 7,
     "venue_only": 559,
-    "work_url": 41262
+    "work_url": 41263
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 41828,
+  "records": 41829,
   "records_by_evidence": {
     "abstract-and-program-byline": 37,
     "abstract-and-published-byline": 242,
@@ -42,6 +42,7 @@
     "annual-report-issue-year": 21,
     "appendix-report-listing": 33,
     "appointment-at-preprint-date": 1,
+    "appointment-at-published-seattle-address": 1,
     "appointment-window": 355,
     "archival-reprint-inventory": 55,
     "archive-citation": 6,
@@ -455,6 +456,7 @@
     "printed-author-location": 1,
     "printed-book-citation": 1,
     "printed-byline-and-uw-affiliation": 1,
+    "printed-city-address": 1,
     "printed-conference-contents": 1,
     "printed-contents-author-and-first-page": 1,
     "printed-correction-to-uw-paper": 1,
@@ -1020,7 +1022,7 @@
     "mit-press": 1,
     "mpi-author-bibliography": 1,
     "msp": 4,
-    "msp-pacific-journal-of-mathematics": 119,
+    "msp-pacific-journal-of-mathematics": 120,
     "nasa-bibliographic-index": 1,
     "nasa-ntrs": 2,
     "nasa-proceedings": 1,
@@ -1204,6 +1206,7 @@
     "ucla-cam-original-report": 1,
     "ucla-cam-series": 1,
     "ucsd-mathematics": 1,
+    "ucsd-mathematics-memorials": 1,
     "uhlmann-bibliography": 2,
     "uhlmann-books": 24,
     "uhlmann-cv": 327,
@@ -1380,7 +1383,7 @@
     "doctoral-dissertation": 1966,
     "editorial": 244,
     "erratum": 180,
-    "journal-article": 104,
+    "journal-article": 105,
     "lecture-notes": 43,
     "letter": 206,
     "masters-thesis": 1024,
