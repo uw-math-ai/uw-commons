@@ -11,20 +11,20 @@
     "1980s.jsonl": 2417,
     "1990s.jsonl": 4220,
     "2000s.jsonl": 7536,
-    "2010s.jsonl": 12252,
+    "2010s.jsonl": 12268,
     "2020s.jsonl": 12000,
     "undated.jsonl": 126
   },
   "link_coverage": {
     "citation_only": 7,
     "venue_only": 641,
-    "work_url": 41448
+    "work_url": 41464
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 42096,
+  "records": 42112,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "abstract-and-program-byline": 37,
@@ -432,6 +432,7 @@
     "organizer-recording": 1,
     "organizer-title": 1,
     "original-2016-imprint-and-uw-byline": 1,
+    "original-abstract-byline-and-uw-affiliation": 16,
     "original-author-addresses": 3,
     "original-author-affiliation": 5,
     "original-author-affiliations": 3,
@@ -544,6 +545,7 @@
     "printed-proceedings-editor-credits-and-imprint": 3,
     "printed-proceedings-publication-year": 1,
     "printed-program": 1,
+    "printed-program-presenter-and-affiliation": 15,
     "printed-program-title-and-byline": 54,
     "printed-report-number-byline-and-date": 1,
     "printed-reprint-statement": 1,
@@ -988,6 +990,7 @@
     "coauthor-bibliography": 1,
     "coauthor-research-page": 1,
     "cobiss-library-record": 1,
+    "colostate-wnar-graybill-scientific-program": 16,
     "comap": 1,
     "combinatorial-theory": 2,
     "computer-history-museum-archive": 1,
@@ -1535,7 +1538,7 @@
     "book-chapter": 2801,
     "book-review": 201,
     "commentary": 1,
-    "conference-abstract": 1541,
+    "conference-abstract": 1557,
     "conference-paper": 2438,
     "conference-presentation": 95,
     "data-paper": 4,
