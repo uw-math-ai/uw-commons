@@ -425,6 +425,7 @@
     "matching-proceedings-author-affiliations": 1,
     "meeting-author-affiliations": 1,
     "meeting-speaker-affiliation": 1,
+    "misattributed-indexed-citation-fields": 2,
     "named-author-affiliation-in-contemporaneous-abstract": 1,
     "named-author-affiliation-in-later-program": 1,
     "named-author-faculty-appointment": 1,

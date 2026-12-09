@@ -314,8 +314,13 @@ def merge_into(existing, incoming):
             values = existing.setdefault(key, [])
             if value not in values:
                 values.append(value)
+    excluded_fields = {
+        field for source in existing["evidence"]
+        if source["basis"] == "misattributed-indexed-citation-fields"
+        for field in source["indexed_fields"]
+    }
     for key, value in incoming.items():
-        if not existing.get(key):
+        if key not in excluded_fields and not existing.get(key):
             existing[key] = value
     # An indexed alternate location may belong to a separately cataloged work.
     if existing.get("related_works"):
