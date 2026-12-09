@@ -29,6 +29,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1940s
 
 - George Irving Gavett (1941). **Principios de metodología estadística**. Universidad Nacional Autónoma de México, Escuela Nacional de Economía.
+- Stuart Carter Dodd (1947). **Systematic Social Science: A Dimensional Sociology**. American University of Beirut, Social Science Series.
 
 ## 1950s
 
@@ -44,6 +45,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Victor L. Klee, editor (1963). [Convexity](<https://doi.org/10.1090/pspum/007>). American Mathematical Society.
 - R. R. Phelps (1963). **Lectures on Choquet’s Theorem**. University of Washington.
 - John L. Kelley, I. Namioka, William F. Donoghue, Kenneth R. Lucas, B. J. Pettis, Ebbe Thue Poulsen, G. Baley Price, Wendy J. Robertson, W. R. Scott, Kennan T. Smith (1963). [Linear Topological Spaces](<https://doi.org/10.1007/978-3-662-41914-4>). Graduate texts in mathematics.
+- Stuart Carter Dodd (1963). [The Probable Acts of Man](<https://search.worldcat.org/title/2680291>). Department of Sociology and Anthropology, State University of Iowa.
 - Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
 - J. R. Isbell (1964). [Uniform Spaces](<https://doi.org/10.1090/surv/012>). American Mathematical Society.
 - Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-642-88044-5>). Springer.
