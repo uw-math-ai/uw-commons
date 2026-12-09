@@ -41,6 +41,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Edwin Hewitt (1960). **Theory of Functions of a Real Variable**. Holt, Rinehart and Winston.
 - Z. W. Birnbaum (1962). [Introduction to Probability and Mathematical Statistics](<https://iucat.iu.edu/iub/3892274>). Harper.
 - Edwin Hewitt, Kenneth A. Ross (1963). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-3-662-40409-6>). Springer.
+- R. R. Phelps (1963). **Lectures on Choquet’s Theorem**. University of Washington.
 - John L. Kelley, I. Namioka, William F. Donoghue, Kenneth R. Lucas, B. J. Pettis, Ebbe Thue Poulsen, G. Baley Price, Wendy J. Robertson, W. R. Scott, Kennan T. Smith (1963). [Linear Topological Spaces](<https://doi.org/10.1007/978-3-662-41914-4>). Graduate texts in mathematics.
 - Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
 - J. R. Isbell (1964). [Uniform Spaces](<https://doi.org/10.1090/surv/012>). American Mathematical Society.
@@ -50,6 +51,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Branko Grünbaum (1967). [Convex Polytopes](<https://ci.nii.ac.jp/ncid/BA27599082>). John Wiley–Interscience.
 - Branko Grünbaum (1967). **Graphs and complexes**. University of Washington.
 - Martin Arkowitz, C. R. Curjel (1967). [Groups of Homotopy Classes](<https://doi.org/10.1007/bfb0099647>). Lecture notes in mathematics.
+- G. Lumer (1968). [Algèbres de fonctions et espaces de Hardy](<https://ci.nii.ac.jp/ncid/BA06769184>). Springer Berlin Heidelberg.
 - Ivan Niven, Herbert S. Zuckerman (1968). [An Introduction to the Theory of Numbers. Second Edition, First Corrected Printing](<https://archive.org/details/introductiontoth0000nive_c6n6>). John Wiley & Sons.
 - Branko Grünbaum, L. Danzer, V. Klee (1968). **Helly's Theorem and its Applications**. Translated by S. I. Zalgaller, edited by I. M. Yaglom. Mir Publ., Moscow 1968. 160 pp.
 - R. M. Blumenthal, R. K. Getoor (1968). [Markov Processes and Potential Theory](<https://lccn.loc.gov/68018659>). Academic Press.
@@ -68,6 +70,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - B. Grünbaum (1972). [Arrangements and Spreads](<https://doi.org/10.1090/cbms/010>). CBMS Regional Conference Series in Mathematics.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups I](<https://doi.org/10.1007/978-3-642-50275-0>). Springer eBooks.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups II](<https://doi.org/10.1007/978-3-642-51640-5>). Springer eBooks.
+- G. Lumer (1972). [Quelques aspects de la théorie des algèbres uniformes et des espaces de Hardy](<https://ci.nii.ac.jp/ncid/BA2641122X>). Département de mathématiques, Université de Sherbrooke.
 - Ralph Tyrrell Rockafellar (1974). [Conjugate Duality and Optimization](<https://doi.org/10.1137/1.9781611970524>). Society for Industrial and Applied Mathematics eBooks.
 - Branko Grünbaum (1974). [Lectures on Arrangements](<https://hdl.handle.net/1773/15699>). University of Washington.
 - Elizabeth Thompson (1975). [Human Evolutionary Trees](<https://www.cambridge.org/us/universitypress/subjects/life-sciences/evolutionary-biology/human-evolutionary-trees?format=PB&isbn=9780521099455>).
@@ -244,6 +247,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Sylvester (2005). [The Support of a Far Field](<https://sites.math.washington.edu/~sylvest/papers/AIP2005.pdf>). Conference on Applied Inverse Problems.
 - Warner, Garth (2005). [Topics in Topology and Homotopy Theory](<https://hdl.handle.net/1773/2641>). Hopf Topology Archive.
 - Venkatesan Guruswami (2006). [Algorithmic Results in List Decoding](<https://doi.org/10.1561/9781601980052>). now publishers, Inc. eBooks.
+- G. Lumer (2006). [Algèbres de fonctions et espaces de Hardy. Édition électronique](<https://doi.org/10.1007/BFb0096045>). Springer Berlin Heidelberg.
 - James R. Morrow, K. Kodaira (2006). [Complex Manifolds](<https://doi.org/10.1090/chel/355>). American Mathematical Society eBooks.
 - Bruce A. Finlayson (2006). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/0471776688>). Wiley eBooks.
 - Rekha R. Thomas (2006). [Lectures in Geometric Combinatorics](<https://doi.org/10.1090/stml/033>). Student mathematical library.
