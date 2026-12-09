@@ -492,6 +492,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (undated). [Categorical Homotopy Theory](<https://sites.math.washington.edu/~warner/CHT_Warner.pdf>). University of Washington.
 - John Rainwater (undated). **Collected Works of John Rainwater**. Department of Mathematics, University of Washington.
 - Garth Warner (undated). [Curves and Length](<https://sites.math.washington.edu/~warner/curves_and_length.pdf>). University of Washington.
+- Joram Lindenstrauss, R. R. Phelps, J. V. Ryff (undated). **Extreme nonmultiplicative operators**. University of Washington.
 - Garth Warner (undated). **Fibrations and Sheaves**. University of Washington.
 - John Sylvester (undated). [Fourier Coefficients of Far Fields and the Convex Scattering Support](<https://sites.math.washington.edu/~sylvest/papers/sylvester.pdf>). University of Washington, Department of Mathematics.
 - Garth Warner (undated). [Functions of a Single Variable](<https://sites.math.washington.edu/~warner/functions_of_a_single_variable.pdf>). University of Washington.
