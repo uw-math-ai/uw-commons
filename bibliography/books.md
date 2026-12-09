@@ -234,6 +234,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Caspar Curjel, Rose L. Pugh (2000). **Teacher's manual for geometric reasoning in 3-space**.
 - Neal Koblitz, editor (2000). [Towards a Quarter-Century of Public Key Cryptography](<https://doi.org/10.1007/978-1-4757-6856-5>). Springer.
 - Donald B Percival, Andrew T. Walden (2000). [Wavelet Methods for Time Series Analysis](<https://www.cambridge.org/core/books/wavelet-methods-for-time-series-analysis/A2018601E6907DE4953EEF7A5D0359E5>). Cambridge University Press eBooks.
+- Akira Okubo, Simon A. Levin (2001). [Diffusion and Ecological Problems: Modern Perspectives](<https://doi.org/10.1007/978-1-4757-4978-6>). Springer-Verlag New York.
 - Martina Morris, Annette Bernhardt, Mark S. Handcock, Marc A. Scott (2001). [Divergent Paths Economic Mobility in the New American Labor Market](<https://www.russellsage.org/publications/divergent-paths>).
 - Mark Kot (2001). [Elements of Mathematical Ecology](<https://amath.washington.edu/research/publications/elements-mathematical-ecology>). Cambridge University Press.
 - R. R. Phelps (2001). [Lectures on Choquet’s Theorem. Second Edition](<https://doi.org/10.1007/b76887>). Springer Berlin Heidelberg.
