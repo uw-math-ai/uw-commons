@@ -83,6 +83,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland, Elias M. Stein (1982). [Hardy Spaces on Homogeneous Groups](<https://press.princeton.edu/books/ebook/9780691222455/hardy-spaces-on-homogeneous-groups-pdf>). Princeton University Press.
 - Neal Koblitz, editor (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the Conference Sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Birkhäuser.
 - Cliff Lunneborg, Robert D. Abbott (1983). [Elementary Multivariate Analysis for the Behavioral Sciences: Applications of Basic Structure](<https://stat.uw.edu/node/10208>).
+- William R. Mallgren (1983). [Formal Specification of Interactive Graphics Programming Languages](<https://mitpress.mit.edu/9780262131919/formal-specification-of-interactive-graphics-programming-languages/>). The MIT Press.
 - Gerald B. Folland (1983). [Lectures on Partial Differential Equations](<https://doi.org/10.1007/978-3-662-00729-7>). Tata Institute of Fundamental Research.
 - Bruce R. Kowalski (1984). [Chemometrics](<https://doi.org/10.1007/978-94-017-1026-8>). Springer eBooks.
 - Neal Koblitz (1984). [Introduction to Elliptic Curves and Modular Forms](<https://doi.org/10.1007/978-1-4684-0255-1>). Springer.
