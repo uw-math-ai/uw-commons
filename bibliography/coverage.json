@@ -11,20 +11,20 @@
     "1980s.jsonl": 2523,
     "1990s.jsonl": 4252,
     "2000s.jsonl": 7899,
-    "2010s.jsonl": 12369,
-    "2020s.jsonl": 12058,
+    "2010s.jsonl": 12376,
+    "2020s.jsonl": 12077,
     "undated.jsonl": 128
   },
   "link_coverage": {
     "citation_only": 7,
     "venue_only": 740,
-    "work_url": 42271
+    "work_url": 42297
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 43018,
+  "records": 43044,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "abstract-and-presenter-byline": 1,
@@ -336,6 +336,8 @@
     "contemporary-uw-biostatistics-faculty-roster": 1,
     "contemporary-uw-faculty-directory": 136,
     "contemporary-uw-seminar-with-same-title": 1,
+    "contents-misspells-author-surname": 1,
+    "contents-opening-page-differs-from-article-footer": 3,
     "contributor-affiliation": 1,
     "copyright-page-dates-first-printing": 1,
     "copyright-page-dates-original-edition": 1,
@@ -599,6 +601,7 @@
     "journal-edition-title-and-date": 1,
     "journal-index-title-and-pagination": 13,
     "journal-issue": 3,
+    "journal-issue-and-student-publication-policy": 26,
     "journal-issue-citation": 4,
     "journal-issue-year-and-author-affiliations": 3,
     "journal-issue-year-and-pagination": 11,
@@ -957,6 +960,7 @@
     "printed-uw-affiliation": 34,
     "printed-uw-author-address-and-original-edition-year": 3,
     "printed-uw-author-affiliation": 2,
+    "printed-uw-author-affiliations": 1,
     "printed-uw-byline-and-footnote-identifying-columbia-research": 2,
     "printed-uw-byline-and-issue-citation": 1,
     "printed-uw-byline-and-journal-citation": 3,
@@ -1044,6 +1048,7 @@
     "published-dissertation-excerpt": 1,
     "published-dissertation-reference": 1,
     "published-issue-date": 5,
+    "published-journal-title-byline-and-article-category": 26,
     "published-journal-title-byline-and-pagination": 1,
     "published-notes-from-uw-topics-course": 2,
     "published-paper-affiliations": 1,
@@ -1351,6 +1356,7 @@
     "uses-result-from-authors-uw-dissertation": 1,
     "uw-adjunct-or-affiliate-appointment-during-1980-1982": 2,
     "uw-affiliation-in-official-delegation": 1,
+    "uw-announcement-confirms-journal-release": 3,
     "uw-appointment": 1,
     "uw-appointment-and-first-edition-citation": 1,
     "uw-appointment-at-time-of-talk": 1,
@@ -2246,6 +2252,8 @@
     "uw-workshop-slides": 4,
     "uw-wxml": 5,
     "uwb-commencement": 1,
+    "uwb-crow": 26,
+    "uwb-news": 3,
     "uwb-office-of-connected-learning": 1,
     "uwb-stem-symposium": 9,
     "van-nostrand-publisher-announcement": 1,
@@ -2282,7 +2290,7 @@
   },
   "records_by_type": {
     "abstract": 1,
-    "article": 24842,
+    "article": 24868,
     "book": 486,
     "book-chapter": 2942,
     "book-review": 205,
