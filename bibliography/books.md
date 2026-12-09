@@ -249,6 +249,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Doug Martin, Bernd Scherer (2005). [Modern Portfolio Optimization with NuOPT™, S-PLUS®, and S+Bayes™](<https://link.springer.com/book/10.1007/978-0-387-27586-4>). Springer eBooks.
 - David H. Collingwood, K. David Prince (2005). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2005-6.pdf>). University of Washington.
 - Werner Krabs (2005). [Spieltheorie](<https://doi.org/10.1007/978-3-322-80087-9>). Vieweg+Teubner eBooks.
+- Thomas Lumley (2005). [Survey Examples from UCLA ATS](<https://faculty.washington.edu/tlumley/old-survey/ucla-examples.pdf>). University of Washington.
 - John Sylvester (2005). [The Support of a Far Field](<https://sites.math.washington.edu/~sylvest/papers/AIP2005.pdf>). Conference on Applied Inverse Problems.
 - Warner, Garth (2005). [Topics in Topology and Homotopy Theory](<https://hdl.handle.net/1773/2641>). Hopf Topology Archive.
 - Haynes R. Miller, Douglas C. Ravenel, editors (2006). [Algebraic Topology. Seattle 1985. Electronic edition](<https://doi.org/10.1007/bfb0078737>). Springer-Verlag.
@@ -261,6 +262,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Eric W. Zivot, Jiahui Wang (2006). [Modeling Financial Time Series with S-PLUS®](<https://doi.org/10.1007/0-387-32348-1>). Springer eBooks.
 - David H. Collingwood, K. David Prince (2006). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2006-7.pdf>). University of Washington.
 - Ralph Greenberg (2006). [Topics in Iwasawa Theory](<https://sites.math.washington.edu/~greenber/iwasawabook1.pdf>). University of Washington.
+- Thomas Lumley (2007). [Complex Survey Samples in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss.pdf>). Washington Statistical Society.
 - Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). SIAM.
 - Leslie Hogben, Richard Brualdi, Anne Greenbaum, Roy Mathias, editor and associate editors (2007). [Handbook of Linear Algebra](<https://doi.org/10.1201/9781420010572>). Chapman and Hall/CRC.
 - R. M. Blumenthal, R. K. Getoor (2007). [Markov Processes and Potential Theory. Dover Reprint](<https://lccn.loc.gov/2007024512>). Dover Publications.
@@ -275,14 +277,18 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Brian C. Fabien (2008). [Analytical System Dynamics: Modeling and Simulation](<https://doi.org/10.1007/978-0-387-85605-6>). Springer eBooks.
 - Warner, Garth (2008). [Bosonic Quantum Field Theory](<https://hdl.handle.net/1773/3710>).
 - Hong Qian, Daniel Beard (2008). [Chemical Biophysics: Quantitative Analysis of Cellular Systems](<https://amath.washington.edu/research/publications/chemical-biophysics-quantitative-analysis-cellular-systems>). Cambridge University Press.
+- Thomas Lumley (2008). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-wnar.pdf>). WNAR 2008.
 - David Levin, Yuval Peres, Elizabeth L. Wilmer (2008). [Markov Chains and Mixing Times](<https://doi.org/10.1090/mbk/058>). American Mathematical Society eBooks.
 - Noriko Yui, Helena A. Verrill, Doran, Charles (2008). [Modular Forms and String Duality](<https://doi.org/10.1090/fic/054>). American Mathematical Society eBooks.
+- Thomas Lumley (2008). [Post-stratification and Calibration](<https://faculty.washington.edu/tlumley/old-survey/wnar-calibrate.pdf>). WNAR 2008.
 - David H. Collingwood, K. David Prince (2008). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2008-9.pdf>). University of Washington.
 - Fotis Lazarinis, Efthimis N. Efthimiadis, Jesús Vilares, John Irving Tait (2008). [Proceedings of the 2nd ACM workshop on Improving non english web searching](<https://doi.org/10.1145/1460027>).
 - Gerald B. Folland (2008). [Quantum Field Theory: A Tourist Guide for Mathematicians](<https://doi.org/10.1090/surv/149>). American Mathematical Society.
 - Peter D. Hoff (2009). [A First Course in Bayesian Statistical Methods](<https://link.springer.com/book/10.1007/978-0-387-92407-6>). Springer texts in statistics.
 - Gerald B. Folland (2009). [A Guide to Advanced Real Analysis](<https://doi.org/10.5948/upo9780883859155>). Mathematical Association of America.
+- Thomas Lumley (2009). [An Introduction to R](<https://faculty.washington.edu/tlumley/old-survey/aapoR.pdf>). American Association for Public Opinion Research annual conference.
 - Caren Marzban, Sue Ellen Haupt, Antonello Pasini (2009). [Artificial Intelligence Methods in the Environmental Sciences](<https://link.springer.com/book/10.1007/978-1-4020-9119-3>).
+- Thomas Lumley (2009). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-census.pdf>). U.S. Census Bureau.
 - Branko Grünbaum (2009). [Configurations of Points and Lines](<https://www.ams.org/books/gsm/103/>). American Mathematical Society.
 - Branko Grünbaum (2009). [Configurations of Points and Lines](<https://doi.org/10.1090/gsm/103>). Graduate studies in mathematics.
 - Giovanni Parmigiani, Lurdes Y. T. Inoue (2009). [Decision Theory: Principles and Approaches](<https://doi.org/10.1002/9780470746684>). Wiley series in probability and statistics.
@@ -294,17 +300,21 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Warner, Garth (2009). [Lagrangian Mechanics](<https://hdl.handle.net/1773/4606>).
 - Warner, Garth (2009). [Positivity](<https://hdl.handle.net/1773/15549>).
 - David H. Collingwood, K. David Prince (2009). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2009-10.pdf>). University of Washington.
+- Thomas Lumley (2009). [Survey Analysis in R](<https://faculty.washington.edu/tlumley/tutorials/survey-user.pdf>). useR! 2009.
 - Krzysztof Burdzy (2009). [The Search for Certainty: On the Clash of Science and Philosophy of Probability](<https://doi.org/10.1142/7312>). WORLD SCIENTIFIC eBooks.
 
 ## 2010s
 
 - Warner, Garth (2010). [C*-Algebras](<https://hdl.handle.net/1773/16302>).
 - Christopher D. Hacon, Sándor J. Kovács (2010). [Classification of Higher Dimensional Algebraic Varieties](<https://doi.org/10.1007/978-3-0346-0290-7>). Birkhäuser Basel eBooks.
+- Thomas Lumley (2010). [Complex Surveys: A Guide to Analysis Using R](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470580066>). John Wiley & Sons.
 - Sara Billey, James Burke, Tim Chartier, Anne Greenbaum, Randy LeVeque (2010). [Discrete Mathematical Modeling: Math 381 Course Notes](<https://sites.math.washington.edu/~conroy/m381-general/pdfResources/381notes_new.pdf>). University of Washington.
 - Alan E. Gelfand, Peter John Diggle, Peter M. Guttorp, Montserrat Fuentes (2010). [Handbook of Spatial Statistics](<https://doi.org/10.1201/9781420072884>). CRC Press eBooks.
 - Grünbaum, Branko (2010). [Lectures on Lost Mathematics](<https://hdl.handle.net/1773/15700>).
 - Julia Pevtsova (2010). [Lectures on π-points and Applications to Cohomology and Representation Theory](<https://sites.math.washington.edu/~julia/Lectures_UGA/UGA_Spring2010_Lec1.pdf>). University of Georgia VIGRE Summer School on Homological Methods in Representation Theory.
 - David H. Collingwood, K. David Prince (2010). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2010-11.pdf>). University of Washington.
+- Thomas Lumley (2010). [R and the Survey Package: Day 1, Analysis and Programming in R](<https://faculty.washington.edu/tlumley/old-survey/R-wss.pdf>). Washington Statistical Society.
+- Thomas Lumley (2010). [The Survey Package in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss-2010.pdf>). Washington Statistical Society.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part I](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-1.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part II](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-2.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part III](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-3.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
