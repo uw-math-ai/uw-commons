@@ -116,6 +116,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - M. Scott Osborne, Garth Warner (1983). [The Selberg trace formula III: Inner product formulae (initial considerations)](<https://doi.org/10.1090/memo/0283>). American Mathematical Society.
 - Bruce R. Kowalski (1984). [Chemometrics](<https://doi.org/10.1007/978-94-017-1026-8>). Springer eBooks.
 - Neal Koblitz (1984). [Introduction to Elliptic Curves and Modular Forms](<https://doi.org/10.1007/978-1-4684-0255-1>). Springer.
+- R. Tyrrell Rockafellar (1984). [Network Flows and Monotropic Optimization](<https://library.naist.jp/opac/en/volume/602?target=l>). Wiley-Interscience.
 - Palle E. T. Jørgensen, Robert T. Moore (1984). [Operator Commutation Relations](<https://doi.org/10.1007/978-94-009-6328-3>). Springer eBooks.
 - Neal Koblitz (1984). [p-adic Numbers, p-adic Analysis, and Zeta-Functions, Second Edition](<https://doi.org/10.1007/978-1-4612-1112-9>). Springer.
 - Edward D. Lazowska, John Zahorjan, G. Scott Graham, Kenneth C. Sevcik (1984). [Quantitative system performance: computer system analysis using queueing network models](<https://www.cmg.org/?s2member_file_download=/proceedings/1984/84INT118.pdf>). Prentice-Hall, Inc eBooks.
@@ -214,6 +215,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>). Springer.
 - Alejandro Adem, Jon Carlson, Stewart Priddy, Peter Webb, editors (1998). [Group Representations: Cohomology, Group Actions and Topology](<https://lccn.loc.gov/97039874>). American Mathematical Society.
 - James D. Murray (1998). [Mathematical Biology](<https://www.abebooks.co.uk/9787506237376/Mathematical-Biology-Second-Corrected-Edition-7506237377/plp>). 世界图书出版公司.
+- R. Tyrrell Rockafellar (1998). [Network Flows and Monotropic Optimization](<https://sites.math.washington.edu/~rtr/papers/rtr102-NetworkFlows.pdf>). Athena Scientific.
 - R. Tyrrell Rockafellar, Roger J.-B. Wets (1998). [Variational Analysis](<https://doi.org/10.1007/978-3-642-02431-3>). Springer.
 - William Morris, Daniel Doak, Martha Groom, Peter Kareiva, John Fieberg, Leah Gerber, Peter Murphy, Diane Thomson (1999). [A Practical Handbook for Population Viability Analysis](<https://www.cbd.int/doc/pa/tools/A%20Practical%20Handbook%20for%20Population%20Viability%20Analysis.pdf>). The Nature Conservancy.
 - Jane Cronin, O’Malley, Robert, Jr. (1999). [Analyzing Multiscale Phenomena Using Singular Perturbation Methods](<https://doi.org/10.1090/psapm/056>). Proceedings of symposia in applied mathematics.
