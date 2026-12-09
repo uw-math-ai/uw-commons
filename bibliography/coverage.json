@@ -11,20 +11,20 @@
     "1980s.jsonl": 2587,
     "1990s.jsonl": 4441,
     "2000s.jsonl": 8560,
-    "2010s.jsonl": 13680,
+    "2010s.jsonl": 13685,
     "2020s.jsonl": 12505,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 861,
-    "work_url": 44868
+    "work_url": 44873
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 45737,
+  "records": 45742,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -1129,6 +1129,7 @@
     "organizer-abstract-and-affiliation": 93,
     "organizer-abstract-and-presenter-byline": 617,
     "organizer-abstract-confirms-title-and-byline": 2,
+    "organizer-abstract-confirms-title-uw-byline-and-presenter": 7,
     "organizer-abstract-confirms-uw-byline-and-title": 7,
     "organizer-abstract-identifies-presentation-and-research-topic": 92,
     "organizer-abstract-verifies-title-and-byline": 1,
@@ -1202,6 +1203,7 @@
     "organizer-program-affiliation": 85,
     "organizer-program-byline-and-date": 1,
     "organizer-program-confirms-the-full-given-name-for-this-title": 1,
+    "organizer-program-confirms-the-presentation-date": 7,
     "organizer-program-dates-session": 1,
     "organizer-program-identifies-poster-session-date": 1,
     "organizer-program-identifies-speaker-title-and-session-date": 8,
@@ -2044,6 +2046,7 @@
     "publisher-deposit-confirms-chapter-title-and-page-range": 1,
     "publisher-deposit-confirms-doi-and-pages-with-split-word-in-title": 1,
     "publisher-deposit-confirms-edition-chapter-doi-and-pages": 26,
+    "publisher-deposit-confirms-the-presentation-identifier-and-byline": 7,
     "publisher-deposit-confirms-title-byline-issue-and-page-range": 2,
     "publisher-deposit-identifies-both-authors": 1,
     "publisher-deposit-identifies-chapter-citation": 2,
@@ -3124,6 +3127,7 @@
     "internet-archive": 2,
     "internet-archive-library-copy": 1,
     "iop-publishing": 4,
+    "ises-isee-2018-ottawa": 7,
     "isi-conference-announcement": 1,
     "isi-congress-circular": 4,
     "isi-invited-session-index": 3,
@@ -3446,7 +3450,7 @@
     "publisher-catalog": 1,
     "publisher-citation": 5,
     "publisher-crossref": 4,
-    "publisher-crossref-deposit": 33,
+    "publisher-crossref-deposit": 40,
     "publisher-front-matter": 2,
     "publisher-issue": 8,
     "publisher-metadata": 4,
@@ -4053,7 +4057,7 @@
     "book-review": 216,
     "bulletin-article": 3,
     "commentary": 2,
-    "conference-abstract": 3157,
+    "conference-abstract": 3162,
     "conference-paper": 2558,
     "conference-poster": 4,
     "conference-presentation": 865,
@@ -4100,7 +4104,7 @@
     "undergraduate-thesis": 17,
     "working-paper": 4
   },
-  "snapshot_date": "2026-12-09",
+  "snapshot_date": "2026-12-10",
   "sources": {
     "adjacent-subfields": {
       "complete": true,
