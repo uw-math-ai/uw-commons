@@ -11,20 +11,20 @@
     "1980s.jsonl": 2575,
     "1990s.jsonl": 4316,
     "2000s.jsonl": 8255,
-    "2010s.jsonl": 12903,
+    "2010s.jsonl": 12904,
     "2020s.jsonl": 12287,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 834,
-    "work_url": 43457
+    "work_url": 43458
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 44299,
+  "records": 44300,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "a-fellow-contributor-cites-the-event-dates-and-location": 1,
@@ -660,6 +660,7 @@
     "edition-table-of-contents-verifies-number-and-uw-author-affiliation": 29,
     "edition-title-imprint-and-pagination": 1,
     "editor-identifies-the-first-and-second-editions-and-his-uw-appointment": 2,
+    "editorial-overview-identifies-the-individual-commentary-author": 4,
     "editors-preface-describes-the-revised-first-edition-chapters-and-new-additions": 6,
     "editors-preface-identifies-coauthor-as-shortt": 1,
     "electronic-edition-catalog": 1,
@@ -874,7 +875,7 @@
     "mentor-identifies-students-and-project-title": 1,
     "mentor-identifies-uw-student-and-project": 1,
     "mentor-printed-name": 1,
-    "misattributed-indexed-citation-fields": 2,
+    "misattributed-indexed-citation-fields": 6,
     "named-author-affiliation-in-contemporaneous-abstract": 1,
     "named-author-affiliation-in-later-program": 1,
     "named-author-faculty-appointment": 1,
@@ -1206,6 +1207,7 @@
     "printed-byline-identifies-uw-affiliation": 1,
     "printed-byline-identifies-uw-authors": 2,
     "printed-chapter-byline": 1,
+    "printed-chapter-credits-the-commentator-and-lists-the-volume-editors-separately": 2,
     "printed-chapter-identifies-uw-research-contributors": 4,
     "printed-chapter-preserves-title-and-group-byline": 6,
     "printed-citation-and-uw-affiliation": 1,
@@ -1502,6 +1504,7 @@
     "publisher-bibliographic-record": 1,
     "publisher-book-byline-affiliation-isbns-and-format-dates": 1,
     "publisher-book-date-and-uw-affiliation": 1,
+    "publisher-book-description-identifies-editorial-affiliations-and-commentary-authors": 5,
     "publisher-book-edition-date-and-author-affiliations": 1,
     "publisher-byline": 9,
     "publisher-byline-affiliation-and-isbns": 1,
@@ -2757,9 +2760,11 @@
     "spie-proceedings-title-list": 1,
     "spie-technical-program": 7,
     "springer": 198,
-    "springer-book": 1,
+    "springer-book": 6,
+    "springer-book-contents": 4,
     "springer-book-title-page": 2,
     "springer-chapter": 9,
+    "springer-chapter-preview": 2,
     "springer-ebook": 1,
     "springer-journal": 3,
     "springer-journal-article": 2,
@@ -3144,7 +3149,7 @@
   "records_by_type": {
     "abstract": 1,
     "article": 24921,
-    "book": 498,
+    "book": 499,
     "book-chapter": 3029,
     "book-review": 207,
     "bulletin-article": 3,
