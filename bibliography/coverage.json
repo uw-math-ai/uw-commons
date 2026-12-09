@@ -10,7 +10,7 @@
     "1970s.jsonl": 1614,
     "1980s.jsonl": 2417,
     "1990s.jsonl": 4220,
-    "2000s.jsonl": 7535,
+    "2000s.jsonl": 7536,
     "2010s.jsonl": 12252,
     "2020s.jsonl": 12000,
     "undated.jsonl": 126
@@ -18,13 +18,13 @@
   "link_coverage": {
     "citation_only": 7,
     "venue_only": 641,
-    "work_url": 41447
+    "work_url": 41448
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 42095,
+  "records": 42096,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "abstract-and-program-byline": 37,
@@ -106,6 +106,7 @@
     "author-identified-proceedings-manuscript": 1,
     "author-identifies-earlier-current-events-bulletin-version": 1,
     "author-identifies-four-page-proceedings-paper": 1,
+    "author-identifies-paper-as-part-of-own-uw-dissertation": 1,
     "author-journal-bibliography": 1,
     "author-linked-journal-version": 11,
     "author-linked-presentation-slides": 1,
@@ -139,6 +140,7 @@
     "author-uw-contact": 7,
     "author-uw-contact-in-revised-preprint": 1,
     "author-work-affiliation-note": 1,
+    "authors-own-dissertation-bibliographic-citation": 1,
     "bibliographic-citation-to-uw-lecture-notes": 1,
     "bibliographic-record": 60,
     "bibliographic-review-citation": 26,
@@ -212,6 +214,7 @@
     "contemporaneous-uw-author-evidence": 3,
     "contemporaneous-uw-thesis-defense": 2,
     "contemporary-bibliographic-citation": 2,
+    "contemporary-citation-of-dissertation": 2,
     "contemporary-printed-lecture-notes-citation": 1,
     "contemporary-publisher-announcement": 1,
     "contemporary-publisher-author-affiliation": 1,
@@ -552,7 +555,7 @@
     "printed-thesis-roster-with-different-degree-year": 1,
     "printed-title-and-byline": 32,
     "printed-translation-catalog": 1,
-    "printed-university-author-address": 187,
+    "printed-university-author-address": 191,
     "printed-university-author-addresses": 14,
     "printed-university-byline": 85,
     "printed-university-email-address": 2,
@@ -1154,7 +1157,7 @@
     "mit-press": 1,
     "mpi-author-bibliography": 1,
     "msp": 4,
-    "msp-pacific-journal-of-mathematics": 223,
+    "msp-pacific-journal-of-mathematics": 230,
     "nasa-bibliographic-index": 1,
     "nasa-ntrs": 2,
     "nasa-proceedings": 1,
@@ -1527,7 +1530,7 @@
     "zbmath-open": 11
   },
   "records_by_type": {
-    "article": 24916,
+    "article": 24912,
     "book": 434,
     "book-chapter": 2801,
     "book-review": 201,
@@ -1540,7 +1543,7 @@
     "doctoral-dissertation": 1966,
     "editorial": 244,
     "erratum": 181,
-    "journal-article": 221,
+    "journal-article": 226,
     "lecture-notes": 46,
     "lecture-program-entry": 62,
     "letter": 206,
