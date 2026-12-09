@@ -10,7 +10,7 @@
     "1970s.jsonl": 1672,
     "1980s.jsonl": 2587,
     "1990s.jsonl": 4370,
-    "2000s.jsonl": 8471,
+    "2000s.jsonl": 8477,
     "2010s.jsonl": 13614,
     "2020s.jsonl": 12447,
     "undated.jsonl": 132
@@ -18,13 +18,13 @@
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 855,
-    "work_url": 44590
+    "work_url": 44596
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 45453,
+  "records": 45459,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -1195,6 +1195,7 @@
     "organizer-verifies-host-event-and-location": 1,
     "organizer-verifies-main-conference-dates": 5,
     "organizer-verifies-meeting-dates-and-host-university": 2,
+    "organizer-verifies-meeting-dates-and-venue": 6,
     "organizer-verifies-original-proceedings-publisher": 1,
     "organizer-verifies-title-byline-and-uw-affiliation": 3,
     "organizers-confirm-presenter-and-uw-affiliation": 2,
@@ -1372,6 +1373,7 @@
     "original-program-solution-packet-author-credit": 4,
     "original-program-verifies-course-instructors-and-uw-affiliation": 1,
     "original-program-verifies-date-and-presenter": 12,
+    "original-program-verifies-title-date-and-uw-byline": 6,
     "original-program-verifies-tutorial-date-instructor-and-affiliation": 2,
     "original-publication-announcement": 1,
     "original-published-abstract": 13,
@@ -2993,6 +2995,7 @@
     "international-biometric-society": 1,
     "international-biometric-society-archive": 2,
     "international-biometric-society-conference-announcement": 1,
+    "international-biometric-society-conference-archive": 6,
     "international-biometric-society-enar-2004": 15,
     "international-biometric-society-enar-2005": 13,
     "international-biometric-society-enar-2006": 13,
@@ -3010,6 +3013,7 @@
     "international-biometric-society-enar-2018": 9,
     "international-biometric-society-enar-2019": 9,
     "international-biometric-society-enar-2020": 15,
+    "international-biometric-society-ibc-2008": 6,
     "international-biometric-society-wnar-2021": 13,
     "international-biometric-society-wnar-2022": 18,
     "international-biometric-society-wnar-2023": 7,
@@ -3937,8 +3941,8 @@
     "commentary": 2,
     "conference-abstract": 2989,
     "conference-paper": 2555,
-    "conference-poster": 3,
-    "conference-presentation": 770,
+    "conference-poster": 4,
+    "conference-presentation": 775,
     "course": 11,
     "course-outline": 5,
     "data-paper": 4,
