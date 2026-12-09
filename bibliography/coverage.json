@@ -12,19 +12,19 @@
     "1990s.jsonl": 4370,
     "2000s.jsonl": 8477,
     "2010s.jsonl": 13680,
-    "2020s.jsonl": 12449,
+    "2020s.jsonl": 12505,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 861,
-    "work_url": 44658
+    "work_url": 44714
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 45527,
+  "records": 45583,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -38,6 +38,7 @@
     "abstract-credits-uw-collaborator-by-name-and-affiliation": 1,
     "abstract-identifier-byline-and-affiliation": 2,
     "abstract-identifies-the-icepack-project-by-name": 1,
+    "abstract-identifies-the-speaker-through-first-person-reference-to-his-preprint": 1,
     "abstract-identifies-work-origin-at-uw-reu": 1,
     "abstract-names-guttorp-as-a-uw-research-collaborator": 1,
     "abstract-presenters-and-institution": 47,
@@ -1153,6 +1154,7 @@
     "organizer-confirms-meeting-dates-and-host-venue": 7,
     "organizer-confirms-meeting-dates-and-virtual-location": 18,
     "organizer-confirms-move-to-virtual-conference-and-dates": 15,
+    "organizer-confirms-presentation-title-and-speaker": 55,
     "organizer-confirms-seattle-venue-and-meeting-dates": 1,
     "organizer-confirms-speaker-date-and-room": 3,
     "organizer-confirms-student-competition-award": 2,
@@ -1163,6 +1165,7 @@
     "organizer-confirms-virtual-event-and-date-range": 1,
     "organizer-confirms-workshop-date-and-uw-organizer-affiliation": 3,
     "organizer-describes-the-san-diego-meeting-and-dates": 55,
+    "organizer-describes-the-university-biostatistics-research-seminar": 56,
     "organizer-distinguishes-main-conference-tutorials-and-workshops": 7,
     "organizer-event-page-confirms-technical-session-date-and-location": 50,
     "organizer-homepage-identifies-event-dates-and-official-recordings": 5,
@@ -1188,6 +1191,7 @@
     "organizer-online-session-and-author-citation": 2,
     "organizer-or-author-provides-presentation-material": 11,
     "organizer-paper-index-and-abstract": 3,
+    "organizer-post-attribution-corroborates-the-speaker": 1,
     "organizer-program": 220,
     "organizer-program-affiliation": 85,
     "organizer-program-byline-and-date": 1,
@@ -3730,6 +3734,7 @@
     "uw-authors-hosted-manuscript": 1,
     "uw-authors-journal-copy": 1,
     "uw-authors-proceedings-copy": 2,
+    "uw-biostat-student-seminar": 56,
     "uw-biostatistics": 4,
     "uw-biostatistics-2013-self-study": 130,
     "uw-biostatistics-author-bibliography": 1,
@@ -4025,7 +4030,7 @@
     "book-review": 216,
     "bulletin-article": 3,
     "commentary": 2,
-    "conference-abstract": 3021,
+    "conference-abstract": 3077,
     "conference-paper": 2558,
     "conference-poster": 4,
     "conference-presentation": 793,
