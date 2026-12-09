@@ -10,7 +10,7 @@
     "1970s.jsonl": 1615,
     "1980s.jsonl": 2417,
     "1990s.jsonl": 4222,
-    "2000s.jsonl": 7689,
+    "2000s.jsonl": 7713,
     "2010s.jsonl": 12273,
     "2020s.jsonl": 12000,
     "undated.jsonl": 126
@@ -18,13 +18,13 @@
   "link_coverage": {
     "citation_only": 7,
     "venue_only": 647,
-    "work_url": 41655
+    "work_url": 41679
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 42309,
+  "records": 42333,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "abstract-and-program-byline": 37,
@@ -445,6 +445,7 @@
     "numbered-report-cover": 81,
     "official-abstract-and-later-affiliation": 1,
     "official-meeting-report-byline-and-date": 1,
+    "official-program-date": 2,
     "official-program-date-and-uw-instructors": 1,
     "official-program-entry": 1,
     "official-program-title-date-and-speaker-affiliation": 38,
@@ -561,7 +562,7 @@
     "printed-abstract-and-affiliations": 25,
     "printed-abstract-and-original-presenter": 1,
     "printed-abstract-and-presenter-affiliation": 1,
-    "printed-abstract-byline-and-uw-affiliation": 120,
+    "printed-abstract-byline-and-uw-affiliation": 142,
     "printed-acknowledgment-of-uw-dissertation-advisor": 1,
     "printed-affiliation-variant": 1,
     "printed-article-byline": 1,
@@ -583,6 +584,7 @@
     "printed-contents-author-and-first-page": 1,
     "printed-correction-to-uw-paper": 1,
     "printed-course-description-and-uw-instructors": 1,
+    "printed-course-description-instructor-and-uw-affiliation": 2,
     "printed-course-program": 1,
     "printed-disclosure-of-work-during-uw-visit": 1,
     "printed-dissertation-acknowledgment": 19,
@@ -962,6 +964,7 @@
     "amath-graduate-self-study": 128,
     "american-mathematical-society": 3,
     "american-statistical-association": 2,
+    "american-statistical-association-jsm-2004": 24,
     "american-statistical-association-jsm-2006": 82,
     "american-statistical-association-jsm-2007": 40,
     "amp-vancouver-satellite-workshop": 1,
@@ -1664,7 +1667,7 @@
     "book-chapter": 2836,
     "book-review": 201,
     "commentary": 1,
-    "conference-abstract": 1681,
+    "conference-abstract": 1703,
     "conference-paper": 2439,
     "conference-presentation": 98,
     "data-paper": 4,
@@ -1675,7 +1678,7 @@
     "erratum": 181,
     "journal-article": 231,
     "lecture-notes": 55,
-    "lecture-program-entry": 65,
+    "lecture-program-entry": 67,
     "letter": 206,
     "manual": 1,
     "manuscript": 2,
