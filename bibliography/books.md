@@ -97,11 +97,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - J. Kevorkian, Julian D. Cole (1981). [Perturbation Methods in Applied Mathematics](<https://doi.org/10.1007/978-1-4757-4213-8>). Applied mathematical sciences.
 - Sibe Mardešić, Jack Segal (1981). [Shape Theory and Geometric Topology](<https://doi.org/10.1007/bfb0089702>). Lecture notes in mathematics.
 - H. S. M. Coxeter, Chandler Davis, Branko Grünbaum, F. A. Sherk (1981). [The Geometric Vein](<https://doi.org/10.1007/978-1-4612-5648-9>). Springer eBooks.
+- M. Scott Osborne, Garth Warner (1981). [The Theory of Eisenstein Systems](<https://lccn.loc.gov/81010804>). Academic Press.
 - Gerald B. Folland, Elias M. Stein (1982). [Hardy Spaces on Homogeneous Groups](<https://press.princeton.edu/books/ebook/9780691222455/hardy-spaces-on-homogeneous-groups-pdf>). Princeton University Press.
 - Neal Koblitz, editor (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the Conference Sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Birkhäuser.
 - Cliff Lunneborg, Robert D. Abbott (1983). [Elementary Multivariate Analysis for the Behavioral Sciences: Applications of Basic Structure](<https://stat.uw.edu/node/10208>).
 - William R. Mallgren (1983). [Formal Specification of Interactive Graphics Programming Languages](<https://mitpress.mit.edu/9780262131919/formal-specification-of-interactive-graphics-programming-languages/>). The MIT Press.
 - Gerald B. Folland (1983). [Lectures on Partial Differential Equations](<https://doi.org/10.1007/978-3-662-00729-7>). Tata Institute of Fundamental Research.
+- M. Scott Osborne, Garth Warner (1983). [The Selberg trace formula III: Inner product formulae (initial considerations)](<https://doi.org/10.1090/memo/0283>). American Mathematical Society.
 - Bruce R. Kowalski (1984). [Chemometrics](<https://doi.org/10.1007/978-94-017-1026-8>). Springer eBooks.
 - Neal Koblitz (1984). [Introduction to Elliptic Curves and Modular Forms](<https://doi.org/10.1007/978-1-4684-0255-1>). Springer.
 - Palle E. T. Jørgensen, Robert T. Moore (1984). [Operator Commutation Relations](<https://doi.org/10.1007/978-94-009-6328-3>). Springer eBooks.
