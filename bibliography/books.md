@@ -288,7 +288,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Neal Koblitz (2007). [Random Curves: Journeys of a Mathematician](<https://doi.org/10.1007/978-3-540-74078-0>). Springer.
 - Ka-Kit Tung (2007). [Topics in Mathematical Modeling](<https://amath.washington.edu/research/publications/topics-mathematical-modeling>). Princeton University Press.
 - John Sylvester (2007). [Transmission Eigenvalues and Non-Radiating Sources](<https://sites.math.washington.edu/~sylvest/papers/aip07.pdf>). Conference on Applied Inverse Problems.
-- Barry Mazur, William A. Stein (2007). [What Is Riemann’s Hypothesis?](<https://wstein.org/edu/2007/simuw07/index.htmlnotes/rh.pdf>). Summer Institute for Mathematics at the University of Washington.
+- Barry Mazur, William A. Stein (2007). [What Is Riemann’s Hypothesis?](<https://wstein.org/edu/2007/simuw07/notes/rh.pdf>). Summer Institute for Mathematics at the University of Washington.
 - Richard B. Melrose, Gunther Uhlmann (2008). [An Introduction to Microlocal Analysis](<https://math.mit.edu/~rbm/books/imaast.pdf>). Massachusetts Institute of Technology, Department of Mathematics.
 - Brian C. Fabien (2008). [Analytical System Dynamics: Modeling and Simulation](<https://doi.org/10.1007/978-0-387-85605-6>). Springer eBooks.
 - Warner, Garth (2008). [Bosonic Quantum Field Theory](<https://hdl.handle.net/1773/3710>).
