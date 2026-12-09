@@ -43,13 +43,16 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Edwin Hewitt, Kenneth A. Ross (1963). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-3-662-40409-6>). Springer.
 - John L. Kelley, I. Namioka, William F. Donoghue, Kenneth R. Lucas, B. J. Pettis, Ebbe Thue Poulsen, G. Baley Price, Wendy J. Robertson, W. R. Scott, Kennan T. Smith (1963). [Linear Topological Spaces](<https://doi.org/10.1007/978-3-662-41914-4>). Graduate texts in mathematics.
 - Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
+- J. R. Isbell (1964). [Uniform Spaces](<https://doi.org/10.1090/surv/012>). American Mathematical Society.
 - Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-642-88044-5>). Springer.
 - Ivan Niven, Herbert S. Zuckerman (1966). [An Introduction to the Theory of Numbers. Second Edition](<https://lccn.loc.gov/66017623>). John Wiley & Sons.
 - Branko Grünbaum (1967). [Convex Polytopes](<https://ci.nii.ac.jp/ncid/BA27599082>). John Wiley–Interscience.
 - Martin Arkowitz, C. R. Curjel (1967). [Groups of Homotopy Classes](<https://doi.org/10.1007/bfb0099647>). Lecture notes in mathematics.
 - Ivan Niven, Herbert S. Zuckerman (1968). [An Introduction to the Theory of Numbers. Second Edition, First Corrected Printing](<https://archive.org/details/introductiontoth0000nive_c6n6>). John Wiley & Sons.
 - Branko Grünbaum, L. Danzer, V. Klee (1968). **Helly's Theorem and its Applications**. Translated by S. I. Zalgaller, edited by I. M. Yaglom. Mir Publ., Moscow 1968. 160 pp.
+- R. M. Blumenthal, R. K. Getoor (1968). [Markov Processes and Potential Theory](<https://lccn.loc.gov/68018659>). Academic Press.
 - Ivan Niven, Herbert S. Zuckerman (1969). [Introducción a la teoría de los números](<https://biblioteca.unap.edu.pe/opac_css/index.php?lvl=notice_display&id=32893>). Limusa-Wiley.
+- R. M. Blumenthal, R. K. Getoor (1969). [Markov Processes and Potential Theory. 1969 Printing](<https://opac.ru.ac.bd/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=6863>). Academic Press.
 - Edwin Hewitt, Karl R. Stromberg (1969). [Real and Abstract Analysis. Second Printing, Corrected](<https://doi.org/10.1007/978-3-662-29794-0>). Springer.
 
 ## 1970s
@@ -125,6 +128,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - George F. Carrier, Carl E. Pearson (1991). [Ordinary Differential Equations](<https://doi.org/10.1137/1.9781611971293>). Society for Industrial and Applied Mathematics eBooks.
 - Robert E. O’Malley (1991). [Singular Perturbation Methods for Ordinary Differential Equations](<https://doi.org/10.1007/978-1-4612-0977-5>). Applied mathematical sciences.
 - Peter Guttorp (1991). [Statistical Inference for Branching Processes](<https://stat.uw.edu/node/10206>).
+- Robert M. Blumenthal (1992). [Excursions of Markov Processes](<https://lccn.loc.gov/91038702>). Birkhäuser Boston.
 - Gerald B. Folland (1992). [Fourier Analysis and Its Applications](<https://katalog.bibliothek.kit.edu/bib/9674>). Wadsworth & Brooks/Cole.
 - Robert S. Gibbons (1992). [Game Theory for Applied Economists](<https://doi.org/10.1515/9781400835881>). Princeton University Press eBooks.
 - Piet Groeneboom, Jon A. Wellner (1992). [Information Bounds and Nonparametric Maximum Likelihood Estimation](<https://link.springer.com/book/10.1007/978-3-0348-8621-5>). Birkhäuser Basel.
@@ -244,6 +248,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ralph Greenberg (2006). [Topics in Iwasawa Theory](<https://sites.math.washington.edu/~greenber/iwasawabook1.pdf>). University of Washington.
 - Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). SIAM.
 - Leslie Hogben, Richard Brualdi, Anne Greenbaum, Roy Mathias, editor and associate editors (2007). [Handbook of Linear Algebra](<https://doi.org/10.1201/9781420010572>). Chapman and Hall/CRC.
+- R. M. Blumenthal, R. K. Getoor (2007). [Markov Processes and Potential Theory. Dover Reprint](<https://lccn.loc.gov/2007024512>). Dover Publications.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079/01>). American Mathematical Society.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
 - Edgar Lee Stout (2007). [Polynomial Convexity](<https://doi.org/10.1007/978-0-8176-4538-0>). Birkhäuser Boston eBooks.
@@ -303,6 +308,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Paul Balmer, Moritz Groth (2012). [Descent techniques in modular representation theory](<https://sites.math.washington.edu/~pischool/Notes/Balmer-Notes.pdf>). Seattle Summer π-School on Cohomology and Support in Representation Theory.
 - Gerald van Belle, Kathleen F. Kerr (2012). [Design and Analysis of Experiments in the Health Sciences](<https://doi.org/10.1002/9781118279724>). Wiley eBooks.
 - Jon F. Carlson, Eric M. Friedlander, Julia Pevtsova (2012). [Elementary subalgebras of Lie algebras](<https://sites.math.washington.edu/~pischool/Notes/Friedlander.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
+- Robert M. Blumenthal (2012). [Excursions of Markov Processes. Electronic Edition](<https://doi.org/10.1007/978-1-4684-9412-9>). Birkhäuser Boston.
+- Robert M. Blumenthal (2012). [Excursions of Markov Processes. Softcover Reprint](<https://books.google.com/books?id=M2QunwEACAAJ>). Birkhäuser Boston.
 - Warner, Garth (2012). [Fibrations and Sheaves](<https://hdl.handle.net/1773/20977>).
 - Jon F. Carlson (2012). [Generic kernels and other constructions](<https://sites.math.washington.edu/~pischool/Notes/Carlson.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
 - Warner, Garth (2012). [Homotopical Topos Theory](<https://hdl.handle.net/1773/19722>).
