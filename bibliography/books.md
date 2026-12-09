@@ -257,6 +257,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Shanti S. Gupta, Shanker Shyam S. Panchapakesan (2002). [Multiple Decision Procedures: Theory and Methodology of Selecting and Ranking Populations](<https://doi.org/10.1137/1.9780898719161>). Society for Industrial and Applied Mathematics eBooks.
 - Frank Beatrous, Caspar R. Curjel (2002). [Multivariable Calculus: A Geometric Approach](<https://kansalliskirjasto.finna.fi/Record/vaari.1593304>). Prentice Hall.
 - David H. Collingwood, K. David Prince (2002). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/gnubook02.pdf>). University of Washington.
+- Jack Macki, editor (2002). [Proceedings of the Sixth Annual PIMS Industrial Problem Solving Workshop](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/ipsw6.pdf>). Pacific Institute for the Mathematical Sciences.
 - Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2002). [Statistical Methods in Diagnostic Medicine](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470317082>). John Wiley & Sons.
 - Gerald van Belle (2002). [Statistical Rules of Thumb](<https://ci.nii.ac.jp/ncid/BA56544583>). Wiley-Interscience.
 - David Madigan, Martha Nason (2002). [Statistics perspective on data and knowledge](<http://dl.acm.org/citation.cfm?id=778212.778237>). Oxford University Press eBooks.
