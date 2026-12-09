@@ -163,6 +163,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Richard A. Brualdi, Shmuel Friedland, Victor L. Klee (1993). [Combinatorial and Graph-Theoretical Problems in Linear Algebra](<https://doi.org/10.1007/978-1-4613-8354-3>). The IMA volumes in mathematics and its applications.
 - R. R. Phelps (1993). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-540-46077-0>). Lecture notes in mathematics.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1993). [Efficient and Adaptive Estimation for Semiparametric Models](<https://lccn.loc.gov/92033799>). Johns Hopkins University Press.
+- Hans G. Othmer, Philip K. Maini, James D. Murray, editor (1993). [Experimental and Theoretical Advances in Biological Pattern Formation](<https://doi.org/10.1007/978-1-4615-2433-5>). Plenum Press.
 - Neal Koblitz (1993). [Introduction to Elliptic Curves and Modular Forms, Second Edition](<https://doi.org/10.1007/978-1-4612-0909-6>). Springer.
 - James D. Murray (1993). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08542-4>). Springer Berlin Heidelberg.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992](<https://lccn.loc.gov/93022016>). Birkhäuser Boston.
