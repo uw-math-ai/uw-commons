@@ -472,6 +472,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (2016). [Fundamental groupoid and local coefficient systems](<https://sites.math.washington.edu/~mitchell/Atopc/lecture.pdf>). University of Washington.
 - Johannes G. Hoogeveen, Andrew Dabalen, Elvis Mushi, Alvin Etang, Youdi Schipper, Johannes von Engelhardt (2016). [Mobile Phone Panel Surveys in Developing Countries: A Practical Guide for Microdata Collection](<https://doi.org/10.1596/978-1-4648-0904-0>). World Bank, Washington, DC eBooks.
 - Andrew F. Siegel (2016). [Practical Business Statistics](<https://shop.elsevier.com/books/practical-business-statistics/siegel/978-0-12-804250-2>). Academic Press.
+- Jake VanderPlas (2016). [Python Data Science Handbook: Essential Tools for Working with Data](<https://www.oreilly.com/library/view/python-data-science/9781491912126/>). O’Reilly Media.
 - Krzysztof Burdzy (2016). [Resonance: From Probability to Epistemology and Back](<https://doi.org/10.1142/p1073>). Imperial College Press.
 - James D. Murray (2016). [マレー数理生物学 応用編: パターン形成の数理とバイオメディカルへの応用](<https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1152929456>). 丸善出版.
 - John M. Lee (2017). [Axiomatic Geometry](<https://orientblackswan.com/details?obsin=304>). Universities Press.
@@ -540,6 +541,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Zhen-Qing Chen, Masayoshi Takeda, Toshihiro Uemura (2022). [Dirichlet Forms and Related Topics: In Honor of Masatoshi Fukushima’s Beiju, IWDFRT 2022, Osaka, Japan, August 22–26](<https://doi.org/10.1007/978-981-19-4672-1>). Springer proceedings in mathematics & statistics.
 - Allison Hintz, Antony T. Smith (2022). [Mathematizing Children’s Literature: Sparking Connections, Joy, and Wonder Through Read-Alouds and Discussion](<https://www.routledge.com/Mathematizing-Childrens-Literature-Sparking-Connections-Joy-and-Won/Hintz-Smith/p/book/9781625311580>). Stenhouse Publishers.
 - Andrew F. Siegel, Michael R. Wagner (2022). [Practical Business Statistics](<https://shop.elsevier.com/books/practical-business-statistics/siegel/978-0-12-820025-4>). Academic Press.
+- Jake VanderPlas (2022). [Python Data Science Handbook: Essential Tools for Working with Data](<https://www.oreilly.com/library/view/python-data-science/9781098121211/>). O’Reilly Media.
 - Margo Bergman (2022). [Quantitative Analysis for Business](<https://uw.pressbooks.pub/quantbusiness/>). University of Washington.
 - Zhen-Qing Chen, Masatoshi Fukushima, Takuya Murayama (2022). [Stochastic Komatu–Loewner Evolutions](<https://doi.org/10.1142/13038>). WORLD SCIENTIFIC eBooks.
 - Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani, Jonathan Taylor (2023). [An Introduction to Statistical Learning with Applications in Python](<https://link.springer.com/book/10.1007/978-3-031-38747-0>). Springer texts in statistics.
