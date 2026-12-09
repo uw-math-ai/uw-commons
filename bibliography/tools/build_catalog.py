@@ -351,6 +351,11 @@ def combine(iterables):
     lookup = {}
     for group in iterables:
         for row in group:
+            # A curated record can identify links that the index attached to the wrong work.
+            if previous := items.get(row["id"]):
+                excluded = set(previous.get("misattributed_links", ()))
+                if excluded:
+                    row["links"] = [url for url in row["links"] if url not in excluded]
             separate_thesis_locations(row, lookup, items)
             keys = set(work_keys(row))
             matches = {lookup[k] for k in keys if k in lookup}
