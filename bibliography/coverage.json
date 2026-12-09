@@ -11,20 +11,20 @@
     "1980s.jsonl": 2587,
     "1990s.jsonl": 4370,
     "2000s.jsonl": 8419,
-    "2010s.jsonl": 13477,
+    "2010s.jsonl": 13547,
     "2020s.jsonl": 12354,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 855,
-    "work_url": 44308
+    "work_url": 44378
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 45171,
+  "records": 45241,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "a-fellow-contributor-cites-the-event-dates-and-location": 1,
@@ -1572,6 +1572,7 @@
     "printed-program-byline-continuation": 2,
     "printed-program-confirms-conference-presentation": 1,
     "printed-program-confirms-date-and-presenter": 1,
+    "printed-program-confirms-title-byline-and-scheduled-date": 70,
     "printed-program-course-title-and-instructor-affiliations": 2,
     "printed-program-identifies-date-of-schedule": 41,
     "printed-program-identifies-the-date": 154,
@@ -2558,6 +2559,7 @@
     "arxiv-submission-history": 5,
     "arxiv-version-history": 2,
     "asa-journal-archive": 1,
+    "asa-jsm-2018-session-booklet": 70,
     "asa-jsm-2021-program": 1,
     "asa-jsm-online-program": 30,
     "asa-srms-proceedings": 1,
@@ -3809,7 +3811,7 @@
     "conference-abstract": 2844,
     "conference-paper": 2553,
     "conference-poster": 3,
-    "conference-presentation": 645,
+    "conference-presentation": 715,
     "course": 5,
     "course-outline": 5,
     "data-paper": 4,
