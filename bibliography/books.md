@@ -268,12 +268,15 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Venkatesan Guruswami (2006). [Algorithmic Results in List Decoding](<https://doi.org/10.1561/9781601980052>). now publishers, Inc. eBooks.
 - G. Lumer (2006). [Algèbres de fonctions et espaces de Hardy. Édition électronique](<https://doi.org/10.1007/BFb0096045>). Springer Berlin Heidelberg.
 - James R. Morrow, K. Kodaira (2006). [Complex Manifolds](<https://doi.org/10.1090/chel/355>). American Mathematical Society eBooks.
+- Author unrecorded (2006). [Geometric Proof of Associativity](<https://wstein.org/simuw06/handouts/geomgroup/index.html>). Summer Institute for Mathematics at the University of Washington.
 - Bruce A. Finlayson (2006). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/0471776688>). Wiley eBooks.
 - Rekha R. Thomas (2006). [Lectures in Geometric Combinatorics](<https://doi.org/10.1090/stml/033>). Student mathematical library.
 - Warner, Garth (2006). [Mathematical Aspects of General Relativity](<https://hdl.handle.net/1773/2637>).
 - Eric W. Zivot, Jiahui Wang (2006). [Modeling Financial Time Series with S-PLUS®](<https://doi.org/10.1007/0-387-32348-1>). Springer eBooks.
 - David H. Collingwood, K. David Prince (2006). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2006-7.pdf>). University of Washington.
+- William A. Stein (2006). [The Congruent Number Problem: A Thousand Year Old Unsolved Problem](<https://wstein.org/simuw06/notes/notes.pdf>). Summer Institute for Mathematics at the University of Washington.
 - Ralph Greenberg (2006). [Topics in Iwasawa Theory](<https://sites.math.washington.edu/~greenber/iwasawabook1.pdf>). University of Washington.
+- Author unrecorded (2006). [Why Are They Called Elliptic Curves?](<https://wstein.org/simuw06/handouts/why_elliptic/index.html>). Summer Institute for Mathematics at the University of Washington.
 - Thomas Lumley (2007). [Complex Survey Samples in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss.pdf>). Washington Statistical Society.
 - Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). SIAM.
 - Leslie Hogben, Richard Brualdi, Anne Greenbaum, Roy Mathias, editor and associate editors (2007). [Handbook of Linear Algebra](<https://doi.org/10.1201/9781420010572>). Chapman and Hall/CRC.
@@ -285,11 +288,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Neal Koblitz (2007). [Random Curves: Journeys of a Mathematician](<https://doi.org/10.1007/978-3-540-74078-0>). Springer.
 - Ka-Kit Tung (2007). [Topics in Mathematical Modeling](<https://amath.washington.edu/research/publications/topics-mathematical-modeling>). Princeton University Press.
 - John Sylvester (2007). [Transmission Eigenvalues and Non-Radiating Sources](<https://sites.math.washington.edu/~sylvest/papers/aip07.pdf>). Conference on Applied Inverse Problems.
+- Barry Mazur, William A. Stein (2007). [What Is Riemann’s Hypothesis?](<https://wstein.org/edu/2007/simuw07/index.htmlnotes/rh.pdf>). Summer Institute for Mathematics at the University of Washington.
 - Richard B. Melrose, Gunther Uhlmann (2008). [An Introduction to Microlocal Analysis](<https://math.mit.edu/~rbm/books/imaast.pdf>). Massachusetts Institute of Technology, Department of Mathematics.
 - Brian C. Fabien (2008). [Analytical System Dynamics: Modeling and Simulation](<https://doi.org/10.1007/978-0-387-85605-6>). Springer eBooks.
 - Warner, Garth (2008). [Bosonic Quantum Field Theory](<https://hdl.handle.net/1773/3710>).
 - Hong Qian, Daniel Beard (2008). [Chemical Biophysics: Quantitative Analysis of Cellular Systems](<https://amath.washington.edu/research/publications/chemical-biophysics-quantitative-analysis-cellular-systems>). Cambridge University Press.
 - Thomas Lumley (2008). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-wnar.pdf>). WNAR 2008.
+- William A. Stein (2008). [Elementary Number Theory: Primes, Congruences, and Secrets](<https://doi.org/10.1007/b13279>). Undergraduate Texts in Mathematics.
 - David Levin, Yuval Peres, Elizabeth L. Wilmer (2008). [Markov Chains and Mixing Times](<https://doi.org/10.1090/mbk/058>). American Mathematical Society eBooks.
 - Noriko Yui, Helena A. Verrill, Doran, Charles (2008). [Modular Forms and String Duality](<https://doi.org/10.1090/fic/054>). American Mathematical Society eBooks.
 - Thomas Lumley (2008). [Post-stratification and Calibration](<https://faculty.washington.edu/tlumley/old-survey/wnar-calibrate.pdf>). WNAR 2008.
