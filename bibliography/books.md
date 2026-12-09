@@ -87,6 +87,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ivan Niven, Herbert S. Zuckerman (1976). **Introducción a la teoría de los números. Primera reimpresión**. Editorial Limusa.
 - Gerald B. Folland (1976). [Introduction to Partial Differential Equations](<https://openlibrary.org/books/OL4876057M/Introduction_to_partial_differential_equations>). Princeton University Press.
 - Robert B. Warfield (1976). [Nilpotent Groups](<https://doi.org/10.1007/bfb0080152>). Lecture notes in mathematics.
+- George F. Carrier, Carl E. Pearson (1976). [Partial Differential Equations: Theory and Technique](<https://www.sciencedirect.com/book/9780121604509/partial-differential-equations>). Academic Press.
 - Robert E. Odeh, D. B. Owen, Z. W. Birnbaum, L. Fisher, compilers (1977). [Pocket Book of Statistical Tables](<https://books.google.com/books/about/Pocket_Book_of_Statistical_Tables.html?id=yI64AAAAIAAJ>). Marcel Dekker.
 - Branko Grünbaum, G. C. Shephard (1978). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf>). University of Washington.
 - Nicolas R. Coleff, Miguel E. Herrera (1978). [Les Courants Résiduels Associés à une Forme Méromorphe](<https://doi.org/10.1007/bfb0068349>). Lecture notes in mathematics.
