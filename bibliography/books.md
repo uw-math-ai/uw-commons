@@ -163,7 +163,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Piet Groeneboom, Jon A. Wellner (1992). [Information Bounds and Nonparametric Maximum Likelihood Estimation](<https://link.springer.com/book/10.1007/978-3-0348-8621-5>). Birkhäuser Basel.
 - Randall J. LeVeque (1992). [Numerical Methods for Conservation Laws](<https://doi.org/10.1007/978-3-0348-8629-1>). Birkhäuser Basel eBooks.
 - Bruce Konrad Armstrong, Emily White, Rodolfo Saracci (1992). [Principles of Exposure Measurement in Epidemiology](<https://doi.org/10.1093/oso/9780192617057.001.0001>).
-- Peter Guttorp, Andrew T. Walden (1992). [Statistics in the Environmental and Earth Sciences](<https://stat.uw.edu/node/10205>).
+- Andrew T. Walden, Peter Guttorp, editor (1992). [Statistics in the Environmental & Earth Sciences](<https://lccn.loc.gov/92020294>). Edward Arnold.
 - John B. Thomas, Robert J. Marks (1993). [Advanced Topics in Shannon Sampling and Interpolation Theory](<https://doi.org/10.1007/978-1-4613-9757-1>). Springer texts in electrical engineering.
 - Paul G. Goerss, John F. Jardine (1993). [Algebraic K-Theory and Algebraic Topology](<https://doi.org/10.1007/978-94-017-0695-7>). Springer eBooks.
 - Lloyd D. Fisher, Gerald van Belle (1993). [Biostatistics: A Methodology for the Health Sciences](<https://ci.nii.ac.jp/ncid/BA40931718>). John Wiley & Sons.
