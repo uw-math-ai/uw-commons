@@ -478,14 +478,17 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John M. Lee (2017). [Axiomatic Geometry](<https://orientblackswan.com/details?obsin=304>). Universities Press.
 - Asher Auel, Brendan Hassett, Anthony Várilly‐Alvarado, Bianca Viray (2017). [Brauer Groups and Obstruction Problems: Moduli Spaces and Arithmetic](<https://doi.org/10.1007/978-3-319-46852-5>). Progress in mathematics.
 - Joseph P. Romano, Andrew F. Siegel (2017). [Counterexamples in Probability and Statistics](<https://doi.org/10.1201/9781315140421>). Chapman & Hall/CRC.
+- Jake VanderPlas (2017). [Data Science mit Python: Das Handbuch für den Einsatz von IPython, Jupyter, NumPy, Pandas, Matplotlib, Scikit-Learn](<https://www.mitp.de/IT-WEB/KI-Data-Science/Data-Science-mit-Python.html>). mitp Verlag.
 - Anna R. Karlin, Yuval Peres (2017). [Game Theory, Alive](<https://doi.org/10.1090/mbk/101>). American Mathematical Society eBooks.
 - José Manuel Magallanes Reyes (2017). [Introduction to Data Science for Social and Policy Research: Collecting and Organizing Data with R and Python](<https://doi.org/10.1017/9781316338599>). Cambridge University Press eBooks.
 - John E. Schaufelberger, Len Holm (2017). [Management of Construction Projects: A Constructor’s Perspective](<https://doi.org/10.4324/9781315529097>). Routledge eBooks.
 - Hong Qian (2017). [Mathematical Kinetic Models: Applications in Biophysics and Biochemistry](<https://amath.washington.edu/research/publications/mathematical-kinetic-models-applications-biophysics-and-biochemistry>). Peking University Press.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2017). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2016.pdf>). University of Washington.
 - Galen R. Shorack (2017). [Probability for Statisticians](<https://link.springer.com/book/10.1007/978-3-319-52207-4#about-this-book>). Springer texts in statistics.
+- Jake VanderPlas (2017). [Python資料科學學習手冊](<https://www.gotop.com.tw/tmp/books?Types=P01&bn=A529>). 碁峰資訊.
 - James B. Ayers, Mary Ann Odegaard (2017). [Retail Supply Chain Management, Second Edition](<https://doi.org/10.1201/9781315151410>). CRC Press eBooks.
 - Dmitriy Drusvyatskiy, Henry Wolkowicz (2017). [The Many Faces of Degeneracy in Conic Optimization](<https://doi.org/10.1561/9781680833911>). now publishers, Inc. eBooks.
+- Jake VanderPlas (2017). [파이썬 데이터 사이언스 핸드북](<https://lib.mois.go.kr/search/DetailView.ax?cid=293971>). 위키북스.
 - Len Holm (2018). [101 Case Studies in Construction Management](<https://doi.org/10.1201/9781351113632>). Routledge eBooks.
 - Author unrecorded (2018). [A Course in Morphometrics for Biologists: Geometry and Statistics for Studies of Organismal Form](<https://www.cambridge.org/core/books/course-in-morphometrics-for-biologists/EE106EFD78E83D4105D511AFE21854E3>).
 - Fred L. Bookstein (2018). [A Course in Morphometrics for Biologists: Geometry and Statistics for Studies of Organismal Form](<https://doi.org/10.1017/9781108120418>). Cambridge University Press eBooks.
@@ -500,6 +503,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John M. Lee (2018). [Introduction to Riemannian Manifolds, Second Edition](<https://doi.org/10.1007/978-3-319-91755-9>). Springer.
 - Theodor S. Jacobsen (2018). [Planetary Systems from the Ancient Greeks to Kepler. Electronic Edition](<https://muse.jhu.edu/book/126758>). University of Washington Press.
 - Abel Rodriguez, Bruno Mendes (2018). [Probability, Decisions and Games: A Gentle Introduction using R](<https://www.wiley.com/en-ie/Probability,+Decisions+and+Games:+A+Gentle+Introduction+using+R-p-9781119302643>).
+- Jake VanderPlas (2018). [Python для сложных задач: наука о данных и машинное обучение](<https://www.piter.com/product/python-dlya-slozhnyh-zadach-nauka-o-dannyh-i-mashinnoe-obuchenie>). Питер.
+- Jake VanderPlas (2018). [Pythonデータサイエンスハンドブック ― Jupyter、NumPy、pandas、Matplotlib、scikit-learnを使ったデータ分析、機械学習](<https://www.oreilly.co.jp/books/9784873118413/>). オライリー・ジャパン.
+- Jake VanderPlas (2018). [Python数据科学手册](<https://hotbook.nbt.edu.cn/nbt/?id=86402&what=detail>). 人民邮电出版社.
 - Doug Martin, Ricardo A. Maronna, Victor J. Yohai, Matías Salibián-Barrera (2018). [Robust Statistics: Theory and Methods (with R)](<https://www.wiley.com/en-ae/Robust+Statistics%3A+Theory+and+Methods+(with+R)%2C+2nd+Edition-p-9781119214687>).
 - Peter M. Guttorp (2018). [Stochastic Modeling of Scientific Data](<https://www.routledge.com/Stochastic-Modeling-of-Scientific-Data/Guttorp/p/book/9780203738252>). Chapman & Hall/CRC.
 - W. O. Criminale, T. L. Jackson, R. D. Joslin (2018). [Theory and Computation of Hydrodynamic Stability](<https://doi.org/10.1017/9781108566834>). Cambridge University Press.
@@ -542,11 +548,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Allison Hintz, Antony T. Smith (2022). [Mathematizing Children’s Literature: Sparking Connections, Joy, and Wonder Through Read-Alouds and Discussion](<https://www.routledge.com/Mathematizing-Childrens-Literature-Sparking-Connections-Joy-and-Won/Hintz-Smith/p/book/9781625311580>). Stenhouse Publishers.
 - Andrew F. Siegel, Michael R. Wagner (2022). [Practical Business Statistics](<https://shop.elsevier.com/books/practical-business-statistics/siegel/978-0-12-820025-4>). Academic Press.
 - Jake VanderPlas (2022). [Python Data Science Handbook: Essential Tools for Working with Data](<https://www.oreilly.com/library/view/python-data-science/9781098121211/>). O’Reilly Media.
+- Jake VanderPlas (2022). [Python pour la data science](<https://www.oreilly.com/library/view/python-pour-la/9782412070048/>). Éditions First.
 - Margo Bergman (2022). [Quantitative Analysis for Business](<https://uw.pressbooks.pub/quantbusiness/>). University of Washington.
 - Zhen-Qing Chen, Masatoshi Fukushima, Takuya Murayama (2022). [Stochastic Komatu–Loewner Evolutions](<https://doi.org/10.1142/13038>). WORLD SCIENTIFIC eBooks.
 - Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani, Jonathan Taylor (2023). [An Introduction to Statistical Learning with Applications in Python](<https://link.springer.com/book/10.1007/978-3-031-38747-0>). Springer texts in statistics.
 - J. L. Nazareth (2023). [Concise Guide to Numerical Algorithmics: The Foundations and Spirit of Scientific Computing](<https://doi.org/10.1007/978-3-031-21762-3>). SpringerBriefs in computer science.
 - Gabriel P. Paternain, Mikko Salo, Gunther Uhlmann (2023). [Geometric Inverse Problems: With Emphasis on Two Dimensions](<https://doi.org/10.1017/9781009039901>). Cambridge University Press.
+- Jake VanderPlas (2023). [Handbuch Data Science mit Python: Grundlegende Tools für die Arbeit mit Daten](<https://www.oreilly.com/library/view/handbuch-data-science/9783960092254/>). O’Reilly (dpunkt.verlag).
 - Armeen Taeb, Daniel Sanz-Alonso, Andrew Stuart (2023). [Inverse Problems and Data Assimilation](<https://www.cambridge.org/core/books/inverse-problems-and-data-assimilation/CD12492AFB6C17FA0440813C8FD445A3>). Cambridge University Press eBooks.
 - Zhen-Qing Chen, Takashi Kumagai, Laurent Saloff‐Coste, Jian Wang, Tianyi Zheng (2023). [Limit Theorems for Some Long Range Random Walks on Torsion Free Nilpotent Groups](<https://doi.org/10.1007/978-3-031-43332-0>). SpringerBriefs in mathematics.
 - Raymond Guo, Haoming Ning, Bashir Abdel-Fattah, Justin Bloom, William Dudarov, Soham Ghosh, Leo Mayer, Jackson Morris, Ranjan Pradeep, Nelson Niu, Eric Zhang, Goutham Seshadri (2023). [Math 508 – Lie Algebras](<https://sites.math.washington.edu/~julia/notes/Lie_Algebras_UW2023.pdf>). University of Washington.
@@ -554,7 +562,10 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Michael Hinze, J. Nathan Kutz, Olga Mula, Karsten Urban (2023). [Model Order Reduction and Applications: Cetraro, Italy 2021](<https://doi.org/10.1007/978-3-031-29563-8>). Lecture notes in mathematics.
 - Adrian E Raftery, Luca Scrucca, Chris Fraley, T. Brendan Murphy (2023). [Model-Based Clustering, Classification, and Density Estimation Using mclust in R](<https://www.routledge.com/Model-Based-Clustering-Classification-and-Density-Estimation-Using-mclust/Scrucca-Fraley-Murphy-Adrian-E/p/book/9781032234953>).
 - Archis Ghate (2023). [Optimal Fractionation in Radiotherapy](<https://doi.org/10.1017/9781009341110>). Cambridge University Press eBooks.
+- Jake VanderPlas (2023). [Python Data Science. Niezbędne narzędzia do pracy z danymi. Wydanie II](<https://helion.pl/pobierz-fragment/python-data-science-niezbedne-narzedzia-do-pracy-z-danymi-wydanie-ii-jake-vanderplas%2Cpydasc/pdf#page=2>). Helion.
+- Jake VanderPlas (2023). [Python資料科學學習手冊 第二版](<https://www.gotop.com.tw/book/BookDetails.aspx?Types=v&bn=A727>). 碁峰資訊.
 - A. W. van der Vaart, Jon A. Wellner (2023). [Weak Convergence and Empirical Processes: With Applications to Statistics](<https://link.springer.com/book/10.1007/978-3-031-29040-4>). Springer series in statistics.
+- Jake VanderPlas (2023). [파이썬 데이터 사이언스 핸드북 (개정판): IPython, Jupyter, NumPy, Pandas, Matplotlib, Scikit-Learn 라이브러리를 활용한 데이터 과학과 머신러닝](<https://wikibook.co.kr/pydsr/>). 위키북스.
 - Gerald B. Folland (2024). [Advanced Calculus, Second Edition](<https://sites.math.washington.edu/~folland/AdvCalc24.pdf>). University of Washington author-hosted edition.
 - Fang Han (2024). [An Introduction to Permutation Processes (version 0.5)](<https://arxiv.org/abs/2407.09664>). arXiv.
 - Maria del Rosario Zavala, Julia Maria Aguirre (2024). [Cultivating Mathematical Hearts: Culturally Responsive Mathematics Teaching in Elementary Classrooms](<https://www.corwin.com/books/mathematical-heart-277718>). Corwin.
@@ -563,6 +574,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John E. Schaufelberger, Len Holm (2024). [Management of Construction Projects: A Constructor's Perspective](<https://doi.org/10.1201/9781003394570>). Routledge eBooks.
 - Eric Todd Quinto, Plamen D. Stefanov, Gunther Uhlmann, editors (2024). [Microlocal Analysis and Inverse Problems in Tomography and Geometry](<https://doi.org/10.1515/9783111337487>). De Gruyter.
 - Tim Leung, Theodore Zhao (2024). [Multiscale Financial Data Analytics and Machine Learning](<https://doi.org/10.1142/13923>). WORLD SCIENTIFIC eBooks.
+- Jake VanderPlas (2024). [Pythonデータサイエンスハンドブック 第2版 ― Jupyter、NumPy、pandas、Matplotlib、scikit-learnを使ったデータ分析、機械学習](<https://www.oreilly.co.jp/books/9784814400638/>). オライリー・ジャパン.
 - Brown, K., Timothy J. Hodges, Vancliff, M., Zhang, J. (2024). [Recent Advances in Noncommutative Algebra and Geometry](<https://doi.org/10.1090/conm/801>). Contemporary mathematics - American Mathematical Society.
 - Tim Leung, Yang Zhou (2024). [Stochastic Control Approach to Futures Trading](<https://doi.org/10.1142/13579>). Modern Trends in Financial Engineering.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2024). [The Impact of Identity in K–12 Mathematics: Rethinking Equity-Based Practices](<https://eric.ed.gov/?id=ED651280>). National Council of Teachers of Mathematics.
@@ -570,12 +582,14 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Daniel Hanson (2025). [Apprendre le C++ moderne pour la finance](<https://www.oreilly.com/library/view/apprendre-le-c/9798341630925/>). O’Reilly Media.
 - Daniel Hanson (2025). [Aprender C++ moderno para finanzas](<https://www.oreilly.com/library/view/aprender-c-moderno/9798341629745/>). O’Reilly Media.
 - Yong-Woo Kim (2025). [Fundamentals of Construction Project Delivery Systems](<https://doi.org/10.1201/9781003628842>). Routledge eBooks.
+- Jake VanderPlas (2025). [Guia do Python para Data Science: Ferramentas Essenciais para o Trabalho com Dados](<https://altabooks.com.br/produto/guia-do-python-para-data-science-traducao-da-segunda-edicao/>). Alta Books.
 - Miguel Alfonso Mendez, Alessandro Parente (2025). [Machine Learning for Fluid Dynamics](<http://hdl.handle.net/2013/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/417519>). Dépôt institutionnel de l'Université libre de Bruxelles (Université Libre de Bruxelles).
 - Daniel Hanson (2025). [Modernes C++ für die Finanzwelt lernen](<https://www.oreilly.com/library/view/modernes-c-fur/9798341628304/>). O’Reilly Media.
 - Daniel Hanson (2025). [Nowoczesny C++ do zastosowań finansowych. Podstawy programowania ilościowego](<https://ksiazki.promise.pl/produkt/nowoczesny-c-do-zastosowan-finansowych-podstawy-programowania-ilosciowego/>). APN Promise.
 - Alexei V. Chvetsov (2025). [Optimization Problems in Radiotherapy for Hypoxic Tumors](<https://doi.org/10.1007/978-981-96-7001-7>). Biological and medical physics, biomedical engineering.
 - Nelson Niu, David I. Spivak (2025). [Polynomial Functors: A Mathematical Theory of Interaction](<https://doi.org/10.1017/9781009576734>). Cambridge University Press eBooks.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2025). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2025.pdf>). University of Washington.
+- Jake VanderPlas (2025). [Python数据科学手册（第2版）](<https://www.oreilly.com.cn/index.php?func=book&isbn=978-7-115-66266-8>). 人民邮电出版社.
 - Tim Leung (2025). [Stochastic Control Approach to Futures Trading](<https://amath.washington.edu/research/publications/stochastic-control-approach-futures-trading>). World Scientific.
 - Joel Feldman, Mikko Salo, Gunther Uhlmann (2025). [The Calderón Problem: An Introduction](<https://doi.org/10.1090/gsm/253>). American Mathematical Society.
 - Gerald B. Folland (2025). [The Heisenberg Group: A Survey](<https://doi.org/10.1090/coll/068>). American Mathematical Society.
@@ -589,6 +603,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Patricia A. Areán, Michael D. Pullmann (2026). [High-Quality Psychosocial Interventions Research: From Conception to Piloting to Population Based Trials](<https://doi.org/10.1093/oso/9780197681923.001.0001>).
 - Krzysztof Burdzy (2026). [Hypocrisy++: On Philosophy of Probability and Sociology of Ideologies](<https://doi.org/10.1142/14105>). World Scientific.
 - Steven L. Brunton (2026). [Optimization: A Bootcamp for Machine Learning, Inverse Problems, and Control](<https://doi.org/10.1017/9781009755856>). Cambridge University Press eBooks.
+- Jake VanderPlas (2026). [Python для сложных задач: наука о данных. 2-е межд. изд.](<https://www.piter.com/product/python-dlya-slozhnyh-zadach-nauka-o-dannyh-2-e-mezhd-izd>). Питер.
 - Tiernan Kennedy, Thomas A. Mayer, Friedrich Christian Simmel, Chris Thachuk (2026). [Systematic incorporation of non-natural base pairs for increased toehold-mediated strand displacement kinetics in random DNA pools — NAR 2026 submission](<https://doi.org/10.5281/zenodo.20469406>). Zenodo (CERN European Organization for Nuclear Research).
 - Daniel Seung Kim (2026). [US vs. Global Site Enrollment and Participation-to-Prevalence Ratios in Practice-Informing Cardiovascular-Kidney-Metabolic Guideline Trials - DATA AND CODE](<https://doi.org/10.5281/zenodo.22756556>). Zenodo (CERN European Organization for Nuclear Research).
 - Steven L. Brunton, J. Nathan Kutz (2026). [数据驱动的科学和工程：机器学习、动力系统与控制详解（原书第2版）](<https://item.xhsd.com/items/110000104814497>). 机械工业出版社.
