@@ -1,6 +1,6 @@
 {
   "files": {
-    "1900s.jsonl": 15,
+    "1900s.jsonl": 16,
     "1910s.jsonl": 91,
     "1920s.jsonl": 254,
     "1930s.jsonl": 143,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1280,
-    "work_url": 47189
+    "work_url": 47190
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48479,
+  "records": 48480,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -916,6 +916,7 @@
     "dated-organizer-post-contains-an-original-research-abstract": 6,
     "dated-original-report": 1,
     "dated-preprint-agrees-with-published-author-order": 1,
+    "dated-program-identifies-the-talk-credited-in-the-article-footnote": 1,
     "dated-program-section-verifies-presentation-date": 11,
     "dated-program-summary-verifies-course-schedule": 1,
     "dated-report-and-author-affiliations": 1,
@@ -1305,6 +1306,7 @@
     "host-volume-holding": 1,
     "host-volume-library-record": 1,
     "icase-period-bibliography-confirms-report-date-and-number": 1,
+    "identically-titled-article-credits-the-ams-section-and-uw": 1,
     "identified-as-resolution-of-open-question-9-8-3": 1,
     "identifies-paper-as-publication-of-uw-dissertation": 1,
     "imprint-confirms-original-publication-corrections-and-reprint-isbn": 2,
@@ -1905,6 +1907,7 @@
     "original-book-names-both-uw-economics-authors": 24,
     "original-booklet-confirms-title-author-uw-affiliation-and-session": 1,
     "original-bulletin-manuscript-confirms-byline-order-and-uw-affiliations": 1,
+    "original-bulletin-prints-the-numbered-abstract": 1,
     "original-byline-affiliation-and-publication-dates": 1,
     "original-byline-affiliation-citation-and-publication-date": 1,
     "original-byline-and-communicator": 1,
@@ -2144,6 +2147,7 @@
     "original-program-confirms-title-and-presenter": 6,
     "original-program-identifies-the-related-scheduled-research-item": 12,
     "original-program-identifies-title-and-uw-presenter": 7,
+    "original-program-identifies-title-author-date-and-read-by-title-credit": 1,
     "original-program-identifies-wong-as-the-uw-plenary-speaker": 1,
     "original-program-problem-packet-title-page": 4,
     "original-program-solution-packet-author-credit": 4,
@@ -3271,6 +3275,7 @@
     "publisher-lists-numbered-chapters-and-edition": 3,
     "publisher-lists-the-edition-specific-chapter-title-doi-and-printed-page-range": 40,
     "publisher-lists-the-electronic-release-date": 1,
+    "publisher-locates-the-meeting-report-containing-the-abstract": 1,
     "publisher-metadata": 989,
     "publisher-metadata-identifies-original-byline-and-doi": 1,
     "publisher-online-date-and-issue-year": 1,
@@ -4171,7 +4176,7 @@
     "ams-journal-scan": 1,
     "ams-maa-doctoral-survey": 427,
     "ams-meeting-program": 4,
-    "ams-meeting-report": 97,
+    "ams-meeting-report": 99,
     "ams-notices": 18,
     "ams-notices-earlier-version": 8,
     "ams-notices-issue-masthead": 1,
@@ -4182,6 +4187,7 @@
     "ams-notices-published-abstract": 42,
     "ams-original-abstract": 26,
     "ams-original-article": 3,
+    "ams-printed-abstract": 1,
     "ams-printed-expository-lecture-schedule": 12,
     "ams-printed-proceedings-preface": 43,
     "ams-printed-proceedings-problem-session": 1,
@@ -4996,7 +5002,7 @@
     "monthly-journal-section": 1,
     "monthly-mathematics-clubs": 16,
     "monthly-meeting-report": 1,
-    "monthly-original-issue": 48,
+    "monthly-original-issue": 49,
     "monthly-publisher": 1,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
@@ -6343,7 +6349,7 @@
     "book-review": 217,
     "bulletin-article": 12,
     "commentary": 3,
-    "conference-abstract": 3502,
+    "conference-abstract": 3503,
     "conference-paper": 2710,
     "conference-poster": 16,
     "conference-presentation": 991,
