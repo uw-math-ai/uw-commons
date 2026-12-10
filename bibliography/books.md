@@ -2,6 +2,10 @@
 
 The [catalog records](records/) contain additional sources and links. Index classifications can include mathematical works from adjacent fields.
 
+## 1890s
+
+- Joseph Marion Taylor (1896). [Determinants: Designed for High Schools and the Lower Classes of Colleges and Universities](<https://archive.org/details/cu31924031245826>). Werner School Book Company.
+
 ## 1910s
 
 - Robert E. Moritz (1911). [College mathematics notebook : for classes in advanced algebra, trigonometry, analytical geometry, and calculus](<https://ci.nii.ac.jp/ncid/BA57187550>). Ginn eBooks.

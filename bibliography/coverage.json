@@ -1,5 +1,6 @@
 {
   "files": {
+    "1890s.jsonl": 1,
     "1900s.jsonl": 18,
     "1910s.jsonl": 106,
     "1920s.jsonl": 254,
@@ -18,12 +19,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1282,
-    "work_url": 47206
+    "work_url": 47207
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48498,
+  "records": 48499,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -118,6 +119,7 @@
     "archive-dates-the-annual-series-to-1954": 1,
     "archive-holds-later-dated-version": 1,
     "archive-identifies-uw-research-organization-and-report-number": 2,
+    "archive-index-expands-author-initials-to-a-different-mathematician": 1,
     "archive-indexes-individual-journal-article": 1,
     "archive-indexes-the-journal-article-under-the-same-byline": 1,
     "archive-metadata-identifies-primary-doi": 1,
@@ -817,6 +819,7 @@
     "contemporary-reference-to-numbered-uw-technical-report": 2,
     "contemporary-reference-with-uw-venue": 1,
     "contemporary-report-credits-lecture-and-lecturer-affiliation": 26,
+    "contemporary-review-confirms-textbook-title-byline-uw-affiliation-and-length": 1,
     "contemporary-review-identifies-title-author-publisher-and-tables": 1,
     "contemporary-review-of-haller-article-cites-full-pages-and-fascicles": 1,
     "contemporary-thesis-year": 4,
@@ -992,6 +995,7 @@
     "department-documents-follow-on-n-to-1-graphs-problem": 1,
     "department-graduate-publications": 64,
     "department-history-dates-the-uw-coauthors-appointment": 1,
+    "department-history-identifies-uw-observatory-founder-as-joseph-m-taylor": 1,
     "department-identifies-eicher-as-a-uw-researcher": 2,
     "department-identifies-homological-algebra-thesis-and-advisor": 1,
     "department-identifies-the-student-and-graduation-year": 1,
@@ -1661,6 +1665,7 @@
     "official-host-provides-partial-copy": 1,
     "official-institute-meeting-report": 30,
     "official-institute-program-title-and-uw-affiliation": 3,
+    "official-mathematics-faculty-roster-gives-the-expanded-name": 1,
     "official-meeting-report-byline-and-date": 1,
     "official-outstanding-poster-list-identifies-entry": 3,
     "official-proceedings-confirm-title-byline-volume-and-doi": 1,
@@ -2242,6 +2247,7 @@
     "original-title-and-copyright-pages-confirm-publisher-isbns-and-series": 1,
     "original-title-byline-and-date": 2,
     "original-title-page-and-cochairs": 1,
+    "original-title-page-and-preface-identify-uw-affiliation-and-classroom-use": 1,
     "original-title-page-byline-and-affiliations": 1,
     "original-title-page-confirms-author-byline": 1,
     "original-title-page-confirms-author-byline-and-date": 6,
@@ -4522,6 +4528,7 @@
     "copernicus-publications": 1,
     "copyright-registration-record": 1,
     "coqpl-author-manuscript": 1,
+    "cornell-library-digitized-book": 1,
     "cran-package-archive": 1,
     "crc-book-crossref-deposit": 1,
     "crc-chapter-crossref-deposit": 3,
@@ -5033,6 +5040,7 @@
     "monthly-mathematics-clubs": 16,
     "monthly-meeting-report": 1,
     "monthly-original-issue": 51,
+    "monthly-original-review": 1,
     "monthly-publisher": 1,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
@@ -5824,6 +5832,7 @@
     "uw-archive-of-the-original-printed-article": 1,
     "uw-arctic-buoy-program-bibliography": 1,
     "uw-astronomy-directory": 1,
+    "uw-astronomy-history": 1,
     "uw-atmospheric-sciences-author-copy": 1,
     "uw-atmospheric-sciences-newsletter": 2,
     "uw-author-appointment-cv": 1,
@@ -5990,7 +5999,7 @@
     "uw-finlayson-education-bibliography": 2,
     "uw-fluid-mechanics": 2,
     "uw-funlab-paper": 1,
-    "uw-general-catalog": 397,
+    "uw-general-catalog": 398,
     "uw-general-catalog-degree-roster": 1,
     "uw-general-catalog-faculty-publications": 99,
     "uw-graduation-announcement": 1,
@@ -6373,7 +6382,7 @@
   "records_by_type": {
     "abstract": 1,
     "article": 25050,
-    "book": 596,
+    "book": 597,
     "book-appendix": 3,
     "book-chapter": 3737,
     "book-review": 217,
