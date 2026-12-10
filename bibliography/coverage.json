@@ -2,7 +2,7 @@
   "files": {
     "1890s.jsonl": 2,
     "1900s.jsonl": 22,
-    "1910s.jsonl": 108,
+    "1910s.jsonl": 107,
     "1920s.jsonl": 254,
     "1930s.jsonl": 143,
     "1940s.jsonl": 98,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1285,
-    "work_url": 47211
+    "work_url": 47210
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48506,
+  "records": 48505,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -535,6 +535,7 @@
     "bibliographic-year-variant": 1,
     "bibliography-citing-preliminary-uw-notes": 1,
     "bibliography-confirms-title-and-publication-place-and-gives-a-translator-name-variant": 1,
+    "bibliography-corroborates-monograph-citation": 1,
     "bibliography-corroborates-printed-volume-and-pages": 1,
     "bibliography-dates-uw-technical-report": 1,
     "bibliography-enumerates-the-chapter-topics-of-the-1983-second-edition": 6,
@@ -1537,6 +1538,7 @@
     "library-holdings-edition-isbn-and-imprint": 2,
     "library-holdings-identify-second-edition-date-and-isbn": 1,
     "library-holdings-identify-the-sixth-volume-as-signal-processing-theory-and-methods": 1,
+    "library-holdings-match-the-same-author-title-and-series-issue": 1,
     "library-holdings-verify-corrected-reprint-and-isbn": 1,
     "library-holdings-verify-the-original-print-edition": 2,
     "library-identifies-the-1987-handbook-and-editor": 4,
@@ -2089,6 +2091,7 @@
     "original-manuscript-with-uw-affiliation": 1,
     "original-meeting-abstract-describes-the-same-research": 5,
     "original-microfilm-cover-identifies-the-dissertation-number": 1,
+    "original-monograph-verifies-series-title-volume-number-date-and-pagination": 1,
     "original-notices-print-copy-posted-by-uw-coauthor": 1,
     "original-numbered-first-page-confirms-title-and-byline": 7,
     "original-numbered-last-page": 7,
@@ -4494,7 +4497,7 @@
     "chiu-presentation-slides": 1,
     "cidid-august-2016-newsletter": 1,
     "cinii": 2,
-    "cinii-books": 21,
+    "cinii-books": 22,
     "cinii-books-holdings": 3,
     "cinii-conference-bibliography": 1,
     "cinii-library-record": 2,
@@ -5070,6 +5073,7 @@
     "nacsis-library-holdings": 2,
     "nagoya-university-library-catalog": 1,
     "naist-library": 1,
+    "nas-bell-bibliography": 1,
     "nasa-bibliographic-index": 1,
     "nasa-estc-slide-deck": 1,
     "nasa-icase-original-byline": 4,
@@ -6135,6 +6139,7 @@
     "uw-political-science": 31,
     "uw-population-health": 1,
     "uw-press": 1,
+    "uw-press-original-title-page": 1,
     "uw-pressbooks": 2,
     "uw-printed-thesis": 2,
     "uw-probability-seminar-legacy-archive": 158,
@@ -6445,7 +6450,7 @@
     "proceedings-article": 14,
     "reference-entry": 194,
     "rejoinder": 2,
-    "report": 1778,
+    "report": 1777,
     "report-section": 22,
     "reprint": 1,
     "research-abstract": 3,
