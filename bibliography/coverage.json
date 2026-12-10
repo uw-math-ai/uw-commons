@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2741,
     "1990s.jsonl": 4817,
-    "2000s.jsonl": 9494,
+    "2000s.jsonl": 9508,
     "2010s.jsonl": 14564,
     "2020s.jsonl": 12850,
     "undated.jsonl": 205
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1422,
-    "work_url": 47841
+    "work_url": 47855
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49275,
+  "records": 49289,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2115,6 +2115,7 @@
     "organizer-abstract-confirms-title-uw-byline-and-presenter": 7,
     "organizer-abstract-confirms-uw-byline-and-title": 7,
     "organizer-abstract-identifies-presentation-and-research-topic": 92,
+    "organizer-abstract-identifies-the-byline-uw-affiliation-and-scheduled-date": 14,
     "organizer-abstract-verifies-title-and-byline": 1,
     "organizer-abstract-verifies-title-and-uw-biostatistics-affiliation": 1,
     "organizer-abstract-verifies-title-program-number-and-affiliation": 1,
@@ -2231,6 +2232,7 @@
     "organizer-program-dates-session": 1,
     "organizer-program-identifies-poster-session-date": 1,
     "organizer-program-identifies-speaker-title-and-session-date": 8,
+    "organizer-program-identifies-the-atlanta-meeting": 14,
     "organizer-program-identifies-title-byline-and-printed-uw-affiliations": 19,
     "organizer-program-prints-abstract-title-and-byline": 9,
     "organizer-program-verifies-date-and-byline-affiliations": 1,
@@ -4396,6 +4398,7 @@
     "session-heading-identifies-presentation-date": 1,
     "session-list-names-lumley-at-uw": 1,
     "session-organizer-published-abstract-and-byline": 3,
+    "session-program-identifies-meier-s-poster-number": 1,
     "session-schedule": 14,
     "session-schedule-credit": 1,
     "short-course-section-confirms-date": 1,
@@ -5120,6 +5123,9 @@
     "arxiv-version-two": 1,
     "asa-abstract-reproduction": 1,
     "asa-journal-archive": 1,
+    "asa-jsm-2001-online-abstract": 14,
+    "asa-jsm-2001-program": 14,
+    "asa-jsm-2001-session": 1,
     "asa-jsm-2015": 1,
     "asa-jsm-2018-session-booklet": 70,
     "asa-jsm-2021-program": 1,
@@ -7505,7 +7511,7 @@
     "book-review": 219,
     "bulletin-article": 12,
     "commentary": 3,
-    "conference-abstract": 3860,
+    "conference-abstract": 3874,
     "conference-paper": 2725,
     "conference-poster": 17,
     "conference-presentation": 1016,
