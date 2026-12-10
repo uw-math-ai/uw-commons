@@ -11,20 +11,20 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
     "1990s.jsonl": 4817,
-    "2000s.jsonl": 9600,
+    "2000s.jsonl": 9616,
     "2010s.jsonl": 14578,
     "2020s.jsonl": 12853,
     "undated.jsonl": 236
   },
   "link_coverage": {
     "citation_only": 12,
-    "venue_only": 1430,
-    "work_url": 47988
+    "venue_only": 1433,
+    "work_url": 48001
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49430,
+  "records": 49446,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2364,6 +2364,7 @@
     "original-abstract-confirms-title-byline-affiliations-and-advisor": 10,
     "original-abstract-confirms-title-byline-and-author-affiliations": 12,
     "original-abstract-describes-same-work-and-documents-uw-affiliation": 1,
+    "original-abstract-documents-research-and-credits": 13,
     "original-abstract-identifies-speaker-title-and-date": 5,
     "original-abstract-identifies-uw-collaborator-in-joint-research": 1,
     "original-abstract-prints-pierce-first-and-gives-receipt-date": 1,
@@ -2858,6 +2859,7 @@
     "original-uw-dissertation-byline": 1,
     "original-uw-imprint": 1,
     "original-uw-program-confirms-date-title-and-speaker-affiliation": 15,
+    "original-uw-program-identifies-event-and-presenter": 16,
     "original-uw-project-page-links-the-individually-credited-spring-2005-studies": 6,
     "original-uw-published-invited-abstract": 5,
     "original-uw-report-scan-identifies-author-order-and-series-number": 4,
@@ -7224,9 +7226,11 @@
     "uw-cse-technical-reports": 40,
     "uw-csss-2003-original-abstract": 16,
     "uw-csss-abstract": 1,
+    "uw-csss-archived-2002-program": 16,
     "uw-csss-archived-2003-program": 18,
     "uw-csss-archived-event-listing": 1,
     "uw-csss-archived-seminar-program": 1,
+    "uw-csss-original-seminar-abstract": 13,
     "uw-csss-past-seminars": 34,
     "uw-csss-preprint-index": 173,
     "uw-csss-program": 1,
@@ -7778,8 +7782,8 @@
     "research-announcement": 2,
     "research-notes": 2,
     "review": 809,
-    "seminar-abstract": 508,
-    "seminar-presentation": 97,
+    "seminar-abstract": 521,
+    "seminar-presentation": 100,
     "short-course": 2,
     "software": 1,
     "software-paper": 19,
