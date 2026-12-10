@@ -126,6 +126,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Edward D. Lazowska, John Zahorjan, G. Scott Graham, Kenneth C. Sevcik (1984). [Quantitative system performance: computer system analysis using queueing network models](<https://www.cmg.org/?s2member_file_download=/proceedings/1984/84INT118.pdf>). Prentice-Hall, Inc eBooks.
 - Gerald B. Folland (1984). [Real Analysis: Modern Techniques and Their Applications](<https://books.google.com/books/about/Real_Analysis.html?id=AnIPAQAAMAAJ>). John Wiley & Sons.
 - Jürgen Franke, Wolfgang Karl Härdle, Doug Martin, Sonderforschungsbereich-Stochastische Mathematische Modelle. (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
+- Richard Startz (1984). [Study Guide to Accompany Dornbusch and Fischer: Macro-economics](<https://ci.nii.ac.jp/ncid/BA3652519X>). McGraw-Hill.
 - Joseph P. Romano, Andrew F. Siegel (1986). [Counterexamples in Probability and Statistics](<https://katalog.bibliothek.kit.edu/bib/6351>). Wadsworth & Brooks/Cole Advanced Books & Software.
 - Galen R. Shorack, Jon A. Wellner (1986). [Empirical Processes with Applications to Statistics](<https://lccn.loc.gov/85012428>). John Wiley & Sons.
 - Gunther Uhlmann (1986). [Microlocal Analysis and Scattering Theory](<https://hdl.handle.net/1783.1/63294>). VIII Escuela Latinoamericana de Matemáticas.
@@ -137,6 +138,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Haynes R. Miller, Douglas C. Ravenel, editors (1987). [Algebraic Topology. Seattle 1985](<https://link.springer.com/content/pdf/bfm:978-3-540-47986-4/1#page=1>). Springer-Verlag.
 - Sibe Mardešić, Jack Segal (1987). [Geometric Topology and Shape Theory](<https://doi.org/10.1007/bfb0081412>). Lecture notes in mathematics.
 - Norman E. Breslow, Nick E. Day (1987). [Statistical Methods in Cancer Research. Volume II: The Design and Analysis of Cohort Studies](<https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-II-The-Design-And-Analysis-Of-Cohort-Studies-1986>). International Agency for Research on Cancer.
+- Richard Startz (1987). **Study Guide to Accompany Dornbusch and Fischer Macroeconomics**. McGraw-Hill.
 - Ramesh Gangolli, Veeravalli S. Varadarajan (1988). [Harmonic Analysis of Spherical Functions on Real Reductive Groups](<https://doi.org/10.1007/978-3-642-72956-0>). Springer eBooks.
 - George F. Carrier, Carl E. Pearson (1988). [Partial Differential Equations: Theory and Technique](<https://lccn.loc.gov/87028925>). Academic Press.
 - Andrew F. Siegel (1988). [Statistics and Data Analysis: An Introduction](<https://bkp.upatras.gr/Record/77114/Details>). Wiley.
@@ -154,6 +156,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew F. Siegel (1990). **Practical Business Statistics with StatPad**. Irwin.
 - F. James Rohlf (1990). [Proceedings of the Michigan Morphometrics Workshop](<https://deepblue.lib.umich.edu/handle/2027.42/49535>).
 - Stephen A. Mitchell (1990). **Quillen's work on the Atiyah-Swan Conjecture**. University of Washington.
+- Richard Startz (1990). [Study Guide to Accompany Dornbusch and Fischer Macroeconomics](<https://books.google.com/books?id=cZm7AAAAIAAJ>). McGraw-Hill.
 - Ivan Niven, Herbert S. Zuckerman, Hugh L. Montgomery (1991). [An Introduction to the Theory of Numbers. Fifth Edition](<https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/mathematics-16ma/number-theory-16mac/an-introduction-to-the-theory-of-numbers-978-0-471-62546-9>). John Wiley & Sons.
 - Thomas R. Fleming, David P. Harrington (1991). [Counting Processes and Survival Analysis](<https://archive.org/details/countingprocesse0000flem>). Wiley.
 - Akira Ishimaru (1991). [Electromagnetic Wave Propagation, Radiation, and Scattering](<https://opsv-fit.lib.fit.ac.jp/en/recordID/catalog.bib/BA12257959>). Prentice Hall.
@@ -190,6 +193,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - James B. Bassingthwaighte, Larry S. Liebovitch, Bruce J. West (1994). [Fractal Physiology](<https://doi.org/10.1093/oso/9780195080131.001.0001>).
 - Simon A. Levin, editor (1994). [Frontiers in Mathematical Biology](<https://doi.org/10.1007/978-3-642-50124-1>). Springer-Verlag Berlin Heidelberg.
 - Andrew F. Siegel (1994). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA24985691>). Irwin.
+- Richard Startz (1994). [Study Guide to Accompany Dornbusch and Fischer Macroeconomics](<https://books.google.com/books/about/Study_Guide_to_Accompany_Dornbusch_and_F.html?id=WmJaAAAAYAAJ>). McGraw-Hill.
 - Mark S. Handcock, Samprit Chatterjee, Jeffrey S. Simonoff (1995). [A Casebook for a First Course in Statistics and Data Analysis](<https://pages.stern.nyu.edu/~jsimonof/Casebook/Welcome.html>).
 - Gerald B. Folland (1995). [A Course in Abstract Harmonic Analysis](<https://www.finna.fi/Record/oy.997906793906252?lng=en-gb>). CRC Press.
 - Douglas Lind, Brian Marcus (1995). [An Introduction to Symbolic Dynamics and Coding](<https://doi.org/10.1017/cbo9780511626302>). Cambridge University Press.
