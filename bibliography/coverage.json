@@ -10,20 +10,20 @@
     "1970s.jsonl": 1712,
     "1980s.jsonl": 2620,
     "1990s.jsonl": 4558,
-    "2000s.jsonl": 8880,
+    "2000s.jsonl": 8881,
     "2010s.jsonl": 14190,
     "2020s.jsonl": 12583,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
-    "venue_only": 983,
+    "venue_only": 984,
     "work_url": 45845
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46836,
+  "records": 46837,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -717,6 +717,7 @@
     "department-confirms-research-title-and-supervision": 2,
     "department-confirms-student-and-faculty-symposium-project": 2,
     "department-confirms-student-status-title-and-award-at-this-meeting": 1,
+    "department-confirms-title-author-advisor-and-graduation-year": 1,
     "department-confirms-uw-emerita-status": 1,
     "department-confirms-uw-reu-participation": 1,
     "department-confirms-uw-senior-thesis-and-mentor": 1,
@@ -727,6 +728,7 @@
     "department-documents-follow-on-n-to-1-graphs-problem": 1,
     "department-graduate-publications": 64,
     "department-history-dates-the-uw-coauthors-appointment": 1,
+    "department-identifies-homological-algebra-thesis-and-advisor": 1,
     "department-identifies-uw-biostatistics-doctorate-and-dissertation": 1,
     "department-identifies-uw-biostatistics-faculty": 1,
     "department-identifies-uw-biostatistics-student-and-associated-research": 1,
@@ -4300,8 +4302,8 @@
     "uw-mathematics-faculty-profile": 1,
     "uw-mathematics-history": 37,
     "uw-mathematics-memorial": 5,
-    "uw-mathematics-news": 1,
-    "uw-mathematics-newsletter": 58,
+    "uw-mathematics-news": 2,
+    "uw-mathematics-newsletter": 59,
     "uw-mathematics-reu": 4,
     "uw-mathematics-rtg": 2,
     "uw-mathematics-seminar": 1,
@@ -4554,7 +4556,7 @@
     "software-paper": 19,
     "technical-report": 11,
     "thesis": 8,
-    "undergraduate-thesis": 17,
+    "undergraduate-thesis": 18,
     "working-paper": 4
   },
   "snapshot_date": "2026-12-10",
