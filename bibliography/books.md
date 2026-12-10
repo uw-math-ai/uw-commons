@@ -39,6 +39,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1950s
 
 - Author unrecorded (1952). [Eight Studies in Mathematics](<https://books.google.com/books?id=jNtiTq8UV2wC>). University of Washington Press.
+- Ross A. Beaumont, Richard W. Ball (1954). [Introduction to Modern Algebra and Matrix Theory](<https://archive.org/details/introductiontomo0000beau>). Rinehart.
 - Allen Louis Edwards (1957). [Techniques of attitude scale construction.](<https://doi.org/10.1037/14423-000>). Appleton-Century-Crofts eBooks.
 - Robert Edouard Moritz, compiler (1958). [On Mathematics and Mathematicians](<https://ci.nii.ac.jp/ncid/BA25435197.amp?l=en>). Dover Publications.
 
