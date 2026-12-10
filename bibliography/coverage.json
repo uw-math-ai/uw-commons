@@ -10,7 +10,7 @@
     "1970s.jsonl": 1712,
     "1980s.jsonl": 2620,
     "1990s.jsonl": 4558,
-    "2000s.jsonl": 8915,
+    "2000s.jsonl": 8916,
     "2010s.jsonl": 14303,
     "2020s.jsonl": 12679,
     "undated.jsonl": 198
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 9,
     "venue_only": 1032,
-    "work_url": 46105
+    "work_url": 46106
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 47146,
+  "records": 47147,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -1346,6 +1346,7 @@
     "organizer-confirms-title-byline-and-uw-research-mentor": 1,
     "organizer-confirms-virtual-event-and-date-range": 1,
     "organizer-confirms-workshop-date-and-uw-organizer-affiliation": 3,
+    "organizer-copy-of-the-student-paper-booklet": 1,
     "organizer-describes-the-san-diego-meeting-and-dates": 55,
     "organizer-describes-the-university-biostatistics-research-seminar": 134,
     "organizer-distinguishes-main-conference-tutorials-and-workshops": 7,
@@ -1465,6 +1466,7 @@
     "original-author-faculty-appointment": 9,
     "original-award-announcement-confirms-title-and-uw-presenter": 1,
     "original-book-catalog-record": 1,
+    "original-booklet-confirms-title-author-uw-affiliation-and-session": 1,
     "original-byline-affiliation-and-publication-dates": 1,
     "original-byline-affiliation-citation-and-publication-date": 1,
     "original-byline-and-communicator": 1,
@@ -3738,6 +3740,8 @@
     "maa-jmm-undergraduate-poster-awards": 3,
     "maa-louisiana-mississippi-program": 1,
     "maa-mathfest": 35,
+    "maa-mathfest-abstracts-archive": 1,
+    "maa-mathfest-student-paper-abstracts": 1,
     "maa-pnw-proceedings": 31,
     "maa-pnw-program": 31,
     "maa-tri-section-abstracts": 1,
@@ -4760,7 +4764,7 @@
     "book-review": 216,
     "bulletin-article": 12,
     "commentary": 3,
-    "conference-abstract": 3300,
+    "conference-abstract": 3301,
     "conference-paper": 2637,
     "conference-poster": 16,
     "conference-presentation": 930,
