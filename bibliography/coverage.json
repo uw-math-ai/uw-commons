@@ -12,18 +12,18 @@
     "1990s.jsonl": 4705,
     "2000s.jsonl": 9311,
     "2010s.jsonl": 14489,
-    "2020s.jsonl": 12770,
+    "2020s.jsonl": 12789,
     "undated.jsonl": 199
   },
   "link_coverage": {
     "citation_only": 10,
-    "venue_only": 1256,
-    "work_url": 46733
+    "venue_only": 1237,
+    "work_url": 46771
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 47999,
+  "records": 48018,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2011-original-credits-the-authors-and-original-publisher-doi-isbns-and-lecture-number": 1,
@@ -152,6 +152,7 @@
     "asa-session-confirms-title-date-and-byline": 2,
     "associated-preprint-author-affiliations": 2,
     "associated-west-coast-optimization-meeting-identifies-speakers-uw-affiliation": 1,
+    "at-least-one-printed-uw-author-affiliation": 19,
     "attendee-roster-confirms-uw-statistics-affiliation": 1,
     "author-access-copy-and-title": 5,
     "author-account": 2,
@@ -1652,6 +1653,7 @@
     "organizer-publishes-abstract-and-confirms-presenters-affiliations": 1,
     "organizer-publishes-the-abstract-and-names-the-speaker": 1,
     "organizer-record-confirms-presentation-title-byline-and-university-of-washington-affiliation": 1,
+    "organizer-record-confirms-program-title-byline-calendar-date-room-and-session": 44,
     "organizer-recording": 1,
     "organizer-recording-and-description-identify-presenter-and-title": 5,
     "organizer-report-identifies-symposium-and-confirms-dates": 2,
@@ -3841,8 +3843,10 @@
     "asa-jsm-2021-program": 1,
     "asa-jsm-online-program": 30,
     "asa-official-abstract": 1,
+    "asa-official-joint-statistical-meetings-record": 44,
     "asa-official-presentation-abstract": 5,
     "asa-online-program": 1,
+    "asa-organizer-byline": 19,
     "asa-original-proceedings": 1,
     "asa-proceedings-index": 1,
     "asa-sdss-2019": 1,
@@ -5791,10 +5795,10 @@
     "book-review": 216,
     "bulletin-article": 12,
     "commentary": 3,
-    "conference-abstract": 3317,
+    "conference-abstract": 3354,
     "conference-paper": 2698,
     "conference-poster": 16,
-    "conference-presentation": 980,
+    "conference-presentation": 962,
     "course": 11,
     "course-handout": 44,
     "course-outline": 5,
