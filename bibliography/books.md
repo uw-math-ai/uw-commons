@@ -397,6 +397,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 ## 2010s
 
+- William Stein (2010). [Algebraic Number Theory, a Computational Approach](<https://wstein.org/edu/2010/581b/stein-algebraic_number_theory.pdf>). UW Math 581b, Algebraic Number Theory.
 - Warner, Garth (2010). [C*-Algebras](<https://hdl.handle.net/1773/16302>).
 - Christopher D. Hacon, Sándor J. Kovács (2010). [Classification of Higher Dimensional Algebraic Varieties](<https://doi.org/10.1007/978-3-0346-0290-7>). Birkhäuser Basel eBooks.
 - Thomas Lumley (2010). [Complex Surveys: A Guide to Analysis Using R](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470580066>). John Wiley & Sons.
@@ -424,6 +425,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Charles Fefferman, C. Robin Graham (2011). [The Ambient Metric](<https://doi.org/10.23943/princeton/9780691153131.001.0001>). Princeton University Press.
 - Guillaume Bal, David V. Finch, Peter Kuchment, John C. Schotland, Plamen D. Stefanov, Gunther Uhlmann, editors (2011). [Tomography and Inverse Transport Theory](<https://doi.org/10.1090/conm/559>). American Mathematical Society.
 - James D. Murray (2011). [Математическая биология. Том II. Пространственные модели и их приложения в биомедицине](<https://urss.ru/cgi-bin/db.pl?blang=ru&id=123802&lang=Ru&page=Book>). НИЦ «Регулярная и хаотическая динамика» / Институт компьютерных исследований.
+- William Stein (2012). [Algebraic Number Theory, a Computational Approach](<https://wstein.org/books/ant/ant.pdf>). William Stein, author-hosted textbook.
 - Warner, Garth (2012). [Categorical Homotopy Theory](<https://hdl.handle.net/1773/19589>).
 - Srikanth B. Iyengar, Reiner Hermann (2012). [Commutative algebra for modular representations of finite groups](<https://sites.math.washington.edu/~pischool/Notes/Iyengar-Notes.pdf>). Seattle Summer π-School on Cohomology and Support in Representation Theory.
 - Daniel K. Nakano (2012). [Complexity for Modules over the Lie Superalgebra gl(m|n)](<https://sites.math.washington.edu/~pischool/Notes/Nakano.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
