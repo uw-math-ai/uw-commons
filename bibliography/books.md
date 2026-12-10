@@ -448,10 +448,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Randall J. LeVeque (2014). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/classes/am583s2014/notes/>). University of Washington.
 - Robert E. O’Malley (2014). [Historical Developments in Singular Perturbations](<https://doi.org/10.1007/978-3-319-11924-3>). Springer eBooks.
 - Stephen A. Mitchell (2014). [Homology of adjoint orbits via Morse theory](<https://sites.math.washington.edu/~mitchell/Morse/adjoint.pdf>). University of Washington.
+- Peter Guttorp (2014). [Kriging](<https://sites.stat.washington.edu/peter/PASI/PASI_Lecture1_Kriging.pdf#page=3>). 2014 Pan-American Advanced Study Institute on Spatio-Temporal Statistics.
 - R. R. Phelps (2014). [Lectures on Choquet’s Theorem. Springer MyCopy Printing](<https://books.google.com/books?id=7MfDoQEACAAJ>). Springer My Copy UK.
 - Jonathon D. Brown (2014). [Linear Models in Matrix Form: A Hands-On Approach for the Behavioral Sciences](<https://doi.org/10.1007/978-3-319-11734-8>). Springer eBooks.
 - Author unrecorded (2014). [Measuring and Reasoning: Numerical Inference in the Sciences](<https://www.cambridge.org/core/books/measuring-and-reasoning/775EFAD64D7B71950D303427732D6ABD>).
 - Anshu Narang-Siddarth, John Valasek (2014). [Nonlinear Time Scale Systems in Standard and Nonstandard Forms: Analysis and Control](<https://doi.org/10.1137/1.9781611973341>). Society for Industrial and Applied Mathematics eBooks.
+- Paul D. Sampson, Wendy Meiring (2014). [Nonstationary spatial covariance modeling through spatial deformation: Practicum](<https://sites.stat.washington.edu/peter/PASI/Deformation%20practicum.pdf#page=1>). 2014 Pan-American Advanced Study Institute on Spatio-Temporal Statistics.
+- Aila Särkkä, Peter Guttorp (2014). [Practicum: spatstat](<https://sites.stat.washington.edu/peter/PASI/PracticalAilaPeter.pdf#page=1>). 2014 Pan-American Advanced Study Institute on Spatio-Temporal Statistics.
 - George E. Mobus, Michael C. Kalton (2014). [Principles of Systems Science](<https://doi.org/10.1007/978-1-4939-1920-8>). Understanding complex systems.
 - Stephen A. Mitchell (2014). [The Poincaré Conjecture and the h-cobordism theorem](<https://sites.math.washington.edu/~mitchell/Morse/pc.pdf>). University of Washington.
 - James D. Murray (2014). [マレー数理生物学入門](<https://ndlsearch.ndl.go.jp/books/R100000002-I025130595>). 丸善出版.
