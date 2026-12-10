@@ -7,7 +7,7 @@
     "1930s.jsonl": 181,
     "1940s.jsonl": 120,
     "1950s.jsonl": 723,
-    "1960s.jsonl": 1334,
+    "1960s.jsonl": 1337,
     "1970s.jsonl": 1781,
     "1980s.jsonl": 2677,
     "1990s.jsonl": 4743,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 11,
     "venue_only": 1418,
-    "work_url": 47581
+    "work_url": 47584
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49010,
+  "records": 49013,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -277,6 +277,7 @@
     "author-bibliography-links-this-journal-article": 5,
     "author-bibliography-lists-conference-paper-title-and-byline": 1,
     "author-bibliography-lists-earlier-citation": 1,
+    "author-bibliography-lists-the-article-in-klees-uw-appointment-period": 3,
     "author-bibliography-lists-title-author-order-year-and-print-imprint": 1,
     "author-bibliography-uw-bookstore-imprint": 1,
     "author-bibliography-variant-title-and-same-issue-pagination": 1,
@@ -1601,6 +1602,7 @@
     "issuer-confirms-number-byline-dates-and-doi": 1,
     "issuer-identifies-series-number-byline-release-date-and-doi": 4,
     "issuing-institute-records-report-number-byline-and-month": 1,
+    "item-specific-bibliographic-record-identifies-authors-series-and-print-pages": 3,
     "jmm-presentation-slides": 1,
     "joint-plenary-cross-listing": 1,
     "joint-program-listing-with-same-doi": 1,
@@ -4642,7 +4644,7 @@
     "verified-report-byline": 9,
     "version-specific-title-and-byline": 1,
     "virtual-date-session-and-uw-author-byline": 1,
-    "vita-dates-klees-uw-mathematics-appointment": 6,
+    "vita-dates-klees-uw-mathematics-appointment": 9,
     "volume-1-released-in-1957": 1,
     "volume-citation-corrects-article-header": 1,
     "volume-copyright-page-verifies-year-volume-and-isbn": 4,
@@ -6783,9 +6785,9 @@
     "uw-john-lee-ricci": 1,
     "uw-journal-facsimile": 2,
     "uw-journal-title-page": 1,
-    "uw-klee-bibliography": 22,
+    "uw-klee-bibliography": 25,
     "uw-klee-cv": 1,
-    "uw-klee-vita": 8,
+    "uw-klee-vita": 11,
     "uw-kutz-cv": 3,
     "uw-kutz-publications": 40,
     "uw-kutz-research-group": 2,
@@ -7134,7 +7136,8 @@
     "young-mathematicians-conference": 1,
     "zabinsky-cv": 2,
     "zbmath": 1,
-    "zbmath-open": 11
+    "zbmath-open": 11,
+    "zbmath-open-bibliographic-record": 3
   },
   "records_by_type": {
     "abstract": 1,
@@ -7166,7 +7169,7 @@
     "erratum": 191,
     "essay": 1,
     "expository-note": 64,
-    "journal-article": 1078,
+    "journal-article": 1081,
     "journal-commentary": 8,
     "journal-correction": 3,
     "journal-issue": 3,
