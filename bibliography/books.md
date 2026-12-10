@@ -130,6 +130,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland (1976). [Introduction to Partial Differential Equations](<https://openlibrary.org/books/OL4876057M/Introduction_to_partial_differential_equations>). Princeton University Press.
 - Robert B. Warfield (1976). [Nilpotent Groups](<https://doi.org/10.1007/bfb0080152>). Lecture notes in mathematics.
 - George F. Carrier, Carl E. Pearson (1976). [Partial Differential Equations: Theory and Technique](<https://www.sciencedirect.com/book/9780121604509/partial-differential-equations>). Academic Press.
+- Carl B. Allendoerfer, Cletus O. Oakley, Donald R. Kerr, Jr. (1977). [Elementary Functions](<https://lccn.loc.gov/76010242>). McGraw-Hill.
 - Robert E. Odeh, D. B. Owen, Z. W. Birnbaum, L. Fisher, compilers (1977). [Pocket Book of Statistical Tables](<https://books.google.com/books/about/Pocket_Book_of_Statistical_Tables.html?id=yI64AAAAIAAJ>). Marcel Dekker.
 - Carl B. Allendoerfer, Cletus O. Oakley (1978). [Fundamentos de álgebra](<https://iris.sena.edu.co/Record/26563/Details?sid=1551856>). Libros McGraw-Hill.
 - Branko Grünbaum, G. C. Shephard (1978). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf>). University of Washington.
