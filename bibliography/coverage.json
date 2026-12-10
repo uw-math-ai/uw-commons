@@ -10,7 +10,7 @@
     "1970s.jsonl": 1745,
     "1980s.jsonl": 2656,
     "1990s.jsonl": 4727,
-    "2000s.jsonl": 9403,
+    "2000s.jsonl": 9409,
     "2010s.jsonl": 14533,
     "2020s.jsonl": 12838,
     "undated.jsonl": 198
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1253,
-    "work_url": 47004
+    "work_url": 47010
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48267,
+  "records": 48273,
   "records_by_evidence": {
     "1991-contemporary-review-cites-the-1990-volume": 1,
     "1998-book-imprint-and-event": 29,
@@ -2128,6 +2128,7 @@
     "original-uw-dissertation-byline": 1,
     "original-uw-imprint": 1,
     "original-uw-program-confirms-date-title-and-speaker-affiliation": 15,
+    "original-uw-project-page-links-the-individually-credited-spring-2005-studies": 6,
     "original-uw-published-invited-abstract": 5,
     "original-uw-report-scan-identifies-author-order-and-series-number": 4,
     "original-uw-seminar-program": 5,
@@ -3511,6 +3512,7 @@
     "title-page-identifies-uw-bothell-affiliation": 1,
     "title-slide-author-and-uw-affiliation": 1,
     "title-slide-confirms-date-byline-and-suciu-uw-affiliation": 1,
+    "title-slide-identifies-credit-and-analysis-topic": 6,
     "title-slide-identifies-tutorial-authors-and-suciu-uw-affiliation": 1,
     "title-slide-uw-affiliation-and-date": 6,
     "title-slide-verifies-uw-affiliation": 1,
@@ -5944,6 +5946,7 @@
     "uw-ultracold-atoms-group": 1,
     "uw-undergraduate-academic-affairs": 607,
     "uw-undergraduate-project-page": 7,
+    "uw-undergraduate-project-slides": 6,
     "uw-undergraduate-research-chronological-roster": 26,
     "uw-undergraduate-research-index": 1,
     "uw-undergraduate-research-report": 21,
@@ -5956,6 +5959,7 @@
     "uw-vigre": 8,
     "uw-warner-author-copy": 4,
     "uw-warner-series-author-copy": 6,
+    "uw-wastewater-research-project": 6,
     "uw-wong-cv": 2,
     "uw-wong-edited-volume-bibliography": 1,
     "uw-wong-japanese-edition": 16,
@@ -6126,7 +6130,7 @@
     "proceedings-article": 14,
     "reference-entry": 194,
     "rejoinder": 2,
-    "report": 1762,
+    "report": 1768,
     "report-section": 22,
     "reprint": 1,
     "research-abstract": 3,
