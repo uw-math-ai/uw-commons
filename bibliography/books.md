@@ -795,6 +795,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (undated). [Notes on the K-theory of Finite Fields](<https://sites.math.northwestern.edu/~jnkf/Mitchell-finitefieldsKtheory.pdf>). University of Washington.
 - Garth Warner (undated). [Periods and Real Numbers](<https://sites.math.washington.edu/~warner/periods_and_real_numbers.pdf>). University of Washington.
 - Garth Warner (undated). [Positivity](<https://sites.math.washington.edu/~warner/Positivity_Warner.pdf>). University of Washington.
+- Michael D. Perlman (undated). [Probability and Mathematical Statistics I](<https://sites.stat.washington.edu/people/mdperlma/STAT%20512%20MDP%20Notes.pdf>). University of Washington Department of Statistics.
 - Michael D. Perlman (undated). [Probability and Mathematical Statistics II. Class Notes for STAT 513](<https://sites.stat.washington.edu/people/mdperlma/STAT%20513%20MDP%20Notes.pdf>). University of Washington STAT 513.
 - John Rainwater (undated). **Problems/Solutions of John Rainwater**.
 - Garth Warner (undated). [Quantum Field Theory Seminar](<https://sites.math.washington.edu/~warner/QFT2Seminar_Warner.pdf>). University of Washington.
