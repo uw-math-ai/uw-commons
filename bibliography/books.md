@@ -481,6 +481,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Janós Kollár, Sándor J. Kovács (2013). [Singularities of the Minimal Model Program](<https://doi.org/10.1017/cbo9781139547895>). Cambridge University Press eBooks.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2013). [The Impact of Identity in K–8 Mathematics: Rethinking Equity-Based Practices](<https://discover.library.unt.edu/catalog/b7387997>). National Council of Teachers of Mathematics.
 - Bruce A. Finlayson (2013). [The Method of Weighted Residuals and Variational Principles](<https://doi.org/10.1137/1.9781611973242>). Society for Industrial and Applied Mathematics eBooks.
+- Theo S. Eicher, John H. Mutti, Michelle H. Turnovsky (2013). [国际经济学](<https://aijiaocai.com/textbook/details?textbook_id=490040>). 格致出版社、上海三联书店、上海人民出版社.
 - James D. Murray (2013). [生物数学: 第1卷 第3版](<https://www.sanmin.com.tw/product/index/003603295>). 世界图书出版公司.
 - James D. Murray (2013). [生物数学: 第2卷 第3版](<https://megbook.com.tw/mall/detail.jsp?proID=2029643>). 世界图书出版公司.
 - Mark Kot (2014). [A First Course in the Calculus of Variations](<https://amath.washington.edu/research/publications/first-course-calculus-variations>). American Mathematical Society.
