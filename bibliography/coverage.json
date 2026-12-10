@@ -13,17 +13,17 @@
     "2000s.jsonl": 9419,
     "2010s.jsonl": 14533,
     "2020s.jsonl": 12838,
-    "undated.jsonl": 198
+    "undated.jsonl": 204
   },
   "link_coverage": {
     "citation_only": 10,
-    "venue_only": 1259,
+    "venue_only": 1265,
     "work_url": 47167
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48436,
+  "records": 48442,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -640,6 +640,7 @@
     "closing-line-gives-the-original-uw-affiliation": 1,
     "closing-line-prints-the-university-of-washington-affiliation": 1,
     "closing-note-dates-the-work-at-the-university-of-washington": 4,
+    "club-report-preserves-topic-and-venue-for-undated-uw-program": 6,
     "coauthor-account-of-uw-appointment-in-1974-and-monograph-collaboration": 2,
     "coauthor-account-of-work-and-uw-appointment": 1,
     "coauthor-advised-prior-uw-dissertation-on-general-weight-bootstrap": 1,
@@ -4960,7 +4961,7 @@
     "mit-primes-slides": 1,
     "mitp": 1,
     "mitp-print-preview": 1,
-    "monthly-mathematics-clubs": 3,
+    "monthly-mathematics-clubs": 9,
     "monthly-original-issue": 21,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
@@ -6307,7 +6308,7 @@
     "conference-abstract": 3502,
     "conference-paper": 2710,
     "conference-poster": 16,
-    "conference-presentation": 977,
+    "conference-presentation": 983,
     "course": 14,
     "course-handout": 44,
     "course-outline": 5,
