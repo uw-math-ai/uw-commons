@@ -94,6 +94,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Frank H. Brownell (1978). [Real Variables and Hilbert Space Operators for Scientists](<https://lccn.loc.gov/78103032>). University Microfilms International.
 - Jerzy Dydak, Jack Segal (1978). [Shape Theory](<https://doi.org/10.1007/bfb0067572>). Lecture notes in mathematics.
 - Author unrecorded (1978). [The Measurement of Biological Shape and Shape Change](<https://link.springer.com/book/10.1007/978-3-642-93093-5>).
+- Akira Ishimaru (1978). [Wave Propagation and Scattering in Random Media. Volume 1, Single Scattering and Transport Theory](<https://doi.org/10.1016/b978-0-12-374701-3.x5001-7>). Academic Press.
+- Akira Ishimaru (1978). [Wave Propagation and Scattering in Random Media. Volume 2, Multiple Scattering, Turbulence, Rough Surfaces, and Remote Sensing](<https://doi.org/10.1016/c2013-0-10906-3>). Academic Press.
 - Edwin Hewitt, Kenneth A. Ross (1979). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-1-4419-8638-2>). Springer.
 
 ## 1980s
@@ -107,6 +109,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Sibe Mardešić, Jack Segal (1981). [Shape Theory and Geometric Topology](<https://doi.org/10.1007/bfb0089702>). Lecture notes in mathematics.
 - H. S. M. Coxeter, Chandler Davis, Branko Grünbaum, F. A. Sherk (1981). [The Geometric Vein](<https://doi.org/10.1007/978-1-4612-5648-9>). Springer eBooks.
 - M. Scott Osborne, Garth Warner (1981). [The Theory of Eisenstein Systems](<https://lccn.loc.gov/81010804>). Academic Press.
+- Akira Ishimaru (1981). [Распространение и рассеяние волн в случайно-неоднородных средах. Т. 1. Однократное рассеяние и теория переноса](<https://library.tsc.ru/document/ucat?docid=RU%2F%D0%A2%D0%9D%D0%A6+%D0%A1%D0%9E+%D0%A0%D0%90%D0%9D%2FUCAT%2F535%2F%D0%98859-194599&mode=extended>). Мир.
+- Akira Ishimaru (1981). [Распространение и рассеяние волн в случайно-неоднородных средах. Т. 2. Многократное рассеяние, турбулентность, шероховатые поверхности и дистанционное зондирование](<https://opac.mpei.ru/OpacUnicode/index.php?url=%2Fnotices%2Findex%2FIdNotice%3A235582%2FSource%3Adefault>). Мир.
 - Gerald B. Folland, Elias M. Stein (1982). [Hardy Spaces on Homogeneous Groups](<https://press.princeton.edu/books/ebook/9780691222455/hardy-spaces-on-homogeneous-groups-pdf>). Princeton University Press.
 - Neal Koblitz, editor (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the Conference Sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Birkhäuser.
 - Cliff Lunneborg, Robert D. Abbott (1983). [Elementary Multivariate Analysis for the Behavioral Sciences: Applications of Basic Structure](<https://stat.uw.edu/node/10208>).
@@ -128,6 +132,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Carl E. Pearson (1986). [Numerical Methods in Engineering and Science](<https://lccn.loc.gov/85022516>). Van Nostrand Reinhold Co.
 - Elizabeth Alison Thompson (1986). [Pedigree Analysis in Human Genetics](<https://lccn.loc.gov/85009821>). Johns Hopkins University Press.
 - Branko Grünbaum, G. C. Shephard (1986). [Tilings and Patterns](<https://ci.nii.ac.jp/ncid/BA00245362>). W. H. Freeman.
+- Akira Ishimaru (1986). [随机介质中波的传播和散射](<https://www.lib.tongji.edu.cn/themes/357/userfiles/download/2024/4/25/3m2c8zkzaapcvla.pdf#page=403>). 科学出版社.
 - Neal Koblitz (1987). [A Course in Number Theory and Cryptography](<https://doi.org/10.1007/978-1-4684-0310-7>). Springer.
 - Haynes R. Miller, Douglas C. Ravenel, editors (1987). [Algebraic Topology. Seattle 1985](<https://link.springer.com/content/pdf/bfm:978-3-540-47986-4/1#page=1>). Springer-Verlag.
 - Sibe Mardešić, Jack Segal (1987). [Geometric Topology and Shape Theory](<https://doi.org/10.1007/bfb0081412>). Lecture notes in mathematics.
@@ -209,6 +214,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John M. Lee (1997). [Riemannian Manifolds: An Introduction to Curvature](<https://doi.org/10.1007/b98852>). Springer.
 - David Tilman, Peter Kareiva, editors (1997). [Spatial Ecology: The Role of Space in Population Dynamics and Interspecific Interactions](<https://doi.org/10.1515/9780691188362>). Princeton University Press.
 - Robert E. O’Malley (1997). [Thinking about Ordinary Differential Equations](<https://doi.org/10.1017/cbo9781139172936>). Cambridge University Press eBooks.
+- Akira Ishimaru (1997). [Wave Propagation and Scattering in Random Media](<https://doi.org/10.1109/9780470547045>). IEEE Press and Oxford University Press.
 - Neal Koblitz (1998). [Algebraic Aspects of Cryptography](<https://doi.org/10.1007/978-3-662-03642-6>). Springer.
 - Randall LeVeque, D. Mihalas, E. Dorfi, E. Mueller (1998). [Computational Methods for Astrophysical Fluid Flow](<https://amath.washington.edu/research/publications/computational-methods-astrophysical-fluid-flow>). Springer-Verlag.
 - Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer eBooks.
