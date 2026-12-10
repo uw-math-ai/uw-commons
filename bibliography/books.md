@@ -69,6 +69,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Carl B. Allendoerfer, Cletus O. Oakley (1963). [Principles of Mathematics](<https://lccn.loc.gov/63012123>). McGraw-Hill.
 - Ross A. Beaumont, Richard S. Pierce (1963). [The Algebraic Foundations of Mathematics](<https://archive.org/details/algebraicfoundat0000beau>). Addison-Wesley Publishing Company.
 - Stuart Carter Dodd (1963). [The Probable Acts of Man](<https://search.worldcat.org/title/2680291>). Department of Sociology and Anthropology, State University of Iowa.
+- Hugo Hadwiger, Hans Debrunner (1964). [Combinatorial Geometry in the Plane](<https://archive.org/details/combinatorialgeo0000hadw>). Holt, Rinehart and Winston.
 - Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
 - J. R. Isbell (1964). [Uniform Spaces](<https://doi.org/10.1090/surv/012>). American Mathematical Society.
 - Carl B. Allendoerfer, Cletus O. Oakley (1965). [Fundamentals of Freshman Mathematics](<https://lccn.loc.gov/64007934>). McGraw-Hill.
@@ -595,6 +596,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - James D. Murray (2014). [マレー数理生物学入門](<https://ndlsearch.ndl.go.jp/books/R100000002-I025130595>). 丸善出版.
 - Christopher W. Zobel, Nezih Altay, Mark P. Haselkorn (2015). [Advances in Managing Humanitarian Operations](<https://doi.org/10.1007/978-3-319-24418-1>). International series in management science/operations research/International series in operations research & management science.
 - Matthew M. Conroy, Jennifer L. Taggart (2015). [An Introduction to Mathematical Reasoning](<https://sites.math.washington.edu/~conroy/m300-general/ConroyTaggartIMR.pdf>). University of Washington.
+- Hugo Hadwiger, Hans Debrunner (2015). [Combinatorial Geometry in the Plane](<https://books.google.com/books?id=8M7GBAAAQBAJ>). Dover Publications.
 - Christian Hennig, Marina Meila, Fionn Murtagh, Roberto Rocci (2015). [Handbook of Cluster Analysis](<https://www.routledge.com/Handbook-of-Cluster-Analysis/Hennig-Meila-Murtagh-Rocci/p/book/9780367570408>). Chapman & Hall/CRC.
 - Stephen A. Mitchell (2015). [Injectives and Ext](<https://sites.math.washington.edu/~mitchell/Algh/ext.pdf>). University of Washington.
 - Richard S. Pierce (2015). [Introduction to the Theory of Abstract Algebras](<https://store.doverpublications.com/products/9780486789989>). Dover Publications.
