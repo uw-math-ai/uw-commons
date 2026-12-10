@@ -184,7 +184,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew F. Siegel (1994). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA24985691>). Irwin.
 - Mark S. Handcock, Samprit Chatterjee, Jeffrey S. Simonoff (1995). [A Casebook for a First Course in Statistics and Data Analysis](<https://pages.stern.nyu.edu/~jsimonof/Casebook/Welcome.html>).
 - Gerald B. Folland (1995). [A Course in Abstract Harmonic Analysis](<https://www.finna.fi/Record/oy.997906793906252?lng=en-gb>). CRC Press.
-- Douglas A. Lind, Brian H. Marcus (1995). [An Introduction to Symbolic Dynamics and Coding](<https://doi.org/10.1017/9781108899727>). Cambridge University Press eBooks.
+- Douglas Lind, Brian Marcus (1995). [An Introduction to Symbolic Dynamics and Coding](<https://doi.org/10.1017/cbo9780511626302>). Cambridge University Press.
 - Gerald B. Folland (1995). [Introduction to Partial Differential Equations, Second Edition](<https://doi.org/10.1515/9780691213033>). Princeton University Press.
 - N. P. Chau, J. D. Murray, editor (1995). **Modèles non linéaires: fractals et chaos en biologie**. INSERM Atelier 73.
 - Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://faculty.washington.edu/guttorp/mod.html>). Chapman & Hall.
@@ -527,6 +527,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ruth Etzioni, Micha Mandel, Roman Gulati (2020). [Statistics for Health Data Science: An Organic Approach](<https://doi.org/10.1007/978-3-030-59889-1>). Springer texts in statistics.
 - Pablo A. Parrilo, Rekha R. Thomas (2020). [Sum of Squares: Theory and Applications](<https://doi.org/10.1090/psapm/077>). Proceedings of symposia in applied mathematics.
 - Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani (2021). [An Introduction to Statistical Learning with Applications in R](<https://link.springer.com/book/10.1007/978-1-0716-1418-1>). Springer texts in statistics.
+- Douglas Lind, Brian Marcus (2021). [An Introduction to Symbolic Dynamics and Coding, Second Edition](<https://doi.org/10.1017/9781108899727>). Cambridge University Press.
 - Tim Leung (2021). [Employee Stock Options](<https://doi.org/10.1142/10437>). Modern Trends in Financial Engineering.
 - Tim Leung (2021). [Employee Stock Options, Exercise Timing, Hedging, and Valuation](<https://amath.washington.edu/research/publications/employee-stock-options-exercise-timing-hedging-and-valuation>). World Scientific.
 - Yunbao Ge (2021). [From Geocentric to Heliocentric: How Discoveries Are Made](<https://doi.org/10.1007/978-981-16-7779-3>). Springer eBooks.
@@ -589,6 +590,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Tiernan Kennedy, Thomas A. Mayer, Friedrich Christian Simmel, Chris Thachuk (2026). [Systematic incorporation of non-natural base pairs for increased toehold-mediated strand displacement kinetics in random DNA pools — NAR 2026 submission](<https://doi.org/10.5281/zenodo.20469406>). Zenodo (CERN European Organization for Nuclear Research).
 - Daniel Seung Kim (2026). [US vs. Global Site Enrollment and Participation-to-Prevalence Ratios in Practice-Informing Cardiovascular-Kidney-Metabolic Guideline Trials - DATA AND CODE](<https://doi.org/10.5281/zenodo.22756556>). Zenodo (CERN European Organization for Nuclear Research).
 - Steven L. Brunton, J. Nathan Kutz (2026). [数据驱动的科学和工程：机器学习、动力系统与控制详解（原书第2版）](<https://item.xhsd.com/items/110000104814497>). 机械工业出版社.
+- Douglas Lind, Brian Marcus (2026). [記号力学系：基礎と符号化への応用](<https://www.morikita.co.jp/books/mid/085612>). 森北出版.
 
 ## Undated
 
