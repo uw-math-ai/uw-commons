@@ -6,7 +6,7 @@
     "1920s.jsonl": 298,
     "1930s.jsonl": 181,
     "1940s.jsonl": 120,
-    "1950s.jsonl": 711,
+    "1950s.jsonl": 712,
     "1960s.jsonl": 1319,
     "1970s.jsonl": 1779,
     "1980s.jsonl": 2677,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 11,
     "venue_only": 1414,
-    "work_url": 47532
+    "work_url": 47533
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48957,
+  "records": 48958,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -1439,6 +1439,7 @@
     "government-library-confirms-original-title-translator-imprint-and-isbn": 1,
     "guest-editors-preface-identifies-the-journal-issue-associated-with-jonfest": 1,
     "handout-confirms-title-and-written-and-print-credits": 22,
+    "heading-identifies-goedickes-textbook": 1,
     "historian-cites-von-neumanns-letter-outlining-three-proposed-evening-lectures": 1,
     "historical-index-verifies-complete-pagination": 1,
     "historical-research-identifies-the-letter-title-and-citation": 1,
@@ -1934,6 +1935,7 @@
     "official-roster-documents-the-mathematics-appointment": 1,
     "official-roster-documents-uw-mathematics-appointment": 33,
     "official-roster-expands-initials-and-documents-mathematics-appointment": 1,
+    "official-roster-expands-initials-and-identifies-uw-appointment": 1,
     "official-roster-identifies-mcfarlans-uw-mathematics-appointment-at-the-time-of-the-research": 2,
     "official-roster-verifies-bells-uw-mathematics-appointment": 2,
     "official-roster-verifies-mathematics-appointment": 5,
@@ -2976,6 +2978,7 @@
     "printed-shared-uw-affiliation-and-byline": 1,
     "printed-short-communication-title-and-presenter": 3,
     "printed-signature-identifies-the-sole-reviewer": 1,
+    "printed-signature-verifies-reviewer-and-uw-affiliation": 1,
     "printed-solution-credits-altshiller-and-uw": 2,
     "printed-statement-paper-written-during-uw-visit": 1,
     "printed-student-roster-identifies-three-uw-participants": 1,
@@ -5521,6 +5524,7 @@
     "maa-monthly-original-meeting-report": 23,
     "maa-monthly-original-problem-and-solution": 2,
     "maa-monthly-original-problem-proposal": 5,
+    "maa-monthly-original-review": 1,
     "maa-monthly-reprint": 2,
     "maa-pacific-northwest-original-meeting-report": 3,
     "maa-pacific-northwest-section-history": 6,
@@ -6614,7 +6618,7 @@
     "uw-finlayson-education-bibliography": 2,
     "uw-fluid-mechanics": 2,
     "uw-funlab-paper": 1,
-    "uw-general-catalog": 487,
+    "uw-general-catalog": 488,
     "uw-general-catalog-degree-roster": 1,
     "uw-general-catalog-faculty-publications": 101,
     "uw-general-catalog-faculty-roster": 13,
@@ -7006,7 +7010,7 @@
     "book": 647,
     "book-appendix": 3,
     "book-chapter": 3852,
-    "book-review": 218,
+    "book-review": 219,
     "bulletin-article": 12,
     "commentary": 3,
     "conference-abstract": 3685,
