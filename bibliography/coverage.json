@@ -6,7 +6,7 @@
     "1920s.jsonl": 298,
     "1930s.jsonl": 181,
     "1940s.jsonl": 120,
-    "1950s.jsonl": 712,
+    "1950s.jsonl": 713,
     "1960s.jsonl": 1319,
     "1970s.jsonl": 1779,
     "1980s.jsonl": 2677,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 11,
     "venue_only": 1414,
-    "work_url": 47533
+    "work_url": 47534
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48958,
+  "records": 48959,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -769,6 +769,7 @@
     "compiled-lecture-notes-confirm-section-and-start-page": 14,
     "compiled-notes-title-and-date": 1,
     "completed-draft-and-named-authors": 1,
+    "conclusion-of-zuckermans-proof-appears-before-the-next-article": 1,
     "conference-abstract-and-affiliations": 15,
     "conference-abstract-number-byline-and-meeting-dates": 1,
     "conference-archive-identifies-later-chapter-version": 1,
@@ -3822,6 +3823,7 @@
     "publisher-volume-edition-and-parts": 1,
     "publisher-volume-issue-and-dated-article": 1,
     "publishers-article-list-confirms-the-finite-element-paper-and-its-explicit-link-to-the-1990-paper": 1,
+    "publishes-mollers-article-containing-the-separately-credited-remarks": 1,
     "publishing-record-confirms-june-2013-special-issue-pagination": 1,
     "puno-assigns-a-different-edition-statement-to-its-1970-naucalpan-holding": 1,
     "quarter-site-documents-course-projects-and-uw-appointment": 18,
@@ -4075,6 +4077,7 @@
     "separate-microsoft-tutorial-archive-confirms-both-authors-uw-affiliations": 1,
     "separate-sponsor-newsletter-verifies-fall-venue-date-and-title": 1,
     "separately-advertised-high-school-edition": 1,
+    "separately-credited-proof-prints-zuckermans-uw-byline": 1,
     "serial-holdings-identify-bound-volume-containing-the-article": 1,
     "serial-record-locates-the-bound-print-journal": 1,
     "series-announcement-and-uw-faculty-affiliation": 8,
@@ -5446,6 +5449,7 @@
     "jstor-journal-issue": 1,
     "jstor-maa-meeting-report": 1,
     "jstor-original-article": 29,
+    "jstor-original-host-article": 1,
     "jstor-original-issue-index": 5,
     "jstor-original-journal-contents": 1,
     "jstor-publisher-archive": 3,
@@ -5520,7 +5524,7 @@
     "maa-monthly-contemporary-review": 1,
     "maa-monthly-later-article": 1,
     "maa-monthly-original-1954-meeting-report": 1,
-    "maa-monthly-original-issue": 31,
+    "maa-monthly-original-issue": 32,
     "maa-monthly-original-meeting-report": 23,
     "maa-monthly-original-problem-and-solution": 2,
     "maa-monthly-original-problem-proposal": 5,
@@ -7034,7 +7038,7 @@
     "erratum": 191,
     "essay": 1,
     "expository-note": 64,
-    "journal-article": 1065,
+    "journal-article": 1066,
     "journal-commentary": 8,
     "journal-correction": 3,
     "journal-issue": 3,
