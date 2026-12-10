@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
     "1990s.jsonl": 4817,
-    "2000s.jsonl": 9542,
+    "2000s.jsonl": 9544,
     "2010s.jsonl": 14577,
     "2020s.jsonl": 12853,
     "undated.jsonl": 236
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1422,
-    "work_url": 47937
+    "work_url": 47939
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49371,
+  "records": 49373,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2256,6 +2256,7 @@
     "organizer-indexes-the-recording-as-part-of-the-conference": 5,
     "organizer-invitation": 1,
     "organizer-invited-abstract-and-affiliation": 1,
+    "organizer-list-identifies-uw-affiliation": 2,
     "organizer-lists-an-accepted-poster-and-its-paper": 1,
     "organizer-lists-given-date-speaker-title-and-joint-authors": 1,
     "organizer-lists-the-presidential-address-in-the-conference-program": 1,
@@ -2291,6 +2292,7 @@
     "organizer-program-verifies-uw-presenter": 7,
     "organizer-program-verifies-workshop-and-lecturer": 1,
     "organizer-provides-original-invited-poster-abstract": 1,
+    "organizer-provides-title-abstract-byline-and-date": 2,
     "organizer-published-abstract": 1,
     "organizer-published-paper-index": 2,
     "organizer-publisher-archive-verifies-proceedings-imprint-and-conference-dates": 2,
@@ -7182,8 +7184,10 @@
     "uw-cse-technical-report-title-page": 2,
     "uw-cse-technical-reports": 40,
     "uw-csss-abstract": 1,
+    "uw-csss-past-seminars": 2,
     "uw-csss-preprint-index": 173,
     "uw-csss-program": 1,
+    "uw-csss-seminar-abstract": 2,
     "uw-csss-working-papers": 151,
     "uw-deconinck-publications": 1,
     "uw-deformable-characters-project": 2,
@@ -7728,7 +7732,7 @@
     "research-announcement": 2,
     "research-notes": 2,
     "review": 809,
-    "seminar-abstract": 462,
+    "seminar-abstract": 464,
     "seminar-presentation": 90,
     "short-course": 2,
     "software": 1,
