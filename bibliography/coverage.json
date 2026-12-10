@@ -1,6 +1,6 @@
 {
   "files": {
-    "1900s.jsonl": 13,
+    "1900s.jsonl": 14,
     "1910s.jsonl": 88,
     "1920s.jsonl": 254,
     "1930s.jsonl": 143,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1279,
-    "work_url": 47185
+    "work_url": 47186
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48474,
+  "records": 48475,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -1472,6 +1472,7 @@
     "later-published-university-of-washington-affiliation": 2,
     "later-same-title-abstract-by-the-same-authors": 1,
     "later-solution-section-reprints-the-original-problem-under-number-3159": 1,
+    "later-solution-section-reprints-the-same-problem-and-uw-byline": 1,
     "later-solutions-section-reprints-bells-problem-and-original-citation": 1,
     "later-solutions-section-reprints-the-original-bell-problem": 2,
     "later-uw-appointment-after-utah-postdoctoral-position": 1,
@@ -2054,7 +2055,7 @@
     "original-numbered-last-page": 7,
     "original-numbered-page-verifies-the-ending-page": 3,
     "original-numbered-problem-credits-bell-in-seattle": 1,
-    "original-numbered-problem-credits-moritz-and-uw": 1,
+    "original-numbered-problem-credits-moritz-and-uw": 2,
     "original-numbered-problem-prints-bell-and-the-uw-affiliation": 2,
     "original-numbered-problem-prints-moritzs-name-and-uw-affiliation": 1,
     "original-numbered-problem-prints-proposer-and-uw-affiliation": 3,
@@ -4986,7 +4987,7 @@
     "mitp-print-preview": 1,
     "monthly-journal-section": 1,
     "monthly-mathematics-clubs": 16,
-    "monthly-original-issue": 46,
+    "monthly-original-issue": 47,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
     "msp": 4,
@@ -6361,7 +6362,7 @@
     "manual": 1,
     "manuscript": 5,
     "masters-thesis": 1047,
-    "mathematical-problem": 20,
+    "mathematical-problem": 21,
     "other": 117,
     "preprint": 2553,
     "problem-set": 53,
