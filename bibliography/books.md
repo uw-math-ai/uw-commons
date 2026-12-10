@@ -399,6 +399,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Bryan R. Kestenbaum (2009). [Epidemiology and Biostatistics](<https://doi.org/10.1007/978-0-387-88433-2>). Springer eBooks.
 - John Sylvester (2009). [Fixed Frequency Inverse Source Problems](<https://sites.math.washington.edu/~sylvest/papers/delaware-summer-notes.pdf>). Delaware Summer School on Inverse Scattering.
 - Asen L. Dontchev, Ralph Tyrrell Rockafellar (2009). [Implicit Functions and Solution Mappings: A View from Variational Analysis](<https://doi.org/10.1007/978-0-387-87821-8>). Springer monographs in mathematics.
+- Theo S. Eicher, John H. Mutti, Michelle H. Turnovsky (2009). [International Economics](<https://www.routledge.com/International-Economics/Eicher-Mutti-Turnovsky/p/book/9780415772860>). Routledge.
 - Warner, Garth (2009). [Lagrangian Mechanics](<https://hdl.handle.net/1773/4606>).
 - Pedro Domingos, Daniel Lowd (2009). [Markov Logic: An Interface Layer for Artificial Intelligence](<https://link.springer.com/book/10.1007/978-3-031-01549-6>). Synthesis Lectures on Artificial Intelligence and Machine Learning.
 - Warner, Garth (2009). [Positivity](<https://hdl.handle.net/1773/15549>).
