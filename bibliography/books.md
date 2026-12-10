@@ -231,6 +231,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer eBooks.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>). Springer.
 - Alejandro Adem, Jon Carlson, Stewart Priddy, Peter Webb, editors (1998). [Group Representations: Cohomology, Group Actions and Topology](<https://lccn.loc.gov/97039874>). American Mathematical Society.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (1998). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA35737680>). Irwin/McGraw-Hill.
 - James D. Murray (1998). [Mathematical Biology](<https://www.abebooks.co.uk/9787506237376/Mathematical-Biology-Second-Corrected-Edition-7506237377/plp>). 世界图书出版公司.
 - R. Tyrrell Rockafellar (1998). [Network Flows and Monotropic Optimization](<https://sites.math.washington.edu/~rtr/papers/rtr102-NetworkFlows.pdf>). Athena Scientific.
 - R. Tyrrell Rockafellar, Roger J.-B. Wets (1998). [Variational Analysis](<https://doi.org/10.1007/978-3-642-02431-3>). Springer.
@@ -270,6 +271,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mark Kot (2001). [Elements of Mathematical Ecology](<https://amath.washington.edu/research/publications/elements-mathematical-ecology>). Cambridge University Press.
 - R. R. Phelps (2001). [Lectures on Choquet’s Theorem. Second Edition](<https://doi.org/10.1007/b76887>). Springer Berlin Heidelberg.
 - Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (2001). [Linear Algebra: Modules for Interactive Learning Using Maple 6](<https://lccn.loc.gov/00061852>). Addison-Wesley.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2001). [Macroeconomics](<https://obnb.uk/p10034657-macroeconomics>). McGraw-Hill.
 - Philip K. Maini, Hans G. Othmer, editor (2001). [Mathematical Models for Biological Pattern Formation](<https://doi.org/10.1007/978-1-4613-0133-2>). Springer-Verlag New York.
 - Stephen A. Mitchell (2001). [Notes on Serre fibrations](<https://sites.math.washington.edu/~mitchell/Atopc/serre.pdf>). University of Washington.
 - David H. Collingwood, K. David Prince (2001). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2001.pdf>). University of Washington.
@@ -318,6 +320,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald van Belle, Lloyd D. Fisher, Patrick J. Heagerty, Thomas Lumley (2004). [Biostatistics: A Methodology for the Health Sciences](<https://onlinelibrary.wiley.com/doi/book/10.1002/0471602396>). John Wiley & Sons.
 - Christopher B. Croke, Michael S. Vogelius, Gunther Uhlmann, Irena Lasiecka, editors (2004). [Geometric Methods in Inverse Problems and PDE Control](<https://doi.org/10.1007/978-1-4684-9375-7>). Springer.
 - Ronald S. Irving (2004). [Integers, Polynomials, and Rings](<https://doi.org/10.1007/b97633>). Springer eBooks.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2004). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA66752179>). McGraw-Hill/Irwin.
 - Carlos Conca, Raul Manasevich, Gunther Uhlmann, Michael S. Vogelius, editors (2004). [Partial Differential Equations and Inverse Problems](<https://doi.org/10.1090/conm/362>). American Mathematical Society.
 - David H. Collingwood, K. David Prince (2004). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2004-5.pdf>). University of Washington.
 - Danyu Y. Lin, Patrick J. Heagerty, editors (2004). [Proceedings of the Second Seattle Symposium in Biostatistics: Analysis of Correlated Data](<https://doi.org/10.1007/978-1-4419-9076-1>). Springer.
@@ -385,6 +388,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Hong Qian, Daniel Beard (2008). [Chemical Biophysics: Quantitative Analysis of Cellular Systems](<https://amath.washington.edu/research/publications/chemical-biophysics-quantitative-analysis-cellular-systems>). Cambridge University Press.
 - Thomas Lumley (2008). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-wnar.pdf>). WNAR 2008.
 - William A. Stein (2008). [Elementary Number Theory: Primes, Congruences, and Secrets](<https://doi.org/10.1007/b13279>). Undergraduate Texts in Mathematics.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2008). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA84029960>). McGraw-Hill.
 - David Levin, Yuval Peres, Elizabeth L. Wilmer (2008). [Markov Chains and Mixing Times](<https://doi.org/10.1090/mbk/058>). American Mathematical Society eBooks.
 - Noriko Yui, Helena A. Verrill, Doran, Charles (2008). [Modular Forms and String Duality](<https://doi.org/10.1090/fic/054>). American Mathematical Society eBooks.
 - Thomas Lumley (2008). [Post-stratification and Calibration](<https://faculty.washington.edu/tlumley/old-survey/wnar-calibrate.pdf>). WNAR 2008.
@@ -437,6 +441,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John M. Lee (2011). [Introduction to Topological Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-7940-7>). Springer.
 - Ralph Greenberg (2011). [Iwasawa Theory, projective modules, and modular representations](<https://doi.org/10.1090/s0065-9266-2010-00608-2>). Memoirs of the American Mathematical Society.
 - Bakhadyr Khoussainov, Nodira Khoussainova (2011). [Lectures on Discrete Mathematics for Computer Science](<https://doi.org/10.1142/8084>). Algebra and discrete mathematics.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2011). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BB04396152>). McGraw-Hill/Irwin.
 - Stephen A. Mitchell (2011). [Notes on principal bundles and classifying spaces](<https://sites.math.washington.edu/~mitchell/Notes/prin.pdf>). University of Washington.
 - Andrew F. Siegel (2011). [Practical Business Statistics, Student Solutions Manual](<https://shop.elsevier.com/books/practical-business-statistics-student-solutions-manual-e-only/siegel/978-0-12-387717-8>). Academic Press.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
