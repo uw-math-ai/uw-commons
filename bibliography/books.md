@@ -264,6 +264,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen J. Turnovsky (1995). [Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262200981/methods-of-macroeconomic-dynamics/>). The MIT Press.
 - N. P. Chau, J. D. Murray, editor (1995). **Modèles non linéaires: fractals et chaos en biologie**. INSERM Atelier 73.
 - Bruce A. Finlayson (1995). [Numerical Methods for Chemical Engineers](<https://faculty.washington.edu/finlayso/ebook/>). University of Washington.
+- Richard F. Bass (1995). [Probabilistic Techniques in Analysis](<https://link.springer.com/book/9780387943879>). Springer-Verlag New York.
 - Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://faculty.washington.edu/guttorp/mod.html>). Chapman & Hall.
 - John Mordechai Gottman, editor (1995). [The Analysis of Change](<https://doi.org/10.4324/9780203763391>). Lawrence Erlbaum Associates.
 - Neal Koblitz, editor (1996). [Advances in Cryptology – CRYPTO ’96](<https://doi.org/10.1007/3-540-68697-5>). Springer.
@@ -291,7 +292,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Akira Ishimaru (1997). [Wave Propagation and Scattering in Random Media](<https://doi.org/10.1109/9780470547045>). IEEE Press and Oxford University Press.
 - Neal Koblitz (1998). [Algebraic Aspects of Cryptography](<https://doi.org/10.1007/978-3-662-03642-6>). Springer.
 - Randall LeVeque, D. Mihalas, E. Dorfi, E. Mueller (1998). [Computational Methods for Astrophysical Fluid Flow](<https://amath.washington.edu/research/publications/computational-methods-astrophysical-fluid-flow>). Springer-Verlag.
-- Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer eBooks.
+- Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer New York.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>). Springer.
 - Alejandro Adem, Jon Carlson, Stewart Priddy, Peter Webb, editors (1998). [Group Representations: Cohomology, Group Actions and Topology](<https://lccn.loc.gov/97039874>). American Mathematical Society.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (1998). [Macroeconomia](<https://opac.braidense.it/opac_braidense/opaclib?db=solr_braidense&do_cmd=search_show_cmd&fname=none&from=16&item%3A5%3ACollezione%3A%3A%40and%40=Collana+di+istruzione+scientifica&nentries=1&resultForward=opac%2Fbraidense%2Ffull.jsp&saveparams=false&searchForm=opac%2Fbraidense%2Ferror.jsp>). McGraw-Hill Libri Italia.
