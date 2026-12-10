@@ -384,6 +384,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland (2009). [A Guide to Advanced Real Analysis](<https://doi.org/10.5948/upo9780883859155>). Mathematical Association of America.
 - Thomas Lumley (2009). [An Introduction to R](<https://faculty.washington.edu/tlumley/old-survey/aapoR.pdf>). American Association for Public Opinion Research annual conference.
 - Caren Marzban, Sue Ellen Haupt, Antonello Pasini (2009). [Artificial Intelligence Methods in the Environmental Sciences](<https://link.springer.com/book/10.1007/978-1-4020-9119-3>).
+- Stephen J. Turnovsky (2009). [Capital Accumulation and Economic Growth in a Small Open Economy](<https://doi.org/10.1017/cbo9780511641978>). Cambridge University Press.
 - Thomas Lumley (2009). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-census.pdf>). U.S. Census Bureau.
 - Branko Grünbaum (2009). [Configurations of Points and Lines](<https://www.ams.org/books/gsm/103/>). American Mathematical Society.
 - Branko Grünbaum (2009). [Configurations of Points and Lines](<https://doi.org/10.1090/gsm/103>). Graduate studies in mathematics.
