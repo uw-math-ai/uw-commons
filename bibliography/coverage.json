@@ -5,7 +5,7 @@
     "1910s.jsonl": 106,
     "1920s.jsonl": 298,
     "1930s.jsonl": 176,
-    "1940s.jsonl": 117,
+    "1940s.jsonl": 119,
     "1950s.jsonl": 710,
     "1960s.jsonl": 1319,
     "1970s.jsonl": 1779,
@@ -18,13 +18,13 @@
   },
   "link_coverage": {
     "citation_only": 11,
-    "venue_only": 1410,
+    "venue_only": 1412,
     "work_url": 47527
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48948,
+  "records": 48950,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -603,6 +603,7 @@
     "british-national-bibliography-confirms-eleventh-edition-imprint-and-isbn": 1,
     "british-national-bibliography-confirms-isbn-byline-and-2001-publication": 1,
     "british-record-notes-the-earlier-us-imprint-year": 1,
+    "bruck-gives-the-edition-year-place-publisher-pagination-and-table-contents": 2,
     "byline-and-footnote-document-uw-research": 1,
     "byline-identifies-the-uw-modeling-group": 1,
     "byline-title-and-introduction": 1,
@@ -1471,6 +1472,7 @@
     "icase-period-bibliography-confirms-report-date-and-number": 1,
     "identically-titled-article-credits-the-ams-section-and-uw": 1,
     "identified-as-resolution-of-open-question-9-8-3": 1,
+    "identifies-author-and-documents-uw-mathematics-appointment": 2,
     "identifies-ballantine-and-documents-his-uw-mathematics-appointment": 3,
     "identifies-morrison-as-a-uw-mathematician": 1,
     "identifies-paper-as-publication-of-uw-dissertation": 1,
@@ -5495,6 +5497,7 @@
     "maa-mathfest-abstracts-archive": 1,
     "maa-mathfest-student-paper-abstracts": 1,
     "maa-meeting-report": 1,
+    "maa-monthly-contemporary-book-review": 2,
     "maa-monthly-contemporary-review": 1,
     "maa-monthly-original-1954-meeting-report": 1,
     "maa-monthly-original-issue": 22,
@@ -6069,7 +6072,7 @@
     "smithsonian-author-history": 1,
     "smithsonian-libraries": 1,
     "smithsonian-museum-holding": 1,
-    "smithsonian-national-museum-of-american-history": 3,
+    "smithsonian-national-museum-of-american-history": 5,
     "society-for-computational-economics-index": 1,
     "society-for-freshwater-science": 1,
     "society-for-neuro-oncology-proceedings": 1,
@@ -6982,7 +6985,7 @@
   "records_by_type": {
     "abstract": 1,
     "article": 25068,
-    "book": 645,
+    "book": 647,
     "book-appendix": 3,
     "book-chapter": 3852,
     "book-review": 218,

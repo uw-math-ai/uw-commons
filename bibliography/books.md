@@ -36,6 +36,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1940s
 
 - George Irving Gavett (1941). **Principios de metodología estadística**. Universidad Nacional Autónoma de México, Escuela Nacional de Economía.
+- John Perry Ballantine, compiler (1943). **Compact Tables**. J. P. Ballantine.
+- John Perry Ballantine, compiler (1943). **Compact Tables**. The Charles T. Powner Company.
 - Stuart Carter Dodd (1947). **Systematic Social Science: A Dimensional Sociology**. American University of Beirut, Social Science Series.
 
 ## 1950s
