@@ -76,6 +76,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups I](<https://doi.org/10.1007/978-3-642-50275-0>). Springer eBooks.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups II](<https://doi.org/10.1007/978-3-642-51640-5>). Springer eBooks.
 - G. Lumer (1972). [Quelques aspects de la théorie des algèbres uniformes et des espaces de Hardy](<https://ci.nii.ac.jp/ncid/BA2641122X>). Département de mathématiques, Université de Sherbrooke.
+- Bruce A. Finlayson (1972). [The Method of Weighted Residuals and Variational Principles: With Application in Fluid Mechanics, Heat and Mass Transfer](<https://doi.org/10.1016/s0076-5392(08)x6031-x>). Mathematics in Science and Engineering.
 - Ralph Tyrrell Rockafellar (1974). [Conjugate Duality and Optimization](<https://doi.org/10.1137/1.9781611970524>). Society for Industrial and Applied Mathematics eBooks.
 - Carl E. Pearson, editor (1974). [Handbook of Applied Mathematics: Selected Results and Methods](<https://lccn.loc.gov/74006298>). Van Nostrand Reinhold.
 - Branko Grünbaum (1974). [Lectures on Arrangements](<https://hdl.handle.net/1773/15699>). University of Washington.
@@ -506,7 +507,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Abel Rodriguez, Peter Müller (2013). [Nonparametric Bayesian Inference](<https://projecteuclid.org/eBooks/nsf-cbms-regional-conference-series-in-probability-and-statistics/Nonparametric-Bayesian-Inference/toc/10.1214/cbms/1362163742>).
 - Janós Kollár, Sándor J. Kovács (2013). [Singularities of the Minimal Model Program](<https://doi.org/10.1017/cbo9781139547895>). Cambridge University Press eBooks.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2013). [The Impact of Identity in K–8 Mathematics: Rethinking Equity-Based Practices](<https://discover.library.unt.edu/catalog/b7387997>). National Council of Teachers of Mathematics.
-- Bruce A. Finlayson (2013). [The Method of Weighted Residuals and Variational Principles](<https://doi.org/10.1137/1.9781611973242>). Society for Industrial and Applied Mathematics eBooks.
+- Bruce A. Finlayson (2013). [The Method of Weighted Residuals and Variational Principles](<https://doi.org/10.1137/1.9781611973242>). Classics in Applied Mathematics.
 - Theo S. Eicher, John H. Mutti, Michelle H. Turnovsky (2013). [国际经济学](<https://aijiaocai.com/textbook/details?textbook_id=490040>). 格致出版社、上海三联书店、上海人民出版社.
 - James D. Murray (2013). [生物数学: 第1卷 第3版](<https://www.sanmin.com.tw/product/index/003603295>). 世界图书出版公司.
 - James D. Murray (2013). [生物数学: 第2卷 第3版](<https://megbook.com.tw/mall/detail.jsp?proID=2029643>). 世界图书出版公司.
