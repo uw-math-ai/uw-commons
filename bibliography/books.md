@@ -277,7 +277,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - László Lovász, József Pelikán, Katalin Vesztergombi (2003). [Discrete Mathematics](<https://doi.org/10.1007/b97469>). Undergraduate texts in mathematics.
 - J. Hoffmann-Jørgensen, Jon A. Wellner, Michael B. Marcus (2003). [High Dimensional Probability III](<https://doi.org/10.1007/978-3-0348-8059-6>). Birkhäuser Basel eBooks.
 - Gunther Uhlmann, editor (2003). [Inside Out: Inverse Problems and Applications](<https://doi.org/10.1017/9781009701310>). Cambridge University Press.
-- John Michael Lee Jr. (2003). [Introduction to Smooth Manifolds](<https://doi.org/10.1007/978-0-387-21752-9>). Graduate texts in mathematics.
+- John M. Lee (2003). [Introduction to Smooth Manifolds](<https://doi.org/10.1007/978-0-387-21752-9>). Graduate texts in mathematics.
 - Giovanni Alessandrini, Gunther Uhlmann, editors (2003). [Inverse Problems: Theory and Applications](<https://doi.org/10.1090/conm/333>). American Mathematical Society.
 - R. R. Phelps (2003). [Lectures on Choquet’s Theorem. Second Edition, Electronic Issue](<https://search.library.upatras.gr/Record/978-3-540-48719-7/Details>). Springer Berlin Heidelberg.
 - James D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Springer New York.
