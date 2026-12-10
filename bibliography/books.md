@@ -47,6 +47,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 - Ivan Niven, Herbert S. Zuckerman (1960). [An Introduction to the Theory of Numbers. First Edition](<https://lccn.loc.gov/60010322>). John Wiley & Sons.
 - Edwin Hewitt (1960). **Theory of Functions of a Real Variable**. Holt, Rinehart and Winston.
+- R. A. Beaumont, R. S. Pierce (1961). [Torsion Free Groups of Rank Two](<https://doi.org/10.1090/memo/0038>). Memoirs of the American Mathematical Society.
 - Z. W. Birnbaum (1962). [Introduction to Probability and Mathematical Statistics](<https://iucat.iu.edu/iub/3892274>). Harper.
 - Edwin Hewitt, Kenneth A. Ross (1963). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-3-662-40409-6>). Springer.
 - Victor L. Klee, editor (1963). [Convexity](<https://doi.org/10.1090/pspum/007>). American Mathematical Society.
