@@ -2,7 +2,7 @@
   "files": {
     "1900s.jsonl": 13,
     "1910s.jsonl": 69,
-    "1920s.jsonl": 231,
+    "1920s.jsonl": 232,
     "1930s.jsonl": 137,
     "1940s.jsonl": 98,
     "1950s.jsonl": 498,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1259,
-    "work_url": 47151
+    "work_url": 47152
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48420,
+  "records": 48421,
   "records_by_evidence": {
     "1991-contemporary-review-cites-the-1990-volume": 1,
     "1998-book-imprint-and-event": 29,
@@ -162,6 +162,7 @@
     "article-footnote-identifies-june-1936-presentation": 1,
     "article-identifies-same-research-line": 1,
     "article-identifies-uw-lectures-and-mathematical-question": 2,
+    "article-prints-uw-affiliation-and-dates-the-boulder-presentation": 2,
     "article-scan-identifies-part-two-and-refers-to-part-one": 1,
     "arxiv-confirms-the-first-public-submission-date": 1,
     "arxiv-deposit-preserves-the-same-amended-numbered-report": 1,
@@ -2539,6 +2540,7 @@
     "printed-program-identifies-date-of-schedule": 41,
     "printed-program-identifies-session-and-original-role": 1,
     "printed-program-identifies-the-date": 154,
+    "printed-program-identifies-the-paper-and-uw-affiliation": 1,
     "printed-program-identifies-uw-presenter-and-session": 1,
     "printed-program-presenter-and-affiliation": 15,
     "printed-program-speaker-and-title": 1,
@@ -2588,6 +2590,7 @@
     "printed-statement-paper-written-during-uw-visit": 1,
     "printed-student-roster-identifies-three-uw-participants": 1,
     "printed-student-roster-identifies-uw-team-members": 8,
+    "printed-summary-describes-the-geometry-of-invariant-curves-and-announces-the-journal-article": 1,
     "printed-table-of-contents-confirms-the-start-page-and-proceedings-byline": 1,
     "printed-table-of-contents-from-author": 1,
     "printed-table-of-contents-locator": 1,
@@ -4882,6 +4885,7 @@
     "maa-mathfest": 35,
     "maa-mathfest-abstracts-archive": 1,
     "maa-mathfest-student-paper-abstracts": 1,
+    "maa-meeting-report": 1,
     "maa-pnw-proceedings": 31,
     "maa-pnw-program": 31,
     "maa-tri-section-abstracts": 1,
@@ -4942,7 +4946,7 @@
     "mitp": 1,
     "mitp-print-preview": 1,
     "monthly-mathematics-clubs": 3,
-    "monthly-original-issue": 4,
+    "monthly-original-issue": 6,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
     "msp": 4,
@@ -6285,7 +6289,7 @@
     "book-review": 217,
     "bulletin-article": 12,
     "commentary": 3,
-    "conference-abstract": 3501,
+    "conference-abstract": 3502,
     "conference-paper": 2710,
     "conference-poster": 16,
     "conference-presentation": 977,
