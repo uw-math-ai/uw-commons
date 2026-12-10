@@ -11,19 +11,19 @@
     "1980s.jsonl": 2620,
     "1990s.jsonl": 4558,
     "2000s.jsonl": 8889,
-    "2010s.jsonl": 14194,
-    "2020s.jsonl": 12602,
-    "undated.jsonl": 195
+    "2010s.jsonl": 14200,
+    "2020s.jsonl": 12649,
+    "undated.jsonl": 198
   },
   "link_coverage": {
     "citation_only": 8,
-    "venue_only": 988,
-    "work_url": 45935
+    "venue_only": 989,
+    "work_url": 45990
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46931,
+  "records": 46987,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -125,6 +125,7 @@
     "archived-uw-invited-lecture-title": 5,
     "archived-uw-mathematical-text": 11,
     "archived-uw-report-title-page": 1,
+    "archived-written-analysis-of-integer-sequence": 55,
     "article-byline-and-pagination": 1,
     "article-cites-beijing-edition-and-publication-year": 1,
     "article-identifies-same-research-line": 1,
@@ -2892,6 +2893,7 @@
     "uw-project-index-identifies-written-work": 11,
     "uw-project-report-identifies-graduate-research-origin": 1,
     "uw-project-report-lists-publication-under-student-research": 1,
+    "uw-project-table-indexes-written-commentary": 56,
     "uw-published-archive-of-quarterly-abstracts": 27,
     "uw-report-bibliography-confirms-the-chapter-year-and-pages": 1,
     "uw-report-citation": 1,
@@ -4485,6 +4487,8 @@
     "uw-wxml-curiosity-showcase": 14,
     "uw-wxml-exposition": 14,
     "uw-wxml-number-theory-noise": 11,
+    "uw-wxml-number-theory-noise-commentary": 55,
+    "uw-wxml-number-theory-noise-quarter-archive": 56,
     "uw-wxml-number-theory-noise-written-work": 11,
     "uw-wxml-visual-joy": 23,
     "uw-wxml-visual-joy-handout": 22,
@@ -4588,7 +4592,7 @@
     "doctoral-dissertation": 1994,
     "editorial": 245,
     "erratum": 189,
-    "expository-note": 8,
+    "expository-note": 64,
     "journal-article": 967,
     "journal-commentary": 8,
     "journal-correction": 3,
