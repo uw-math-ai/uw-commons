@@ -11,19 +11,19 @@
     "1980s.jsonl": 2620,
     "1990s.jsonl": 4558,
     "2000s.jsonl": 8881,
-    "2010s.jsonl": 14192,
+    "2010s.jsonl": 14193,
     "2020s.jsonl": 12583,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
-    "venue_only": 986,
+    "venue_only": 987,
     "work_url": 45845
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46839,
+  "records": 46840,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -710,6 +710,7 @@
     "department-archive-confirms-gala-byline-and-abstract": 2,
     "department-award-confirms-senior-thesis-and-advisor": 1,
     "department-award-confirms-thesis-and-advisor": 2,
+    "department-confirms-completed-honors-thesis-topic-and-advisor": 1,
     "department-confirms-exact-title-author-advisor-and-completed-degree": 1,
     "department-confirms-jones-and-student-paper-award": 1,
     "department-confirms-presentation-and-uw-undergraduate": 1,
@@ -730,6 +731,7 @@
     "department-graduate-publications": 64,
     "department-history-dates-the-uw-coauthors-appointment": 1,
     "department-identifies-homological-algebra-thesis-and-advisor": 1,
+    "department-identifies-the-student-and-graduation-year": 1,
     "department-identifies-uw-biostatistics-doctorate-and-dissertation": 1,
     "department-identifies-uw-biostatistics-faculty": 1,
     "department-identifies-uw-biostatistics-student-and-associated-research": 1,
@@ -4254,6 +4256,7 @@
     "uw-funlab-paper": 1,
     "uw-general-catalog": 256,
     "uw-general-catalog-faculty-publications": 4,
+    "uw-graduation-announcement": 1,
     "uw-heagerty-course-materials": 1,
     "uw-hossain-research-group": 1,
     "uw-hosted-author-copy": 1,
@@ -4312,7 +4315,7 @@
     "uw-mathematics-history": 37,
     "uw-mathematics-memorial": 5,
     "uw-mathematics-news": 2,
-    "uw-mathematics-newsletter": 60,
+    "uw-mathematics-newsletter": 61,
     "uw-mathematics-reu": 4,
     "uw-mathematics-rtg": 2,
     "uw-mathematics-seminar": 1,
@@ -4565,7 +4568,7 @@
     "software-paper": 19,
     "technical-report": 11,
     "thesis": 6,
-    "undergraduate-thesis": 22,
+    "undergraduate-thesis": 23,
     "working-paper": 4
   },
   "snapshot_date": "2026-12-10",
