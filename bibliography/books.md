@@ -278,6 +278,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew F. Siegel (2003). **Practical Business Statistics (Chinese translation of edition 5)**. McGraw-Hill/Irwin.
 - Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs that Really Count](<https://doi.org/10.5948/9781614442080>). American Mathematical Society eBooks.
 - Zelda B. Zabinsky (2003). [Stochastic Adaptive Search for Global Optimization](<https://doi.org/10.1007/978-1-4419-9182-9>). Nonconvex optimization and its applications.
+- W. O. Criminale, T. L. Jackson, R. D. Joslin (2003). [Theory and Computation of Hydrodynamic Stability](<https://doi.org/10.1017/cbo9780511550317>). Cambridge University Press.
 - Gerald van Belle, Lloyd D. Fisher, Patrick J. Heagerty, Thomas Lumley (2004). [Biostatistics: A Methodology for the Health Sciences](<https://onlinelibrary.wiley.com/doi/book/10.1002/0471602396>). John Wiley & Sons.
 - Christopher B. Croke, Michael S. Vogelius, Gunther Uhlmann, Irena Lasiecka, editors (2004). [Geometric Methods in Inverse Problems and PDE Control](<https://doi.org/10.1007/978-1-4684-9375-7>). Springer.
 - Ronald S. Irving (2004). [Integers, Polynomials, and Rings](<https://doi.org/10.1007/b97633>). Springer eBooks.
@@ -487,7 +488,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Abel Rodriguez, Bruno Mendes (2018). [Probability, Decisions and Games: A Gentle Introduction using R](<https://www.wiley.com/en-ie/Probability,+Decisions+and+Games:+A+Gentle+Introduction+using+R-p-9781119302643>).
 - Doug Martin, Ricardo A. Maronna, Victor J. Yohai, Matías Salibián-Barrera (2018). [Robust Statistics: Theory and Methods (with R)](<https://www.wiley.com/en-ae/Robust+Statistics%3A+Theory+and+Methods+(with+R)%2C+2nd+Edition-p-9781119214687>).
 - Peter M. Guttorp (2018). [Stochastic Modeling of Scientific Data](<https://doi.org/10.1201/9780203738252>). Chapman & Hall/CRC eBooks.
-- William O. Criminale Jr., Thomas Luther Jackson, R. D. Joslin (2018). [Theory and Computation in Hydrodynamic Stability](<https://doi.org/10.1017/9781108566834>). Cambridge University Press eBooks.
+- W. O. Criminale, T. L. Jackson, R. D. Joslin (2018). [Theory and Computation of Hydrodynamic Stability](<https://doi.org/10.1017/9781108566834>). Cambridge University Press.
 - Donald E. Marshall (2019). [Complex Analysis](<https://doi.org/10.1017/9781316471227>). Cambridge University Press eBooks.
 - John E. Schaufelberger, Giovanni Ciro Migliaccio (2019). [Construction Equipment Management](<https://doi.org/10.1201/9781351117463>). Routledge eBooks.
 - Len Holm, John E. Schaufelberger (2019). [Construction Superintendents: Essential Skills for the Next Generation](<https://doi.org/10.1201/9780429400575>). Routledge eBooks.
