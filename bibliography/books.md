@@ -333,17 +333,32 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Author unrecorded (2006). [Why Are They Called Elliptic Curves?](<https://wstein.org/simuw06/handouts/why_elliptic/index.html>). Summer Institute for Mathematics at the University of Washington.
 - James D. Murray (2006). [Wprowadzenie do biomatematyki](<https://biblioteka.student.akademiazamojska.edu.pl/pl/search_results/1035404309>). Wydawnictwo Naukowe PWN.
 - Thomas Lumley (2007). [Complex Survey Samples in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss.pdf>). Washington Statistical Society.
+- Beth Kelly (2007). [Criteria for Smoothness of X_w](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=12>). Lectures on Schubert Varieties.
+- Anton Dochtermann (2007). [Divided difference operators and the Chow cohomology of the flag variety](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=32>). Lectures on Schubert Varieties.
 - Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). SIAM.
+- Soojin Cho (2007). [Flag Variety](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=2>). Lectures on Schubert Varieties.
+- Brant Jones (2007). [Fulton’s Essential Set](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=6>). Lectures on Schubert Varieties.
+- Andrey Novoseltsev (2007). [Grassmannians](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=19>). Lectures on Schubert Varieties.
 - Leslie Hogben, Richard Brualdi, Anne Greenbaum, Roy Mathias, editor and associate editors (2007). [Handbook of Linear Algebra](<https://doi.org/10.1201/9781420010572>). Chapman and Hall/CRC.
 - Darrell R. Jackson, Michael D. Richardson (2007). [High-Frequency Seafloor Acoustics](<https://doi.org/10.1007/978-0-387-36945-7>). Springer.
+- Soojin Cho (2007). [Introduction](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=1>). Lectures on Schubert Varieties.
+- Sara Billey (2007). [Izzet Coskun’s Lecture](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=30>). Lectures on Schubert Varieties.
+- Sara Billey’s Spring 2007 Course (2007). [Lectures on Schubert Varieties](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf>). University of Washington.
 - R. M. Blumenthal, R. K. Getoor (2007). [Markov Processes and Potential Theory. Dover Reprint](<https://lccn.loc.gov/2007024512>). Dover Publications.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079/01>). American Mathematical Society.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
+- Author unrecorded (2007). [On “Flags, Schubert Polynomials, Degeneracy Loci, and Determinantal Formulas” by William Fulton](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=40>). Lectures on Schubert Varieties.
+- Ross Williams (2007). [Partial Flags, Intersecting and Chow cohomology](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=23>). Lectures on Schubert Varieties.
 - Edgar Lee Stout (2007). [Polynomial Convexity](<https://doi.org/10.1007/978-0-8176-4538-0>). Birkhäuser Boston eBooks.
 - David H. Collingwood, K. David Prince (2007). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2007-8.pdf>). University of Washington.
 - Neal Koblitz (2007). [Random Curves: Journeys of a Mathematician](<https://doi.org/10.1007/978-3-540-74078-0>). Springer.
+- Steve Klee (2007). [Schubert Polynomials](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=35>). Lectures on Schubert Varieties.
+- Soojin Cho (2007). [Schubert varieties and Bruhat order](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=4>). Lectures on Schubert Varieties.
+- Michael Goff (2007). [Smooth Schubert Varieties](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=9>). Lectures on Schubert Varieties.
+- Kurt Luoto (2007). [The “uber” theorem](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=16>). Lectures on Schubert Varieties.
 - Ka-Kit Tung (2007). [Topics in Mathematical Modeling](<https://amath.washington.edu/research/publications/topics-mathematical-modeling>). Princeton University Press.
 - John Sylvester (2007). [Transmission Eigenvalues and Non-Radiating Sources](<https://sites.math.washington.edu/~sylvest/papers/aip07.pdf>). Conference on Applied Inverse Problems.
+- Luke Gutzwiller (2007). [Vakil’s Geometric Littlewood-Richardson Rule](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=26>). Lectures on Schubert Varieties.
 - Barry Mazur, William A. Stein (2007). [What Is Riemann’s Hypothesis?](<https://wstein.org/edu/2007/simuw07/notes/rh.pdf>). Summer Institute for Mathematics at the University of Washington.
 - Richard B. Melrose, Gunther Uhlmann (2008). [An Introduction to Microlocal Analysis](<https://math.mit.edu/~rbm/books/imaast.pdf>). Massachusetts Institute of Technology, Department of Mathematics.
 - Brian C. Fabien (2008). [Analytical System Dynamics: Modeling and Simulation](<https://doi.org/10.1007/978-0-387-85605-6>). Springer eBooks.
