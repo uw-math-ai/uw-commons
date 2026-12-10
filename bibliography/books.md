@@ -787,6 +787,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (undated). [Functions of Several Variables](<https://sites.math.washington.edu/~warner/functions_of_several_variables.pdf>). University of Washington.
 - Steen Arne Andersson, Michael D. Perlman (undated). [Group Symmetry Covariance Models](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20GroupSymm.2.pdf>). University of Washington STAT 542.
 - Garth Warner (undated). [Homotopical Topos Theory](<https://sites.math.washington.edu/~warner/HTT_Warner.pdf>). University of Washington.
+- Michael D. Perlman (undated). [Introduction to Stochastic Processes. Class Notes for MATH/STAT 396](<https://sites.stat.washington.edu/people/mdperlma/MathStat%20396%20Notes.pdf>). University of Washington MATH/STAT 396.
 - Jon A. Wellner (undated). [Jon Wellner’s Lecture Notes](<https://sites.stat.washington.edu/peter/581/jaw/jaw.html>). University of Washington.
 - Garth Warner (undated). [Lagrangian Mechanics](<https://sites.math.washington.edu/~warner/LM_Warner.pdf>). University of Washington.
 - John Rainwater (undated). **Lindenstrauss spaces which are Asplund spaces**. Rainwater Seminar Notes, University of Washington.
