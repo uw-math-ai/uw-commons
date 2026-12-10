@@ -2,7 +2,7 @@
   "files": {
     "1900s.jsonl": 13,
     "1910s.jsonl": 72,
-    "1920s.jsonl": 252,
+    "1920s.jsonl": 254,
     "1930s.jsonl": 143,
     "1940s.jsonl": 98,
     "1950s.jsonl": 498,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1272,
-    "work_url": 47174
+    "work_url": 47176
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48456,
+  "records": 48458,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -1466,6 +1466,7 @@
     "later-proceedings-title-page-verifies-the-same-project-and-uw-byline": 1,
     "later-published-university-of-washington-affiliation": 2,
     "later-same-title-abstract-by-the-same-authors": 1,
+    "later-solution-section-reprints-the-original-problem-under-number-3159": 1,
     "later-solutions-section-reprints-bells-problem-and-original-citation": 1,
     "later-solutions-section-reprints-the-original-bell-problem": 2,
     "later-uw-appointment-after-utah-postdoctoral-position": 1,
@@ -2046,6 +2047,7 @@
     "original-numbered-first-page-confirms-title-and-byline": 7,
     "original-numbered-last-page": 7,
     "original-numbered-page-verifies-the-ending-page": 3,
+    "original-numbered-problem-credits-moritz-and-uw": 1,
     "original-numbered-problem-prints-bell-and-the-uw-affiliation": 2,
     "original-numbered-problem-prints-moritzs-name-and-uw-affiliation": 1,
     "original-numbered-problem-prints-proposer-and-uw-affiliation": 3,
@@ -3470,6 +3472,7 @@
     "repository-verifies-collection-year-and-report-number": 1,
     "repository-verifies-final-report-title-byline-and-uw-institute-credit": 1,
     "repository-verifies-published-author-doi-series-and-uw-institute-credit": 4,
+    "reprint-identifies-moritz-as-the-proposer-with-uw-affiliation": 1,
     "reprinted-authors-preface": 1,
     "research-collaboration": 1,
     "research-conducted-at-uw": 8,
@@ -3604,6 +3607,7 @@
     "society-verifies-meeting-dates-and-location": 3,
     "society-verifies-uw-affiliation-presentation-and-award": 1,
     "solution-byline-credits-moritz-and-gives-his-uw-affiliation": 1,
+    "solution-number-ii-credits-the-proposer": 1,
     "source-document-preserves-section-note-credits": 1,
     "source-documents-the-contributors-uw-affiliation": 11,
     "source-gives-complete-article-pagination": 17,
@@ -4972,7 +4976,7 @@
     "mitp-print-preview": 1,
     "monthly-journal-section": 1,
     "monthly-mathematics-clubs": 16,
-    "monthly-original-issue": 28,
+    "monthly-original-issue": 30,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
     "msp": 4,
@@ -6347,11 +6351,11 @@
     "manual": 1,
     "manuscript": 5,
     "masters-thesis": 1047,
-    "mathematical-problem": 12,
+    "mathematical-problem": 13,
     "other": 117,
     "preprint": 2553,
     "problem-set": 53,
-    "problem-solution": 9,
+    "problem-solution": 10,
     "proceedings-article": 14,
     "reference-entry": 194,
     "rejoinder": 2,
