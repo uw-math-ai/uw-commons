@@ -11,20 +11,20 @@
     "1980s.jsonl": 2587,
     "1990s.jsonl": 4441,
     "2000s.jsonl": 8560,
-    "2010s.jsonl": 13691,
+    "2010s.jsonl": 13769,
     "2020s.jsonl": 12505,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 861,
-    "work_url": 44879
+    "work_url": 44957
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 45748,
+  "records": 45826,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -1130,6 +1130,7 @@
     "organizer-abstract-and-affiliation": 93,
     "organizer-abstract-and-presenter-byline": 617,
     "organizer-abstract-confirms-title-and-byline": 2,
+    "organizer-abstract-confirms-title-speaker-and-date": 78,
     "organizer-abstract-confirms-title-uw-byline-and-presenter": 7,
     "organizer-abstract-confirms-uw-byline-and-title": 7,
     "organizer-abstract-identifies-presentation-and-research-topic": 92,
@@ -1173,7 +1174,7 @@
     "organizer-confirms-virtual-event-and-date-range": 1,
     "organizer-confirms-workshop-date-and-uw-organizer-affiliation": 3,
     "organizer-describes-the-san-diego-meeting-and-dates": 55,
-    "organizer-describes-the-university-biostatistics-research-seminar": 56,
+    "organizer-describes-the-university-biostatistics-research-seminar": 134,
     "organizer-distinguishes-main-conference-tutorials-and-workshops": 7,
     "organizer-event-page-confirms-technical-session-date-and-location": 50,
     "organizer-homepage-identifies-event-dates-and-official-recordings": 5,
@@ -3766,7 +3767,7 @@
     "uw-authors-journal-copy": 1,
     "uw-authors-proceedings-copy": 2,
     "uw-biostat-informal-seminar-archive": 85,
-    "uw-biostat-student-seminar": 56,
+    "uw-biostat-student-seminar": 134,
     "uw-biostatistics": 4,
     "uw-biostatistics-2013-self-study": 130,
     "uw-biostatistics-author-bibliography": 1,
@@ -4102,7 +4103,7 @@
     "research-announcement": 1,
     "research-notes": 1,
     "review": 808,
-    "seminar-abstract": 263,
+    "seminar-abstract": 341,
     "seminar-presentation": 73,
     "short-course": 2,
     "software": 1,
