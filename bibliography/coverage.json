@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
     "1990s.jsonl": 4817,
-    "2000s.jsonl": 9555,
+    "2000s.jsonl": 9556,
     "2010s.jsonl": 14577,
     "2020s.jsonl": 12853,
     "undated.jsonl": 236
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1425,
-    "work_url": 47947
+    "work_url": 47948
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49384,
+  "records": 49385,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2624,6 +2624,7 @@
     "original-paper-gives-the-uw-affiliation": 9,
     "original-paper-gives-the-uw-affiliation-of-both-authors": 1,
     "original-paper-gives-title-byline-and-citation": 1,
+    "original-paper-identifies-coauthors-and-affiliations": 1,
     "original-paper-or-authors-manuscript-confirms-byline-and-uw-connection": 7,
     "original-paper-pagination": 1,
     "original-paper-prints-a-shared-uw-affiliation": 2,
@@ -3073,6 +3074,7 @@
     "printed-contents-give-the-three-numbered-chapters-and-opening-folios": 4,
     "printed-contents-identify-back-matter-section": 2,
     "printed-contents-identify-book-chapter-title-and-author-order": 1,
+    "printed-contents-identify-byline-and-opening-page": 1,
     "printed-contents-identify-chapter-and-author-order": 2,
     "printed-contents-identify-chapter-and-authors": 2,
     "printed-contents-identify-chapter-number-and-opening-page": 25,
@@ -4010,6 +4012,7 @@
     "publisher-identifies-published-version-of-attached-manuscript": 1,
     "publisher-identifies-reissued-edition-author-series-and-chapter-pagination": 1,
     "publisher-identifies-release-date-title-isbn-and-translator": 1,
+    "publisher-identifies-report-series-chair-and-container-isbn": 1,
     "publisher-identifies-reviewed-book": 1,
     "publisher-identifies-revised-edition-release-title-and-translator": 1,
     "publisher-identifies-second-international-edition-and-2026-printing": 1,
@@ -5045,6 +5048,9 @@
   },
   "records_by_source": {
     "aaai-author-copy": 1,
+    "aaai-press-catalog": 1,
+    "aaai-workshop-contents": 1,
+    "aaai-workshop-paper": 1,
     "aapor-bibliography": 1,
     "academic-press": 1,
     "academic-press-book-contents": 1,
@@ -7682,7 +7688,7 @@
     "bulletin-article": 12,
     "commentary": 3,
     "conference-abstract": 3874,
-    "conference-paper": 2728,
+    "conference-paper": 2729,
     "conference-poster": 17,
     "conference-presentation": 1016,
     "conference-report": 8,
