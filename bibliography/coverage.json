@@ -2,7 +2,7 @@
   "files": {
     "1900s.jsonl": 13,
     "1910s.jsonl": 72,
-    "1920s.jsonl": 238,
+    "1920s.jsonl": 245,
     "1930s.jsonl": 143,
     "1940s.jsonl": 98,
     "1950s.jsonl": 498,
@@ -17,13 +17,13 @@
   },
   "link_coverage": {
     "citation_only": 10,
-    "venue_only": 1265,
+    "venue_only": 1272,
     "work_url": 47167
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48442,
+  "records": 48449,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -821,6 +821,7 @@
     "contemporary-uw-author-address": 1,
     "contemporary-uw-biostatistics-faculty-directory": 2,
     "contemporary-uw-biostatistics-faculty-roster": 1,
+    "contemporary-uw-club-report-identifies-talk-speaker-and-date": 7,
     "contemporary-uw-faculty-directory": 136,
     "contemporary-uw-instructors-announcement-dates-the-course-named-in-the-report": 1,
     "contemporary-uw-program-confirms-speaker-and-work": 1,
@@ -1669,6 +1670,7 @@
     "official-saturday-schedule-gives-title-presenter-and-uw-affiliation": 1,
     "official-schedule-identifies-the-item-and-research-team": 2,
     "official-university-record-verifies-full-name-and-uw-student-affiliation": 3,
+    "official-university-roster-corroborates-student-identity": 4,
     "official-uw-seminar-date-and-speaker": 1,
     "official-volume-verifies-the-exact-chapter-title-and-byline": 1,
     "official-workshop-program": 1,
@@ -4961,7 +4963,7 @@
     "mit-primes-slides": 1,
     "mitp": 1,
     "mitp-print-preview": 1,
-    "monthly-mathematics-clubs": 9,
+    "monthly-mathematics-clubs": 16,
     "monthly-original-issue": 21,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
@@ -5916,7 +5918,7 @@
     "uw-finlayson-education-bibliography": 2,
     "uw-fluid-mechanics": 2,
     "uw-funlab-paper": 1,
-    "uw-general-catalog": 362,
+    "uw-general-catalog": 366,
     "uw-general-catalog-degree-roster": 1,
     "uw-general-catalog-faculty-publications": 99,
     "uw-graduation-announcement": 1,
@@ -6308,7 +6310,7 @@
     "conference-abstract": 3502,
     "conference-paper": 2710,
     "conference-poster": 16,
-    "conference-presentation": 983,
+    "conference-presentation": 990,
     "course": 14,
     "course-handout": 44,
     "course-outline": 5,
