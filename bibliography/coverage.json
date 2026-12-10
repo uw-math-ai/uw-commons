@@ -13,17 +13,17 @@
     "2000s.jsonl": 8889,
     "2010s.jsonl": 14194,
     "2020s.jsonl": 12600,
-    "undated.jsonl": 161
+    "undated.jsonl": 184
   },
   "link_coverage": {
     "citation_only": 8,
-    "venue_only": 987,
-    "work_url": 45900
+    "venue_only": 988,
+    "work_url": 45922
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46895,
+  "records": 46918,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -952,6 +952,7 @@
     "government-accession-identifies-authors-dates-and-observation-period": 1,
     "government-library-confirms-original-title-translator-imprint-and-isbn": 1,
     "guest-editors-preface-identifies-the-journal-issue-associated-with-jonfest": 1,
+    "handout-confirms-title-and-written-and-print-credits": 22,
     "holding-confirms-1997-publication-year": 1,
     "holding-confirms-volume-title-and-publication-details": 2,
     "host-distributed-problem-sets": 3,
@@ -2840,6 +2841,7 @@
     "uw-faculty-profile-lists-the-journal-article": 1,
     "uw-faculty-profile-lists-work": 1,
     "uw-fellowship-report-identifies-the-paper-as-graduate-research": 1,
+    "uw-gallery-lists-work-and-course-context": 23,
     "uw-holding-confirms-the-coauthor-name-variant": 1,
     "uw-hosted-and-supported-conference": 22,
     "uw-hosted-author-bibliography-verifies-journal-and-article-number": 1,
@@ -4476,6 +4478,8 @@
     "uw-wxml": 5,
     "uw-wxml-curiosity-showcase": 14,
     "uw-wxml-exposition": 14,
+    "uw-wxml-visual-joy": 23,
+    "uw-wxml-visual-joy-handout": 22,
     "uwb-commencement": 1,
     "uwb-crow": 26,
     "uwb-news": 3,
@@ -4564,7 +4568,7 @@
     "conference-poster": 13,
     "conference-presentation": 924,
     "course": 11,
-    "course-handout": 19,
+    "course-handout": 42,
     "course-outline": 5,
     "course-project": 29,
     "data-paper": 4,
