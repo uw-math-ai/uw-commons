@@ -39,7 +39,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1950s
 
 - Author unrecorded (1952). [Eight Studies in Mathematics](<https://books.google.com/books?id=jNtiTq8UV2wC>). University of Washington Press.
+- Carl B. Allendoerfer, Cletus O. Oakley (1953). [Principles of Mathematics](<https://castroesilva.com/store/sku/1810JC031/principles-of-mathematics>). McGraw-Hill.
 - Ross A. Beaumont, Richard W. Ball (1954). [Introduction to Modern Algebra and Matrix Theory](<https://archive.org/details/introductiontomo0000beau>). Rinehart.
+- Carl B. Allendoerfer, Cletus O. Oakley (1955). [Principles of Mathematics](<https://lccn.loc.gov/54012244>). McGraw-Hill.
 - Allen Louis Edwards (1957). [Techniques of attitude scale construction.](<https://doi.org/10.1037/14423-000>). Appleton-Century-Crofts eBooks.
 - Mahlon M. Day (1958). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-25249-9>). Springer-Verlag.
 - Robert Edouard Moritz, compiler (1958). [On Mathematics and Mathematicians](<https://ci.nii.ac.jp/ncid/BA25435197.amp?l=en>). Dover Publications.
@@ -57,6 +59,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Victor L. Klee, editor (1963). [Convexity](<https://doi.org/10.1090/pspum/007>). American Mathematical Society.
 - R. R. Phelps (1963). **Lectures on Choquet’s Theorem**. University of Washington.
 - John L. Kelley, I. Namioka, William F. Donoghue, Kenneth R. Lucas, B. J. Pettis, Ebbe Thue Poulsen, G. Baley Price, Wendy J. Robertson, W. R. Scott, Kennan T. Smith (1963). [Linear Topological Spaces](<https://doi.org/10.1007/978-3-662-41914-4>). Graduate texts in mathematics.
+- Carl B. Allendoerfer, Cletus O. Oakley (1963). [Principles of Mathematics](<https://lccn.loc.gov/63012123>). McGraw-Hill.
 - Ross A. Beaumont, Richard S. Pierce (1963). [The Algebraic Foundations of Mathematics](<https://archive.org/details/algebraicfoundat0000beau>). Addison-Wesley Publishing Company.
 - Stuart Carter Dodd (1963). [The Probable Acts of Man](<https://search.worldcat.org/title/2680291>). Department of Sociology and Anthropology, State University of Iowa.
 - Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
@@ -73,8 +76,10 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Richard S. Pierce (1968). [Introduction to the Theory of Abstract Algebras](<https://openlibrary.org/books/OL5608969M>). Holt, Rinehart and Winston.
 - R. M. Blumenthal, R. K. Getoor (1968). [Markov Processes and Potential Theory](<https://lccn.loc.gov/68018659>). Academic Press.
 - R. R. Phelps (1968). [Лекции о теоремах Шоке](<https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&I21DBN=IBIS_PRINT&P21DBN=IBIS&S21CNR=10&S21FMT=FULLW_print&S21P01=0&S21P02=0&S21P03=T%3D&S21STR=%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+%D0%BE+%D1%82%D0%B5%D0%BE%D1%80%D0%B5%D0%BC%D0%B0%D1%85+%D0%A8%D0%BE%D0%BA%D0%B5>). Мир (Mir), Moscow.
+- Carl B. Allendoerfer, Cletus O. Oakley (1969). **Instructor’s Manual to Accompany Principles of Mathematics, Third Edition**. Tom McAnally Collection, University of Central Arkansas Archives.
 - Ivan Niven, Herbert S. Zuckerman (1969). [Introducción a la teoría de los números](<https://biblioteca.unap.edu.pe/opac_css/index.php?lvl=notice_display&id=32893>). Limusa-Wiley.
 - R. M. Blumenthal, R. K. Getoor (1969). [Markov Processes and Potential Theory. 1969 Printing](<https://opac.ru.ac.bd/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=6863>). Academic Press.
+- Carl B. Allendoerfer, Cletus O. Oakley (1969). [Principles of Mathematics](<https://lccn.loc.gov/69012258>). McGraw-Hill.
 - Edwin Hewitt, Karl R. Stromberg (1969). [Real and Abstract Analysis. Second Printing, Corrected](<https://doi.org/10.1007/978-3-662-29794-0>). Springer.
 
 ## 1970s
