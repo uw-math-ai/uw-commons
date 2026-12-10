@@ -1,7 +1,7 @@
 {
   "files": {
     "1890s.jsonl": 2,
-    "1900s.jsonl": 21,
+    "1900s.jsonl": 22,
     "1910s.jsonl": 106,
     "1920s.jsonl": 254,
     "1930s.jsonl": 143,
@@ -18,13 +18,13 @@
   },
   "link_coverage": {
     "citation_only": 10,
-    "venue_only": 1284,
+    "venue_only": 1285,
     "work_url": 47209
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48503,
+  "records": 48504,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -176,6 +176,7 @@
     "asa-online-abstract-verifies-paper-byline-method-and-session": 1,
     "asa-online-program-verifies-latent-network-session-and-presenter": 1,
     "asa-session-confirms-title-date-and-byline": 2,
+    "assembly-record-identifies-location-and-audience": 1,
     "associated-preprint-author-affiliations": 2,
     "associated-west-coast-optimization-meeting-identifies-speakers-uw-affiliation": 1,
     "at-least-one-printed-uw-author-affiliation": 19,
@@ -1655,6 +1656,7 @@
     "official-abstract-byline-and-uw-affiliation": 39,
     "official-abstract-verifies-the-paper-title-presenter-and-available-author-list": 5,
     "official-article-record-verifies-uw-author-and-pages-198-to-201": 1,
+    "official-assembly-record-lists-delivered-address-with-date-title-and-speaker": 1,
     "official-catalog-documents-uw-connection": 4,
     "official-conference-record-confirms-poster-title-and-byline": 1,
     "official-cover-cites-the-2001-working-paper-number-doi-and-byline": 1,
@@ -1663,6 +1665,7 @@
     "official-degree-roster-names-author-and-uw-thesis": 1,
     "official-department-page-confirms-masters-thesis-advisor-date-and-abstract": 1,
     "official-faculty-list-gives-initial-uw-appointment-year": 3,
+    "official-faculty-roster-verifies-mathematics-and-astronomy-appointment": 1,
     "official-host-provides-partial-copy": 1,
     "official-institute-meeting-report": 30,
     "official-institute-program-title-and-uw-affiliation": 3,
@@ -6006,7 +6009,7 @@
     "uw-finlayson-education-bibliography": 2,
     "uw-fluid-mechanics": 2,
     "uw-funlab-paper": 1,
-    "uw-general-catalog": 402,
+    "uw-general-catalog": 403,
     "uw-general-catalog-degree-roster": 1,
     "uw-general-catalog-faculty-publications": 99,
     "uw-graduation-announcement": 1,
@@ -6398,7 +6401,7 @@
     "conference-abstract": 3517,
     "conference-paper": 2710,
     "conference-poster": 16,
-    "conference-presentation": 991,
+    "conference-presentation": 992,
     "course": 14,
     "course-handout": 44,
     "course-outline": 5,
