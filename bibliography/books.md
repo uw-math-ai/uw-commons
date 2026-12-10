@@ -6,7 +6,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 - Robert E. Moritz (1911). [College mathematics notebook : for classes in advanced algebra, trigonometry, analytical geometry, and calculus](<https://ci.nii.ac.jp/ncid/BA57187550>). Ginn eBooks.
 - Robert E. Moritz (1911). [Elements of plane trigonometry (with five-place tables) : a text-book for high schools, technical schools and colleges](<https://ci.nii.ac.jp/ncid/BA43821931>). Wiley eBooks.
-- Robert E. Moritz (1912). **Elements of Plane Trigonometry: High School Edition**. John Wiley & Sons.
+- Robert E. Moritz (1912). [Elements of Plane Trigonometry: High School Edition](<https://ci.nii.ac.jp/ncid/BB03164344>). John Wiley & Sons.
 - Robert E. Moritz (1913). [A Text-Book on Spherical Trigonometry](<https://ci.nii.ac.jp/ncid/BA55609253>). John Wiley & Sons and Chapman & Hall.
 - Robert E. Moritz (1913). [Plane and Spherical Trigonometry (with Five-Place Tables): A Text-Book for Technical Schools and Colleges](<https://archive.org/details/planesphericaltr00mori>). John Wiley & Sons and Chapman & Hall.
 - Robert E. Moritz (1913). [Plane and spherical trigonometry : a text-book for technical schools and colleges](<https://ci.nii.ac.jp/ncid/BA2180842X>). Wiley eBooks.
@@ -18,7 +18,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1920s
 
 - Roy Martin Winger (1923). [An Introduction to Projective Geometry](<https://books.google.com/books?id=gM9AAAAAIAAJ>). D. C. Heath & Company.
-- Robert Édouard Moritz (1923). [Cyclic-harmonic curves; a study in polar coordinates,](<http://hdl.handle.net/2027/uc1.31210002816690>). University of Michigan Library Repository.
+- Robert E. Moritz (1923). [Cyclic-Harmonic Curves: A Study in Polar Coordinates](<https://ci.nii.ac.jp/ncid/BB25605476>). University of Washington Publications in Mathematics.
 - George Irving Gavett (1925). [A First Course in Statistical Method](<https://catalog.hathitrust.org/Record/006598271>). McGraw-Hill Book Company.
 - Eric Temple Bell, Roy Martin Winger, Allen Fuller Carpenter, Lewis Irving Neikirk, Robert Édouard Moritz (1926). [Five studies in mathematics,](<http://hdl.handle.net/2027/uc1.31210006207953>). University of Michigan Library Repository.
 
@@ -35,6 +35,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 - Author unrecorded (1952). [Eight Studies in Mathematics](<https://books.google.com/books?id=jNtiTq8UV2wC>). University of Washington Press.
 - Allen Louis Edwards (1957). [Techniques of attitude scale construction.](<https://doi.org/10.1037/14423-000>). Appleton-Century-Crofts eBooks.
+- Robert Edouard Moritz, compiler (1958). [On Mathematics and Mathematicians](<https://ci.nii.ac.jp/ncid/BA25435197.amp?l=en>). Dover Publications.
 
 ## 1960s
 
