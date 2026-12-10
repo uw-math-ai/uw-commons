@@ -10,7 +10,7 @@
     "1970s.jsonl": 1698,
     "1980s.jsonl": 2613,
     "1990s.jsonl": 4547,
-    "2000s.jsonl": 8866,
+    "2000s.jsonl": 8873,
     "2010s.jsonl": 14007,
     "2020s.jsonl": 12583,
     "undated.jsonl": 132
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 971,
-    "work_url": 45627
+    "work_url": 45634
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46606,
+  "records": 46613,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -2132,6 +2132,7 @@
     "publisher-citation-identifies-the-work": 177,
     "publisher-citation-identifies-uw-author-affiliations": 1,
     "publisher-citation-identifies-uw-coauthor-and-issue-year": 1,
+    "publisher-citation-verifies-the-title-and-page-range": 13,
     "publisher-confirms-addendum-pages-byline-affiliation-and-edition": 1,
     "publisher-confirms-atmospheric-sciences-affiliation-and-pagination": 1,
     "publisher-confirms-author-affiliations-and-bibliographic-citation": 1,
@@ -2169,6 +2170,7 @@
     "publisher-contents-confirm-the-chapter-titles": 2,
     "publisher-contents-confirm-volume-editor-and-chapter-pagination": 1,
     "publisher-contents-identify-the-book-and-numbered-chapters": 19,
+    "publisher-contents-identify-the-book-chapters-and-appendices": 14,
     "publisher-contents-supply-chapter-and-page-range": 12,
     "publisher-contents-verifies-chapter-sequence-and-edition": 17,
     "publisher-contents-verifies-chapter-title-doi-and-pagination": 91,
@@ -2633,6 +2635,7 @@
     "university-confirms-undergraduate-geometric-mean-project-and-collaborator": 1,
     "university-dissertation-with-matching-method": 2,
     "university-holding-confirms-imprint-and-edition": 5,
+    "university-holding-identifies-original-imprint-and-printed-author-credits": 1,
     "university-holding-identifies-original-imprint-year-and-isbn": 1,
     "university-holding-identifies-the-first-edition-and-isbns": 1,
     "university-identifies-companion-publication-and-uw-author": 1,
@@ -2721,6 +2724,7 @@
     "uw-faculty-appointment": 18,
     "uw-faculty-appointment-includes-publication-year": 3,
     "uw-faculty-appointment-recorded-in-publication-year": 1,
+    "uw-faculty-bibliography-identifies-the-author-and-textbook": 14,
     "uw-faculty-catalog-documents-brownells-1950-mathematics-appointment-and-specialty": 1,
     "uw-faculty-coauthorship": 1,
     "uw-faculty-course-record-corroborates-riley-full-name": 2,
@@ -3175,6 +3179,8 @@
     "elsevier": 11,
     "elsevier-book-catalog": 2,
     "elsevier-book-chapter": 1,
+    "elsevier-book-contents": 14,
+    "elsevier-chapter-citation": 13,
     "elsevier-chapter-deposit": 26,
     "elsevier-crossref": 1,
     "elsevier-crossref-deposit": 6,
@@ -4144,7 +4150,7 @@
     "uw-lee-curriculum-vitae": 108,
     "uw-leveque-research-group": 1,
     "uw-libraries": 3,
-    "uw-libraries-catalog": 2535,
+    "uw-libraries-catalog": 2536,
     "uw-library-thesis": 1,
     "uw-linear-algebra-modules-project": 2,
     "uw-linguistics": 47,
@@ -4212,6 +4218,7 @@
     "uw-rmt-nla-program": 3,
     "uw-rmt-nla-recording": 5,
     "uw-rmt-nla-schedule": 5,
+    "uw-safs-author-cv": 14,
     "uw-safs-author-profile": 31,
     "uw-safs-newsletter": 11,
     "uw-safs-quantitative-seminar": 34,
@@ -4366,8 +4373,9 @@
   "records_by_type": {
     "abstract": 1,
     "article": 24934,
-    "book": 537,
-    "book-chapter": 3291,
+    "book": 538,
+    "book-appendix": 3,
+    "book-chapter": 3294,
     "book-review": 216,
     "bulletin-article": 3,
     "commentary": 3,
