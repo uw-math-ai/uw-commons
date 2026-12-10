@@ -29,6 +29,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 ## 1930s
 
+- John Perry Ballantine (1931). [The Macmillan Table Slide Rule](<https://lccn.loc.gov/31011017>). The Macmillan Company.
 - George Irving Gavett (1937). [A First Course in Statistical Method](<https://catalog.hathitrust.org/Record/001306252>). McGraw-Hill Book Company.
 
 ## 1940s

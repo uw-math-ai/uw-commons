@@ -4,7 +4,7 @@
     "1900s.jsonl": 22,
     "1910s.jsonl": 106,
     "1920s.jsonl": 298,
-    "1930s.jsonl": 166,
+    "1930s.jsonl": 167,
     "1940s.jsonl": 115,
     "1950s.jsonl": 697,
     "1960s.jsonl": 1317,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 11,
     "venue_only": 1410,
-    "work_url": 47500
+    "work_url": 47501
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48921,
+  "records": 48922,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -635,6 +635,7 @@
     "catalog-identifies-the-proceedings-edition": 1,
     "catalog-of-a-physical-copy-identifies-the-imprint-two-adaptors-and-contents": 1,
     "catalog-of-preliminary-purdue-lecture-notes-identified-in-preface": 1,
+    "catalog-records-the-four-page-printed-instructions-tables-and-four-slides": 1,
     "catalog-verifies-both-volumes-and-washington-mathematics-imprint": 1,
     "catalog-verifies-publisher-and-year-of-first-symposium-proceedings": 1,
     "catalog-with-estimated-publication-year": 1,
@@ -888,6 +889,7 @@
     "contemporary-reference-with-uw-venue": 1,
     "contemporary-remark-cites-volume-8-as-1957": 1,
     "contemporary-report-credits-lecture-and-lecturer-affiliation": 26,
+    "contemporary-review-confirms-author-imprint-and-physical-contents": 1,
     "contemporary-review-confirms-textbook-title-byline-uw-affiliation-and-length": 1,
     "contemporary-review-identifies-authors-chapter-title-and-pages": 1,
     "contemporary-review-identifies-reprint-with-added-spanish-abstract": 1,
@@ -1806,6 +1808,7 @@
     "misattributed-indexed-citation-fields": 6,
     "montague-and-vaught-cite-the-article-as-published-in-1957": 1,
     "moores-rejoinder-cites-moritzs-april-article-by-title-and-date": 1,
+    "museum-catalog-describes-the-printed-tables-and-instructions-and-credits-the-uw-author": 1,
     "named-author-affiliation-in-contemporaneous-abstract": 1,
     "named-author-affiliation-in-later-program": 1,
     "named-author-faculty-appointment": 1,
@@ -5444,7 +5447,7 @@
     "library-of-congress-catalog": 4,
     "library-of-congress-finding-aid": 1,
     "library-of-congress-marc": 28,
-    "library-of-congress-mods": 34,
+    "library-of-congress-mods": 35,
     "library-of-congress-publisher-contents": 17,
     "library-of-congress-publisher-description": 3,
     "libreria-rosela-copy-catalog": 13,
@@ -5595,7 +5598,7 @@
     "national-repository-library": 1,
     "national-technical-reports-library": 1,
     "national-union-catalog": 5,
-    "nature-contemporary-review": 1,
+    "nature-contemporary-review": 2,
     "nature-published-article": 1,
     "naval-research-reviews": 1,
     "nber": 2,
@@ -6034,6 +6037,7 @@
     "smf": 1,
     "smith-uw-talks": 1,
     "smithsonian-libraries": 1,
+    "smithsonian-museum-holding": 1,
     "society-for-computational-economics-index": 1,
     "society-for-freshwater-science": 1,
     "society-for-neuro-oncology-proceedings": 1,
@@ -6944,7 +6948,7 @@
   "records_by_type": {
     "abstract": 1,
     "article": 25068,
-    "book": 643,
+    "book": 644,
     "book-appendix": 3,
     "book-chapter": 3852,
     "book-review": 217,
