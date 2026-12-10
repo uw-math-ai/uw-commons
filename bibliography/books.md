@@ -116,6 +116,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Bruce A. Finlayson (1972). [The Method of Weighted Residuals and Variational Principles: With Application in Fluid Mechanics, Heat and Mass Transfer](<https://doi.org/10.1016/s0076-5392(08)x6031-x>). Mathematics in Science and Engineering.
 - Carl B. Allendoerfer, Cletus O. Oakley (1973). [Fundamentos de matemáticas universitarias](<https://biblioteca.unap.edu.pe/opac_css/index.php?lvl=notice_display&id=119404>). McGraw-Hill Interamericana.
 - Mahlon M. Day (1973). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-09000-8>). Springer-Verlag.
+- Carl B. Allendoerfer (1974). [Calculus of Several Variables and Differentiable Manifolds](<https://lccn.loc.gov/73014790>). Macmillan.
 - Ralph Tyrrell Rockafellar (1974). [Conjugate Duality and Optimization](<https://doi.org/10.1137/1.9781611970524>). Society for Industrial and Applied Mathematics eBooks.
 - Carl E. Pearson, editor (1974). [Handbook of Applied Mathematics: Selected Results and Methods](<https://lccn.loc.gov/74006298>). Van Nostrand Reinhold.
 - Branko Grünbaum (1974). [Lectures on Arrangements](<https://hdl.handle.net/1773/15699>). University of Washington.
