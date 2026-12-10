@@ -485,6 +485,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Thomas R. Fleming, Bruce S. Weir, editors (2012). [Proceedings of the Fourth Seattle Symposium in Biostatistics: Clinical Trials](<https://doi.org/10.1007/978-1-4614-5245-4>). Springer.
 - Christopher M. Drupieski (2012). [Second cohomology for finite groups of Lie type](<https://sites.math.washington.edu/~pischool/Notes/Drupieski.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
 - Peter Guttorp, David R. Brillinger, editor (2012). [Selected Works of David Brillinger](<https://link.springer.com/book/10.1007/978-1-4614-1344-8>). Springer.
+- Grigoriy Blekherman, Pablo A. Parrilo, Rekha R. Thomas (2012). [Semidefinite Optimization and Convex Algebraic Geometry](<https://doi.org/10.1137/1.9781611972290>). MOS-SIAM Series on Optimization.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (2012). [Seminar on Stochastic Processes, 1992. Softcover reprint](<https://link.springer.com/content/pdf/bfm:978-1-4612-0339-1/1#page=4>). Birkhäuser Boston.
 - Ties Hoomans, Justine Seidenfeld, Anirban Basu, David Meltzer (2012). [Systematizing the Use of Value of Information Analysis in Prioritizing Systematic Reviews](<https://pubmed.ncbi.nlm.nih.gov/23035303>). PubMed.
 - Cody Holdaway, Kevin Zatloukal (2012). [The Stable Category of a Frobenius Category Is Triangulated](<https://sites.math.washington.edu/~julia/teaching/581D_Fall2012/StableFrobIsTriang.pdf>). University of Washington.
