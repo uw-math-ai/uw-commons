@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2741,
     "1990s.jsonl": 4817,
-    "2000s.jsonl": 9534,
+    "2000s.jsonl": 9535,
     "2010s.jsonl": 14566,
     "2020s.jsonl": 12852,
     "undated.jsonl": 205
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1422,
-    "work_url": 47885
+    "work_url": 47886
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49319,
+  "records": 49320,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -297,6 +297,7 @@
     "author-bibliography-lists-conference-paper-title-and-byline": 1,
     "author-bibliography-lists-earlier-citation": 1,
     "author-bibliography-lists-the-article-in-klees-uw-appointment-period": 3,
+    "author-bibliography-lists-the-report-under-a-shorter-title-and-alternate-surname": 1,
     "author-bibliography-lists-title-author-order-year-and-print-imprint": 1,
     "author-bibliography-uw-bookstore-imprint": 1,
     "author-bibliography-variant-title-and-same-issue-pagination": 1,
@@ -1237,6 +1238,7 @@
     "department-roster-identifies-degree-and-project": 11,
     "department-roster-identifies-presenter-academic-role-title-room-and-calendar-day": 26,
     "department-roster-identifies-uw-affiliation-and-presentation": 30,
+    "department-series-record-identifies-title-and-report-number": 1,
     "department-series-record-provides-number-date-byline-and-model-abstract": 10,
     "department-submission-citation": 3,
     "department-supplied-index-confirms-number-byline-title-and-year": 1,
@@ -4217,6 +4219,7 @@
     "report-copy-credits-klee-to-uw-mathematics": 1,
     "report-cover-and-affiliations": 1,
     "report-cover-confirms-april-2006-date-report-number-and-uw-affiliation": 1,
+    "report-cover-confirms-number-date-byline-and-uw-affiliation": 1,
     "report-dates-the-berkeley-meeting-and-lists-attendance": 1,
     "report-dates-the-forty-second-san-francisco-section-meeting": 3,
     "report-dates-the-hunter-college-scientific-sessions": 6,
@@ -4229,6 +4232,7 @@
     "report-names-presenter-and-places-the-meeting-at-uw": 2,
     "report-number-date-original-byline-and-uw-affiliation": 1,
     "report-prints-abstract-by-number": 4,
+    "report-section-3-defines-the-spectral-distortion-used-in-the-classifier": 1,
     "report-series-listing": 1,
     "report-states-that-bells-last-five-papers-were-read-by-title": 5,
     "report-title-page": 225,
@@ -5226,7 +5230,7 @@
     "author-article-thesis-note": 1,
     "author-barlow-publications": 1,
     "author-bass-publications": 12,
-    "author-bibliography": 12,
+    "author-bibliography": 13,
     "author-biography": 1,
     "author-book-preface": 1,
     "author-book-site": 1,
@@ -5302,6 +5306,7 @@
     "author-supplied-japanese-cover": 1,
     "author-survey-bibliography": 1,
     "author-talk-list": 2,
+    "author-technical-report": 1,
     "author-text-or-holding": 4,
     "author-textbook-bibliography": 2,
     "author-thesis-copy": 1,
@@ -7161,6 +7166,7 @@
     "uw-editor-original-contents": 38,
     "uw-editor-original-toc": 1,
     "uw-eicher-author-bibliography": 1,
+    "uw-electrical-engineering-technical-report": 1,
     "uw-ersl-alumni": 16,
     "uw-ersl-archived-paper": 26,
     "uw-ersl-conference-paper": 54,
@@ -7649,7 +7655,7 @@
     "short-course": 2,
     "software": 1,
     "software-paper": 19,
-    "technical-report": 47,
+    "technical-report": 48,
     "thesis": 3,
     "undergraduate-thesis": 23,
     "working-paper": 21
