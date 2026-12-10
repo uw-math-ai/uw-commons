@@ -616,12 +616,17 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2016). [A Whirlwind Tour of Python](<https://www.oreilly.com/library/view/a-whirlwind-tour/9781492037859/>). O’Reilly Media.
 - Josh Swanson (2016). [Algebraic Groups Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Algebraic_Groups_UW2014.pdf>). University of Washington.
 - Stephen A. Mitchell (2016). [An essay on spectral sequences](<https://sites.math.washington.edu/~mitchell/Atopc/spectral.pdf>). University of Washington.
+- Peter D. Hoff (2016). [Chapter 1: Why Bayes?](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/l1.pdf>). University of Washington CSSS/STAT 564.
+- Peter D. Hoff (2016). [Chapter 2: Review of Probability](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/l2.pdf>). University of Washington CSSS/STAT 564.
 - J. Nathan Kutz, Steven L. Brunton, Bingni W. Brunton, Joshua L. Proctor (2016). [Dynamic Mode Decomposition: Data-Driven Modeling of Complex Systems](<https://amath.washington.edu/research/publications/dynamic-mode-decomposition-data-driven-modeling-complex-system>). SIAM.
 - Stephen A. Mitchell (2016). [Fundamental groupoid and local coefficient systems](<https://sites.math.washington.edu/~mitchell/Atopc/lecture.pdf>). University of Washington.
+- Peter D. Hoff (2016). [Linear regression](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/lregression.pdf>). University of Washington CSSS/STAT 564.
 - Johannes G. Hoogeveen, Andrew Dabalen, Elvis Mushi, Alvin Etang, Youdi Schipper, Johannes von Engelhardt (2016). [Mobile Phone Panel Surveys in Developing Countries: A Practical Guide for Microdata Collection](<https://doi.org/10.1596/978-1-4648-0904-0>). World Bank, Washington, DC eBooks.
+- Peter D. Hoff (2016). [Model selection and model averaging](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/vselection.pdf>). University of Washington CSSS/STAT 564.
 - Andrew F. Siegel (2016). [Practical Business Statistics](<https://shop.elsevier.com/books/practical-business-statistics/siegel/978-0-12-804250-2>). Academic Press.
 - Jake VanderPlas (2016). [Python Data Science Handbook: Essential Tools for Working with Data](<https://www.oreilly.com/library/view/python-data-science/9781491912126/>). O’Reilly Media.
 - Krzysztof Burdzy (2016). [Resonance: From Probability to Epistemology and Back](<https://doi.org/10.1142/p1073>). Imperial College Press.
+- Peter D. Hoff (2016). [The Metropolis-Hastings algorithm](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/mhalgorithm.pdf>). University of Washington CSSS/STAT 564.
 - James D. Murray (2016). [マレー数理生物学 応用編: パターン形成の数理とバイオメディカルへの応用](<https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1152929456>). 丸善出版.
 - John M. Lee (2017). [Axiomatic Geometry](<https://orientblackswan.com/details?obsin=304>). Universities Press.
 - Asher Auel, Brendan Hassett, Anthony Várilly‐Alvarado, Bianca Viray (2017). [Brauer Groups and Obstruction Problems: Moduli Spaces and Arithmetic](<https://doi.org/10.1007/978-3-319-46852-5>). Progress in mathematics.
@@ -703,6 +708,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2022). [Python pour la data science](<https://www.oreilly.com/library/view/python-pour-la/9782412070048/>). Éditions First.
 - Margo Bergman (2022). [Quantitative Analysis for Business](<https://uw.pressbooks.pub/quantbusiness/>). University of Washington.
 - Zhen-Qing Chen, Masatoshi Fukushima, Takuya Murayama (2022). [Stochastic Komatu–Loewner Evolutions](<https://doi.org/10.1142/13038>). WORLD SCIENTIFIC eBooks.
+- Peter D. Hoff (2022). [標準ベイズ統計学](<https://www.asakura.co.jp/detail.php?book_code=12267>). Asakura Publishing Co., Ltd.
 - Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani, Jonathan Taylor (2023). [An Introduction to Statistical Learning with Applications in Python](<https://link.springer.com/book/10.1007/978-3-031-38747-0>). Springer texts in statistics.
 - J. L. Nazareth (2023). [Concise Guide to Numerical Algorithmics: The Foundations and Spirit of Scientific Computing](<https://doi.org/10.1007/978-3-031-21762-3>). SpringerBriefs in computer science.
 - Gabriel P. Paternain, Mikko Salo, Gunther Uhlmann (2023). [Geometric Inverse Problems: With Emphasis on Two Dimensions](<https://doi.org/10.1017/9781009039901>). Cambridge University Press.
