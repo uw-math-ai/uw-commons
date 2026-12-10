@@ -45,6 +45,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Allen Louis Edwards (1957). [Techniques of attitude scale construction.](<https://doi.org/10.1037/14423-000>). Appleton-Century-Crofts eBooks.
 - Mahlon M. Day (1958). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-25249-9>). Springer-Verlag.
 - Robert Edouard Moritz, compiler (1958). [On Mathematics and Mathematicians](<https://ci.nii.ac.jp/ncid/BA25435197.amp?l=en>). Dover Publications.
+- Carl B. Allendoerfer, Cletus O. Oakley (1959). [Fundamentals of Freshman Mathematics](<https://lccn.loc.gov/58013853>). McGraw-Hill.
+- Carl B. Allendoerfer, Cletus O. Oakley (1959). [Fundamentals of Freshman Mathematics. International Student Edition](<https://ci.nii.ac.jp/ncid/BD20510038>). McGraw-Hill and Kogakusha.
 - R. S. Pierce (1959). [Translation Lattices](<https://doi.org/10.1090/memo/0032>). Memoirs of the American Mathematical Society.
 
 ## 1960s
@@ -64,6 +66,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stuart Carter Dodd (1963). [The Probable Acts of Man](<https://search.worldcat.org/title/2680291>). Department of Sociology and Anthropology, State University of Iowa.
 - Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
 - J. R. Isbell (1964). [Uniform Spaces](<https://doi.org/10.1090/surv/012>). American Mathematical Society.
+- Carl B. Allendoerfer, Cletus O. Oakley (1965). [Fundamentals of Freshman Mathematics](<https://lccn.loc.gov/64007934>). McGraw-Hill.
 - Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-642-88044-5>). Springer.
 - Ivan Niven, Herbert S. Zuckerman (1966). [An Introduction to the Theory of Numbers. Second Edition](<https://lccn.loc.gov/66017623>). John Wiley & Sons.
 - R. R. Phelps (1966). [Lectures on Choquet’s Theorem](<https://lccn.loc.gov/66008845>). D. Van Nostrand Company.
@@ -91,8 +94,10 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ivan Niven, Herbert S. Zuckerman (1972). [An Introduction to the Theory of Numbers. Third Edition](<https://lccn.loc.gov/73178149>). John Wiley & Sons.
 - B. Grünbaum (1972). [Arrangements and Spreads](<https://doi.org/10.1090/cbms/010>). CBMS Regional Conference Series in Mathematics.
 - Victor L. Klee, editor (1972). [Convexity. Reprinted with Corrections](<https://ci.nii.ac.jp/ncid/BA22574233>). American Mathematical Society.
+- Carl B. Allendoerfer, Cletus O. Oakley (1972). [Fundamentals of Freshman Mathematics](<https://lccn.loc.gov/74037087>). McGraw-Hill.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups I](<https://doi.org/10.1007/978-3-642-50275-0>). Springer eBooks.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups II](<https://doi.org/10.1007/978-3-642-51640-5>). Springer eBooks.
+- Carl B. Allendoerfer, Cletus O. Oakley (1972). **Instructor’s Manual to Accompany Fundamentals of Freshman Mathematics**. Tom McAnally Collection, University of Central Arkansas Archives.
 - G. Lumer (1972). [Quelques aspects de la théorie des algèbres uniformes et des espaces de Hardy](<https://ci.nii.ac.jp/ncid/BA2641122X>). Département de mathématiques, Université de Sherbrooke.
 - Bruce A. Finlayson (1972). [The Method of Weighted Residuals and Variational Principles: With Application in Fluid Mechanics, Heat and Mass Transfer](<https://doi.org/10.1016/s0076-5392(08)x6031-x>). Mathematics in Science and Engineering.
 - Mahlon M. Day (1973). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-09000-8>). Springer-Verlag.
