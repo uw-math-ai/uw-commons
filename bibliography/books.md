@@ -394,6 +394,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (2011). [Some background material](<https://sites.math.washington.edu/~mitchell/Quillen/outline.pdf>). University of Washington.
 - Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2011). [Statistical Methods in Diagnostic Medicine](<https://doi.org/10.1002/9780470906514>). Wiley series in probability and statistics.
 - Sigal Gottlieb, David Ketcheson, Chi-Wang Shu (2011). [Strong Stability Preserving Runge-Kutta and Multistep Time Discretizations](<https://lccn.loc.gov/2010048026>). World Scientific.
+- Charles Fefferman, C. Robin Graham (2011). [The Ambient Metric](<https://doi.org/10.23943/princeton/9780691153131.001.0001>). Princeton University Press.
 - Guillaume Bal, David V. Finch, Peter Kuchment, John C. Schotland, Plamen D. Stefanov, Gunther Uhlmann, editors (2011). [Tomography and Inverse Transport Theory](<https://doi.org/10.1090/conm/559>). American Mathematical Society.
 - James D. Murray (2011). [Математическая биология. Том II. Пространственные модели и их приложения в биомедицине](<https://urss.ru/cgi-bin/db.pl?blang=ru&id=123802&lang=Ru&page=Book>). НИЦ «Регулярная и хаотическая динамика» / Институт компьютерных исследований.
 - Warner, Garth (2012). [Categorical Homotopy Theory](<https://hdl.handle.net/1773/19589>).
