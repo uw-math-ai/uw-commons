@@ -1,7 +1,7 @@
 {
   "files": {
     "1900s.jsonl": 14,
-    "1910s.jsonl": 88,
+    "1910s.jsonl": 91,
     "1920s.jsonl": 254,
     "1930s.jsonl": 143,
     "1940s.jsonl": 98,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1279,
-    "work_url": 47186
+    "work_url": 47189
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48475,
+  "records": 48478,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -788,6 +788,8 @@
     "contemporary-cv-confirms-uw-statistics-appointment": 2,
     "contemporary-department-newsletter-confirms-presenter-and-research-topic": 2,
     "contemporary-faculty-directory": 18,
+    "contemporary-federal-index-confirms-journal-pagination-and-the-mathematics-education-debate": 1,
+    "contemporary-federal-index-confirms-title-date-and-pages": 1,
     "contemporary-funding-report-identifies-uw-operator-theory-research": 1,
     "contemporary-index-identifies-the-uw-department-report-series-and-extent": 1,
     "contemporary-journal-reference-to-uw-publication": 1,
@@ -1587,6 +1589,7 @@
     "mentor-printed-name": 1,
     "mirrored-original-conference-abstract-confirms-full-uw-byline": 1,
     "misattributed-indexed-citation-fields": 6,
+    "moores-rejoinder-cites-moritzs-april-article-by-title-and-date": 1,
     "named-author-affiliation-in-contemporaneous-abstract": 1,
     "named-author-affiliation-in-later-program": 1,
     "named-author-faculty-appointment": 1,
@@ -1881,6 +1884,7 @@
     "original-abstract-verifies-title-byline-and-author-affiliations": 12,
     "original-article-and-journal-citation": 1,
     "original-article-byline-and-affiliation": 1,
+    "original-article-confirms-title-and-opening-page": 3,
     "original-article-establishes-bylines-and-uw-jisao-affiliations": 1,
     "original-article-footnote-identifies-presentation-date": 1,
     "original-article-identifies-byline-and-conference-date": 1,
@@ -2195,6 +2199,7 @@
     "original-seminar-abstract-and-uw-byline": 1,
     "original-series-listing-identifies-monograph-number-163": 1,
     "original-siggraph-paper-identifies-the-uw-mathematics-coauthor-and-uw-byline": 1,
+    "original-signature-prints-moritz-and-university-affiliation": 3,
     "original-signed-title-page-confirms-full-byline-uw-advisor-department-and-march-1986": 1,
     "original-slide-title-and-credits": 4,
     "original-slide-title-page-confirms-presentation-and-uw-credit": 2,
@@ -5158,6 +5163,7 @@
     "original-mit-press-table-of-contents": 14,
     "original-oxford-journal-metadata": 1,
     "original-paper-title-page": 7,
+    "original-periodical-issue": 3,
     "original-preprint-title-page": 2,
     "original-print-pagination": 5,
     "original-printed-journal-issue": 1,
@@ -5385,6 +5391,7 @@
     "sampson-uw-cv": 1,
     "san-francisco-fed-conference-index": 1,
     "sanmin-traditional-chinese-book-catalog": 1,
+    "school-and-society-original-issue": 1,
     "schweitzer-dissertation-original": 1,
     "sciencedirect": 1,
     "sciencedirect-book-contents": 17,
@@ -5695,6 +5702,7 @@
     "urss-book-catalog": 1,
     "us-air-force-academy-library": 1,
     "us-bureau-of-agricultural-economics": 1,
+    "us-bureau-of-education-bibliography": 2,
     "us-clivar-printed-citation": 1,
     "us-clivar-variations": 1,
     "us-government-publications-monthly-catalog": 3,
@@ -6323,7 +6331,7 @@
   },
   "records_by_type": {
     "abstract": 1,
-    "article": 25045,
+    "article": 25048,
     "book": 595,
     "book-appendix": 3,
     "book-chapter": 3737,
