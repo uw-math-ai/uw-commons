@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2741,
     "1990s.jsonl": 4817,
-    "2000s.jsonl": 9486,
+    "2000s.jsonl": 9489,
     "2010s.jsonl": 14564,
     "2020s.jsonl": 12850,
     "undated.jsonl": 205
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1422,
-    "work_url": 47833
+    "work_url": 47836
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49267,
+  "records": 49270,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -1053,6 +1053,7 @@
     "course-showcase-confirms-term-and-project": 2,
     "course-text-bibliography-cites-the-1971-second-edition": 1,
     "cover-and-abstract-confirm-the-degree-byline-and-advisor": 1,
+    "cover-confirms-report-title-author-order-date-and-uw-affiliation": 2,
     "cover-confirms-sampson-and-meiring-as-authors-and-gives-affiliations": 2,
     "cover-gives-conference-dates-and-location": 1,
     "cover-identifies-ramanaiah-as-uw-project-personnel": 1,
@@ -1201,6 +1202,7 @@
     "department-program-or-announcement-confirms-the-event-date": 14,
     "department-program-uw-speaker": 73,
     "department-published-version-index-confirms-journal-version": 1,
+    "department-record-confirms-report-number-and-byline": 2,
     "department-record-confirms-the-journal-citation": 1,
     "department-record-identifies-the-december-2025-manuscript-date": 1,
     "department-record-identifies-working-paper-title-byline-and-2023-date": 3,
@@ -1740,6 +1742,7 @@
     "journal-issue-title-byline-and-pagination": 1,
     "journal-issue-year-and-author-affiliations": 3,
     "journal-issue-year-and-pagination": 11,
+    "journal-manuscript-confirms-expanded-byline-and-uw-affiliations": 1,
     "journal-metadata-and-author-citation-to-uw-dissertation": 2,
     "journal-paper-and-workshop-abstract-have-the-same-title-and-researchers": 1,
     "journal-paper-credits-ladner-on-the-same-results-and-identifies-both-uw-affiliations": 1,
@@ -3739,6 +3742,7 @@
     "publisher-dated-softcover-issue": 1,
     "publisher-dates-the-original-workshop-and-the-later-digital-reissue": 1,
     "publisher-deposit": 2,
+    "publisher-deposit-confirms-2005-conference-volume-and-pages": 1,
     "publisher-deposit-confirms-author-volume-issue-and-range": 1,
     "publisher-deposit-confirms-byline-journal-and-later-cornell-affiliation": 1,
     "publisher-deposit-confirms-chapter-authors-and-pages": 4,
@@ -3752,6 +3756,7 @@
     "publisher-deposit-confirms-doi-venue-and-page-range": 7,
     "publisher-deposit-confirms-edition-chapter-doi-and-pages": 26,
     "publisher-deposit-confirms-individual-chapter-doi-and-page-range": 11,
+    "publisher-deposit-confirms-journal-issue-author-order-and-pagination": 1,
     "publisher-deposit-confirms-journal-year-volume-issue-and-pagination": 1,
     "publisher-deposit-confirms-original-year-and-persistent-identifier": 5,
     "publisher-deposit-confirms-permanent-identifier-volume-issue-and-page-range": 2,
@@ -5659,7 +5664,7 @@
     "ieee-2007-proceedings-contents": 1,
     "ieee-classic-reissue-chapter": 26,
     "ieee-conference-history": 2,
-    "ieee-crossref-deposit": 4,
+    "ieee-crossref-deposit": 6,
     "ieee-paper-title-page": 1,
     "ieee-proceedings": 1,
     "ieee-xplore-book": 1,
@@ -7361,6 +7366,9 @@
     "uwb-news": 3,
     "uwb-office-of-connected-learning": 1,
     "uwb-stem-symposium": 9,
+    "uwee-journal-manuscript": 1,
+    "uwee-original-report-cover": 2,
+    "uwee-technical-report-index": 2,
     "van-nostrand-publisher-announcement": 1,
     "vanderplas-author-repository": 1,
     "vanderplas-author-site": 6,
@@ -7469,7 +7477,7 @@
   },
   "records_by_type": {
     "abstract": 1,
-    "article": 25070,
+    "article": 25071,
     "book": 655,
     "book-appendix": 3,
     "book-chapter": 3867,
@@ -7532,7 +7540,7 @@
     "short-course": 2,
     "software": 1,
     "software-paper": 19,
-    "technical-report": 40,
+    "technical-report": 42,
     "thesis": 3,
     "undergraduate-thesis": 23,
     "working-paper": 21
