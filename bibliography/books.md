@@ -103,6 +103,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1980s
 
 - Ivan Niven, Herbert S. Zuckerman (1980). [An Introduction to the Theory of Numbers. Fourth Edition](<https://lccn.loc.gov/79024869>). John Wiley & Sons.
+- Bruce A. Finlayson (1980). [Nonlinear Analysis in Chemical Engineering](<https://lccn.loc.gov/79041698>). McGraw-Hill Chemical Engineering Series.
 - Neal Koblitz (1980). [p-adic Analysis: A Short Course on Recent Work](<https://doi.org/10.1017/CBO9780511526107>). Cambridge University Press.
 - Norman E. Breslow, Nick E. Day (1980). [Statistical Methods in Cancer Research. Volume I: The Analysis of Case-Control Studies](<https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-I-The-Analysis-Of-Case-Control-Studies-1980>). International Agency for Research on Cancer.
 - John D. Kalbfleisch, Ross L. Prentice (1980). [The Statistical Analysis of Failure Time Data](<https://archive.org/details/statisticalanaly0000unse_o1e6>). Wiley.
@@ -174,6 +175,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Robert S. Gibbons (1992). [Game Theory for Applied Economists](<https://doi.org/10.1515/9781400835881>). Princeton University Press eBooks.
 - Piet Groeneboom, Jon A. Wellner (1992). [Information Bounds and Nonparametric Maximum Likelihood Estimation](<https://link.springer.com/book/10.1007/978-3-0348-8621-5>). Birkhäuser Basel.
 - Randall J. LeVeque (1992). [Numerical Methods for Conservation Laws](<https://doi.org/10.1007/978-3-0348-8629-1>). Birkhäuser Basel eBooks.
+- Bruce A. Finlayson (1992). [Numerical Methods for Problems with Moving Fronts](<https://lccn.loc.gov/92093277>). Ravenna Park Publishing.
 - Bruce Konrad Armstrong, Emily White, Rodolfo Saracci (1992). [Principles of Exposure Measurement in Epidemiology](<https://doi.org/10.1093/oso/9780192617057.001.0001>).
 - Ray Hilborn, Carl J. Walters (1992). [Quantitative Fisheries Stock Assessment: Choice, Dynamics and Uncertainty](<https://doi.org/10.1007/978-1-4615-3598-0>). Chapman and Hall.
 - Andrew T. Walden, Peter Guttorp, editor (1992). [Statistics in the Environmental & Earth Sciences](<https://lccn.loc.gov/92020294>). Edward Arnold.
@@ -203,6 +205,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland (1995). [Introduction to Partial Differential Equations, Second Edition](<https://doi.org/10.1515/9780691213033>). Princeton University Press.
 - Stephen J. Turnovsky (1995). [Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262200981/methods-of-macroeconomic-dynamics/>). The MIT Press.
 - N. P. Chau, J. D. Murray, editor (1995). **Modèles non linéaires: fractals et chaos en biologie**. INSERM Atelier 73.
+- Bruce A. Finlayson (1995). [Numerical Methods for Chemical Engineers](<https://faculty.washington.edu/finlayso/ebook/>). University of Washington.
 - Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://faculty.washington.edu/guttorp/mod.html>). Chapman & Hall.
 - John Mordechai Gottman, editor (1995). [The Analysis of Change](<https://doi.org/10.4324/9780203763391>). Lawrence Erlbaum Associates.
 - Neal Koblitz, editor (1996). [Advances in Cryptology – CRYPTO ’96](<https://doi.org/10.1007/3-540-68697-5>). Springer.
@@ -320,6 +323,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2003). [Makroökonomik](<https://d-nb.info/967187117>). Oldenbourg.
 - James D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Springer New York.
 - Eric Zivot, Jiahui Wang (2003). [Modeling Financial Time Series with S-PLUS](<https://link.springer.com/book/10.1007/978-0-387-21763-5>). Springer New York.
+- Bruce A. Finlayson (2003). [Nonlinear Analysis in Chemical Engineering](<https://www.chemecomp.com/resale/Nonlinear/index.htm>). Ravenna Park Publishing.
 - Andrew F. Siegel (2003). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA75173343>). McGraw-Hill/Irwin.
 - Andrew F. Siegel (2003). **Practical Business Statistics (Chinese translation of edition 5)**. McGraw-Hill/Irwin.
 - Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs that Really Count](<https://doi.org/10.5948/9781614442080>). American Mathematical Society eBooks.
