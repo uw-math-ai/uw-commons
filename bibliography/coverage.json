@@ -13,17 +13,17 @@
     "2000s.jsonl": 8889,
     "2010s.jsonl": 14194,
     "2020s.jsonl": 12602,
-    "undated.jsonl": 184
+    "undated.jsonl": 195
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 988,
-    "work_url": 45924
+    "work_url": 45935
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46920,
+  "records": 46931,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -123,6 +123,7 @@
     "archived-revision-of-uw-technical-report": 1,
     "archived-seminar-abstract-and-uw-speaker": 164,
     "archived-uw-invited-lecture-title": 5,
+    "archived-uw-mathematical-text": 11,
     "archived-uw-report-title-page": 1,
     "article-byline-and-pagination": 1,
     "article-cites-beijing-edition-and-publication-year": 1,
@@ -2888,6 +2889,7 @@
     "uw-progress-report-documents-collaborative-credits-and-exact-event-date": 1,
     "uw-project-and-paper": 1,
     "uw-project-description": 3,
+    "uw-project-index-identifies-written-work": 11,
     "uw-project-report-identifies-graduate-research-origin": 1,
     "uw-project-report-lists-publication-under-student-research": 1,
     "uw-published-archive-of-quarterly-abstracts": 27,
@@ -4482,6 +4484,8 @@
     "uw-wxml": 5,
     "uw-wxml-curiosity-showcase": 14,
     "uw-wxml-exposition": 14,
+    "uw-wxml-number-theory-noise": 11,
+    "uw-wxml-number-theory-noise-written-work": 11,
     "uw-wxml-visual-joy": 23,
     "uw-wxml-visual-joy-handout": 22,
     "uwb-commencement": 1,
@@ -4572,9 +4576,9 @@
     "conference-poster": 13,
     "conference-presentation": 924,
     "course": 11,
-    "course-handout": 42,
+    "course-handout": 44,
     "course-outline": 5,
-    "course-project": 31,
+    "course-project": 32,
     "data-paper": 4,
     "dataset": 2,
     "discussion": 2,
@@ -4584,6 +4588,7 @@
     "doctoral-dissertation": 1994,
     "editorial": 245,
     "erratum": 189,
+    "expository-note": 8,
     "journal-article": 967,
     "journal-commentary": 8,
     "journal-correction": 3,
