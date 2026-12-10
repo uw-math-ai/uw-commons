@@ -325,6 +325,8 @@ For an ID-based refresh, save the complete list responses in the query snapshot'
 
 - Richard Startz’s bibliography identifies the 2007 *EViews Illustrated* and the publisher-prepared Version 7 revision from 2009. Library records give the Version 7 ISBN and Irvine imprint. The author’s bibliography supplies the 2007 citation. [Author bibliography](https://faculty.econ.ucsb.edu/~startz/vita.pdf#page=10) · [Version 7 catalog record](https://openlibrary.org/books/OL25541540M/EViews_illustrated_for_version_7)
 
+- Richard Startz’s work on imperfect competition and New Keynesian economics has a numbered 1990 UW working-paper record, a 1995 Cambridge chapter with DOI, and a 2004 Spanish translation. The original Spanish opening page gives the English source citation, and the book’s imprint gives the year. [UW working-paper index](https://ideas.repec.org/p/fth/washer/90-34.html) · [Cambridge chapter](https://doi.org/10.1017/CBO9780511559648.005) · [Spanish chapter](https://seminaritaifa.org/taifa/wp-content/uploads/2021/02/seminari-taifa-critica-a-la-economia-ortodoxa_parte_2de2.pdf#page=177)
+
 ## Gaps in verified coverage
 
 The complete historical roster and its publication record still need reconstruction. Particular gaps include print-only mathematics dissertations and reports, early institutional monograph series, mathematics published outside mathematics departments, older textbooks with no affiliation fields, and undergraduate projects that circulated privately or lacked permanent deposits. The sources above cannot establish the full universe of those works. National library records and author bibliographies can corroborate works found in historic catalogs, appointment rosters, and physical archival finding aids.
