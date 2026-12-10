@@ -186,7 +186,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Douglas A. Lind, Brian H. Marcus (1995). [An Introduction to Symbolic Dynamics and Coding](<https://doi.org/10.1017/9781108899727>). Cambridge University Press eBooks.
 - Gerald B. Folland (1995). [Introduction to Partial Differential Equations, Second Edition](<https://doi.org/10.1515/9780691213033>). Princeton University Press.
 - N. P. Chau, J. D. Murray, editor (1995). **Modèles non linéaires: fractals et chaos en biologie**. INSERM Atelier 73.
-- Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://www.routledge.com/Stochastic-Modeling-of-Scientific-Data/Guttorp/p/book/9780367449001>). Springer eBooks.
+- Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://faculty.washington.edu/guttorp/mod.html>). Chapman & Hall.
 - John Mordechai Gottman, editor (1995). [The Analysis of Change](<https://doi.org/10.4324/9780203763391>). Lawrence Erlbaum Associates.
 - Neal Koblitz, editor (1996). [Advances in Cryptology – CRYPTO ’96](<https://doi.org/10.1007/3-540-68697-5>). Springer.
 - Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
@@ -495,7 +495,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Theodor S. Jacobsen (2018). [Planetary Systems from the Ancient Greeks to Kepler. Electronic Edition](<https://muse.jhu.edu/book/126758>). University of Washington Press.
 - Abel Rodriguez, Bruno Mendes (2018). [Probability, Decisions and Games: A Gentle Introduction using R](<https://www.wiley.com/en-ie/Probability,+Decisions+and+Games:+A+Gentle+Introduction+using+R-p-9781119302643>).
 - Doug Martin, Ricardo A. Maronna, Victor J. Yohai, Matías Salibián-Barrera (2018). [Robust Statistics: Theory and Methods (with R)](<https://www.wiley.com/en-ae/Robust+Statistics%3A+Theory+and+Methods+(with+R)%2C+2nd+Edition-p-9781119214687>).
-- Peter M. Guttorp (2018). [Stochastic Modeling of Scientific Data](<https://doi.org/10.1201/9780203738252>). Chapman & Hall/CRC eBooks.
+- Peter M. Guttorp (2018). [Stochastic Modeling of Scientific Data](<https://www.routledge.com/Stochastic-Modeling-of-Scientific-Data/Guttorp/p/book/9780203738252>). Chapman & Hall/CRC.
 - W. O. Criminale, T. L. Jackson, R. D. Joslin (2018). [Theory and Computation of Hydrodynamic Stability](<https://doi.org/10.1017/9781108566834>). Cambridge University Press.
 - Donald E. Marshall (2019). [Complex Analysis](<https://doi.org/10.1017/9781316471227>). Cambridge University Press eBooks.
 - John E. Schaufelberger, Giovanni Ciro Migliaccio (2019). [Construction Equipment Management](<https://doi.org/10.1201/9781351117463>). Routledge eBooks.
