@@ -324,6 +324,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Thomas Lumley (2007). [Complex Survey Samples in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss.pdf>). Washington Statistical Society.
 - Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). SIAM.
 - Leslie Hogben, Richard Brualdi, Anne Greenbaum, Roy Mathias, editor and associate editors (2007). [Handbook of Linear Algebra](<https://doi.org/10.1201/9781420010572>). Chapman and Hall/CRC.
+- Darrell R. Jackson, Michael D. Richardson (2007). [High-Frequency Seafloor Acoustics](<https://doi.org/10.1007/978-0-387-36945-7>). Springer.
 - R. M. Blumenthal, R. K. Getoor (2007). [Markov Processes and Potential Theory. Dover Reprint](<https://lccn.loc.gov/2007024512>). Dover Publications.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079/01>). American Mathematical Society.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
