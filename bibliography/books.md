@@ -184,6 +184,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992. Electronic edition](<https://doi.org/10.1007/978-1-4612-0339-1>). Birkhäuser Boston.
 - Donald B Percival, Andrew T. Walden (1993). [Spectral Analysis for Physical Applications](<https://www.cambridge.org/core/books/spectral-analysis-for-physical-applications/A9195239A8965A2C53D43EB2D1B80A33>). Cambridge University Press eBooks.
 - Paul D. Sampson, Ann P. Streissguth, Helen M. Barr (1993). [The enduring effects of prenatal alcohol exposure on child development: Birth through seven years, a partial least squares solution.](<https://stat.uw.edu/node/10248>).
+- V. I. Tatarskii, Akira Ishimaru, V. U. Zavorotny (1993). [Wave Propagation in Random Media (Scintillation)](<https://ci.nii.ac.jp/ncid/BA21280769>). SPIE and Institute of Physics Publishing.
 - Neal Koblitz (1994). [A Course in Number Theory and Cryptography, Second Edition](<https://doi.org/10.1007/978-1-4419-8592-7>). Springer.
 - James B. Bassingthwaighte, Larry S. Liebovitch, Bruce J. West (1994). [Fractal Physiology](<https://doi.org/10.1093/oso/9780195080131.001.0001>).
 - Simon A. Levin, editor (1994). [Frontiers in Mathematical Biology](<https://doi.org/10.1007/978-3-642-50124-1>). Springer-Verlag Berlin Heidelberg.
