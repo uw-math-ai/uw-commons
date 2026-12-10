@@ -7,7 +7,7 @@
     "1930s.jsonl": 166,
     "1940s.jsonl": 110,
     "1950s.jsonl": 499,
-    "1960s.jsonl": 1260,
+    "1960s.jsonl": 1261,
     "1970s.jsonl": 1745,
     "1980s.jsonl": 2656,
     "1990s.jsonl": 4727,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1294,
-    "work_url": 47283
+    "work_url": 47284
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48587,
+  "records": 48588,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2549,6 +2549,7 @@
     "printed-byline-and-uw-coauthor-affiliations": 1,
     "printed-byline-confirms-author-order-and-spelling": 5,
     "printed-byline-confirms-author-uw-affiliation-and-first-page": 1,
+    "printed-byline-gives-both-authors-and-their-seattle-location": 1,
     "printed-byline-identifies-both-uw-contributors": 1,
     "printed-byline-identifies-uw-affiliation": 2,
     "printed-byline-identifies-uw-authors": 2,
@@ -2630,6 +2631,7 @@
     "printed-doctoral-roster-title-and-uw-affiliation": 1,
     "printed-editor-byline-identifies-uw": 1,
     "printed-electronic-publication-date": 1,
+    "printed-final-page-gives-uw-affiliation-receipt-date-and-related-works": 1,
     "printed-final-program-verifies-title-byline-and-uw-affiliation": 129,
     "printed-first-page-confirms-title-byline-and-affiliation": 1,
     "printed-first-page-gives-title-author-and-received-date": 1,
@@ -3463,6 +3465,7 @@
     "publisher-registry-confirms-the-print-title-byline-volume-issue-and-pages": 6,
     "publisher-report-metadata": 1,
     "publisher-repository-confirms-the-host-collection-and-print-isbn": 2,
+    "publisher-repository-verifies-journal-volume-issue-and-pagination": 1,
     "publisher-reprint": 1,
     "publisher-scan-and-file-metadata-identify-english-version": 1,
     "publisher-second-edition-and-uw-author-address": 1,
@@ -4272,6 +4275,7 @@
     "acoustical-society-of-america": 2,
     "acoustical-society-program": 1,
     "acs-environmental-science-and-technology": 1,
+    "acta-original-article": 1,
     "acta-physica-sinica-bibliography": 1,
     "adams-curriculum-vitae": 1,
     "advances-in-geometry": 2,
@@ -5900,6 +5904,7 @@
     "university-of-patras-library": 3,
     "university-of-rajshahi-library": 1,
     "university-of-rhode-island-lab-publications": 1,
+    "university-of-szeged-journal-archive": 1,
     "university-of-the-south-pacific-library-dissertation-catalog": 1,
     "university-of-tokyo-mathematics-library": 1,
     "university-of-twente-publisher-catalog": 2,
@@ -6577,7 +6582,7 @@
     "erratum": 190,
     "essay": 1,
     "expository-note": 64,
-    "journal-article": 1002,
+    "journal-article": 1003,
     "journal-commentary": 8,
     "journal-correction": 3,
     "journal-issue": 3,
