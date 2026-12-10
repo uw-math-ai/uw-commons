@@ -42,6 +42,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ross A. Beaumont, Richard W. Ball (1954). [Introduction to Modern Algebra and Matrix Theory](<https://archive.org/details/introductiontomo0000beau>). Rinehart.
 - Allen Louis Edwards (1957). [Techniques of attitude scale construction.](<https://doi.org/10.1037/14423-000>). Appleton-Century-Crofts eBooks.
 - Robert Edouard Moritz, compiler (1958). [On Mathematics and Mathematicians](<https://ci.nii.ac.jp/ncid/BA25435197.amp?l=en>). Dover Publications.
+- R. S. Pierce (1959). [Translation Lattices](<https://doi.org/10.1090/memo/0032>). Memoirs of the American Mathematical Society.
 
 ## 1960s
 
