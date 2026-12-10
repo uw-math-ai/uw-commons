@@ -240,6 +240,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland (1999). [Real Analysis: Modern Techniques and Their Applications, Second Edition](<https://www.wiley.com/en-us/shop/general-introductory-mathematics/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166>). John Wiley & Sons.
 - Martina Morris, Mark S. Handcock (1999). [Relative Distribution Methods in the Social Sciences](<https://link.springer.com/book/10.1007/b97852>).
 - Paul G. Goerss, John F. Jardine (1999). [Simplicial Homotopy Theory](<https://doi.org/10.1007/978-3-0348-8707-6>). Birkhäuser Basel eBooks.
+- Kar-yiu Wong (1999). [現代国際貿易論：財貿易と要素移動の統合理論 1](<https://ndlsearch.ndl.go.jp/books/R100000002-I000002805714>). 多賀出版.
+- Kar-yiu Wong (1999). [現代国際貿易論：財貿易と要素移動の統合理論 2](<https://ndlsearch.ndl.go.jp/books/R100000002-I000002825735>). 多賀出版.
 
 ## 2000s
 
