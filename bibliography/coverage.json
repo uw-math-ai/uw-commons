@@ -2,7 +2,7 @@
   "files": {
     "1900s.jsonl": 13,
     "1910s.jsonl": 72,
-    "1920s.jsonl": 250,
+    "1920s.jsonl": 252,
     "1930s.jsonl": 143,
     "1940s.jsonl": 98,
     "1950s.jsonl": 498,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1272,
-    "work_url": 47172
+    "work_url": 47174
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48454,
+  "records": 48456,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -1629,6 +1629,7 @@
     "official-conference-record-confirms-poster-title-and-byline": 1,
     "official-cover-cites-the-2001-working-paper-number-doi-and-byline": 1,
     "official-cover-confirms-event-name-and-date-range": 3,
+    "official-degree-roster-corroborates-author-full-name-and-uw-connection": 2,
     "official-degree-roster-names-author-and-uw-thesis": 1,
     "official-department-page-confirms-masters-thesis-advisor-date-and-abstract": 1,
     "official-faculty-list-gives-initial-uw-appointment-year": 3,
@@ -2104,6 +2105,7 @@
     "original-printed-discussion-identifies-both-uw-authors": 1,
     "original-printed-problem-verifies-number-statement-and-uw-byline": 1,
     "original-printed-title-page-confirms-authors-affiliation-and-conference": 1,
+    "original-problem-credits-biggerstaff-and-uw": 2,
     "original-problem-session-report": 1,
     "original-proceedings-and-affiliations": 1,
     "original-proceedings-article-confirms-uw-affiliation": 1,
@@ -3245,6 +3247,7 @@
     "publisher-linked-earlier-edition": 1,
     "publisher-links-article-to-institute-listed-preprint": 2,
     "publisher-links-the-journal-article-to-the-discussion-paper-listed-in-the-uw-appendix": 1,
+    "publisher-links-the-section-containing-the-individual-problem": 1,
     "publisher-list-verifies-chapter-sequence-and-links": 20,
     "publisher-lists-numbered-chapters-and-edition": 3,
     "publisher-lists-the-edition-specific-chapter-title-doi-and-printed-page-range": 40,
@@ -4967,8 +4970,9 @@
     "mit-primes-slides": 1,
     "mitp": 1,
     "mitp-print-preview": 1,
+    "monthly-journal-section": 1,
     "monthly-mathematics-clubs": 16,
-    "monthly-original-issue": 26,
+    "monthly-original-issue": 28,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
     "msp": 4,
@@ -5922,7 +5926,7 @@
     "uw-finlayson-education-bibliography": 2,
     "uw-fluid-mechanics": 2,
     "uw-funlab-paper": 1,
-    "uw-general-catalog": 366,
+    "uw-general-catalog": 368,
     "uw-general-catalog-degree-roster": 1,
     "uw-general-catalog-faculty-publications": 99,
     "uw-graduation-announcement": 1,
@@ -6343,7 +6347,7 @@
     "manual": 1,
     "manuscript": 5,
     "masters-thesis": 1047,
-    "mathematical-problem": 10,
+    "mathematical-problem": 12,
     "other": 117,
     "preprint": 2553,
     "problem-set": 53,
