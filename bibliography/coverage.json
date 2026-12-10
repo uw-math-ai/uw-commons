@@ -11,20 +11,20 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2741,
     "1990s.jsonl": 4817,
-    "2000s.jsonl": 9523,
-    "2010s.jsonl": 14564,
+    "2000s.jsonl": 9524,
+    "2010s.jsonl": 14565,
     "2020s.jsonl": 12850,
     "undated.jsonl": 205
   },
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1422,
-    "work_url": 47870
+    "work_url": 47872
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49304,
+  "records": 49306,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -1196,6 +1196,7 @@
     "department-identifies-uw-mentor-and-project-title": 1,
     "department-identifies-uw-statistics-doctoral-student": 1,
     "department-identifies-zivot-as-author-and-links-the-full-textbook": 1,
+    "department-index-confirms-the-tutorial-byline-and-report-number": 2,
     "department-lists-earlier-research-project-and-supervisor": 1,
     "department-lists-the-second-edition-in-the-faculty-bibliography": 1,
     "department-lists-the-uw-dissertation": 1,
@@ -2402,6 +2403,9 @@
     "original-course-handout": 4,
     "original-course-worksheet": 34,
     "original-cover-confirms-byline-report-number-and-uw-affiliation": 1,
+    "original-cover-confirms-the-december-date-and-uw-affiliation": 1,
+    "original-cover-confirms-the-january-date-and-uw-affiliation": 1,
+    "original-cover-confirms-the-technical-report-number-date-and-uw-affiliation": 2,
     "original-cover-confirms-title-author-report-number-date-and-public-release": 1,
     "original-cover-confirms-title-author-uw-affiliation-and-manuscript-date": 4,
     "original-cover-confirms-title-byline-report-number-and-month": 1,
@@ -4274,6 +4278,7 @@
     "review-heading-identifies-the-three-pamphlets": 1,
     "review-identifies-dover-republication-of-the-1968-book": 1,
     "review-identifies-the-original-photographic-offset-citation-and-pagination": 1,
+    "revised-cover-retains-the-same-report-number-and-notes-the-july-update": 1,
     "revised-manuscript": 1,
     "revised-manuscript-gives-the-april-draft-and-may-revision-dates": 1,
     "revised-preface-documents-uw-graduate-course-use-and-later-editorial-contributions": 1,
@@ -6278,6 +6283,7 @@
     "original-uw-econometrics-paper": 3,
     "original-uw-study-materials": 3,
     "original-uw-thornton-paper": 1,
+    "original-uwee-report-cover": 4,
     "original-wiley-journal-record": 1,
     "original-wong-author-manuscript": 2,
     "original-wong-plenary-slides": 1,
@@ -6468,6 +6474,7 @@
     "researchworks-subject": 1147,
     "researchworks-title-page": 11,
     "reu": 255,
+    "revised-uwee-report-cover": 1,
     "rice-author-bibliography": 1,
     "rice-university-author-cv": 1,
     "rims-kokyuroku": 7,
@@ -7415,7 +7422,7 @@
     "uwb-stem-symposium": 9,
     "uwee-journal-manuscript": 1,
     "uwee-original-report-cover": 2,
-    "uwee-technical-report-index": 2,
+    "uwee-technical-report-index": 4,
     "uwee-technical-report-references": 2,
     "van-nostrand-publisher-announcement": 1,
     "vanderplas-author-repository": 1,
@@ -7525,7 +7532,7 @@
   },
   "records_by_type": {
     "abstract": 1,
-    "article": 25072,
+    "article": 25070,
     "book": 655,
     "book-appendix": 3,
     "book-chapter": 3867,
@@ -7588,7 +7595,7 @@
     "short-course": 2,
     "software": 1,
     "software-paper": 19,
-    "technical-report": 42,
+    "technical-report": 46,
     "thesis": 3,
     "undergraduate-thesis": 23,
     "working-paper": 21
