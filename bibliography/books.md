@@ -132,6 +132,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Sibe Mardešić, Jack Segal (1987). [Geometric Topology and Shape Theory](<https://doi.org/10.1007/bfb0081412>). Lecture notes in mathematics.
 - Norman E. Breslow, Nick E. Day (1987). [Statistical Methods in Cancer Research. Volume II: The Design and Analysis of Cohort Studies](<https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-II-The-Design-And-Analysis-Of-Cohort-Studies-1986>). International Agency for Research on Cancer.
 - Ramesh Gangolli, Veeravalli S. Varadarajan (1988). [Harmonic Analysis of Spherical Functions on Real Reductive Groups](<https://doi.org/10.1007/978-3-642-72956-0>). Springer eBooks.
+- George F. Carrier, Carl E. Pearson (1988). [Partial Differential Equations: Theory and Technique](<https://lccn.loc.gov/87028925>). Academic Press.
 - Andrew F. Siegel (1988). [Statistics and Data Analysis: An Introduction](<https://bkp.upatras.gr/Record/77114/Details>). Wiley.
 - Leon Jay Gleser, Michael D. Perlman, S. James Press, Allan R. Sampson (1989). [Contributions to Probability and Statistics](<https://doi.org/10.1007/978-1-4612-3678-8>). Springer eBooks.
 - R. R. Phelps (1989). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-662-21569-2>). Lecture notes in mathematics.
