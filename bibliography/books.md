@@ -67,6 +67,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - G. Lumer (1968). [Algèbres de fonctions et espaces de Hardy](<https://ci.nii.ac.jp/ncid/BA06769184>). Springer Berlin Heidelberg.
 - Ivan Niven, Herbert S. Zuckerman (1968). [An Introduction to the Theory of Numbers. Second Edition, First Corrected Printing](<https://archive.org/details/introductiontoth0000nive_c6n6>). John Wiley & Sons.
 - Branko Grünbaum, L. Danzer, V. Klee (1968). **Helly's Theorem and its Applications**. Translated by S. I. Zalgaller, edited by I. M. Yaglom. Mir Publ., Moscow 1968. 160 pp.
+- Richard S. Pierce (1968). [Introduction to the Theory of Abstract Algebras](<https://openlibrary.org/books/OL5608969M>). Holt, Rinehart and Winston.
 - R. M. Blumenthal, R. K. Getoor (1968). [Markov Processes and Potential Theory](<https://lccn.loc.gov/68018659>). Academic Press.
 - R. R. Phelps (1968). [Лекции о теоремах Шоке](<https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&I21DBN=IBIS_PRINT&P21DBN=IBIS&S21CNR=10&S21FMT=FULLW_print&S21P01=0&S21P02=0&S21P03=T%3D&S21STR=%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+%D0%BE+%D1%82%D0%B5%D0%BE%D1%80%D0%B5%D0%BC%D0%B0%D1%85+%D0%A8%D0%BE%D0%BA%D0%B5>). Мир (Mir), Moscow.
 - Ivan Niven, Herbert S. Zuckerman (1969). [Introducción a la teoría de los números](<https://biblioteca.unap.edu.pe/opac_css/index.php?lvl=notice_display&id=32893>). Limusa-Wiley.
@@ -537,6 +538,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Robert E. O’Malley (2014). [Historical Developments in Singular Perturbations](<https://doi.org/10.1007/978-3-319-11924-3>). Springer eBooks.
 - Stephen A. Mitchell (2014). [Homology of adjoint orbits via Morse theory](<https://sites.math.washington.edu/~mitchell/Morse/adjoint.pdf>). University of Washington.
 - Bruce A. Finlayson (2014). [Introduction to Chemical Engineering Computing](<https://www.wiley.com/en-ie/shop/general-introductory-chemical-engineering/introduction-to-chemical-engineering-computing-2nd-edition-updated-p-9781118888315>). John Wiley & Sons.
+- Richard S. Pierce (2014). [Introduction to the Theory of Abstract Algebras](<https://store.doverpublications.com/products/9780486799421>). Dover Publications.
 - Peter Guttorp (2014). [Kriging](<https://sites.stat.washington.edu/peter/PASI/PASI_Lecture1_Kriging.pdf#page=3>). 2014 Pan-American Advanced Study Institute on Spatio-Temporal Statistics.
 - R. R. Phelps (2014). [Lectures on Choquet’s Theorem. Springer MyCopy Printing](<https://books.google.com/books?id=7MfDoQEACAAJ>). Springer My Copy UK.
 - Jonathon D. Brown (2014). [Linear Models in Matrix Form: A Hands-On Approach for the Behavioral Sciences](<https://doi.org/10.1007/978-3-319-11734-8>). Springer eBooks.
@@ -551,6 +553,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Matthew M. Conroy, Jennifer L. Taggart (2015). [An Introduction to Mathematical Reasoning](<https://sites.math.washington.edu/~conroy/m300-general/ConroyTaggartIMR.pdf>). University of Washington.
 - Christian Hennig, Marina Meila, Fionn Murtagh, Roberto Rocci (2015). [Handbook of Cluster Analysis](<https://www.routledge.com/Handbook-of-Cluster-Analysis/Hennig-Meila-Murtagh-Rocci/p/book/9780367570408>). Chapman & Hall/CRC.
 - Stephen A. Mitchell (2015). [Injectives and Ext](<https://sites.math.washington.edu/~mitchell/Algh/ext.pdf>). University of Washington.
+- Richard S. Pierce (2015). [Introduction to the Theory of Abstract Algebras](<https://store.doverpublications.com/products/9780486789989>). Dover Publications.
 - Stephen A. Mitchell (2015). [Lecture on CW-complexes](<https://sites.math.washington.edu/~mitchell/Atop/cw.pdf>). University of Washington.
 - Angus Chung (2015). [Notes on Homological Algebra](<https://sites.math.washington.edu/~mitchell/Algh/chung.pdf>). University of Washington.
 - Barry Mazur, William A. Stein (2015). [Prime Numbers and the Riemann Hypothesis](<https://doi.org/10.1017/cbo9781316182277>). Cambridge University Press eBooks.
