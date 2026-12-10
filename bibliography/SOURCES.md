@@ -323,6 +323,8 @@ For an ID-based refresh, save the complete list responses in the query snapshot'
 
 - The German National Library preserves the title page and contents of the 2003 eighth edition of *Makroökonomik*. The catalog records all 20 numbered chapters with their printed German titles and opening pages. [Original title page and contents](https://d-nb.info/967187117/04#page=1)
 
+- Richard Startz’s bibliography identifies the 2007 *EViews Illustrated* and the publisher-prepared Version 7 revision from 2009. Library records give the Version 7 ISBN and Irvine imprint. The author’s bibliography supplies the 2007 citation. [Author bibliography](https://faculty.econ.ucsb.edu/~startz/vita.pdf#page=10) · [Version 7 catalog record](https://openlibrary.org/books/OL25541540M/EViews_illustrated_for_version_7)
+
 ## Gaps in verified coverage
 
 The complete historical roster and its publication record still need reconstruction. Particular gaps include print-only mathematics dissertations and reports, early institutional monograph series, mathematics published outside mathematics departments, older textbooks with no affiliation fields, and undergraduate projects that circulated privately or lacked permanent deposits. The sources above cannot establish the full universe of those works. National library records and author bibliographies can corroborate works found in historic catalogs, appointment rosters, and physical archival finding aids.

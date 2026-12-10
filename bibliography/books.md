@@ -364,6 +364,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Thomas Lumley (2007). [Complex Survey Samples in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss.pdf>). Washington Statistical Society.
 - Beth Kelly (2007). [Criteria for Smoothness of X_w](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=12>). Lectures on Schubert Varieties.
 - Anton Dochtermann (2007). [Divided difference operators and the Chow cohomology of the flag variety](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=32>). Lectures on Schubert Varieties.
+- Richard Startz (2007). **EViews Illustrated**. Quantitative Micro Software.
 - Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). SIAM.
 - Soojin Cho (2007). [Flag Variety](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=2>). Lectures on Schubert Varieties.
 - Brant Jones (2007). [Fulton’s Essential Set](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=6>). Lectures on Schubert Varieties.
@@ -416,6 +417,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - M. Elizabeth Halloran, Ira M. Longini, Claudio José Struchiner (2009). [Design and Analysis of Vaccine Studies](<https://doi.org/10.1007/978-0-387-68636-3>). Statistics for biology and health.
 - Galen R. Shorack, Jon A. Wellner (2009). [Empirical Processes with Applications to Statistics](<https://my.siam.org/Store/Product/viewproduct/?ProductId=798>). Society for Industrial and Applied Mathematics.
 - Bryan R. Kestenbaum (2009). [Epidemiology and Biostatistics](<https://doi.org/10.1007/978-0-387-88433-2>). Springer eBooks.
+- Richard Startz (2009). [EViews Illustrated for Version 7](<https://openlibrary.org/books/OL25541540M/EViews_illustrated_for_version_7>). Quantitative Micro Software.
 - John Sylvester (2009). [Fixed Frequency Inverse Source Problems](<https://sites.math.washington.edu/~sylvest/papers/delaware-summer-notes.pdf>). Delaware Summer School on Inverse Scattering.
 - Asen L. Dontchev, Ralph Tyrrell Rockafellar (2009). [Implicit Functions and Solution Mappings: A View from Variational Analysis](<https://doi.org/10.1007/978-0-387-87821-8>). Springer monographs in mathematics.
 - Theo S. Eicher, Thomas Strobel (2009). [Information Technology and Productivity Growth: German Trends and OECD Comparisons](<https://www.e-elgar.com/shop/usd/information-technology-and-productivity-growth-9781848440913.html>). Edward Elgar Publishing.
