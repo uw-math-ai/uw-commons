@@ -75,10 +75,12 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Carl B. Allendoerfer, Cletus O. Oakley (1967). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - Branko Grünbaum (1967). **Graphs and complexes**. University of Washington.
 - Martin Arkowitz, C. R. Curjel (1967). [Groups of Homotopy Classes](<https://doi.org/10.1007/bfb0099647>). Lecture notes in mathematics.
+- Carl B. Allendoerfer, Cletus O. Oakley (1967). [Introducción moderna a la matemática superior](<https://biblioeco.unsa.edu.ar/pmb/opac_css/index.php?lvl=notice_display&id=4871>). McGraw-Hill.
 - G. Lumer (1968). [Algèbres de fonctions et espaces de Hardy](<https://ci.nii.ac.jp/ncid/BA06769184>). Springer Berlin Heidelberg.
 - Ivan Niven, Herbert S. Zuckerman (1968). [An Introduction to the Theory of Numbers. Second Edition, First Corrected Printing](<https://archive.org/details/introductiontoth0000nive_c6n6>). John Wiley & Sons.
 - Carl B. Allendoerfer, Cletus O. Oakley (1968). [Fundamentos de matemáticas universitarias](<https://biblioeco.unsa.edu.ar/pmb/opac_css/index.php?lvl=notice_display&id=4861>). McGraw-Hill.
 - Branko Grünbaum, L. Danzer, V. Klee (1968). **Helly's Theorem and its Applications**. Translated by S. I. Zalgaller, edited by I. M. Yaglom. Mir Publ., Moscow 1968. 160 pp.
+- Carl B. Allendoerfer, Cletus O. Oakley (1968). [Introducción moderna a la matemática superior](<https://unaf.opac.com.ar/pergamo/documento.php?id=UNAF.1.1378&recno=1378&ui=1>). McGraw-Hill.
 - Richard S. Pierce (1968). [Introduction to the Theory of Abstract Algebras](<https://openlibrary.org/books/OL5608969M>). Holt, Rinehart and Winston.
 - R. M. Blumenthal, R. K. Getoor (1968). [Markov Processes and Potential Theory](<https://lccn.loc.gov/68018659>). Academic Press.
 - R. R. Phelps (1968). [Лекции о теоремах Шоке](<https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&I21DBN=IBIS_PRINT&P21DBN=IBIS&S21CNR=10&S21FMT=FULLW_print&S21P01=0&S21P02=0&S21P03=T%3D&S21STR=%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+%D0%BE+%D1%82%D0%B5%D0%BE%D1%80%D0%B5%D0%BC%D0%B0%D1%85+%D0%A8%D0%BE%D0%BA%D0%B5>). Мир (Mir), Moscow.
@@ -95,6 +97,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - R. Tyrrell Rockafellar (1970). [Convex Analysis](<https://press.princeton.edu/books/paperback/9780691015866/convex-analysis>). Princeton University Press.
 - Carl B. Allendoerfer, Cletus O. Oakley (1970). [Fundamentos de matemáticas universitarias](<https://pmb.unjbg.edu.pe/opac_css/index.php?lvl=notice_display&id=33865>). McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1971). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
+- Carl B. Allendoerfer, Cletus O. Oakley (1971). [Introducción moderna a la matemática superior](<https://pmb.unjbg.edu.pe/opac_css/index.php?lvl=notice_display&id=6093>). McGraw-Hill.
 - John Rainwater (1972). **A non-reflexive Banach space has non-smooth third conjugate space**. Rainwater Seminar Notes, University of Washington.
 - Ivan Niven, Herbert S. Zuckerman (1972). [An Introduction to the Theory of Numbers. Third Edition](<https://lccn.loc.gov/73178149>). John Wiley & Sons.
 - B. Grünbaum (1972). [Arrangements and Spreads](<https://doi.org/10.1090/cbms/010>). CBMS Regional Conference Series in Mathematics.
