@@ -1,7 +1,7 @@
 {
   "files": {
     "1900s.jsonl": 13,
-    "1910s.jsonl": 72,
+    "1910s.jsonl": 73,
     "1920s.jsonl": 254,
     "1930s.jsonl": 143,
     "1940s.jsonl": 98,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1272,
-    "work_url": 47176
+    "work_url": 47177
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48458,
+  "records": 48459,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -830,6 +830,7 @@
     "contemporary-uw-report-confirms-uw-student-and-oral-award": 1,
     "contemporary-uw-seminar-with-same-title": 1,
     "contemporary-uw-tacoma-record-confirms-assistant-professor-appointment": 1,
+    "contemporary-uw-university-catalog-verifies-bell-appointment": 1,
     "contemporary-workshop-program-confirms-the-authors-uw-affiliation": 1,
     "contents-confirms-title-affiliation-and-starting-page": 1,
     "contents-misspells-author-surname": 1,
@@ -1461,6 +1462,7 @@
     "later-bibliography-cites-a-longer-title-for-the-same-report-number": 1,
     "later-digital-release-verifies-same-title-and-page-range": 6,
     "later-group-project-links-this-spring-2007-comparator": 1,
+    "later-issue-reprints-the-same-problem-with-its-original-citation": 1,
     "later-orbital-analysis-citing-article": 1,
     "later-paper-cites-the-report-and-its-fully-qualified-series-number": 1,
     "later-proceedings-title-page-verifies-the-same-project-and-uw-byline": 1,
@@ -2047,6 +2049,7 @@
     "original-numbered-first-page-confirms-title-and-byline": 7,
     "original-numbered-last-page": 7,
     "original-numbered-page-verifies-the-ending-page": 3,
+    "original-numbered-problem-credits-bell-in-seattle": 1,
     "original-numbered-problem-credits-moritz-and-uw": 1,
     "original-numbered-problem-prints-bell-and-the-uw-affiliation": 2,
     "original-numbered-problem-prints-moritzs-name-and-uw-affiliation": 1,
@@ -4976,7 +4979,7 @@
     "mitp-print-preview": 1,
     "monthly-journal-section": 1,
     "monthly-mathematics-clubs": 16,
-    "monthly-original-issue": 30,
+    "monthly-original-issue": 31,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
     "msp": 4,
@@ -5930,7 +5933,7 @@
     "uw-finlayson-education-bibliography": 2,
     "uw-fluid-mechanics": 2,
     "uw-funlab-paper": 1,
-    "uw-general-catalog": 368,
+    "uw-general-catalog": 369,
     "uw-general-catalog-degree-roster": 1,
     "uw-general-catalog-faculty-publications": 99,
     "uw-graduation-announcement": 1,
@@ -6351,7 +6354,7 @@
     "manual": 1,
     "manuscript": 5,
     "masters-thesis": 1047,
-    "mathematical-problem": 13,
+    "mathematical-problem": 14,
     "other": 117,
     "preprint": 2553,
     "problem-set": 53,
