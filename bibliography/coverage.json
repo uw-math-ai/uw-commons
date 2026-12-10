@@ -2,7 +2,7 @@
   "files": {
     "1900s.jsonl": 13,
     "1910s.jsonl": 58,
-    "1920s.jsonl": 148,
+    "1920s.jsonl": 154,
     "1930s.jsonl": 98,
     "1940s.jsonl": 98,
     "1950s.jsonl": 498,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1255,
-    "work_url": 47022
+    "work_url": 47028
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48287,
+  "records": 48293,
   "records_by_evidence": {
     "1991-contemporary-review-cites-the-1990-volume": 1,
     "1998-book-imprint-and-event": 29,
@@ -1336,6 +1336,7 @@
     "journal-acceptance": 1,
     "journal-archive-identifies-two-uw-author-affiliations": 1,
     "journal-archive-item": 13,
+    "journal-archive-or-doi-registration-identifies-work": 5,
     "journal-article": 3,
     "journal-article-byline-and-first-page": 1,
     "journal-article-identifies-thesis-and-advisor": 1,
@@ -3143,6 +3144,7 @@
     "publisher-report-metadata": 1,
     "publisher-repository-confirms-the-host-collection-and-print-isbn": 2,
     "publisher-reprint": 1,
+    "publisher-scan-and-file-metadata-identify-english-version": 1,
     "publisher-second-edition-and-uw-author-address": 1,
     "publisher-second-edition-section-and-pagination": 14,
     "publisher-section-of-2008-edition": 13,
@@ -3561,6 +3563,7 @@
     "university-hosted-manuscript-confirms-byline-and-recorded-version-details": 16,
     "university-identifies-companion-publication-and-uw-author": 1,
     "university-index-confirms-report-series-and-listing-date": 6,
+    "university-mathematics-faculty-bibliography": 12,
     "university-microfilms-edition-holding": 1,
     "university-of-washington-affiliation-on-related-1979-conference-paper": 1,
     "university-page-identifies-the-uw-research-center-as-a-conference-co-organizer": 15,
@@ -4633,7 +4636,7 @@
     "johns-hopkins-university-press-jstor": 1,
     "journal": 7,
     "journal-article": 17,
-    "journal-article-record": 5,
+    "journal-article-record": 10,
     "journal-author-biography": 1,
     "journal-bibliography": 14,
     "journal-copy": 2,
@@ -4670,6 +4673,7 @@
     "kit-library-reprint-holding": 2,
     "kit-mathematics-library": 1,
     "klee-bibliography": 119,
+    "knaw-publisher-scan": 1,
     "koblitz-bibliography": 101,
     "korean-ministry-library": 1,
     "korean-statistics-library-catalog": 1,
@@ -5722,7 +5726,7 @@
     "uw-funlab-paper": 1,
     "uw-general-catalog": 257,
     "uw-general-catalog-degree-roster": 1,
-    "uw-general-catalog-faculty-publications": 13,
+    "uw-general-catalog-faculty-publications": 24,
     "uw-graduation-announcement": 1,
     "uw-graphics-and-imaging-laboratory": 4,
     "uw-heagerty-course-materials": 1,
@@ -6101,11 +6105,11 @@
   },
   "records_by_type": {
     "abstract": 1,
-    "article": 25017,
+    "article": 25022,
     "book": 593,
     "book-appendix": 3,
     "book-chapter": 3736,
-    "book-review": 216,
+    "book-review": 217,
     "bulletin-article": 12,
     "commentary": 3,
     "conference-abstract": 3412,
