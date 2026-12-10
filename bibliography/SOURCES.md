@@ -321,6 +321,8 @@ For an ID-based refresh, save the complete list responses in the query snapshot'
 
 - Library catalogs and the Brazilian publisher identify nine Spanish, Portuguese, Italian, and German translations of the UW-era *Macroeconomics*. The 2013 Brazilian translation belongs to the 2011 English edition. The catalogs distinguish the 2004 and 2005 dates reported for the same Spanish ninth-edition ISBN. [Spanish eighth edition](https://catalogo.bacn.gov.py/opac_css/index.php?id=1731&lvl=categ_see) · [Spanish ninth edition](https://pergamo.unlam.edu.ar/pergamo/documento.php?id=PERGAMO.1.23995&recno=23995&ui=1) · [Brazilian eleventh edition](https://loja.grupoa.com.br/macroeconomia-p990555) · [German eighth edition](https://d-nb.info/967187117/04#page=1)
 
+- The German National Library preserves the title page and contents of the 2003 eighth edition of *Makroökonomik*. The catalog records all 20 numbered chapters with their printed German titles and opening pages. [Original title page and contents](https://d-nb.info/967187117/04#page=1)
+
 ## Gaps in verified coverage
 
 The complete historical roster and its publication record still need reconstruction. Particular gaps include print-only mathematics dissertations and reports, early institutional monograph series, mathematics published outside mathematics departments, older textbooks with no affiliation fields, and undergraduate projects that circulated privately or lacked permanent deposits. The sources above cannot establish the full universe of those works. National library records and author bibliographies can corroborate works found in historic catalogs, appointment rosters, and physical archival finding aids.
