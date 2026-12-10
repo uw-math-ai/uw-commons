@@ -2,7 +2,7 @@
   "files": {
     "1900s.jsonl": 13,
     "1910s.jsonl": 69,
-    "1920s.jsonl": 228,
+    "1920s.jsonl": 231,
     "1930s.jsonl": 137,
     "1940s.jsonl": 98,
     "1950s.jsonl": 498,
@@ -17,13 +17,13 @@
   },
   "link_coverage": {
     "citation_only": 10,
-    "venue_only": 1256,
+    "venue_only": 1259,
     "work_url": 47151
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48417,
+  "records": 48420,
   "records_by_evidence": {
     "1991-contemporary-review-cites-the-1990-volume": 1,
     "1998-book-imprint-and-event": 29,
@@ -778,6 +778,7 @@
     "contemporary-bibliographic-citation": 2,
     "contemporary-bibliographic-notice-confirms-dover-republication-title-and-year": 1,
     "contemporary-citation-of-dissertation": 2,
+    "contemporary-club-report-identifies-presentation-speaker-and-date": 3,
     "contemporary-coauthor-biographies-identify-uw-appointments": 1,
     "contemporary-cv-confirms-uw-statistics-appointment": 2,
     "contemporary-department-newsletter-confirms-presenter-and-research-topic": 2,
@@ -1659,6 +1660,7 @@
     "official-roster-verifies-mathematics-appointment": 5,
     "official-saturday-schedule-gives-title-presenter-and-uw-affiliation": 1,
     "official-schedule-identifies-the-item-and-research-team": 2,
+    "official-university-record-verifies-full-name-and-uw-student-affiliation": 3,
     "official-uw-seminar-date-and-speaker": 1,
     "official-volume-verifies-the-exact-chapter-title-and-byline": 1,
     "official-workshop-program": 1,
@@ -4939,6 +4941,7 @@
     "mit-primes-slides": 1,
     "mitp": 1,
     "mitp-print-preview": 1,
+    "monthly-mathematics-clubs": 3,
     "monthly-original-issue": 4,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
@@ -5893,7 +5896,7 @@
     "uw-finlayson-education-bibliography": 2,
     "uw-fluid-mechanics": 2,
     "uw-funlab-paper": 1,
-    "uw-general-catalog": 357,
+    "uw-general-catalog": 360,
     "uw-general-catalog-degree-roster": 1,
     "uw-general-catalog-faculty-publications": 99,
     "uw-graduation-announcement": 1,
@@ -6285,7 +6288,7 @@
     "conference-abstract": 3501,
     "conference-paper": 2710,
     "conference-poster": 16,
-    "conference-presentation": 974,
+    "conference-presentation": 977,
     "course": 14,
     "course-handout": 44,
     "course-outline": 5,
