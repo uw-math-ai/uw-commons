@@ -11,19 +11,19 @@
     "1980s.jsonl": 2620,
     "1990s.jsonl": 4558,
     "2000s.jsonl": 8889,
-    "2010s.jsonl": 14193,
+    "2010s.jsonl": 14194,
     "2020s.jsonl": 12583,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 987,
-    "work_url": 45853
+    "work_url": 45854
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46848,
+  "records": 46849,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -298,6 +298,7 @@
     "author-linked-presentation-slides": 1,
     "author-linked-proceedings-version": 1,
     "author-links-the-document": 10,
+    "author-links-the-original-2010-contest-submission": 1,
     "author-list-matches-presentation": 4,
     "author-listed-journal-citation": 1,
     "author-listed-series-parts": 1,
@@ -2084,6 +2085,7 @@
     "published-citation-and-uw-byline": 1,
     "published-citation-identifies-thesis-date-and-original-university-url": 1,
     "published-citation-to-uw-and-maryland-preprint": 1,
+    "published-contest-results-identify-title-authors-uw-and-advisor": 1,
     "published-continuation-identifies-uw-bothell-authors": 1,
     "published-contributed-abstract-byline-and-uw-affiliation": 2,
     "published-contributor-affiliation": 2,
@@ -3108,7 +3110,7 @@
     "author-paper": 2,
     "author-preface": 1,
     "author-proceedings-bibliography": 1,
-    "author-publication-list": 2,
+    "author-publication-list": 3,
     "author-publications": 7,
     "author-published-copy": 7,
     "author-research-biosketch": 1,
@@ -4086,6 +4088,7 @@
     "uhlmann-publications": 3,
     "uhlmann-published-citation": 1,
     "uhlmann-survey": 1,
+    "umap-2010-mcm-results": 1,
     "umap-original-issue": 7,
     "umich-biostat-working-papers": 2,
     "umn-statistics-author-copy": 1,
@@ -4569,7 +4572,7 @@
     "proceedings-article": 12,
     "reference-entry": 192,
     "rejoinder": 2,
-    "report": 1607,
+    "report": 1608,
     "report-section": 22,
     "reprint": 1,
     "research-announcement": 1,
