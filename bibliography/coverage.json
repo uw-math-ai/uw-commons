@@ -11,7 +11,7 @@
     "1970s.jsonl": 1781,
     "1980s.jsonl": 2677,
     "1990s.jsonl": 4743,
-    "2000s.jsonl": 9435,
+    "2000s.jsonl": 9442,
     "2010s.jsonl": 14537,
     "2020s.jsonl": 12838,
     "undated.jsonl": 205
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 11,
     "venue_only": 1418,
-    "work_url": 47574
+    "work_url": 47581
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49003,
+  "records": 49010,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -1524,6 +1524,7 @@
     "individually-indexed-note-identifies-issue-and-print-pages": 3,
     "individually-indexed-note-in-the-classroom-notes-section": 12,
     "institute-gives-workshop-dates-and-report-number": 3,
+    "institute-identifies-workshop-and-report-number": 7,
     "institute-lists-title-report-number-and-workshop-dates": 4,
     "institute-site-indexes-a-separate-post-date-from-the-date-printed-in-the-paper": 1,
     "institution-and-original-title-page": 4,
@@ -3011,10 +3012,12 @@
     "printed-report-confirms-the-title-byline-and-uw-affiliation": 4,
     "printed-report-confirms-work-carried-out-at-uw": 1,
     "printed-report-credits-2005-symposium": 1,
+    "printed-report-gives-talk-title-and-presenter-credit": 7,
     "printed-report-identifies-bylines-report-number-and-first-page": 1,
     "printed-report-identifies-title-byline-and-abstract": 4,
     "printed-report-identifies-title-byline-and-abstract-number": 4,
     "printed-report-identifies-title-byline-and-entry": 33,
+    "printed-report-identifies-uw-affiliation-of-the-named-researcher": 7,
     "printed-report-number-byline-and-date": 1,
     "printed-report-verifies-numbered-abstract-title-and-byline": 4,
     "printed-report-verifies-title-byline-and-abstract": 1,
@@ -5684,10 +5687,11 @@
     "meila-chapter-manuscript": 1,
     "meila-uw-papers": 1,
     "messenger-of-mathematics": 5,
-    "mfo-published-workshop-abstract": 7,
+    "mfo-published-workshop-abstract": 14,
     "mfo-published-workshop-roster": 4,
+    "mfo-uw-affiliation": 7,
     "mfo-workshop-participant-roster": 3,
-    "mfo-workshop-report-metadata": 7,
+    "mfo-workshop-report-metadata": 14,
     "michael-bibliography": 97,
     "microsoft-research-tutorial": 1,
     "miis-archive": 8,
@@ -7141,7 +7145,7 @@
     "book-review": 219,
     "bulletin-article": 12,
     "commentary": 3,
-    "conference-abstract": 3699,
+    "conference-abstract": 3706,
     "conference-paper": 2715,
     "conference-poster": 16,
     "conference-presentation": 1012,
