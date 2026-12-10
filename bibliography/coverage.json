@@ -10,7 +10,7 @@
     "1970s.jsonl": 1671,
     "1980s.jsonl": 2585,
     "1990s.jsonl": 4367,
-    "2000s.jsonl": 8366,
+    "2000s.jsonl": 8378,
     "2010s.jsonl": 12978,
     "2020s.jsonl": 12287,
     "undated.jsonl": 132
@@ -18,13 +18,13 @@
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 854,
-    "work_url": 43684
+    "work_url": 43696
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 44546,
+  "records": 44558,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "a-fellow-contributor-cites-the-event-dates-and-location": 1,
@@ -1008,6 +1008,7 @@
     "organizer-abstract-confirms-title-and-byline": 2,
     "organizer-abstract-identifies-presentation-and-research-topic": 92,
     "organizer-archive": 29,
+    "organizer-archive-identifies-the-meetings-dates-and-host-city": 12,
     "organizer-award-lecture": 1,
     "organizer-byline-affiliations-and-presentation-date": 1,
     "organizer-conference-year": 1,
@@ -1310,7 +1311,7 @@
     "printed-abstract-verifies-the-authors-and-uw-biostatistics-byline": 2,
     "printed-abstract-verifies-the-title-byline-uw-affiliation-and-abstract-number": 5,
     "printed-abstract-verifies-title-byline-and-session": 3,
-    "printed-abstract-verifies-title-byline-and-uw-affiliation": 2,
+    "printed-abstract-verifies-title-byline-and-uw-affiliation": 14,
     "printed-acknowledgment-identifies-uw-research-support": 1,
     "printed-acknowledgment-of-uw-dissertation-advisor": 1,
     "printed-acknowledgments-identify-uw-appointment": 16,
@@ -1992,6 +1993,7 @@
     "scheduled-lecture-series": 3,
     "scheduled-title-and-presenter": 1,
     "scheduled-workshop-presentation": 22,
+    "scientific-program-verifies-session-date": 12,
     "second-author-independently-lists-pages-39-through-51": 1,
     "second-edition-library-record-names-1990-first-edition": 1,
     "second-edition-paperback-library-record": 1,
@@ -2638,6 +2640,7 @@
     "international-biometric-society": 1,
     "international-biometric-society-archive": 2,
     "international-biometric-society-conference-announcement": 1,
+    "international-biometric-society-enar-2009": 12,
     "international-press": 1,
     "international-press-volume-contents": 1,
     "internet-archive": 2,
@@ -3491,7 +3494,7 @@
     "book-review": 216,
     "bulletin-article": 3,
     "commentary": 2,
-    "conference-abstract": 2712,
+    "conference-abstract": 2724,
     "conference-paper": 2520,
     "conference-poster": 2,
     "conference-presentation": 342,
