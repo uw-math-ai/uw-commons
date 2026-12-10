@@ -466,6 +466,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew Clark, Basel Alomair, Linda G. Bushnell, Radha Poovendran (2015). [Submodularity in Dynamics and Control of Networked Systems](<https://doi.org/10.1007/978-3-319-26977-1>). Communications and control engineering/Communications and control engineering series.
 - Stephen A. Mitchell (2015). [The Jacobson radical](<https://sites.math.washington.edu/~mitchell/Algh/jac.pdf>). University of Washington.
 - Gerald B. Folland (2016). [A Course in Abstract Harmonic Analysis, Second Edition](<https://doi.org/10.1201/b19172>). CRC Press.
+- Jake VanderPlas (2016). [A Whirlwind Tour of Python](<https://www.oreilly.com/library/view/a-whirlwind-tour/9781492037859/>). O’Reilly Media.
 - Josh Swanson (2016). [Algebraic Groups Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Algebraic_Groups_UW2014.pdf>). University of Washington.
 - Stephen A. Mitchell (2016). [An essay on spectral sequences](<https://sites.math.washington.edu/~mitchell/Atopc/spectral.pdf>). University of Washington.
 - J. Nathan Kutz, Steven L. Brunton, Bingni W. Brunton, Joshua L. Proctor (2016). [Dynamic Mode Decomposition: Data-Driven Modeling of Complex Systems](<https://amath.washington.edu/research/publications/dynamic-mode-decomposition-data-driven-modeling-complex-system>). SIAM.

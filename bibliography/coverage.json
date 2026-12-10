@@ -11,20 +11,20 @@
     "1980s.jsonl": 2587,
     "1990s.jsonl": 4370,
     "2000s.jsonl": 8419,
-    "2010s.jsonl": 13445,
+    "2010s.jsonl": 13446,
     "2020s.jsonl": 12354,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 855,
-    "work_url": 44276
+    "work_url": 44277
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 45139,
+  "records": 45140,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "a-fellow-contributor-cites-the-event-dates-and-location": 1,
@@ -187,6 +187,7 @@
     "author-confirmed-presentation": 1,
     "author-confirms-2007-issue-and-pagination": 1,
     "author-confirms-byline-and-paper-award": 1,
+    "author-confirms-citation-and-notebooks-adapted-from-uw-courses-and-workshops": 1,
     "author-confirms-doctoral-degree-title-year-and-committee": 1,
     "author-confirms-keynote-title-and-date": 1,
     "author-confirms-poster-and-meeting": 1,
@@ -1978,6 +1979,7 @@
     "publisher-identifies-indexed-link-with-second-edition": 1,
     "publisher-identifies-numbered-chapter-and-edition": 54,
     "publisher-identifies-numbered-chapter-in-seventh-edition": 1,
+    "publisher-identifies-online-isbn-month-and-uw-research-appointment": 1,
     "publisher-identifies-original-copyright-and-online-publication": 1,
     "publisher-identifies-original-hardcover-isbn-and-date": 1,
     "publisher-identifies-original-title-russian-title-imprint-year-and-isbn": 1,
@@ -2296,6 +2298,7 @@
     "university-confirms-student-research-and-uw-affiliation": 1,
     "university-confirms-undergraduate-geometric-mean-project-and-collaborator": 1,
     "university-dissertation-with-matching-method": 2,
+    "university-identifies-companion-publication-and-uw-author": 1,
     "university-microfilms-edition-holding": 1,
     "university-of-washington-affiliation-on-related-1979-conference-paper": 1,
     "university-profile-documents-uw-degree": 1,
@@ -3107,7 +3110,7 @@
     "orcid-author-window": 187,
     "oregon-department-of-transportation": 1,
     "oregon-state-mathematics": 1,
-    "oreilly": 2,
+    "oreilly": 3,
     "oreilly-china": 1,
     "oreilly-japan": 2,
     "oreilly-media": 2,
@@ -3543,7 +3546,7 @@
     "uw-earth-and-space-sciences": 2,
     "uw-earth-space-sciences": 1,
     "uw-economics": 1,
-    "uw-escience": 7,
+    "uw-escience": 8,
     "uw-faculty": 2,
     "uw-faculty-appointment": 41,
     "uw-faculty-author-cv": 2,
@@ -3728,6 +3731,7 @@
     "uwb-office-of-connected-learning": 1,
     "uwb-stem-symposium": 9,
     "van-nostrand-publisher-announcement": 1,
+    "vanderplas-author-repository": 1,
     "vanderplas-author-site": 6,
     "vanderplas-curriculum-vitae": 1,
     "verified-dissertation-citation": 2,
@@ -3791,7 +3795,7 @@
   "records_by_type": {
     "abstract": 1,
     "article": 24930,
-    "book": 523,
+    "book": 524,
     "book-chapter": 3138,
     "book-review": 216,
     "bulletin-article": 3,
