@@ -13,18 +13,18 @@
     "1990s.jsonl": 4817,
     "2000s.jsonl": 9528,
     "2010s.jsonl": 14566,
-    "2020s.jsonl": 12850,
+    "2020s.jsonl": 12852,
     "undated.jsonl": 205
   },
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1422,
-    "work_url": 47877
+    "work_url": 47879
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49311,
+  "records": 49313,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -667,6 +667,7 @@
     "bruck-gives-the-edition-year-place-publisher-pagination-and-table-contents": 2,
     "byline-and-footnote-document-uw-research": 1,
     "byline-identifies-the-uw-modeling-group": 1,
+    "byline-identifies-uw-affiliation": 5,
     "byline-title-and-introduction": 1,
     "byline-uw-affiliation-and-draft-month-on-original": 3,
     "calendar-gives-june-7-event-date-and-room": 1,
@@ -4247,6 +4248,7 @@
     "repository-confirms-submission-date-and-version-history": 4,
     "repository-confirms-the-later-registration-under-the-same-title-and-byline": 2,
     "repository-confirms-title-byline-and-deposit-date": 1,
+    "repository-confirms-title-byline-and-first-posting": 2,
     "repository-confirms-title-byline-and-original-submission-date": 5,
     "repository-confirms-title-degree-and-permanent-identifier": 1,
     "repository-confirms-uw-affiliation-and-issue-citation": 1,
@@ -4698,6 +4700,7 @@
     "uw-author-hosted-book-bibliography": 1,
     "uw-author-identifies-the-chinese-edition-press-year-and-coauthors": 24,
     "uw-author-identifies-the-edition-and-mathematical-chapter-sequence": 40,
+    "uw-author-lists-the-preprint": 2,
     "uw-author-manuscript-confirms-byline-and-both-uw-affiliations": 5,
     "uw-author-project-archive-for-the-paper": 1,
     "uw-author-provides-the-abstract-of-his-chapter": 2,
@@ -5148,6 +5151,7 @@
     "arxiv-author-deposit": 2,
     "arxiv-first-version": 14,
     "arxiv-first-version-pdf": 2,
+    "arxiv-full-text": 5,
     "arxiv-manuscript": 43,
     "arxiv-original-affiliation-page": 1,
     "arxiv-original-author-manuscript": 1,
@@ -5156,6 +5160,7 @@
     "arxiv-original-manuscript": 21,
     "arxiv-original-preprint": 1,
     "arxiv-original-title-page": 9,
+    "arxiv-preprint": 2,
     "arxiv-report-deposit": 2,
     "arxiv-submission-history": 7,
     "arxiv-submission-record": 8,
@@ -7146,6 +7151,7 @@
     "uw-faculty": 2,
     "uw-faculty-appointment": 41,
     "uw-faculty-author-cv": 2,
+    "uw-faculty-bibliography": 2,
     "uw-faculty-biography": 1,
     "uw-faculty-curriculum-vitae": 14,
     "uw-faculty-cv": 3,
@@ -7605,7 +7611,7 @@
     "masters-thesis": 1049,
     "mathematical-problem": 21,
     "other": 117,
-    "preprint": 2556,
+    "preprint": 2558,
     "problem-set": 53,
     "problem-solution": 24,
     "proceedings-article": 18,
