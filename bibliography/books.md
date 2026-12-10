@@ -727,6 +727,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (undated). [Reconstruction Theory](<https://sites.math.washington.edu/~warner/ReconTh_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Sets and Classes: Operational Theory](<https://sites.math.washington.edu/~warner/Sets_and_Classes.pdf>). University of Washington.
 - Garth Warner (undated). [Surfaces and Area](<https://sites.math.washington.edu/~warner/a101_surfaces_and_area.pdf>). University of Washington.
+- Robert Edouard Moritz (undated). **The College Engineering Notebook**. Ginn and Company.
 - Garth Warner (undated). [The Exponential World](<https://sites.math.washington.edu/~warner/the_exponential_world.pdf>). University of Washington.
 - Garth Warner (undated). [Topics in Topology and Homotopy Theory](<https://sites.math.washington.edu/~warner/TTHT_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Zeros](<https://sites.math.washington.edu/~warner/Warner_Zeros.pdf>). University of Washington.

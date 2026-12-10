@@ -13,17 +13,17 @@
     "2000s.jsonl": 9419,
     "2010s.jsonl": 14533,
     "2020s.jsonl": 12838,
-    "undated.jsonl": 204
+    "undated.jsonl": 205
   },
   "link_coverage": {
     "citation_only": 10,
-    "venue_only": 1281,
+    "venue_only": 1282,
     "work_url": 47205
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48496,
+  "records": 48497,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -85,6 +85,7 @@
     "alternate-accession-resolves-to-an-identical-scan": 2,
     "alternate-workshop-citation-with-identical-series-issue-and-pagination": 1,
     "amended-title-page-confirms-authors-uw-affiliations-and-amendment-date": 1,
+    "ams-review-describes-the-two-companion-student-notebooks": 1,
     "announcement-dates-guttorp-workshop-to-november-3": 1,
     "announcement-dates-sampson-workshop-to-november-3": 1,
     "announcement-identifies-uw-as-host-and-ishimaru-as-conference-cochair": 1,
@@ -790,6 +791,7 @@
     "contemporary-cv-confirms-uw-statistics-appointment": 2,
     "contemporary-department-newsletter-confirms-presenter-and-research-topic": 2,
     "contemporary-faculty-directory": 18,
+    "contemporary-faculty-roster-verifies-moritzs-mathematics-appointment": 1,
     "contemporary-federal-index-confirms-journal-pagination-and-the-mathematics-education-debate": 1,
     "contemporary-federal-index-confirms-title-date-and-pages": 1,
     "contemporary-funding-report-identifies-uw-operator-theory-research": 1,
@@ -815,6 +817,7 @@
     "contemporary-reference-to-numbered-uw-technical-report": 2,
     "contemporary-reference-with-uw-venue": 1,
     "contemporary-report-credits-lecture-and-lecturer-affiliation": 26,
+    "contemporary-review-identifies-title-author-publisher-and-tables": 1,
     "contemporary-review-of-haller-article-cites-full-pages-and-fascicles": 1,
     "contemporary-thesis-year": 4,
     "contemporary-undergraduate-roster-confirms-full-name-and-uw-enrollment": 1,
@@ -4178,6 +4181,7 @@
     "ams-bulletin-abstracts": 2,
     "ams-central-section-speaker-slides": 1,
     "ams-contemporary-mathematics-volume": 1,
+    "ams-contemporary-review": 1,
     "ams-crossref-deposit": 4,
     "ams-current-events-bulletin": 1,
     "ams-doctoral-survey": 303,
@@ -4986,6 +4990,7 @@
     "mathematics-exchange": 1,
     "mathematics-genealogy": 2,
     "mathematics-genealogy-project": 102,
+    "mathematics-teacher-original-review": 1,
     "mathnet-author-affiliation": 1,
     "mathnet-publisher-announcement": 1,
     "mathtube-poster": 1,
@@ -5981,7 +5986,7 @@
     "uw-finlayson-education-bibliography": 2,
     "uw-fluid-mechanics": 2,
     "uw-funlab-paper": 1,
-    "uw-general-catalog": 395,
+    "uw-general-catalog": 396,
     "uw-general-catalog-degree-roster": 1,
     "uw-general-catalog-faculty-publications": 99,
     "uw-graduation-announcement": 1,
@@ -6364,7 +6369,7 @@
   "records_by_type": {
     "abstract": 1,
     "article": 25049,
-    "book": 595,
+    "book": 596,
     "book-appendix": 3,
     "book-chapter": 3737,
     "book-review": 217,
