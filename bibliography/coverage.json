@@ -10,7 +10,7 @@
     "1970s.jsonl": 1745,
     "1980s.jsonl": 2654,
     "1990s.jsonl": 4720,
-    "2000s.jsonl": 9335,
+    "2000s.jsonl": 9356,
     "2010s.jsonl": 14533,
     "2020s.jsonl": 12840,
     "undated.jsonl": 198
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1251,
-    "work_url": 46928
+    "work_url": 46949
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48189,
+  "records": 48210,
   "records_by_evidence": {
     "1991-contemporary-review-cites-the-1990-volume": 1,
     "1998-book-imprint-and-event": 29,
@@ -2020,6 +2020,7 @@
     "original-report-gives-exact-title-byline-and-april-manuscript-date": 1,
     "original-report-gives-the-1999-manuscript-date-and-uw-byline": 1,
     "original-report-lists-uw-affiliation-and-henry-cohn-as-advisor": 1,
+    "original-report-opening-verifies-title-byline-and-research-topic": 21,
     "original-report-title-page-confirms-the-exact-byline-and-uw-affiliation": 3,
     "original-report-verifies-title-series-month-byline-and-uw-appointment": 1,
     "original-results-obtained-while-visiting-uw": 1,
@@ -3538,6 +3539,7 @@
     "uw-advisor-confirms-undergraduate-research-project": 3,
     "uw-advisor-identifies-honors-thesis-on-toroidal-graph-embeddings": 1,
     "uw-advisor-lists-the-dissertation-title-student-and-year": 1,
+    "uw-advisor-roster-identifies-project-and-academic-quarter": 21,
     "uw-advisor-roster-identifies-the-project": 1,
     "uw-affiliated-presenter-credits-this-joint-research": 2,
     "uw-affiliation-in-official-delegation": 1,
@@ -5531,6 +5533,7 @@
     "uw-ccar-year-6": 1,
     "uw-center-for-clean-air-research-year-6": 5,
     "uw-chapter-proof": 1,
+    "uw-chemical-engineering-undergraduate-roster": 21,
     "uw-cicoes-author-profile": 18,
     "uw-cicoes-publications": 96,
     "uw-civil-and-environmental-engineering": 1,
@@ -5853,6 +5856,7 @@
     "uw-ultracold-atoms-group": 1,
     "uw-undergraduate-academic-affairs": 607,
     "uw-undergraduate-research-index": 1,
+    "uw-undergraduate-research-report": 21,
     "uw-undergraduate-research-symposium": 880,
     "uw-undergraduate-research-title-page": 1,
     "uw-urban-freight-lab": 1,
@@ -6031,7 +6035,7 @@
     "proceedings-article": 14,
     "reference-entry": 194,
     "rejoinder": 2,
-    "report": 1702,
+    "report": 1723,
     "report-section": 22,
     "reprint": 1,
     "research-abstract": 3,
