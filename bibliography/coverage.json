@@ -2,7 +2,7 @@
   "files": {
     "1890s.jsonl": 2,
     "1900s.jsonl": 22,
-    "1910s.jsonl": 107,
+    "1910s.jsonl": 106,
     "1920s.jsonl": 254,
     "1930s.jsonl": 143,
     "1940s.jsonl": 98,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1285,
-    "work_url": 47210
+    "work_url": 47209
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48505,
+  "records": 48504,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -1518,6 +1518,7 @@
     "library-catalog-record-for-two-volume-edition": 1,
     "library-catalog-verifies-proceedings-title-editor-and-holdings": 1,
     "library-citation-holdings-and-original-imprint": 1,
+    "library-citation-matches-author-date-publishers-and-pagination": 1,
     "library-cites-original-hardcover-and-imprint": 1,
     "library-cites-original-print-edition-and-pagination": 1,
     "library-confirms-the-symposium-dates-venue-and-associated-north-holland-imprint": 1,
@@ -2652,6 +2653,7 @@
     "printed-report-verifies-title-byline-and-abstract": 1,
     "printed-reprint-statement": 1,
     "printed-research-acknowledgment": 1,
+    "printed-review-corroborates-pagination-and-distinguishes-the-spherical-only-volume": 1,
     "printed-roster-corroborates-alicia-cantons-uw-affiliation": 1,
     "printed-roster-corroborates-ana-granados-uw-affiliation": 1,
     "printed-roster-gives-correct-name-and-uw-affiliation": 1,
@@ -3379,6 +3381,7 @@
     "publisher-title-and-issue-pagination": 1,
     "publisher-title-author-isbn-and-release-date": 1,
     "publisher-title-full-byline-and-proceedings-pagination": 1,
+    "publisher-title-page-confirms-full-title-edition-year-and-uw-affiliation": 1,
     "publisher-title-with-footnote-removed": 1,
     "publisher-translation": 4,
     "publisher-verifies-article-byline-and-pagination": 1,
@@ -4497,7 +4500,7 @@
     "chiu-presentation-slides": 1,
     "cidid-august-2016-newsletter": 1,
     "cinii": 2,
-    "cinii-books": 22,
+    "cinii-books": 23,
     "cinii-books-holdings": 3,
     "cinii-conference-bibliography": 1,
     "cinii-library-record": 2,
@@ -5105,6 +5108,7 @@
     "national-repository-library": 1,
     "national-technical-reports-library": 1,
     "national-union-catalog": 5,
+    "nature-contemporary-review": 1,
     "nature-published-article": 1,
     "naval-research-reviews": 1,
     "nber": 2,
@@ -6355,6 +6359,7 @@
     "wiley-modeling-and-simulation-chapter": 1,
     "wiley-modeling-and-simulation-last-page": 1,
     "wiley-online-books": 1,
+    "wiley-original-title-page": 1,
     "wiley-print-preface": 1,
     "wiley-proceedings": 1,
     "wiley-published-article": 1,
@@ -6404,7 +6409,7 @@
   "records_by_type": {
     "abstract": 1,
     "article": 25050,
-    "book": 597,
+    "book": 596,
     "book-appendix": 3,
     "book-chapter": 3737,
     "book-review": 217,

@@ -13,7 +13,6 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Robert E. Moritz (1912). [Elements of Plane Trigonometry: High School Edition](<https://ci.nii.ac.jp/ncid/BB03164344>). John Wiley & Sons.
 - Robert E. Moritz (1913). [A Text-Book on Spherical Trigonometry](<https://ci.nii.ac.jp/ncid/BA55609253>). John Wiley & Sons and Chapman & Hall.
 - Robert E. Moritz (1913). [Plane and Spherical Trigonometry (with Five-Place Tables): A Text-Book for Technical Schools and Colleges](<https://archive.org/details/planesphericaltr00mori>). John Wiley & Sons and Chapman & Hall.
-- Robert E. Moritz (1913). [Plane and spherical trigonometry : a text-book for technical schools and colleges](<https://ci.nii.ac.jp/ncid/BA2180842X>). Wiley eBooks.
 - Robert E. Moritz (1914). [Memorabilia Mathematica, or The Philomath’s Quotation-Book](<https://www.gutenberg.org/ebooks/44730>). Macmillan.
 - Eric Temple Bell (1915). [An Arithmetical Theory of Certain Numerical Functions](<https://archive.org/details/arithmeticaltheo00bellrich>). University of Washington Publications in Mathematical and Physical Sciences.
 - Robert E. Moritz (1915). [Elements of Plane Trigonometry: A Text-Book for High Schools, Technical Schools and Colleges](<https://books.google.com/books?id=UalPAAAAYAAJ>). John Wiley & Sons.
