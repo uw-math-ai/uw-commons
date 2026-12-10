@@ -156,6 +156,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (1990). **Quillen's work on the Atiyah-Swan Conjecture**. University of Washington.
 - Ivan Niven, Herbert S. Zuckerman, Hugh L. Montgomery (1991). [An Introduction to the Theory of Numbers. Fifth Edition](<https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/mathematics-16ma/number-theory-16mac/an-introduction-to-the-theory-of-numbers-978-0-471-62546-9>). John Wiley & Sons.
 - Thomas R. Fleming, David P. Harrington (1991). [Counting Processes and Survival Analysis](<https://archive.org/details/countingprocesse0000flem>). Wiley.
+- Akira Ishimaru (1991). [Electromagnetic Wave Propagation, Radiation, and Scattering](<https://opsv-fit.lib.fit.ac.jp/en/recordID/catalog.bib/BA12257959>). Prentice Hall.
 - Robert J. Marks (1991). [Introduction to Shannon Sampling and Interpolation Theory](<https://doi.org/10.1007/978-1-4613-9708-3>). Springer texts in electrical engineering.
 - Author unrecorded (1991). [Morphometric Tools for Landmark Data: Geometry and Biology](<https://www.cambridge.org/core/books/morphometric-tools-for-landmark-data/A18AD895945610BAD6396E76CEB512CD>).
 - Victor L. Klee, Stan Wagon (1991). [Old and New Unsolved Problems in Plane Geometry and Number Theory](<https://doi.org/10.1090/dol/011>). American Mathematical Society eBooks.
@@ -490,6 +491,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Asher Auel, Brendan Hassett, Anthony Várilly‐Alvarado, Bianca Viray (2017). [Brauer Groups and Obstruction Problems: Moduli Spaces and Arithmetic](<https://doi.org/10.1007/978-3-319-46852-5>). Progress in mathematics.
 - Joseph P. Romano, Andrew F. Siegel (2017). [Counterexamples in Probability and Statistics](<https://doi.org/10.1201/9781315140421>). Chapman & Hall/CRC.
 - Jake VanderPlas (2017). [Data Science mit Python: Das Handbuch für den Einsatz von IPython, Jupyter, NumPy, Pandas, Matplotlib, Scikit-Learn](<https://www.mitp.de/IT-WEB/KI-Data-Science/Data-Science-mit-Python.html>). mitp Verlag.
+- Akira Ishimaru (2017). [Electromagnetic Wave Propagation, Radiation, and Scattering: From Fundamentals to Applications](<https://doi.org/10.1002/9781119079699>). Wiley-IEEE Press.
 - Anna R. Karlin, Yuval Peres (2017). [Game Theory, Alive](<https://doi.org/10.1090/mbk/101>). American Mathematical Society eBooks.
 - José Manuel Magallanes Reyes (2017). [Introduction to Data Science for Social and Policy Research: Collecting and Organizing Data with R and Python](<https://doi.org/10.1017/9781316338599>). Cambridge University Press eBooks.
 - John E. Schaufelberger, Len Holm (2017). [Management of Construction Projects: A Constructor’s Perspective](<https://doi.org/10.4324/9781315529097>). Routledge eBooks.
