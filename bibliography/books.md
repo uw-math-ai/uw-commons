@@ -317,6 +317,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John M. Gottman, James D. Murray, Catherine C. Swanson, Rebecca Tyson, Kristin R. Swanson (2005). [The Mathematics of Marriage: Dynamic Nonlinear Models](<https://mitpress.mit.edu/9780262572309/the-mathematics-of-marriage/>). The MIT Press.
 - John Sylvester (2005). [The Support of a Far Field](<https://sites.math.washington.edu/~sylvest/papers/AIP2005.pdf>). Conference on Applied Inverse Problems.
 - Warner, Garth (2005). [Topics in Topology and Homotopy Theory](<https://hdl.handle.net/1773/2641>). Hopf Topology Archive.
+- John R. Skalski, Kristen E. Ryding, Joshua J. Millspaugh (2005). [Wildlife Demography: Analysis of Sex, Age, and Count Data](<https://doi.org/10.1016/b978-0-12-088773-6.x5000-7>). Elsevier Academic Press.
 - Haynes R. Miller, Douglas C. Ravenel, editors (2006). [Algebraic Topology. Seattle 1985. Electronic edition](<https://doi.org/10.1007/bfb0078737>). Springer-Verlag.
 - Venkatesan Guruswami (2006). [Algorithmic Results in List Decoding](<https://doi.org/10.1561/9781601980052>). now publishers, Inc. eBooks.
 - G. Lumer (2006). [Algèbres de fonctions et espaces de Hardy. Édition électronique](<https://doi.org/10.1007/BFb0096045>). Springer Berlin Heidelberg.
