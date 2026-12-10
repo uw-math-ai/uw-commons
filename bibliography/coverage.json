@@ -12,18 +12,18 @@
     "1990s.jsonl": 4558,
     "2000s.jsonl": 8889,
     "2010s.jsonl": 14194,
-    "2020s.jsonl": 12600,
+    "2020s.jsonl": 12602,
     "undated.jsonl": 184
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 988,
-    "work_url": 45922
+    "work_url": 45924
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46918,
+  "records": 46920,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -636,6 +636,7 @@
     "course-description-and-instructor-affiliation": 2,
     "course-outline-and-companion-exercises": 4,
     "course-reading-list": 2,
+    "course-showcase-confirms-term-and-project": 2,
     "cover-confirms-sampson-and-meiring-as-authors-and-gives-affiliations": 2,
     "cover-gives-conference-dates-and-location": 1,
     "cover-identifies-ramanaiah-as-uw-project-personnel": 1,
@@ -2930,6 +2931,7 @@
     "uw-work-and-edition": 5,
     "uw-working-group-archive-indexes-the-calendar": 53,
     "uw-working-group-index-lists-the-summer-session": 15,
+    "uw-writeup-gives-mathematical-development": 2,
     "vancouver-iciam-minisymposium-listing": 1,
     "verified-bibliographic-source": 103,
     "verified-proceedings-citation": 2,
@@ -4334,6 +4336,8 @@
     "uw-math-department-probability-seminar": 79,
     "uw-math-directory": 1,
     "uw-math-event": 2,
+    "uw-math-in-motion": 2,
+    "uw-math-in-motion-writeup": 2,
     "uw-math-newsletter": 3,
     "uw-math-reu": 1,
     "uw-mathematics": 22,
@@ -4570,7 +4574,7 @@
     "course": 11,
     "course-handout": 42,
     "course-outline": 5,
-    "course-project": 29,
+    "course-project": 31,
     "data-paper": 4,
     "dataset": 2,
     "discussion": 2,
