@@ -2,7 +2,7 @@
   "files": {
     "1900s.jsonl": 13,
     "1910s.jsonl": 69,
-    "1920s.jsonl": 224,
+    "1920s.jsonl": 225,
     "1930s.jsonl": 137,
     "1940s.jsonl": 98,
     "1950s.jsonl": 498,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1256,
-    "work_url": 47147
+    "work_url": 47148
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48413,
+  "records": 48414,
   "records_by_evidence": {
     "1991-contemporary-review-cites-the-1990-volume": 1,
     "1998-book-imprint-and-event": 29,
@@ -633,6 +633,7 @@
     "closely-matching-uw-dissertation": 1,
     "closing-affiliation-identifies-university-of-chicago-and-march-1915": 1,
     "closing-affiliation-identifies-university-of-washington": 2,
+    "closing-line-gives-the-original-uw-affiliation": 1,
     "closing-line-prints-the-university-of-washington-affiliation": 1,
     "closing-note-dates-the-work-at-the-university-of-washington": 4,
     "coauthor-account-of-uw-appointment-in-1974-and-monograph-collaboration": 2,
@@ -1378,6 +1379,7 @@
     "joint-session-program-and-affiliations": 7,
     "jon-borwein-birthday-dedication-and-original-manuscript-confirm-the-uw-collaborator-and-inexact-newton-research": 1,
     "journal-acceptance": 1,
+    "journal-archive-gives-page-range-and-bound-volume-year-span": 1,
     "journal-archive-identifies-the-independent-discussion-title-byline-and-pages": 1,
     "journal-archive-identifies-two-uw-author-affiliations": 1,
     "journal-archive-item": 13,
@@ -2455,6 +2457,7 @@
     "printed-electronic-publication-date": 1,
     "printed-final-program-verifies-title-byline-and-uw-affiliation": 129,
     "printed-first-page-confirms-title-byline-and-affiliation": 1,
+    "printed-first-page-gives-title-author-and-received-date": 1,
     "printed-first-page-verifies-author-uw-affiliation-and-opening-page": 1,
     "printed-first-page-verifies-title-byline-and-uw-affiliations": 4,
     "printed-first-reprint-date": 1,
@@ -3099,6 +3102,7 @@
     "publisher-deposited-journal-citation": 175,
     "publisher-deposited-metadata": 1,
     "publisher-deposited-metadata-confirms-title-byline-venue-and-issue": 1,
+    "publisher-deposited-metadata-gives-publication-year-and-volume": 1,
     "publisher-deposited-monograph-citation": 1,
     "publisher-deposited-page-range": 1,
     "publisher-deposited-pages": 28,
@@ -4139,7 +4143,7 @@
     "aps-published-article": 1,
     "archive-book-scan": 1,
     "archive-dissertation-scan": 1,
-    "archive-journal-scan": 3,
+    "archive-journal-scan": 4,
     "archived-original-manuscript": 2,
     "archived-original-title-page": 4,
     "arctic-buoy-data-report-index": 21,
@@ -4433,7 +4437,7 @@
     "crc-press-book-preview": 11,
     "crc-printed-chapter-opening": 1,
     "crc-printed-table-of-contents": 3,
-    "crossref": 1415,
+    "crossref": 1416,
     "crossref-ams-chapter-deposit": 10,
     "crossref-ams-chapter-registration": 1,
     "crossref-ams-notices-registration": 1,
@@ -4808,7 +4812,7 @@
     "jstor-crossref-deposit": 1,
     "jstor-journal-article": 2,
     "jstor-journal-issue": 1,
-    "jstor-original-article": 5,
+    "jstor-original-article": 6,
     "jstor-original-journal-contents": 1,
     "jstor-publisher-archive": 3,
     "jstor-publisher-issue-index": 1,
@@ -6265,7 +6269,7 @@
   },
   "records_by_type": {
     "abstract": 1,
-    "article": 25040,
+    "article": 25041,
     "book": 595,
     "book-appendix": 3,
     "book-chapter": 3737,
