@@ -231,7 +231,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer eBooks.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>). Springer.
 - Alejandro Adem, Jon Carlson, Stewart Priddy, Peter Webb, editors (1998). [Group Representations: Cohomology, Group Actions and Topology](<https://lccn.loc.gov/97039874>). American Mathematical Society.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (1998). [Macroeconomia](<https://opac.braidense.it/opac_braidense/opaclib?db=solr_braidense&do_cmd=search_show_cmd&fname=none&from=16&item%3A5%3ACollezione%3A%3A%40and%40=Collana+di+istruzione+scientifica&nentries=1&resultForward=opac%2Fbraidense%2Ffull.jsp&saveparams=false&searchForm=opac%2Fbraidense%2Ferror.jsp>). McGraw-Hill Libri Italia.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (1998). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA35737680>). Irwin/McGraw-Hill.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (1998). [Macroeconomía](<https://bibliotecafcg.uader.edu.ar/cgi-bin/opacmarc/wxis?IsisScript=opac%2Fxis%2Fopac.xis&cid=&curr=1233&db=fcg&task=BIB-RECORD>). McGraw-Hill/Interamericana.
 - James D. Murray (1998). [Mathematical Biology](<https://www.abebooks.co.uk/9787506237376/Mathematical-Biology-Second-Corrected-Edition-7506237377/plp>). 世界图书出版公司.
 - R. Tyrrell Rockafellar (1998). [Network Flows and Monotropic Optimization](<https://sites.math.washington.edu/~rtr/papers/rtr102-NetworkFlows.pdf>). Athena Scientific.
 - R. Tyrrell Rockafellar, Roger J.-B. Wets (1998). [Variational Analysis](<https://doi.org/10.1007/978-3-642-02431-3>). Springer.
@@ -241,6 +243,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Richard F. Bass, Krzysztof Burdzy (1999). [Cutting Brownian Paths](<https://doi.org/10.1090/memo/0657>). Memoirs of the American Mathematical Society.
 - E. Anderson, Zhaojun Bai, Christian H Bischof, L. S. Blackford, James Weldon Demmel, Jack J. Dongarra, Jeremy Du Croz, Sven J. Hammarling, Adam B. Greenbaum, A. McKenney, Dan C. Sorensen (1999). [LAPACK Users' guide (third ed.)](<http://dl.acm.org/citation.cfm?id=323215>). Society for Industrial and Applied Mathematics eBooks.
 - Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (1999). [Linear Algebra: Modules for Interactive Learning Using Maple](<https://openlibrary.org/books/OL10168665M>). Addison-Wesley.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (1999). [Macroeconomia](<https://biblioteca.ipsantarem.pt/Opac/Pages/Search/Results.aspx?Database=105200_GLOBAL&SearchText=AUT%3D%22St.+Aubyn%2C+Maria+de+F%C3%A1tima%22>). McGraw-Hill.
 - Theodor S. Jacobsen (1999). [Planetary Systems from the Ancient Greeks to Kepler](<https://uwapress.uw.edu/book/9780295978215/planetary-systems-from-the-ancient-greeks-to-kepler/>). University of Washington Press.
 - Gerald B. Folland (1999). [Real Analysis: Modern Techniques and Their Applications, Second Edition](<https://www.wiley.com/en-us/shop/general-introductory-mathematics/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166>). John Wiley & Sons.
 - Martina Morris, Mark S. Handcock (1999). [Relative Distribution Methods in the Social Sciences](<https://link.springer.com/book/10.1007/b97852>).
@@ -286,6 +289,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Peter John Diggle, Patrick J. Heagerty, Kung‐Yee Liang, Scott L. Zeger (2002). [Analysis of Longitudinal Data](<https://doi.org/10.1093/oso/9780198524847.001.0001>).
 - David Madigan, Martha Nason (2002). [Data reduction: sampling](<https://dl.acm.org/citation.cfm?id=778212.778244>). Oxford University Press eBooks.
 - Randall LeVeque (2002). [Finite Volume Methods for Hyperbolic Problems](<https://amath.washington.edu/research/publications/finite-volume-methods-hyperbolic-problems>). Cambridge University Press.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2002). [Macroeconomia](<https://biblioteca.unimarconi.it/pmb/opac_css/index.php?dcote=33&id=1&lcote=3&location=1&lvl=section_see&main=0&nb_per_page_custom=50&nbr_lignes=412&nc=0&page=5&plettreaut=&ssub=0>). McGraw-Hill.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2002). [Macroeconomía](<https://catalogo.bacn.gov.py/opac_css/index.php?id=1731&lvl=categ_see>). McGraw-Hill.
 - James D. Murray (2002). [Mathematical Biology: I. An Introduction](<https://doi.org/10.1007/b98868>). Springer New York.
 - Shanti S. Gupta, Shanker Shyam S. Panchapakesan (2002). [Multiple Decision Procedures: Theory and Methodology of Selecting and Ranking Populations](<https://doi.org/10.1137/1.9780898719161>). Society for Industrial and Applied Mathematics eBooks.
 - Frank Beatrous, Caspar R. Curjel (2002). [Multivariable Calculus: A Geometric Approach](<https://kansalliskirjasto.finna.fi/Record/vaari.1593304>). Prentice Hall.
@@ -310,6 +315,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John M. Lee (2003). [Introduction to Smooth Manifolds](<https://doi.org/10.1007/978-0-387-21752-9>). Graduate texts in mathematics.
 - Giovanni Alessandrini, Gunther Uhlmann, editors (2003). [Inverse Problems: Theory and Applications](<https://doi.org/10.1090/conm/333>). American Mathematical Society.
 - R. R. Phelps (2003). [Lectures on Choquet’s Theorem. Second Edition, Electronic Issue](<https://search.library.upatras.gr/Record/978-3-540-48719-7/Details>). Springer Berlin Heidelberg.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2003). [Makroökonomik](<https://d-nb.info/967187117>). Oldenbourg.
 - James D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Springer New York.
 - Eric Zivot, Jiahui Wang (2003). [Modeling Financial Time Series with S-PLUS](<https://link.springer.com/book/10.1007/978-0-387-21763-5>). Springer New York.
 - Andrew F. Siegel (2003). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA75173343>). McGraw-Hill/Irwin.
@@ -321,6 +327,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Christopher B. Croke, Michael S. Vogelius, Gunther Uhlmann, Irena Lasiecka, editors (2004). [Geometric Methods in Inverse Problems and PDE Control](<https://doi.org/10.1007/978-1-4684-9375-7>). Springer.
 - Ronald S. Irving (2004). [Integers, Polynomials, and Rings](<https://doi.org/10.1007/b97633>). Springer eBooks.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2004). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA66752179>). McGraw-Hill/Irwin.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2004). [Macroeconomía](<https://pergamo.unlam.edu.ar/pergamo/documento.php?id=PERGAMO.1.23995&recno=23995&ui=1>). McGraw-Hill.
 - Carlos Conca, Raul Manasevich, Gunther Uhlmann, Michael S. Vogelius, editors (2004). [Partial Differential Equations and Inverse Problems](<https://doi.org/10.1090/conm/362>). American Mathematical Society.
 - David H. Collingwood, K. David Prince (2004). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2004-5.pdf>). University of Washington.
 - Danyu Y. Lin, Patrick J. Heagerty, editors (2004). [Proceedings of the Second Seattle Symposium in Biostatistics: Analysis of Correlated Data](<https://doi.org/10.1007/978-1-4419-9076-1>). Springer.
@@ -414,6 +421,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Theo S. Eicher, Thomas Strobel (2009). [Information Technology and Productivity Growth: German Trends and OECD Comparisons](<https://www.e-elgar.com/shop/usd/information-technology-and-productivity-growth-9781848440913.html>). Edward Elgar Publishing.
 - Theo S. Eicher, John H. Mutti, Michelle H. Turnovsky (2009). [International Economics](<https://www.routledge.com/International-Economics/Eicher-Mutti-Turnovsky/p/book/9780415772860>). Routledge.
 - Warner, Garth (2009). [Lagrangian Mechanics](<https://hdl.handle.net/1773/4606>).
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2009). [Macroeconomía](<https://catalogosiidca.csuca.org/Record/UES.16148/Details>). McGraw-Hill Interamericana.
 - Pedro Domingos, Daniel Lowd (2009). [Markov Logic: An Interface Layer for Artificial Intelligence](<https://link.springer.com/book/10.1007/978-3-031-01549-6>). Synthesis Lectures on Artificial Intelligence and Machine Learning.
 - Warner, Garth (2009). [Positivity](<https://hdl.handle.net/1773/15549>).
 - David H. Collingwood, K. David Prince (2009). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2009-10.pdf>). University of Washington.
@@ -490,6 +498,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ursula Hamenstädt, Alan W. Reid, Rubi RodrÃ­guez, Steffen Rohde, Michael Wolf (2013). [In the Tradition of Ahlfors-Bers, VI](<https://doi.org/10.1090/conm/590>). Contemporary mathematics - American Mathematical Society.
 - John M. Lee (2013). [Introduction to Smooth Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-9982-5>). Springer.
 - M. Scott Osborne (2013). [Locally Convex Spaces](<https://doi.org/10.1007/978-3-319-02045-7>). Graduate texts in mathematics.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2013). [Macroeconomia](<https://loja.grupoa.com.br/macroeconomia-p990555>). AMGH.
 - Abel Rodriguez, Peter Müller (2013). [Nonparametric Bayesian Inference](<https://projecteuclid.org/eBooks/nsf-cbms-regional-conference-series-in-probability-and-statistics/Nonparametric-Bayesian-Inference/toc/10.1214/cbms/1362163742>).
 - Janós Kollár, Sándor J. Kovács (2013). [Singularities of the Minimal Model Program](<https://doi.org/10.1017/cbo9781139547895>). Cambridge University Press eBooks.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2013). [The Impact of Identity in K–8 Mathematics: Rethinking Equity-Based Practices](<https://discover.library.unt.edu/catalog/b7387997>). National Council of Teachers of Mathematics.
