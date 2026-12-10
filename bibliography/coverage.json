@@ -3,7 +3,7 @@
     "1900s.jsonl": 13,
     "1910s.jsonl": 59,
     "1920s.jsonl": 160,
-    "1930s.jsonl": 121,
+    "1930s.jsonl": 122,
     "1940s.jsonl": 98,
     "1950s.jsonl": 498,
     "1960s.jsonl": 1258,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1256,
-    "work_url": 47057
+    "work_url": 47058
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48323,
+  "records": 48324,
   "records_by_evidence": {
     "1991-contemporary-review-cites-the-1990-volume": 1,
     "1998-book-imprint-and-event": 29,
@@ -2407,6 +2407,7 @@
     "printed-editor-byline-identifies-uw": 1,
     "printed-electronic-publication-date": 1,
     "printed-final-program-verifies-title-byline-and-uw-affiliation": 129,
+    "printed-first-page-confirms-title-byline-and-affiliation": 1,
     "printed-first-page-verifies-author-uw-affiliation-and-opening-page": 1,
     "printed-first-page-verifies-title-byline-and-uw-affiliations": 4,
     "printed-first-reprint-date": 1,
@@ -3701,6 +3702,7 @@
     "uw-catalog-identifies-author-title-year-degree-and-call-number": 1,
     "uw-catalog-identifies-degree-call-number-and-a-different-record-year": 2,
     "uw-catalog-identifies-quantitative-thesis-title-author-year-degree-and-holding": 1,
+    "uw-catalog-identifies-the-matching-1931-dissertation-title-and-author": 1,
     "uw-center-co-organized-the-conference": 1,
     "uw-co-organizer-identifies-the-publication-in-the-conference-symposium": 6,
     "uw-co-organizer-links-later-edited-book-to-short-course": 1,
@@ -3913,6 +3915,7 @@
     "volume-issue-and-page-citation": 1,
     "volume-preserves-original-byline-and-first-abstract-page": 3,
     "volume-two-title-imprint-and-isbn": 1,
+    "winger-cites-stratton-uw-dissertation-on-polar-tangent-curves": 1,
     "wnar-event-listing-confirms-conference-dates-and-venue": 3,
     "wong-lists-the-original-article-in-his-faculty-publication-record": 7,
     "work-archive": 1,
@@ -4003,7 +4006,7 @@
     "american-statistical-association-jsm-2015": 98,
     "american-statistical-association-jsm-2016": 48,
     "american-statistical-association-wsds-2019": 2,
-    "amm-original-article": 1,
+    "amm-original-article": 2,
     "amp-vancouver-satellite-workshop": 1,
     "ams": 11,
     "ams-abstracts-publication": 1,
@@ -4040,7 +4043,7 @@
     "ams-notices-printed-program": 7,
     "ams-notices-publication-list": 1,
     "ams-notices-published-abstract": 42,
-    "ams-original-abstract": 15,
+    "ams-original-abstract": 16,
     "ams-original-article": 2,
     "ams-printed-expository-lecture-schedule": 12,
     "ams-printed-proceedings-preface": 43,
@@ -5837,7 +5840,7 @@
     "uw-lee-curriculum-vitae": 108,
     "uw-leveque-research-group": 1,
     "uw-libraries": 3,
-    "uw-libraries-catalog": 2537,
+    "uw-libraries-catalog": 2538,
     "uw-libraries-print-thesis-holding": 4,
     "uw-library-thesis": 1,
     "uw-linear-algebra-modules-project": 2,
@@ -6179,7 +6182,7 @@
   },
   "records_by_type": {
     "abstract": 1,
-    "article": 25031,
+    "article": 25032,
     "book": 593,
     "book-appendix": 3,
     "book-chapter": 3737,
