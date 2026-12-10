@@ -328,6 +328,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Warner, Garth (2006). [Mathematical Aspects of General Relativity](<https://hdl.handle.net/1773/2637>).
 - Eric W. Zivot, Jiahui Wang (2006). [Modeling Financial Time Series with S-PLUS®](<https://doi.org/10.1007/0-387-32348-1>). Springer eBooks.
 - David H. Collingwood, K. David Prince (2006). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2006-7.pdf>). University of Washington.
+- Ricardo A. Maronna, R. Douglas Martin, Víctor J. Yohai (2006). [Robust Statistics: Theory and Methods](<https://doi.org/10.1002/0470010940>). John Wiley & Sons.
 - William A. Stein (2006). [The Congruent Number Problem: A Thousand Year Old Unsolved Problem](<https://wstein.org/simuw06/notes/notes.pdf>). Summer Institute for Mathematics at the University of Washington.
 - Ralph Greenberg (2006). [Topics in Iwasawa Theory](<https://sites.math.washington.edu/~greenber/iwasawabook1.pdf>). University of Washington.
 - Author unrecorded (2006). [Why Are They Called Elliptic Curves?](<https://wstein.org/simuw06/handouts/why_elliptic/index.html>). Summer Institute for Mathematics at the University of Washington.
@@ -540,7 +541,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2018). [Python для сложных задач: наука о данных и машинное обучение](<https://www.piter.com/product/python-dlya-slozhnyh-zadach-nauka-o-dannyh-i-mashinnoe-obuchenie>). Питер.
 - Jake VanderPlas (2018). [Pythonデータサイエンスハンドブック ― Jupyter、NumPy、pandas、Matplotlib、scikit-learnを使ったデータ分析、機械学習](<https://www.oreilly.co.jp/books/9784873118413/>). オライリー・ジャパン.
 - Jake VanderPlas (2018). [Python数据科学手册](<https://hotbook.nbt.edu.cn/nbt/?id=86402&what=detail>). 人民邮电出版社.
-- Doug Martin, Ricardo A. Maronna, Victor J. Yohai, Matías Salibián-Barrera (2018). [Robust Statistics: Theory and Methods (with R)](<https://www.wiley.com/en-ae/Robust+Statistics%3A+Theory+and+Methods+(with+R)%2C+2nd+Edition-p-9781119214687>).
+- Ricardo A. Maronna, R. Douglas Martin, Víctor J. Yohai, Matías Salibián-Barrera (2018). [Robust Statistics: Theory and Methods (with R)](<https://www.wiley.com/en-ae/Robust+Statistics%3A+Theory+and+Methods+(with+R)%2C+2nd+Edition-p-9781119214687>). John Wiley & Sons.
 - Peter M. Guttorp (2018). [Stochastic Modeling of Scientific Data](<https://www.routledge.com/Stochastic-Modeling-of-Scientific-Data/Guttorp/p/book/9780203738252>). Chapman & Hall/CRC.
 - W. O. Criminale, T. L. Jackson, R. D. Joslin (2018). [Theory and Computation of Hydrodynamic Stability](<https://doi.org/10.1017/9781108566834>). Cambridge University Press.
 - Donald E. Marshall (2019). [Complex Analysis](<https://doi.org/10.1017/9781316471227>). Cambridge University Press eBooks.
