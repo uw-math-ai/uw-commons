@@ -103,6 +103,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Carl B. Allendoerfer, Cletus O. Oakley (1970). [Fundamentos de álgebra](<https://www.iberlibro.com/FUNDAMENTOS-ALGEBRA-Carl-Allendoerfer-Cletus-Oakley/30192027258/bd>). Ediciones del Castillo.
 - Carl B. Allendoerfer, Cletus O. Oakley (1971). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1971). [Introducción moderna a la matemática superior](<https://pmb.unjbg.edu.pe/opac_css/index.php?lvl=notice_display&id=6093>). McGraw-Hill.
+- Carl B. Allendoerfer (1971). [Principles of Arithmetic and Geometry for Elementary School Teachers](<https://lccn.loc.gov/71112280>). Macmillan.
 - John Rainwater (1972). **A non-reflexive Banach space has non-smooth third conjugate space**. Rainwater Seminar Notes, University of Washington.
 - Ivan Niven, Herbert S. Zuckerman (1972). [An Introduction to the Theory of Numbers. Third Edition](<https://lccn.loc.gov/73178149>). John Wiley & Sons.
 - B. Grünbaum (1972). [Arrangements and Spreads](<https://doi.org/10.1090/cbms/010>). CBMS Regional Conference Series in Mathematics.
