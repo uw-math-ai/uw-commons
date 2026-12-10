@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2741,
     "1990s.jsonl": 4817,
-    "2000s.jsonl": 9489,
+    "2000s.jsonl": 9490,
     "2010s.jsonl": 14564,
     "2020s.jsonl": 12850,
     "undated.jsonl": 205
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1422,
-    "work_url": 47836
+    "work_url": 47837
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49270,
+  "records": 49271,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -582,6 +582,7 @@
     "authors-cite-ghoshs-uw-doctoral-dissertation": 1,
     "authors-cite-related-journal-manuscript-under-preparation": 1,
     "authors-cite-the-first-report-under-its-title-with-imprint-and-pages": 1,
+    "authors-cite-the-thesis-as-a-2004-uw-dissertation": 1,
     "authors-credit-their-1957-summary-with-announcing-results": 1,
     "authors-cv-cites-the-paper-in-its-original-journal": 2,
     "authors-cv-confirms-uw-mathematics-appointment": 1,
@@ -1874,6 +1875,7 @@
     "library-record-confirms-editors-imprints-isbns-and-hosted-uw-meeting": 1,
     "library-record-confirms-joint-imprint-and-reissue-year": 1,
     "library-record-confirms-second-edition-coauthors-imprint-and-extent": 17,
+    "library-record-confirms-the-title-degree-year-and-print-holdings": 1,
     "library-record-gives-edition-year-imprint-isbns-and-extent": 2,
     "library-record-identifies-isbn-and-date": 1,
     "library-record-identifies-original-title-and-edition": 1,
@@ -4558,6 +4560,7 @@
     "university-cover-identifies-title-edition-date-and-imprint": 1,
     "university-curriculum-cites-the-year-and-mexican-publisher": 1,
     "university-cv-confirms-the-uw-faculty-appointment": 1,
+    "university-defense-notice-confirms-the-title-advisor-and-scheduled-date": 1,
     "university-dissertation-with-matching-method": 2,
     "university-faculty-copy-confirms-the-reordered-conference-byline": 1,
     "university-faculty-profile-confirms-name-spelling-and-identity": 1,
@@ -7020,6 +7023,7 @@
     "uw-dissertation-original-title-page": 7,
     "uw-dissertation-record": 3,
     "uw-dissertation-title-page": 4,
+    "uw-doctoral-defense-notice": 1,
     "uw-douglas-lind-author-copy": 2,
     "uw-earlier-report-catalog": 1,
     "uw-earth-and-space-sciences": 3,
@@ -7121,7 +7125,7 @@
     "uw-lee-curriculum-vitae": 108,
     "uw-leveque-research-group": 1,
     "uw-libraries": 3,
-    "uw-libraries-catalog": 2543,
+    "uw-libraries-catalog": 2544,
     "uw-libraries-print-thesis-holding": 5,
     "uw-library-thesis": 1,
     "uw-linear-algebra-modules-project": 2,
@@ -7369,6 +7373,7 @@
     "uwee-journal-manuscript": 1,
     "uwee-original-report-cover": 2,
     "uwee-technical-report-index": 2,
+    "uwee-technical-report-references": 1,
     "van-nostrand-publisher-announcement": 1,
     "vanderplas-author-repository": 1,
     "vanderplas-author-site": 6,
@@ -7500,7 +7505,7 @@
     "discussion-manuscript": 1,
     "dissertation": 254,
     "doctoral-capstone": 1,
-    "doctoral-dissertation": 2005,
+    "doctoral-dissertation": 2006,
     "edited-book": 4,
     "editorial": 245,
     "erratum": 191,
