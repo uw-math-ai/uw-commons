@@ -12,19 +12,19 @@
     "1980s.jsonl": 2741,
     "1990s.jsonl": 4817,
     "2000s.jsonl": 9524,
-    "2010s.jsonl": 14565,
+    "2010s.jsonl": 14566,
     "2020s.jsonl": 12850,
     "undated.jsonl": 205
   },
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1422,
-    "work_url": 47872
+    "work_url": 47873
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49306,
+  "records": 49307,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -268,6 +268,7 @@
     "author-bibliography-confirms-the-original-sequence-of-published-study-guides": 4,
     "author-bibliography-confirms-uw-role-and-original-chapter-citation": 1,
     "author-bibliography-confirms-year-and-page-range": 1,
+    "author-bibliography-gives-the-alternate-title-and-volume-year": 1,
     "author-bibliography-gives-the-distinct-proceedings-pagination": 2,
     "author-bibliography-identifies-discussion-and-page-range": 1,
     "author-bibliography-identifies-journal-citation": 9,
@@ -358,6 +359,7 @@
     "author-copy-confirms-byline-uw-affiliation-and-siggraph-proceedings": 1,
     "author-copy-confirms-chapter-title-and-printed-byline": 3,
     "author-copy-confirms-research-origin-in-the-uw-dissertation-and-chicago-postdoc": 1,
+    "author-copy-confirms-the-contents-pagination-and-2010-volume-label": 1,
     "author-copy-confirms-title-byline-and-uw-affiliation": 1,
     "author-copy-identifies-both-uw-statistics-and-uw-apl-affiliations": 1,
     "author-copy-of-associated-research": 7,
@@ -3634,6 +3636,7 @@
     "publisher-confirms-book-byline-and-sucius-uw-affiliation": 7,
     "publisher-confirms-book-edition-format-isbns-and-original-publication-year": 1,
     "publisher-confirms-both-uw-affiliations": 1,
+    "publisher-confirms-both-uw-affiliations-date-and-final-title": 1,
     "publisher-confirms-byline-affiliations-and-issue-pagination": 1,
     "publisher-confirms-byline-and-distinct-one-dimensional-method": 1,
     "publisher-confirms-byline-and-publication": 1,
@@ -5201,6 +5204,7 @@
     "author-copy-of-original-journal-first-page": 1,
     "author-copy-of-printed-chapter": 1,
     "author-copy-of-printed-cover": 1,
+    "author-copy-of-published-article": 1,
     "author-course-paper": 1,
     "author-curriculum-vitae": 1,
     "author-cv": 66,
@@ -5643,6 +5647,7 @@
     "greenberg-manuscript": 1,
     "greenberg-research-page": 11,
     "grunbaum-bibliography": 200,
+    "gupta-tutorial-bibliography": 1,
     "guttorp-author-talks": 1,
     "guttorp-curriculum-vitae": 2,
     "guttorp-cv": 7,
@@ -6403,6 +6408,7 @@
     "publisher-2012-print-listing": 1,
     "publisher-article": 5,
     "publisher-article-in-pmc": 1,
+    "publisher-article-record": 1,
     "publisher-author-biography": 4,
     "publisher-bibliography": 1,
     "publisher-book-contents": 1,
@@ -7532,7 +7538,7 @@
   },
   "records_by_type": {
     "abstract": 1,
-    "article": 25070,
+    "article": 25071,
     "book": 655,
     "book-appendix": 3,
     "book-chapter": 3867,
