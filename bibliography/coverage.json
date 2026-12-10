@@ -1,7 +1,7 @@
 {
   "files": {
     "1900s.jsonl": 13,
-    "1910s.jsonl": 85,
+    "1910s.jsonl": 88,
     "1920s.jsonl": 254,
     "1930s.jsonl": 143,
     "1940s.jsonl": 98,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1279,
-    "work_url": 47182
+    "work_url": 47185
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48471,
+  "records": 48474,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2004,6 +2004,7 @@
     "original-issue-credits-moritz-and-prints-his-uw-affiliation": 2,
     "original-issue-date-and-journal-byline": 1,
     "original-issue-identifies-work": 1,
+    "original-issue-prints-bell-as-proposer": 3,
     "original-issue-prints-the-numbered-mathematical-problem-and-byline": 3,
     "original-issue-used-journal-of-mathematics-and-physics-title": 1,
     "original-issue-verifies-both-authors-date-and-pages": 1,
@@ -3616,6 +3617,7 @@
     "society-verifies-uw-affiliation-presentation-and-award": 1,
     "solution-byline-credits-moritz-and-gives-his-uw-affiliation": 1,
     "solution-number-ii-credits-the-proposer": 1,
+    "solution-section-reprints-the-same-problem-and-credits-bell-at-uw": 3,
     "source-document-preserves-section-note-credits": 1,
     "source-documents-the-contributors-uw-affiliation": 11,
     "source-gives-complete-article-pagination": 17,
@@ -4984,7 +4986,7 @@
     "mitp-print-preview": 1,
     "monthly-journal-section": 1,
     "monthly-mathematics-clubs": 16,
-    "monthly-original-issue": 43,
+    "monthly-original-issue": 46,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
     "msp": 4,
@@ -6359,7 +6361,7 @@
     "manual": 1,
     "manuscript": 5,
     "masters-thesis": 1047,
-    "mathematical-problem": 17,
+    "mathematical-problem": 20,
     "other": 117,
     "preprint": 2553,
     "problem-set": 53,
