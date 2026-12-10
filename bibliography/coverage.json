@@ -1,8 +1,8 @@
 {
   "files": {
     "1900s.jsonl": 13,
-    "1910s.jsonl": 69,
-    "1920s.jsonl": 232,
+    "1910s.jsonl": 70,
+    "1920s.jsonl": 234,
     "1930s.jsonl": 143,
     "1940s.jsonl": 98,
     "1950s.jsonl": 498,
@@ -18,13 +18,15 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1259,
-    "work_url": 47158
+    "work_url": 47161
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48427,
+  "records": 48430,
   "records_by_evidence": {
+    "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
+    "1928-printed-solution-reproduces-the-problem-and-credits-moritz": 1,
     "1991-contemporary-review-cites-the-1990-volume": 1,
     "1998-book-imprint-and-event": 29,
     "2011-original-credits-the-authors-and-original-publisher-doi-isbns-and-lecture-number": 1,
@@ -1985,6 +1987,7 @@
     "original-issue-confirms-rejoinder-citation": 1,
     "original-issue-confirms-volume-issue-and-print-date": 2,
     "original-issue-contents": 1,
+    "original-issue-credits-moritz-and-prints-his-uw-affiliation": 2,
     "original-issue-date-and-journal-byline": 1,
     "original-issue-identifies-work": 1,
     "original-issue-used-journal-of-mathematics-and-physics-title": 1,
@@ -2034,6 +2037,7 @@
     "original-numbered-first-page-confirms-title-and-byline": 7,
     "original-numbered-last-page": 7,
     "original-numbered-page-verifies-the-ending-page": 3,
+    "original-numbered-problem-prints-moritzs-name-and-uw-affiliation": 1,
     "original-numbered-proceedings-first-page": 4,
     "original-numbered-proceedings-last-page": 4,
     "original-opening-page-confirms-the-uw-byline": 3,
@@ -4950,7 +4954,7 @@
     "mitp": 1,
     "mitp-print-preview": 1,
     "monthly-mathematics-clubs": 3,
-    "monthly-original-issue": 12,
+    "monthly-original-issue": 15,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
     "msp": 4,
@@ -6325,11 +6329,11 @@
     "manual": 1,
     "manuscript": 5,
     "masters-thesis": 1047,
-    "mathematical-problem": 1,
+    "mathematical-problem": 2,
     "other": 117,
     "preprint": 2553,
     "problem-set": 53,
-    "problem-solution": 4,
+    "problem-solution": 6,
     "proceedings-article": 14,
     "reference-entry": 194,
     "rejoinder": 2,
