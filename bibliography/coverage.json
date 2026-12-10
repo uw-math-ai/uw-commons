@@ -1,6 +1,6 @@
 {
   "files": {
-    "1900s.jsonl": 14,
+    "1900s.jsonl": 15,
     "1910s.jsonl": 91,
     "1920s.jsonl": 254,
     "1930s.jsonl": 143,
@@ -17,13 +17,13 @@
   },
   "link_coverage": {
     "citation_only": 10,
-    "venue_only": 1279,
+    "venue_only": 1280,
     "work_url": 47189
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48478,
+  "records": 48479,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -806,6 +806,7 @@
     "contemporary-published-account-identifies-smail-and-traces-his-research-to-his-uw-thesis": 1,
     "contemporary-publisher-announcement": 1,
     "contemporary-publisher-author-affiliation": 1,
+    "contemporary-recap-verifies-title-date-and-uw-affiliation": 1,
     "contemporary-reference-confirms-title-author-order-and-report-number": 1,
     "contemporary-reference-identifies-the-1988-uw-preprint": 1,
     "contemporary-reference-supplies-an-alternate-title-and-uw-imprint": 1,
@@ -4992,6 +4993,7 @@
     "mitp-print-preview": 1,
     "monthly-journal-section": 1,
     "monthly-mathematics-clubs": 16,
+    "monthly-meeting-report": 1,
     "monthly-original-issue": 47,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
@@ -6341,7 +6343,7 @@
     "conference-abstract": 3502,
     "conference-paper": 2710,
     "conference-poster": 16,
-    "conference-presentation": 990,
+    "conference-presentation": 991,
     "course": 14,
     "course-handout": 44,
     "course-outline": 5,
