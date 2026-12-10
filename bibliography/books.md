@@ -455,6 +455,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Steve Klee (2007). [Schubert Polynomials](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=35>). Lectures on Schubert Varieties.
 - Soojin Cho (2007). [Schubert varieties and Bruhat order](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=4>). Lectures on Schubert Varieties.
 - Michael Goff (2007). [Smooth Schubert Varieties](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=9>). Lectures on Schubert Varieties.
+- Michael D. Perlman (2007). [STAT 542: Multivariate Statistical Analysis](<https://courses.washington.edu/stat512/542Notes2007.pdf>). University of Washington STAT 542.
 - Kurt Luoto (2007). [The “uber” theorem](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=16>). Lectures on Schubert Varieties.
 - Ka-Kit Tung (2007). [Topics in Mathematical Modeling](<https://amath.washington.edu/research/publications/topics-mathematical-modeling>). Princeton University Press.
 - John Sylvester (2007). [Transmission Eigenvalues and Non-Radiating Sources](<https://sites.math.washington.edu/~sylvest/papers/aip07.pdf>). Conference on Applied Inverse Problems.
@@ -548,6 +549,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Warner, Garth (2012). [Homotopical Topos Theory](<https://hdl.handle.net/1773/19722>).
 - Bruce A. Finlayson (2012). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/9781118309599>). Wiley eBooks.
 - Gunther Uhlmann, editor (2012). [Inverse Problems and Applications: Inside Out II](<https://doi.org/10.1017/9781139424417>). Cambridge University Press.
+- Steen Arne Andersson, Michael D. Perlman (2012). [Lattice-Ordered Conditional Independence Models for Missing Data](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20LCI%20MissData.pdf>). University of Washington STAT 542.
 - Dave Benson (2012). [Modules of constant Jordan type and vector bundles on projective space](<https://sites.math.washington.edu/~pischool/Notes/Benson-Notes.pdf>). Seattle Summer π-School on Cohomology and Support in Representation Theory.
 - Pere Ara, Brown, K., Thomas H. Lenagan, Edward S. Letzter, J. Toby Stafford, J. Zhang (2012). [New Trends in Noncommutative Algebra](<https://doi.org/10.1090/conm/562>). Contemporary mathematics - American Mathematical Society.
 - Anne Greenbaum, Timothy P. Chartier (2012). [Numerical Methods: Design, Analysis, and Computer Implementation of Algorithms](<https://amath.washington.edu/research/publications/numerical-methods-design-analysis-and-computer-implementation-algorithms>). Princeton University Press.
@@ -558,6 +560,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Grigoriy Blekherman, Pablo A. Parrilo, Rekha R. Thomas (2012). [Semidefinite Optimization and Convex Algebraic Geometry](<https://doi.org/10.1137/1.9781611972290>). MOS-SIAM Series on Optimization.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (2012). [Seminar on Stochastic Processes, 1992. Softcover reprint](<https://link.springer.com/content/pdf/bfm:978-1-4612-0339-1/1#page=4>). Birkhäuser Boston.
 - Ties Hoomans, Justine Seidenfeld, Anirban Basu, David Meltzer (2012). [Systematizing the Use of Value of Information Analysis in Prioritizing Systematic Reviews](<https://pubmed.ncbi.nlm.nih.gov/23035303>). PubMed.
+- Michael D. Perlman (2012). [The James-Stein Estimator of the Mean μ of Nₚ(μ, Σ)](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20James-Stein.pdf>). University of Washington STAT 542.
 - Cody Holdaway, Kevin Zatloukal (2012). [The Stable Category of a Frobenius Category Is Triangulated](<https://sites.math.washington.edu/~julia/teaching/581D_Fall2012/StableFrobIsTriang.pdf>). University of Washington.
 - Gareth M. James, Daniela Witten, Trevor J. Hastie, Robert John Tibshirani (2013). [An Introduction to Statistical Learning](<https://doi.org/10.1007/978-1-4614-7138-7>). Springer texts in statistics.
 - John M. Lee (2013). [Axiomatic Geometry](<https://sites.math.washington.edu/~lee/Books/AG/>). American Mathematical Society.
@@ -651,10 +654,12 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Len Holm (2018). [Cost Accounting and Financial Management for Construction Project Managers](<https://doi.org/10.1201/9781315147307>). Routledge eBooks.
 - Bryan R. Kestenbaum (2018). [Epidemiology and Biostatistics: An Introduction to Clinical Research](<https://doi.org/10.1007/978-3-319-96644-1>). Springer eBooks.
 - Bryan R. Kestenbaum (2018). [Epidemiology and Biostatistics: Practice Problem Workbook](<https://doi.org/10.1007/978-3-319-97433-0>). Springer eBooks.
+- Michael D. Perlman (2018). [Finite Invariance Groups](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20Finite%20groups.pdf>). University of Washington STAT 542.
 - Jon F Carlson, Srikanth B. Iyengar, Julia Pevtsova (2018). [Geometric and Topological Aspects of the Representation Theory of Finite Groups](<https://doi.org/10.1007/978-3-319-94033-5>). Springer proceedings in mathematics & statistics.
 - Ørnulf Borgan, Norman E. Breslow, Nilanjan Chatterjee, Mitchell H. Gail, Alastair Scott, C. J. Wild (2018). [Handbook of Statistical Methods for Case-Control Studies](<https://doi.org/10.1201/9781315154084>). Chapman & Hall/CRC eBooks.
 - Giovanni Ciro Migliaccio, Len Holm (2018). [Introduction to Construction Project Engineering](<https://doi.org/10.1201/9781315185811>). Routledge eBooks.
 - John M. Lee (2018). [Introduction to Riemannian Manifolds, Second Edition](<https://doi.org/10.1007/978-3-319-91755-9>). Springer.
+- Michael D. Perlman (2018). [Multivariate Statistical Analysis. Class Notes for STAT 542](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20TabCont2018.pdf>). University of Washington STAT 542.
 - Theodor S. Jacobsen (2018). [Planetary Systems from the Ancient Greeks to Kepler. Electronic Edition](<https://muse.jhu.edu/book/126758>). University of Washington Press.
 - Abel Rodriguez, Bruno Mendes (2018). [Probability, Decisions and Games: A Gentle Introduction using R](<https://www.wiley.com/en-ie/Probability,+Decisions+and+Games:+A+Gentle+Introduction+using+R-p-9781119302643>).
 - Jake VanderPlas (2018). [Python для сложных задач: наука о данных и машинное обучение](<https://www.piter.com/product/python-dlya-slozhnyh-zadach-nauka-o-dannyh-i-mashinnoe-obuchenie>). Питер.
@@ -780,6 +785,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Sylvester (undated). [Fourier Coefficients of Far Fields and the Convex Scattering Support](<https://sites.math.washington.edu/~sylvest/papers/sylvester.pdf>). University of Washington, Department of Mathematics.
 - Garth Warner (undated). [Functions of a Single Variable](<https://sites.math.washington.edu/~warner/functions_of_a_single_variable.pdf>). University of Washington.
 - Garth Warner (undated). [Functions of Several Variables](<https://sites.math.washington.edu/~warner/functions_of_several_variables.pdf>). University of Washington.
+- Steen Arne Andersson, Michael D. Perlman (undated). [Group Symmetry Covariance Models](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20GroupSymm.2.pdf>). University of Washington STAT 542.
 - Garth Warner (undated). [Homotopical Topos Theory](<https://sites.math.washington.edu/~warner/HTT_Warner.pdf>). University of Washington.
 - Jon A. Wellner (undated). [Jon Wellner’s Lecture Notes](<https://sites.stat.washington.edu/peter/581/jaw/jaw.html>). University of Washington.
 - Garth Warner (undated). [Lagrangian Mechanics](<https://sites.math.washington.edu/~warner/LM_Warner.pdf>). University of Washington.
@@ -794,6 +800,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (undated). [Quantum Gauge Theory Seminar](<https://sites.math.washington.edu/~warner/QGTSeminar_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Reconstruction Theory](<https://sites.math.washington.edu/~warner/ReconTh_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Sets and Classes: Operational Theory](<https://sites.math.washington.edu/~warner/Sets_and_Classes.pdf>). University of Washington.
+- Michael D. Perlman (undated). [Some Useful Results from Matrix Theory](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20Matrix%20Results.pdf>). University of Washington STAT 542.
 - Garth Warner (undated). [Surfaces and Area](<https://sites.math.washington.edu/~warner/a101_surfaces_and_area.pdf>). University of Washington.
 - Robert Edouard Moritz (undated). **The College Engineering Notebook**. Ginn and Company.
 - Garth Warner (undated). [The Exponential World](<https://sites.math.washington.edu/~warner/the_exponential_world.pdf>). University of Washington.
