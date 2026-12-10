@@ -6,7 +6,7 @@
     "1920s.jsonl": 298,
     "1930s.jsonl": 166,
     "1940s.jsonl": 110,
-    "1950s.jsonl": 619,
+    "1950s.jsonl": 621,
     "1960s.jsonl": 1278,
     "1970s.jsonl": 1755,
     "1980s.jsonl": 2656,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1304,
-    "work_url": 47423
+    "work_url": 47425
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48737,
+  "records": 48739,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2966,7 +2966,7 @@
     "program-cross-references-the-published-abstract": 2,
     "program-gives-august-10-date-session-and-presentation-number": 1,
     "program-gives-title-byline-and-uw-affiliation": 1,
-    "program-identifies-author-and-printed-affiliation": 6,
+    "program-identifies-author-and-printed-affiliation": 8,
     "program-identifies-short-course-and-uw-co-organizer": 1,
     "program-identifies-the-invited-speaker-as-a-uw-visitor": 1,
     "program-identifies-the-presentation-code-and-byline": 1,
@@ -3032,7 +3032,7 @@
     "published-abstract-confirms-number-and-authorship": 8,
     "published-abstract-confirms-title-byline-and-affiliation-at-presentation": 1,
     "published-abstract-confirms-title-contributor-order-and-presenter": 1,
-    "published-abstract-confirms-title-number-and-author": 5,
+    "published-abstract-confirms-title-number-and-author": 7,
     "published-abstract-printed-uw-affiliation": 1,
     "published-abstract-prints-title-and-four-author-byline": 1,
     "published-affiliations-and-explicit-references-to-both-ams-abstracts": 1,
@@ -4489,7 +4489,7 @@
     "ams-baltimore-2019-final-program": 11,
     "ams-bulletin": 2,
     "ams-bulletin-abstracts": 2,
-    "ams-bulletin-meeting-report": 47,
+    "ams-bulletin-meeting-report": 49,
     "ams-central-section-speaker-slides": 1,
     "ams-contemporary-mathematics-volume": 1,
     "ams-contemporary-review": 1,
@@ -4518,7 +4518,7 @@
     "ams-notices-earlier-version": 8,
     "ams-notices-issue-masthead": 1,
     "ams-notices-maa-meeting-program": 1,
-    "ams-notices-meeting-program": 125,
+    "ams-notices-meeting-program": 127,
     "ams-notices-news": 1,
     "ams-notices-personal-items": 1,
     "ams-notices-phoenix-program": 1,
@@ -6759,7 +6759,7 @@
     "book-review": 217,
     "bulletin-article": 12,
     "commentary": 3,
-    "conference-abstract": 3650,
+    "conference-abstract": 3652,
     "conference-paper": 2710,
     "conference-poster": 16,
     "conference-presentation": 1007,
