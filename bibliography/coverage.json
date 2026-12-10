@@ -10,7 +10,7 @@
     "1970s.jsonl": 1722,
     "1980s.jsonl": 2641,
     "1990s.jsonl": 4705,
-    "2000s.jsonl": 9312,
+    "2000s.jsonl": 9313,
     "2010s.jsonl": 14507,
     "2020s.jsonl": 12840,
     "undated.jsonl": 198
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1238,
-    "work_url": 46839
+    "work_url": 46840
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48087,
+  "records": 48088,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2011-original-credits-the-authors-and-original-publisher-doi-isbns-and-lecture-number": 1,
@@ -82,6 +82,7 @@
     "announcement-dates-guttorp-workshop-to-november-3": 1,
     "announcement-dates-sampson-workshop-to-november-3": 1,
     "announcement-identifies-uw-as-host-and-ishimaru-as-conference-cochair": 1,
+    "announcement-lists-three-co-organizers-and-course-topics": 1,
     "announcement-verifies-besag-uw-affiliation-and-invited-role": 1,
     "annual-report-citation": 1,
     "annual-report-issue-year": 21,
@@ -620,6 +621,7 @@
     "coauthors-later-review-confirms-the-complete-page-range": 1,
     "coauthors-list-numbered-series-publications": 5,
     "coeditor-confirms-the-2008-printed-edition": 1,
+    "coeditor-identifies-book-as-proceedings-of-the-phoenix-course": 1,
     "collection-inventory-identifies-the-title-author-and-holding": 1,
     "college-report-corroborates-the-undergraduate-q-binomial-unimodality-project": 1,
     "companion-article-author-affiliation": 1,
@@ -1123,6 +1125,7 @@
     "final-meeting-report-program-title-and-affiliated-speaker": 6,
     "final-printed-program-confirms-poster-session-author-order-title-and-day": 1,
     "final-program-confirms-date-and-presenter": 8,
+    "final-program-confirms-dates-and-uw-co-organizer": 1,
     "final-program-correction": 5,
     "final-program-identifies-course-code-date-and-instructor-affiliation": 1,
     "final-program-verifies-title-byline-and-session": 7,
@@ -3818,6 +3821,7 @@
     "ams-notices-earlier-version": 8,
     "ams-notices-issue-masthead": 1,
     "ams-notices-meeting-program": 14,
+    "ams-notices-phoenix-program": 1,
     "ams-notices-printed-program": 7,
     "ams-notices-published-abstract": 42,
     "ams-printed-expository-lecture-schedule": 12,
@@ -4503,6 +4507,7 @@
     "lumer-original-introduction": 2,
     "maa-convergence": 7,
     "maa-focus-minicourse": 2,
+    "maa-focus-phoenix-announcement": 1,
     "maa-iowa-section": 1,
     "maa-jmm-undergraduate-poster-abstracts": 48,
     "maa-jmm-undergraduate-poster-awards": 3,
@@ -5396,6 +5401,7 @@
     "uw-clawpack-tutorial-index": 3,
     "uw-co-organizer-symposium-contents": 6,
     "uw-coauthor-bibliography": 5,
+    "uw-coeditor-book-list": 1,
     "uw-coeditor-volume-bibliography": 1,
     "uw-compfin": 6,
     "uw-computational-fluid-mechanics-lab": 1,
@@ -5842,7 +5848,7 @@
     "conference-paper": 2698,
     "conference-poster": 16,
     "conference-presentation": 964,
-    "course": 13,
+    "course": 14,
     "course-handout": 44,
     "course-outline": 5,
     "course-project": 85,
