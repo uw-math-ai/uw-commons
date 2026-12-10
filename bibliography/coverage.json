@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
     "1990s.jsonl": 4817,
-    "2000s.jsonl": 9557,
+    "2000s.jsonl": 9567,
     "2010s.jsonl": 14577,
     "2020s.jsonl": 12853,
     "undated.jsonl": 236
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1425,
-    "work_url": 47949
+    "work_url": 47959
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49386,
+  "records": 49396,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2287,6 +2287,7 @@
     "organizer-program-identifies-speaker-title-and-session-date": 8,
     "organizer-program-identifies-the-atlanta-meeting": 14,
     "organizer-program-identifies-title-byline-and-printed-uw-affiliations": 19,
+    "organizer-program-identifies-uw-presenters-and-date": 10,
     "organizer-program-prints-abstract-title-and-byline": 9,
     "organizer-program-verifies-date-and-byline-affiliations": 1,
     "organizer-program-verifies-presentation-title-and-date": 7,
@@ -2299,7 +2300,7 @@
     "organizer-published-paper-index": 2,
     "organizer-publisher-archive-verifies-proceedings-imprint-and-conference-dates": 2,
     "organizer-publishes-abstract-and-confirms-presenters-affiliations": 1,
-    "organizer-publishes-original-seminar-abstract": 8,
+    "organizer-publishes-original-seminar-abstract": 18,
     "organizer-publishes-the-abstract-and-names-the-speaker": 1,
     "organizer-record-confirms-presentation-title-byline-and-university-of-washington-affiliation": 1,
     "organizer-record-confirms-program-title-byline-calendar-date-room-and-session": 44,
@@ -4162,6 +4163,7 @@
     "publisher-verifies-original-journal-doi-byline-and-page-range": 1,
     "publisher-verifies-original-report-citation": 5,
     "publisher-verifies-original-title-volume-and-pagination": 1,
+    "publisher-verifies-page-range-and-printed-byline": 1,
     "publisher-verifies-pagination": 1,
     "publisher-verifies-proceedings-byline-date-and-printed-pages": 1,
     "publisher-verifies-publication-date-doi-and-heidelberg-byline": 1,
@@ -5975,6 +5977,7 @@
     "journal-of-integer-sequences": 2,
     "journal-of-machine-learning-research": 1,
     "journal-of-statistical-software": 1,
+    "journal-of-statistical-software-citation": 1,
     "journal-of-symbolic-logic-contemporary-review": 1,
     "journal-original-index": 1,
     "journal-pdf-at-harvard": 1,
@@ -7196,10 +7199,10 @@
     "uw-cse-technical-report-title-page": 2,
     "uw-cse-technical-reports": 40,
     "uw-csss-abstract": 1,
-    "uw-csss-past-seminars": 13,
+    "uw-csss-past-seminars": 23,
     "uw-csss-preprint-index": 173,
     "uw-csss-program": 1,
-    "uw-csss-seminar-abstract": 10,
+    "uw-csss-seminar-abstract": 20,
     "uw-csss-working-papers": 151,
     "uw-deconinck-publications": 1,
     "uw-deformable-characters-project": 2,
@@ -7744,7 +7747,7 @@
     "research-announcement": 2,
     "research-notes": 2,
     "review": 809,
-    "seminar-abstract": 472,
+    "seminar-abstract": 482,
     "seminar-presentation": 93,
     "short-course": 2,
     "software": 1,
