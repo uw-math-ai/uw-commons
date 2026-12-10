@@ -334,8 +334,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Leslie Hogben, Richard Brualdi, Anne Greenbaum, Roy Mathias, editor and associate editors (2007). [Handbook of Linear Algebra](<https://doi.org/10.1201/9781420010572>). Chapman and Hall/CRC.
 - Darrell R. Jackson, Michael D. Richardson (2007). [High-Frequency Seafloor Acoustics](<https://doi.org/10.1007/978-0-387-36945-7>). Springer.
 - R. M. Blumenthal, R. K. Getoor (2007). [Markov Processes and Potential Theory. Dover Reprint](<https://lccn.loc.gov/2007024512>). Dover Publications.
-- William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079/01>). American Mathematical Society.
+- William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
 - Edgar Lee Stout (2007). [Polynomial Convexity](<https://doi.org/10.1007/978-0-8176-4538-0>). Birkhäuser Boston eBooks.
 - David H. Collingwood, K. David Prince (2007). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2007-8.pdf>). University of Washington.
 - Neal Koblitz (2007). [Random Curves: Journeys of a Mathematician](<https://doi.org/10.1007/978-3-540-74078-0>). Springer.
@@ -361,8 +361,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Thomas Lumley (2009). [An Introduction to R](<https://faculty.washington.edu/tlumley/old-survey/aapoR.pdf>). American Association for Public Opinion Research annual conference.
 - Caren Marzban, Sue Ellen Haupt, Antonello Pasini (2009). [Artificial Intelligence Methods in the Environmental Sciences](<https://link.springer.com/book/10.1007/978-1-4020-9119-3>).
 - Thomas Lumley (2009). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-census.pdf>). U.S. Census Bureau.
-- Branko Grünbaum (2009). [Configurations of Points and Lines](<https://doi.org/10.1090/gsm/103>). Graduate studies in mathematics.
 - Branko Grünbaum (2009). [Configurations of Points and Lines](<https://www.ams.org/books/gsm/103/>). American Mathematical Society.
+- Branko Grünbaum (2009). [Configurations of Points and Lines](<https://doi.org/10.1090/gsm/103>). Graduate studies in mathematics.
 - Giovanni Parmigiani, Lurdes Y. T. Inoue (2009). [Decision Theory: Principles and Approaches](<https://doi.org/10.1002/9780470746684>). Wiley series in probability and statistics.
 - M. Elizabeth Halloran, Ira M. Longini, Claudio José Struchiner (2009). [Design and Analysis of Vaccine Studies](<https://doi.org/10.1007/978-0-387-68636-3>). Statistics for biology and health.
 - Galen R. Shorack, Jon A. Wellner (2009). [Empirical Processes with Applications to Statistics](<https://my.siam.org/Store/Product/viewproduct/?ProductId=798>). Society for Industrial and Applied Mathematics.
@@ -504,8 +504,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Dmitriy Drusvyatskiy, Henry Wolkowicz (2017). [The Many Faces of Degeneracy in Conic Optimization](<https://doi.org/10.1561/9781680833911>). now publishers, Inc. eBooks.
 - Jake VanderPlas (2017). [파이썬 데이터 사이언스 핸드북](<https://lib.mois.go.kr/search/DetailView.ax?cid=293971>). 위키북스.
 - Len Holm (2018). [101 Case Studies in Construction Management](<https://doi.org/10.1201/9781351113632>). Routledge eBooks.
-- Fred L. Bookstein (2018). [A Course in Morphometrics for Biologists: Geometry and Statistics for Studies of Organismal Form](<https://doi.org/10.1017/9781108120418>). Cambridge University Press eBooks.
 - Author unrecorded (2018). [A Course in Morphometrics for Biologists: Geometry and Statistics for Studies of Organismal Form](<https://www.cambridge.org/core/books/course-in-morphometrics-for-biologists/EE106EFD78E83D4105D511AFE21854E3>).
+- Fred L. Bookstein (2018). [A Course in Morphometrics for Biologists: Geometry and Statistics for Studies of Organismal Form](<https://doi.org/10.1017/9781108120418>). Cambridge University Press eBooks.
 - Jonathon D. Brown (2018). [Advanced Statistics for the Behavioral Sciences: A Computational Approach with R](<https://doi.org/10.1007/978-3-319-93549-2>). Springer eBooks.
 - Fang Han (2018). [Advanced Theory of Statistical Inference](<https://sites.stat.washington.edu/people/fanghan/teaching/STAT583.html>). University of Washington.
 - Len Holm (2018). [Cost Accounting and Financial Management for Construction Project Managers](<https://doi.org/10.1201/9781315147307>). Routledge eBooks.
