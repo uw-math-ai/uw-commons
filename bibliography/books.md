@@ -19,7 +19,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 - Roy Martin Winger (1923). [An Introduction to Projective Geometry](<https://books.google.com/books?id=gM9AAAAAIAAJ>). D. C. Heath & Company.
 - Robert E. Moritz (1923). [Cyclic-Harmonic Curves: A Study in Polar Coordinates](<https://ci.nii.ac.jp/ncid/BB25605476>). University of Washington Publications in Mathematics.
+- Lloyd Leroy Smail (1923). [Elements of the Theory of Infinite Processes](<https://archive.org/details/bwb_S0-BID-919/page/n8/mode/1up>). McGraw-Hill Book Company.
 - George Irving Gavett (1925). [A First Course in Statistical Method](<https://catalog.hathitrust.org/Record/006598271>). McGraw-Hill Book Company.
+- Lloyd Leroy Smail (1925). [History and Synopsis of the Theory of Summable Infinite Processes](<https://lccn.loc.gov/25027137/mods>). University of Oregon Publications.
 - Eric Temple Bell, Roy Martin Winger, Allen Fuller Carpenter, Lewis Irving Neikirk, Robert Édouard Moritz (1926). [Five studies in mathematics,](<http://hdl.handle.net/2027/uc1.31210006207953>). University of Michigan Library Repository.
 
 ## 1930s
