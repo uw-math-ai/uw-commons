@@ -1,6 +1,6 @@
 {
   "files": {
-    "1890s.jsonl": 2,
+    "1890s.jsonl": 3,
     "1900s.jsonl": 22,
     "1910s.jsonl": 106,
     "1920s.jsonl": 254,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1285,
-    "work_url": 47209
+    "work_url": 47210
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48504,
+  "records": 48505,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -1240,6 +1240,7 @@
     "faculty-record-identifies-the-uw-presenter": 1,
     "faculty-roster-documents-uw-appointment-and-academic-leave": 2,
     "faculty-summary-identifies-student-and-study-section-in-comparative-report": 11,
+    "federal-survey-respondent-list-identifies-taylor-as-uw-reporter-number-164": 1,
     "federal-technical-report-identifies-the-uw-researcher": 2,
     "file-digitization-metadata": 2,
     "final-errata-names-replacement-uw-presenter": 1,
@@ -1670,6 +1671,7 @@
     "official-degree-roster-names-author-and-uw-thesis": 1,
     "official-department-page-confirms-masters-thesis-advisor-date-and-abstract": 1,
     "official-faculty-list-gives-initial-uw-appointment-year": 3,
+    "official-faculty-roster-identifies-the-person-behind-the-initials": 1,
     "official-faculty-roster-verifies-mathematics-and-astronomy-appointment": 1,
     "official-host-provides-partial-copy": 1,
     "official-institute-meeting-report": 30,
@@ -2019,6 +2021,7 @@
     "original-essay-first-page-and-printed-byline": 1,
     "original-expanded-paper-byline-credits-guttorp-to-uw-statistics": 1,
     "original-extended-abstract-identifies-title-and-byline": 3,
+    "original-federal-publication-preserves-taylors-numbered-responses-and-summary-data": 1,
     "original-final-page-identifies-moritz-and-uw-affiliation": 1,
     "original-final-page-verifies-pagination-and-cited-earlier-works": 1,
     "original-first-page-confirms-author-and-uw-affiliation": 3,
@@ -4448,6 +4451,7 @@
     "burdzy-bibliography": 154,
     "burdzy-cv": 153,
     "burdzy-publications": 1,
+    "bureau-of-education-original-report": 1,
     "burke-author-archive": 2,
     "burke-cv": 3,
     "cache-aiche-award-presentation": 1,
@@ -4723,6 +4727,7 @@
     "google-books-digitized-contents": 12,
     "google-books-university-of-michigan-scan": 7,
     "gotop": 2,
+    "govinfo-original-report-transcription": 1,
     "graduate-coauthor-citation": 1,
     "grand-valley-state-math-reu": 1,
     "grand-valley-state-math-reu-awards": 1,
@@ -6024,7 +6029,7 @@
     "uw-finlayson-education-bibliography": 2,
     "uw-fluid-mechanics": 2,
     "uw-funlab-paper": 1,
-    "uw-general-catalog": 405,
+    "uw-general-catalog": 406,
     "uw-general-catalog-degree-roster": 1,
     "uw-general-catalog-faculty-publications": 99,
     "uw-graduation-announcement": 1,
@@ -6455,7 +6460,7 @@
     "proceedings-article": 14,
     "reference-entry": 194,
     "rejoinder": 2,
-    "report": 1777,
+    "report": 1778,
     "report-section": 22,
     "reprint": 1,
     "research-abstract": 3,
