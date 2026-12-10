@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
     "1990s.jsonl": 4817,
-    "2000s.jsonl": 9556,
+    "2000s.jsonl": 9557,
     "2010s.jsonl": 14577,
     "2020s.jsonl": 12853,
     "undated.jsonl": 236
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1425,
-    "work_url": 47948
+    "work_url": 47949
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49385,
+  "records": 49386,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -484,6 +484,7 @@
     "author-index-describes-unpublished-paper": 1,
     "author-index-entry-and-approximate-date": 1,
     "author-index-entry-documented-in-2011": 1,
+    "author-index-identifies-the-court-filing-and-submission-date": 1,
     "author-journal-bibliography": 1,
     "author-lecture-notes-index": 1,
     "author-linked-journal-version": 11,
@@ -2735,6 +2736,7 @@
     "original-report-gives-meeting-date-venue-and-read-by-title-status": 5,
     "original-report-gives-the-1999-manuscript-date-and-uw-byline": 1,
     "original-report-identifies-author-title-and-date": 1,
+    "original-report-identifies-sole-author-submission-date-and-uw-appointment": 1,
     "original-report-identifies-the-earlier-formulation-and-presents-a-counterexample": 1,
     "original-report-lists-uw-affiliation-and-henry-cohn-as-advisor": 1,
     "original-report-names-the-address-speaker-and-uw-meeting-venue": 1,
@@ -5073,6 +5075,8 @@
     "acta-original-article": 1,
     "acta-physica-sinica-bibliography": 1,
     "adams-curriculum-vitae": 1,
+    "adolph-original-report": 1,
+    "adolph-uw-publication-index": 1,
     "advances-in-geometry": 2,
     "advisor-and-author-journal-article": 1,
     "advisor-cv": 7,
@@ -7733,7 +7737,7 @@
     "proceedings-paper": 1,
     "reference-entry": 194,
     "rejoinder": 2,
-    "report": 1779,
+    "report": 1780,
     "report-section": 22,
     "reprint": 2,
     "research-abstract": 3,
