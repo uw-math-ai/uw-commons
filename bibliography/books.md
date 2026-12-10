@@ -41,6 +41,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Author unrecorded (1952). [Eight Studies in Mathematics](<https://books.google.com/books?id=jNtiTq8UV2wC>). University of Washington Press.
 - Ross A. Beaumont, Richard W. Ball (1954). [Introduction to Modern Algebra and Matrix Theory](<https://archive.org/details/introductiontomo0000beau>). Rinehart.
 - Allen Louis Edwards (1957). [Techniques of attitude scale construction.](<https://doi.org/10.1037/14423-000>). Appleton-Century-Crofts eBooks.
+- Mahlon M. Day (1958). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-25249-9>). Springer-Verlag.
 - Robert Edouard Moritz, compiler (1958). [On Mathematics and Mathematicians](<https://ci.nii.ac.jp/ncid/BA25435197.amp?l=en>). Dover Publications.
 - R. S. Pierce (1959). [Translation Lattices](<https://doi.org/10.1090/memo/0032>). Memoirs of the American Mathematical Society.
 
@@ -49,7 +50,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ivan Niven, Herbert S. Zuckerman (1960). [An Introduction to the Theory of Numbers. First Edition](<https://lccn.loc.gov/60010322>). John Wiley & Sons.
 - Edwin Hewitt (1960). **Theory of Functions of a Real Variable**. Holt, Rinehart and Winston.
 - R. A. Beaumont, R. S. Pierce (1961). [Torsion Free Groups of Rank Two](<https://doi.org/10.1090/memo/0038>). Memoirs of the American Mathematical Society.
+- Mahlon M. Day (1961). [Нормированные линейные пространства](<https://search.rsl.ru/ru/record/01006150231>). Издательство иностранной литературы.
 - Z. W. Birnbaum (1962). [Introduction to Probability and Mathematical Statistics](<https://iucat.iu.edu/iub/3892274>). Harper.
+- Mahlon M. Day (1962). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-41637-2>). Springer-Verlag.
 - Edwin Hewitt, Kenneth A. Ross (1963). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-3-662-40409-6>). Springer.
 - Victor L. Klee, editor (1963). [Convexity](<https://doi.org/10.1090/pspum/007>). American Mathematical Society.
 - R. R. Phelps (1963). **Lectures on Choquet’s Theorem**. University of Washington.
@@ -87,6 +90,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups II](<https://doi.org/10.1007/978-3-642-51640-5>). Springer eBooks.
 - G. Lumer (1972). [Quelques aspects de la théorie des algèbres uniformes et des espaces de Hardy](<https://ci.nii.ac.jp/ncid/BA2641122X>). Département de mathématiques, Université de Sherbrooke.
 - Bruce A. Finlayson (1972). [The Method of Weighted Residuals and Variational Principles: With Application in Fluid Mechanics, Heat and Mass Transfer](<https://doi.org/10.1016/s0076-5392(08)x6031-x>). Mathematics in Science and Engineering.
+- Mahlon M. Day (1973). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-09000-8>). Springer-Verlag.
 - Ralph Tyrrell Rockafellar (1974). [Conjugate Duality and Optimization](<https://doi.org/10.1137/1.9781611970524>). Society for Industrial and Applied Mathematics eBooks.
 - Carl E. Pearson, editor (1974). [Handbook of Applied Mathematics: Selected Results and Methods](<https://lccn.loc.gov/74006298>). Van Nostrand Reinhold.
 - Branko Grünbaum (1974). [Lectures on Arrangements](<https://hdl.handle.net/1773/15699>). University of Washington.
