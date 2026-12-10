@@ -12,18 +12,18 @@
     "1990s.jsonl": 4558,
     "2000s.jsonl": 8904,
     "2010s.jsonl": 14236,
-    "2020s.jsonl": 12659,
+    "2020s.jsonl": 12671,
     "undated.jsonl": 198
   },
   "link_coverage": {
     "citation_only": 8,
-    "venue_only": 1016,
+    "venue_only": 1028,
     "work_url": 46024
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 47048,
+  "records": 47060,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -1995,7 +1995,9 @@
     "printed-uw-editor-address": 2,
     "printed-uw-managing-editor-addresses": 1,
     "printed-uw-permanent-address": 1,
+    "printed-uw-program-confirms-project-title-and-team": 12,
     "printed-uw-program-confirms-project-title-team-and-session": 27,
+    "printed-uw-program-confirms-session-date-and-location": 12,
     "printed-uw-report-number-and-date": 1,
     "printed-uw-research-and-author-affiliation": 1,
     "printed-uw-symposium-and-proceedings": 41,
@@ -4368,6 +4370,7 @@
     "uw-math-newsletter": 3,
     "uw-math-reu": 1,
     "uw-math381-2018-poster-program": 27,
+    "uw-math381-2022-poster-program": 12,
     "uw-math381-acknowledgments": 2,
     "uw-math381-title-contents": 10,
     "uw-mathematics": 22,
@@ -4611,7 +4614,7 @@
     "course": 11,
     "course-handout": 44,
     "course-outline": 5,
-    "course-project": 59,
+    "course-project": 71,
     "data-paper": 4,
     "dataset": 2,
     "discussion": 2,
