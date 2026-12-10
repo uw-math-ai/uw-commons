@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from department_sources import department_records
 from graduation_sources import mathematics_degrees
@@ -58,6 +58,54 @@ def printed_affiliations(authorships):
             matches.append({"author": author["author"]["display_name"], "units": sorted(units)})
     return matches
 
+
+def openalex_membership_snapshot(folder, pages, query):
+    """Reconcile a complete ID enumeration with paged and per-work metadata."""
+    membership = folder / "membership"
+    membership_query = (membership / "query.txt").read_text().strip()
+    original = parse_qs(urlsplit(query).query)
+    refreshed = parse_qs(urlsplit(membership_query).query)
+    paging_fields = {"cursor", "page", "per_page", "select", "sort"}
+    original_criteria = {key: value for key, value in original.items() if key not in paging_fields}
+    refreshed_criteria = {key: value for key, value in refreshed.items() if key not in paging_fields}
+    if not original.get("filter") or original_criteria != refreshed_criteria:
+        raise ValueError(f"{folder}: membership query must use the original search criteria")
+
+    membership_pages = sorted(membership.glob("page-*.json"))
+    identifiers = []
+    counts = set()
+    for page in membership_pages:
+        data = json.loads(page.read_text())
+        counts.add(data["meta"]["count"])
+        identifiers.extend(work["id"] for work in data["results"])
+    members = set(identifiers)
+    if not membership_pages or counts != {len(members)} or len(members) != len(identifiers):
+        raise ValueError(f"{folder}: membership enumeration is incomplete or contains duplicates")
+
+    metadata = {}
+    for page in pages:
+        for work in json.loads(page.read_text())["results"]:
+            if work["id"] in members:
+                metadata.setdefault(work["id"], work)
+    supplemental = sorted(membership.glob("work-W*.json"))
+    for path in supplemental:
+        work = json.loads(path.read_text())
+        if work["id"] != f"https://openalex.org/{path.stem.removeprefix('work-')}":
+            raise ValueError(f"{path}: supplemental metadata ID differs from the file name")
+        if work["id"] not in members:
+            raise ValueError(f"{path}: supplemental metadata is outside the membership enumeration")
+        metadata[work["id"]] = work
+    if missing := members - metadata.keys():
+        raise ValueError(f"{folder}: metadata missing for {len(missing)} membership IDs")
+
+    provenance = {
+        "membership_query": membership_query,
+        "membership_pages": len(membership_pages),
+        "supplemental_work_files": len(supplemental),
+    }
+    return [metadata[identifier] for identifier in identifiers], provenance
+
+
 def openalex_records(raw, coverage):
     profiles = json.loads((CATALOG / "author-windows.json").read_text())
     sources = [(p, None) for p in sorted(raw.iterdir())
@@ -73,12 +121,17 @@ def openalex_records(raw, coverage):
         if not pages:
             continue
         query = (folder / "query.txt").read_text().strip()
+        provenance = {}
+        if (folder / "membership").is_dir():
+            works, provenance = openalex_membership_snapshot(folder, pages, query)
+            batches = [(len(works), works)]
+        else:
+            page_data = (json.loads(page.read_text()) for page in pages)
+            batches = ((data["meta"]["count"], data["results"]) for data in page_data)
         expected = None
         seen = set()
-        for page in pages:
-            data = json.loads(page.read_text())
-            expected = data["meta"]["count"]
-            for work in data["results"]:
+        for expected, works in batches:
+            for work in works:
                 seen.add(work["id"])
                 title = clean(work["display_name"])
                 if work["type"] not in PAPER_TYPES or not any(c.isalpha() for c in title):
@@ -142,6 +195,7 @@ def openalex_records(raw, coverage):
             "openalex-author-window" if profile else "openalex",
             "query": query, "reported": expected,
             "retrieved": len(seen), "pages": len(pages), "complete": len(seen) == expected,
+            **provenance,
         }
         if byline_query:
             coverage[source_key]["same_author_uw_math_match"] = accepted_byline
