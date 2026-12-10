@@ -74,6 +74,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Carl B. Allendoerfer, Cletus O. Oakley (1966). [Fundamentos de matemáticas universitarias](<https://biblioteca.uhemisferios.edu.ec/cgi-bin/koha/opac-detail.pl?biblionumber=29784>). McGraw-Hill.
 - R. R. Phelps (1966). [Lectures on Choquet’s Theorem](<https://lccn.loc.gov/66008845>). D. Van Nostrand Company.
 - Branko Grünbaum (1967). [Convex Polytopes](<https://ci.nii.ac.jp/ncid/BA27599082>). John Wiley–Interscience.
+- Carl B. Allendoerfer, Cletus O. Oakley (1967). [Fundamentals of College Algebra](<https://lccn.loc.gov/66022291>). McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1967). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - Branko Grünbaum (1967). **Graphs and complexes**. University of Washington.
 - Martin Arkowitz, C. R. Curjel (1967). [Groups of Homotopy Classes](<https://doi.org/10.1007/bfb0099647>). Lecture notes in mathematics.
@@ -86,6 +87,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Richard S. Pierce (1968). [Introduction to the Theory of Abstract Algebras](<https://openlibrary.org/books/OL5608969M>). Holt, Rinehart and Winston.
 - R. M. Blumenthal, R. K. Getoor (1968). [Markov Processes and Potential Theory](<https://lccn.loc.gov/68018659>). Academic Press.
 - R. R. Phelps (1968). [Лекции о теоремах Шоке](<https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&I21DBN=IBIS_PRINT&P21DBN=IBIS&S21CNR=10&S21FMT=FULLW_print&S21P01=0&S21P02=0&S21P03=T%3D&S21STR=%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+%D0%BE+%D1%82%D0%B5%D0%BE%D1%80%D0%B5%D0%BC%D0%B0%D1%85+%D0%A8%D0%BE%D0%BA%D0%B5>). Мир (Mir), Moscow.
+- Carl B. Allendoerfer, Cletus O. Oakley (1969). [Fundamentos de álgebra](<https://biblioteca.usco.edu.co/cgi-bin/koha/opac-detail.pl?biblionumber=4904>). McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1969). **Instructor’s Manual to Accompany Principles of Mathematics, Third Edition**. Tom McAnally Collection, University of Central Arkansas Archives.
 - Ivan Niven, Herbert S. Zuckerman (1969). [Introducción a la teoría de los números](<https://biblioteca.unap.edu.pe/opac_css/index.php?lvl=notice_display&id=32893>). Limusa-Wiley.
 - R. M. Blumenthal, R. K. Getoor (1969). [Markov Processes and Potential Theory. 1969 Printing](<https://opac.ru.ac.bd/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=6863>). Academic Press.
@@ -98,6 +100,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Edwin Hewitt, Kenneth A. Ross (1970). [Abstract Harmonic Analysis. Volume II](<https://doi.org/10.1007/978-3-662-26755-4>). Springer.
 - R. Tyrrell Rockafellar (1970). [Convex Analysis](<https://press.princeton.edu/books/paperback/9780691015866/convex-analysis>). Princeton University Press.
 - Carl B. Allendoerfer, Cletus O. Oakley (1970). [Fundamentos de matemáticas universitarias](<https://pmb.unjbg.edu.pe/opac_css/index.php?lvl=notice_display&id=33865>). McGraw-Hill.
+- Carl B. Allendoerfer, Cletus O. Oakley (1970). [Fundamentos de álgebra](<https://www.iberlibro.com/FUNDAMENTOS-ALGEBRA-Carl-Allendoerfer-Cletus-Oakley/30192027258/bd>). Ediciones del Castillo.
 - Carl B. Allendoerfer, Cletus O. Oakley (1971). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1971). [Introducción moderna a la matemática superior](<https://pmb.unjbg.edu.pe/opac_css/index.php?lvl=notice_display&id=6093>). McGraw-Hill.
 - John Rainwater (1972). **A non-reflexive Banach space has non-smooth third conjugate space**. Rainwater Seminar Notes, University of Washington.
@@ -126,6 +129,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Robert B. Warfield (1976). [Nilpotent Groups](<https://doi.org/10.1007/bfb0080152>). Lecture notes in mathematics.
 - George F. Carrier, Carl E. Pearson (1976). [Partial Differential Equations: Theory and Technique](<https://www.sciencedirect.com/book/9780121604509/partial-differential-equations>). Academic Press.
 - Robert E. Odeh, D. B. Owen, Z. W. Birnbaum, L. Fisher, compilers (1977). [Pocket Book of Statistical Tables](<https://books.google.com/books/about/Pocket_Book_of_Statistical_Tables.html?id=yI64AAAAIAAJ>). Marcel Dekker.
+- Carl B. Allendoerfer, Cletus O. Oakley (1978). [Fundamentos de álgebra](<https://iris.sena.edu.co/Record/26563/Details?sid=1551856>). Libros McGraw-Hill.
 - Branko Grünbaum, G. C. Shephard (1978). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf>). University of Washington.
 - Nicolas R. Coleff, Miguel E. Herrera (1978). [Les Courants Résiduels Associés à une Forme Méromorphe](<https://doi.org/10.1007/bfb0068349>). Lecture notes in mathematics.
 - Frank H. Brownell (1978). [Real Variables and Hilbert Space Operators for Scientists](<https://lccn.loc.gov/78103032>). University Microfilms International.
