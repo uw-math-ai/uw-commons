@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
     "1990s.jsonl": 4817,
-    "2000s.jsonl": 9599,
+    "2000s.jsonl": 9600,
     "2010s.jsonl": 14578,
     "2020s.jsonl": 12853,
     "undated.jsonl": 236
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1430,
-    "work_url": 47987
+    "work_url": 47988
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49429,
+  "records": 49430,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -1639,6 +1639,7 @@
     "indexed-affiliation": 24471,
     "indexed-citation-confirms-title-authors-and-pages": 1,
     "indexed-citation-documents-byline-venue-and-pages": 1,
+    "indexed-journal-citation-confirms-doi": 1,
     "indexed-location-is-the-dissertation-whose-committee-chair-is-gupta": 1,
     "indexed-mirror-identifies-same-arxiv-source": 1,
     "indexed-publication-and-affiliation": 1,
@@ -3992,6 +3993,7 @@
     "publisher-identifies-author-and-pagination-and-submission-date": 1,
     "publisher-identifies-author-issue-and-publication-date": 1,
     "publisher-identifies-author-order-issue-pages-and-online-date": 1,
+    "publisher-identifies-authors-affiliations-publication-date-and-pages": 1,
     "publisher-identifies-authors-article-doi-volume-and-page-range": 1,
     "publisher-identifies-book-and-uw-author-affiliations": 3,
     "publisher-identifies-book-copyright-year-edition-and-contents": 3,
@@ -6444,6 +6446,7 @@
     "out-library-catalog": 1,
     "oxford-academic": 7,
     "oxford-academic-article": 3,
+    "oxford-biostatistics-original-article": 1,
     "oxford-faculty-books": 4,
     "oxford-journal-issue": 1,
     "oxford-research-archive": 2,
@@ -6594,6 +6597,7 @@
     "publisher-title-page": 1,
     "publisher-version-metadata": 2,
     "pubmed": 72,
+    "pubmed-article-citation": 1,
     "pubmed-publisher-metadata": 22,
     "pulli-original-author-copy": 1,
     "pulli-rendering-project-page": 1,
@@ -7744,7 +7748,7 @@
     "erratum": 191,
     "essay": 1,
     "expository-note": 64,
-    "journal-article": 1142,
+    "journal-article": 1143,
     "journal-commentary": 8,
     "journal-correction": 3,
     "journal-discussion": 1,
