@@ -11,7 +11,7 @@
     "1970s.jsonl": 1802,
     "1980s.jsonl": 2740,
     "1990s.jsonl": 4817,
-    "2000s.jsonl": 9481,
+    "2000s.jsonl": 9482,
     "2010s.jsonl": 14561,
     "2020s.jsonl": 12850,
     "undated.jsonl": 205
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1422,
-    "work_url": 47822
+    "work_url": 47823
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49256,
+  "records": 49257,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -485,6 +485,7 @@
     "author-lists-invited-talk-date-and-location": 13,
     "author-lists-proceedings-citation": 1,
     "author-lists-proceedings-title-and-chapter-page-range": 1,
+    "author-lists-the-beijing-keynote-under-the-program-title": 1,
     "author-lists-the-chapter-with-a-different-end-page": 1,
     "author-lists-the-citation-and-publication-details": 5,
     "author-lists-the-edition-coauthors-and-release-year": 5,
@@ -3287,6 +3288,7 @@
     "program-byline-and-affiliation": 9,
     "program-byline-and-affiliations": 6,
     "program-concatenates-the-previous-talk-title-onto-this-entry": 1,
+    "program-confirms-keynote-role-date-and-program-title": 1,
     "program-confirms-klee-s-uw-affiliation": 1,
     "program-confirms-presentation": 2,
     "program-confirms-presentation-and-format": 8,
@@ -4481,6 +4483,7 @@
     "title-slide-confirms-date-byline-and-suciu-uw-affiliation": 1,
     "title-slide-identifies-credit-and-analysis-topic": 6,
     "title-slide-identifies-the-deck-and-all-three-contributors": 1,
+    "title-slide-identifies-the-work-and-both-affiliations": 1,
     "title-slide-identifies-tutorial-authors-and-suciu-uw-affiliation": 1,
     "title-slide-uw-affiliation-and-date": 6,
     "title-slide-verifies-uw-affiliation": 1,
@@ -6062,6 +6065,8 @@
     "notices-ams-memorial": 1,
     "novik-author-manuscript": 1,
     "now-publishers-crossref-deposit": 1,
+    "npa-2008-conference-program": 1,
+    "npa-2008-keynote-slides": 1,
     "npa-organizer-announcement": 1,
     "npfmc-published-report": 2,
     "nps-author-copy": 1,
@@ -6386,7 +6391,7 @@
     "rockafellar-cv": 1,
     "rockafellar-paper": 1,
     "rockafellar-student-list": 1,
-    "rockafellar-talk-bibliography": 15,
+    "rockafellar-talk-bibliography": 16,
     "rockne-cv": 2,
     "rose-hulman-undergraduate-mathematics-journal": 1,
     "roulet-publications": 1,
@@ -7425,7 +7430,7 @@
     "conference-abstract": 3860,
     "conference-paper": 2721,
     "conference-poster": 17,
-    "conference-presentation": 1015,
+    "conference-presentation": 1016,
     "conference-report": 8,
     "correction": 1,
     "course": 14,
