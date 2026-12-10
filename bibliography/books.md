@@ -216,6 +216,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Paul W. Beame, Samuel R. Buss (1997). [Proof Complexity and Feasible Arithmetics](<https://doi.org/10.1090/dimacs/039>). DIMACS series in discrete mathematics and theoretical computer science.
 - John M. Lee (1997). [Riemannian Manifolds: An Introduction to Curvature](<https://doi.org/10.1007/b98852>). Springer.
 - David Tilman, Peter Kareiva, editors (1997). [Spatial Ecology: The Role of Space in Population Dynamics and Interspecific Interactions](<https://doi.org/10.1515/9780691188362>). Princeton University Press.
+- Ray Hilborn, Marc Mangel (1997). [The Ecological Detective: Confronting Models with Data](<https://www.jstor.org/stable/j.ctt24hqnx>). Princeton University Press.
 - Robert E. O’Malley (1997). [Thinking about Ordinary Differential Equations](<https://doi.org/10.1017/cbo9781139172936>). Cambridge University Press eBooks.
 - Akira Ishimaru (1997). [Wave Propagation and Scattering in Random Media](<https://doi.org/10.1109/9780470547045>). IEEE Press and Oxford University Press.
 - Neal Koblitz (1998). [Algebraic Aspects of Cryptography](<https://doi.org/10.1007/978-3-662-03642-6>). Springer.
