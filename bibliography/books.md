@@ -210,6 +210,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - R. Blümel, William P. Reinhardt (1997). [Chaos in Atomic Physics](<https://doi.org/10.1017/cbo9780511524509>). Cambridge University Press eBooks.
 - Stephen A. Mitchell (1997). [CW-complexes](<https://sites.math.washington.edu/~mitchell/Morse/cw.pdf>). University of Washington.
 - Elizabeth Thompson, Ivar-Harry Pawlowtzki, J. G. Edwards (1997). [Genetic Mapping of Disease Genes](<https://shop.elsevier.com/books/genetic-mapping-of-disease-genes/pawlowtzki/978-0-08-057270-3>).
+- Stephen J. Turnovsky (1997). [International Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262201117/international-macroeconomic-dynamics/>). The MIT Press.
 - Anne Greenbaum (1997). [Iterative Methods for Solving Linear Systems](<https://doi.org/10.1137/1.9781611970937>). SIAM.
 - Werner Krabs (1997). [Mathematische Modellierung](<https://doi.org/10.1007/978-3-322-91135-3>). Vieweg+Teubner eBooks.
 - Andrew F. Siegel (1997). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BB10082727>). Irwin/McGraw-Hill.
@@ -268,6 +269,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jack Macki, editor (2001). [Proceedings of the Fifth Annual PIMS Industrial Problem Solving Workshop](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/ipsw5.pdf>). Pacific Institute for the Mathematical Sciences.
 - Chris Bose, editor (2001). [Proceedings of the Fourth PIMS Graduate Industrial Math Modelling Camp](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/gimmc4.pdf>). Pacific Institute for the Mathematical Sciences.
 - Adrian E Raftery, Martin A. Tanner, Martin T. Wells (2001). [Statistics in the 21st Century](<https://www.routledge.com/Statistics-in-the-21st-Century/Raftery-Tanner-Wells/p/book/9781584882725>).
+- Stephen J. Turnovsky, Santanu Chatterjee, Michael Hendrickson (2001). [Workbook for Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262700818/workbook-for-methods-of-macroeconomic-dynamics/>). The MIT Press.
 - Jean-Pierre Cole, Andrew J. Schaefer, Joyce W. Yen (2002). [A stochastic intra-ring synchronous optimal network design problem](<https://doi.org/10.18452/2901>). edoc Publication server (Humboldt University of Berlin).
 - Gerald B. Folland (2002). [Advanced Calculus](<https://openlibrary.org/books/OL22741197M/Advanced_calculus>). Prentice Hall.
 - Andrzej Białynicki-Birula, James B. Carrell, William Montgomery McGovern (2002). [Algebraic Quotients. Torus Actions and Cohomology. The Adjoint Representation and the Adjoint Action](<https://doi.org/10.1007/978-3-662-05071-2>). Encyclopaedia of mathematical sciences.
