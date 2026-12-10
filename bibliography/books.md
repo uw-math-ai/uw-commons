@@ -576,6 +576,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Tim Leung (2021). [Employee Stock Options](<https://doi.org/10.1142/10437>). Modern Trends in Financial Engineering.
 - Tim Leung (2021). [Employee Stock Options, Exercise Timing, Hedging, and Valuation](<https://amath.washington.edu/research/publications/employee-stock-options-exercise-timing-hedging-and-valuation>). World Scientific.
 - Yunbao Ge (2021). [From Geocentric to Heliocentric: How Discoveries Are Made](<https://doi.org/10.1007/978-981-16-7779-3>). Springer eBooks.
+- Eric Zivot (2021). [Introduction to Computational Finance and Financial Econometrics with R](<https://bookdown.org/compfinezbook/introcompfinr/>). Bookdown.
 - Timothy E. Essington (2021). [Introduction to Quantitative Ecology: Mathematical and Statistical Modelling for Beginners](<https://doi.org/10.1093/oso/9780192843470.001.0001>).
 - Steven L. Brunton, J. Nathan Kutz (2021). [Анализ данных в науке и технике](<https://www.dmkpress.com/catalog/computer/data/978-5-97060-910-1/>). ДМК Пресс.
 - Steven L. Brunton, J. Nathan Kutz (2021). [数据驱动的科学和工程：机器学习、动力系统与控制详解](<https://www.96192.com/product/detail/874182>). 机械工业出版社.
@@ -583,6 +584,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - José Manuel Magallanes Reyes (2022). [Data Visualization for Social and Policy Research: A Step-by-Step Approach Using R and Python](<https://doi.org/10.1017/9781108625425>). Cambridge University Press eBooks.
 - Steven L. Brunton, J. Nathan Kutz (2022). [Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control](<https://www.cambridge.org/highereducation/books/data-driven-science-and-engineering/6F9A730B7A9A9F43F68CF21A24BEC339>). Cambridge University Press.
 - Zhen-Qing Chen, Masayoshi Takeda, Toshihiro Uemura (2022). [Dirichlet Forms and Related Topics: In Honor of Masatoshi Fukushima’s Beiju, IWDFRT 2022, Osaka, Japan, August 22–26](<https://doi.org/10.1007/978-981-19-4672-1>). Springer proceedings in mathematics & statistics.
+- Eric Zivot (2022). [Introduction to Computational Finance and Financial Econometrics with R](<https://bookdown.org/compfinezbook/introFinRbook/>). Bookdown.
 - Allison Hintz, Antony T. Smith (2022). [Mathematizing Children’s Literature: Sparking Connections, Joy, and Wonder Through Read-Alouds and Discussion](<https://www.routledge.com/Mathematizing-Childrens-Literature-Sparking-Connections-Joy-and-Won/Hintz-Smith/p/book/9781625311580>). Stenhouse Publishers.
 - Andrew F. Siegel, Michael R. Wagner (2022). [Practical Business Statistics](<https://shop.elsevier.com/books/practical-business-statistics/siegel/978-0-12-820025-4>). Academic Press.
 - Jake VanderPlas (2022). [Python Data Science Handbook: Essential Tools for Working with Data](<https://www.oreilly.com/library/view/python-data-science/9781098121211/>). O’Reilly Media.
