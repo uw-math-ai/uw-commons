@@ -3,7 +3,7 @@
     "1900s.jsonl": 13,
     "1910s.jsonl": 69,
     "1920s.jsonl": 232,
-    "1930s.jsonl": 137,
+    "1930s.jsonl": 140,
     "1940s.jsonl": 98,
     "1950s.jsonl": 498,
     "1960s.jsonl": 1258,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1259,
-    "work_url": 47152
+    "work_url": 47155
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48421,
+  "records": 48424,
   "records_by_evidence": {
     "1991-contemporary-review-cites-the-1990-volume": 1,
     "1998-book-imprint-and-event": 29,
@@ -1235,6 +1235,7 @@
     "first-page-acknowledges-uw-applied-physics-laboratory-support": 1,
     "first-page-confirms-print-byline-volume-issue-pages-and-uw-affiliation": 1,
     "first-page-identifies-date-byline-and-uw-affiliation": 1,
+    "first-page-prints-the-title-author-and-uw-affiliation": 3,
     "first-page-published-author-affiliations": 2,
     "first-page-published-uw-affiliation": 1,
     "first-page-uw-affiliation-and-fellowship-support": 1,
@@ -2032,6 +2033,7 @@
     "original-notices-print-copy-posted-by-uw-coauthor": 1,
     "original-numbered-first-page-confirms-title-and-byline": 7,
     "original-numbered-last-page": 7,
+    "original-numbered-page-verifies-the-ending-page": 3,
     "original-numbered-proceedings-first-page": 4,
     "original-numbered-proceedings-last-page": 4,
     "original-opening-page-confirms-the-uw-byline": 3,
@@ -4009,6 +4011,7 @@
     "work-citation": 59,
     "work-citation-and-first-page": 2,
     "work-citation-and-page-range": 1,
+    "work-level-journal-record-identifies-the-discussion-paper": 3,
     "working-group-organizer-lists-research-and-the-uw-coauthored-reports": 8,
     "workshop-announces-the-same-author-under-the-series-register-title": 1,
     "workshop-dates-and-uw-affiliations": 1,
@@ -4823,7 +4826,7 @@
     "jstor-crossref-deposit": 1,
     "jstor-journal-article": 2,
     "jstor-journal-issue": 1,
-    "jstor-original-article": 7,
+    "jstor-original-article": 10,
     "jstor-original-journal-contents": 1,
     "jstor-publisher-archive": 3,
     "jstor-publisher-issue-index": 1,
@@ -4946,7 +4949,7 @@
     "mitp": 1,
     "mitp-print-preview": 1,
     "monthly-mathematics-clubs": 3,
-    "monthly-original-issue": 6,
+    "monthly-original-issue": 9,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
     "msp": 4,
@@ -6282,7 +6285,7 @@
   },
   "records_by_type": {
     "abstract": 1,
-    "article": 25042,
+    "article": 25045,
     "book": 595,
     "book-appendix": 3,
     "book-chapter": 3737,
