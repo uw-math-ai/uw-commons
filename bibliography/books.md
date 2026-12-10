@@ -102,6 +102,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1970s
 
 - John Rainwater (1970). **A characterization of certain dual unit balls**. Rainwater Seminar Notes, University of Washington.
+- Maynard G. Arsove, Guy Johnson Jr. (1970). [A conformal mapping technique for infinitely connected regions](<https://doi.org/10.1090/memo/0091>). Memoirs of the American Mathematical Society.
 - Edwin Hewitt, Kenneth A. Ross (1970). [Abstract Harmonic Analysis. Volume II](<https://doi.org/10.1007/978-3-662-26755-4>). Springer.
 - R. Tyrrell Rockafellar (1970). [Convex Analysis](<https://press.princeton.edu/books/paperback/9780691015866/convex-analysis>). Princeton University Press.
 - Carl B. Allendoerfer, Cletus O. Oakley (1970). [Fundamentos de matemáticas universitarias](<https://pmb.unjbg.edu.pe/opac_css/index.php?lvl=notice_display&id=33865>). McGraw-Hill.
@@ -150,6 +151,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 ## 1980s
 
+- Maynard G. Arsove, Heinz Leutwiler (1980). [Algebraic potential theory](<https://doi.org/10.1090/memo/0226>). Memoirs of the American Mathematical Society.
 - Ivan Niven, Herbert S. Zuckerman (1980). [An Introduction to the Theory of Numbers. Fourth Edition](<https://lccn.loc.gov/79024869>). John Wiley & Sons.
 - Carl B. Allendoerfer, Cletus O. Oakley (1980). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - Bruce A. Finlayson (1980). [Nonlinear Analysis in Chemical Engineering](<https://lccn.loc.gov/79041698>). McGraw-Hill Chemical Engineering Series.
