@@ -7,7 +7,7 @@
     "1930s.jsonl": 181,
     "1940s.jsonl": 120,
     "1950s.jsonl": 724,
-    "1960s.jsonl": 1346,
+    "1960s.jsonl": 1347,
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2741,
     "1990s.jsonl": 4817,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1422,
-    "work_url": 47832
+    "work_url": 47833
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49266,
+  "records": 49267,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -3066,6 +3066,7 @@
     "printed-journal-title-and-polar-science-center-affiliation": 1,
     "printed-language-identifies-uw-present-address": 1,
     "printed-last-page": 1,
+    "printed-last-page-gives-the-uw-address-and-cites-the-related-article": 1,
     "printed-last-page-resolves-pagination": 1,
     "printed-last-page-verifies-pagination": 6,
     "printed-leaf-confirms-first-print-year-ebook-year-and-format-isbns": 1,
@@ -3760,6 +3761,7 @@
     "publisher-deposit-confirms-the-work-and-publication-location": 3,
     "publisher-deposit-confirms-title-author-order-venue-and-pages": 4,
     "publisher-deposit-confirms-title-byline-issue-and-page-range": 2,
+    "publisher-deposit-confirms-volume-issue-pages-and-doi": 1,
     "publisher-deposit-confirms-volume-number-pages-and-the-original-uw-affiliations": 1,
     "publisher-deposit-distinguishes-online-and-print-publication-dates": 2,
     "publisher-deposit-documents-the-citation": 1,
@@ -4995,7 +4997,7 @@
     "ams-central-section-speaker-slides": 1,
     "ams-contemporary-mathematics-volume": 1,
     "ams-contemporary-review": 1,
-    "ams-crossref-deposit": 6,
+    "ams-crossref-deposit": 7,
     "ams-current-events-bulletin": 1,
     "ams-doctoral-survey": 303,
     "ams-ims-maa-doctoral-survey": 375,
@@ -6166,6 +6168,7 @@
     "oriented-matroids-bibliography": 1,
     "original-academic-press-title-page": 16,
     "original-ajm-scan": 2,
+    "original-ams-article-scan": 1,
     "original-ams-proceedings-scan": 1,
     "original-applied-statistics-article": 2,
     "original-applied-statistics-discussion": 2,
@@ -7466,7 +7469,7 @@
   },
   "records_by_type": {
     "abstract": 1,
-    "article": 25069,
+    "article": 25070,
     "book": 655,
     "book-appendix": 3,
     "book-chapter": 3867,
