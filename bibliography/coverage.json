@@ -10,7 +10,7 @@
     "1970s.jsonl": 1671,
     "1980s.jsonl": 2582,
     "1990s.jsonl": 4360,
-    "2000s.jsonl": 8256,
+    "2000s.jsonl": 8258,
     "2010s.jsonl": 12904,
     "2020s.jsonl": 12287,
     "undated.jsonl": 132
@@ -18,13 +18,13 @@
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 846,
-    "work_url": 43498
+    "work_url": 43500
   },
   "partial_sources": [
     "department-biostatistics-2000-2014",
     "department-biostatistics-after-2020"
   ],
-  "records": 44352,
+  "records": 44354,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "a-fellow-contributor-cites-the-event-dates-and-location": 1,
@@ -1243,6 +1243,7 @@
     "printed-abstract-and-presenter-byline": 205,
     "printed-abstract-and-uw-presenter": 6,
     "printed-abstract-byline-and-uw-affiliation": 142,
+    "printed-abstract-verifies-the-authors-and-uw-biostatistics-byline": 2,
     "printed-acknowledgment-identifies-uw-research-support": 1,
     "printed-acknowledgment-of-uw-dissertation-advisor": 1,
     "printed-acknowledgments-identify-uw-appointment": 16,
@@ -1311,6 +1312,7 @@
     "printed-cover-identifies-edition-date-and-location": 31,
     "printed-cover-verifies-dill-uw-and-coleman-carnegie-mellon-affiliations": 1,
     "printed-cover-verifies-editor-dates-and-venue": 1,
+    "printed-cover-verifies-the-meeting-date-and-location": 2,
     "printed-cover-verifies-title-editor-dates-and-venue": 1,
     "printed-disclosure-of-work-during-uw-visit": 1,
     "printed-dissertation-acknowledgment": 19,
@@ -2478,6 +2480,7 @@
     "ims-prentice-interview": 2,
     "ims-printed-journal-copy": 8,
     "ims-wellner-interview": 2,
+    "imsc-original-abstract-book": 2,
     "imsc-original-proceedings": 6,
     "imu-contemporary-bulletin": 1,
     "imu-original-proceedings": 33,
@@ -3295,7 +3298,7 @@
     "book-review": 216,
     "bulletin-article": 3,
     "commentary": 2,
-    "conference-abstract": 2686,
+    "conference-abstract": 2688,
     "conference-paper": 2512,
     "conference-poster": 2,
     "conference-presentation": 193,
