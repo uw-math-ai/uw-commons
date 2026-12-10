@@ -288,6 +288,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John M. Gottman, James D. Murray, Catherine C. Swanson, Rebecca Tyson, Kristin R. Swanson (2002). [The Mathematics of Marriage: Dynamic Nonlinear Models](<https://doi.org/10.7551/mitpress/4499.001.0001>). The MIT Press.
 - John D. Kalbfleisch, Ross L. Prentice (2002). [The Statistical Analysis of Failure Time Data](<https://doi.org/10.1002/9781118032985>). Wiley.
 - Andrew F. Siegel (2002). [Практическая бизнес-статистика](<https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=F&I21DBN=IBIS_PRINT&LNG=ru&P21DBN=IBIS&S21FMT=fullw_print&Z21MFN=5972>). Вильямс.
+- Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume I](<https://doi.org/10.1017/cbo9780511610240>). Cambridge University Press.
+- Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume II](<https://doi.org/10.1017/cbo9780511610257>). Cambridge University Press.
+- Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume III](<https://doi.org/10.1017/cbo9780511610264>). Cambridge University Press.
 - Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Graduate Texts in Mathematics 221, Springer, 2003.
 - J. L. Nazareth (2003). [Differentiable Optimization and Equation Solving](<https://doi.org/10.1007/b97521>). Springer eBooks.
 - László Lovász, József Pelikán, Katalin Vesztergombi (2003). [Discrete Mathematics](<https://doi.org/10.1007/b97469>). Undergraduate texts in mathematics.
