@@ -148,6 +148,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Akira Ishimaru (1978). [Wave Propagation and Scattering in Random Media. Volume 2, Multiple Scattering, Turbulence, Rough Surfaces, and Remote Sensing](<https://doi.org/10.1016/c2013-0-10906-3>). Academic Press.
 - Edwin Hewitt, Kenneth A. Ross (1979). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-1-4419-8638-2>). Springer.
 - Carl B. Allendoerfer, Cletus O. Oakley (1979). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
+- R. Tyrrell Rockafellar (1979). [La Théorie des sous-gradients et ses applications à l’optimisation: fonctions convexes et non convexes](<https://www.ams.org/journals/notices/198210/198210FullIssue.pdf#page=113>). Presses de l’Université de Montréal.
 
 ## 1980s
 
@@ -163,6 +164,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Sibe Mardešić, Jack Segal (1981). [Shape Theory and Geometric Topology](<https://doi.org/10.1007/bfb0089702>). Lecture notes in mathematics.
 - H. S. M. Coxeter, Chandler Davis, Branko Grünbaum, F. A. Sherk (1981). [The Geometric Vein](<https://doi.org/10.1007/978-1-4612-5648-9>). Springer eBooks.
 - M. Scott Osborne, Garth Warner (1981). [The Theory of Eisenstein Systems](<https://lccn.loc.gov/81010804>). Academic Press.
+- R. Tyrrell Rockafellar (1981). [The Theory of Subgradients and Its Applications to Problems of Optimization: Convex and Nonconvex Functions](<https://openlibrary.org/books/OL3842319M/The_theory_of_subgradients_and_its_applications_to_problems_of_optimization>). Heldermann Verlag.
 - Akira Ishimaru (1981). [Распространение и рассеяние волн в случайно-неоднородных средах. Т. 1. Однократное рассеяние и теория переноса](<https://library.tsc.ru/document/ucat?docid=RU%2F%D0%A2%D0%9D%D0%A6+%D0%A1%D0%9E+%D0%A0%D0%90%D0%9D%2FUCAT%2F535%2F%D0%98859-194599&mode=extended>). Мир.
 - Akira Ishimaru (1981). [Распространение и рассеяние волн в случайно-неоднородных средах. Т. 2. Многократное рассеяние, турбулентность, шероховатые поверхности и дистанционное зондирование](<https://opac.mpei.ru/OpacUnicode/index.php?url=%2Fnotices%2Findex%2FIdNotice%3A235582%2FSource%3Adefault>). Мир.
 - Carl B. Allendoerfer, Cletus O. Oakley (1982). [Fundamentos de matemáticas universitarias](<https://opacbiblioteca.unibe.edu.do/bib/11854>). McGraw-Hill.
