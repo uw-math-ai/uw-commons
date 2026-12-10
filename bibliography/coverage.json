@@ -11,19 +11,19 @@
     "1980s.jsonl": 2620,
     "1990s.jsonl": 4558,
     "2000s.jsonl": 8881,
-    "2010s.jsonl": 14191,
+    "2010s.jsonl": 14192,
     "2020s.jsonl": 12583,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
-    "venue_only": 985,
+    "venue_only": 986,
     "work_url": 45845
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46838,
+  "records": 46839,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -2733,6 +2733,7 @@
     "uses-result-from-authors-uw-dissertation": 1,
     "uw-abstract-book-confirms-author-and-original-study": 1,
     "uw-adjunct-or-affiliate-appointment-during-1980-1982": 2,
+    "uw-advisor-confirms-honors-thesis-title-author-and-year": 1,
     "uw-advisor-confirms-undergraduate-research-project": 3,
     "uw-advisor-identifies-honors-thesis-on-toroidal-graph-embeddings": 1,
     "uw-advisor-lists-the-dissertation-title-student-and-year": 1,
@@ -4122,7 +4123,7 @@
     "utah-author-cv": 1,
     "utah-mathematics-nsf-award-announcement": 1,
     "uw-acta-numerica-author-draft": 1,
-    "uw-advisor-curriculum-vitae": 1,
+    "uw-advisor-curriculum-vitae": 2,
     "uw-advisor-cv": 2,
     "uw-advisor-roster": 1,
     "uw-aeronautics-and-astronautics": 2,
@@ -4564,7 +4565,7 @@
     "software-paper": 19,
     "technical-report": 11,
     "thesis": 6,
-    "undergraduate-thesis": 21,
+    "undergraduate-thesis": 22,
     "working-paper": 4
   },
   "snapshot_date": "2026-12-10",
