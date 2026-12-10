@@ -1,7 +1,7 @@
 {
   "files": {
     "1900s.jsonl": 18,
-    "1910s.jsonl": 104,
+    "1910s.jsonl": 105,
     "1920s.jsonl": 254,
     "1930s.jsonl": 143,
     "1940s.jsonl": 98,
@@ -17,13 +17,13 @@
   },
   "link_coverage": {
     "citation_only": 10,
-    "venue_only": 1280,
+    "venue_only": 1281,
     "work_url": 47205
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48495,
+  "records": 48496,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -817,6 +817,7 @@
     "contemporary-report-credits-lecture-and-lecturer-affiliation": 26,
     "contemporary-review-of-haller-article-cites-full-pages-and-fascicles": 1,
     "contemporary-thesis-year": 4,
+    "contemporary-undergraduate-roster-confirms-full-name-and-uw-enrollment": 1,
     "contemporary-university-catalog-lists-work-under-mathematics": 7,
     "contemporary-university-catalog-names-judith-grouse-thornton-in-economics": 1,
     "contemporary-university-roster-confirms-altshiller-appointment": 12,
@@ -947,6 +948,7 @@
     "degree-roster": 715,
     "degree-roster-and-adviser": 11,
     "degree-roster-author-title-conflict": 2,
+    "degree-roster-corroborates-same-uw-student-identity": 1,
     "degree-roster-corroborates-surname-spelling": 1,
     "degree-roster-misattributed-report": 1,
     "degree-roster-title-and-recipient": 301,
@@ -1425,6 +1427,7 @@
     "journal-confirms-publication-date-journal-issue-and-page-range": 1,
     "journal-confirms-title-byline-uw-affiliations-and-article-number": 1,
     "journal-credits-altshiller-with-an-additional-solution": 7,
+    "journal-credits-raynor-with-an-additional-solution": 1,
     "journal-credits-the-uw-jisao-research-collaboration": 1,
     "journal-edition-title-and-date": 1,
     "journal-first-page-prints-uw-byline-and-issue": 1,
@@ -5020,7 +5023,7 @@
     "monthly-journal-section": 1,
     "monthly-mathematics-clubs": 16,
     "monthly-meeting-report": 1,
-    "monthly-original-issue": 50,
+    "monthly-original-issue": 51,
     "monthly-publisher": 1,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
@@ -5978,7 +5981,7 @@
     "uw-finlayson-education-bibliography": 2,
     "uw-fluid-mechanics": 2,
     "uw-funlab-paper": 1,
-    "uw-general-catalog": 394,
+    "uw-general-catalog": 395,
     "uw-general-catalog-degree-roster": 1,
     "uw-general-catalog-faculty-publications": 99,
     "uw-graduation-announcement": 1,
@@ -6403,7 +6406,7 @@
     "other": 117,
     "preprint": 2553,
     "problem-set": 53,
-    "problem-solution": 19,
+    "problem-solution": 20,
     "proceedings-article": 14,
     "reference-entry": 194,
     "rejoinder": 2,
