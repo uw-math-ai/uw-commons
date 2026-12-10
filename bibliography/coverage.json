@@ -4,7 +4,7 @@
     "1900s.jsonl": 22,
     "1910s.jsonl": 106,
     "1920s.jsonl": 298,
-    "1930s.jsonl": 180,
+    "1930s.jsonl": 181,
     "1940s.jsonl": 120,
     "1950s.jsonl": 711,
     "1960s.jsonl": 1319,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 11,
     "venue_only": 1414,
-    "work_url": 47531
+    "work_url": 47532
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48956,
+  "records": 48957,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -1413,6 +1413,7 @@
     "first-page-published-uw-affiliation": 1,
     "first-page-uw-affiliation-and-fellowship-support": 1,
     "first-page-uw-affiliation-and-grant-acknowledgment": 1,
+    "first-page-verifies-title-and-uw-byline": 1,
     "first-person-recollection-of-uw-graduate-research-and-lyon-sabbatical": 1,
     "first-russian-volume-title-and-isbn": 1,
     "first-submission": 16,
@@ -3683,6 +3684,7 @@
     "publisher-identifies-volume-pages-and-author-order": 1,
     "publisher-index-confirms-title-author-year-volume-and-pagination": 2,
     "publisher-index-identifies-series-and-formats": 1,
+    "publisher-index-identifies-the-individual-note": 1,
     "publisher-index-records-the-proposal-and-solution-publication-and-page-range": 1,
     "publisher-index-verifies-author-order-title-volume-and-opening-page": 1,
     "publisher-issue": 2,
@@ -5440,7 +5442,7 @@
     "jstor-journal-article": 2,
     "jstor-journal-issue": 1,
     "jstor-maa-meeting-report": 1,
-    "jstor-original-article": 28,
+    "jstor-original-article": 29,
     "jstor-original-issue-index": 5,
     "jstor-original-journal-contents": 1,
     "jstor-publisher-archive": 3,
@@ -5515,7 +5517,7 @@
     "maa-monthly-contemporary-review": 1,
     "maa-monthly-later-article": 1,
     "maa-monthly-original-1954-meeting-report": 1,
-    "maa-monthly-original-issue": 30,
+    "maa-monthly-original-issue": 31,
     "maa-monthly-original-meeting-report": 23,
     "maa-monthly-original-problem-and-solution": 2,
     "maa-monthly-original-problem-proposal": 5,
@@ -7028,7 +7030,7 @@
     "erratum": 191,
     "essay": 1,
     "expository-note": 64,
-    "journal-article": 1064,
+    "journal-article": 1065,
     "journal-commentary": 8,
     "journal-correction": 3,
     "journal-issue": 3,
