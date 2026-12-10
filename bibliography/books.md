@@ -76,6 +76,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups II](<https://doi.org/10.1007/978-3-642-51640-5>). Springer eBooks.
 - G. Lumer (1972). [Quelques aspects de la théorie des algèbres uniformes et des espaces de Hardy](<https://ci.nii.ac.jp/ncid/BA2641122X>). Département de mathématiques, Université de Sherbrooke.
 - Ralph Tyrrell Rockafellar (1974). [Conjugate Duality and Optimization](<https://doi.org/10.1137/1.9781611970524>). Society for Industrial and Applied Mathematics eBooks.
+- Carl E. Pearson, editor (1974). [Handbook of Applied Mathematics: Selected Results and Methods](<https://lccn.loc.gov/74006298>). Van Nostrand Reinhold.
 - Branko Grünbaum (1974). [Lectures on Arrangements](<https://hdl.handle.net/1773/15699>). University of Washington.
 - Elizabeth Thompson (1975). [Human Evolutionary Trees](<https://www.cambridge.org/us/universitypress/subjects/life-sciences/evolutionary-biology/human-evolutionary-trees?format=PB&isbn=9780521099455>).
 - Branko Grünbaum (1975). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf#page=15>). University of Washington.
@@ -108,6 +109,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Neal Koblitz, editor (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the Conference Sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Birkhäuser.
 - Cliff Lunneborg, Robert D. Abbott (1983). [Elementary Multivariate Analysis for the Behavioral Sciences: Applications of Basic Structure](<https://stat.uw.edu/node/10208>).
 - William R. Mallgren (1983). [Formal Specification of Interactive Graphics Programming Languages](<https://mitpress.mit.edu/9780262131919/formal-specification-of-interactive-graphics-programming-languages/>). The MIT Press.
+- Carl E. Pearson, editor (1983). [Handbook of Applied Mathematics: Selected Results and Methods](<https://lccn.loc.gov/82020223>). Van Nostrand Reinhold.
 - Gerald B. Folland (1983). [Lectures on Partial Differential Equations](<https://doi.org/10.1007/978-3-662-00729-7>). Tata Institute of Fundamental Research.
 - M. Scott Osborne, Garth Warner (1983). [The Selberg trace formula III: Inner product formulae (initial considerations)](<https://doi.org/10.1090/memo/0283>). American Mathematical Society.
 - Bruce R. Kowalski (1984). [Chemometrics](<https://doi.org/10.1007/978-94-017-1026-8>). Springer eBooks.
@@ -138,7 +140,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1990s
 
 - Caspar R. Curjel (1990). [Exercises in Multivariable and Vector Calculus](<https://katalog.bibliothek.kit.edu/bib/1110106>). McGraw-Hill.
-- Carl E. Pearson (1990). [Handbook of Applied Mathematics](<https://doi.org/10.1007/978-1-4684-1423-3>). Springer eBooks.
+- Carl E. Pearson, editor (1990). [Handbook of Applied Mathematics: Selected Results and Methods](<https://doi.org/10.1007/978-1-4684-1423-3>). Van Nostrand Reinhold.
 - Randall LeVeque (1990). [Numerical Methods for Conservation Laws](<https://amath.washington.edu/research/publications/numerical-methods-conservation-laws>). Birkhauser-Verlag Basel.
 - Andrew F. Siegel (1990). **Practical Business Statistics with StatPad**. Irwin.
 - F. James Rohlf (1990). [Proceedings of the Michigan Morphometrics Workshop](<https://deepblue.lib.umich.edu/handle/2027.42/49535>).
