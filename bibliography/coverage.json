@@ -11,19 +11,19 @@
     "1980s.jsonl": 2620,
     "1990s.jsonl": 4558,
     "2000s.jsonl": 8881,
-    "2010s.jsonl": 14190,
+    "2010s.jsonl": 14191,
     "2020s.jsonl": 12583,
     "undated.jsonl": 132
   },
   "link_coverage": {
     "citation_only": 8,
-    "venue_only": 984,
+    "venue_only": 985,
     "work_url": 45845
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46837,
+  "records": 46838,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -710,6 +710,7 @@
     "department-archive-confirms-gala-byline-and-abstract": 2,
     "department-award-confirms-senior-thesis-and-advisor": 1,
     "department-award-confirms-thesis-and-advisor": 2,
+    "department-confirms-exact-title-author-advisor-and-completed-degree": 1,
     "department-confirms-jones-and-student-paper-award": 1,
     "department-confirms-presentation-and-uw-undergraduate": 1,
     "department-confirms-presenter-and-title": 1,
@@ -2075,6 +2076,7 @@
     "published-citation-and-uw-affiliations": 1,
     "published-citation-and-uw-author-affiliations": 1,
     "published-citation-and-uw-byline": 1,
+    "published-citation-identifies-thesis-date-and-original-university-url": 1,
     "published-citation-to-uw-and-maryland-preprint": 1,
     "published-continuation-identifies-uw-bothell-authors": 1,
     "published-contributed-abstract-byline-and-uw-affiliation": 2,
@@ -4103,6 +4105,7 @@
     "us-clivar-variations": 1,
     "us-government-publications-monthly-catalog": 3,
     "us-office-of-education": 13,
+    "us-patent-11644413-b2-citations": 1,
     "usc-author-vita": 7,
     "usda-forest-service-author-guide": 1,
     "usda-forest-service-proceedings": 2,
@@ -4303,7 +4306,7 @@
     "uw-mathematics-history": 37,
     "uw-mathematics-memorial": 5,
     "uw-mathematics-news": 2,
-    "uw-mathematics-newsletter": 59,
+    "uw-mathematics-newsletter": 60,
     "uw-mathematics-reu": 4,
     "uw-mathematics-rtg": 2,
     "uw-mathematics-seminar": 1,
@@ -4556,7 +4559,7 @@
     "software-paper": 19,
     "technical-report": 11,
     "thesis": 8,
-    "undergraduate-thesis": 18,
+    "undergraduate-thesis": 19,
     "working-paper": 4
   },
   "snapshot_date": "2026-12-10",
