@@ -2,7 +2,7 @@
   "files": {
     "1900s.jsonl": 13,
     "1910s.jsonl": 72,
-    "1920s.jsonl": 235,
+    "1920s.jsonl": 238,
     "1930s.jsonl": 143,
     "1940s.jsonl": 98,
     "1950s.jsonl": 498,
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1259,
-    "work_url": 47164
+    "work_url": 47167
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48433,
+  "records": 48436,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -1464,6 +1464,7 @@
     "later-published-university-of-washington-affiliation": 2,
     "later-same-title-abstract-by-the-same-authors": 1,
     "later-solutions-section-reprints-bells-problem-and-original-citation": 1,
+    "later-solutions-section-reprints-the-original-bell-problem": 2,
     "later-uw-appointment-after-utah-postdoctoral-position": 1,
     "later-uw-journal-paper-documents-use-of-tree-ease-and-mev": 1,
     "lecture-series-notes-and-credits": 3,
@@ -2040,6 +2041,7 @@
     "original-numbered-first-page-confirms-title-and-byline": 7,
     "original-numbered-last-page": 7,
     "original-numbered-page-verifies-the-ending-page": 3,
+    "original-numbered-problem-prints-bell-and-the-uw-affiliation": 2,
     "original-numbered-problem-prints-moritzs-name-and-uw-affiliation": 1,
     "original-numbered-proceedings-first-page": 4,
     "original-numbered-proceedings-last-page": 4,
@@ -2127,6 +2129,7 @@
     "original-program-verifies-tutorial-date-instructor-and-affiliation": 2,
     "original-project-page-links-the-full-report": 2,
     "original-project-page-links-the-full-student-report": 7,
+    "original-proposal-verifies-problem-number-and-proposer": 1,
     "original-publication-announcement": 1,
     "original-published-abstract": 13,
     "original-published-first-page-verifies-title-byline-and-uw-affiliation": 10,
@@ -2834,6 +2837,7 @@
     "published-reference-to-1984-uw-technical-report": 2,
     "published-rejoinder-by-authors-of-uw-origin-article": 1,
     "published-review-identifies-the-volume-as-eighteen-papers-on-planning-theory-and-quantitative-analysis": 1,
+    "published-solution-prints-bell-and-the-uw-affiliation": 1,
     "published-technical-digest-and-paper-number": 1,
     "published-title-page-and-author-footnote-confirm-zivot-uw-affiliation": 1,
     "published-title-page-confirms-byline-and-all-four-uw-affiliations": 1,
@@ -4957,7 +4961,7 @@
     "mitp": 1,
     "mitp-print-preview": 1,
     "monthly-mathematics-clubs": 3,
-    "monthly-original-issue": 18,
+    "monthly-original-issue": 21,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
     "msp": 4,
@@ -6332,11 +6336,11 @@
     "manual": 1,
     "manuscript": 5,
     "masters-thesis": 1047,
-    "mathematical-problem": 5,
+    "mathematical-problem": 7,
     "other": 117,
     "preprint": 2553,
     "problem-set": 53,
-    "problem-solution": 6,
+    "problem-solution": 7,
     "proceedings-article": 14,
     "reference-entry": 194,
     "rejoinder": 2,
