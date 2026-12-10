@@ -5,7 +5,7 @@
     "1910s.jsonl": 106,
     "1920s.jsonl": 298,
     "1930s.jsonl": 166,
-    "1940s.jsonl": 110,
+    "1940s.jsonl": 111,
     "1950s.jsonl": 694,
     "1960s.jsonl": 1317,
     "1970s.jsonl": 1779,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 11,
     "venue_only": 1410,
-    "work_url": 47492
+    "work_url": 47493
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48913,
+  "records": 48914,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2810,6 +2810,7 @@
     "printed-foreword-documents-the-uw-host-and-six-research-groups-work-at-uw": 7,
     "printed-institute-doctoral-roster": 3,
     "printed-institute-program": 12,
+    "printed-introduction-identifies-the-section-meeting-and-its-dates": 1,
     "printed-invited-talk-and-dual-affiliation": 1,
     "printed-issue-credits-trinity-college-at-publication": 1,
     "printed-issue-number-and-date": 1,
@@ -2903,6 +2904,7 @@
     "printed-report-citation-credits-elizabeth-siddon": 1,
     "printed-report-confirms-byline-report-number-and-uw-affiliation": 1,
     "printed-report-confirms-eicher-in-uw-economics": 1,
+    "printed-report-confirms-the-title-byline-and-uw-affiliation": 1,
     "printed-report-confirms-work-carried-out-at-uw": 1,
     "printed-report-credits-2005-symposium": 1,
     "printed-report-identifies-bylines-report-number-and-first-page": 1,
@@ -5454,7 +5456,7 @@
     "maa-mathfest-student-paper-abstracts": 1,
     "maa-meeting-report": 1,
     "maa-monthly-original-1954-meeting-report": 1,
-    "maa-monthly-original-meeting-report": 19,
+    "maa-monthly-original-meeting-report": 20,
     "maa-pacific-northwest-original-meeting-report": 3,
     "maa-pacific-northwest-section-history": 6,
     "maa-pnw-proceedings": 31,
@@ -6937,7 +6939,7 @@
     "book-review": 217,
     "bulletin-article": 12,
     "commentary": 3,
-    "conference-abstract": 3681,
+    "conference-abstract": 3682,
     "conference-paper": 2710,
     "conference-poster": 16,
     "conference-presentation": 1007,
