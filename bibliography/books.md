@@ -120,6 +120,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Joseph P. Romano, Andrew F. Siegel (1986). [Counterexamples in Probability and Statistics](<https://katalog.bibliothek.kit.edu/bib/6351>). Wadsworth & Brooks/Cole Advanced Books & Software.
 - Galen R. Shorack, Jon A. Wellner (1986). [Empirical Processes with Applications to Statistics](<https://lccn.loc.gov/85012428>). John Wiley & Sons.
 - Gunther Uhlmann (1986). [Microlocal Analysis and Scattering Theory](<https://hdl.handle.net/1783.1/63294>). VIII Escuela Latinoamericana de Matemáticas.
+- Carl E. Pearson (1986). [Numerical Methods in Engineering and Science](<https://lccn.loc.gov/85022516>). Van Nostrand Reinhold Co.
 - Elizabeth Alison Thompson (1986). [Pedigree Analysis in Human Genetics](<https://lccn.loc.gov/85009821>). Johns Hopkins University Press.
 - Branko Grünbaum, G. C. Shephard (1986). [Tilings and Patterns](<https://ci.nii.ac.jp/ncid/BA00245362>). W. H. Freeman.
 - Neal Koblitz (1987). [A Course in Number Theory and Cryptography](<https://doi.org/10.1007/978-1-4684-0310-7>). Springer.
