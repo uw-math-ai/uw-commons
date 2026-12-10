@@ -5,7 +5,7 @@
     "1910s.jsonl": 106,
     "1920s.jsonl": 298,
     "1930s.jsonl": 166,
-    "1940s.jsonl": 114,
+    "1940s.jsonl": 115,
     "1950s.jsonl": 694,
     "1960s.jsonl": 1317,
     "1970s.jsonl": 1779,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 11,
     "venue_only": 1410,
-    "work_url": 47496
+    "work_url": 47497
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48917,
+  "records": 48918,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2423,6 +2423,7 @@
     "original-program-verifies-tutorial-date-instructor-and-affiliation": 2,
     "original-project-page-links-the-full-report": 2,
     "original-project-page-links-the-full-student-report": 7,
+    "original-proposal-credits-ballantine-and-his-uw-affiliation": 1,
     "original-proposal-verifies-problem-number-and-proposer": 1,
     "original-publication-announcement": 1,
     "original-published-abstract": 13,
@@ -3639,6 +3640,7 @@
     "publisher-identifies-volume-pages-and-author-order": 1,
     "publisher-index-confirms-title-author-year-volume-and-pagination": 2,
     "publisher-index-identifies-series-and-formats": 1,
+    "publisher-index-records-the-proposal-and-solution-publication-and-page-range": 1,
     "publisher-index-verifies-author-order-title-volume-and-opening-page": 1,
     "publisher-issue": 2,
     "publisher-issue-confirms-coauthors-title-date-and-pages": 1,
@@ -3900,6 +3902,7 @@
     "repository-verifies-collection-year-and-report-number": 1,
     "repository-verifies-final-report-title-byline-and-uw-institute-credit": 1,
     "repository-verifies-published-author-doi-series-and-uw-institute-credit": 4,
+    "reprint-gives-the-descriptive-title-and-distinguishes-the-uw-proposer-from-the-solution-author": 1,
     "reprint-identifies-moritz-as-the-proposer-with-uw-affiliation": 1,
     "reprinted-authors-preface": 1,
     "research-collaboration": 1,
@@ -5383,6 +5386,7 @@
     "jstor": 11,
     "jstor-books": 1,
     "jstor-crossref-deposit": 1,
+    "jstor-issue-table-of-contents": 1,
     "jstor-journal-article": 2,
     "jstor-journal-issue": 1,
     "jstor-maa-meeting-report": 1,
@@ -5457,6 +5461,8 @@
     "maa-meeting-report": 1,
     "maa-monthly-original-1954-meeting-report": 1,
     "maa-monthly-original-meeting-report": 23,
+    "maa-monthly-original-problem-and-solution": 1,
+    "maa-monthly-original-problem-proposal": 1,
     "maa-pacific-northwest-original-meeting-report": 3,
     "maa-pacific-northwest-section-history": 6,
     "maa-pnw-proceedings": 31,
@@ -6960,7 +6966,7 @@
     "erratum": 191,
     "essay": 1,
     "expository-note": 64,
-    "journal-article": 1033,
+    "journal-article": 1034,
     "journal-commentary": 8,
     "journal-correction": 3,
     "journal-issue": 3,
