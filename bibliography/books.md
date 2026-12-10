@@ -524,6 +524,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Randall J. LeVeque (2014). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/classes/am583s2014/notes/>). University of Washington.
 - Robert E. O’Malley (2014). [Historical Developments in Singular Perturbations](<https://doi.org/10.1007/978-3-319-11924-3>). Springer eBooks.
 - Stephen A. Mitchell (2014). [Homology of adjoint orbits via Morse theory](<https://sites.math.washington.edu/~mitchell/Morse/adjoint.pdf>). University of Washington.
+- Bruce A. Finlayson (2014). [Introduction to Chemical Engineering Computing](<https://www.wiley.com/en-ie/shop/general-introductory-chemical-engineering/introduction-to-chemical-engineering-computing-2nd-edition-updated-p-9781118888315>). John Wiley & Sons.
 - Peter Guttorp (2014). [Kriging](<https://sites.stat.washington.edu/peter/PASI/PASI_Lecture1_Kriging.pdf#page=3>). 2014 Pan-American Advanced Study Institute on Spatio-Temporal Statistics.
 - R. R. Phelps (2014). [Lectures on Choquet’s Theorem. Springer MyCopy Printing](<https://books.google.com/books?id=7MfDoQEACAAJ>). Springer My Copy UK.
 - Jonathon D. Brown (2014). [Linear Models in Matrix Form: A Hands-On Approach for the Behavioral Sciences](<https://doi.org/10.1007/978-3-319-11734-8>). Springer eBooks.
