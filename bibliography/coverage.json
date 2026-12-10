@@ -1,8 +1,8 @@
 {
   "files": {
     "1900s.jsonl": 13,
-    "1910s.jsonl": 70,
-    "1920s.jsonl": 234,
+    "1910s.jsonl": 72,
+    "1920s.jsonl": 235,
     "1930s.jsonl": 143,
     "1940s.jsonl": 98,
     "1950s.jsonl": 498,
@@ -18,14 +18,15 @@
   "link_coverage": {
     "citation_only": 10,
     "venue_only": 1259,
-    "work_url": 47161
+    "work_url": 47164
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 48430,
+  "records": 48433,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
+    "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
     "1928-printed-solution-reproduces-the-problem-and-credits-moritz": 1,
     "1991-contemporary-review-cites-the-1990-volume": 1,
     "1998-book-imprint-and-event": 29,
@@ -1661,6 +1662,7 @@
     "official-roster-documents-the-mathematics-appointment": 1,
     "official-roster-documents-uw-mathematics-appointment": 32,
     "official-roster-identifies-mcfarlans-uw-mathematics-appointment-at-the-time-of-the-research": 2,
+    "official-roster-verifies-bells-uw-mathematics-appointment": 2,
     "official-roster-verifies-mathematics-appointment": 5,
     "official-saturday-schedule-gives-title-presenter-and-uw-affiliation": 1,
     "official-schedule-identifies-the-item-and-research-team": 2,
@@ -1990,6 +1992,7 @@
     "original-issue-credits-moritz-and-prints-his-uw-affiliation": 2,
     "original-issue-date-and-journal-byline": 1,
     "original-issue-identifies-work": 1,
+    "original-issue-prints-the-numbered-mathematical-problem-and-byline": 3,
     "original-issue-used-journal-of-mathematics-and-physics-title": 1,
     "original-issue-verifies-both-authors-date-and-pages": 1,
     "original-journal-abstract-byline-and-pagination": 1,
@@ -4954,7 +4957,7 @@
     "mitp": 1,
     "mitp-print-preview": 1,
     "monthly-mathematics-clubs": 3,
-    "monthly-original-issue": 15,
+    "monthly-original-issue": 18,
     "morikita-publishing": 1,
     "mpi-author-bibliography": 1,
     "msp": 4,
@@ -5908,7 +5911,7 @@
     "uw-finlayson-education-bibliography": 2,
     "uw-fluid-mechanics": 2,
     "uw-funlab-paper": 1,
-    "uw-general-catalog": 360,
+    "uw-general-catalog": 362,
     "uw-general-catalog-degree-roster": 1,
     "uw-general-catalog-faculty-publications": 99,
     "uw-graduation-announcement": 1,
@@ -6329,7 +6332,7 @@
     "manual": 1,
     "manuscript": 5,
     "masters-thesis": 1047,
-    "mathematical-problem": 2,
+    "mathematical-problem": 5,
     "other": 117,
     "preprint": 2553,
     "problem-set": 53,
