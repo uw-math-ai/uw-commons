@@ -10,7 +10,7 @@
     "1970s.jsonl": 1712,
     "1980s.jsonl": 2620,
     "1990s.jsonl": 4558,
-    "2000s.jsonl": 8881,
+    "2000s.jsonl": 8882,
     "2010s.jsonl": 14193,
     "2020s.jsonl": 12583,
     "undated.jsonl": 132
@@ -18,12 +18,12 @@
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 987,
-    "work_url": 45845
+    "work_url": 45846
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46840,
+  "records": 46841,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -1365,6 +1365,7 @@
     "organizer-verifies-meeting-dates-and-host-university": 2,
     "organizer-verifies-meeting-dates-and-venue": 13,
     "organizer-verifies-original-proceedings-publisher": 1,
+    "organizer-verifies-the-siam-award-for-the-uw-team": 1,
     "organizer-verifies-title-byline-and-uw-affiliation": 3,
     "organizers-confirm-presenter-and-uw-affiliation": 2,
     "organizers-list-abstract-in-august-9-session": 2,
@@ -1481,6 +1482,7 @@
     "original-journal-article": 1,
     "original-journal-byline-and-affiliations": 1,
     "original-journal-byline-verifies-all-three-uw-affiliations": 1,
+    "original-journal-byline-verifies-uw-affiliation-and-printed-pages": 1,
     "original-journal-citation-and-uw-byline": 1,
     "original-journal-citation-byline-and-sponsors": 1,
     "original-journal-continuation": 1,
@@ -2229,6 +2231,7 @@
     "publisher-contents-confirm-chapter-location-byline-and-pages": 1,
     "publisher-contents-confirm-the-chapter-titles": 2,
     "publisher-contents-confirm-volume-editor-and-chapter-pagination": 1,
+    "publisher-contents-identifies-the-article": 1,
     "publisher-contents-identify-the-book-and-numbered-chapters": 19,
     "publisher-contents-identify-the-book-chapters-and-appendices": 14,
     "publisher-contents-supply-chapter-and-page-range": 12,
@@ -3199,6 +3202,8 @@
     "columbia-academic-commons": 1,
     "columbia-libraries-marc": 2,
     "comap": 1,
+    "comap-2002-mcm-results": 1,
+    "comap-issue-contents": 1,
     "combinatorial-theory": 2,
     "computer-history-museum-archive": 1,
     "computer-vision-foundation": 1,
@@ -4074,6 +4079,7 @@
     "uhlmann-publications": 3,
     "uhlmann-published-citation": 1,
     "uhlmann-survey": 1,
+    "umap-original-issue": 1,
     "umich-biostat-working-papers": 2,
     "umn-statistics-author-copy": 1,
     "unam-course-bibliography": 1,
@@ -4538,7 +4544,7 @@
     "doctoral-dissertation": 1995,
     "editorial": 245,
     "erratum": 189,
-    "journal-article": 960,
+    "journal-article": 961,
     "journal-commentary": 8,
     "journal-correction": 3,
     "journal-issue": 3,
