@@ -12,19 +12,19 @@
     "1980s.jsonl": 2741,
     "1990s.jsonl": 4817,
     "2000s.jsonl": 9486,
-    "2010s.jsonl": 14561,
+    "2010s.jsonl": 14562,
     "2020s.jsonl": 12850,
     "undated.jsonl": 205
   },
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1422,
-    "work_url": 47829
+    "work_url": 47830
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49263,
+  "records": 49264,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -3407,6 +3407,7 @@
     "published-byline-and-issue": 1,
     "published-byline-and-uw-affiliations": 1,
     "published-byline-and-uw-author-affiliations": 1,
+    "published-byline-confirms-rockafellar-s-university-of-washington-affiliation": 1,
     "published-byline-identifies-uw-affiliation": 7,
     "published-byline-identifies-uw-contributors": 22,
     "published-byline-verifies-uw-affiliation": 4,
@@ -3689,6 +3690,7 @@
     "publisher-confirms-the-version-title-byline-and-journal-pagination": 1,
     "publisher-confirms-title-2000-issue-year-volume-and-pagination": 2,
     "publisher-confirms-title-and-subtitle-authors-date-and-pagination": 2,
+    "publisher-confirms-title-author-order-published-date-and-pagination": 1,
     "publisher-confirms-title-byline-and-all-three-uw-affiliations": 1,
     "publisher-confirms-title-byline-and-citation": 6,
     "publisher-confirms-title-byline-and-issue": 1,
@@ -6466,6 +6468,7 @@
     "siam-annual-proceedings": 40,
     "siam-annual-program": 165,
     "siam-archived-session": 7,
+    "siam-article-record": 1,
     "siam-author-citation": 2,
     "siam-awards": 1,
     "siam-book-catalog": 1,
@@ -6893,6 +6896,7 @@
     "uw-author-chapter-abstract": 2,
     "uw-author-coauthored-article": 1,
     "uw-author-copy": 11,
+    "uw-author-copy-of-published-article": 1,
     "uw-author-cv": 8,
     "uw-author-deposited-athena-scientific-imprint": 2,
     "uw-author-edition-bibliography": 40,
@@ -7452,7 +7456,7 @@
   },
   "records_by_type": {
     "abstract": 1,
-    "article": 25068,
+    "article": 25069,
     "book": 655,
     "book-appendix": 3,
     "book-chapter": 3867,
