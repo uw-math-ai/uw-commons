@@ -12,18 +12,18 @@
     "1990s.jsonl": 4558,
     "2000s.jsonl": 8889,
     "2010s.jsonl": 14194,
-    "2020s.jsonl": 12602,
+    "2020s.jsonl": 12600,
     "undated.jsonl": 161
   },
   "link_coverage": {
     "citation_only": 8,
-    "venue_only": 989,
+    "venue_only": 987,
     "work_url": 45900
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46897,
+  "records": 46895,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -765,6 +765,7 @@
     "deposited-journal-issue": 1,
     "deposited-journal-title-byline-and-pagination": 1,
     "deposited-march-2007-print-issue": 1,
+    "deposited-title-page-confirms-title-byline-and-degree": 10,
     "different-edition-identifier": 3,
     "digital-deposit-reports-discrepant-print-date": 1,
     "digital-library-dissertation-title-page-and-advisor": 1,
@@ -3892,7 +3893,7 @@
     "researchworks-dissertation-title-page": 2,
     "researchworks-original-deposit": 7,
     "researchworks-subject": 1147,
-    "researchworks-title-page": 1,
+    "researchworks-title-page": 11,
     "reu": 255,
     "rice-author-bibliography": 1,
     "rice-university-author-cv": 1,
@@ -4572,7 +4573,7 @@
     "discussion-manuscript": 1,
     "dissertation": 253,
     "doctoral-capstone": 1,
-    "doctoral-dissertation": 1996,
+    "doctoral-dissertation": 1994,
     "editorial": 245,
     "erratum": 189,
     "journal-article": 967,

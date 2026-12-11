@@ -344,10 +344,15 @@ def work_keys(item):
             e.get("program") == "Mathematics" or e.get("collection") == SETS["col_1773_4939"]
             for e in item["evidence"]
         ):
-            if "," in author:
-                last, first = author.split(",", 1)
-                author = first + " " + last
-            yield f"math-doctorate:{item['year']}:{normalized(author)}"
+            names = [author, *(source["name_as_listed"] for source in item["evidence"]
+                               if source["basis"] == "degree-roster"
+                               and source.get("program") == "Mathematics"
+                               and source.get("name_as_listed"))]
+            for name in names:
+                if "," in name:
+                    last, first = name.split(",", 1)
+                    name = first + " " + last
+                yield f"math-doctorate:{item['year']}:{normalized(name)}"
 
 
 def merge_into(existing, incoming):
