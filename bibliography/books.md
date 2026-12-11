@@ -237,6 +237,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Bruce Konrad Armstrong, Emily White, Rodolfo Saracci (1992). [Principles of Exposure Measurement in Epidemiology](<https://doi.org/10.1093/oso/9780192617057.001.0001>).
 - Ray Hilborn, Carl J. Walters (1992). [Quantitative Fisheries Stock Assessment: Choice, Dynamics and Uncertainty](<https://doi.org/10.1007/978-1-4615-3598-0>). Chapman and Hall.
 - Andrew T. Walden, Peter Guttorp, editor (1992). [Statistics in the Environmental & Earth Sciences](<https://lccn.loc.gov/92020294>). Edward Arnold.
+- John R. Skalski, Douglas S. Robson (1992). [Techniques for Wildlife Investigations: Design and Analysis of Capture Data](<https://doi.org/10.1016/c2009-0-03306-6>). Academic Press.
 - John B. Thomas, Robert J. Marks (1993). [Advanced Topics in Shannon Sampling and Interpolation Theory](<https://doi.org/10.1007/978-1-4613-9757-1>). Springer texts in electrical engineering.
 - Paul G. Goerss, John F. Jardine (1993). [Algebraic K-Theory and Algebraic Topology](<https://doi.org/10.1007/978-94-017-0695-7>). Springer eBooks.
 - Lloyd D. Fisher, Gerald van Belle (1993). [Biostatistics: A Methodology for the Health Sciences](<https://ci.nii.ac.jp/ncid/BA40931718>). John Wiley & Sons.
