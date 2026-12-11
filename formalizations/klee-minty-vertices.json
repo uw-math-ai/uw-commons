@@ -1,5 +1,5 @@
 {
-  "scope": "paper",
+  "scope": "theorem",
   "papers": [
     {
       "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, UW Mathematics Technical Report 22 (1970), published in Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175",
@@ -16,8 +16,18 @@
           "file": "UWCommons/KleeMinty/Graph.lean"
         },
         {
-          "reference": "§4, pp. 162–163, cube instance, combinatorial equivalence through the partial endpoint assignments",
+          "reference": "§4, pp. 162–163, cube case, classification of nonempty faces by partial endpoint assignments",
           "declaration": "UWCommons.KleeMinty.DeformedCube.nonempty_convex_face_iff_existsUnique",
+          "file": "UWCommons/KleeMinty/Faces.lean"
+        },
+        {
+          "reference": "§4, pp. 162–163, combinatorial equivalence of the cube instances through preservation of face inclusion",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.coordinateFace_subset_iff_undeformed",
+          "file": "UWCommons/KleeMinty/Faces.lean"
+        },
+        {
+          "reference": "§2, p. 160, and §4, pp. 162–163, incident vertices of each face correspond under the endpoint assignments",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.mem_extremePoints_coordinateFace_iff",
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
@@ -31,34 +41,44 @@
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 163–164, the reflected last-coordinate path through all 2^n vertices for every rational 0 < ε < 1/2",
+          "reference": "§2, p. 160, and §4, pp. 162–163, simplicity of the deformed cube through the n facets incident to each vertex",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.card_facets_containing_vertex",
+          "file": "UWCommons/KleeMinty/Faces.lean"
+        },
+        {
+          "reference": "§4, pp. 162–163, the reflected path visits all 2^n vertices in increasing last-coordinate order for every rational 0 < ε < 1/2",
           "declaration": "UWCommons.KleeMinty.reflected_hamiltonian_path",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§4, p. 163, successive interval constraints, at ε = 1/10 via the Chvátal matrix formulation (Linear Programming, Chapter 4)",
+          "reference": "§4, p. 163, the interval constraints with ε = 1/10 correspond to Chvátal’s inequalities in Linear Programming, Chapter 4",
           "declaration": "UWCommons.KleeMinty.chvatalFeasible_iff",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
         {
-          "reference": "§4, p. 163, maximize the final coordinate, with the positive objective scale for Chvátal's formulation",
+          "reference": "§4, p. 163, the last-coordinate objective is a positive rescaling of Chvátal’s objective in Linear Programming, Chapter 4",
           "declaration": "UWCommons.KleeMinty.kleeMintyObj_eq_scale_mul_last",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
         {
-          "reference": "§7, pp. 171–172, simplex paths maximizing the nonbasic gradient, in the original Chvátal dictionary variable units",
+          "reference": "§7, p. 171, each edge out of a vertex is parametrized by the unique nonbasic variable that becomes positive",
+          "declaration": "UWCommons.KleeMinty.Chvatal.adjacent_vertex_dictionaryRay",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
+          "reference": "§7, pp. 171–172, the pivot maximizes the nonbasic gradient among geometric neighbors in the original Chvátal dictionary variable units",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_maximizes_nonbasic_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), the 2^n − 1 pivot cube witness for Dantzig's rule, with its complete normalized edge trajectory and optimum. Pinned Cslib Frontier supplies dantzigRun_kleeMinty and isGreatest_kleeMinty in Chvátal's coordinates",
+          "reference": "§8, p. 174, equation (36), a class (n, 2n) witness for Ξ(n, 2n) ≥ 2^n − 1. Frontier’s dantzigRun_kleeMinty and isGreatest_kleeMinty supply the Chvátal run and optimum. The theorem identifies the normalized trajectory and its unique optimum in positive dimension",
           "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§1, p. 159, and §8, p. 175, no polynomial pivot budget suffices for the family of cube instances",
+          "reference": "§1, p. 159, and §8, p. 175, every polynomial pivot budget in the dimension is exhausted on some positive-dimensional cube instance",
           "declaration": "UWCommons.KleeMinty.polynomial_fuel_exhausted",
-          "file": "UWCommons/KleeMinty/Simplex.lean"
+          "file": "UWCommons/KleeMinty/FuelBound.lean"
         }
       ]
     }

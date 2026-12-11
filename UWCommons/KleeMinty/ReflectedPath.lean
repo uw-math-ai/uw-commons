@@ -1,7 +1,10 @@
 module
 
-public import UWCommons.KleeMinty.Simplex
-import all CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
+public import UWCommons.KleeMinty.Graph
+public import UWCommons.KleeMinty.Objective
+public import PaperLib.Analysis.Holder.HilbertCurve.GrayCode
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
@@ -15,22 +18,21 @@ coordinate is `ε` times the preceding one in the first half, and one minus
 that quantity in the second half. The paper gives the two- and three-dimensional
 tables on p. 163.
 
-This module verifies that recursion for the endpoint choices encoded by
-Cslib Frontier's dictionary index. For every rational `0 < ε < 1/2` the
-result is a Hamiltonian path of strictly increasing final coordinate.
-At `ε = 1/10` its points are exactly the projected Dantzig iterates.
+The endpoint choices are the bits of PaperLib's binary-reflected Gray code.
+For every rational `0 < ε < 1/2` the resulting vertices form a Hamiltonian
+path with strictly increasing final coordinate.
 -/
 
 public section
 
 open Set
-open Cslib.Algorithms.Lean.Simplex.KleeMinty (flipped)
+open PaperLib.Nat
 
 namespace UWCommons.KleeMinty
 
 open DeformedCube
 
-variable {ε δ : ℚ} {n : ℕ}
+variable {ε : ℚ} {n : ℕ}
 
 private theorem endpointPoint_castSucc (a : Fin (n + 1) → Bool) (i : Fin n) :
     endpointPoint ε a i.castSucc = endpointPoint ε (a ∘ Fin.castSucc) i := by
@@ -53,54 +55,46 @@ private theorem lowerEndpoint_lt_upperEndpoint_of_two (hε₀ : 0 ≤ ε) (hε :
   change ε * a < 1 - ε * b
   linarith
 
-/-- For endpoint points the strict order at a given coordinate is independent of the positive
-deformation parameter. The lower branch preserves the preceding order, and the upper branch
-reverses it. -/
-theorem endpointPoint_lt_iff_of_deformation
-    (hε₀ : 0 < ε) (hε : ε < 1 / 2) (hδ₀ : 0 < δ) (hδ : δ < 1 / 2)
-    (a b : Fin n → Bool) (i : Fin n) :
-    endpointPoint ε a i < endpointPoint ε b i ↔ endpointPoint δ a i < endpointPoint δ b i := by
-  have step {η : ℚ} (hη₀ : 0 < η) (hη : η < 1 / 2) {m : ℕ} (a b : Fin (m + 1) → Bool)
-      (j : Fin m) (ha : a j.succ = false) (hb : b j.succ = true) :
-      endpointPoint η a j.succ < endpointPoint η b j.succ := by
-    rw [endpointPoint_succ, endpointPoint_succ, ha, hb, ite_eq_right Bool.false_ne_true,
-      ite_eq_left rfl]
-    exact lowerEndpoint_lt_upperEndpoint_of_two hη₀.le hη
-      (endpointPoint_mem_unitInterval_of_lt_half hη₀.le hη a j.castSucc)
-      (endpointPoint_mem_unitInterval_of_lt_half hη₀.le hη b j.castSucc)
-  cases n with
-  | zero => exact i.elim0
-  | succ n =>
-    induction i using Fin.induction generalizing a b with
-    | zero => simp only [endpointPoint_zero]
-    | succ i ih =>
-      rcases ha : a i.succ with _ | _ <;> rcases hb : b i.succ with _ | _
-      · simpa only [endpointPoint_succ, ha, hb, Bool.false_eq_true, ite_false,
-          lowerEndpoint, mul_lt_mul_iff_of_pos_left hε₀, mul_lt_mul_iff_of_pos_left hδ₀] using ih a b
-      · exact iff_of_true (step hε₀ hε a b i ha hb) (step hδ₀ hδ a b i ha hb)
-      · exact iff_of_false (step hε₀ hε b a i hb ha).not_gt (step hδ₀ hδ b a i hb ha).not_gt
-      · simpa only [endpointPoint_succ, ha, hb, ↓reduceIte, upperEndpoint, lowerEndpoint,
-          sub_lt_sub_iff_left, mul_lt_mul_iff_of_pos_left hε₀, mul_lt_mul_iff_of_pos_left hδ₀] using ih b a
+/-- The binary-reflected Gray code as a sequence of endpoint choices. -/
+@[expose] def reflectedChoices (n N : ℕ) (i : Fin n) : Bool :=
+  (grayCode N).testBit i
+
+/-- The finite Gray code enumerates all endpoint choices. -/
+theorem reflectedChoices_bijective (n : ℕ) :
+    Function.Bijective (fun i : Fin (2 ^ n) => reflectedChoices n i) := by
+  apply (Fintype.bijective_iff_injective_and_card _).mpr
+  refine ⟨?_, by rw [Fintype.card_fin, Fintype.card_pi_const, Fintype.card_bool]⟩
+  intro a b h
+  apply (grayCodeEquiv n).injective
+  apply Fin.ext
+  apply Nat.eq_of_testBit_eq
+  intro j
+  by_cases hj : j < n
+  · simpa only [val_grayCodeEquiv, reflectedChoices] using congrFun h ⟨j, hj⟩
+  · rw [Nat.testBit_lt_two_pow ((grayCodeEquiv n a).isLt.trans_le
+      (Nat.pow_le_pow_right (by decide) (Nat.le_of_not_gt hj))),
+      Nat.testBit_lt_two_pow ((grayCodeEquiv n b).isLt.trans_le
+      (Nat.pow_le_pow_right (by decide) (Nat.le_of_not_gt hj)))]
 
 /-- The vertex in the reflected order at index `N`, with arbitrary rational deformation. -/
-def reflectedVertex (ε : ℚ) (n N : ℕ) : Fin n → ℚ :=
-  endpointPoint ε (Chvatal.choices n N)
+@[expose] def reflectedVertex (ε : ℚ) (n N : ℕ) : Fin n → ℚ :=
+  endpointPoint ε (reflectedChoices n N)
 
 /-- At a lower-half index, the new endpoint choice is lower. -/
 theorem choices_last_lower_half {N : ℕ} (hN : N < 2 ^ n) :
-    Chvatal.choices (n + 1) N (Fin.last n) = false := by
+    reflectedChoices (n + 1) N (Fin.last n) = false := by
   have hN' := hN.trans (Nat.pow_lt_pow_right (by decide : 1 < 2) (Nat.lt_succ_self n))
-  simp [Chvatal.choices, flipped, Nat.testBit_lt_two_pow hN, Nat.testBit_lt_two_pow hN']
+  simp [reflectedChoices, testBit_grayCode, Nat.testBit_lt_two_pow hN, Nat.testBit_lt_two_pow hN']
 
 /-- At an upper-half index, the new endpoint choice is upper. -/
 theorem choices_last_upper_half {N : ℕ} (hlo : 2 ^ n ≤ N) (hhi : N < 2 ^ (n + 1)) :
-    Chvatal.choices (n + 1) N (Fin.last n) = true := by
-  simp [Chvatal.choices, flipped, Nat.testBit_of_two_pow_le_and_two_pow_add_one_gt hlo hhi,
+    reflectedChoices (n + 1) N (Fin.last n) = true := by
+  simp [reflectedChoices, testBit_grayCode, Nat.testBit_of_two_pow_le_and_two_pow_add_one_gt hlo hhi,
     Nat.testBit_lt_two_pow hhi]
 
 private theorem choices_castSucc_upper_half {N : ℕ} (hN : N < 2 ^ (n + 1)) (i : Fin n) :
-    Chvatal.choices (n + 1) N i.castSucc = Chvatal.choices n (2 ^ (n + 1) - (N + 1)) i := by
-  simp only [Chvatal.choices, flipped, Fin.val_castSucc, Nat.testBit_two_pow_sub_succ hN,
+    reflectedChoices (n + 1) N i.castSucc = reflectedChoices n (2 ^ (n + 1) - (N + 1)) i := by
+  simp only [reflectedChoices, testBit_grayCode, Fin.val_castSucc, Nat.testBit_two_pow_sub_succ hN,
     show (i : ℕ) < n + 1 by omega, show (i : ℕ) + 1 < n + 1 by omega, decide_true, Bool.true_and]
   cases N.testBit i <;> cases N.testBit (i + 1) <;> rfl
 
@@ -114,8 +108,8 @@ theorem reflectedVertex_lower_half_castSucc (N : ℕ) (i : Fin n) :
 theorem reflectedVertex_upper_half_castSucc {N : ℕ} (hN : N < 2 ^ (n + 1)) (i : Fin n) :
     reflectedVertex ε (n + 1) N i.castSucc =
       reflectedVertex ε n (2 ^ (n + 1) - (N + 1)) i := by
-  have h : Chvatal.choices (n + 1) N ∘ Fin.castSucc =
-      Chvatal.choices n (2 ^ (n + 1) - (N + 1)) := funext (choices_castSucc_upper_half hN)
+  have h : reflectedChoices (n + 1) N ∘ Fin.castSucc =
+      reflectedChoices n (2 ^ (n + 1) - (N + 1)) := funext (choices_castSucc_upper_half hN)
   rw [reflectedVertex, reflectedVertex, endpointPoint_castSucc, h]
 
 /-- The appended lower-half coordinate is the previous final coordinate multiplied by `ε`. -/
@@ -135,63 +129,94 @@ theorem reflectedVertex_upper_half_last {N : ℕ} (hlo : 2 ^ (n + 1) ≤ N) (hhi
     choices_last_upper_half hlo hhi, ite_eq_left rfl, upperEndpoint, lowerEndpoint, ← reflectedVertex,
     reflectedVertex_upper_half_castSucc hhi]
 
-/-- At the Chvátal deformation, the reflected order is the normalized dictionary order. -/
-theorem reflectedVertex_eq_dantzig_vertex {N : ℕ} (hN : N < 2 ^ n) :
-    reflectedVertex (1 / 10) n N = Chvatal.vertex n N :=
-  (Chvatal.vertex_eq_endpointPoint hN).symm
-
 /-- The reflected vertex at index zero is the origin in every dimension. -/
 theorem reflectedVertex_zero (ε : ℚ) (n : ℕ) : reflectedVertex ε n 0 = 0 := by
   symm
   apply eq_endpointPoint_of_eq_bound
   intro i
-  simp [Chvatal.choices, flipped]
+  simp [reflectedChoices]
 
 /-- Every geometric vertex is covered by the reflected sequence. -/
 theorem mem_extremePoints_iff_reflectedVertex (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → ℚ} :
     x ∈ (feasibleSet ε n).extremePoints ℚ ↔ ∃ i : Fin (2 ^ n), reflectedVertex ε n i = x := by
   rw [mem_extremePoints_iff hε₀ hε]
-  refine ⟨fun ⟨a, ha⟩ => ?_, fun ⟨i, hi⟩ => ⟨Chvatal.choices n i, hi⟩⟩
-  obtain ⟨i, hi⟩ := (Chvatal.choices_bijective n).2 a
+  refine ⟨fun ⟨a, ha⟩ => ?_, fun ⟨i, hi⟩ => ⟨reflectedChoices n i, hi⟩⟩
+  obtain ⟨i, hi⟩ := (reflectedChoices_bijective n).2 a
   exact ⟨i, (congrArg (endpointPoint ε) hi).trans ha⟩
 
 theorem reflectedVertex_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
     Function.Injective (fun i : Fin (2 ^ n) => reflectedVertex ε n i) := by
   intro a b h
-  exact (Chvatal.choices_bijective n).1 (endpointPoint_injective_of_lt_half hε₀ hε n h)
+  exact (reflectedChoices_bijective n).1 (endpointPoint_injective_of_lt_half hε₀ hε n h)
 
 /-- Consecutive reflected vertices are joined by a geometric edge for every allowed deformation. -/
 theorem adjacent_reflectedVertex_succ (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {N : ℕ}
     (hN : N < 2 ^ n - 1) : Adjacent ε (reflectedVertex ε n N) (reflectedVertex ε n (N + 1)) := by
-  obtain ⟨r, s, _, hp, _⟩ := Chvatal.dantzigStep_edge hN
-  have htenth₀ : (0 : ℚ) ≤ 1 / 10 := by norm_num
-  have htenth : (1 / 10 : ℚ) < 1 / 2 := by norm_num
-  have hedge := Chvatal.adjacency_of_dantzigStep hN hp
-  rw [← reflectedVertex_eq_dantzig_vertex (by omega : N < 2 ^ n),
-    ← reflectedVertex_eq_dantzig_vertex (by omega : N + 1 < 2 ^ n)] at hedge
-  exact (adjacent_endpointPoint_iff hε₀ hε _ _).mpr
-    ((adjacent_endpointPoint_iff htenth₀ htenth _ _).mp hedge)
+  have hs : N + 1 < 2 ^ n := by omega
+  have hxor := grayCode_xor_grayCode_succ N
+  let j := padicValNat 2 (N + 1)
+  have hx : grayCode N ^^^ grayCode (N + 1) = 2 ^ j := hxor
+  have hj : j < n := by
+    have hb := Nat.xor_lt_two_pow (grayCode_lt_two_pow_iff.mpr (Nat.lt_of_succ_lt hs))
+      (grayCode_lt_two_pow_iff.mpr hs)
+    rw [hx] at hb
+    exact (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp hb
+  apply (adjacent_endpointPoint_iff hε₀ hε _ _).mpr
+  refine ⟨⟨j, hj⟩, ?_, fun i hi => testBit_grayCode_eq_succ_of_ne hx (Fin.val_ne_of_ne hi)⟩
+  change (grayCode N).testBit j ≠ (grayCode (N + 1)).testBit j
+  rw [testBit_grayCode_succ_at_step hx]
+  cases (grayCode N).testBit j <;> decide
 
 /-- The last coordinate strictly increases along the entire reflected path. -/
 theorem reflectedVertex_last_strictMono (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ) :
     StrictMono (fun i : Fin (2 ^ (n + 1)) => reflectedVertex ε (n + 1) i (Fin.last n)) := by
-  intro a b hab
-  apply (endpointPoint_lt_iff_of_deformation hε₀ hε (by norm_num : (0 : ℚ) < 1 / 10)
-    (by norm_num) (Chvatal.choices (n + 1) a) (Chvatal.choices (n + 1) b) (Fin.last n)).mpr
-  change reflectedVertex (1 / 10) (n + 1) a (Fin.last n) < reflectedVertex (1 / 10) (n + 1) b (Fin.last n)
-  rw [reflectedVertex_eq_dantzig_vertex a.isLt, reflectedVertex_eq_dantzig_vertex b.isLt]
-  exact Chvatal.vertex_last_lt_of_lt hab b.isLt
+  induction n with
+  | zero =>
+    intro a b hab
+    have ha : (a : ℕ) = 0 := by have := b.isLt; omega
+    have hb : (b : ℕ) = 1 := by have := b.isLt; omega
+    change reflectedVertex ε 1 (a : ℕ) 0 < reflectedVertex ε 1 (b : ℕ) 0
+    have hchoice : reflectedChoices 1 1 0 = true := by
+      rw [reflectedChoices, grayCode_one]
+      decide
+    rw [ha, hb, reflectedVertex_zero, Pi.zero_apply, reflectedVertex, endpointPoint_zero, hchoice]
+    exact zero_lt_one
+  | succ n ih =>
+    intro a b hab
+    have hab' : (a : ℕ) < b := hab
+    have ha := a.isLt
+    have hb := b.isLt
+    have hpow : 2 ^ (n + 2) = 2 * 2 ^ (n + 1) := pow_succ' _ _
+    change reflectedVertex ε (n + 2) a (Fin.last (n + 1)) <
+      reflectedVertex ε (n + 2) b (Fin.last (n + 1))
+    by_cases hlo : (b : ℕ) < 2 ^ (n + 1)
+    · have hal := hab'.trans hlo
+      rw [reflectedVertex_lower_half_last hal, reflectedVertex_lower_half_last hlo]
+      exact mul_lt_mul_of_pos_left (ih (a := ⟨a, hal⟩) (b := ⟨b, hlo⟩) hab') hε₀
+    · have hbl : 2 ^ (n + 1) ≤ (b : ℕ) := Nat.le_of_not_gt hlo
+      rw [reflectedVertex_upper_half_last hbl hb]
+      by_cases hal : (a : ℕ) < 2 ^ (n + 1)
+      · rw [reflectedVertex_lower_half_last hal]
+        exact lowerEndpoint_lt_upperEndpoint_of_two hε₀.le hε
+          (endpointPoint_mem_unitInterval_of_lt_half hε₀.le hε _ _)
+          (endpointPoint_mem_unitInterval_of_lt_half hε₀.le hε _ _)
+      · have hau : 2 ^ (n + 1) ≤ (a : ℕ) := Nat.le_of_not_gt hal
+        rw [reflectedVertex_upper_half_last hau ha]
+        let i : Fin (2 ^ (n + 1)) := ⟨2 ^ (n + 2) - ((b : ℕ) + 1), by omega⟩
+        let j : Fin (2 ^ (n + 1)) := ⟨2 ^ (n + 2) - ((a : ℕ) + 1), by omega⟩
+        have hij : i < j := by change (i : ℕ) < (j : ℕ); dsimp [i, j]; omega
+        exact sub_lt_sub_left (mul_lt_mul_of_pos_left (ih hij) hε₀) 1
 
 /-- The last point of the reflected path is the final unit vector. -/
 theorem reflectedVertex_terminal (hε : 0 < ε) (hε' : ε < 1 / 2) (n : ℕ) :
     reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
   have hx := endpointPoint_feasible_of_lt_half hε.le hε'
-    (Chvatal.choices (n + 1) (2 ^ (n + 1) - 1))
+    (reflectedChoices (n + 1) (2 ^ (n + 1) - 1))
   apply (last_eq_one_iff hε hx).mp
   change reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1) (Fin.last n) = 1
   cases n with
   | zero =>
-    have hchoice : Chvatal.choices 1 1 0 = true := by
+    have hchoice : reflectedChoices 1 1 0 = true := by
       exact choices_last_upper_half (n := 0) (by decide) (by decide)
     simp only [reflectedVertex, show Fin.last 0 = 0 from rfl, endpointPoint_zero,
       show (2 : ℕ) ^ (0 + 1) - 1 = 1 from rfl, hchoice, ↓reduceIte]

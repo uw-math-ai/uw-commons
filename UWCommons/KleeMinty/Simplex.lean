@@ -1,13 +1,9 @@
 module
 
-public import UWCommons.KleeMinty.Graph
-public import UWCommons.KleeMinty.Objective
+public import UWCommons.KleeMinty.DictionaryBasis
 public import UWCommons.KleeMinty.Pivot
-import all CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.EquivFin
+public import UWCommons.KleeMinty.ReflectedPath
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 /-!
 # The Klee–Minty worst case in normalized coordinates
@@ -18,7 +14,7 @@ UW Mathematics Technical Report 22 (1970), published in *Inequalities III*
 pp. 162–164, gives the successive intervals and increasing path. Section 7,
 pp. 170–173, describes Dantzig's rule in terms of the gradient per unit of
 the entering nonbasic variable. Section 8, p. 174, equation (36), states
-the bound of `2 ^ n - 1` pivots for the cube instance.
+the lower bound `Ξ(n, 2n) ≥ 2 ^ n - 1` for the maximum iteration count.
 
 In every dimension, starting from the all-slack dictionary, the largest
 positive reduced-cost rule with the minimum-ratio test takes exactly
@@ -48,16 +44,8 @@ open DeformedCube
 
 namespace Chvatal
 
-open Cslib.Algorithms.Lean.Simplex.KleeMinty
-
-/-- The indexed dictionaries supplied by Cslib Frontier, specialized to rational coefficients. -/
-abbrev vertexDictionary (n N : ℕ) : Dictionary (Fin (n + n)) ℚ := dict n N
-
 /-- The normalized basic point of the dictionary with index `N`. -/
 def vertex (n N : ℕ) : Fin n → ℚ := dictionaryPoint (vertexDictionary n N)
-
-/-- The endpoint choice encoded by the basis at index `N`. -/
-@[expose] def choices (n N : ℕ) (i : Fin n) : Bool := flipped N i
 
 end Chvatal
 
@@ -81,6 +69,9 @@ structure NormalizedWorstCase (n : ℕ) : Prop where
     IsGreatest ((fun y : Fin n → ℚ => y i) '' feasibleSet (1 / 10) n) 1
   terminal (i : Fin n) (hi : i.val + 1 = n) :
     Chvatal.vertex n (2 ^ n - 1) i = 1
+  unique_optimum (i : Fin n) (hi : i.val + 1 = n) {y : Fin n → ℚ}
+      (hy : y ∈ feasibleSet (1 / 10) n) :
+    y i = 1 ↔ y = Chvatal.vertex n (2 ^ n - 1)
   improving {a b : ℕ} (hab : a < b) (hb : b < 2 ^ n)
       (i : Fin n) (hi : i.val + 1 = n) :
     Chvatal.vertex n a i < Chvatal.vertex n b i
@@ -104,22 +95,6 @@ theorem equivalent_vertexDictionary (hN : N < 2 ^ n) :
     have hequiv := ((vertexDictionary n N).dantzigStep_eq_pivot_spec (feasible_dict N) h).1
     rw [hp] at hequiv
     exact (ih (by omega)).trans hequiv
-
-@[simp] theorem castAdd_mem_basis_iff (i : Fin n) :
-    Fin.castAdd n i ∈ (vertexDictionary n N).basis ↔ choices n N i = true := by
-  rw [mem_dict_basis, Basic, isX_castAdd, pair_castAdd, choices, eq_comm]
-
-@[simp] theorem natAdd_mem_basis_iff (i : Fin n) :
-    Fin.natAdd n i ∈ (vertexDictionary n N).basis ↔ choices n N i = false := by
-  rw [mem_dict_basis, Basic, isX_natAdd, pair_natAdd, choices, eq_comm]
-
-/-- The original basic variables encode the upper endpoints and determine the entire basis. -/
-theorem basis_eq_of_choices_eq {M : ℕ} (h : choices n N = choices n M) :
-    (vertexDictionary n N).basis = (vertexDictionary n M).basis := by
-  ext v
-  induction v using Fin.addCases with
-  | left i => rw [castAdd_mem_basis_iff, castAdd_mem_basis_iff, h]
-  | right i => rw [natAdd_mem_basis_iff, natAdd_mem_basis_iff, h]
 
 /-- The actual basic solution of the imported dictionary is the geometric endpoint vertex
 encoded by that dictionary's basis. -/
@@ -148,30 +123,33 @@ theorem vertex_mem_extremePoints (hN : N < 2 ^ n) :
   (mem_extremePoints_iff tenth_nonneg tenth_lt_half).mpr
     ⟨choices n N, (vertex_eq_endpointPoint hN).symm⟩
 
+/-- The bits used by the dictionary basis are the bits of the reflected Gray code. -/
+theorem choices_eq_reflectedChoices (n N : ℕ) : choices n N = reflectedChoices n N := by
+  funext i
+  rw [choices_apply, reflectedChoices, PaperLib.Nat.testBit_grayCode]
+
+/-- The normalized dictionary trajectory is the geometric reflected path. -/
+theorem _root_.UWCommons.KleeMinty.reflectedVertex_eq_dantzig_vertex (hN : N < 2 ^ n) :
+    reflectedVertex (1 / 10) n N = vertex n N := by
+  rw [vertex_eq_endpointPoint hN, choices_eq_reflectedChoices, reflectedVertex]
+
 /-- The dictionary indices enumerate all lower and upper endpoint choices bijectively. -/
 theorem choices_bijective (n : ℕ) :
     Function.Bijective (fun i : Fin (2 ^ n) => choices n i) := by
-  apply (Fintype.bijective_iff_injective_and_card _).mpr
-  refine ⟨fun a b h => Fin.ext (eq_of_dict_basis_eq a.isLt b.isLt (basis_eq_of_choices_eq h)), ?_⟩
-  rw [Fintype.card_fin, Fintype.card_pi_const, Fintype.card_bool]
+  simpa only [choices_eq_reflectedChoices] using reflectedChoices_bijective n
 
 theorem vertex_injective (n : ℕ) : Function.Injective (fun i : Fin (2 ^ n) => vertex n i) := by
-  intro a b h
-  change vertex n a = vertex n b at h
-  rw [vertex_eq_endpointPoint a.isLt, vertex_eq_endpointPoint b.isLt] at h
-  exact (choices_bijective n).1 (endpointPoint_injective_of_lt_half tenth_nonneg tenth_lt_half n h)
+  have h : (fun i : Fin (2 ^ n) => vertex n i) = fun i : Fin (2 ^ n) => reflectedVertex (1 / 10) n i :=
+    funext fun i => (reflectedVertex_eq_dantzig_vertex i.isLt).symm
+  rw [h]
+  exact reflectedVertex_injective tenth_nonneg tenth_lt_half n
 
 /-- Every geometric vertex occurs in the normalized run. -/
 theorem mem_extremePoints_iff_visit {y : Fin n → ℚ} :
     y ∈ (feasibleSet (1 / 10) n).extremePoints ℚ ↔
       ∃ i : Fin (2 ^ n), vertex n i = y := by
-  constructor
-  · intro hy
-    obtain ⟨a, rfl⟩ := (mem_extremePoints_iff tenth_nonneg tenth_lt_half).mp hy
-    obtain ⟨i, hi⟩ := (choices_bijective n).2 a
-    exact ⟨i, (vertex_eq_endpointPoint i.isLt).trans (congrArg (endpointPoint (1 / 10)) hi)⟩
-  · rintro ⟨i, rfl⟩
-    exact vertex_mem_extremePoints i.isLt
+  simpa only [reflectedVertex_eq_dantzig_vertex (Fin.isLt _)] using
+    (mem_extremePoints_iff_reflectedVertex tenth_nonneg tenth_lt_half (x := y))
 
 @[simp] theorem vertex_zero (n : ℕ) : vertex n 0 = 0 := by
   have hs : (fun i : Fin n => (initialDictionary n).basicSolution (Fin.castAdd n i)) = 0 := by
@@ -183,12 +161,6 @@ theorem mem_extremePoints_iff_visit {y : Fin n → ℚ} :
   rw [projectDictionary_apply, hs,
     ← normalization_apply, map_zero]
 
-private theorem var_mem_basis_iff {M : ℕ} (i : Fin n) (c : Bool) :
-    var i c ∈ (vertexDictionary n M).basis ↔ choices n M i = c := by
-  cases c
-  · simpa only [var, Bool.false_eq_true, ite_false] using (natAdd_mem_basis_iff (N := M) i)
-  · simpa only [var, ite_true] using (castAdd_mem_basis_iff (N := M) i)
-
 /-- Any pivot between two of the indexed dictionaries changes endpoint choices only in the
 pair of the leaving variable. This uses the basis exchange, independent of the bit order. -/
 theorem choices_eq_off_leaving_pair {M : ℕ} {r s : Fin (n + n)}
@@ -197,7 +169,7 @@ theorem choices_eq_off_leaving_pair {M : ℕ} {r s : Fin (n + n)}
   by_contra h
   let v := var i (choices n N i)
   have hv : v ∈ (vertexDictionary n N).basis := (var_mem_basis_iff _ _).mpr rfl
-  have hvr : v ≠ r := fun he => hi ((pair_var _ _).symm.trans (congrArg pair he))
+  have hvr : v ≠ r := fun he => hi ((pair_var_eq _ _).symm.trans (congrArg pair he))
   have hm : v ∈ (vertexDictionary n M).basis := hp ▸
     (vertexDictionary n N).mem_pivot_basis.mpr (.inr ⟨hv, hvr⟩)
   exact h ((var_mem_basis_iff _ _).mp hm).symm
@@ -218,7 +190,8 @@ theorem adjacency_of_dantzigStep (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
     · exact h
     · exact choices_eq_off_leaving_pair hp hi
   exact (Nat.ne_of_lt (Nat.lt_succ_self N))
-    (eq_of_dict_basis_eq hn hsucc (basis_eq_of_choices_eq heq))
+    (congrArg Fin.val ((choices_bijective n).injective
+      (a₁ := ⟨N, hn⟩) (a₂ := ⟨N + 1, hsucc⟩) heq))
 
 /-- An actual step before the terminal dictionary is a pivot to the next geometric vertex. -/
 theorem dantzigStep_edge (hN : N < 2 ^ n - 1) :
@@ -235,14 +208,18 @@ theorem dantzigStep_at_first_zero_bit (hN : N < 2 ^ n) {i : Fin n}
     (vertexDictionary n N).dantzigStep =
       .pivot (var i (choices n N i)) (var i (!choices n N i)) ∧
       choices n (N + 1) = flipChoice (choices n N) i := by
-  constructor
-  · rw [Dictionary.dantzigStep_eq_pivot_iff]
-    exact ⟨dantzigEntering_dict hN hi hfirst, blandLeaving_dict hi⟩
-  · funext j
-    rw [choices, flipped_succ hi hfirst]
-    obtain rfl | hj := eq_or_ne j i
-    · rw [ite_eq_left rfl, flipChoice_same, choices]
-    · rw [ite_eq_right (Fin.val_ne_of_ne hj), flipChoice_of_ne _ hj, choices]
+  refine ⟨(vertexDictionary n N).dantzigStep_eq_pivot_iff.mpr
+    ⟨dantzigEntering_dict hN hi hfirst, blandLeaving_dict hi⟩, ?_⟩
+  have hp : (vertexDictionary n N).pivot (var i (choices n N i)) (var i (!choices n N i)) =
+      vertexDictionary n (N + 1) := pivot_dict hi hfirst
+  funext j
+  obtain rfl | hj := eq_or_ne j i
+  · rw [flipChoice_same]
+    apply (var_mem_basis_iff _ _).mp
+    rw [← hp]
+    exact (vertexDictionary n N).mem_pivot_basis.mpr (.inl rfl)
+  · rw [flipChoice_of_ne _ hj]
+    exact (choices_eq_off_leaving_pair hp (by simpa only [pair_var_eq] using hj)).symm
 
 /-- The selected dictionary ray traverses the geometric edge up to the ratio of its leaving
 row. The ratio is strictly positive for every pivot on this trajectory. -/
@@ -270,7 +247,7 @@ theorem dantzigStep_sweeps_edge (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
 positive at that neighbor. The other nonbasic variables stay at zero. -/
 theorem adjacent_vertex_dictionaryRay (hN : N < 2 ^ n) {y : Fin n → ℚ}
     (hy : Adjacent (1 / 10) (vertex n N) y) :
-    ∃ s ∉ (vertexDictionary n N).basis, 0 < liftDictionary y s ∧
+    ∃! s, s ∉ (vertexDictionary n N).basis ∧ 0 < liftDictionary y s ∧
       y = dictionaryRayPoint (vertexDictionary n N) s (liftDictionary y s) := by
   obtain ⟨a, b, ha, rfl, i, _, hsame⟩ :=
     (adjacent_iff_exists_choices tenth_nonneg tenth_lt_half).mp hy
@@ -282,28 +259,34 @@ theorem adjacent_vertex_dictionaryRay (hN : N < 2 ^ n) {y : Fin n → ℚ}
   have hD := equivalent_vertexDictionary hN
   have hzero (u : Fin (n + n)) (hu : u ∉ (vertexDictionary n N).basis) (hne : u ≠ s) :
       liftDictionary (endpointPoint (1 / 10) b) u = 0 := by
-    have hpair : pair u ≠ i := fun h => hne (eq_var_not_iff.mpr ⟨h, mem_dict_basis.not.mp hu⟩)
     induction u using Fin.addCases with
     | left j =>
-      rw [pair_castAdd] at hpair
-      have hb : b j = false := (hsame j hpair).symm.trans
-        (Bool.eq_false_of_not_eq_true fun h => hu ((castAdd_mem_basis_iff j).mpr h))
+      have hc := Bool.eq_false_of_not_eq_true fun h => hu ((castAdd_mem_basis_iff j).mpr h)
+      have hji : j ≠ i := by
+        rintro rfl
+        exact hne (by simp only [s, hc, Bool.not_false, var_true])
+      have hb : b j = false := (hsame j hji).symm.trans hc
       apply (liftDictionary_castAdd_eq_zero_iff _ _).mpr
       simpa only [hb, Bool.false_eq_true, ite_false] using endpointPoint_eq_bound b j
     | right j =>
-      rw [pair_natAdd] at hpair
-      have hb : b j = true := (hsame j hpair).symm.trans
-        (Bool.eq_true_of_not_eq_false fun h => hu ((natAdd_mem_basis_iff j).mpr h))
+      have hc := Bool.eq_true_of_not_eq_false fun h => hu ((natAdd_mem_basis_iff j).mpr h)
+      have hji : j ≠ i := by
+        rintro rfl
+        exact hne (by simp only [s, hc, Bool.not_true, var_false])
+      have hb : b j = true := (hsame j hji).symm.trans hc
       apply (liftDictionary_natAdd_eq_zero_iff _ _).mpr
       simpa only [hb, ↓reduceIte] using endpointPoint_eq_bound b j
   have hyLine := eq_dictionaryRayPoint_of_other_nonbasic_zero hD hs _ hzero
   have hyFeas := (liftDictionary_mem_feasibleSet_iff hD _).mpr hy.mem_extremePoints.2.1
   have hnonneg := ((vertexDictionary n N).mem_feasibleSet.mp hyFeas).2 s
-  refine ⟨s, hs, lt_of_le_of_ne hnonneg ?_, hyLine⟩
-  intro hz
-  apply hy.1
-  rw [hyLine, ← hz, dictionaryRayPoint_zero]
-  rfl
+  refine ⟨s, ⟨hs, lt_of_le_of_ne hnonneg ?_, hyLine⟩, ?_⟩
+  · intro hz
+    apply hy.1
+    rw [hyLine, ← hz, dictionaryRayPoint_zero]
+    rfl
+  · intro u hu
+    by_contra hne
+    exact hu.2.1.ne' (hzero u hu.1 hne)
 
 /-- The actual pivot maximizes Klee and Minty's nonbasic gradient among all
 geometric neighbors, using the original dictionary variables as units. -/
@@ -311,7 +294,7 @@ theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) 
     {r s : Fin ((n + 1) + (n + 1))}
     (hstep : (vertexDictionary (n + 1) N).dantzigStep = .pivot r s)
     {y : Fin (n + 1) → ℚ} (hy : Adjacent (1 / 10) (vertex (n + 1) N) y) :
-    ∃ u ∉ (vertexDictionary (n + 1) N).basis, 0 < liftDictionary y u ∧
+    ∀ u ∉ (vertexDictionary (n + 1) N).basis, 0 < liftDictionary y u →
       nonbasicGradient (vertexDictionary (n + 1) N) u y ≤
         nonbasicGradient (vertexDictionary (n + 1) N) s (vertex (n + 1) (N + 1)) := by
   obtain ⟨r', s', hs', hp, _⟩ := dantzigStep_edge hN
@@ -319,13 +302,22 @@ theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) 
   obtain ⟨he, hl⟩ := (vertexDictionary (n + 1) N).dantzigStep_eq_pivot_iff.mp hstep
   obtain ⟨hs, _, hmax, _⟩ := (vertexDictionary (n + 1) N).dantzigEntering_eq_some_iff.mp he
   obtain ⟨hr, hc, _, _⟩ := (vertexDictionary (n + 1) N).blandLeaving_eq_some_iff.mp hl
-  obtain ⟨u, hu, hpos, hline⟩ := adjacent_vertex_dictionaryRay (by omega) hy
+  obtain ⟨u, ⟨hu, hpos, hline⟩, _⟩ := adjacent_vertex_dictionaryRay (by omega) hy
   have hD : (initialDictionary (n + 1)).Equivalent (vertexDictionary (n + 1) N) :=
     equivalent_vertexDictionary (by omega)
   have heq := dictionaryPoint_pivot hr hs hc.ne
   rw [hp] at heq
   have ht := (dantzigStep_sweeps_edge hN hstep).1
-  refine ⟨u, hu, hpos, ?_⟩
+  intro v hv hvpos
+  have hvu : v = u := by
+    by_contra hne
+    have hz := congrArg (fun z => liftDictionary z v) hline
+    rw [liftDictionary_dictionaryRayPoint hD hu] at hz
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+      (vertexDictionary (n + 1) N).basicSolution_of_notMem hv,
+      (vertexDictionary (n + 1) N).ray_of_notMem hv hne, mul_zero, add_zero] at hz
+    exact hvpos.ne' hz
+  subst v
   rw [(congrArg (nonbasicGradient (vertexDictionary (n + 1) N) u) hline).trans
       (nonbasicGradient_dictionaryRayPoint hD hu hpos.ne')]
   change _ ≤ nonbasicGradient _ s (dictionaryPoint (vertexDictionary (n + 1) (N + 1)))
@@ -355,10 +347,9 @@ theorem vertex_terminal_eq_lastUnit (n : ℕ) :
 theorem vertex_last_lt_of_lt {a b : ℕ} (hab : a < b) (hb : b < 2 ^ (n + 1)) :
     vertex (n + 1) a (Fin.last n) < vertex (n + 1) b (Fin.last n) := by
   have ha : a < 2 ^ (n + 1) := hab.trans hb
-  have h := objConst_dict_lt_of_lt (K := ℚ) hab (by omega : b ≤ 2 ^ (n + 1) - 1)
-  rw [objConst_eq_scale_mul_dictionaryPoint_last (equivalent_vertexDictionary ha),
-    objConst_eq_scale_mul_dictionaryPoint_last (equivalent_vertexDictionary hb)] at h
-  exact lt_of_mul_lt_mul_left h (scale_pos n).le
+  rw [← reflectedVertex_eq_dantzig_vertex ha, ← reflectedVertex_eq_dantzig_vertex hb]
+  exact reflectedVertex_last_strictMono (by norm_num : (0 : ℚ) < 1 / 10) tenth_lt_half n
+    (a := ⟨a, ha⟩) (b := ⟨b, hb⟩) hab
 
 end Chvatal
 
@@ -404,51 +395,15 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase n where
     isGreatest_normalized i hi
   terminal i hi := use_last_coordinate
     (P := fun {m} j => Chvatal.vertex m (2 ^ m - 1) j = 1) Chvatal.vertex_terminal_last i hi
+  unique_optimum i hi := use_last_coordinate
+    (P := fun {m} j => ∀ {y : Fin m → ℚ}, y ∈ feasibleSet (1 / 10) m →
+      (y j = 1 ↔ y = Chvatal.vertex m (2 ^ m - 1))) (fun n _ hy => by
+        rw [Chvatal.vertex_terminal_eq_lastUnit]
+        exact last_eq_one_iff (by norm_num : (0 : ℚ) < 1 / 10) hy) i hi
   improving {a b} hab hb i hi := by
     have h := use_last_coordinate
       (P := fun {n} i => b < 2 ^ n → Chvatal.vertex n a i < Chvatal.vertex n b i)
       (fun _ => Chvatal.vertex_last_lt_of_lt hab) i hi
     exact h hb
-
-private theorem exists_lt_pivot_count (C d : ℕ) :
-    ∃ n > 0, C * (n + 1) ^ d < 2 ^ n - 1 := by
-  let k := C + 2 * d + 5
-  let n := 2 ^ (2 * k) - 1
-  let m := 2 * k * (d + 1)
-  have hk : 0 < k := by dsimp [k]; omega
-  have hm : 0 < m := by dsimp [m]; positivity
-  have hpow : 0 < 2 ^ (2 * k) := Nat.two_pow_pos _
-  have hn : n + 1 = 2 ^ (2 * k) := by dsimp [n]; omega
-  have hC : C ≤ 2 ^ (2 * k) := (show C ≤ 2 * k by dsimp [k]; omega).trans Nat.lt_two_pow_self.le
-  have hsq : k * k < 2 ^ (2 * k) := by
-    have h := Nat.pow_lt_pow_left (n := 2) (Nat.lt_two_pow_self (n := k)) (by decide)
-    simpa only [pow_two k, ← pow_mul, Nat.mul_comm k 2] using h
-  have hmn : m + 1 ≤ n := by
-    have hbound : m + 1 ≤ k * k := calc
-      m + 1 ≤ m + k := Nat.add_le_add_left hk m
-      _ = k * (2 * (d + 1) + 1) := by dsimp [m]; ring
-      _ ≤ k * k := Nat.mul_le_mul_left k (by dsimp [k]; omega)
-    dsimp [n]
-    omega
-  refine ⟨n, by omega, ?_⟩
-  calc
-    C * (n + 1) ^ d ≤ (2 ^ (2 * k)) ^ (d + 1) := by
-      rw [hn, pow_succ']
-      exact Nat.mul_le_mul_right _ hC
-    _ = 2 ^ m := (pow_mul 2 (2 * k) (d + 1)).symm
-    _ < 2 ^ (m + 1) - 1 := by
-      have htwo := Nat.one_lt_two_pow hm.ne'
-      rw [pow_succ']
-      omega
-    _ ≤ 2 ^ n - 1 := Nat.sub_le_sub_right (Nat.pow_le_pow_right (by decide) hmn) _
-
-/-- The two size parameters of the cube family grow linearly in the dimension.
-Every polynomial fuel envelope fails on some positive-dimensional instance. -/
-theorem polynomial_fuel_exhausted (C d : ℕ) :
-    ∃ n > 0, ∀ f ≤ C * (n + 1) ^ d,
-      (initialDictionary n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
-  obtain ⟨n, hn, hC⟩ := exists_lt_pivot_count C d
-  exact ⟨n, hn, fun f hf =>
-    ((normalized_dantzig_worst_case n).run f).trans (ite_eq_left (hf.trans_lt hC))⟩
 
 end UWCommons.KleeMinty

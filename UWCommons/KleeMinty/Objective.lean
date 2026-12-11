@@ -1,6 +1,7 @@
 module
 
-public import UWCommons.KleeMinty.Vertices
+public import UWCommons.KleeMinty.DeformedCube
+import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.Linarith
 
 /-!

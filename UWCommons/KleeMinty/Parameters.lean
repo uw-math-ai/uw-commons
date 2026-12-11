@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import UWCommons.KleeMinty.Vertices
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -23,24 +24,18 @@ namespace UWCommons.KleeMinty.DeformedCube
 
 variable {n : ℕ} {ε : ℚ}
 
-/-- Interpolate between the lower bound `l` and the upper bound `1 - l`. -/
-@[expose] def intervalInterpolation (l t : ℚ) : ℚ := l + t * ((1 - l) - l)
+open AffineMap
 
-@[simp] theorem intervalInterpolation_zero (l : ℚ) : intervalInterpolation l 0 = l := by
-  simp [intervalInterpolation]
-
-@[simp] theorem intervalInterpolation_one (l : ℚ) : intervalInterpolation l 1 = 1 - l := by
-  simp [intervalInterpolation]
-
-@[simp] theorem intervalInterpolation_half (l : ℚ) : intervalInterpolation l (1 / 2) = 1 / 2 := by
-  unfold intervalInterpolation
+@[simp] theorem lineMap_half (l : ℚ) : lineMap l (1 - l) (1 / 2 : ℚ) = 1 / 2 := by
+  rw [lineMap_apply_ring']
   ring
 
 private theorem intervalInterpolation_mem_iff {l t : ℚ} (hl : l < 1 - l) :
-    intervalInterpolation l t ∈ Icc l (1 - l) ↔ t ∈ Icc 0 1 := by
-  unfold intervalInterpolation
+    lineMap l (1 - l) t ∈ Icc l (1 - l) ↔ t ∈ Icc 0 1 := by
+  rw [lineMap_apply_ring']
   let w := (1 - l) - l
   have hw : 0 < w := sub_pos.mpr hl
+  rw [add_comm (t * ((1 - l) - l)) l]
   change l ≤ l + t * w ∧ l + t * w ≤ 1 - l ↔ 0 ≤ t ∧ t ≤ 1
   rw [le_add_iff_nonneg_right, ← le_sub_iff_add_le']
   exact ⟨fun h => ⟨nonneg_of_mul_nonneg_left h.1 hw,
@@ -52,37 +47,38 @@ private theorem intervalInterpolation_mem_iff {l t : ℚ} (hl : l < 1 - l) :
 @[expose] def parameterPoint (ε : ℚ) : {n : ℕ} → (Fin n → ℚ) → Fin n → ℚ
   | 0, _ => Fin.elim0
   | _ + 1, t => Fin.induction (t 0) fun i x =>
-    intervalInterpolation (lowerEndpoint ε x) (t i.succ)
+    lineMap (lowerEndpoint ε x) (upperEndpoint ε x) (t i.succ)
 
 @[simp] theorem parameterPoint_zero (t : Fin (n + 1) → ℚ) : parameterPoint ε t 0 = t 0 := rfl
 
 theorem parameterPoint_succ (t : Fin (n + 1) → ℚ) (i : Fin n) :
     parameterPoint ε t i.succ =
-      intervalInterpolation (lowerEndpoint ε (parameterPoint ε t i.castSucc)) (t i.succ) := rfl
+      lineMap (lowerEndpoint ε (parameterPoint ε t i.castSucc))
+        (upperEndpoint ε (parameterPoint ε t i.castSucc)) (t i.succ) := rfl
 
 /-- The interpolation recurrence in the uniform coordinate API. -/
 theorem parameterPoint_eq_interpolation (t : Fin n → ℚ) (i : Fin n) :
-    parameterPoint ε t i = intervalInterpolation (lowerBound ε i (parameterPoint ε t)) (t i) := by
+    parameterPoint ε t i = lineMap (lowerBound ε i (parameterPoint ε t)) (1 - lowerBound ε i (parameterPoint ε t)) (t i) := by
   cases n with
   | zero => exact i.elim0
   | succ n =>
     induction i using Fin.cases with
-    | zero => simp [intervalInterpolation]
-    | succ i => rw [lowerBound_succ, parameterPoint_succ]
+    | zero => simp [lineMap_apply_ring']
+    | succ i => rw [lowerBound_succ, parameterPoint_succ, upperEndpoint]
 
 private theorem eq_parameterPoint_of_eq_interpolation {x t : Fin n → ℚ}
-    (h : ∀ i, x i = intervalInterpolation (lowerBound ε i x) (t i)) :
+    (h : ∀ i, x i = lineMap (lowerBound ε i x) (1 - lowerBound ε i x) (t i)) :
     x = parameterPoint ε t := by
   funext i
   cases n with
   | zero => exact i.elim0
   | succ n =>
     induction i using Fin.induction with
-    | zero => simpa [intervalInterpolation] using h 0
+    | zero => simpa [lineMap_apply_ring'] using h 0
     | succ i ih =>
       calc
-        x i.succ = intervalInterpolation (lowerBound ε i.succ x) (t i.succ) := h _
-        _ = parameterPoint ε t i.succ := by rw [lowerBound_succ, ih, ← parameterPoint_succ]
+        x i.succ = lineMap (lowerBound ε i.succ x) (1 - lowerBound ε i.succ x) (t i.succ) := h _
+        _ = parameterPoint ε t i.succ := by rw [lowerBound_succ, ih, parameterPoint_succ, upperEndpoint]
 
 private theorem parameterPoint_mem_succ_interval (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {t : Fin (n + 1) → ℚ} (i : Fin n) (hi : t i.succ ∈ Icc 0 1)
@@ -91,6 +87,7 @@ private theorem parameterPoint_mem_succ_interval (hε₀ : 0 ≤ ε) (hε : ε <
       Icc (lowerEndpoint ε (parameterPoint ε t i.castSucc))
         (upperEndpoint ε (parameterPoint ε t i.castSucc)) := by
   rw [parameterPoint_succ]
+  unfold upperEndpoint
   exact (intervalInterpolation_mem_iff
     (lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε hprev)).mpr hi
 
@@ -121,9 +118,9 @@ theorem feasible_parameterPoint (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
 
 private theorem interpolation_intervalParameter (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {x : Fin n → ℚ} (hx : Feasible ε x) (i : Fin n) :
-    intervalInterpolation (lowerBound ε i x) (intervalParameter ε x i) = x i := by
+    lineMap (lowerBound ε i x) (1 - lowerBound ε i x) (intervalParameter ε x i) = x i := by
   have hw := sub_pos.mpr (lowerBound_lt_upperBound hε₀ hε hx i)
-  rw [intervalInterpolation, intervalParameter, div_mul_cancel₀ _ hw.ne', add_sub_cancel]
+  rw [lineMap_apply_ring', intervalParameter, div_mul_cancel₀ _ hw.ne', sub_add_cancel]
 
 theorem intervalParameter_mem_Icc (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {x : Fin n → ℚ} (hx : Feasible ε x) (i : Fin n) :
@@ -145,8 +142,8 @@ theorem intervalParameter_parameterPoint (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) 
   funext i
   have hw := sub_pos.mpr (lowerBound_lt_upperBound hε₀ hε hx i)
   have hi := parameterPoint_eq_interpolation (ε := ε) t i
-  unfold intervalInterpolation at hi
-  rw [intervalParameter, sub_eq_iff_eq_add.mpr (by rw [add_comm, ← hi]),
+  rw [lineMap_apply_ring'] at hi
+  rw [intervalParameter, sub_eq_iff_eq_add.mpr hi,
     mul_div_cancel_right₀ _ hw.ne']
 
 /-- Successive interpolation is a bijection between the two feasible regions. -/

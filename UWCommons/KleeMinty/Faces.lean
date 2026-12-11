@@ -5,6 +5,7 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import UWCommons.KleeMinty.Parameters
 import Mathlib.Order.Minimal
 import Mathlib.Tactic.NormNum
+import UWCommons.KleeMinty.Polyhedron
 
 /-!
 # Face lattice of the Klee–Minty cube
@@ -49,31 +50,9 @@ at a single point of that subset. -/
 theorem exists_faceByBounds_eq {F : Set (Fin n → ℚ)} (hF : F.Nonempty)
     (hc : Convex ℚ F) (he : IsExtreme ℚ (feasibleSet ε n) F) :
     ∃ x ∈ F, F = faceByBounds ε (TauCeti.activeSet (constraintNormal ε) constraintThreshold x) := by
-  classical
-  let active (x : Fin n → ℚ) : Finset (Fin n × Bool) :=
-    Finset.univ.filter fun j => j ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x
-  have hactive {x : Fin n → ℚ} {j : Fin n × Bool} :
-      j ∈ active x ↔ j ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x := by
-    simp [active]
-  obtain ⟨x, hx⟩ := exists_minimalFor_of_wellFoundedLT (· ∈ F) active hF
-  refine ⟨x, hx.1, Subset.antisymm ?_ ?_⟩
-  · intro y hy
-    let : Invertible (2 : ℚ) := invertibleOfNonzero (by decide)
-    let m := midpoint ℚ x y
-    have hm : m ∈ F := hc.midpoint_mem hx.1 hy
-    have hseg : m ∈ openSegment ℚ x y := midpoint_mem_openSegment x y
-    have hxP : x ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold :=
-      feasibleSet_eq_polyhedron ▸ he.subset hx.1
-    have hyP : y ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold :=
-      feasibleSet_eq_polyhedron ▸ he.subset hy
-    have hsub (j : Fin n × Bool) (hj : j ∈ active m) : j ∈ active x ∧ j ∈ active y := by
-      obtain ⟨hl, hr⟩ := TauCeti.mem_activeSet_of_mem_openSegment hxP hyP hseg (hactive.mp hj)
-      exact ⟨hactive.mpr hl, hactive.mpr hr⟩
-    have hmin := hx.le_of_le hm (show active m ⊆ active x from fun j hj => (hsub j hj).1)
-    exact ⟨he.subset hy, fun j hj => hactive.mp (hsub j (hmin (hactive.mpr hj))).2⟩
-  · intro y hy
-    obtain ⟨z, hz, hxseg⟩ := exists_mem_openSegment_of_activeBounds_subset (he.subset hx.1) hy.2
-    exact he.left_mem_of_mem_openSegment hy.1 hz hx.1 hxseg
+  rw [feasibleSet_eq_polyhedron] at he
+  simpa only [faceByBounds, feasibleSet_eq_polyhedron] using
+    exists_eq_polyhedron_inter_activeSet hF hc he
 
 /-- The bounds specified by a partial endpoint assignment. The value `none` leaves the
 coordinate free. -/
@@ -296,6 +275,13 @@ theorem isFacet_iff_singleBoundFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     have hkj := mem_singleton_iff.mp (hsub hk)
     exact singleton_subset_iff.mpr (hkj ▸ hk)
 
+private theorem singleBoundFace_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    Function.Injective (singleBoundFace ε (n := n)) := by
+  intro j k heq
+  have hspec := (coordinateFace_subset_iff hε₀ hε).mp heq.subset
+  rw [specifiedBounds_update_none, specifiedBounds_update_none] at hspec
+  exact (mem_singleton_iff.mp (hspec (mem_singleton k))).symm
+
 /-- The `2 * n` defining inequalities give `2 * n` distinct facets. -/
 theorem card_facets (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
     Nat.card {F : Set (Fin n → ℚ) // IsFacet ε F} = 2 * n := by
@@ -305,15 +291,36 @@ theorem card_facets (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
   have hf : Function.Bijective f := by
     constructor
     · intro j k h
-      have heq : singleBoundFace ε j = singleBoundFace ε k := congrArg Subtype.val h
-      have hspec := (coordinateFace_subset_iff hε₀ hε).mp heq.subset
-      rw [specifiedBounds_update_none, specifiedBounds_update_none] at hspec
-      exact (mem_singleton_iff.mp (hspec (mem_singleton k))).symm
+      exact singleBoundFace_injective hε₀ hε (congrArg Subtype.val h)
     · rintro ⟨F, hF⟩
       obtain ⟨j, hj⟩ := (isFacet_iff_singleBoundFace hε₀ hε).mp hF
       exact ⟨j, Subtype.ext hj.symm⟩
   rw [← Nat.card_congr (Equiv.ofBijective f hf), Nat.card_prod, Nat.card_fin,
     Nat.card_eq_fintype_card, Fintype.card_bool, mul_comm]
+
+/-- A vertex is in exactly one facet for each coordinate. In particular the
+deformed cube is simple, in the sense of Klee and Minty's §2. -/
+theorem card_facets_containing_vertex (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    {x : Fin n → ℚ} (hx : x ∈ (feasibleSet ε n).extremePoints ℚ) :
+    Nat.card {F : Set (Fin n → ℚ) // IsFacet ε F ∧ x ∈ F} = n := by
+  obtain ⟨a, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hx
+  have hmem (i : Fin n) (c : Bool) :
+      endpointPoint ε a ∈ singleBoundFace ε (i, c) ↔ a i = c := by
+    unfold singleBoundFace coordinateFace faceByBounds
+    rw [specifiedBounds_update_none, mem_ofPred_eq, singleton_subset_iff,
+      tight_endpointPoint_iff hε₀ hε, and_iff_right hx.1]
+  let f (i : Fin n) : {F : Set (Fin n → ℚ) // IsFacet ε F ∧ endpointPoint ε a ∈ F} :=
+    ⟨singleBoundFace ε (i, a i), (isFacet_iff_singleBoundFace hε₀ hε).mpr ⟨_, rfl⟩,
+      (hmem i (a i)).mpr rfl⟩
+  have hf : Function.Bijective f := by
+    constructor
+    · intro i j h
+      exact congrArg Prod.fst (singleBoundFace_injective hε₀ hε (congrArg Subtype.val h))
+    · rintro ⟨F, hF, hxF⟩
+      obtain ⟨⟨i, c⟩, rfl⟩ := (isFacet_iff_singleBoundFace hε₀ hε).mp hF
+      obtain rfl := (hmem i c).mp hxF
+      exact ⟨i, rfl⟩
+  rw [← Nat.card_congr (Equiv.ofBijective f hf), Nat.card_fin]
 
 /-- The ordinary cube and the deformed cube have the same face incidences. -/
 theorem coordinateFace_subset_iff_undeformed (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)

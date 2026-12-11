@@ -1,8 +1,10 @@
 module
 
+public import Mathlib.Analysis.Convex.Segment
 public import UWCommons.KleeMinty.NormalizedDictionary
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.Tactic.Linarith
+import UWCommons.KleeMinty.Convex
 
 /-!
 # Transporting a Dantzig pivot to a normalized edge segment

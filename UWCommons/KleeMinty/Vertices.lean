@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Convex.Extreme
 public import UWCommons.KleeMinty.Convex
 import Mathlib.Analysis.Convex.Segment
+import UWCommons.KleeMinty.Polyhedron
 
 /-!
 # Vertices and edges of the Klee–Minty deformed cube
@@ -32,27 +33,6 @@ the shared choices give tight endpoint bounds, leaving one coordinate free
 public section
 
 open Set
-
-/-- In a finite intersection of half-spaces, one can extrapolate a short distance from `x`
-away from any point `y` satisfying all the equations active at `x`. -/
-private theorem exists_mem_openSegment_of_activeSet_subset
-    {𝕜 E ι : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
-    [AddCommGroup E] [Module 𝕜 E] [Finite ι]
-    {f : ι → Module.Dual 𝕜 E} {c : ι → 𝕜} {x y : E}
-    (hx : x ∈ TauCeti.polyhedron f c) (hactive : TauCeti.activeSet f c x ⊆ TauCeti.activeSet f c y) :
-    ∃ z ∈ TauCeti.polyhedron f c, x ∈ openSegment 𝕜 y z := by
-  obtain ⟨t, ht, hstep⟩ := TauCeti.exists_pos_forall_add_smul_mem_polyhedron hx (x - y)
-  have hz := hstep t (abs_of_pos ht).le fun j hj => by
-    rw [map_sub, TauCeti.mem_activeSet.mp hj, TauCeti.mem_activeSet.mp (hactive hj),
-      sub_self, mul_zero]
-  have hden : 0 < 1 + t := add_pos zero_lt_one ht
-  have hsum : t / (1 + t) + 1 / (1 + t) = 1 := by
-    rw [← add_div, add_comm t 1, div_self hden.ne']
-  refine ⟨x + t • (x - y), hz, t / (1 + t), 1 / (1 + t), div_pos ht hden,
-    div_pos zero_lt_one hden, hsum, ?_⟩
-  rw [smul_add, smul_smul, mul_comm (1 / (1 + t)) t, mul_one_div, smul_sub]
-  rw [← add_sub_assoc, add_comm ((t / (1 + t)) • y), sub_add_cancel,
-    ← add_smul, add_comm (1 / (1 + t)), hsum, one_smul]
 
 namespace UWCommons.KleeMinty.DeformedCube
 
@@ -312,9 +292,18 @@ theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b :
   · rintro ⟨k, hk, hsame⟩
     refine ⟨hinj.ne (fun h => hk (congrFun h k)), ?_⟩
     change IsExtreme ℚ (feasibleSet ε n) (segment ℚ (endpointPoint ε a) (endpointPoint ε b))
-    rw [segment_eq_of_one_choice hε₀ hε hk hsame]
-    refine ⟨fun _ hz => hz.1, ?_⟩
-    intro u hu v hv z hz hseg
-    exact ⟨hu, fun i hi => (tight_of_mem_openSegment hu hv hseg (hz.2 i hi)).1⟩
+    rw [segment_eq_of_one_choice hε₀ hε hk hsame, feasibleSet_eq_polyhedron]
+    let s : Set (Fin n × Bool) := {j | j.1 ≠ k ∧ j.2 = a j.1}
+    convert TauCeti.isExtreme_polyhedron_inter_setOf_subset_activeSet
+      (f := constraintNormal ε) (c := constraintThreshold) s using 2
+    ext z
+    constructor
+    · rintro ⟨hz, h⟩
+      refine ⟨hz, ?_⟩
+      rintro ⟨i, c⟩ ⟨hi, hc⟩
+      change c = a i at hc
+      exact hc.symm ▸ h i hi
+    · rintro ⟨hz, h⟩
+      exact ⟨hz, fun i hi => h (show (i, a i) ∈ s from ⟨hi, rfl⟩)⟩
 
 end UWCommons.KleeMinty.DeformedCube

@@ -1,7 +1,6 @@
 module
 
 public import UWCommons.KleeMinty.Coordinates
-public import UWCommons.KleeMinty.Vertices
 
 /-!
 # Dictionary solutions in normalized coordinates
