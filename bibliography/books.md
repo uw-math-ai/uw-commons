@@ -424,7 +424,10 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - George F. Carrier, Max Krook, Carl E. Pearson (2005). [Functions of a Complex Variable: Theory and Technique](<https://doi.org/10.1137/1.9780898719116>). Society for Industrial and Applied Mathematics eBooks.
 - John B. Garnett, Donald E. Marshall (2005). [Harmonic Measure](<https://doi.org/10.1017/cbo9780511546617>). Cambridge University Press eBooks.
 - Bernd Scherer, R. Douglas Martin (2005). [Introduction to Modern Portfolio Optimization with NUOPT and S-PLUS](<https://link.springer.com/book/10.1007/978-0-387-27586-4>). Springer eBooks.
+- Guillaume Bal (2005). [Inverse Transport Problems and Applications](<https://www.stat.uchicago.edu/~guillaumebal/TALKS/UW-Talk-1.pdf>). PIMS-MITACS-VIGRE Summer Graduate School on Inverse Problems, University of Washington.
+- William W. Symes (2005). [Mathematics of Seismic Imaging](<https://media.pims.math.ca/pdf/publications/distchair/symes1.pdf>). PIMS-MITACS-VIGRE Summer Graduate School on Inverse Problems, University of Washington.
 - P. Alart, O. Maisonneuve, R. T. Rockafellar, editor (2005). [Nonsmooth Mechanics and Analysis: Theoretical and Numerical Advances](<https://doi.org/10.1007/0-387-29195-4>). Springer.
+- Gary F. Margrave (2005). [Phase Space Methods in Exploration Seismology](<https://web.archive.org/web/20060210211257id_/http://crewes.org:80/SupportMaterials/Phase_Space_Methods_in_Exploration_Seismology.pdf>). PIMS-MITACS-VIGRE Summer Graduate School on Inverse Problems, University of Washington.
 - David H. Collingwood, K. David Prince (2005). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2005-6.pdf>). University of Washington.
 - Werner Krabs (2005). [Spieltheorie](<https://doi.org/10.1007/978-3-322-80087-9>). Vieweg+Teubner eBooks.
 - Thomas Lumley (2005). [Survey Examples from UCLA ATS](<https://faculty.washington.edu/tlumley/old-survey/ucla-examples.pdf>). University of Washington.
