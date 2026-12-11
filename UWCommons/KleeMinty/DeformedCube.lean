@@ -71,81 +71,79 @@ theorem feasible_succ_iff (ε : ℚ) {n : ℕ} {x : Fin (n + 1) → ℚ} :
       else lowerEndpoint ε (endpointPoint ε choices i.castSucc) :=
   rfl
 
-private theorem endpoint_bounds {x : ℚ} (hx : x ∈ Set.Icc 0 1) :
-    0 ≤ lowerEndpoint (1 / 4) x ∧ lowerEndpoint (1 / 4) x < upperEndpoint (1 / 4) x ∧
-      upperEndpoint (1 / 4) x ≤ 1 := by
-  have hquarter : (0 : ℚ) ≤ 1 / 4 := by decide +kernel
-  have hlower : 0 ≤ lowerEndpoint (1 / 4) x := mul_nonneg hquarter hx.1
-  refine ⟨hlower, ?_, sub_le_self 1 hlower⟩
-  have hle : lowerEndpoint (1 / 4) x ≤ 1 / 4 := by
-    simpa only [lowerEndpoint, mul_one] using
-      mul_le_mul_of_nonneg_left hx.2 hquarter
-  calc
-    lowerEndpoint (1 / 4) x ≤ 1 / 4 := hle
-    _ < 1 - 1 / 4 := by decide +kernel
-    _ ≤ upperEndpoint (1 / 4) x := sub_le_sub_left hle 1
+private theorem endpoint_bounds {ε x : ℚ} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (hx : x ∈ Set.Icc 0 1) :
+    0 ≤ lowerEndpoint ε x ∧ lowerEndpoint ε x < upperEndpoint ε x ∧
+      upperEndpoint ε x ≤ 1 := by
+  have hlower : 0 ≤ lowerEndpoint ε x := mul_nonneg hε₀ hx.1
+  have hle : lowerEndpoint ε x ≤ ε := by
+    simpa only [lowerEndpoint, mul_one] using mul_le_mul_of_nonneg_left hx.2 hε₀
+  have hhalf : ε < 1 - ε := by
+    apply lt_sub_iff_add_lt.mpr
+    simpa only [mul_two] using (lt_div_iff₀ (by decide : (0 : ℚ) < 2)).mp hε
+  exact ⟨hlower, (hle.trans_lt hhalf).trans_le (sub_le_sub_left hle 1), sub_le_self 1 hlower⟩
 
-/-- At `ε = 1 / 4`, the lower endpoint is strictly below the upper endpoint whenever the
-predecessor lies in `[0, 1]`. -/
-theorem lowerEndpoint_lt_upperEndpoint {x : ℚ} (hx : x ∈ Set.Icc 0 1) :
-    lowerEndpoint (1 / 4) x < upperEndpoint (1 / 4) x :=
-  (endpoint_bounds hx).2.1
+/-- The successive interval has distinct endpoints for a predecessor in the unit interval. -/
+theorem lowerEndpoint_lt_upperEndpoint_of_lt_half {ε x : ℚ} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (hx : x ∈ Set.Icc 0 1) : lowerEndpoint ε x < upperEndpoint ε x :=
+  (endpoint_bounds hε₀ hε hx).2.1
 
-private theorem succ_interval_subset_unitInterval {x : ℚ} (hx : x ∈ Set.Icc 0 1) :
-    Set.Icc (lowerEndpoint (1 / 4) x) (upperEndpoint (1 / 4) x) ⊆ Set.Icc 0 1 := by
-  obtain ⟨hlower, _, hupper⟩ := endpoint_bounds hx
-  intro y hy
-  exact ⟨hlower.trans hy.1, hy.2.trans hupper⟩
-
-private theorem mem_unitInterval_of_succ_bounds {n : ℕ} {x : Fin (n + 1) → ℚ}
-    (hzero : x 0 ∈ Set.Icc 0 1)
+private theorem mem_unitInterval_of_succ_bounds {ε : ℚ} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    {n : ℕ} {x : Fin (n + 1) → ℚ} (hzero : x 0 ∈ Set.Icc 0 1)
     (hsucc : ∀ i : Fin n, x i.castSucc ∈ Set.Icc 0 1 → x i.succ ∈
-      Set.Icc (lowerEndpoint (1 / 4) (x i.castSucc)) (upperEndpoint (1 / 4) (x i.castSucc)))
+      Set.Icc (lowerEndpoint ε (x i.castSucc)) (upperEndpoint ε (x i.castSucc)))
     (i : Fin (n + 1)) : x i ∈ Set.Icc 0 1 := by
   induction i using Fin.induction with
   | zero => exact hzero
-  | succ i ih => exact succ_interval_subset_unitInterval ih (hsucc i ih)
+  | succ i ih =>
+    obtain ⟨hlower, _, hupper⟩ := endpoint_bounds hε₀ hε ih
+    exact ⟨hlower.trans (hsucc i ih).1, (hsucc i ih).2.trans hupper⟩
 
-/-- Every coordinate of a feasible point at `ε = 1 / 4` lies in `[0, 1]`. -/
-theorem Feasible.mem_unitInterval {n : ℕ} {x : Fin n → ℚ} (hx : Feasible (1 / 4) x) (i : Fin n) :
-    x i ∈ Set.Icc 0 1 := by
+/-- For a nonnegative deformation parameter below one half, every feasible coordinate lies in
+the unit interval. -/
+theorem Feasible.mem_unitInterval_of_lt_half {ε : ℚ} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    {n : ℕ} {x : Fin n → ℚ} (hx : Feasible ε x) (i : Fin n) : x i ∈ Set.Icc 0 1 := by
   cases n with
   | zero => exact i.elim0
   | succ n =>
-    obtain ⟨hzero, hsucc⟩ := (feasible_succ_iff (1 / 4)).mp hx
-    exact mem_unitInterval_of_succ_bounds hzero (fun j _ => hsucc j) i
+    obtain ⟨hzero, hsucc⟩ := (feasible_succ_iff ε).mp hx
+    exact mem_unitInterval_of_succ_bounds hε₀ hε hzero (fun j _ => hsucc j) i
 
-private theorem endpointPoint_mem_succ_interval {n : ℕ} (choices : Fin (n + 1) → Bool)
-    (i : Fin n) (h : endpointPoint (1 / 4) choices i.castSucc ∈ Set.Icc 0 1) :
-    endpointPoint (1 / 4) choices i.succ ∈
-      Set.Icc (lowerEndpoint (1 / 4) (endpointPoint (1 / 4) choices i.castSucc))
-        (upperEndpoint (1 / 4) (endpointPoint (1 / 4) choices i.castSucc)) := by
-  have hle := (lowerEndpoint_lt_upperEndpoint h).le
+private theorem endpointPoint_mem_succ_interval {ε : ℚ} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n)
+    (h : endpointPoint ε choices i.castSucc ∈ Set.Icc 0 1) :
+    endpointPoint ε choices i.succ ∈
+      Set.Icc (lowerEndpoint ε (endpointPoint ε choices i.castSucc))
+        (upperEndpoint ε (endpointPoint ε choices i.castSucc)) := by
+  have hle := (lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε h).le
   rw [endpointPoint_succ]
   cases choices i.succ with
   | false => exact ⟨le_rfl, hle⟩
   | true => exact ⟨hle, le_rfl⟩
 
-/-- Every coordinate of an endpoint point at `ε = 1 / 4` lies in the unit interval. -/
-theorem endpointPoint_mem_unitInterval {n : ℕ} (choices : Fin n → Bool) (i : Fin n) :
-    endpointPoint (1 / 4) choices i ∈ Set.Icc 0 1 := by
+/-- Every endpoint coordinate lies in the unit interval for a nonnegative deformation parameter
+below one half. -/
+theorem endpointPoint_mem_unitInterval_of_lt_half {ε : ℚ} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    {n : ℕ} (choices : Fin n → Bool) (i : Fin n) : endpointPoint ε choices i ∈ Set.Icc 0 1 := by
   cases n with
   | zero => exact i.elim0
   | succ n =>
-    refine mem_unitInterval_of_succ_bounds ?_ (endpointPoint_mem_succ_interval choices) i
+    refine mem_unitInterval_of_succ_bounds hε₀ hε ?_
+      (endpointPoint_mem_succ_interval hε₀ hε choices) i
     rw [endpointPoint_zero]
     cases choices 0 <;> simp
 
-/-- Every endpoint-choice sequence gives a feasible point at `ε = 1 / 4`. -/
-theorem endpointPoint_feasible {n : ℕ} (choices : Fin n → Bool) :
-    Feasible (1 / 4) (endpointPoint (1 / 4) choices) := by
+/-- Every endpoint-choice sequence is feasible for a nonnegative deformation parameter below
+one half. -/
+theorem endpointPoint_feasible_of_lt_half {ε : ℚ} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    {n : ℕ} (choices : Fin n → Bool) : Feasible ε (endpointPoint ε choices) := by
   cases n with
-  | zero => exact feasible_zero (1 / 4) _
+  | zero => exact feasible_zero ε _
   | succ n =>
-    exact (feasible_succ_iff (1 / 4)).mpr
-      ⟨endpointPoint_mem_unitInterval choices 0,
-        fun i => endpointPoint_mem_succ_interval choices i
-          (endpointPoint_mem_unitInterval choices i.castSucc)⟩
+    exact (feasible_succ_iff ε).mpr
+      ⟨endpointPoint_mem_unitInterval_of_lt_half hε₀ hε choices 0,
+        fun i => endpointPoint_mem_succ_interval hε₀ hε choices i
+          (endpointPoint_mem_unitInterval_of_lt_half hε₀ hε choices i.castSucc)⟩
 
 private theorem endpoint_choice_injective {lower upper : ℚ} (h : lower < upper) :
     Function.Injective (fun b : Bool => if b then upper else lower) := by
@@ -156,9 +154,10 @@ private theorem endpoint_choice_injective {lower upper : ℚ} (h : lower < upper
   · exact (h.ne' hab).elim
   · rfl
 
-/-- At `ε = 1 / 4`, equal endpoint points determine equal choices, coordinate by coordinate. -/
-theorem endpointPoint_injective (n : ℕ) :
-    Function.Injective (endpointPoint (1 / 4) (n := n)) := by
+/-- Each endpoint point determines its choices when the deformation parameter is nonnegative
+and below one half. -/
+theorem endpointPoint_injective_of_lt_half {ε : ℚ} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
+    Function.Injective (endpointPoint ε (n := n)) := by
   intro a b h
   funext i
   cases n with
@@ -172,8 +171,32 @@ theorem endpointPoint_injective (n : ℕ) :
       have hprev := congrFun h i.castSucc
       have hnext := congrFun h i.succ
       rw [endpointPoint_succ, endpointPoint_succ, ← hprev] at hnext
-      have hlt := lowerEndpoint_lt_upperEndpoint (endpointPoint_mem_unitInterval a i.castSucc)
-      exact endpoint_choice_injective hlt hnext
+      have hx := endpointPoint_mem_unitInterval_of_lt_half hε₀ hε a i.castSucc
+      exact endpoint_choice_injective (lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε hx) hnext
+
+/-- At `ε = 1 / 4`, the successive interval has distinct endpoints. -/
+theorem lowerEndpoint_lt_upperEndpoint {x : ℚ} (hx : x ∈ Set.Icc 0 1) :
+    lowerEndpoint (1 / 4) x < upperEndpoint (1 / 4) x :=
+  lowerEndpoint_lt_upperEndpoint_of_lt_half (by decide +kernel) (by decide +kernel) hx
+
+/-- Every coordinate of a feasible point at `ε = 1 / 4` lies in the unit interval. -/
+theorem Feasible.mem_unitInterval {n : ℕ} {x : Fin n → ℚ} (hx : Feasible (1 / 4) x) (i : Fin n) :
+    x i ∈ Set.Icc 0 1 :=
+  hx.mem_unitInterval_of_lt_half (by decide +kernel) (by decide +kernel) i
+
+/-- Every coordinate of an endpoint point at `ε = 1 / 4` lies in the unit interval. -/
+theorem endpointPoint_mem_unitInterval {n : ℕ} (choices : Fin n → Bool) (i : Fin n) :
+    endpointPoint (1 / 4) choices i ∈ Set.Icc 0 1 :=
+  endpointPoint_mem_unitInterval_of_lt_half (by decide +kernel) (by decide +kernel) choices i
+
+/-- Every endpoint-choice sequence gives a feasible point at `ε = 1 / 4`. -/
+theorem endpointPoint_feasible {n : ℕ} (choices : Fin n → Bool) :
+    Feasible (1 / 4) (endpointPoint (1 / 4) choices) :=
+  endpointPoint_feasible_of_lt_half (by decide +kernel) (by decide +kernel) choices
+
+/-- At `ε = 1 / 4`, equal endpoint points determine equal choices. -/
+theorem endpointPoint_injective (n : ℕ) : Function.Injective (endpointPoint (1 / 4) (n := n)) :=
+  endpointPoint_injective_of_lt_half (by decide +kernel) (by decide +kernel) n
 
 /-- Upper, lower, upper choices in dimension three give `(1, 1/4, 15/16)`. -/
 example :
