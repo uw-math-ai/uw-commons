@@ -13,18 +13,16 @@
     "1990s.jsonl": 4858,
     "2000s.jsonl": 9680,
     "2010s.jsonl": 14578,
-    "2020s.jsonl": 12853,
+    "2020s.jsonl": 12861,
     "undated.jsonl": 236
   },
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1453,
-    "work_url": 48086
+    "work_url": 48094
   },
-  "partial_sources": [
-    "department-biostatistics-after-2020"
-  ],
-  "records": 49551,
+  "partial_sources": [],
+  "records": 49559,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -3197,7 +3195,7 @@
     "printed-leaf-confirms-first-publication-year-edition-and-format-isbns": 1,
     "printed-lecture-title-and-uw-affiliation": 2,
     "printed-masters-thesis-roster-without-title": 1,
-    "printed-math-affiliation": 10418,
+    "printed-math-affiliation": 10426,
     "printed-meeting-list-identifies-title-byline-and-abstract-number": 4,
     "printed-memoir-cover": 1,
     "printed-mentor-roster-identifies-uw-appointment": 2,
@@ -6380,7 +6378,7 @@
     "openalex-author-affiliation-transcription": 1,
     "openalex-author-window": 147,
     "openalex-citeseerx-location": 1,
-    "openalex-math-byline": 10418,
+    "openalex-math-byline": 10426,
     "openproceedings": 1,
     "openreview-paper": 1,
     "operators-and-matrices": 1,
@@ -7787,7 +7785,7 @@
   },
   "records_by_type": {
     "abstract": 1,
-    "article": 25075,
+    "article": 25082,
     "book": 656,
     "book-appendix": 3,
     "book-chapter": 3898,
@@ -7833,7 +7831,7 @@
     "masters-thesis": 1051,
     "mathematical-problem": 21,
     "other": 117,
-    "preprint": 2558,
+    "preprint": 2559,
     "problem-set": 53,
     "problem-solution": 24,
     "proceedings-article": 18,
@@ -8028,13 +8026,16 @@
       "source": "openalex-math-byline"
     },
     "department-biostatistics-after-2020": {
-      "complete": false,
+      "complete": true,
+      "membership_pages": 35,
+      "membership_query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Abiostatistics%2Cpublication_year%3A%3E2020&per_page=200&sort=publication_date%3Aasc&select=id%2Cpublication_date",
       "pages": 35,
       "query": "https://api.openalex.org/works?filter=authorships.institutions.lineage%3AI201448701%2Ctopics.field.id%3A%2126%2Craw_affiliation_strings.search%3Abiostatistics%2Cpublication_year%3A%3E2020&per_page=200&sort=publication_year%3Aasc&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Ctype%2Cprimary_topic%2Ctopics%2Cauthorships%2Cprimary_location%2Cbest_oa_location%2Clocations%2Cbiblio%2Cids%2Cis_authors_truncated",
-      "reported": 6886,
-      "retrieved": 6884,
-      "same_author_uw_math_match": 2108,
-      "source": "openalex-math-byline"
+      "reported": 6905,
+      "retrieved": 6905,
+      "same_author_uw_math_match": 2115,
+      "source": "openalex-math-byline",
+      "supplemental_work_files": 23
     },
     "department-biostatistics-before-2000": {
       "complete": true,
