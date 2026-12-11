@@ -601,6 +601,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - James D. Murray (2013). [生物数学: 第2卷 第3版](<https://megbook.com.tw/mall/detail.jsp?proID=2029643>). 世界图书出版公司.
 - Mark Kot (2014). [A First Course in the Calculus of Variations](<https://amath.washington.edu/research/publications/first-course-calculus-variations>). American Mathematical Society.
 - Stephen A. Mitchell (2014). [An application of Morse theory to group cohomology](<https://sites.math.washington.edu/~mitchell/Morse/rag.pdf>). University of Washington.
+- François Monard (2014). [An excursion through the art, math and applications of origami](<https://people.ucsc.edu/~fmonard/origamiSIMUW.pdf>). Summer Institute in Mathematics at the University of Washington.
 - Krzysztof Burdzy (2014). [Brownian Motion and its Applications to Mathematical Analysis](<https://doi.org/10.1007/978-3-319-04394-4>). Lecture notes in mathematics.
 - Zhen-Qing Chen, Niels Jacob, Masayoshi Takeda, Toshihiro Uemura (2014). [Festschrift Masatoshi Fukushima](<https://doi.org/10.1142/9129>). Interdisciplinary mathematical sciences.
 - Josh Swanson (2014). [Group Cohomology Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Group_Cohomology_UW2014.pdf>). University of Washington.
