@@ -11,19 +11,19 @@
     "1980s.jsonl": 2620,
     "1990s.jsonl": 4558,
     "2000s.jsonl": 8889,
-    "2010s.jsonl": 14200,
+    "2010s.jsonl": 14209,
     "2020s.jsonl": 12659,
     "undated.jsonl": 198
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 989,
-    "work_url": 46000
+    "work_url": 46009
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46997,
+  "records": 47006,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -1211,6 +1211,7 @@
     "noaa-coauthor-bibliography-verifies-the-forecasting-study": 1,
     "noaa-lists-the-draft-under-review": 1,
     "noaa-workshop-record-identifies-uw-appointment-in-model-development": 3,
+    "notes-credit-a-portion-of-the-chapter": 2,
     "nrc-page-verifies-date-byline-and-uw-jisao-affiliations": 1,
     "number-and-issue-month": 1,
     "numbered-abstract-and-original-uw-byline": 1,
@@ -2805,6 +2806,9 @@
     "uw-copy-of-the-proceedings-paper-verifies-the-byline-and-affiliation": 1,
     "uw-corroborates-the-team-and-award": 2,
     "uw-corroborates-the-team-and-outstanding-award": 1,
+    "uw-course-contents-confirms-chapter-location": 9,
+    "uw-course-copy-confirms-course-term-and-title": 1,
+    "uw-course-copy-confirms-title-and-cover-term": 1,
     "uw-course-copy-verifies-mathematical-method-and-uw-byline": 1,
     "uw-course-links-coauthored-notes": 1,
     "uw-course-materials": 4,
@@ -4352,6 +4356,8 @@
     "uw-math-in-motion-writeup": 2,
     "uw-math-newsletter": 3,
     "uw-math-reu": 1,
+    "uw-math381-acknowledgments": 2,
+    "uw-math381-title-contents": 10,
     "uw-mathematics": 22,
     "uw-mathematics-advisor": 1,
     "uw-mathematics-author-manuscript": 1,
@@ -4579,7 +4585,7 @@
     "article": 24934,
     "book": 538,
     "book-appendix": 3,
-    "book-chapter": 3306,
+    "book-chapter": 3315,
     "book-review": 216,
     "bulletin-article": 12,
     "commentary": 3,

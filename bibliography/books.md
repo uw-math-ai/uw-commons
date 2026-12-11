@@ -385,7 +385,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Warner, Garth (2010). [C*-Algebras](<https://hdl.handle.net/1773/16302>).
 - Christopher D. Hacon, Sándor J. Kovács (2010). [Classification of Higher Dimensional Algebraic Varieties](<https://doi.org/10.1007/978-3-0346-0290-7>). Birkhäuser Basel eBooks.
 - Thomas Lumley (2010). [Complex Surveys: A Guide to Analysis Using R](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470580066>). John Wiley & Sons.
-- Sara Billey, James Burke, Tim Chartier, Anne Greenbaum, Randy LeVeque (2010). [Discrete Mathematical Modeling: Math 381 Course Notes](<https://sites.math.washington.edu/~conroy/m381-general/pdfResources/381notes_new.pdf>). University of Washington.
+- Sara Billey, James Burke, Tim Chartier, Anne Greenbaum, Randy LeVeque (2010). [Discrete Mathematical Modeling: Math 381 Course Notes](<https://sites.math.washington.edu/~billey/classes/math.381.spring.2022/course.notes/381notes.pdf>). University of Washington.
 - Alan E. Gelfand, Peter John Diggle, Peter M. Guttorp, Montserrat Fuentes (2010). [Handbook of Spatial Statistics](<https://doi.org/10.1201/9781420072884>). CRC Press eBooks.
 - Grünbaum, Branko (2010). [Lectures on Lost Mathematics](<https://hdl.handle.net/1773/15700>).
 - Julia Pevtsova (2010). [Lectures on π-points and Applications to Cohomology and Representation Theory](<https://sites.math.washington.edu/~julia/Lectures_UGA/UGA_Spring2010_Lec1.pdf>). University of Georgia VIGRE Summer School on Homological Methods in Representation Theory.
