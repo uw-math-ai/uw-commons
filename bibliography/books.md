@@ -499,6 +499,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince (2006). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2006-7.pdf>). University of Washington.
 - Ricardo A. Maronna, R. Douglas Martin, Víctor J. Yohai (2006). [Robust Statistics: Theory and Methods](<https://doi.org/10.1002/0470010940>). John Wiley & Sons.
 - Nhu D. Le, James V. Zidek (2006). [Statistical Analysis of Environmental Space-Time Processes](<https://doi.org/10.1007/0-387-35429-8>). Springer.
+- Mark H. Hansen, Jianhua Z. Huang, Charles Kooperberg, Charles J. Stone, Young K. Truong (2006). [Statistical Modeling with Spline Functions: Methodology and Theory](<https://research.fredhutch.org/kooperberg/en/publications.html#splines>). Author-hosted draft monograph, Fred Hutch Cancer Center.
 - William A. Stein (2006). [The Congruent Number Problem: A Thousand Year Old Unsolved Problem](<https://wstein.org/simuw06/notes/notes.pdf>). Summer Institute for Mathematics at the University of Washington.
 - Ralph Greenberg (2006). [Topics in Iwasawa Theory](<https://sites.math.washington.edu/~greenber/iwasawabook1.pdf>). University of Washington.
 - Author unrecorded (2006). [Why Are They Called Elliptic Curves?](<https://wstein.org/simuw06/handouts/why_elliptic/index.html>). Summer Institute for Mathematics at the University of Washington.
