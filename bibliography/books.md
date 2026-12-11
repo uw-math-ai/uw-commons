@@ -161,6 +161,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John D. Kalbfleisch, Ross L. Prentice (1980). [The Statistical Analysis of Failure Time Data](<https://archive.org/details/statisticalanaly0000unse_o1e6>). Wiley.
 - Elizabeth Thompson, Christopher Cannings (1981). [Genealogical Genetic Structure](<https://www.cambridge.org/us/universitypress/subjects/mathematics/mathematical-biology/genealogical-genetic-structure?format=PB&isbn=9780521283632>).
 - J. Kevorkian, Julian D. Cole (1981). [Perturbation Methods in Applied Mathematics](<https://doi.org/10.1007/978-1-4757-4213-8>). Applied mathematical sciences.
+- Norman J. McCormick (1981). [Reliability and Risk Analysis: Methods and Nuclear Power Applications](<https://library.kaist.ac.kr/search/ctlgSearch/posesn/view.do?bibctrlno=24943&ty=B>). Academic Press.
 - Sibe Mardešić, Jack Segal (1981). [Shape Theory and Geometric Topology](<https://doi.org/10.1007/bfb0089702>). Lecture notes in mathematics.
 - H. S. M. Coxeter, Chandler Davis, Branko Grünbaum, F. A. Sherk (1981). [The Geometric Vein](<https://doi.org/10.1007/978-1-4612-5648-9>). Springer eBooks.
 - M. Scott Osborne, Garth Warner (1981). [The Theory of Eisenstein Systems](<https://lccn.loc.gov/81010804>). Academic Press.
@@ -555,6 +556,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
 - Dan Suciu, Dan Olteanu, Christopher Ré, Christoph Koch (2011). [Probabilistic Databases](<https://doi.org/10.2200/s00362ed1v01y201105dtm016>). Morgan & Claypool Publishers.
 - Warner, Garth (2011). [Reconstruction Theory](<https://hdl.handle.net/1773/16351>).
+- John C. Lee, Norman J. McCormick (2011). [Risk and Safety Analysis of Nuclear Systems](<https://doi.org/10.1002/9781118043462>). John Wiley & Sons.
 - François Monard (2011). [RTG IPDE Summer School 2011](<https://people.ucsc.edu/~fmonard/UWSummer2011/NotesRayTransforms.pdf>). University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Stephen A. Mitchell (2011). [Some background material](<https://sites.math.washington.edu/~mitchell/Quillen/outline.pdf>). University of Washington.
 - Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2011). [Statistical Methods in Diagnostic Medicine](<https://doi.org/10.1002/9780470906514>). Wiley series in probability and statistics.
