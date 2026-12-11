@@ -122,6 +122,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Rainwater (1970). **A characterization of certain dual unit balls**. Rainwater Seminar Notes, University of Washington.
 - Maynard G. Arsove, Guy Johnson Jr. (1970). [A conformal mapping technique for infinitely connected regions](<https://doi.org/10.1090/memo/0091>). Memoirs of the American Mathematical Society.
 - Edwin Hewitt, Kenneth A. Ross (1970). [Abstract Harmonic Analysis. Volume II](<https://doi.org/10.1007/978-3-662-26755-4>). Springer.
+- Johannes Ipsen, Polly Feigl (1970). [Bancroft’s Introduction to Biostatistics](<https://www.loc.gov/item/74106338/>). Harper & Row.
 - R. Tyrrell Rockafellar (1970). [Convex Analysis](<https://press.princeton.edu/books/paperback/9780691015866/convex-analysis>). Princeton University Press.
 - Carl B. Allendoerfer, Cletus O. Oakley (1970). [Fundamentos de matemáticas universitarias](<https://pmb.unjbg.edu.pe/opac_css/index.php?lvl=notice_display&id=33865>). McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1970). [Fundamentos de álgebra](<https://www.iberlibro.com/FUNDAMENTOS-ALGEBRA-Carl-Allendoerfer-Cletus-Oakley/30192027258/bd>). Ediciones del Castillo.
@@ -208,6 +209,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jürgen Franke, Wolfgang Härdle, Douglas Martin, editors (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
 - Richard Startz (1984). [Study Guide to Accompany Dornbusch and Fischer: Macro-economics](<https://ci.nii.ac.jp/ncid/BA3652519X>). McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1985). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
+- Susan G. Hilsenbeck, Gwen S. Glaefke, Polly Feigl, Warren W. Lane, Helen Golenzer, Carl Ames, Craig Dickson (1985). [Quality Control for Cancer Registries](<https://seer.cancer.gov/archive/manuals/historic/quality_control.pdf>). Statistical Analysis and Quality Control Center, Fred Hutchinson Cancer Research Center.
 - Reese Martin, Francis E. Greulich, David Baumgartner, Donald P. Hanley (1985). **Timber Harvesting Alternatives**. Washington State University Cooperative Extension.
 - Joseph P. Romano, Andrew F. Siegel (1986). [Counterexamples in Probability and Statistics](<https://katalog.bibliothek.kit.edu/bib/6351>). Wadsworth & Brooks/Cole Advanced Books & Software.
 - Galen R. Shorack, Jon A. Wellner (1986). [Empirical Processes with Applications to Statistics](<https://lccn.loc.gov/85012428>). John Wiley & Sons.
