@@ -10,8 +10,8 @@
     "1960s.jsonl": 1347,
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
-    "1990s.jsonl": 4849,
-    "2000s.jsonl": 9668,
+    "1990s.jsonl": 4858,
+    "2000s.jsonl": 9670,
     "2010s.jsonl": 14578,
     "2020s.jsonl": 12853,
     "undated.jsonl": 236
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1453,
-    "work_url": 48065
+    "work_url": 48076
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49530,
+  "records": 49541,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2916,6 +2916,7 @@
     "paper-identifies-uw-visiting-professorship-from-april-to-august-1970": 1,
     "paper-matches-stated-collaboration-and-verifies-uw-coauthor": 1,
     "paperback-holding-and-original-cloth-series": 1,
+    "parallel-csde-number-for-the-same-january-2000-manuscript": 1,
     "parallel-organizer-listing-confirms-full-title-byline-date-and-room": 1,
     "parallel-program-listing": 1,
     "parallel-publisher-deposit-has-the-same-byline-title-pages-and-receipt-date": 1,
@@ -4200,6 +4201,7 @@
     "publisher-verifies-full-title-byline-issue-date-and-pagination": 1,
     "publisher-verifies-issue-author-order-and-page-span": 1,
     "publisher-verifies-journal-authors-and-guttorp-dual-uw-affiliation": 1,
+    "publisher-verifies-journal-byline-and-stovels-uw-affiliation": 1,
     "publisher-verifies-journal-byline-uw-affiliation-and-page-range": 1,
     "publisher-verifies-journal-citation-and-use-of-the-chemical-reactor-design-tool": 1,
     "publisher-verifies-journal-publication-of-the-previously-numbered-2004-uw-study": 1,
@@ -5088,7 +5090,7 @@
     "work-citation-and-page-range": 1,
     "work-level-journal-record-identifies-the-discussion-paper": 3,
     "working-group-organizer-lists-research-and-the-uw-coauthored-reports": 8,
-    "working-paper-byline-and-contemporaneous-uw-affiliation": 14,
+    "working-paper-byline-and-contemporaneous-uw-affiliation": 24,
     "working-paper-gives-the-full-author-names": 1,
     "workshop-abstract-documents-the-earlier-report-on-the-same-finite-complexes": 1,
     "workshop-announces-the-same-author-under-the-series-register-title": 1,
@@ -6704,6 +6706,7 @@
     "russian-university-library": 2,
     "ruzzo-uw-publications": 3,
     "ryan-card-uw-cv": 4,
+    "sage-original-article": 1,
     "sampson-author-bibliography": 1,
     "sampson-curriculum-vitae": 2,
     "sampson-uw-cv": 1,
@@ -7265,7 +7268,7 @@
     "uw-course-title-page": 3,
     "uw-csde-1993-1996-report": 11,
     "uw-csde-author-title-page": 1,
-    "uw-csde-original-working-paper": 17,
+    "uw-csde-original-working-paper": 27,
     "uw-csde-seminar-abstract": 1,
     "uw-csde-working-paper-cover": 2,
     "uw-cse-technical-report-register": 2,
@@ -7808,7 +7811,7 @@
     "erratum": 191,
     "essay": 1,
     "expository-note": 64,
-    "journal-article": 1146,
+    "journal-article": 1147,
     "journal-commentary": 8,
     "journal-correction": 3,
     "journal-discussion": 1,
@@ -7846,7 +7849,7 @@
     "technical-report": 48,
     "thesis": 3,
     "undergraduate-thesis": 23,
-    "working-paper": 47
+    "working-paper": 57
   },
   "snapshot_date": "2026-12-11",
   "sources": {
