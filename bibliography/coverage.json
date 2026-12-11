@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
     "1990s.jsonl": 4858,
-    "2000s.jsonl": 9670,
+    "2000s.jsonl": 9676,
     "2010s.jsonl": 14578,
     "2020s.jsonl": 12853,
     "undated.jsonl": 236
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1453,
-    "work_url": 48076
+    "work_url": 48082
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49541,
+  "records": 49547,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -606,6 +606,7 @@
     "authors-bibliography-identifies-title-date-and-citation-as-personal-notes": 1,
     "authors-book-page-links-the-errata": 1,
     "authors-cite-an-april-1995-population-association-of-america-paper": 1,
+    "authors-cite-an-april-1998-population-association-of-america-paper": 1,
     "authors-cite-earlier-uw-affiliated-denver-presentation": 1,
     "authors-cite-ghoshs-uw-doctoral-dissertation": 1,
     "authors-cite-related-journal-manuscript-under-preparation": 1,
@@ -4196,6 +4197,7 @@
     "publisher-verifies-chapter-byline-pages-print-and-online-dates": 1,
     "publisher-verifies-chapter-pages-and-uw-affiliation": 1,
     "publisher-verifies-coauthors-year-and-pagination": 1,
+    "publisher-verifies-date-pages-and-uw-affiliation": 1,
     "publisher-verifies-ebook-isbn": 1,
     "publisher-verifies-edition-affiliation-mathematical-scope-and-chapter-contents": 27,
     "publisher-verifies-full-title-byline-issue-date-and-pagination": 1,
@@ -5090,7 +5092,7 @@
     "work-citation-and-page-range": 1,
     "work-level-journal-record-identifies-the-discussion-paper": 3,
     "working-group-organizer-lists-research-and-the-uw-coauthored-reports": 8,
-    "working-paper-byline-and-contemporaneous-uw-affiliation": 24,
+    "working-paper-byline-and-contemporaneous-uw-affiliation": 29,
     "working-paper-gives-the-full-author-names": 1,
     "workshop-abstract-documents-the-earlier-report-on-the-same-finite-complexes": 1,
     "workshop-announces-the-same-author-under-the-series-register-title": 1,
@@ -5823,7 +5825,7 @@
     "greenberg-research-page": 11,
     "grunbaum-bibliography": 200,
     "gupta-tutorial-bibliography": 1,
-    "guttmacher-original-article": 1,
+    "guttmacher-original-article": 2,
     "guttorp-author-talks": 1,
     "guttorp-curriculum-vitae": 2,
     "guttorp-cv": 7,
@@ -7268,7 +7270,7 @@
     "uw-course-title-page": 3,
     "uw-csde-1993-1996-report": 11,
     "uw-csde-author-title-page": 1,
-    "uw-csde-original-working-paper": 27,
+    "uw-csde-original-working-paper": 32,
     "uw-csde-seminar-abstract": 1,
     "uw-csde-working-paper-cover": 2,
     "uw-cse-technical-report-register": 2,
@@ -7731,6 +7733,7 @@
     "wiley-modeling-and-simulation-chapter": 1,
     "wiley-modeling-and-simulation-last-page": 1,
     "wiley-online-books": 1,
+    "wiley-original-article": 1,
     "wiley-original-title-page": 1,
     "wiley-print-preface": 1,
     "wiley-proceedings": 1,
@@ -7811,7 +7814,7 @@
     "erratum": 191,
     "essay": 1,
     "expository-note": 64,
-    "journal-article": 1147,
+    "journal-article": 1148,
     "journal-commentary": 8,
     "journal-correction": 3,
     "journal-discussion": 1,
@@ -7849,7 +7852,7 @@
     "technical-report": 48,
     "thesis": 3,
     "undergraduate-thesis": 23,
-    "working-paper": 57
+    "working-paper": 62
   },
   "snapshot_date": "2026-12-11",
   "sources": {
