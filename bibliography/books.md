@@ -161,6 +161,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John D. Kalbfleisch, Ross L. Prentice (1980). [The Statistical Analysis of Failure Time Data](<https://archive.org/details/statisticalanaly0000unse_o1e6>). Wiley.
 - Elizabeth Thompson, Christopher Cannings (1981). [Genealogical Genetic Structure](<https://www.cambridge.org/us/universitypress/subjects/mathematics/mathematical-biology/genealogical-genetic-structure?format=PB&isbn=9780521283632>).
 - J. Kevorkian, Julian D. Cole (1981). [Perturbation Methods in Applied Mathematics](<https://doi.org/10.1007/978-1-4757-4213-8>). Applied mathematical sciences.
+- Norman J. McCormick (1981). [Reliability and Risk Analysis: Methods and Nuclear Power Applications](<https://library.kaist.ac.kr/search/ctlgSearch/posesn/view.do?bibctrlno=24943&ty=B>). Academic Press.
 - Sibe Mardešić, Jack Segal (1981). [Shape Theory and Geometric Topology](<https://doi.org/10.1007/bfb0089702>). Lecture notes in mathematics.
 - H. S. M. Coxeter, Chandler Davis, Branko Grünbaum, F. A. Sherk (1981). [The Geometric Vein](<https://doi.org/10.1007/978-1-4612-5648-9>). Springer eBooks.
 - M. Scott Osborne, Garth Warner (1981). [The Theory of Eisenstein Systems](<https://lccn.loc.gov/81010804>). Academic Press.
@@ -259,6 +260,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Simon A. Levin, editor (1994). [Frontiers in Mathematical Biology](<https://doi.org/10.1007/978-3-642-50124-1>). Springer-Verlag Berlin Heidelberg.
 - Andrew F. Siegel (1994). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA24985691>). Irwin.
 - Richard Startz (1994). [Study Guide to Accompany Dornbusch and Fischer Macroeconomics](<https://books.google.com/books/about/Study_Guide_to_Accompany_Dornbusch_and_F.html?id=WmJaAAAAYAAJ>). McGraw-Hill.
+- Eric Todd Quinto, Margaret Cheney, Peter Kuchment (1994). [Tomography, Impedance Imaging, and Integral Geometry](<https://ci.nii.ac.jp/ncid/BA23634669>). American Mathematical Society.
 - Mark S. Handcock, Samprit Chatterjee, Jeffrey S. Simonoff (1995). [A Casebook for a First Course in Statistics and Data Analysis](<https://pages.stern.nyu.edu/~jsimonof/Casebook/Welcome.html>).
 - Gerald B. Folland (1995). [A Course in Abstract Harmonic Analysis](<https://www.finna.fi/Record/oy.997906793906252?lng=en-gb>). CRC Press.
 - Douglas Lind, Brian Marcus (1995). [An Introduction to Symbolic Dynamics and Coding](<https://doi.org/10.1017/cbo9780511626302>). Cambridge University Press.
@@ -271,8 +273,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://faculty.washington.edu/guttorp/mod.html>). Chapman & Hall.
 - John Mordechai Gottman, editor (1995). [The Analysis of Change](<https://doi.org/10.4324/9780203763391>). Lawrence Erlbaum Associates.
 - Neal Koblitz, editor (1996). [Advances in Cryptology – CRYPTO ’96](<https://doi.org/10.1007/3-540-68697-5>). Springer.
+- Yuriko Y. Renardy, Adrian V. Coward, Demetrios T. Papageorgiou, Shu-Ming Sun (1996). [Advances in Multi-Fluid Flows](<https://www.loc.gov/item/96069427/>). Society for Industrial and Applied Mathematics.
 - Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
+- David Bao, Shiing-Shen Chern, Zhongmin Shen (1996). [Finsler Geometry](<https://doi.org/10.1090/conm/196>). American Mathematical Society.
+- Donald G. Saari, Zhihong Xia (1996). [Hamiltonian Dynamics and Celestial Mechanics](<https://doi.org/10.1090/conm/198>). American Mathematical Society.
 - Peter Guttorp (1996). [Lecture Notes Summaries for Spring 1996](<https://sites.stat.washington.edu/peter/581/notes3.html>). University of Washington.
+- Loyce M. Adams, John Lawrence Nazareth (1996). [Linear and Nonlinear Conjugate Gradient-Related Methods](<https://ci.nii.ac.jp/ncid/BA29081336>). Society for Industrial and Applied Mathematics.
+- Joseph E. Bonin, James G. Oxley, Brigitte Servatius (1996). [Matroid Theory](<https://doi.org/10.1090/conm/197>). American Mathematical Society.
 - J. Kevorkian, Julian D. Cole (1996). [Multiple Scale and Singular Perturbation Methods](<https://doi.org/10.1007/978-1-4612-3968-0>). Applied mathematical sciences.
 - Andrew F. Siegel, Charles J. Morgan (1996). [Statistics and Data Analysis: An Introduction](<https://ci.nii.ac.jp/ncid/BA27357243>). Wiley.
 - Christopher V. Jones (1996). [Visualization and Optimization](<https://doi.org/10.1007/978-1-4615-4121-9>). Operations research, computer science. Interface series.
@@ -312,6 +319,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (1999). [Linear Algebra: Modules for Interactive Learning Using Maple](<https://openlibrary.org/books/OL10168665M>). Addison-Wesley.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (1999). [Macroeconomia](<https://biblioteca.ipsantarem.pt/Opac/Pages/Search/Results.aspx?Database=105200_GLOBAL&SearchText=AUT%3D%22St.+Aubyn%2C+Maria+de+F%C3%A1tima%22>). McGraw-Hill.
 - Theodor S. Jacobsen (1999). [Planetary Systems from the Ancient Greeks to Kepler](<https://uwapress.uw.edu/book/9780295978215/planetary-systems-from-the-ancient-greeks-to-kepler/>). University of Washington Press.
+- Vladimir A. Sharafutdinov (1999). [Ray Transform on Riemannian Manifolds](<https://web.archive.org/web/20060904232605id_/http://www.ima.umn.edu:80/talks/workshops/7-16-27.2001/sharafutdinov/Ray_transform.pdf>). University of Washington, Seattle.
+- Vladimir A. Sharafutdinov (1999). [Ray Transform on Riemannian Manifolds](<https://old.math.nsc.ru/~sharafutdinov/files/Lectures.pdf>). University of Oulu.
 - Gerald B. Folland (1999). [Real Analysis: Modern Techniques and Their Applications, Second Edition](<https://www.wiley.com/en-us/shop/general-introductory-mathematics/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166>). John Wiley & Sons.
 - Mark S. Handcock, Martina Morris (1999). [Relative Distribution Methods in the Social Sciences](<https://link.springer.com/book/10.1007/b97852>). Springer-Verlag, New York.
 - Paul G. Goerss, John F. Jardine (1999). [Simplicial Homotopy Theory](<https://doi.org/10.1007/978-3-0348-8707-6>). Birkhäuser Basel eBooks.
@@ -347,6 +356,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince (2001). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2001.pdf>). University of Washington.
 - Jack Macki, editor (2001). [Proceedings of the Fifth Annual PIMS Industrial Problem Solving Workshop](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/ipsw5.pdf>). Pacific Institute for the Mathematical Sciences.
 - Chris Bose, editor (2001). [Proceedings of the Fourth PIMS Graduate Industrial Math Modelling Camp](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/gimmc4.pdf>). Pacific Institute for the Mathematical Sciences.
+- Anatole Katok, Rafael de la Llave, Yakov Pesin, Howard Weiss (2001). [Smooth Ergodic Theory and Its Applications](<https://doi.org/10.1090/pspum/069>). American Mathematical Society.
 - Adrian E Raftery, Martin A. Tanner, Martin T. Wells (2001). [Statistics in the 21st Century](<https://www.routledge.com/Statistics-in-the-21st-Century/Raftery-Tanner-Wells/p/book/9781584882725>).
 - Kar-yiu Wong (2001). **Tamkang Chair Lectures**. Tamkang University.
 - Stephen J. Turnovsky, Santanu Chatterjee, Michael Hendrickson (2001). [Workbook for Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262700818/workbook-for-methods-of-macroeconomic-dynamics/>). The MIT Press.
@@ -424,7 +434,10 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - George F. Carrier, Max Krook, Carl E. Pearson (2005). [Functions of a Complex Variable: Theory and Technique](<https://doi.org/10.1137/1.9780898719116>). Society for Industrial and Applied Mathematics eBooks.
 - John B. Garnett, Donald E. Marshall (2005). [Harmonic Measure](<https://doi.org/10.1017/cbo9780511546617>). Cambridge University Press eBooks.
 - Bernd Scherer, R. Douglas Martin (2005). [Introduction to Modern Portfolio Optimization with NUOPT and S-PLUS](<https://link.springer.com/book/10.1007/978-0-387-27586-4>). Springer eBooks.
+- Guillaume Bal (2005). [Inverse Transport Problems and Applications](<https://www.stat.uchicago.edu/~guillaumebal/TALKS/UW-Talk-1.pdf>). PIMS-MITACS-VIGRE Summer Graduate School on Inverse Problems, University of Washington.
+- William W. Symes (2005). [Mathematics of Seismic Imaging](<https://media.pims.math.ca/pdf/publications/distchair/symes1.pdf>). PIMS-MITACS-VIGRE Summer Graduate School on Inverse Problems, University of Washington.
 - P. Alart, O. Maisonneuve, R. T. Rockafellar, editor (2005). [Nonsmooth Mechanics and Analysis: Theoretical and Numerical Advances](<https://doi.org/10.1007/0-387-29195-4>). Springer.
+- Gary F. Margrave (2005). [Phase Space Methods in Exploration Seismology](<https://web.archive.org/web/20060210211257id_/http://crewes.org:80/SupportMaterials/Phase_Space_Methods_in_Exploration_Seismology.pdf>). PIMS-MITACS-VIGRE Summer Graduate School on Inverse Problems, University of Washington.
 - David H. Collingwood, K. David Prince (2005). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2005-6.pdf>). University of Washington.
 - Werner Krabs (2005). [Spieltheorie](<https://doi.org/10.1007/978-3-322-80087-9>). Vieweg+Teubner eBooks.
 - Thomas Lumley (2005). [Survey Examples from UCLA ATS](<https://faculty.washington.edu/tlumley/old-survey/ucla-examples.pdf>). University of Washington.
@@ -436,6 +449,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Venkatesan Guruswami (2006). [Algorithmic Results in List Decoding](<https://doi.org/10.1561/9781601980052>). now publishers, Inc. eBooks.
 - G. Lumer (2006). [Algèbres de fonctions et espaces de Hardy. Édition électronique](<https://doi.org/10.1007/BFb0096045>). Springer Berlin Heidelberg.
 - James R. Morrow, K. Kodaira (2006). [Complex Manifolds](<https://doi.org/10.1090/chel/355>). American Mathematical Society eBooks.
+- John M. Lee (2006). [Fredholm operators and Einstein metrics on conformally compact manifolds](<https://doi.org/10.1090/memo/0864>). Memoirs of the American Mathematical Society.
 - Author unrecorded (2006). [Geometric Proof of Associativity](<https://wstein.org/simuw06/handouts/geomgroup/index.html>). Summer Institute for Mathematics at the University of Washington.
 - Theo S. Eicher, Cecilia García-Peñalosa (2006). [Institutions, Development, and Economic Growth](<https://doi.org/10.7551/mitpress/3811.001.0001>). The MIT Press.
 - Bruce A. Finlayson (2006). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/0471776688>). Wiley eBooks.
@@ -529,15 +543,19 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Alan E. Gelfand, Peter John Diggle, Peter M. Guttorp, Montserrat Fuentes (2010). [Handbook of Spatial Statistics](<https://doi.org/10.1201/9781420072884>). CRC Press eBooks.
 - Grünbaum, Branko (2010). [Lectures on Lost Mathematics](<https://hdl.handle.net/1773/15700>).
 - Julia Pevtsova (2010). [Lectures on π-points and Applications to Cohomology and Representation Theory](<https://sites.math.washington.edu/~julia/Lectures_UGA/UGA_Spring2010_Lec1.pdf>). University of Georgia VIGRE Summer School on Homological Methods in Representation Theory.
+- Mark Hubenthal (2010). [Matlab Exercises: IP Summer School at UW](<https://www.scribd.com/document/47582066/matlabtutorial>). University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - David H. Collingwood, K. David Prince (2010). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2010-11.pdf>). University of Washington.
 - Thomas Lumley (2010). [R and the Survey Package: Day 1, Analysis and Programming in R](<https://faculty.washington.edu/tlumley/old-survey/R-wss.pdf>). Washington Statistical Society.
+- Peter Kuchment, Gunther Uhlmann (2010). **The Radon and X-Ray Transforms**. University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Thomas Lumley (2010). [The Survey Package in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss-2010.pdf>). Washington Statistical Society.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part I](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-1.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part II](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-2.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part III](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-3.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
+- Randall J. LeVeque, Donna A. Calhoun (2011). [Finite Volume Methods and the Clawpack Software](<https://faculty.washington.edu/rjl/ipde/notes/index.html>). University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Randall J. LeVeque (2011). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/uwamath583s11/sphinx/notes/html/index.html>). University of Washington.
 - John M. Lee (2011). [Introduction to Topological Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-7940-7>). Springer.
 - Ralph Greenberg (2011). [Iwasawa Theory, projective modules, and modular representations](<https://doi.org/10.1090/s0065-9266-2010-00608-2>). Memoirs of the American Mathematical Society.
+- Guillaume Bal (2011). **Lecture notes on generalized X-ray transforms**. University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Bakhadyr Khoussainov, Nodira Khoussainova (2011). [Lectures on Discrete Mathematics for Computer Science](<https://doi.org/10.1142/8084>). Algebra and discrete mathematics.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2011). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BB04396152>). McGraw-Hill/Irwin.
 - Stephen A. Mitchell (2011). [Notes on principal bundles and classifying spaces](<https://sites.math.washington.edu/~mitchell/Notes/prin.pdf>). University of Washington.
@@ -545,10 +563,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
 - Dan Suciu, Dan Olteanu, Christopher Ré, Christoph Koch (2011). [Probabilistic Databases](<https://doi.org/10.2200/s00362ed1v01y201105dtm016>). Morgan & Claypool Publishers.
 - Warner, Garth (2011). [Reconstruction Theory](<https://hdl.handle.net/1773/16351>).
+- John C. Lee, Norman J. McCormick (2011). [Risk and Safety Analysis of Nuclear Systems](<https://doi.org/10.1002/9781118043462>). John Wiley & Sons.
+- François Monard (2011). [RTG IPDE Summer School 2011](<https://people.ucsc.edu/~fmonard/UWSummer2011/NotesRayTransforms.pdf>). University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Stephen A. Mitchell (2011). [Some background material](<https://sites.math.washington.edu/~mitchell/Quillen/outline.pdf>). University of Washington.
 - Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2011). [Statistical Methods in Diagnostic Medicine](<https://doi.org/10.1002/9780470906514>). Wiley series in probability and statistics.
 - Sigal Gottlieb, David Ketcheson, Chi-Wang Shu (2011). [Strong Stability Preserving Runge-Kutta and Multistep Time Discretizations](<https://lccn.loc.gov/2010048026>). World Scientific.
 - Charles Fefferman, C. Robin Graham (2011). [The Ambient Metric](<https://doi.org/10.23943/princeton/9780691153131.001.0001>). Princeton University Press.
+- Stephen McDowall (2011). [The X-Ray and Attenuated X-Ray Transforms](<https://people.ucsc.edu/~fmonard/UWSummer2011/X-Ray3.pdf>). University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Guillaume Bal, David V. Finch, Peter Kuchment, John C. Schotland, Plamen D. Stefanov, Gunther Uhlmann, editors (2011). [Tomography and Inverse Transport Theory](<https://doi.org/10.1090/conm/559>). American Mathematical Society.
 - James D. Murray (2011). [Математическая биология. Том II. Пространственные модели и их приложения в биомедицине](<https://urss.ru/cgi-bin/db.pl?blang=ru&id=123802&lang=Ru&page=Book>). НИЦ «Регулярная и хаотическая динамика» / Институт компьютерных исследований.
 - William Stein (2012). [Algebraic Number Theory, a Computational Approach](<https://wstein.org/books/ant/ant.pdf>). William Stein, author-hosted textbook.
@@ -592,6 +613,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John M. Lee (2013). [Introduction to Smooth Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-9982-5>). Springer.
 - M. Scott Osborne (2013). [Locally Convex Spaces](<https://doi.org/10.1007/978-3-319-02045-7>). Graduate texts in mathematics.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2013). [Macroeconomia](<https://loja.grupoa.com.br/macroeconomia-p990555>). AMGH.
+- Hart Smith (2013). [Math 526 Spring 2013](<https://sites.math.washington.edu/~hart/m526/>). University of Washington, Department of Mathematics.
 - Abel Rodriguez, Peter Müller (2013). [Nonparametric Bayesian Inference](<https://projecteuclid.org/eBooks/nsf-cbms-regional-conference-series-in-probability-and-statistics/Nonparametric-Bayesian-Inference/toc/10.1214/cbms/1362163742>).
 - Janós Kollár, Sándor J. Kovács (2013). [Singularities of the Minimal Model Program](<https://doi.org/10.1017/cbo9781139547895>). Cambridge University Press eBooks.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2013). [The Impact of Identity in K–8 Mathematics: Rethinking Equity-Based Practices](<https://discover.library.unt.edu/catalog/b7387997>). National Council of Teachers of Mathematics.
@@ -601,8 +623,10 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - James D. Murray (2013). [生物数学: 第2卷 第3版](<https://megbook.com.tw/mall/detail.jsp?proID=2029643>). 世界图书出版公司.
 - Mark Kot (2014). [A First Course in the Calculus of Variations](<https://amath.washington.edu/research/publications/first-course-calculus-variations>). American Mathematical Society.
 - Stephen A. Mitchell (2014). [An application of Morse theory to group cohomology](<https://sites.math.washington.edu/~mitchell/Morse/rag.pdf>). University of Washington.
+- François Monard (2014). [An excursion through the art, math and applications of origami](<https://people.ucsc.edu/~fmonard/origamiSIMUW.pdf>). Summer Institute in Mathematics at the University of Washington.
 - Krzysztof Burdzy (2014). [Brownian Motion and its Applications to Mathematical Analysis](<https://doi.org/10.1007/978-3-319-04394-4>). Lecture notes in mathematics.
 - Zhen-Qing Chen, Niels Jacob, Masayoshi Takeda, Toshihiro Uemura (2014). [Festschrift Masatoshi Fukushima](<https://doi.org/10.1142/9129>). Interdisciplinary mathematical sciences.
+- Mikko Salo (2014). [Geodesic ray transforms and tensor tomography](<https://web.archive.org/web/20140422015202id_/http://www.math.washington.edu:80/~fmonard/talksIHP2014/Salo_IHP2014.pdf>). Inverse Problems and Imaging Conference, Institut Henri Poincaré.
 - Josh Swanson (2014). [Group Cohomology Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Group_Cohomology_UW2014.pdf>). University of Washington.
 - Elena A. Erosheva, Edoardo M. Airoldi, David Blei, Stephen E. Fienberg (2014). [Handbook of Mixed Membership Models and Their Applications](<https://www.routledge.com/Handbook-of-Mixed-Membership-Models-and-Their-Applications/Airoldi-Blei-Erosheva-Fienberg/p/book/9780367330842>).
 - Randall J. LeVeque (2014). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/classes/am583s2014/notes/>). University of Washington.
@@ -628,9 +652,11 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (2015). [Injectives and Ext](<https://sites.math.washington.edu/~mitchell/Algh/ext.pdf>). University of Washington.
 - Richard S. Pierce (2015). [Introduction to the Theory of Abstract Algebras](<https://store.doverpublications.com/products/9780486789989>). Dover Publications.
 - Stephen A. Mitchell (2015). [Lecture on CW-complexes](<https://sites.math.washington.edu/~mitchell/Atop/cw.pdf>). University of Washington.
+- Hart Smith (2015). [Math 526/556 Spring 2015](<https://sites.math.washington.edu/~hart/m556/>). University of Washington, Department of Mathematics.
 - Angus Chung (2015). [Notes on Homological Algebra](<https://sites.math.washington.edu/~mitchell/Algh/chung.pdf>). University of Washington.
 - Barry Mazur, William A. Stein (2015). [Prime Numbers and the Riemann Hypothesis](<https://doi.org/10.1017/cbo9781316182277>). Cambridge University Press eBooks.
 - Narendra Agrawal, Stephen A. Smith (2015). [Retail Supply Chain Management: Quantitative Models and Empirical Studies](<https://doi.org/10.1007/978-1-4899-7562-1>). International series in management science/operations research/International series in operations research & management science.
+- François Monard (2015). [Selected topics in Complex Analysis](<https://people.ucsc.edu/~fmonard/Math428Lectures.pdf>). University of Washington, Department of Mathematics.
 - Andrew Clark, Basel Alomair, Linda G. Bushnell, Radha Poovendran (2015). [Submodularity in Dynamics and Control of Networked Systems](<https://doi.org/10.1007/978-3-319-26977-1>). Communications and control engineering/Communications and control engineering series.
 - Stephen A. Mitchell (2015). [The Jacobson radical](<https://sites.math.washington.edu/~mitchell/Algh/jac.pdf>). University of Washington.
 - Gerald B. Folland (2016). [A Course in Abstract Harmonic Analysis, Second Edition](<https://doi.org/10.1201/b19172>). CRC Press.
@@ -677,6 +703,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ørnulf Borgan, Norman E. Breslow, Nilanjan Chatterjee, Mitchell H. Gail, Alastair Scott, C. J. Wild (2018). [Handbook of Statistical Methods for Case-Control Studies](<https://doi.org/10.1201/9781315154084>). Chapman & Hall/CRC eBooks.
 - Giovanni Ciro Migliaccio, Len Holm (2018). [Introduction to Construction Project Engineering](<https://doi.org/10.1201/9781315185811>). Routledge eBooks.
 - John M. Lee (2018). [Introduction to Riemannian Manifolds, Second Edition](<https://doi.org/10.1007/978-3-319-91755-9>). Springer.
+- Plamen Stefanov, Gunther Uhlmann (2018). [Microlocal Analysis and Integral Geometry](<https://web.archive.org/web/20220120113100id_/https://www.math.purdue.edu/~stefanop/publications/book.pdf>). Authors’ working draft.
 - Michael D. Perlman (2018). [Multivariate Statistical Analysis. Class Notes for STAT 542](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20TabCont2018.pdf>). University of Washington STAT 542.
 - Theodor S. Jacobsen (2018). [Planetary Systems from the Ancient Greeks to Kepler. Electronic Edition](<https://muse.jhu.edu/book/126758>). University of Washington Press.
 - Abel Rodriguez, Bruno Mendes (2018). [Probability, Decisions and Games: A Gentle Introduction using R](<https://www.wiley.com/en-ie/Probability,+Decisions+and+Games:+A+Gentle+Introduction+using+R-p-9781119302643>).
@@ -811,6 +838,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Rainwater (undated). **Lindenstrauss spaces which are Asplund spaces**. Rainwater Seminar Notes, University of Washington.
 - Garth Warner (undated). [Local and Global Analysis](<https://sites.math.washington.edu/~warner/Local_and_Global_Analysis.pdf>). University of Washington.
 - Garth Warner (undated). [Mathematical Aspects of General Relativity](<https://sites.math.washington.edu/~warner/MAGR_Warner.pdf>). University of Washington.
+- Plamen Stefanov, Gunther Uhlmann (undated). [Microlocal Analysis and Integral Geometry](<https://bookstore.ams.org/view?ProductCode=GSM/256>). American Mathematical Society (forthcoming).
 - Stephen A. Mitchell (undated). [Notes on the K-theory of Finite Fields](<https://sites.math.northwestern.edu/~jnkf/Mitchell-finitefieldsKtheory.pdf>). University of Washington.
 - Garth Warner (undated). [Periods and Real Numbers](<https://sites.math.washington.edu/~warner/periods_and_real_numbers.pdf>). University of Washington.
 - Garth Warner (undated). [Positivity](<https://sites.math.washington.edu/~warner/Positivity_Warner.pdf>). University of Washington.
@@ -824,6 +852,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Michael D. Perlman (undated). [Some Useful Results from Matrix Theory](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20Matrix%20Results.pdf>). University of Washington STAT 542.
 - Garth Warner (undated). [Surfaces and Area](<https://sites.math.washington.edu/~warner/a101_surfaces_and_area.pdf>). University of Washington.
 - Robert Edouard Moritz (undated). **The College Engineering Notebook**. Ginn and Company.
+- Gunther Uhlmann (undated). [The Dirichlet to Neumann Map and Inverse Problems](<https://helper.ipam.ucla.edu/publications/invtut/invtut_guhlmann1.pdf>). UCLA Institute for Pure and Applied Mathematics online archive.
 - Garth Warner (undated). [The Exponential World](<https://sites.math.washington.edu/~warner/the_exponential_world.pdf>). University of Washington.
 - Garth Warner (undated). [Topics in Topology and Homotopy Theory](<https://sites.math.washington.edu/~warner/TTHT_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Zeros](<https://sites.math.washington.edu/~warner/Warner_Zeros.pdf>). University of Washington.
