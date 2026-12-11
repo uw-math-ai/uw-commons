@@ -19,6 +19,8 @@ The direct dependencies are [Mathlib](https://github.com/leanprover-community/ma
 
 ## Contribute a work
 
+See the [ordered roadmaps](roadmaps/) for formalization targets and [review criteria](REVIEWING.md) for how contributions are evaluated.
+
 Put each work in its own directory under `UWCommons/`, for example `UWCommons/AuthorShortTitle/`. Cite the original source and identify the theorem, section, or page formalized. Use an arXiv ID, DOI, or stable source link where available. Record attribution and applicable licenses when porting existing code.
 
 Import individual modules. Lake discovers modules under `UWCommons/` automatically, so leave `UWCommons.lean` free of re-exports. New files should start with `module`, and proofs should compile without `sorry`. PaperLib also contains statements backed by explicitly tagged axioms. Check `#print axioms` for results claimed as complete, especially when they rely on PaperLib.
