@@ -219,6 +219,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Sibe Mardešić, Jack Segal (1987). [Geometric Topology and Shape Theory](<https://doi.org/10.1007/bfb0081412>). Lecture notes in mathematics.
 - Norman E. Breslow, Nick E. Day (1987). [Statistical Methods in Cancer Research. Volume II: The Design and Analysis of Cohort Studies](<https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-II-The-Design-And-Analysis-Of-Cohort-Studies-1986>). International Agency for Research on Cancer.
 - Richard Startz (1987). **Study Guide to Accompany Dornbusch and Fischer Macroeconomics**. McGraw-Hill.
+- Mark W. Denny (1988). [Biology and the Mechanics of the Wave-Swept Environment](<https://ci.nii.ac.jp/ncid/BA06852572>). Princeton University Press.
 - Carl B. Allendoerfer, Cletus O. Oakley (1988). [Fundamentos de matemáticas universitarias](<https://biblioeco.unsa.edu.ar/pmb/opac_css/index.php?lvl=notice_display&id=4860>). McGraw-Hill.
 - Ramesh Gangolli, Veeravalli S. Varadarajan (1988). [Harmonic Analysis of Spherical Functions on Real Reductive Groups](<https://doi.org/10.1007/978-3-642-72956-0>). Springer eBooks.
 - Steven Vogel (1988). [Life's Devices: The Physical World of Animals and Plants](<https://katalog.bibliothek.kit.edu/bib/33369>). Princeton University Press.
@@ -658,6 +659,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mark Kot (2014). [A First Course in the Calculus of Variations](<https://amath.washington.edu/research/publications/first-course-calculus-variations>). American Mathematical Society.
 - Stephen A. Mitchell (2014). [An application of Morse theory to group cohomology](<https://sites.math.washington.edu/~mitchell/Morse/rag.pdf>). University of Washington.
 - François Monard (2014). [An excursion through the art, math and applications of origami](<https://people.ucsc.edu/~fmonard/origamiSIMUW.pdf>). Summer Institute in Mathematics at the University of Washington.
+- Mark W. Denny (2014). [Biology and the Mechanics of the Wave-Swept Environment](<https://doi.org/10.1515/9781400852888>). Princeton University Press.
 - Krzysztof Burdzy (2014). [Brownian Motion and its Applications to Mathematical Analysis](<https://doi.org/10.1007/978-3-319-04394-4>). Lecture notes in mathematics.
 - Zhen-Qing Chen, Niels Jacob, Masayoshi Takeda, Toshihiro Uemura (2014). [Festschrift Masatoshi Fukushima](<https://doi.org/10.1142/9129>). Interdisciplinary mathematical sciences.
 - Mikko Salo (2014). [Geodesic ray transforms and tensor tomography](<https://web.archive.org/web/20140422015202id_/http://www.math.washington.edu:80/~fmonard/talksIHP2014/Salo_IHP2014.pdf>). Inverse Problems and Imaging Conference, Institut Henri Poincaré.
@@ -697,6 +699,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2016). [A Whirlwind Tour of Python](<https://www.oreilly.com/library/view/a-whirlwind-tour/9781492037859/>). O’Reilly Media.
 - Josh Swanson (2016). [Algebraic Groups Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Algebraic_Groups_UW2014.pdf>). University of Washington.
 - Stephen A. Mitchell (2016). [An essay on spectral sequences](<https://sites.math.washington.edu/~mitchell/Atopc/spectral.pdf>). University of Washington.
+- Mark W. Denny (2016). [Biology and the Mechanics of the Wave-Swept Environment](<https://press.princeton.edu/books/hardcover/9780691635507/biology-and-the-mechanics-of-the-wave-swept-environment>). Princeton University Press.
 - Peter D. Hoff (2016). [Chapter 1: Why Bayes?](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/l1.pdf>). University of Washington CSSS/STAT 564.
 - Peter D. Hoff (2016). [Chapter 2: Review of Probability](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/l2.pdf>). University of Washington CSSS/STAT 564.
 - J. Nathan Kutz, Steven L. Brunton, Bingni W. Brunton, Joshua L. Proctor (2016). [Dynamic Mode Decomposition: Data-Driven Modeling of Complex Systems](<https://amath.washington.edu/research/publications/dynamic-mode-decomposition-data-driven-modeling-complex-system>). SIAM.
