@@ -18,8 +18,8 @@
   },
   "link_coverage": {
     "citation_only": 13,
-    "venue_only": 1749,
-    "work_url": 49217
+    "venue_only": 1742,
+    "work_url": 49224
   },
   "partial_sources": [],
   "records": 50979,
@@ -1755,7 +1755,7 @@
     "doi-registration-identifies-historical-journal-title-and-pagination": 1,
     "doi-registration-verifies-pagination": 1,
     "downloadable-title-page-identifies-degree-year": 8,
-    "downloaded-postscript-confirms-lecture-number-and-subject": 3,
+    "downloaded-postscript-confirms-lecture-number-and-subject": 10,
     "draft-title-and-affiliations": 1,
     "dtic-deposit-identifies-report-with-discrepant-date": 1,
     "dtic-deposit-identifies-the-same-uw-technical-report": 1,
@@ -8727,7 +8727,7 @@
     "smi-course-announcement": 3,
     "smith-archived-unc-course-outline": 11,
     "smith-archived-unc-course-page": 12,
-    "smith-archived-unc-lecture-postscript": 3,
+    "smith-archived-unc-lecture-postscript": 10,
     "smith-isi-tutorial": 1,
     "smith-unc-manuscript-cover": 1,
     "smith-unc-manuscript-preface": 2,
