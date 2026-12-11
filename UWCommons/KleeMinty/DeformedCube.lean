@@ -7,8 +7,8 @@ public import Mathlib.Order.Interval.Set.Defs
 # Feasible endpoint points of the Klee–Minty deformed cube
 
 Victor Klee and George J. Minty, *How Good Is the Simplex Algorithm?*,
-UW Mathematics Technical Report 22 (1970). The proceedings version appeared in
-*Inequalities III* (1972), pp. 159–175. [Proceedings scan][KleeMinty].
+UW Mathematics Technical Report 22 (1970). [Original technical report scan][KleeMinty].
+The proceedings version appeared in *Inequalities III* (1972), pp. 159–175.
 
 This formalizes UW Commons milestone **1. Feasible endpoint points** in
 `roadmaps/KleeMinty.md`, using its normalized rational model with
@@ -74,6 +74,15 @@ private theorem succ_interval_subset_unitInterval {x : ℚ} (hx : x ∈ Set.Icc 
   intro y hy
   exact ⟨hlower.trans hy.1, hy.2.trans hupper⟩
 
+private theorem mem_unitInterval_of_succ_bounds {n : ℕ} {x : Fin (n + 1) → ℚ}
+    (hzero : x 0 ∈ Set.Icc 0 1)
+    (hsucc : ∀ i : Fin n, x i.castSucc ∈ Set.Icc 0 1 →
+      x i.succ ∈ Set.Icc (lowerEndpoint (x i.castSucc)) (upperEndpoint (x i.castSucc)))
+    (i : Fin (n + 1)) : x i ∈ Set.Icc 0 1 := by
+  induction i using Fin.induction with
+  | zero => exact hzero
+  | succ i ih => exact succ_interval_subset_unitInterval ih (hsucc i ih)
+
 /-- Every coordinate of a feasible point lies in `[0, 1]`. -/
 theorem Feasible.mem_unitInterval {n : ℕ} {x : Fin n → ℚ} (hx : Feasible x) (i : Fin n) :
     x i ∈ Set.Icc 0 1 := by
@@ -81,9 +90,7 @@ theorem Feasible.mem_unitInterval {n : ℕ} {x : Fin n → ℚ} (hx : Feasible x
   | zero => exact i.elim0
   | succ n =>
     obtain ⟨hzero, hsucc⟩ := feasible_succ_iff.mp hx
-    induction i using Fin.induction with
-    | zero => exact hzero
-    | succ i ih => exact succ_interval_subset_unitInterval ih (hsucc i)
+    exact mem_unitInterval_of_succ_bounds hzero (fun j _ => hsucc j) i
 
 /-- Follow the chosen endpoints from the first coordinate onward. A choice of `false`
 selects the lower endpoint and `true` selects the upper endpoint. -/
@@ -121,12 +128,9 @@ theorem endpointPoint_mem_unitInterval {n : ℕ} (choices : Fin n → Bool) (i :
   cases n with
   | zero => exact i.elim0
   | succ n =>
-    induction i using Fin.induction with
-    | zero =>
-      rw [endpointPoint_zero]
-      cases choices 0 <;> simp
-    | succ i ih =>
-      exact succ_interval_subset_unitInterval ih (endpointPoint_mem_succ_interval choices i ih)
+    refine mem_unitInterval_of_succ_bounds ?_ (endpointPoint_mem_succ_interval choices) i
+    rw [endpointPoint_zero]
+    cases choices 0 <;> simp
 
 /-- Every endpoint-choice sequence gives a feasible point. -/
 theorem endpointPoint_feasible {n : ℕ} (choices : Fin n → Bool) :
