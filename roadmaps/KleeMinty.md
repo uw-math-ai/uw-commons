@@ -24,8 +24,7 @@ positive-dimensional example. This is a normalized deformed-cube milestone.
 Generalize the interval parameter to `0 < ε < 1/2` and preserve the endpoint
 construction. Characterize the extreme points and the adjacency of vertices
 where those geometric results are missing upstream. Use independent geometric
-definitions of extreme point and edge. Keep any remaining adjacency work
-separate if the vertex characterization is already a coherent milestone.
+definitions of extreme point and edge.
 
 ## 3. Normalized coordinates and the existing simplex result
 
@@ -38,3 +37,17 @@ normalized coordinate. Reuse the upstream run-length theorem and make any
 statement about normalized pivot steps conditional on the corresponding
 dictionary and rule, since a geometric coordinate change alone says nothing
 about which pivot an algorithm picks.
+
+## Submission scope
+
+Deliver sections 2 and 3 in one PR. Section 1 is available on the library
+baseline. Define the geometric vertices and edges, prove the coordinate
+map and objective correspondence, and prove a complete normalized
+worst-case theorem for the precisely specified pivot rule. The capstone
+must give the run length and optimality and connect them to the concrete
+normalized feasible region. Prove the needed dictionary or pivot-rule
+correspondence, or expose the upstream implementation as the algorithm and
+prove properties of its normalized trajectory. Record the relation between
+the result and the original paper's claims. Add any further source results
+that fit this formalization coherently and distinguish claims already
+supplied by dependencies.

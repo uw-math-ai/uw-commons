@@ -19,3 +19,15 @@ subset by prescribed singletons and prove lower hemicontinuity. Outside the
 subset, use its open complement. Reuse a pinned result if it supplies the
 same generality. The conclusion needs continuity, membership in every
 original value, and equality to the prescribed map on the closed subset.
+
+## 2. Continuous Selections I
+
+The closed-subset extension in section 1 is available on the library
+baseline. Compare the source's main selection and extension results,
+including the equivalences in Theorem 3.2, against the pinned libraries.
+Formalize complete remaining source results in one coherent contribution
+and include the necessary implications and examples or applications from
+the paper. Record which results are already available upstream, their
+exact Lean statements, and which significant results the contribution
+adds. Extend the approved related scope when upstream coverage leaves
+less than 1,000 lines of necessary new Lean.
