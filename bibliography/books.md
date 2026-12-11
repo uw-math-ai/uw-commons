@@ -356,6 +356,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince (2001). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2001.pdf>). University of Washington.
 - Jack Macki, editor (2001). [Proceedings of the Fifth Annual PIMS Industrial Problem Solving Workshop](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/ipsw5.pdf>). Pacific Institute for the Mathematical Sciences.
 - Chris Bose, editor (2001). [Proceedings of the Fourth PIMS Graduate Industrial Math Modelling Camp](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/gimmc4.pdf>). Pacific Institute for the Mathematical Sciences.
+- Anatole Katok, Rafael de la Llave, Yakov Pesin, Howard Weiss (2001). [Smooth Ergodic Theory and Its Applications](<https://doi.org/10.1090/pspum/069>). American Mathematical Society.
 - Adrian E Raftery, Martin A. Tanner, Martin T. Wells (2001). [Statistics in the 21st Century](<https://www.routledge.com/Statistics-in-the-21st-Century/Raftery-Tanner-Wells/p/book/9781584882725>).
 - Kar-yiu Wong (2001). **Tamkang Chair Lectures**. Tamkang University.
 - Stephen J. Turnovsky, Santanu Chatterjee, Michael Hendrickson (2001). [Workbook for Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262700818/workbook-for-methods-of-macroeconomic-dynamics/>). The MIT Press.
