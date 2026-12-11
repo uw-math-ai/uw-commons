@@ -6,7 +6,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 - Robert E. Moritz (1911). [College mathematics notebook : for classes in advanced algebra, trigonometry, analytical geometry, and calculus](<https://ci.nii.ac.jp/ncid/BA57187550>). Ginn eBooks.
 - Robert E. Moritz (1911). [Elements of plane trigonometry (with five-place tables) : a text-book for high schools, technical schools and colleges](<https://ci.nii.ac.jp/ncid/BA43821931>). Wiley eBooks.
-- Robert E. Moritz (1912). **Elements of Plane Trigonometry: High School Edition**. John Wiley & Sons.
+- Robert E. Moritz (1912). [Elements of Plane Trigonometry: High School Edition](<https://ci.nii.ac.jp/ncid/BB03164344>). John Wiley & Sons.
 - Robert E. Moritz (1913). [A Text-Book on Spherical Trigonometry](<https://ci.nii.ac.jp/ncid/BA55609253>). John Wiley & Sons and Chapman & Hall.
 - Robert E. Moritz (1913). [Plane and Spherical Trigonometry (with Five-Place Tables): A Text-Book for Technical Schools and Colleges](<https://archive.org/details/planesphericaltr00mori>). John Wiley & Sons and Chapman & Hall.
 - Robert E. Moritz (1913). [Plane and spherical trigonometry : a text-book for technical schools and colleges](<https://ci.nii.ac.jp/ncid/BA2180842X>). Wiley eBooks.
@@ -18,7 +18,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1920s
 
 - Roy Martin Winger (1923). [An Introduction to Projective Geometry](<https://books.google.com/books?id=gM9AAAAAIAAJ>). D. C. Heath & Company.
-- Robert Édouard Moritz (1923). [Cyclic-harmonic curves; a study in polar coordinates,](<http://hdl.handle.net/2027/uc1.31210002816690>). University of Michigan Library Repository.
+- Robert E. Moritz (1923). [Cyclic-Harmonic Curves: A Study in Polar Coordinates](<https://ci.nii.ac.jp/ncid/BB25605476>). University of Washington Publications in Mathematics.
 - George Irving Gavett (1925). [A First Course in Statistical Method](<https://catalog.hathitrust.org/Record/006598271>). McGraw-Hill Book Company.
 - Eric Temple Bell, Roy Martin Winger, Allen Fuller Carpenter, Lewis Irving Neikirk, Robert Édouard Moritz (1926). [Five studies in mathematics,](<http://hdl.handle.net/2027/uc1.31210006207953>). University of Michigan Library Repository.
 
@@ -35,6 +35,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 - Author unrecorded (1952). [Eight Studies in Mathematics](<https://books.google.com/books?id=jNtiTq8UV2wC>). University of Washington Press.
 - Allen Louis Edwards (1957). [Techniques of attitude scale construction.](<https://doi.org/10.1037/14423-000>). Appleton-Century-Crofts eBooks.
+- Robert Edouard Moritz, compiler (1958). [On Mathematics and Mathematicians](<https://ci.nii.ac.jp/ncid/BA25435197.amp?l=en>). Dover Publications.
 
 ## 1960s
 
@@ -75,6 +76,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups I](<https://doi.org/10.1007/978-3-642-50275-0>). Springer eBooks.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups II](<https://doi.org/10.1007/978-3-642-51640-5>). Springer eBooks.
 - G. Lumer (1972). [Quelques aspects de la théorie des algèbres uniformes et des espaces de Hardy](<https://ci.nii.ac.jp/ncid/BA2641122X>). Département de mathématiques, Université de Sherbrooke.
+- Bruce A. Finlayson (1972). [The Method of Weighted Residuals and Variational Principles: With Application in Fluid Mechanics, Heat and Mass Transfer](<https://doi.org/10.1016/s0076-5392(08)x6031-x>). Mathematics in Science and Engineering.
 - Ralph Tyrrell Rockafellar (1974). [Conjugate Duality and Optimization](<https://doi.org/10.1137/1.9781611970524>). Society for Industrial and Applied Mathematics eBooks.
 - Carl E. Pearson, editor (1974). [Handbook of Applied Mathematics: Selected Results and Methods](<https://lccn.loc.gov/74006298>). Van Nostrand Reinhold.
 - Branko Grünbaum (1974). [Lectures on Arrangements](<https://hdl.handle.net/1773/15699>). University of Washington.
@@ -101,6 +103,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1980s
 
 - Ivan Niven, Herbert S. Zuckerman (1980). [An Introduction to the Theory of Numbers. Fourth Edition](<https://lccn.loc.gov/79024869>). John Wiley & Sons.
+- Bruce A. Finlayson (1980). [Nonlinear Analysis in Chemical Engineering](<https://lccn.loc.gov/79041698>). McGraw-Hill Chemical Engineering Series.
 - Neal Koblitz (1980). [p-adic Analysis: A Short Course on Recent Work](<https://doi.org/10.1017/CBO9780511526107>). Cambridge University Press.
 - Norman E. Breslow, Nick E. Day (1980). [Statistical Methods in Cancer Research. Volume I: The Analysis of Case-Control Studies](<https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-I-The-Analysis-Of-Case-Control-Studies-1980>). International Agency for Research on Cancer.
 - John D. Kalbfleisch, Ross L. Prentice (1980). [The Statistical Analysis of Failure Time Data](<https://archive.org/details/statisticalanaly0000unse_o1e6>). Wiley.
@@ -172,6 +175,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Robert S. Gibbons (1992). [Game Theory for Applied Economists](<https://doi.org/10.1515/9781400835881>). Princeton University Press eBooks.
 - Piet Groeneboom, Jon A. Wellner (1992). [Information Bounds and Nonparametric Maximum Likelihood Estimation](<https://link.springer.com/book/10.1007/978-3-0348-8621-5>). Birkhäuser Basel.
 - Randall J. LeVeque (1992). [Numerical Methods for Conservation Laws](<https://doi.org/10.1007/978-3-0348-8629-1>). Birkhäuser Basel eBooks.
+- Bruce A. Finlayson (1992). [Numerical Methods for Problems with Moving Fronts](<https://lccn.loc.gov/92093277>). Ravenna Park Publishing.
 - Bruce Konrad Armstrong, Emily White, Rodolfo Saracci (1992). [Principles of Exposure Measurement in Epidemiology](<https://doi.org/10.1093/oso/9780192617057.001.0001>).
 - Ray Hilborn, Carl J. Walters (1992). [Quantitative Fisheries Stock Assessment: Choice, Dynamics and Uncertainty](<https://doi.org/10.1007/978-1-4615-3598-0>). Chapman and Hall.
 - Andrew T. Walden, Peter Guttorp, editor (1992). [Statistics in the Environmental & Earth Sciences](<https://lccn.loc.gov/92020294>). Edward Arnold.
@@ -190,6 +194,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Paul D. Sampson, Ann P. Streissguth, Helen M. Barr (1993). [The enduring effects of prenatal alcohol exposure on child development: Birth through seven years, a partial least squares solution.](<https://stat.uw.edu/node/10248>).
 - V. I. Tatarskii, Akira Ishimaru, V. U. Zavorotny, editors (1993). [Wave Propagation in Random Media (Scintillation)](<https://ci.nii.ac.jp/ncid/BA21280769>). SPIE and Institute of Physics Publishing.
 - Neal Koblitz (1994). [A Course in Number Theory and Cryptography, Second Edition](<https://doi.org/10.1007/978-1-4419-8592-7>). Springer.
+- Bruce A. Finlayson, Brigette M. Rosendall, Garr Godfrey, Shinhak Lee (1994). **Chemical Reactor Design Tool: Instructor’s Reference Manual**. University of Washington Department of Chemical Engineering.
+- Bruce A. Finlayson, Brigette M. Rosendall, Garr Godfrey, Shinhak Lee (1994). **Chemical Reactor Design Tool: Student Manual and Textbook Supplement**. University of Washington Department of Chemical Engineering.
 - James B. Bassingthwaighte, Larry S. Liebovitch, Bruce J. West (1994). [Fractal Physiology](<https://doi.org/10.1093/oso/9780195080131.001.0001>).
 - Simon A. Levin, editor (1994). [Frontiers in Mathematical Biology](<https://doi.org/10.1007/978-3-642-50124-1>). Springer-Verlag Berlin Heidelberg.
 - Andrew F. Siegel (1994). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA24985691>). Irwin.
@@ -201,6 +207,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland (1995). [Introduction to Partial Differential Equations, Second Edition](<https://doi.org/10.1515/9780691213033>). Princeton University Press.
 - Stephen J. Turnovsky (1995). [Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262200981/methods-of-macroeconomic-dynamics/>). The MIT Press.
 - N. P. Chau, J. D. Murray, editor (1995). **Modèles non linéaires: fractals et chaos en biologie**. INSERM Atelier 73.
+- Bruce A. Finlayson (1995). [Numerical Methods for Chemical Engineers](<https://faculty.washington.edu/finlayso/ebook/>). University of Washington.
 - Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://faculty.washington.edu/guttorp/mod.html>). Chapman & Hall.
 - John Mordechai Gottman, editor (1995). [The Analysis of Change](<https://doi.org/10.4324/9780203763391>). Lawrence Erlbaum Associates.
 - Neal Koblitz, editor (1996). [Advances in Cryptology – CRYPTO ’96](<https://doi.org/10.1007/3-540-68697-5>). Springer.
@@ -312,12 +319,14 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - J. Hoffmann-Jørgensen, Jon A. Wellner, Michael B. Marcus (2003). [High Dimensional Probability III](<https://doi.org/10.1007/978-3-0348-8059-6>). Birkhäuser Basel eBooks.
 - Theo S. Eicher, Stephen J. Turnovsky (2003). [Inequality and Growth: Theory and Policy Implications](<https://doi.org/10.7551/mitpress/3750.001.0001>). The MIT Press.
 - Gunther Uhlmann, editor (2003). [Inside Out: Inverse Problems and Applications](<https://doi.org/10.1017/9781009701310>). Cambridge University Press.
+- Bruce A. Finlayson (2003). **Introduction to Chemical Engineering Computing**. University of Washington Department of Chemical Engineering.
 - John M. Lee (2003). [Introduction to Smooth Manifolds](<https://doi.org/10.1007/978-0-387-21752-9>). Graduate texts in mathematics.
 - Giovanni Alessandrini, Gunther Uhlmann, editors (2003). [Inverse Problems: Theory and Applications](<https://doi.org/10.1090/conm/333>). American Mathematical Society.
 - R. R. Phelps (2003). [Lectures on Choquet’s Theorem. Second Edition, Electronic Issue](<https://search.library.upatras.gr/Record/978-3-540-48719-7/Details>). Springer Berlin Heidelberg.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2003). [Makroökonomik](<https://d-nb.info/967187117>). Oldenbourg.
 - James D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Springer New York.
 - Eric Zivot, Jiahui Wang (2003). [Modeling Financial Time Series with S-PLUS](<https://link.springer.com/book/10.1007/978-0-387-21763-5>). Springer New York.
+- Bruce A. Finlayson (2003). [Nonlinear Analysis in Chemical Engineering](<https://www.chemecomp.com/resale/Nonlinear/index.htm>). Ravenna Park Publishing.
 - Andrew F. Siegel (2003). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA75173343>). McGraw-Hill/Irwin.
 - Andrew F. Siegel (2003). **Practical Business Statistics (Chinese translation of edition 5)**. McGraw-Hill/Irwin.
 - Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs that Really Count](<https://doi.org/10.5948/9781614442080>). American Mathematical Society eBooks.
@@ -485,6 +494,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Thomas R. Fleming, Bruce S. Weir, editors (2012). [Proceedings of the Fourth Seattle Symposium in Biostatistics: Clinical Trials](<https://doi.org/10.1007/978-1-4614-5245-4>). Springer.
 - Christopher M. Drupieski (2012). [Second cohomology for finite groups of Lie type](<https://sites.math.washington.edu/~pischool/Notes/Drupieski.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
 - Peter Guttorp, David R. Brillinger, editor (2012). [Selected Works of David Brillinger](<https://link.springer.com/book/10.1007/978-1-4614-1344-8>). Springer.
+- Grigoriy Blekherman, Pablo A. Parrilo, Rekha R. Thomas (2012). [Semidefinite Optimization and Convex Algebraic Geometry](<https://doi.org/10.1137/1.9781611972290>). MOS-SIAM Series on Optimization.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (2012). [Seminar on Stochastic Processes, 1992. Softcover reprint](<https://link.springer.com/content/pdf/bfm:978-1-4612-0339-1/1#page=4>). Birkhäuser Boston.
 - Ties Hoomans, Justine Seidenfeld, Anirban Basu, David Meltzer (2012). [Systematizing the Use of Value of Information Analysis in Prioritizing Systematic Reviews](<https://pubmed.ncbi.nlm.nih.gov/23035303>). PubMed.
 - Cody Holdaway, Kevin Zatloukal (2012). [The Stable Category of a Frobenius Category Is Triangulated](<https://sites.math.washington.edu/~julia/teaching/581D_Fall2012/StableFrobIsTriang.pdf>). University of Washington.
@@ -504,7 +514,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Abel Rodriguez, Peter Müller (2013). [Nonparametric Bayesian Inference](<https://projecteuclid.org/eBooks/nsf-cbms-regional-conference-series-in-probability-and-statistics/Nonparametric-Bayesian-Inference/toc/10.1214/cbms/1362163742>).
 - Janós Kollár, Sándor J. Kovács (2013). [Singularities of the Minimal Model Program](<https://doi.org/10.1017/cbo9781139547895>). Cambridge University Press eBooks.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2013). [The Impact of Identity in K–8 Mathematics: Rethinking Equity-Based Practices](<https://discover.library.unt.edu/catalog/b7387997>). National Council of Teachers of Mathematics.
-- Bruce A. Finlayson (2013). [The Method of Weighted Residuals and Variational Principles](<https://doi.org/10.1137/1.9781611973242>). Society for Industrial and Applied Mathematics eBooks.
+- Bruce A. Finlayson (2013). [The Method of Weighted Residuals and Variational Principles](<https://doi.org/10.1137/1.9781611973242>). Classics in Applied Mathematics.
 - Theo S. Eicher, John H. Mutti, Michelle H. Turnovsky (2013). [国际经济学](<https://aijiaocai.com/textbook/details?textbook_id=490040>). 格致出版社、上海三联书店、上海人民出版社.
 - James D. Murray (2013). [生物数学: 第1卷 第3版](<https://www.sanmin.com.tw/product/index/003603295>). 世界图书出版公司.
 - James D. Murray (2013). [生物数学: 第2卷 第3版](<https://megbook.com.tw/mall/detail.jsp?proID=2029643>). 世界图书出版公司.
@@ -517,6 +527,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Randall J. LeVeque (2014). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/classes/am583s2014/notes/>). University of Washington.
 - Robert E. O’Malley (2014). [Historical Developments in Singular Perturbations](<https://doi.org/10.1007/978-3-319-11924-3>). Springer eBooks.
 - Stephen A. Mitchell (2014). [Homology of adjoint orbits via Morse theory](<https://sites.math.washington.edu/~mitchell/Morse/adjoint.pdf>). University of Washington.
+- Bruce A. Finlayson (2014). [Introduction to Chemical Engineering Computing](<https://www.wiley.com/en-ie/shop/general-introductory-chemical-engineering/introduction-to-chemical-engineering-computing-2nd-edition-updated-p-9781118888315>). John Wiley & Sons.
 - Peter Guttorp (2014). [Kriging](<https://sites.stat.washington.edu/peter/PASI/PASI_Lecture1_Kriging.pdf#page=3>). 2014 Pan-American Advanced Study Institute on Spatio-Temporal Statistics.
 - R. R. Phelps (2014). [Lectures on Choquet’s Theorem. Springer MyCopy Printing](<https://books.google.com/books?id=7MfDoQEACAAJ>). Springer My Copy UK.
 - Jonathon D. Brown (2014). [Linear Models in Matrix Form: A Hands-On Approach for the Behavioral Sciences](<https://doi.org/10.1007/978-3-319-11734-8>). Springer eBooks.
