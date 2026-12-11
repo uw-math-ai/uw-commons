@@ -852,6 +852,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Michael D. Perlman (undated). [Some Useful Results from Matrix Theory](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20Matrix%20Results.pdf>). University of Washington STAT 542.
 - Garth Warner (undated). [Surfaces and Area](<https://sites.math.washington.edu/~warner/a101_surfaces_and_area.pdf>). University of Washington.
 - Robert Edouard Moritz (undated). **The College Engineering Notebook**. Ginn and Company.
+- Gunther Uhlmann (undated). [The Dirichlet to Neumann Map and Inverse Problems](<https://helper.ipam.ucla.edu/publications/invtut/invtut_guhlmann1.pdf>). UCLA Institute for Pure and Applied Mathematics online archive.
 - Garth Warner (undated). [The Exponential World](<https://sites.math.washington.edu/~warner/the_exponential_world.pdf>). University of Washington.
 - Garth Warner (undated). [Topics in Topology and Homotopy Theory](<https://sites.math.washington.edu/~warner/TTHT_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Zeros](<https://sites.math.washington.edu/~warner/Warner_Zeros.pdf>). University of Washington.
