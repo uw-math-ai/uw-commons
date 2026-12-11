@@ -349,20 +349,25 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Adrian E Raftery, Martin A. Tanner, Martin T. Wells (2001). [Statistics in the 21st Century](<https://www.routledge.com/Statistics-in-the-21st-Century/Raftery-Tanner-Wells/p/book/9781584882725>).
 - Kar-yiu Wong (2001). **Tamkang Chair Lectures**. Tamkang University.
 - Stephen J. Turnovsky, Santanu Chatterjee, Michael Hendrickson (2001). [Workbook for Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262700818/workbook-for-methods-of-macroeconomic-dynamics/>). The MIT Press.
+- Kevin Quinn (2002). [A Review of Some Basic Mathematical Concepts and Differential Calculus](<https://sites.stat.washington.edu/people/handcock/505/Lectures/mathreview.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS/POLS 494.
+- Kevin Quinn (2002). [A Review of Some Basic Mathematical Concepts and Differential Calculus](<https://sites.stat.washington.edu/handcock/536/mathreview.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS/SOC/STAT 536.
 - Jean-Pierre Cole, Andrew J. Schaefer, Joyce W. Yen (2002). [A stochastic intra-ring synchronous optimal network design problem](<https://doi.org/10.18452/2901>). edoc Publication server (Humboldt University of Berlin).
 - Gerald B. Folland (2002). [Advanced Calculus](<https://openlibrary.org/books/OL22741197M/Advanced_calculus>). Prentice Hall.
 - Andrzej Białynicki-Birula, James B. Carrell, William Montgomery McGovern (2002). [Algebraic Quotients. Torus Actions and Cohomology. The Adjoint Representation and the Adjoint Action](<https://doi.org/10.1007/978-3-662-05071-2>). Encyclopaedia of mathematical sciences.
 - Peter John Diggle, Patrick J. Heagerty, Kung‐Yee Liang, Scott L. Zeger (2002). [Analysis of Longitudinal Data](<https://doi.org/10.1093/oso/9780198524847.001.0001>).
 - David Madigan, Martha Nason (2002). [Data reduction: sampling](<https://dl.acm.org/citation.cfm?id=778212.778244>). Oxford University Press eBooks.
 - Randall LeVeque (2002). [Finite Volume Methods for Hyperbolic Problems](<https://amath.washington.edu/research/publications/finite-volume-methods-hyperbolic-problems>). Cambridge University Press.
+- Author unrecorded (2002). [Functions and Limits](<https://sites.stat.washington.edu/people/handcock/505/Lectures/lec5.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 505.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2002). [Macroeconomia](<https://biblioteca.unimarconi.it/pmb/opac_css/index.php?dcote=33&id=1&lcote=3&location=1&lvl=section_see&main=0&nb_per_page_custom=50&nbr_lignes=412&nc=0&page=5&plettreaut=&ssub=0>). McGraw-Hill.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2002). [Macroeconomía](<https://catalogo.bacn.gov.py/opac_css/index.php?id=1731&lvl=categ_see>). McGraw-Hill.
 - James D. Murray (2002). [Mathematical Biology: I. An Introduction](<https://doi.org/10.1007/b98868>). Springer New York.
+- Author unrecorded (2002). [Matrix Notation and Literacy](<https://sites.stat.washington.edu/people/handcock/505/Lectures/lec4.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 505.
 - Shanti S. Gupta, Shanker Shyam S. Panchapakesan (2002). [Multiple Decision Procedures: Theory and Methodology of Selecting and Ranking Populations](<https://doi.org/10.1137/1.9780898719161>). Society for Industrial and Applied Mathematics eBooks.
 - Frank Beatrous, Caspar R. Curjel (2002). [Multivariable Calculus: A Geometric Approach](<https://kansalliskirjasto.finna.fi/Record/vaari.1593304>). Prentice Hall.
 - David H. Collingwood, K. David Prince (2002). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/gnubook02.pdf>). University of Washington.
 - Manfred Trummer, editor (2002). [Proceedings of the Fifth PIMS Graduate Industrial Math Modelling Camp](<https://pims.math.ca/files/gimmc5.pdf>). Pacific Institute for the Mathematical Sciences.
 - Jack Macki, editor (2002). [Proceedings of the Sixth Annual PIMS Industrial Problem Solving Workshop](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/ipsw6.pdf>). Pacific Institute for the Mathematical Sciences.
+- Author unrecorded (2002). [Random Variables and Distributions](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec1.pdf>). University of Washington Center for Statistics and the Social Sciences.
 - Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2002). [Statistical Methods in Diagnostic Medicine](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470317082>). John Wiley & Sons.
 - Gerald van Belle (2002). [Statistical Rules of Thumb](<https://ci.nii.ac.jp/ncid/BA56544583>). Wiley-Interscience.
 - David Madigan, Martha Nason (2002). [Statistics perspective on data and knowledge](<http://dl.acm.org/citation.cfm?id=778212.778237>). Oxford University Press eBooks.
@@ -399,7 +404,6 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew F. Siegel (2003). **Practical Business Statistics (Chinese translation of edition 5)**. McGraw-Hill/Irwin.
 - Mark S. Handcock (2003). [Problems and Solutions for Density Estimation](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec7.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs that Really Count](<https://doi.org/10.5948/9781614442080>). American Mathematical Society eBooks.
-- Mark S. Handcock (2003). [Random Variables and Distributions](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec1.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - Zelda B. Zabinsky (2003). [Stochastic Adaptive Search for Global Optimization](<https://doi.org/10.1007/978-1-4419-9182-9>). Nonconvex optimization and its applications.
 - Mark S. Handcock (2003). [The Relative Distribution](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec10.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - W. O. Criminale, T. L. Jackson, R. D. Joslin (2003). [Theory and Computation of Hydrodynamic Stability](<https://doi.org/10.1017/cbo9780511550317>). Cambridge University Press.
