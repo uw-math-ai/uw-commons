@@ -221,6 +221,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Richard Startz (1987). **Study Guide to Accompany Dornbusch and Fischer Macroeconomics**. McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1988). [Fundamentos de matemáticas universitarias](<https://biblioeco.unsa.edu.ar/pmb/opac_css/index.php?lvl=notice_display&id=4860>). McGraw-Hill.
 - Ramesh Gangolli, Veeravalli S. Varadarajan (1988). [Harmonic Analysis of Spherical Functions on Real Reductive Groups](<https://doi.org/10.1007/978-3-642-72956-0>). Springer eBooks.
+- Steven Vogel (1988). [Life's Devices: The Physical World of Animals and Plants](<https://katalog.bibliothek.kit.edu/bib/33369>). Princeton University Press.
 - George F. Carrier, Carl E. Pearson (1988). [Partial Differential Equations: Theory and Technique](<https://lccn.loc.gov/87028925>). Academic Press.
 - Andrew F. Siegel (1988). [Statistics and Data Analysis: An Introduction](<https://bkp.upatras.gr/Record/77114/Details>). Wiley.
 - Leon Jay Gleser, Michael D. Perlman, S. James Press, Allan R. Sampson (1989). [Contributions to Probability and Statistics](<https://doi.org/10.1007/978-1-4612-3678-8>). Springer eBooks.
@@ -358,6 +359,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Cliff Lunneborg (2000). [Data Analysis by Resampling: Concepts and Applications](<https://stat.uw.edu/node/10180>).
 - John M. Lee (2000). [Introduction to Topological Manifolds](<https://doi.org/10.1007/b98853>). Springer eBooks.
 - Edward B. Curtis, James A. Morrow (2000). [Inverse Problems for Electrical Networks](<https://doi.org/10.1142/4306>). World Scientific.
+- Steven Vogel (2000). [Life's Devices: The Physical World of Animals and Plants](<https://books.google.com/books/about/Life_s_Devices_The_Physical_World_Of_Ani.html?id=PTVM-0fCEfQC>). Universities Press (India).
 - Stephen J. Turnovsky (2000). [Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262201230/methods-of-macroeconomic-dynamics/>). The MIT Press.
 - Cliff Lunneborg (2000). [Modeling Experimental and Observational Data](<https://www.iuniverse.com/en/bookstore/bookdetails/130714-Modeling-Experimental-and-Observational-Data>).
 - Andrew F. Siegel (2000). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA45290574>). Irwin/McGraw-Hill.
@@ -414,6 +416,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume II](<https://doi.org/10.1017/cbo9780511610257>). Cambridge University Press.
 - Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume III](<https://doi.org/10.1017/cbo9780511610264>). Cambridge University Press.
 - Mark S. Handcock (2003). [Basic Distributional Concepts](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec2.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
+- Steven Vogel (2003). [Comparative Biomechanics: Life's Physical World](<https://api.pageplace.de/preview/DT0400.9781400840953_A23920073/preview-9781400840953_A23920073.pdf#page=13>). Princeton University Press.
 - Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Graduate Texts in Mathematics 221, Springer, 2003.
 - J. L. Nazareth (2003). [Differentiable Optimization and Equation Solving](<https://doi.org/10.1007/b97521>). Springer eBooks.
 - László Lovász, József Pelikán, Katalin Vesztergombi (2003). [Discrete Mathematics](<https://doi.org/10.1007/b97469>). Undergraduate texts in mathematics.
@@ -473,6 +476,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Haynes R. Miller, Douglas C. Ravenel, editors (2006). [Algebraic Topology. Seattle 1985. Electronic edition](<https://doi.org/10.1007/bfb0078737>). Springer-Verlag.
 - Venkatesan Guruswami (2006). [Algorithmic Results in List Decoding](<https://doi.org/10.1561/9781601980052>). now publishers, Inc. eBooks.
 - G. Lumer (2006). [Algèbres de fonctions et espaces de Hardy. Édition électronique](<https://doi.org/10.1007/BFb0096045>). Springer Berlin Heidelberg.
+- Steven Vogel (2006). **Comparative Biomechanics: Life's Physical World**. New Age International.
 - James R. Morrow, K. Kodaira (2006). [Complex Manifolds](<https://doi.org/10.1090/chel/355>). American Mathematical Society eBooks.
 - John M. Lee (2006). [Fredholm operators and Einstein metrics on conformally compact manifolds](<https://doi.org/10.1090/memo/0864>). Memoirs of the American Mathematical Society.
 - Author unrecorded (2006). [Geometric Proof of Associativity](<https://wstein.org/simuw06/handouts/geomgroup/index.html>). Summer Institute for Mathematics at the University of Washington.
@@ -626,11 +630,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (2012). [Seminar on Stochastic Processes, 1992. Softcover reprint](<https://link.springer.com/content/pdf/bfm:978-1-4612-0339-1/1#page=4>). Birkhäuser Boston.
 - Ties Hoomans, Justine Seidenfeld, Anirban Basu, David Meltzer (2012). [Systematizing the Use of Value of Information Analysis in Prioritizing Systematic Reviews](<https://pubmed.ncbi.nlm.nih.gov/23035303>). PubMed.
 - Michael D. Perlman (2012). [The James-Stein Estimator of the Mean μ of Nₚ(μ, Σ)](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20James-Stein.pdf>). University of Washington STAT 542.
+- Steven Vogel (2012). [The Life of a Leaf](<https://doi.org/10.7208/chicago/9780226859422.001.0001>). University of Chicago Press.
 - Cody Holdaway, Kevin Zatloukal (2012). [The Stable Category of a Frobenius Category Is Triangulated](<https://sites.math.washington.edu/~julia/teaching/581D_Fall2012/StableFrobIsTriang.pdf>). University of Washington.
 - Gareth M. James, Daniela Witten, Trevor J. Hastie, Robert John Tibshirani (2013). [An Introduction to Statistical Learning](<https://doi.org/10.1007/978-1-4614-7138-7>). Springer texts in statistics.
 - John M. Lee (2013). [Axiomatic Geometry](<https://sites.math.washington.edu/~lee/Books/AG/>). American Mathematical Society.
 - Jon Wakefield (2013). [Bayesian and Frequentist Regression Methods](<https://link.springer.com/book/10.1007/978-1-4419-0925-1>). Springer series in statistics.
 - Ron Irving (2013). [Beyond the Quadratic Formula](<https://doi.org/10.5948/9781614441120>). American Mathematical Society eBooks.
+- Steven Vogel (2013). [Comparative Biomechanics: Life's Physical World](<https://press.princeton.edu/books/hardcover/9780691155661/comparative-biomechanics>). Princeton University Press.
 - J. Nathan Kutz (2013). [Data-Driven Modeling & Scientific Computation: Methods for Complex Systems & Big Data](<https://amath.washington.edu/research/publications/data-driven-modeling-scientific-computation-methods-complex-systems-big-data>). Oxford University Press.
 - John Byron Manchak (2013). [Global Space Time Structure](<https://doi.org/10.1093/oxfordhb/9780195392043.013.0017>). Oxford University Press eBooks.
 - Christian Houdré, David M. Mason, Jan Rosiński, Jon A. Wellner (2013). [High Dimensional Probability VI: The Banff Volume](<https://doi.org/10.1007/978-3-0348-0490-5>). Progress in probability.
@@ -644,6 +650,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Abel Rodriguez, Peter Müller (2013). [Nonparametric Bayesian Inference](<https://projecteuclid.org/eBooks/nsf-cbms-regional-conference-series-in-probability-and-statistics/Nonparametric-Bayesian-Inference/toc/10.1214/cbms/1362163742>).
 - Janós Kollár, Sándor J. Kovács (2013). [Singularities of the Minimal Model Program](<https://doi.org/10.1017/cbo9781139547895>). Cambridge University Press eBooks.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2013). [The Impact of Identity in K–8 Mathematics: Rethinking Equity-Based Practices](<https://discover.library.unt.edu/catalog/b7387997>). National Council of Teachers of Mathematics.
+- Steven Vogel (2013). [The Life of a Leaf](<https://ci.nii.ac.jp/ncid/BB17395414>). University of Chicago Press.
 - Bruce A. Finlayson (2013). [The Method of Weighted Residuals and Variational Principles](<https://doi.org/10.1137/1.9781611973242>). Classics in Applied Mathematics.
 - Theo S. Eicher, John H. Mutti, Michelle H. Turnovsky (2013). [国际经济学](<https://aijiaocai.com/textbook/details?textbook_id=490040>). 格致出版社、上海三联书店、上海人民出版社.
 - James D. Murray (2013). [生物数学: 第1卷 第3版](<https://www.sanmin.com.tw/product/index/003603295>). 世界图书出版公司.
@@ -730,6 +737,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ørnulf Borgan, Norman E. Breslow, Nilanjan Chatterjee, Mitchell H. Gail, Alastair Scott, C. J. Wild (2018). [Handbook of Statistical Methods for Case-Control Studies](<https://doi.org/10.1201/9781315154084>). Chapman & Hall/CRC eBooks.
 - Giovanni Ciro Migliaccio, Len Holm (2018). [Introduction to Construction Project Engineering](<https://doi.org/10.1201/9781315185811>). Routledge eBooks.
 - John M. Lee (2018). [Introduction to Riemannian Manifolds, Second Edition](<https://doi.org/10.1007/978-3-319-91755-9>). Springer.
+- Steven Vogel (2018). [La vida secreta de una hoja](<https://www.fondodeculturaeconomica.com/Ficha/9786071654878/F>). Fondo de Cultura Económica and Instituto Politécnico Nacional.
 - Plamen Stefanov, Gunther Uhlmann (2018). [Microlocal Analysis and Integral Geometry](<https://web.archive.org/web/20220120113100id_/https://www.math.purdue.edu/~stefanop/publications/book.pdf>). Authors’ working draft.
 - Michael D. Perlman (2018). [Multivariate Statistical Analysis. Class Notes for STAT 542](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20TabCont2018.pdf>). University of Washington STAT 542.
 - Theodor S. Jacobsen (2018). [Planetary Systems from the Ancient Greeks to Kepler. Electronic Edition](<https://muse.jhu.edu/book/126758>). University of Washington Press.
@@ -759,6 +767,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Giovanni Ciro Migliaccio, Pramen Prasad Shrestha (2020). [Building a Body of Knowledge in Construction Project Delivery, Procurement and Contracting](<https://doi.org/10.1142/11952>). WORLD SCIENTIFIC eBooks.
 - Anup Rao, Amir Yehudayoff (2020). [Communication Complexity: and Applications](<https://doi.org/10.1017/9781108671644>). Cambridge University Press eBooks.
 - Carlos E. Kenig, Lin, Fang Hua, Svitlana Mayboroda, Tatiana Toro (2020). [Harmonic Analysis and Applications](<https://doi.org/10.1090/pcms/027>). IAS/Park City mathematics series.
+- Steven Vogel (2020). [Life's Devices: The Physical World of Animals and Plants](<https://doi.org/10.1515/9780691209494>). Princeton University Press.
 - Rachel Heath, Mansuri Ghazala, Bob Rijkers, William Seitz, Dhiraj Sharma (2020). [Measuring Employment: Experimental Evidence from Urban Ghana](<https://doi.org/10.1596/40858>).
 - David I. Ketcheson, Randall J. LeVeque, Mauricio J. del Razo (2020). [Riemann Problems and Jupyter Solutions: Theory and Approximate Solvers for Hyperbolic PDEs](<https://doi.org/10.1137/1.9781611976212>). Society for Industrial and Applied Mathematics.
 - Narayanarao Samba Kumar, Kota Ullas Karanth, James David Nichols, Srinivas Vaidyanathan, Beth Gardner, Jagdish Krishnaswamy (2020). [Spatial Dynamics and Ecology of Large Ungulate Populations in Tropical Forests of India](<https://doi.org/10.1007/978-981-15-6934-0>). Springer eBooks.
@@ -818,6 +827,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Daniel Hanson (2025). [Aprender C++ moderno para finanzas](<https://www.oreilly.com/library/view/aprender-c-moderno/9798341629745/>). O’Reilly Media.
 - Yong-Woo Kim (2025). [Fundamentals of Construction Project Delivery Systems](<https://doi.org/10.1201/9781003628842>). Routledge eBooks.
 - Jake VanderPlas (2025). [Guia do Python para Data Science: Ferramentas Essenciais para o Trabalho com Dados](<https://altabooks.com.br/produto/guia-do-python-para-data-science-traducao-da-segunda-edicao/>). Alta Books.
+- Steven Vogel (2025). [Life's Devices: The Physical World of Animals and Plants](<https://press.princeton.edu/books/paperback/9780691270586/lifes-devices>). Princeton University Press.
 - Miguel Alfonso Mendez, Alessandro Parente (2025). [Machine Learning for Fluid Dynamics](<http://hdl.handle.net/2013/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/417519>). Dépôt institutionnel de l'Université libre de Bruxelles (Université Libre de Bruxelles).
 - Daniel Hanson (2025). [Modernes C++ für die Finanzwelt lernen](<https://www.oreilly.com/library/view/modernes-c-fur/9798341628304/>). O’Reilly Media.
 - Daniel Hanson (2025). [Nowoczesny C++ do zastosowań finansowych. Podstawy programowania ilościowego](<https://ksiazki.promise.pl/produkt/nowoczesny-c-do-zastosowan-finansowych-podstawy-programowania-ilosciowego/>). APN Promise.
