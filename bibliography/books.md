@@ -312,7 +312,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (1999). [Macroeconomia](<https://biblioteca.ipsantarem.pt/Opac/Pages/Search/Results.aspx?Database=105200_GLOBAL&SearchText=AUT%3D%22St.+Aubyn%2C+Maria+de+F%C3%A1tima%22>). McGraw-Hill.
 - Theodor S. Jacobsen (1999). [Planetary Systems from the Ancient Greeks to Kepler](<https://uwapress.uw.edu/book/9780295978215/planetary-systems-from-the-ancient-greeks-to-kepler/>). University of Washington Press.
 - Gerald B. Folland (1999). [Real Analysis: Modern Techniques and Their Applications, Second Edition](<https://www.wiley.com/en-us/shop/general-introductory-mathematics/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166>). John Wiley & Sons.
-- Martina Morris, Mark S. Handcock (1999). [Relative Distribution Methods in the Social Sciences](<https://link.springer.com/book/10.1007/b97852>).
+- Mark S. Handcock, Martina Morris (1999). [Relative Distribution Methods in the Social Sciences](<https://link.springer.com/book/10.1007/b97852>). Springer-Verlag, New York.
 - Paul G. Goerss, John F. Jardine (1999). [Simplicial Homotopy Theory](<https://doi.org/10.1007/978-3-0348-8707-6>). Birkhäuser Basel eBooks.
 - Kar-yiu Wong (1999). [現代国際貿易論：財貿易と要素移動の統合理論 1](<https://ndlsearch.ndl.go.jp/books/R100000002-I000002805714>). 多賀出版.
 - Kar-yiu Wong (1999). [現代国際貿易論：財貿易と要素移動の統合理論 2](<https://ndlsearch.ndl.go.jp/books/R100000002-I000002825735>). 多賀出版.
