@@ -29,44 +29,73 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 ## 1930s
 
+- John Perry Ballantine (1931). [The Macmillan Table Slide Rule](<https://lccn.loc.gov/31011017>). The Macmillan Company.
 - George Irving Gavett (1937). [A First Course in Statistical Method](<https://catalog.hathitrust.org/Record/001306252>). McGraw-Hill Book Company.
+- John Perry Ballantine (1938). [Essentials of Engineering Mathematics](<https://lccn.loc.gov/38008196>). Prentice-Hall.
 
 ## 1940s
 
 - George Irving Gavett (1941). **Principios de metodología estadística**. Universidad Nacional Autónoma de México, Escuela Nacional de Economía.
+- John Perry Ballantine, compiler (1943). **Compact Tables**. J. P. Ballantine.
+- John Perry Ballantine, compiler (1943). **Compact Tables**. The Charles T. Powner Company.
 - Stuart Carter Dodd (1947). **Systematic Social Science: A Dimensional Sociology**. American University of Beirut, Social Science Series.
 
 ## 1950s
 
 - Author unrecorded (1952). [Eight Studies in Mathematics](<https://books.google.com/books?id=jNtiTq8UV2wC>). University of Washington Press.
+- Carl B. Allendoerfer, Cletus O. Oakley (1953). [Principles of Mathematics](<https://castroesilva.com/store/sku/1810JC031/principles-of-mathematics>). McGraw-Hill.
+- Ross A. Beaumont, Richard W. Ball (1954). [Introduction to Modern Algebra and Matrix Theory](<https://archive.org/details/introductiontomo0000beau>). Rinehart.
+- Carl B. Allendoerfer, Cletus O. Oakley (1955). [Principles of Mathematics](<https://lccn.loc.gov/54012244>). McGraw-Hill.
 - Allen Louis Edwards (1957). [Techniques of attitude scale construction.](<https://doi.org/10.1037/14423-000>). Appleton-Century-Crofts eBooks.
+- Mahlon M. Day (1958). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-25249-9>). Springer-Verlag.
 - Robert Edouard Moritz, compiler (1958). [On Mathematics and Mathematicians](<https://ci.nii.ac.jp/ncid/BA25435197.amp?l=en>). Dover Publications.
+- Carl B. Allendoerfer, Cletus O. Oakley (1959). [Fundamentals of Freshman Mathematics](<https://lccn.loc.gov/58013853>). McGraw-Hill.
+- Carl B. Allendoerfer, Cletus O. Oakley (1959). [Fundamentals of Freshman Mathematics. International Student Edition](<https://ci.nii.ac.jp/ncid/BD20510038>). McGraw-Hill and Kogakusha.
+- R. S. Pierce (1959). [Translation Lattices](<https://doi.org/10.1090/memo/0032>). Memoirs of the American Mathematical Society.
 
 ## 1960s
 
 - Ivan Niven, Herbert S. Zuckerman (1960). [An Introduction to the Theory of Numbers. First Edition](<https://lccn.loc.gov/60010322>). John Wiley & Sons.
 - Edwin Hewitt (1960). **Theory of Functions of a Real Variable**. Holt, Rinehart and Winston.
+- R. A. Beaumont, R. S. Pierce (1961). [Torsion Free Groups of Rank Two](<https://doi.org/10.1090/memo/0038>). Memoirs of the American Mathematical Society.
+- Mahlon M. Day (1961). [Нормированные линейные пространства](<https://search.rsl.ru/ru/record/01006150231>). Издательство иностранной литературы.
 - Z. W. Birnbaum (1962). [Introduction to Probability and Mathematical Statistics](<https://iucat.iu.edu/iub/3892274>). Harper.
+- Mahlon M. Day (1962). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-41637-2>). Springer-Verlag.
 - Edwin Hewitt, Kenneth A. Ross (1963). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-3-662-40409-6>). Springer.
 - Victor L. Klee, editor (1963). [Convexity](<https://doi.org/10.1090/pspum/007>). American Mathematical Society.
 - R. R. Phelps (1963). **Lectures on Choquet’s Theorem**. University of Washington.
 - John L. Kelley, I. Namioka, William F. Donoghue, Kenneth R. Lucas, B. J. Pettis, Ebbe Thue Poulsen, G. Baley Price, Wendy J. Robertson, W. R. Scott, Kennan T. Smith (1963). [Linear Topological Spaces](<https://doi.org/10.1007/978-3-662-41914-4>). Graduate texts in mathematics.
+- Carl B. Allendoerfer (1963). **Mathematics for Parents**.
+- Carl B. Allendoerfer, Cletus O. Oakley (1963). [Principles of Mathematics](<https://lccn.loc.gov/63012123>). McGraw-Hill.
+- Ross A. Beaumont, Richard S. Pierce (1963). [The Algebraic Foundations of Mathematics](<https://archive.org/details/algebraicfoundat0000beau>). Addison-Wesley Publishing Company.
 - Stuart Carter Dodd (1963). [The Probable Acts of Man](<https://search.worldcat.org/title/2680291>). Department of Sociology and Anthropology, State University of Iowa.
 - Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
 - J. R. Isbell (1964). [Uniform Spaces](<https://doi.org/10.1090/surv/012>). American Mathematical Society.
+- Carl B. Allendoerfer, Cletus O. Oakley (1965). [Fundamentals of Freshman Mathematics](<https://lccn.loc.gov/64007934>). McGraw-Hill.
+- Carl B. Allendoerfer (1965). [Mathematics for Parents](<https://lccn.loc.gov/65012006>). Macmillan.
 - Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-642-88044-5>). Springer.
 - Ivan Niven, Herbert S. Zuckerman (1966). [An Introduction to the Theory of Numbers. Second Edition](<https://lccn.loc.gov/66017623>). John Wiley & Sons.
+- Carl B. Allendoerfer, Cletus O. Oakley (1966). [Fundamentos de matemáticas universitarias](<https://biblioteca.uhemisferios.edu.ec/cgi-bin/koha/opac-detail.pl?biblionumber=29784>). McGraw-Hill.
 - R. R. Phelps (1966). [Lectures on Choquet’s Theorem](<https://lccn.loc.gov/66008845>). D. Van Nostrand Company.
 - Branko Grünbaum (1967). [Convex Polytopes](<https://ci.nii.ac.jp/ncid/BA27599082>). John Wiley–Interscience.
+- Carl B. Allendoerfer, Cletus O. Oakley (1967). [Fundamentals of College Algebra](<https://lccn.loc.gov/66022291>). McGraw-Hill.
+- Carl B. Allendoerfer, Cletus O. Oakley (1967). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - Branko Grünbaum (1967). **Graphs and complexes**. University of Washington.
 - Martin Arkowitz, C. R. Curjel (1967). [Groups of Homotopy Classes](<https://doi.org/10.1007/bfb0099647>). Lecture notes in mathematics.
+- Carl B. Allendoerfer, Cletus O. Oakley (1967). [Introducción moderna a la matemática superior](<https://biblioeco.unsa.edu.ar/pmb/opac_css/index.php?lvl=notice_display&id=4871>). McGraw-Hill.
 - G. Lumer (1968). [Algèbres de fonctions et espaces de Hardy](<https://ci.nii.ac.jp/ncid/BA06769184>). Springer Berlin Heidelberg.
 - Ivan Niven, Herbert S. Zuckerman (1968). [An Introduction to the Theory of Numbers. Second Edition, First Corrected Printing](<https://archive.org/details/introductiontoth0000nive_c6n6>). John Wiley & Sons.
+- Carl B. Allendoerfer, Cletus O. Oakley (1968). [Fundamentos de matemáticas universitarias](<https://biblioeco.unsa.edu.ar/pmb/opac_css/index.php?lvl=notice_display&id=4861>). McGraw-Hill.
 - Branko Grünbaum, L. Danzer, V. Klee (1968). **Helly's Theorem and its Applications**. Translated by S. I. Zalgaller, edited by I. M. Yaglom. Mir Publ., Moscow 1968. 160 pp.
+- Carl B. Allendoerfer, Cletus O. Oakley (1968). [Introducción moderna a la matemática superior](<https://unaf.opac.com.ar/pergamo/documento.php?id=UNAF.1.1378&recno=1378&ui=1>). McGraw-Hill.
+- Richard S. Pierce (1968). [Introduction to the Theory of Abstract Algebras](<https://openlibrary.org/books/OL5608969M>). Holt, Rinehart and Winston.
 - R. M. Blumenthal, R. K. Getoor (1968). [Markov Processes and Potential Theory](<https://lccn.loc.gov/68018659>). Academic Press.
 - R. R. Phelps (1968). [Лекции о теоремах Шоке](<https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&I21DBN=IBIS_PRINT&P21DBN=IBIS&S21CNR=10&S21FMT=FULLW_print&S21P01=0&S21P02=0&S21P03=T%3D&S21STR=%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+%D0%BE+%D1%82%D0%B5%D0%BE%D1%80%D0%B5%D0%BC%D0%B0%D1%85+%D0%A8%D0%BE%D0%BA%D0%B5>). Мир (Mir), Moscow.
+- Carl B. Allendoerfer, Cletus O. Oakley (1969). [Fundamentos de álgebra](<https://biblioteca.usco.edu.co/cgi-bin/koha/opac-detail.pl?biblionumber=4904>). McGraw-Hill.
+- Carl B. Allendoerfer, Cletus O. Oakley (1969). **Instructor’s Manual to Accompany Principles of Mathematics, Third Edition**. Tom McAnally Collection, University of Central Arkansas Archives.
 - Ivan Niven, Herbert S. Zuckerman (1969). [Introducción a la teoría de los números](<https://biblioteca.unap.edu.pe/opac_css/index.php?lvl=notice_display&id=32893>). Limusa-Wiley.
 - R. M. Blumenthal, R. K. Getoor (1969). [Markov Processes and Potential Theory. 1969 Printing](<https://opac.ru.ac.bd/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=6863>). Academic Press.
+- Carl B. Allendoerfer, Cletus O. Oakley (1969). [Principles of Mathematics](<https://lccn.loc.gov/69012258>). McGraw-Hill.
 - Edwin Hewitt, Karl R. Stromberg (1969). [Real and Abstract Analysis. Second Printing, Corrected](<https://doi.org/10.1007/978-3-662-29794-0>). Springer.
 
 ## 1970s
@@ -74,14 +103,24 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Rainwater (1970). **A characterization of certain dual unit balls**. Rainwater Seminar Notes, University of Washington.
 - Edwin Hewitt, Kenneth A. Ross (1970). [Abstract Harmonic Analysis. Volume II](<https://doi.org/10.1007/978-3-662-26755-4>). Springer.
 - R. Tyrrell Rockafellar (1970). [Convex Analysis](<https://press.princeton.edu/books/paperback/9780691015866/convex-analysis>). Princeton University Press.
+- Carl B. Allendoerfer, Cletus O. Oakley (1970). [Fundamentos de matemáticas universitarias](<https://pmb.unjbg.edu.pe/opac_css/index.php?lvl=notice_display&id=33865>). McGraw-Hill.
+- Carl B. Allendoerfer, Cletus O. Oakley (1970). [Fundamentos de álgebra](<https://www.iberlibro.com/FUNDAMENTOS-ALGEBRA-Carl-Allendoerfer-Cletus-Oakley/30192027258/bd>). Ediciones del Castillo.
+- Carl B. Allendoerfer, Cletus O. Oakley (1971). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
+- Carl B. Allendoerfer, Cletus O. Oakley (1971). [Introducción moderna a la matemática superior](<https://pmb.unjbg.edu.pe/opac_css/index.php?lvl=notice_display&id=6093>). McGraw-Hill.
+- Carl B. Allendoerfer (1971). [Principles of Arithmetic and Geometry for Elementary School Teachers](<https://lccn.loc.gov/71112280>). Macmillan.
 - John Rainwater (1972). **A non-reflexive Banach space has non-smooth third conjugate space**. Rainwater Seminar Notes, University of Washington.
 - Ivan Niven, Herbert S. Zuckerman (1972). [An Introduction to the Theory of Numbers. Third Edition](<https://lccn.loc.gov/73178149>). John Wiley & Sons.
 - B. Grünbaum (1972). [Arrangements and Spreads](<https://doi.org/10.1090/cbms/010>). CBMS Regional Conference Series in Mathematics.
 - Victor L. Klee, editor (1972). [Convexity. Reprinted with Corrections](<https://ci.nii.ac.jp/ncid/BA22574233>). American Mathematical Society.
+- Carl B. Allendoerfer, Cletus O. Oakley (1972). [Fundamentals of Freshman Mathematics](<https://lccn.loc.gov/74037087>). McGraw-Hill.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups I](<https://doi.org/10.1007/978-3-642-50275-0>). Springer eBooks.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups II](<https://doi.org/10.1007/978-3-642-51640-5>). Springer eBooks.
+- Carl B. Allendoerfer, Cletus O. Oakley (1972). **Instructor’s Manual to Accompany Fundamentals of Freshman Mathematics**. Tom McAnally Collection, University of Central Arkansas Archives.
 - G. Lumer (1972). [Quelques aspects de la théorie des algèbres uniformes et des espaces de Hardy](<https://ci.nii.ac.jp/ncid/BA2641122X>). Département de mathématiques, Université de Sherbrooke.
 - Bruce A. Finlayson (1972). [The Method of Weighted Residuals and Variational Principles: With Application in Fluid Mechanics, Heat and Mass Transfer](<https://doi.org/10.1016/s0076-5392(08)x6031-x>). Mathematics in Science and Engineering.
+- Carl B. Allendoerfer, Cletus O. Oakley (1973). [Fundamentos de matemáticas universitarias](<https://biblioteca.unap.edu.pe/opac_css/index.php?lvl=notice_display&id=119404>). McGraw-Hill Interamericana.
+- Mahlon M. Day (1973). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-09000-8>). Springer-Verlag.
+- Carl B. Allendoerfer (1974). [Calculus of Several Variables and Differentiable Manifolds](<https://lccn.loc.gov/73014790>). Macmillan.
 - Ralph Tyrrell Rockafellar (1974). [Conjugate Duality and Optimization](<https://doi.org/10.1137/1.9781611970524>). Society for Industrial and Applied Mathematics eBooks.
 - Carl E. Pearson, editor (1974). [Handbook of Applied Mathematics: Selected Results and Methods](<https://lccn.loc.gov/74006298>). Van Nostrand Reinhold.
 - Branko Grünbaum (1974). [Lectures on Arrangements](<https://hdl.handle.net/1773/15699>). University of Washington.
@@ -95,7 +134,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland (1976). [Introduction to Partial Differential Equations](<https://openlibrary.org/books/OL4876057M/Introduction_to_partial_differential_equations>). Princeton University Press.
 - Robert B. Warfield (1976). [Nilpotent Groups](<https://doi.org/10.1007/bfb0080152>). Lecture notes in mathematics.
 - George F. Carrier, Carl E. Pearson (1976). [Partial Differential Equations: Theory and Technique](<https://www.sciencedirect.com/book/9780121604509/partial-differential-equations>). Academic Press.
+- Carl B. Allendoerfer, Cletus O. Oakley, Donald R. Kerr, Jr. (1977). [Elementary Functions](<https://lccn.loc.gov/76010242>). McGraw-Hill.
 - Robert E. Odeh, D. B. Owen, Z. W. Birnbaum, L. Fisher, compilers (1977). [Pocket Book of Statistical Tables](<https://books.google.com/books/about/Pocket_Book_of_Statistical_Tables.html?id=yI64AAAAIAAJ>). Marcel Dekker.
+- Carl B. Allendoerfer, Cletus O. Oakley (1978). [Fundamentos de álgebra](<https://iris.sena.edu.co/Record/26563/Details?sid=1551856>). Libros McGraw-Hill.
 - Branko Grünbaum, G. C. Shephard (1978). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf>). University of Washington.
 - Nicolas R. Coleff, Miguel E. Herrera (1978). [Les Courants Résiduels Associés à une Forme Méromorphe](<https://doi.org/10.1007/bfb0068349>). Lecture notes in mathematics.
 - Frank H. Brownell (1978). [Real Variables and Hilbert Space Operators for Scientists](<https://lccn.loc.gov/78103032>). University Microfilms International.
@@ -104,10 +145,12 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Akira Ishimaru (1978). [Wave Propagation and Scattering in Random Media. Volume 1, Single Scattering and Transport Theory](<https://doi.org/10.1016/b978-0-12-374701-3.x5001-7>). Academic Press.
 - Akira Ishimaru (1978). [Wave Propagation and Scattering in Random Media. Volume 2, Multiple Scattering, Turbulence, Rough Surfaces, and Remote Sensing](<https://doi.org/10.1016/c2013-0-10906-3>). Academic Press.
 - Edwin Hewitt, Kenneth A. Ross (1979). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-1-4419-8638-2>). Springer.
+- Carl B. Allendoerfer, Cletus O. Oakley (1979). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 
 ## 1980s
 
 - Ivan Niven, Herbert S. Zuckerman (1980). [An Introduction to the Theory of Numbers. Fourth Edition](<https://lccn.loc.gov/79024869>). John Wiley & Sons.
+- Carl B. Allendoerfer, Cletus O. Oakley (1980). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - Bruce A. Finlayson (1980). [Nonlinear Analysis in Chemical Engineering](<https://lccn.loc.gov/79041698>). McGraw-Hill Chemical Engineering Series.
 - Neal Koblitz (1980). [p-adic Analysis: A Short Course on Recent Work](<https://doi.org/10.1017/CBO9780511526107>). Cambridge University Press.
 - Norman E. Breslow, Nick E. Day (1980). [Statistical Methods in Cancer Research. Volume I: The Analysis of Case-Control Studies](<https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-I-The-Analysis-Of-Case-Control-Studies-1980>). International Agency for Research on Cancer.
@@ -119,6 +162,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - M. Scott Osborne, Garth Warner (1981). [The Theory of Eisenstein Systems](<https://lccn.loc.gov/81010804>). Academic Press.
 - Akira Ishimaru (1981). [Распространение и рассеяние волн в случайно-неоднородных средах. Т. 1. Однократное рассеяние и теория переноса](<https://library.tsc.ru/document/ucat?docid=RU%2F%D0%A2%D0%9D%D0%A6+%D0%A1%D0%9E+%D0%A0%D0%90%D0%9D%2FUCAT%2F535%2F%D0%98859-194599&mode=extended>). Мир.
 - Akira Ishimaru (1981). [Распространение и рассеяние волн в случайно-неоднородных средах. Т. 2. Многократное рассеяние, турбулентность, шероховатые поверхности и дистанционное зондирование](<https://opac.mpei.ru/OpacUnicode/index.php?url=%2Fnotices%2Findex%2FIdNotice%3A235582%2FSource%3Adefault>). Мир.
+- Carl B. Allendoerfer, Cletus O. Oakley (1982). [Fundamentos de matemáticas universitarias](<https://opacbiblioteca.unibe.edu.do/bib/11854>). McGraw-Hill.
 - Gerald B. Folland, Elias M. Stein (1982). [Hardy Spaces on Homogeneous Groups](<https://press.princeton.edu/books/ebook/9780691222455/hardy-spaces-on-homogeneous-groups-pdf>). Princeton University Press.
 - Neal Koblitz, editor (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the Conference Sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Birkhäuser.
 - Cliff Lunneborg, Robert D. Abbott (1983). [Elementary Multivariate Analysis for the Behavioral Sciences: Applications of Basic Structure](<https://stat.uw.edu/node/10208>).
@@ -135,6 +179,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland (1984). [Real Analysis: Modern Techniques and Their Applications](<https://books.google.com/books/about/Real_Analysis.html?id=AnIPAQAAMAAJ>). John Wiley & Sons.
 - Jürgen Franke, Wolfgang Karl Härdle, Doug Martin, Sonderforschungsbereich-Stochastische Mathematische Modelle. (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
 - Richard Startz (1984). [Study Guide to Accompany Dornbusch and Fischer: Macro-economics](<https://ci.nii.ac.jp/ncid/BA3652519X>). McGraw-Hill.
+- Carl B. Allendoerfer, Cletus O. Oakley (1985). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - Joseph P. Romano, Andrew F. Siegel (1986). [Counterexamples in Probability and Statistics](<https://katalog.bibliothek.kit.edu/bib/6351>). Wadsworth & Brooks/Cole Advanced Books & Software.
 - Galen R. Shorack, Jon A. Wellner (1986). [Empirical Processes with Applications to Statistics](<https://lccn.loc.gov/85012428>). John Wiley & Sons.
 - Gunther Uhlmann (1986). [Microlocal Analysis and Scattering Theory](<https://hdl.handle.net/1783.1/63294>). VIII Escuela Latinoamericana de Matemáticas.
@@ -147,6 +192,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Sibe Mardešić, Jack Segal (1987). [Geometric Topology and Shape Theory](<https://doi.org/10.1007/bfb0081412>). Lecture notes in mathematics.
 - Norman E. Breslow, Nick E. Day (1987). [Statistical Methods in Cancer Research. Volume II: The Design and Analysis of Cohort Studies](<https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-II-The-Design-And-Analysis-Of-Cohort-Studies-1986>). International Agency for Research on Cancer.
 - Richard Startz (1987). **Study Guide to Accompany Dornbusch and Fischer Macroeconomics**. McGraw-Hill.
+- Carl B. Allendoerfer, Cletus O. Oakley (1988). [Fundamentos de matemáticas universitarias](<https://biblioeco.unsa.edu.ar/pmb/opac_css/index.php?lvl=notice_display&id=4860>). McGraw-Hill.
 - Ramesh Gangolli, Veeravalli S. Varadarajan (1988). [Harmonic Analysis of Spherical Functions on Real Reductive Groups](<https://doi.org/10.1007/978-3-642-72956-0>). Springer eBooks.
 - George F. Carrier, Carl E. Pearson (1988). [Partial Differential Equations: Theory and Technique](<https://lccn.loc.gov/87028925>). Academic Press.
 - Andrew F. Siegel (1988). [Statistics and Data Analysis: An Introduction](<https://bkp.upatras.gr/Record/77114/Details>). Wiley.
@@ -159,7 +205,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1990s
 
 - Caspar R. Curjel (1990). [Exercises in Multivariable and Vector Calculus](<https://katalog.bibliothek.kit.edu/bib/1110106>). McGraw-Hill.
+- Carl B. Allendoerfer, Cletus O. Oakley (1990). [Fundamentos de matemáticas universitarias](<https://pmb.unjbg.edu.pe/opac_css/index.php?lvl=notice_display&id=36484>). McGraw-Hill.
 - Carl E. Pearson, editor (1990). [Handbook of Applied Mathematics: Selected Results and Methods](<https://doi.org/10.1007/978-1-4684-1423-3>). Van Nostrand Reinhold.
+- Carl B. Allendoerfer, Cletus O. Oakley (1990). [Matemáticas universitarias](<https://catalogo.ut.edu.co/cgi-bin/koha/opac-detail.pl?biblionumber=50624>). McGraw-Hill Latinoamericana.
 - Randall LeVeque (1990). [Numerical Methods for Conservation Laws](<https://amath.washington.edu/research/publications/numerical-methods-conservation-laws>). Birkhauser-Verlag Basel.
 - Andrew F. Siegel (1990). **Practical Business Statistics with StatPad**. Irwin.
 - F. James Rohlf (1990). [Proceedings of the Michigan Morphometrics Workshop](<https://deepblue.lib.umich.edu/handle/2027.42/49535>).
@@ -329,6 +377,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Giovanni Alessandrini, Gunther Uhlmann, editors (2003). [Inverse Problems: Theory and Applications](<https://doi.org/10.1090/conm/333>). American Mathematical Society.
 - R. R. Phelps (2003). [Lectures on Choquet’s Theorem. Second Edition, Electronic Issue](<https://search.library.upatras.gr/Record/978-3-540-48719-7/Details>). Springer Berlin Heidelberg.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2003). [Makroökonomik](<https://d-nb.info/967187117>). Oldenbourg.
+- Carl B. Allendoerfer, Cletus O. Oakley (2003). [Matemáticas universitarias](<https://catalogo.culturameta.gov.co/cgi-bin/koha/opac-detail.pl?biblionumber=172>). McGraw-Hill.
 - James D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Springer New York.
 - Eric Zivot, Jiahui Wang (2003). [Modeling Financial Time Series with S-PLUS](<https://link.springer.com/book/10.1007/978-0-387-21763-5>). Springer New York.
 - Bruce A. Finlayson (2003). [Nonlinear Analysis in Chemical Engineering](<https://www.chemecomp.com/resale/Nonlinear/index.htm>). Ravenna Park Publishing.
@@ -533,6 +582,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Robert E. O’Malley (2014). [Historical Developments in Singular Perturbations](<https://doi.org/10.1007/978-3-319-11924-3>). Springer eBooks.
 - Stephen A. Mitchell (2014). [Homology of adjoint orbits via Morse theory](<https://sites.math.washington.edu/~mitchell/Morse/adjoint.pdf>). University of Washington.
 - Bruce A. Finlayson (2014). [Introduction to Chemical Engineering Computing](<https://www.wiley.com/en-ie/shop/general-introductory-chemical-engineering/introduction-to-chemical-engineering-computing-2nd-edition-updated-p-9781118888315>). John Wiley & Sons.
+- Richard S. Pierce (2014). [Introduction to the Theory of Abstract Algebras](<https://store.doverpublications.com/products/9780486799421>). Dover Publications.
 - Peter Guttorp (2014). [Kriging](<https://sites.stat.washington.edu/peter/PASI/PASI_Lecture1_Kriging.pdf#page=3>). 2014 Pan-American Advanced Study Institute on Spatio-Temporal Statistics.
 - R. R. Phelps (2014). [Lectures on Choquet’s Theorem. Springer MyCopy Printing](<https://books.google.com/books?id=7MfDoQEACAAJ>). Springer My Copy UK.
 - Jonathon D. Brown (2014). [Linear Models in Matrix Form: A Hands-On Approach for the Behavioral Sciences](<https://doi.org/10.1007/978-3-319-11734-8>). Springer eBooks.
@@ -547,6 +597,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Matthew M. Conroy, Jennifer L. Taggart (2015). [An Introduction to Mathematical Reasoning](<https://sites.math.washington.edu/~conroy/m300-general/ConroyTaggartIMR.pdf>). University of Washington.
 - Christian Hennig, Marina Meila, Fionn Murtagh, Roberto Rocci (2015). [Handbook of Cluster Analysis](<https://www.routledge.com/Handbook-of-Cluster-Analysis/Hennig-Meila-Murtagh-Rocci/p/book/9780367570408>). Chapman & Hall/CRC.
 - Stephen A. Mitchell (2015). [Injectives and Ext](<https://sites.math.washington.edu/~mitchell/Algh/ext.pdf>). University of Washington.
+- Richard S. Pierce (2015). [Introduction to the Theory of Abstract Algebras](<https://store.doverpublications.com/products/9780486789989>). Dover Publications.
 - Stephen A. Mitchell (2015). [Lecture on CW-complexes](<https://sites.math.washington.edu/~mitchell/Atop/cw.pdf>). University of Washington.
 - Angus Chung (2015). [Notes on Homological Algebra](<https://sites.math.washington.edu/~mitchell/Algh/chung.pdf>). University of Washington.
 - Barry Mazur, William A. Stein (2015). [Prime Numbers and the Riemann Hypothesis](<https://doi.org/10.1017/cbo9781316182277>). Cambridge University Press eBooks.
