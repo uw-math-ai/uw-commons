@@ -9,7 +9,9 @@ import Mathlib.Analysis.Convex.Segment
 
 Victor Klee and George J. Minty, *How Good Is the Simplex Algorithm?*,
 UW Mathematics Technical Report 22 (1970). The proceedings version appeared in
-*Inequalities III* (1972), pp. 159–175. [Proceedings scan][KleeMinty].
+*Inequalities III* (1972), pp. 159–175. The definitions of vertices and edges
+are in §2, p. 160. The deformed cube appears in §4, pp. 162–164.
+[Proceedings scan][KleeMinty].
 
 This is UW Commons milestone **2. Vertices and edges** in `roadmaps/KleeMinty.md`.
 The roadmap's normalized rational model of the Klee–Minty construction uses
@@ -64,6 +66,16 @@ A segment is convex, so Mathlib's open-segment face condition suffices. -/
 private abbrev Tight (ε : ℚ) (x : Fin n → ℚ) (i : Fin n) (c : Bool) : Prop :=
   (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x
 
+/-- A feasible point can be extended away from any point satisfying its active bounds.
+This places it in the open segment from that point to a feasible point. -/
+theorem exists_mem_openSegment_of_activeBounds_subset {x y : Fin n → ℚ}
+    (hx : x ∈ feasibleSet ε n)
+    (hy : TauCeti.activeSet (constraintNormal ε) constraintThreshold x ⊆
+      TauCeti.activeSet (constraintNormal ε) constraintThreshold y) :
+    ∃ z ∈ feasibleSet ε n, x ∈ openSegment ℚ y z := by
+  rw [feasibleSet_eq_polyhedron] at hx ⊢
+  exact exists_mem_openSegment_of_activeSet_subset hx hy
+
 private theorem tight_of_mem_openSegment {x y z : Fin n → ℚ}
     (hx : x ∈ feasibleSet ε n) (hy : y ∈ feasibleSet ε n) (hz : z ∈ openSegment ℚ x y)
     {i : Fin n} {c : Bool} (h : Tight ε z i c) : Tight ε x i c ∧ Tight ε y i c := by
@@ -74,10 +86,10 @@ private theorem exists_mem_openSegment_of_tight {x y : Fin n → ℚ}
     (hx : x ∈ feasibleSet ε n)
     (htight : ∀ i c, Tight ε x i c → Tight ε y i c) :
     ∃ z ∈ feasibleSet ε n, x ∈ openSegment ℚ y z := by
-  rw [feasibleSet_eq_polyhedron] at hx ⊢
-  exact exists_mem_openSegment_of_activeSet_subset hx fun j hj => htight j.1 j.2 hj
+  exact exists_mem_openSegment_of_activeBounds_subset hx fun j hj => htight j.1 j.2 hj
 
-private theorem endpointPoint_eq_bound (choices : Fin n → Bool) (i : Fin n) :
+/-- Each endpoint point satisfies the bound selected at each coordinate. -/
+theorem endpointPoint_eq_bound (choices : Fin n → Bool) (i : Fin n) :
     endpointPoint ε choices i =
       if choices i then 1 - lowerBound ε i (endpointPoint ε choices)
       else lowerBound ε i (endpointPoint ε choices) := by
@@ -93,7 +105,8 @@ private theorem tight_endpointPoint (choices : Fin n → Bool) (i : Fin n) :
     Tight ε (endpointPoint ε choices) i (choices i) :=
   mem_activeSet_iff_bound.mpr (endpointPoint_eq_bound choices i)
 
-private theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+/-- Each feasible coordinate has distinct lower and upper bounds. -/
+theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {x : Fin n → ℚ} (hx : Feasible ε x) (i : Fin n) :
     lowerBound ε i x < 1 - lowerBound ε i x := by
   cases n with
@@ -151,6 +164,14 @@ private theorem lowerBound_eq_of_tight_before {x y : Fin n → ℚ} (i : Fin n)
       exact congrArg (lowerEndpoint ε) (coord_eq_of_tight i.castSucc
         (fun j hj => Or.inr (h j (hj.trans_lt Fin.castSucc_lt_succ))))
 
+/-- Tightness at all the selected bounds determines the endpoint point. -/
+theorem eq_endpointPoint_of_eq_bound {x : Fin n → ℚ} (choices : Fin n → Bool)
+    (h : ∀ i, x i = if choices i then 1 - lowerBound ε i x else lowerBound ε i x) :
+    x = endpointPoint ε choices := by
+  funext i
+  exact coord_eq_of_tight i fun j _ =>
+    Or.inr ⟨choices j, mem_activeSet_iff_bound.mpr (h j), tight_endpointPoint choices j⟩
+
 /-- The extreme points of the deformed cube are exactly the endpoint points. -/
 theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → ℚ} :
     x ∈ (feasibleSet ε n).extremePoints ℚ ↔ ∃ choices, endpointPoint ε choices = x := by
@@ -182,9 +203,11 @@ theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n 
     have h := tight_endpointPoint (ε := ε) choices j
     exact Or.inr ⟨choices j, (tight_of_mem_openSegment hy hz hseg h).1, h⟩
 
-private theorem tight_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+/-- An endpoint point has exactly the selected bound active at each coordinate. -/
+theorem tight_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Bool) (i : Fin n) (c : Bool) :
-    Tight ε (endpointPoint ε a) i c ↔ a i = c := by
+    (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold (endpointPoint ε a) ↔
+      a i = c := by
   have hx := endpointPoint_feasible_of_lt_half hε₀ hε a
   exact ⟨choice_eq_of_tight (lowerBound_lt_upperBound hε₀ hε hx i)
       (tight_endpointPoint a i), fun h => h ▸ tight_endpointPoint a i⟩

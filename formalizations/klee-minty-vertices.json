@@ -1,0 +1,66 @@
+{
+  "scope": "paper",
+  "papers": [
+    {
+      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, UW Mathematics Technical Report 22 (1970), published in Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175",
+      "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf",
+      "results": [
+        {
+          "reference": "§2, p. 160, and §4, pp. 162–163, the vertices of the normalized cube as independently defined extreme points",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.mem_extremePoints_iff",
+          "file": "UWCommons/KleeMinty/Vertices.lean"
+        },
+        {
+          "reference": "§2, p. 160, and §4, pp. 162–164, the edges of the normalized cube as independently defined segment faces",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.adjacent_iff_exists_choices",
+          "file": "UWCommons/KleeMinty/Graph.lean"
+        },
+        {
+          "reference": "§4, pp. 162–163, cube instance, combinatorial equivalence through the partial endpoint assignments",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.nonempty_convex_face_iff_existsUnique",
+          "file": "UWCommons/KleeMinty/Faces.lean"
+        },
+        {
+          "reference": "§4, pp. 162–163, cube instance of class (n, 2n), full affine span",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.affineSpan_feasibleSet_eq_top",
+          "file": "UWCommons/KleeMinty/Faces.lean"
+        },
+        {
+          "reference": "§4, pp. 162–163, cube instance of class (n, 2n), the 2n distinct facets",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.card_facets",
+          "file": "UWCommons/KleeMinty/Faces.lean"
+        },
+        {
+          "reference": "§4, pp. 163–164, the reflected last-coordinate path through all 2^n vertices for every rational 0 < ε < 1/2",
+          "declaration": "UWCommons.KleeMinty.reflected_hamiltonian_path",
+          "file": "UWCommons/KleeMinty/ReflectedPath.lean"
+        },
+        {
+          "reference": "§4, p. 163, successive interval constraints, at ε = 1/10 via the Chvátal matrix formulation (Linear Programming, Chapter 4)",
+          "declaration": "UWCommons.KleeMinty.chvatalFeasible_iff",
+          "file": "UWCommons/KleeMinty/Coordinates.lean"
+        },
+        {
+          "reference": "§4, p. 163, maximize the final coordinate, with the positive objective scale for Chvátal's formulation",
+          "declaration": "UWCommons.KleeMinty.kleeMintyObj_eq_scale_mul_last",
+          "file": "UWCommons/KleeMinty/Coordinates.lean"
+        },
+        {
+          "reference": "§7, pp. 171–172, simplex paths maximizing the nonbasic gradient, in the original Chvátal dictionary variable units",
+          "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_maximizes_nonbasic_gradient",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
+          "reference": "§8, p. 174, equation (36), the 2^n − 1 pivot cube witness for Dantzig's rule, with its complete normalized edge trajectory and optimum. Pinned Cslib Frontier supplies dantzigRun_kleeMinty and isGreatest_kleeMinty in Chvátal's coordinates",
+          "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
+          "reference": "§1, p. 159, and §8, p. 175, no polynomial pivot budget suffices for the family of cube instances",
+          "declaration": "UWCommons.KleeMinty.polynomial_fuel_exhausted",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        }
+      ]
+    }
+  ]
+}
