@@ -457,7 +457,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew F. Siegel (2003). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA75173343>). McGraw-Hill/Irwin.
 - Andrew F. Siegel (2003). **Practical Business Statistics (Chinese translation of edition 5)**. McGraw-Hill/Irwin.
 - Mark S. Handcock (2003). [Problems and Solutions for Density Estimation](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec7.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
-- Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs that Really Count](<https://doi.org/10.5948/9781614442080>). American Mathematical Society eBooks.
+- Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs That Really Count: The Art of Combinatorial Proof](<https://doi.org/10.5948/9781614442080>). Mathematical Association of America.
 - Zelda B. Zabinsky (2003). [Stochastic Adaptive Search for Global Optimization](<https://doi.org/10.1007/978-1-4419-9182-9>). Nonconvex optimization and its applications.
 - Mark S. Handcock (2003). [The Relative Distribution](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec10.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - W. O. Criminale, T. L. Jackson, R. D. Joslin (2003). [Theory and Computation of Hydrodynamic Stability](<https://doi.org/10.1017/cbo9780511550317>). Cambridge University Press.
