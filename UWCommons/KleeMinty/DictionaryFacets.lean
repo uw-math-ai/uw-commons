@@ -2,6 +2,7 @@ module
 
 public import UWCommons.KleeMinty.Faces
 public import UWCommons.KleeMinty.NormalizedDictionary
+import UWCommons.KleeMinty.DictionaryBasis
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Logic.Equiv.Prod
 import Mathlib.Tactic.NormNum
@@ -43,27 +44,36 @@ theorem liftDictionary_var_endpointPoint_eq_zero_iff (a : Fin n → Bool) (i : F
 @[expose] def dictionaryFacet (u : Fin (n + n)) : Set (Fin n → ℚ) :=
   {y ∈ feasibleSet (1 / 10) n | liftDictionary y u = 0}
 
+/-- An original variable vanishes on the corresponding lower-bound facet. -/
+@[simp] theorem dictionaryFacet_castAdd (i : Fin n) :
+    dictionaryFacet (Fin.castAdd n i) = singleBoundFace (1 / 10) (i, false) := by
+  ext y
+  rw [dictionaryFacet, mem_ofPred_eq, liftDictionary_castAdd_eq_zero_iff]
+  simpa only [Bool.false_eq_true, ite_false]
+    using (mem_singleBoundFace_iff (ε := 1 / 10) (x := y) (i := i) (b := false)).symm
+
+/-- An upper-row slack vanishes on the corresponding upper-bound facet. -/
+@[simp] theorem dictionaryFacet_natAdd (i : Fin n) :
+    dictionaryFacet (Fin.natAdd n i) = singleBoundFace (1 / 10) (i, true) := by
+  ext y
+  rw [dictionaryFacet, mem_ofPred_eq, liftDictionary_natAdd_eq_zero_iff]
+  simpa only [ite_true]
+    using (mem_singleBoundFace_iff (ε := 1 / 10) (x := y) (i := i) (b := true)).symm
+
 private def variableBound (n : ℕ) : Fin (n + n) ≃ Fin n × Bool :=
   (finSumFinEquiv.symm.trans (Equiv.boolProdEquivSum (Fin n)).symm).trans (Equiv.prodComm _ _)
 
 private theorem dictionaryFacet_eq_singleBoundFace (u : Fin (n + n)) :
     dictionaryFacet u = singleBoundFace (1 / 10) (variableBound n u) := by
-  ext y
   induction u using Fin.addCases with
   | left i =>
-    rw [dictionaryFacet, mem_ofPred_eq, liftDictionary_castAdd_eq_zero_iff]
-    rw [show variableBound n (Fin.castAdd n i) = (i, false) by
-      rw [variableBound, Equiv.trans_apply, Equiv.trans_apply, finSumFinEquiv_symm_apply_castAdd]
-      rfl]
-    simpa only [Bool.false_eq_true, ite_false]
-      using (mem_singleBoundFace_iff (ε := 1 / 10) (x := y) (i := i) (b := false)).symm
+    rw [dictionaryFacet_castAdd, variableBound, Equiv.trans_apply, Equiv.trans_apply,
+      finSumFinEquiv_symm_apply_castAdd]
+    rfl
   | right i =>
-    rw [dictionaryFacet, mem_ofPred_eq, liftDictionary_natAdd_eq_zero_iff]
-    rw [show variableBound n (Fin.natAdd n i) = (i, true) by
-      rw [variableBound, Equiv.trans_apply, Equiv.trans_apply, finSumFinEquiv_symm_apply_natAdd]
-      rfl]
-    simpa only [ite_true]
-      using (mem_singleBoundFace_iff (ε := 1 / 10) (x := y) (i := i) (b := true)).symm
+    rw [dictionaryFacet_natAdd, variableBound, Equiv.trans_apply, Equiv.trans_apply,
+      finSumFinEquiv_symm_apply_natAdd]
+    rfl
 
 /-- The facet variables of Klee and Minty's §7 are exactly the lifted dictionary
 variables. Each facet is the zero set of a unique such variable on the cube. -/

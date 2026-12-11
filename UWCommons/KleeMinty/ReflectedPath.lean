@@ -3,6 +3,8 @@ module
 public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.Objective
 public import PaperLib.Analysis.Holder.HilbertCurve.GrayCode
+public import PaperLib.Combinatorics.Words.GrayCode
+import Mathlib.Data.Fin.Rev
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic.Linarith
@@ -26,6 +28,7 @@ path with strictly increasing final coordinate.
 public section
 
 open Set
+open PaperLib.Coding
 open PaperLib.Nat
 
 namespace UWCommons.KleeMinty
@@ -95,23 +98,6 @@ private theorem lowerEndpoint_lt_upperEndpoint_of_two (hε₀ : 0 ≤ ε) (hε :
 @[expose] def reflectedChoices (n N : ℕ) (i : Fin n) : Bool :=
   (grayCode N).testBit i
 
-/-- The finite Gray code enumerates all endpoint choices. -/
-theorem reflectedChoices_bijective (n : ℕ) :
-    Function.Bijective (fun i : Fin (2 ^ n) => reflectedChoices n i) := by
-  apply (Fintype.bijective_iff_injective_and_card _).mpr
-  refine ⟨?_, by rw [Fintype.card_fin, Fintype.card_pi_const, Fintype.card_bool]⟩
-  intro a b h
-  apply (grayCodeEquiv n).injective
-  apply Fin.ext
-  apply Nat.eq_of_testBit_eq
-  intro j
-  by_cases hj : j < n
-  · simpa only [val_grayCodeEquiv, reflectedChoices] using congrFun h ⟨j, hj⟩
-  · rw [Nat.testBit_lt_two_pow ((grayCodeEquiv n a).isLt.trans_le
-      (Nat.pow_le_pow_right (by decide) (Nat.le_of_not_gt hj))),
-      Nat.testBit_lt_two_pow ((grayCodeEquiv n b).isLt.trans_le
-      (Nat.pow_le_pow_right (by decide) (Nat.le_of_not_gt hj)))]
-
 /-- The vertex in the reflected order at index `N`, with arbitrary rational deformation. -/
 @[expose] def reflectedVertex (ε : ℚ) (n N : ℕ) : Fin n → ℚ :=
   endpointPoint ε (reflectedChoices n N)
@@ -129,6 +115,52 @@ theorem reflectedChoices_reverse {N : ℕ} (hN : N < 2 ^ (n + 1)) :
     rw [flipChoice_of_ne _ i.castSucc_ne_last, reflectedChoices, Fin.val_castSucc,
       Nat.testBit_two_pow_of_ne i.isLt.ne', Bool.xor_false]
 
+/-- The dictionary bits read from low to high are PaperLib's reflected words in
+reverse coordinate order. -/
+theorem reflectedChoices_eq_binaryReflectedGrayCode (i : Fin (2 ^ n)) (j : Fin n) :
+    boolEquivZModTwo (reflectedChoices n i j) = binaryReflectedGrayCode n i j.rev := by
+  induction n with
+  | zero => exact j.elim0
+  | succ n ih =>
+    by_cases hi : (i : ℕ) < 2 ^ n
+    · rw [binaryReflectedGrayCode_succ_lt hi]
+      induction j using Fin.lastCases with
+      | last =>
+        simp [reflectedChoices, testBit_grayCode, Nat.testBit_lt_two_pow hi,
+          Nat.testBit_lt_two_pow i.isLt]
+      | cast j =>
+        rw [Fin.rev_castSucc, Fin.cons_succ]
+        exact ih ⟨i, hi⟩ j
+    · have hge := Nat.le_of_not_gt hi
+      rw [binaryReflectedGrayCode_succ_ge hge]
+      induction j using Fin.lastCases with
+      | last =>
+        simp [reflectedChoices, testBit_grayCode,
+          Nat.testBit_of_two_pow_le_and_two_pow_add_one_gt hge i.isLt,
+          Nat.testBit_lt_two_pow i.isLt]
+      | cast j =>
+        rw [Fin.rev_castSucc, Fin.cons_succ]
+        have h := congrFun (reflectedChoices_reverse i.isLt) j.castSucc
+        rw [flipChoice_of_ne _ j.castSucc_ne_last] at h
+        rw [← h]
+        have hlt : 2 ^ (n + 1) - 1 - (i : ℕ) < 2 ^ n := by
+          have := Nat.two_pow_pos n
+          have hpow : 2 ^ (n + 1) = 2 * 2 ^ n := pow_succ' _ _
+          omega
+        exact ih ⟨_, hlt⟩ j
+
+/-- The finite Gray code enumerates all endpoint choices. -/
+theorem reflectedChoices_bijective (n : ℕ) :
+    Function.Bijective (fun i : Fin (2 ^ n) => reflectedChoices n i) := by
+  let encode : (Fin n → Bool) ≃ (Fin n → ZMod 2) :=
+    (Equiv.piCongrLeft' (fun _ : Fin n => Bool) Fin.revPerm).trans
+      (Equiv.piCongrRight fun _ => boolEquivZModTwo)
+  apply (encode.bijective.of_comp_iff' _).mp
+  convert binaryReflectedGrayCode_bijective n using 1
+  funext i j
+  change boolEquivZModTwo (reflectedChoices n i j.rev) = _
+  rw [reflectedChoices_eq_binaryReflectedGrayCode, Fin.rev_rev]
+
 /-- Reversing the reflected order is the last-coordinate reflection. -/
 theorem reflectedVertex_reverse {N : ℕ} (hN : N < 2 ^ (n + 1)) :
     reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1 - N) =
@@ -139,13 +171,16 @@ theorem reflectedVertex_reverse {N : ℕ} (hN : N < 2 ^ (n + 1)) :
 theorem choices_last_lower_half {N : ℕ} (hN : N < 2 ^ n) :
     reflectedChoices (n + 1) N (Fin.last n) = false := by
   have hN' := hN.trans (Nat.pow_lt_pow_right (by decide : 1 < 2) (Nat.lt_succ_self n))
-  simp [reflectedChoices, testBit_grayCode, Nat.testBit_lt_two_pow hN, Nat.testBit_lt_two_pow hN']
+  apply boolEquivZModTwo.injective
+  rw [reflectedChoices_eq_binaryReflectedGrayCode (⟨N, hN'⟩ : Fin (2 ^ (n + 1))),
+    binaryReflectedGrayCode_succ_lt hN, Fin.rev_last, Fin.cons_zero, boolEquivZModTwo_false]
 
 /-- At an upper-half index, the new endpoint choice is upper. -/
 theorem choices_last_upper_half {N : ℕ} (hlo : 2 ^ n ≤ N) (hhi : N < 2 ^ (n + 1)) :
     reflectedChoices (n + 1) N (Fin.last n) = true := by
-  simp [reflectedChoices, testBit_grayCode, Nat.testBit_of_two_pow_le_and_two_pow_add_one_gt hlo hhi,
-    Nat.testBit_lt_two_pow hhi]
+  apply boolEquivZModTwo.injective
+  rw [reflectedChoices_eq_binaryReflectedGrayCode (⟨N, hhi⟩ : Fin (2 ^ (n + 1))),
+    binaryReflectedGrayCode_succ_ge hlo, Fin.rev_last, Fin.cons_zero, boolEquivZModTwo_true]
 
 private theorem choices_castSucc_upper_half {N : ℕ} (hN : N < 2 ^ (n + 1)) (i : Fin n) :
     reflectedChoices (n + 1) N i.castSucc = reflectedChoices n (2 ^ (n + 1) - (N + 1)) i := by

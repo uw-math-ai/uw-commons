@@ -22,22 +22,6 @@ namespace UWCommons.KleeMinty.DeformedCube
 
 variable {n : ℕ} {ε : ℚ}
 
-/-- The bounds on coordinates in the prefix agree with those in the larger cube. -/
-theorem lowerBound_castSucc (x : Fin (n + 1) → ℚ) (i : Fin n) :
-    lowerBound ε i.castSucc x = lowerBound ε i (Fin.init x) := by
-  cases n with
-  | zero => exact i.elim0
-  | succ n =>
-    cases i using Fin.cases with
-    | zero => rw [show (0 : Fin (n + 1)).castSucc = 0 from rfl, lowerBound_zero, lowerBound_zero]
-    | succ i => rw [Fin.castSucc_succ, lowerBound_succ, lowerBound_succ, Fin.init]
-
-/-- Removing the final coordinate preserves feasibility. -/
-theorem Feasible.init {x : Fin (n + 1) → ℚ} (hx : Feasible ε x) : Feasible ε (Fin.init x) := by
-  rw [feasible_iff_bounds] at hx ⊢
-  intro i
-  simpa only [← lowerBound_castSucc, Fin.init] using hx i.castSucc
-
 /-- The lower end of the interval to be appended, as a function of the prefix. -/
 private def appendLower (ε : ℚ) : (n : ℕ) → Module.Dual ℚ (Fin n → ℚ)
   | 0 => 0

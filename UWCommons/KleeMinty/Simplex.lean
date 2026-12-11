@@ -71,13 +71,14 @@ theorem normalizedVisit_eq_frontier_dictionary (n fuel : ℕ) :
   · rw [min_eq_left h.le]
   · rw [min_eq_right (Nat.le_of_not_gt h)]
 
-/-- A step with a unique gradient-maximizing neighbor in the sense of Klee and
-Minty, §7, p. 172. The objective is `orientation` times coordinate `i`. -/
+/-- An improving step with a unique gradient-maximizing neighbor in the sense of
+Klee and Minty, §7, p. 172. The objective is `orientation` times coordinate `i`. -/
 @[expose] def StrictGradientStep {n : ℕ} (D : Dictionary (Fin (n + n)) ℚ)
     (i : Fin n) (orientation : ℚ) (z : Fin n → ℚ) : Prop :=
   (∀ y, Adjacent (1 / 10) (dictionaryPoint D) y →
     ∃! u, u ∉ D.basis ∧ 0 < liftDictionary y u) ∧
   ∃ s ∉ D.basis, Adjacent (1 / 10) (dictionaryPoint D) z ∧ 0 < liftDictionary z s ∧
+    0 < orientation * nonbasicGradient D i s z ∧
     ∀ ⦃y⦄, Adjacent (1 / 10) (dictionaryPoint D) y → y ≠ z →
       ∀ u ∉ D.basis, 0 < liftDictionary y u →
         orientation * nonbasicGradient D i u y < orientation * nonbasicGradient D i s z
@@ -394,6 +395,34 @@ theorem nonbasicGradient_eq_scaled_objCoeff {N : ℕ} (hN : N < 2 ^ (n + 1))
   exact (congrArg (nonbasicGradient (vertexDictionary (n + 1) N) (Fin.last n) u) hline).trans
     (nonbasicGradient_dictionaryRayPoint (equivalent_vertexDictionary hN) hs hpos.ne')
 
+/-- The absolute last-coordinate gradient of every oriented edge, in the units
+of its entering facet variable. The coordinate pair indexes the changed bound. -/
+theorem abs_nonbasicGradient_eq_pow_div_scale {N : ℕ} (hN : N < 2 ^ (n + 1))
+    {y : Fin (n + 1) → ℚ} (hy : Adjacent (1 / 10) (vertex (n + 1) N) y)
+    {u : Fin ((n + 1) + (n + 1))} (hu : u ∉ (vertexDictionary (n + 1) N).basis)
+    (hpos : 0 < liftDictionary y u) :
+    |nonbasicGradient (vertexDictionary (n + 1) N) (Fin.last n) u y| =
+      10 ^ (n - (pair u : ℕ)) / scale n := by
+  rw [nonbasicGradient_eq_scaled_objCoeff hN hy hu hpos, abs_div, abs_of_pos (scale_pos n),
+    abs_objCoeff_eq_pow hu, Nat.add_sub_cancel]
+
+/-- Klee and Minty, §7, p. 173, inequality (33) in Chvátal's units.
+The scaled unit interval has absolute gradient `1 / scale (n + 1)` in both
+directions. This is strictly below `1 / 10` times the absolute gradient of
+every oriented edge of the preceding cube. -/
+theorem appendFacet_gradient_lt_scaled_prefix_gradient {N : ℕ} (hN : N < 2 ^ (n + 1))
+    {y : Fin (n + 1) → ℚ} (hy : Adjacent (1 / 10) (vertex (n + 1) N) y)
+    {u : Fin ((n + 1) + (n + 1))} (hu : u ∉ (vertexDictionary (n + 1) N).basis)
+    (hpos : 0 < liftDictionary y u) :
+    1 / scale (n + 1) <
+      (1 / 10) * |nonbasicGradient (vertexDictionary (n + 1) N) (Fin.last n) u y| := by
+  rw [abs_nonbasicGradient_eq_pow_div_scale hN hy hu hpos, scale_succ, ← mul_div_assoc,
+    ← div_div]
+  apply (div_lt_div_iff_of_pos_right (scale_pos n)).mpr
+  have hpow : (1 : ℚ) ≤ 10 ^ (n - (pair u : ℕ)) := one_le_pow₀ (by norm_num)
+  exact (by norm_num : (1 / 100 : ℚ) < (1 / 10) * 1).trans_le
+    (mul_le_mul_of_nonneg_left hpow (by norm_num))
+
 /-- The actual pivot maximizes Klee and Minty's nonbasic gradient among all
 geometric neighbors, using the original dictionary variables as units. -/
 theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) - 1)
@@ -432,10 +461,12 @@ theorem dantzigStep_strictGradientStep {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
     StrictGradientStep (vertexDictionary (n + 1) N) (Fin.last n) 1 (vertex (n + 1) (N + 1)) := by
   obtain ⟨r, s, hstep, _, hadj⟩ := dantzigStep_edge hN
   have he := ((vertexDictionary _ N).dantzigStep_eq_pivot_iff.mp hstep).1
-  have hs := ((vertexDictionary _ N).dantzigEntering_eq_some_iff.mp he).1
+  obtain ⟨hs, hcost, _, _⟩ := (vertexDictionary _ N).dantzigEntering_eq_some_iff.mp he
   obtain ⟨hpos, hmax⟩ := dantzigStep_maximizes_nonbasic_gradient hN hstep
   have hN' : N < 2 ^ (n + 1) := by omega
-  refine ⟨fun _ => adjacent_vertex_unique_nonbasic_pos hN', s, hs, hadj, hpos, ?_⟩
+  refine ⟨fun _ => adjacent_vertex_unique_nonbasic_pos hN', s, hs, hadj, hpos, ?_, ?_⟩
+  · rw [one_mul, nonbasicGradient_eq_scaled_objCoeff hN' hadj hs hpos]
+    exact div_pos hcost (scale_pos n)
   intro y hy hne u hu hypos
   simp only [one_mul]
   apply lt_of_le_of_ne (hmax hy u hu hypos)
@@ -506,13 +537,15 @@ theorem reverse_strictGradientStep {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
     rw [hsrc, reflectLast_last, reflectLast_last, ← hLift, ← neg_div]
     congr 1
     ring
-  obtain ⟨-, s, hs, _, hpos, hmax⟩ := dantzigStep_strictGradientStep hM
+  obtain ⟨-, s, hs, _, hpos, himproving, hmax⟩ := dantzigStep_strictGradientStep hM
   obtain ⟨_, _, _, _, hadj⟩ := dantzigStep_edge hN
   have hN' : N + 1 < 2 ^ (n + 1) := by omega
   refine ⟨fun _ => adjacent_vertex_unique_nonbasic_pos hN',
-    reflectVariable s, (hvar s).mpr hs, hadj.symm, ?_, ?_⟩
+    reflectVariable s, (hvar s).mpr hs, hadj.symm, ?_, ?_, ?_⟩
   · rw [hLift, ← hdest]
     exact hpos
+  · rw [one_mul, hdest, hgrad] at himproving
+    simpa only [neg_one_mul] using himproving
   intro y hy hne u hu hypos
   have hy' : Adjacent (1 / 10) (vertex (n + 1) M) (reflectLast y) :=
     hsrc ▸ Adjacent.reflectLast tenth_nonneg tenth_lt_half hy

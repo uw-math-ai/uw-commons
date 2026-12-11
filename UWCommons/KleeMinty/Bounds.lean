@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import UWCommons.KleeMinty.DeformedCube
+import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
 # Uniform coordinate bounds for the Klee–Minty deformed cube
@@ -43,6 +44,22 @@ theorem feasible_iff_bounds {x : Fin n → ℚ} :
   | succ n =>
     simp only [Fin.forall_fin_succ, feasible_succ_iff, lowerBound_zero, lowerBound_succ,
       sub_zero, upperEndpoint]
+
+/-- The bounds on coordinates in the prefix agree with those in the larger cube. -/
+theorem lowerBound_castSucc (x : Fin (n + 1) → ℚ) (i : Fin n) :
+    lowerBound ε i.castSucc x = lowerBound ε i (Fin.init x) := by
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    cases i using Fin.cases with
+    | zero => rw [show (0 : Fin (n + 1)).castSucc = 0 from rfl, lowerBound_zero, lowerBound_zero]
+    | succ i => rw [Fin.castSucc_succ, lowerBound_succ, lowerBound_succ, Fin.init]
+
+/-- Removing the final coordinate preserves feasibility. -/
+theorem Feasible.init {x : Fin (n + 1) → ℚ} (hx : Feasible ε x) : Feasible ε (Fin.init x) := by
+  rw [feasible_iff_bounds] at hx ⊢
+  intro i
+  simpa only [← lowerBound_castSucc, Fin.init] using hx i.castSucc
 
 /-- Each feasible coordinate has distinct lower and upper bounds. -/
 theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)

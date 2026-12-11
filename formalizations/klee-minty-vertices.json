@@ -11,7 +11,7 @@
           "file": "UWCommons/KleeMinty/Vertices.lean"
         },
         {
-          "reference": "§2, p. 160, one-dimensional faces, §4, pp. 162–163, combinatorial equivalence to a cube, and §7, p. 171, adjacency by one disappearing active bound. Nondegenerate segment faces of the rational cube join exactly the endpoint points differing in one choice.",
+          "reference": "§2, p. 160, one-dimensional faces, §4, pp. 162–163, combinatorial equivalence to a cube, and §7, p. 171, adjacency by one disappearing active bound. Nondegenerate segment faces of the rational cube join exactly the endpoint points differing in one choice. Segment endpoints are extreme by Tau Ceti's affine-independent convex-hull theorem.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.adjacent_iff_exists_choices",
           "file": "UWCommons/KleeMinty/Graph.lean"
         },
@@ -96,7 +96,7 @@
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–164, class (d, 2d) increasing path. Page 164 describes ‘writing down the table for d = k − 1 and then repeating it in reverse order’. For every rational 0 < ε < 1/2 the Lean theorem proves unique occurrence of each vertex, adjacency at consecutive indices, and StrictMono of the last coordinate from 0 at the origin to 1 at the final unit vector.",
+          "reference": "§4, pp. 162–164, class (d, 2d) increasing path. Page 164 describes ‘writing down the table for d = k − 1 and then repeating it in reverse order’. For every rational 0 < ε < 1/2 the Lean theorem proves unique occurrence of each vertex, adjacency at consecutive indices, and StrictMono of the last coordinate from 0 at the origin to 1 at the final unit vector. The finite enumeration and reflected halves are transported from PaperLib's binary-reflected Gray code.",
           "declaration": "UWCommons.KleeMinty.reflected_hamiltonian_path",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
@@ -126,6 +126,11 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
+          "reference": "§7, p. 173, inequality (33) with the facet-variable scaling in (34)–(35). With δ = 1/10 and τ = 100^d for the lift from dimension d to d + 1, the scaled interval's absolute gradient 1/τ is strictly below δ times every absolute edge gradient in the preceding cube. Frontier's reduced-cost formula gives the preceding gradients in the lifted facet-variable units.",
+          "declaration": "UWCommons.KleeMinty.Chvatal.appendFacet_gradient_lt_scaled_prefix_gradient",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
           "reference": "§7, p. 171, moving along an edge by increasing its entering nonbasic variable. In each dictionary reached before termination, the projected feasible ray sweeps the entire edge up to the strictly positive ratio of the leaving row.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_sweeps_edge",
           "file": "UWCommons/KleeMinty/Simplex.lean"
@@ -136,7 +141,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, p. 172, definition of symmetric simplex path, and p. 173, equation (31) in the proof of (29), specialized to the rational cube at ε = 1/10. The path visits all vertices once. At every compared neighbor exactly one nonbasic variable is positive. The path strictly maximizes its nonbasic gradient forward for the last coordinate and backward for its negation, using the same lifted facet variables. The proof uses Frontier’s reduced costs and PaperLib’s Gray-code reflection identity.",
+          "reference": "§7, p. 172, definition of symmetric simplex path, and p. 173, equation (31) in the proof of (29), specialized to the rational cube at ε = 1/10. The path visits all vertices once. At every compared neighbor exactly one nonbasic variable is positive. The chosen gradient is positive and strictly maximal forward for the last coordinate and backward for its negation, using the same lifted facet variables. The proof uses Frontier’s reduced costs and PaperLib’s Gray-code reflection identity.",
           "declaration": "UWCommons.KleeMinty.normalized_symmetric_simplex_path",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -151,7 +156,7 @@
           "file": "UWCommons/KleeMinty/FuelBound.lean"
         },
         {
-          "reference": "§1, p. 159, and §8, pp. 174–175, equation (36) and the standard-form row and variable counts. For every real polynomial in those two counts, some positive-dimensional instance has a larger exact pivot count and exhausts every budget allowed by the polynomial. The proof bounds monomials using Mathlib's multivariate polynomial API and imports the exact count from Frontier's dantzigRun_kleeMinty.",
+          "reference": "§1, p. 159, and §8, pp. 174–175, equation (36) and the standard-form row and variable counts. For every real polynomial in those two counts, some positive-dimensional instance has a larger exact pivot count and exhausts every budget allowed by the polynomial. The proof specializes the eventual result obtained by substituting (X, 2X) and comparing its univariate growth with the exact pivot count from Frontier's dantzigRun_kleeMinty.",
           "declaration": "UWCommons.KleeMinty.bivariate_polynomial_fuel_exhausted",
           "file": "UWCommons/KleeMinty/FuelBound.lean"
         },
