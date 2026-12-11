@@ -251,6 +251,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1993). [Efficient and Adaptive Estimation for Semiparametric Models](<https://lccn.loc.gov/92033799>). Johns Hopkins University Press.
 - Mathematical Society of Japan (1993). [Encyclopedic Dictionary of Mathematics](<https://books.google.com/books?id=WHjO9K6xEm4C>). MIT Press.
 - Hans G. Othmer, Philip K. Maini, James D. Murray, editor (1993). [Experimental and Theoretical Advances in Biological Pattern Formation](<https://doi.org/10.1007/978-1-4615-2433-5>). Plenum Press.
+- Elias M. Stein (1993). [Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals](<https://doi.org/10.1515/9781400883929>). Princeton Mathematical Series.
 - Neal Koblitz (1993). [Introduction to Elliptic Curves and Modular Forms, Second Edition](<https://doi.org/10.1007/978-1-4612-0909-6>). Springer.
 - James D. Murray (1993). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08542-4>). Springer Berlin Heidelberg.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992](<https://lccn.loc.gov/93022016>). Birkhäuser Boston.
