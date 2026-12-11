@@ -192,6 +192,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Carl B. Allendoerfer, Cletus O. Oakley (1982). [Fundamentos de matemáticas universitarias](<https://opacbiblioteca.unibe.edu.do/bib/11854>). McGraw-Hill.
 - Gerald B. Folland, Elias M. Stein (1982). [Hardy Spaces on Homogeneous Groups](<https://press.princeton.edu/books/ebook/9780691222455/hardy-spaces-on-homogeneous-groups-pdf>). Princeton University Press.
 - Neal Koblitz, editor (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the Conference Sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Birkhäuser.
+- John Crowley, Richard A. Johnson (1982). [Survival Analysis: Proceedings of the Special Topics Meeting](<https://www.jstor.org/stable/i397288>). Institute of Mathematical Statistics.
 - Cliff Lunneborg, Robert D. Abbott (1983). [Elementary Multivariate Analysis for the Behavioral Sciences: Applications of Basic Structure](<https://stat.uw.edu/node/10208>).
 - William R. Mallgren (1983). [Formal Specification of Interactive Graphics Programming Languages](<https://mitpress.mit.edu/9780262131919/formal-specification-of-interactive-graphics-programming-languages/>). The MIT Press.
 - Carl E. Pearson, editor (1983). [Handbook of Applied Mathematics: Selected Results and Methods](<https://lccn.loc.gov/82020223>). Van Nostrand Reinhold.
@@ -318,6 +319,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Victor L. Klee, Stan Wagon (1997). [Alte und neue ungelöste Probleme in der Zahlentheorie und Geometrie der Ebene](<https://doi.org/10.1007/978-3-0348-6073-4>). Birkhäuser Basel eBooks.
 - Stephen A. Mitchell (1997). [An Outline of Homology Theory](<https://sites.math.washington.edu/~mitchell/Morse/hom.pdf>). University of Washington.
 - R. Blümel, William P. Reinhardt (1997). [Chaos in Atomic Physics](<https://doi.org/10.1017/cbo9780511524509>). Cambridge University Press eBooks.
+- Stephanie Green, Jacqueline Benedetti, John Crowley (1997). [Clinical Trials in Oncology](<https://openlibrary.org/books/OL9451485M>). Chapman & Hall.
 - Stephen A. Mitchell (1997). [CW-complexes](<https://sites.math.washington.edu/~mitchell/Morse/cw.pdf>). University of Washington.
 - Elizabeth Thompson, Ivar-Harry Pawlowtzki, J. G. Edwards (1997). [Genetic Mapping of Disease Genes](<https://shop.elsevier.com/books/genetic-mapping-of-disease-genes/pawlowtzki/978-0-08-057270-3>).
 - Stephen J. Turnovsky (1997). [International Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262201117/international-macroeconomic-dynamics/>). The MIT Press.
@@ -384,6 +386,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Martina Morris, Annette Bernhardt, Mark S. Handcock, Marc A. Scott (2001). [Divergent Paths Economic Mobility in the New American Labor Market](<https://www.russellsage.org/publications/divergent-paths>).
 - Mark Kot (2001). [Elements of Mathematical Ecology](<https://amath.washington.edu/research/publications/elements-mathematical-ecology>). Cambridge University Press.
 - Richard L. Smith (2001). [Environmental Statistics](<https://rls.sites.oasis.unc.edu/postscript/rs/envnotes.pdf>). NSF–CBMS Regional Conference on Environmental Statistics.
+- John Crowley (2001). [Handbook of Statistics in Clinical Oncology](<https://openlibrary.org/books/OL9455078M>). Marcel Dekker.
 - R. R. Phelps (2001). [Lectures on Choquet’s Theorem. Second Edition](<https://doi.org/10.1007/b76887>). Springer Berlin Heidelberg.
 - Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (2001). [Linear Algebra: Modules for Interactive Learning Using Maple 6](<https://lccn.loc.gov/00061852>). Addison-Wesley.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2001). [Macroeconomics](<https://obnb.uk/p10034657-macroeconomics>). McGraw-Hill.
@@ -425,6 +428,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume II](<https://doi.org/10.1017/cbo9780511610257>). Cambridge University Press.
 - Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume III](<https://doi.org/10.1017/cbo9780511610264>). Cambridge University Press.
 - Mark S. Handcock (2003). [Basic Distributional Concepts](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec2.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
+- Stephanie Green, Jacqueline Benedetti, John Crowley (2003). [Clinical Trials in Oncology](<https://search.worldcat.org/title/123253282>). Chapman & Hall/CRC.
 - Steven Vogel (2003). [Comparative Biomechanics: Life's Physical World](<https://api.pageplace.de/preview/DT0400.9781400840953_A23920073/preview-9781400840953_A23920073.pdf#page=13>). Princeton University Press.
 - Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Graduate Texts in Mathematics 221, Springer, 2003.
 - J. L. Nazareth (2003). [Differentiable Optimization and Equation Solving](<https://doi.org/10.1007/b97521>). Springer eBooks.
@@ -467,6 +471,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Danyu Y. Lin, Patrick J. Heagerty, editors (2004). [Proceedings of the Second Seattle Symposium in Biostatistics: Analysis of Correlated Data](<https://doi.org/10.1007/978-1-4419-9076-1>). Springer.
 - Harvey Checkoway, Neil E. Pearce, David Kriebel (2004). [Research Methods in Occupational Epidemiology](<https://doi.org/10.1093/acprof:oso/9780195092424.001.0001>). Oxford University Press eBooks.
 - Serkan Hoşten, Jon Lee, Rekha R. Thomas (2004). [Trends in Optimization](<https://doi.org/10.1090/psapm/061>). Proceedings of symposia in applied mathematics.
+- Stephanie Green, Jacqueline Benedetti, John Crowley (2004). [米国SWOGに学ぶがん臨床試験の実践 : 臨床医と統計家の協調をめざして](<https://ndlsearch.ndl.go.jp/books/R100000002-I000007474549>). Igaku-Shoin (医学書院), Tokyo.
 - Geof H. Givens, Jennifer A. Hoeting (2005). [Computational Statistics](<https://orbiscascade-washington.primo.exlibrisgroup.com/permalink/01ALLIANCE_UW/1juclfo/alma99132479700001452>). John Wiley & Sons.
 - Thomas R. Fleming, David P. Harrington (2005). [Counting Processes and Survival Analysis](<https://doi.org/10.1002/9781118150672>). Wiley.
 - Jon A. Wellner (2005). [Empirical Processes: Theory and Applications](<https://sites.stat.washington.edu/jaw/RESEARCH/TALKS/Delft/emp-proc-delft-big.pdf>). University of Washington.
@@ -491,6 +496,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - James R. Morrow, K. Kodaira (2006). [Complex Manifolds](<https://doi.org/10.1090/chel/355>). American Mathematical Society eBooks.
 - John M. Lee (2006). [Fredholm operators and Einstein metrics on conformally compact manifolds](<https://doi.org/10.1090/memo/0864>). Memoirs of the American Mathematical Society.
 - Author unrecorded (2006). [Geometric Proof of Associativity](<https://wstein.org/simuw06/handouts/geomgroup/index.html>). Summer Institute for Mathematics at the University of Washington.
+- John Crowley, Donna Pauler Ankerst (2006). [Handbook of Statistics in Clinical Oncology](<https://ci.nii.ac.jp/ncid/BA75048272>). Chapman & Hall/CRC.
 - Theo S. Eicher, Cecilia García-Peñalosa (2006). [Institutions, Development, and Economic Growth](<https://doi.org/10.7551/mitpress/3811.001.0001>). The MIT Press.
 - Bruce A. Finlayson (2006). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/0471776688>). Wiley eBooks.
 - Rekha R. Thomas (2006). [Lectures in Geometric Combinatorics](<https://doi.org/10.1090/stml/033>). Student mathematical library.
@@ -618,6 +624,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - James D. Murray (2011). [Математическая биология. Том II. Пространственные модели и их приложения в биомедицине](<https://urss.ru/cgi-bin/db.pl?blang=ru&id=123802&lang=Ru&page=Book>). НИЦ «Регулярная и хаотическая динамика» / Институт компьютерных исследований.
 - William Stein (2012). [Algebraic Number Theory, a Computational Approach](<https://wstein.org/books/ant/ant.pdf>). William Stein, author-hosted textbook.
 - Warner, Garth (2012). [Categorical Homotopy Theory](<https://hdl.handle.net/1773/19589>).
+- Stephanie Green, Jacqueline Benedetti, Angela Smith, John Crowley (2012). [Clinical Trials in Oncology](<https://www.routledge.com/Clinical-Trials-in-Oncology-Third-Edition/Green-Benedetti-Smith-Crowley/p/book/9781439814482>). Chapman & Hall/CRC.
 - Srikanth B. Iyengar, Reiner Hermann (2012). [Commutative algebra for modular representations of finite groups](<https://sites.math.washington.edu/~pischool/Notes/Iyengar-Notes.pdf>). Seattle Summer π-School on Cohomology and Support in Representation Theory.
 - Daniel K. Nakano (2012). [Complexity for Modules over the Lie Superalgebra gl(m|n)](<https://sites.math.washington.edu/~pischool/Notes/Nakano.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
 - Paul Balmer, Moritz Groth (2012). [Descent techniques in modular representation theory](<https://sites.math.washington.edu/~pischool/Notes/Balmer-Notes.pdf>). Seattle Summer π-School on Cohomology and Support in Representation Theory.
@@ -628,6 +635,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Warner, Garth (2012). [Fibrations and Sheaves](<https://hdl.handle.net/1773/20977>).
 - Jon F. Carlson (2012). [Generic kernels and other constructions](<https://sites.math.washington.edu/~pischool/Notes/Carlson.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
 - Alejandro Adem, Jon Carlson, Stewart Priddy, Peter Webb, editors (2012). [Group Representations: Cohomology, Group Actions and Topology. Electronic edition](<https://doi.org/10.1090/pspum/063>). American Mathematical Society.
+- John Crowley, Antje Hoering (2012). [Handbook of Statistics in Clinical Oncology](<https://doi.org/10.1201/b11800>). Chapman & Hall/CRC.
 - Warner, Garth (2012). [Homotopical Topos Theory](<https://hdl.handle.net/1773/19722>).
 - Bruce A. Finlayson (2012). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/9781118309599>). Wiley eBooks.
 - Gunther Uhlmann, editor (2012). [Inverse Problems and Applications: Inside Out II](<https://doi.org/10.1017/9781139424417>). Cambridge University Press.
@@ -669,6 +677,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Theo S. Eicher, John H. Mutti, Michelle H. Turnovsky (2013). [国际经济学](<https://aijiaocai.com/textbook/details?textbook_id=490040>). 格致出版社、上海三联书店、上海人民出版社.
 - James D. Murray (2013). [生物数学: 第1卷 第3版](<https://www.sanmin.com.tw/product/index/003603295>). 世界图书出版公司.
 - James D. Murray (2013). [生物数学: 第2卷 第3版](<https://megbook.com.tw/mall/detail.jsp?proID=2029643>). 世界图书出版公司.
+- Stephanie Green, Jacqueline Benedetti, Angela Smith, John Crowley (2013). [米国SWOGに学ぶがん臨床試験の実践](<https://ci.nii.ac.jp/ncid/BB13647628>). Igaku-Shoin (医学書院), Tokyo.
 - Mark Kot (2014). [A First Course in the Calculus of Variations](<https://amath.washington.edu/research/publications/first-course-calculus-variations>). American Mathematical Society.
 - Stephen A. Mitchell (2014). [An application of Morse theory to group cohomology](<https://sites.math.washington.edu/~mitchell/Morse/rag.pdf>). University of Washington.
 - François Monard (2014). [An excursion through the art, math and applications of origami](<https://people.ucsc.edu/~fmonard/origamiSIMUW.pdf>). Summer Institute in Mathematics at the University of Washington.
@@ -730,6 +739,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Joseph P. Romano, Andrew F. Siegel (2017). [Counterexamples in Probability and Statistics](<https://doi.org/10.1201/9781315140421>). Chapman & Hall/CRC.
 - Jake VanderPlas (2017). [Data Science mit Python: Das Handbuch für den Einsatz von IPython, Jupyter, NumPy, Pandas, Matplotlib, Scikit-Learn](<https://www.mitp.de/IT-WEB/KI-Data-Science/Data-Science-mit-Python.html>). mitp Verlag.
 - Akira Ishimaru (2017). [Electromagnetic Wave Propagation, Radiation, and Scattering: From Fundamentals to Applications](<https://doi.org/10.1002/9781119079699>). Wiley-IEEE Press.
+- Shigeyuki Matsui, John Crowley (2017). [Frontiers of Biostatistical Methods and Applications in Clinical Oncology](<https://doi.org/10.1007/978-981-10-0126-0>). Springer.
 - Anna R. Karlin, Yuval Peres (2017). [Game Theory, Alive](<https://doi.org/10.1090/mbk/101>). American Mathematical Society eBooks.
 - José Manuel Magallanes Reyes (2017). [Introduction to Data Science for Social and Policy Research: Collecting and Organizing Data with R and Python](<https://doi.org/10.1017/9781316338599>). Cambridge University Press eBooks.
 - John E. Schaufelberger, Len Holm (2017). [Management of Construction Projects: A Constructor’s Perspective](<https://doi.org/10.4324/9781315529097>). Routledge eBooks.
@@ -862,6 +872,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Chirag Shah (2026). [A Hands-On Introduction to Data Science with R](<https://doi.org/10.1017/9781009589024>). Cambridge University Press eBooks.
 - Jonathan D. Bakker (2026). [Applied Multivariate Statistics in R](<https://uw.pressbooks.pub/appliedmultivariatestatistics/>). University of Washington.
 - J. Nathan Kutz (2026). [Data-Driven Modeling & Scientific Computation: Methods for Complex Systems & Big Data](<https://doi.org/10.1093/oso/9780198929093.001.0001>). Oxford University Press.
+- Antje Hoering, Megan Othus, John Crowley (2026). [Handbook of Statistics in Clinical Oncology](<https://www.routledge.com/Handbook-of-Statistics-in-Clinical-Oncology/Hoering-Othus-Crowley/p/book/9781032596952>). Chapman & Hall/CRC.
 - Patricia A. Areán, Michael D. Pullmann (2026). [High-Quality Psychosocial Interventions Research: From Conception to Piloting to Population Based Trials](<https://doi.org/10.1093/oso/9780197681923.001.0001>).
 - Krzysztof Burdzy (2026). [Hypocrisy++: On Philosophy of Probability and Sociology of Ideologies](<https://doi.org/10.1142/14105>). World Scientific.
 - Steven L. Brunton (2026). [Optimization: A Bootcamp for Machine Learning, Inverse Problems, and Control](<https://doi.org/10.1017/9781009755856>). Cambridge University Press eBooks.
