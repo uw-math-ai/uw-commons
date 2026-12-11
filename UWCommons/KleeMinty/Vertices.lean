@@ -12,14 +12,15 @@ import TauCeti.Analysis.Convex.Polyhedron.Extreme
 
 Victor Klee and George J. Minty, *How Good Is the Simplex Algorithm?*,
 UW Mathematics Technical Report 22 (1970), published in *Inequalities III*
-(1972), pp. 159–175. [Proceedings scan][KleeMinty].
+(1972), pp. 159–175. [Original scan][KleeMinty].
 
 This is UW Commons milestone **2. Vertices and edges** in `roadmaps/KleeMinty.md`.
-For the normalized rational deformed-cube model of the simplex lower-bound
-construction, every vertex is obtained by making one endpoint choice per
-coordinate. Two vertices are joined by an edge exactly when their choices
-differ at one index. The proofs apply for `0 ≤ ε < 1 / 2`, including the
-undeformed cube and dimension zero.
+The normalized rational model of the simplex lower-bound construction uses
+`[0, 1]` for the first coordinate and `[ε * x, 1 - ε * x]` for each subsequent
+coordinate, where `x` is its predecessor. Every vertex is obtained by making
+one endpoint choice per coordinate. Two vertices are joined by an edge exactly
+when their choices differ at one index. The proofs apply for `0 ≤ ε < 1 / 2`,
+including the undeformed cube and dimension zero.
 
 The finite half-space presentation uses Tau Ceti's polyhedron API. The
 coordinate recurrence determines a point from its tight endpoint bounds,
@@ -35,9 +36,6 @@ namespace UWCommons.KleeMinty.DeformedCube
 open Set
 
 variable {n : ℕ} {ε : ℚ}
-
-/-- The set of feasible points of the normalized deformed cube. -/
-@[expose] def feasibleSet (ε : ℚ) (n : ℕ) : Set (Fin n → ℚ) := {x | Feasible ε x}
 
 /-- The vertices `x` and `y` are adjacent if their segment is a nondegenerate face of the cube.
 A segment is convex, so Mathlib's open-segment face condition suffices. -/
@@ -76,8 +74,7 @@ private theorem feasible_iff_bounds {x : Fin n → ℚ} :
 private theorem feasibleSet_eq_polyhedron :
     feasibleSet ε n = TauCeti.polyhedron (normal ε) threshold := by
   ext x
-  change Feasible ε x ↔ x ∈ TauCeti.polyhedron (normal ε) threshold
-  rw [feasible_iff_bounds, TauCeti.mem_polyhedron, Prod.forall]
+  rw [mem_feasibleSet, feasible_iff_bounds, TauCeti.mem_polyhedron, Prod.forall]
   have hb (i : Fin n) (c : Bool) :
       threshold (i, c) ≤ normal ε (i, c) x ↔ 0 ≤ slack ε x i c := sub_nonneg.symm
   simp only [hb, Bool.forall_bool, slack_eq, mem_Icc, Bool.false_eq_true, ite_false, ite_true,
@@ -157,7 +154,7 @@ private theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
         (zero_lt_one : (0 : ℚ) < 1)
     | succ j =>
       exact lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε
-        (hx.mem_unitInterval_of_lt_half hε₀ hε j.castSucc)
+        (hx.mem_unitInterval_of_nonneg hε₀ j.castSucc)
 
 private theorem choice_eq_of_slack_eq_zero {x : Fin n → ℚ} {i : Fin n}
     (hwidth : lowerBound ε i x < 1 - lowerBound ε i x) {a b : Bool}
