@@ -3,6 +3,7 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import UWCommons.KleeMinty.Convex
 import Mathlib.Analysis.Convex.Segment
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
@@ -142,6 +143,28 @@ def parameterEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
   left_inv t := Subtype.ext (intervalParameter_parameterPoint hε₀ hε
     (feasible_parameterPoint hε₀ hε t.2))
   right_inv x := Subtype.ext (parameterPoint_intervalParameter hε₀ hε x.2)
+
+/-- The bijection from the ordinary cube changes each coordinate by at most
+`ε`, uniformly in dimension. This quantifies the approximation in §4, p. 163. -/
+theorem abs_parameterPoint_sub_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    {t : Fin n → ℚ} (ht : ∀ i, t i ∈ Icc 0 1) (i : Fin n) :
+    |parameterPoint ε t i - t i| ≤ ε := by
+  have hfeas := feasible_parameterPoint hε₀ hε ht
+  have hbound : lowerBound ε i (parameterPoint ε t) ∈ Icc 0 ε := by
+    cases n with
+    | zero => exact i.elim0
+    | succ n =>
+      cases i using Fin.cases with
+      | zero => simpa only [lowerBound_zero] using (show (0 : ℚ) ∈ Icc 0 ε from ⟨le_rfl, hε₀⟩)
+      | succ j =>
+        rw [lowerBound_succ, lowerEndpoint]
+        have hprev := hfeas.mem_unitInterval_of_nonneg hε₀ j.castSucc
+        exact ⟨mul_nonneg hε₀ hprev.1,
+          (mul_le_mul_of_nonneg_left hprev.2 hε₀).trans_eq (mul_one ε)⟩
+  rw [parameterPoint_eq_interpolation, lineMap_apply_ring', abs_le]
+  have h₀ := mul_nonneg hbound.1 (ht i).1
+  have h₁ := mul_nonneg hbound.1 (sub_nonneg.mpr (ht i).2)
+  exact ⟨by linarith [hbound.2], by linarith [hbound.2]⟩
 
 /-- The fraction of the interval width used by this development's successive
 interpolation. Fractions zero and one select the lower and upper endpoints

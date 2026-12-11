@@ -2,6 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
+public import PaperLib.Combinatorics.SimpleGraph.HammingSubcube
 public import UWCommons.KleeMinty.Vertices
 import Mathlib.Order.Minimal
 import Mathlib.Tactic.NormNum
@@ -201,6 +202,52 @@ theorem mem_extremePoints_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 /
     exact ⟨(endpointPoint_mem_coordinateFace_iff hε₀ hε a b).mpr hb,
       (mem_extremePoints_iff hε₀ hε).mpr ⟨b, rfl⟩⟩
 
+/-- The nonempty faces of the cube with the order inherited from set inclusion. -/
+abbrev NonemptyFace (ε : ℚ) (n : ℕ) :=
+  {F : Set (Fin n → ℚ) // F.Nonempty ∧ Convex ℚ F ∧ IsExtreme ℚ (feasibleSet ε n) F}
+
+/-- Klee and Minty, §4, pp. 162–163. The geometric face order is the order of
+Hamming subcubes of the Boolean cube. -/
+noncomputable def subcubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    SimpleGraph.HammingSubcube (Fin n) Bool ≃o NonemptyFace ε n where
+  toEquiv := Equiv.ofBijective
+    (fun a => ⟨coordinateFace ε a,
+      ⟨facePoint ε a, facePoint_mem_coordinateFace hε₀ hε a⟩,
+      convex_coordinateFace ε a, isExtreme_coordinateFace ε a⟩)
+    ⟨fun a b h => SimpleGraph.HammingSubcube.ext (congrFun
+        (coordinateFace_injective hε₀ hε n (congrArg Subtype.val h))),
+      fun ⟨F, hF⟩ => by
+        obtain ⟨a, ha, -⟩ := (nonempty_convex_face_iff_existsUnique hε₀ hε F).mp hF
+        exact ⟨⟨a⟩, Subtype.ext ha.symm⟩⟩
+  map_rel_iff' {a b} := by
+    change coordinateFace ε a ⊆ coordinateFace ε b ↔ a ≤ b
+    rw [coordinateFace_subset_iff hε₀ hε, SimpleGraph.HammingSubcube.le_iff]
+    exact ⟨fun h i c hc => mem_specifiedBounds.mp (h (mem_specifiedBounds.mpr hc)),
+      fun h ⟨i, c⟩ hc => mem_specifiedBounds.mpr (h i c (mem_specifiedBounds.mp hc))⟩
+
+@[simp] theorem subcubeFaceOrderIso_apply (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : SimpleGraph.HammingSubcube (Fin n) Bool) :
+    ((subcubeFaceOrderIso hε₀ hε a : NonemptyFace ε n) : Set (Fin n → ℚ)) =
+      coordinateFace ε a := by unfold subcubeFaceOrderIso; rfl
+
+/-- The geometric vertices of a face are the endpoint images of the vertices
+of its Hamming subcube. -/
+theorem extremePoints_subcubeFace_eq (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : SimpleGraph.HammingSubcube (Fin n) Bool) :
+    ((subcubeFaceOrderIso hε₀ hε a : NonemptyFace ε n) : Set (Fin n → ℚ)).extremePoints ℚ =
+      endpointPoint ε '' a.verts := by
+  ext x
+  rw [subcubeFaceOrderIso_apply, mem_extremePoints_coordinateFace_iff hε₀ hε]
+  simp only [Set.mem_image, SimpleGraph.HammingSubcube.mem_verts_iff, and_comm]
+
+/-- A face has exactly two choices at each free coordinate. -/
+theorem ncard_extremePoints_subcubeFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : SimpleGraph.HammingSubcube (Fin n) Bool) :
+    (((subcubeFaceOrderIso hε₀ hε a : NonemptyFace ε n) : Set (Fin n → ℚ)).extremePoints ℚ).ncard = 2 ^ a.dim := by
+  rw [extremePoints_subcubeFace_eq hε₀ hε, ncard_image_of_injective _
+    (endpointPoint_injective_of_lt_half hε₀ hε n), ← SimpleGraph.HammingSubcube.coe_vertFinset,
+    ncard_coe_finset, SimpleGraph.HammingSubcube.card_vertFinset, Fintype.card_bool]
+
 private theorem specifiedBounds_none :
     specifiedBounds (fun _ : Fin n => none) = ∅ := by
   ext ⟨i, b⟩
@@ -283,6 +330,18 @@ theorem isFacet_iff_singleBoundFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     have hkj := mem_singleton_iff.mp (hsub hk)
     exact singleton_subset_iff.mpr (hkj ▸ hk)
 
+/-- A face is a facet exactly when its partial assignment fixes one bound. -/
+theorem isFacet_coordinateFace_iff_ncard_specifiedBounds (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : Fin n → Option Bool) : IsFacet ε (coordinateFace ε a) ↔ (specifiedBounds a).ncard = 1 := by
+  rw [isFacet_iff_singleBoundFace hε₀ hε, ncard_eq_one]
+  constructor
+  · rintro ⟨j, hj⟩
+    have ha := coordinateFace_injective hε₀ hε n hj
+    exact ⟨j, (congrArg specifiedBounds ha).trans (specifiedBounds_update_none j)⟩
+  · rintro ⟨j, hj⟩
+    refine ⟨j, congrArg (coordinateFace ε) (specifiedBounds_injective n ?_)⟩
+    exact hj.trans (specifiedBounds_update_none j).symm
+
 theorem singleBoundFace_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     Function.Injective (singleBoundFace ε (n := n)) := by
   intro j k heq
@@ -343,17 +402,15 @@ theorem affineSpan_feasibleSet_eq_top (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
   have hx : x ∈ feasibleSet ε n := (facePoint_mem_coordinateFace hε₀ hε _).1
   have hactive : TauCeti.activeSet (constraintNormal ε) constraintThreshold x = ∅ :=
     (activeSet_facePoint hε₀ hε _).trans specifiedBounds_none
-  rw [eq_top_iff]
-  intro y _
-  have hx' := hx
-  rw [feasibleSet_eq_polyhedron] at hx'
-  obtain ⟨t, ht, hstep⟩ := TauCeti.exists_pos_forall_add_smul_mem_polyhedron hx' (y - x)
-  have hz : x + t • (y - x) ∈ feasibleSet ε n := by
-    rw [feasibleSet_eq_polyhedron]
-    exact hstep t (abs_of_pos ht).le (by simp [hactive])
-  have hspan := (affineSpan ℚ (feasibleSet ε n)).smul_vsub_vadd_mem t⁻¹
-    (subset_affineSpan ℚ _ hz) (subset_affineSpan ℚ _ hx) (subset_affineSpan ℚ _ hx)
-  change t⁻¹ • ((x + t • (y - x)) - x) + x ∈ affineSpan ℚ (feasibleSet ε n) at hspan
-  rwa [add_sub_cancel_left, smul_smul, inv_mul_cancel₀ ht.ne', one_smul, sub_add_cancel] at hspan
+  have hx' : x ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold :=
+    feasibleSet_eq_polyhedron ▸ hx
+  have hface : {y ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold |
+      TauCeti.activeSet (constraintNormal ε) constraintThreshold x ⊆
+      TauCeti.activeSet (constraintNormal ε) constraintThreshold y} =
+      TauCeti.polyhedron (constraintNormal ε) constraintThreshold := by
+    ext y
+    exact ⟨fun h => h.1, fun h => ⟨h, by rw [hactive]; exact empty_subset _⟩⟩
+  rw [feasibleSet_eq_polyhedron, ← hface, UWCommons.Polyhedron.affineSpan_polyhedron_inter_activeSet hx',
+    hactive, UWCommons.Polyhedron.activeDirection_empty, AffineSubspace.mk'_top]
 
 end UWCommons.KleeMinty.DeformedCube

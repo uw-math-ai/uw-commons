@@ -1,7 +1,9 @@
 module
 
 public import UWCommons.KleeMinty.Vertices
+import Mathlib.Analysis.Convex.Segment
 import Mathlib.Tactic.Linarith
+import UWCommons.KleeMinty.Polyhedron
 
 /-!
 # The graph of the deformed cube
@@ -10,6 +12,10 @@ The independently defined segment faces have extreme points at their ends.
 Combining this fact with the active-bound characterization identifies the
 whole geometric graph with the usual cube graph. The bridge to PaperLib's
 graph API is in `UWCommons.KleeMinty.HypercubeGraph`.
+See Klee and Minty, *How Good Is the Simplex Algorithm?*, §2, p. 160,
+§4, pp. 162–163, and §7, p. 171 ([proceedings scan][KleeMinty]).
+
+[KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
 
 public section
@@ -19,6 +25,163 @@ open Set
 namespace UWCommons.KleeMinty.DeformedCube
 
 variable {n : ℕ} {ε : ℚ}
+
+/-- The vertices `x` and `y` are adjacent if their segment is a nondegenerate face of the cube.
+A segment is convex, so Mathlib's open-segment face condition suffices. -/
+@[expose] def Adjacent (ε : ℚ) (x y : Fin n → ℚ) : Prop :=
+  x ≠ y ∧ IsExtreme ℚ (feasibleSet ε n) (segment ℚ x y)
+
+private abbrev Tight (ε : ℚ) (x : Fin n → ℚ) (i : Fin n) (c : Bool) : Prop :=
+  (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x
+
+/-- A feasible point can be extended away from any point satisfying its active bounds.
+This places it in the open segment from that point to a feasible point. -/
+theorem exists_mem_openSegment_of_activeBounds_subset {x y : Fin n → ℚ}
+    (hx : x ∈ feasibleSet ε n)
+    (hy : TauCeti.activeSet (constraintNormal ε) constraintThreshold x ⊆
+      TauCeti.activeSet (constraintNormal ε) constraintThreshold y) :
+    ∃ z ∈ feasibleSet ε n, x ∈ openSegment ℚ y z := by
+  rw [feasibleSet_eq_polyhedron] at hx ⊢
+  exact UWCommons.Polyhedron.exists_mem_openSegment_of_activeSet_subset hx hy
+
+private theorem tight_of_mem_openSegment {x y z : Fin n → ℚ}
+    (hx : x ∈ feasibleSet ε n) (hy : y ∈ feasibleSet ε n) (hz : z ∈ openSegment ℚ x y)
+    {i : Fin n} {c : Bool} (h : Tight ε z i c) : Tight ε x i c ∧ Tight ε y i c := by
+  rw [feasibleSet_eq_polyhedron] at hx hy
+  exact TauCeti.mem_activeSet_of_mem_openSegment hx hy hz h
+
+private theorem exists_mem_openSegment_of_tight {x y : Fin n → ℚ}
+    (hx : x ∈ feasibleSet ε n)
+    (htight : ∀ i c, Tight ε x i c → Tight ε y i c) :
+    ∃ z ∈ feasibleSet ε n, x ∈ openSegment ℚ y z := by
+  exact exists_mem_openSegment_of_activeBounds_subset hx fun j hj => htight j.1 j.2 hj
+
+private theorem lowerBound_eq_of_tight_before {x y : Fin n → ℚ} (i : Fin n)
+    (h : ∀ j < i, ∃ c, Tight ε x j c ∧ Tight ε y j c) :
+    lowerBound ε i x = lowerBound ε i y := by
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    cases i using Fin.cases with
+    | zero => simp only [lowerBound_zero]
+    | succ i =>
+      rw [lowerBound_succ, lowerBound_succ]
+      exact congrArg (lowerEndpoint ε) (coord_eq_of_eq_or_activeBounds i.castSucc
+        (fun j hj => Or.inr (h j (hj.trans_lt Fin.castSucc_lt_succ))))
+
+/-- For endpoint points whose choices differ only at `k`, their segment consists of
+the feasible points at which each shared endpoint constraint is active. -/
+theorem segment_eq_of_one_choice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    {a b : Fin n → Bool} {k : Fin n} (hk : a k ≠ b k)
+    (hsame : ∀ i ≠ k, a i = b i) :
+    segment ℚ (endpointPoint ε a) (endpointPoint ε b) =
+      {z ∈ feasibleSet ε n | ∀ i ≠ k,
+        (i, a i) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold z} := by
+  let x := endpointPoint ε a
+  let y := endpointPoint ε b
+  have hx := endpointPoint_feasible_of_lt_half hε₀ hε a
+  have hy := endpointPoint_feasible_of_lt_half hε₀ hε b
+  have hleft {z : Fin n → ℚ} (hz : z ∈ segment ℚ x y) :
+      z ∈ feasibleSet ε n ∧ ∀ i ≠ k, Tight ε z i (a i) := by
+    refine ⟨(convex_feasibleSet ε n).segment_subset hx hy hz, ?_⟩
+    intro i hi
+    have hxt := TauCeti.mem_activeSet.mp (endpointPoint_bound_active (ε := ε) a i)
+    have hyt : Tight ε y i (a i) := (hsame i hi).symm ▸ endpointPoint_bound_active b i
+    obtain ⟨r, s, _, _, hrs, rfl⟩ := hz
+    apply TauCeti.mem_activeSet.mpr
+    change constraintNormal ε (i, a i) (r • x + s • y) = _
+    rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul, hxt,
+      TauCeti.mem_activeSet.mp hyt, ← add_mul, hrs, one_mul]
+  refine Subset.antisymm (fun _ => hleft) ?_
+  rintro z ⟨hz, htight⟩
+  change z ∈ segment ℚ x y
+  have hybound : lowerBound ε k y = lowerBound ε k x :=
+    lowerBound_eq_of_tight_before k fun i hi => ⟨a i,
+      (hsame i hi.ne).symm ▸ endpointPoint_bound_active b i, endpointPoint_bound_active a i⟩
+  have hzbound : lowerBound ε k z = lowerBound ε k x :=
+    lowerBound_eq_of_tight_before k fun i hi =>
+      ⟨a i, htight i hi.ne, endpointPoint_bound_active a i⟩
+  have hwidth : lowerBound ε k x ≤ 1 - lowerBound ε k x :=
+    (lowerBound_lt_upperBound hε₀ hε hx k).le
+  have hzk : z k ∈ segment ℚ (x k) (y k) := by
+    have hz' := feasible_iff_bounds.mp hz k
+    rw [hzbound] at hz'
+    have ha := endpointPoint_eq_bound (ε := ε) a k
+    have hb := endpointPoint_eq_bound (ε := ε) b k
+    change x k = (if a k then 1 - lowerBound ε k x else lowerBound ε k x) at ha
+    change y k = (if b k then 1 - lowerBound ε k y else lowerBound ε k y) at hb
+    rw [segment_eq_Icc', ha, hb, hybound]
+    cases hka : a k <;> cases hkb : b k
+    · exact (hk (hka.trans hkb.symm)).elim
+    · simpa only [Bool.false_eq_true, ite_false, ite_true, min_eq_left hwidth, max_eq_right hwidth]
+        using hz'
+    · simpa only [Bool.false_eq_true, ite_false, ite_true, min_eq_right hwidth, max_eq_left hwidth]
+        using hz'
+    · exact (hk (hka.trans hkb.symm)).elim
+  obtain ⟨r, s, hr, hs, hrs, hcoord⟩ := hzk
+  let w : Fin n → ℚ := r • x + s • y
+  have hw : w ∈ segment ℚ x y := ⟨r, s, hr, hs, hrs, rfl⟩
+  have hzw : w = z := by
+    funext i
+    apply coord_eq_of_eq_or_activeBounds i
+    intro j _
+    obtain rfl | hj := eq_or_ne j k
+    · exact Or.inl hcoord
+    · exact Or.inr ⟨a j, (hleft hw).2 j hj, htight j hj⟩
+  exact hzw ▸ hw
+
+/-- Endpoint vertices are adjacent exactly when their endpoint choices differ at one index. -/
+theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b : Fin n → Bool) :
+    Adjacent ε (endpointPoint ε a) (endpointPoint ε b) ↔
+      ∃ k, a k ≠ b k ∧ ∀ i ≠ k, a i = b i := by
+  let x := endpointPoint ε a
+  let y := endpointPoint ε b
+  have hx := endpointPoint_feasible_of_lt_half hε₀ hε a
+  have hy := endpointPoint_feasible_of_lt_half hε₀ hε b
+  have hinj := endpointPoint_injective_of_lt_half hε₀ hε n
+  change Adjacent ε x y ↔ _
+  constructor
+  · intro hadj
+    obtain ⟨k, hk⟩ : ∃ k, a k ≠ b k := by
+      by_contra! h
+      exact hadj.1 (congrArg (endpointPoint ε) (funext h))
+    refine ⟨k, hk, fun i hi => ?_⟩
+    by_contra hne
+    let c := Function.update a k (b k)
+    let w := endpointPoint ε c
+    have hwx : w ≠ x := hinj.ne fun h => hk (by simpa [c] using (congrFun h k).symm)
+    have hwy : w ≠ y := hinj.ne fun h => hne (by simpa [c, hi] using congrFun h i)
+    let : Invertible (2 : ℚ) := invertibleOfNonzero (by decide)
+    let m := midpoint ℚ x y
+    have hm₀ : m ∈ openSegment ℚ x y := midpoint_mem_openSegment x y
+    have hm := openSegment_subset_segment ℚ x y hm₀
+    have hw := endpointPoint_feasible_of_lt_half hε₀ hε c
+    have htight (j : Fin n) (d : Bool) (hd : Tight ε m j d) : Tight ε w j d := by
+      obtain ⟨hxd, hyd⟩ := tight_of_mem_openSegment hx hy hm₀ hd
+      apply (tight_endpointPoint_iff hε₀ hε c j d).mpr
+      obtain rfl | hj := eq_or_ne j k
+      · simpa [c] using (tight_endpointPoint_iff hε₀ hε b j d).mp hyd
+      · simpa [c, hj] using (tight_endpointPoint_iff hε₀ hε a j d).mp hxd
+    obtain ⟨z, hz, hseg⟩ := exists_mem_openSegment_of_tight (hadj.2.subset hm) htight
+    have hwmem := hadj.2.left_mem_of_mem_openSegment hw hz hm hseg
+    have hext := (mem_extremePoints_iff hε₀ hε).mpr ⟨c, rfl⟩
+    exact hwx (hext.2 hx hy (mem_openSegment_of_ne_left_right hwx.symm hwy.symm hwmem)).symm
+  · rintro ⟨k, hk, hsame⟩
+    refine ⟨hinj.ne (fun h => hk (congrFun h k)), ?_⟩
+    change IsExtreme ℚ (feasibleSet ε n) (segment ℚ (endpointPoint ε a) (endpointPoint ε b))
+    rw [segment_eq_of_one_choice hε₀ hε hk hsame, feasibleSet_eq_polyhedron]
+    let s : Set (Fin n × Bool) := {j | j.1 ≠ k ∧ j.2 = a j.1}
+    convert TauCeti.isExtreme_polyhedron_inter_setOf_subset_activeSet
+      (f := constraintNormal ε) (c := constraintThreshold) s using 2
+    ext z
+    constructor
+    · rintro ⟨hz, h⟩
+      refine ⟨hz, ?_⟩
+      rintro ⟨i, c⟩ ⟨hi, hc⟩
+      change c = a i at hc
+      exact hc.symm ▸ h i hi
+    · rintro ⟨hz, h⟩
+      exact ⟨hz, fun i hi => h (show (i, a i) ∈ s from ⟨hi, rfl⟩)⟩
 
 theorem Adjacent.symm {x y : Fin n → ℚ} (h : Adjacent ε x y) : Adjacent ε y x := by
   exact ⟨h.1.symm, segment_symm ℚ x y ▸ h.2⟩

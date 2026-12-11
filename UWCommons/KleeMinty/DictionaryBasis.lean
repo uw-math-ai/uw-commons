@@ -1,6 +1,6 @@
 module
 
-public import CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
+public import UWCommons.KleeMinty.ChvatalDictionary
 import all CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 
 /-!
@@ -8,8 +8,10 @@ import all CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 
 The basis records one endpoint choice per coordinate. The membership lemmas
 use Frontier's public basis API. The private import of the full module provides
-the equations for `flipped`, `var`, and `pair`, which are opaque to ordinary
-imports at this pin.
+the bodies of `KleeMinty.flipped`, `KleeMinty.var`, `KleeMinty.pair`,
+`KleeMinty.cost`, and `KleeMinty.bitSign`, which are opaque to ordinary
+imports at this pin. The proofs use public Frontier theorems for basis
+membership and reduced costs.
 -/
 
 public section
@@ -18,17 +20,7 @@ open Cslib.Algorithms.Lean.Simplex Cslib.Algorithms.Lean.Simplex.KleeMinty
 
 namespace UWCommons.KleeMinty
 
-/-- The initial dictionary of Chvátal's program. The first block of variables is
-the original variables and the second block is the upper-row slacks. -/
-@[expose] def initialDictionary (n : ℕ) : Dictionary (Fin (n + n)) ℚ :=
-  slackDictionary (kleeMintyMatrix n) (kleeMintyRhs n) (kleeMintyObj n)
-
 namespace Chvatal
-
-/-- Samuel Schlesinger's `KleeMinty.dict` in Cslib Frontier, specialized to
-rational coefficients. The run theorem identifies which index is reached for
-each pivot budget. -/
-abbrev vertexDictionary (n N : ℕ) : Dictionary (Fin (n + n)) ℚ := dict n N
 
 /-- The endpoint choice encoded by the basis at index `N`. -/
 @[expose] def choices (n N : ℕ) (i : Fin n) : Bool := flipped N i

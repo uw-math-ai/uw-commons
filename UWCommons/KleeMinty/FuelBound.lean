@@ -3,13 +3,14 @@ module
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Filter.AtTopBot.Defs
-public import UWCommons.KleeMinty.DictionaryBasis
-import Mathlib.Algebra.MvPolynomial.Degrees
+public import UWCommons.KleeMinty.ChvatalDictionary
+import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Polynomial pivot budgets for the Klee–Minty cube
@@ -28,20 +29,32 @@ open Filter Asymptotics Cslib.Algorithms.Lean.Simplex
 
 namespace UWCommons.KleeMinty
 
+private theorem eventually_lt_pivot_count_of_isLittleO {budget : ℕ → ℝ}
+    (h : budget =o[atTop] fun n => (2 : ℝ) ^ n) :
+    ∀ᶠ n : ℕ in atTop, budget n < ((2 ^ n - 1 : ℕ) : ℝ) := by
+  filter_upwards [h.bound (show (0 : ℝ) < 1 / 2 by norm_num), eventually_ge_atTop 2] with n hn htwo
+  rw [Nat.cast_sub (Nat.one_le_two_pow), Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one]
+  have hpow : (4 : ℝ) ≤ 2 ^ n := by
+    calc
+      (4 : ℝ) = 2 ^ (2 : ℕ) := by norm_num
+      _ ≤ 2 ^ n := pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) htwo
+  rw [Real.norm_eq_abs (budget n), Real.norm_of_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) n)] at hn
+  linarith [le_abs_self (budget n)]
+
 private theorem eventually_lt_pivot_count (C d : ℕ) :
     ∀ᶠ n : ℕ in atTop, C * (n + 1) ^ d < 2 ^ n - 1 := by
   have h := (isLittleO_pow_const_const_pow_of_one_lt (R := ℝ) d
     (show (1 : ℝ) < 2 by norm_num)).const_mul_left (C : ℝ)
-  obtain ⟨N, hN⟩ := eventually_atTop.mp (h.def (show (0 : ℝ) < 1 / 8 by norm_num))
-  refine eventually_atTop.mpr ⟨N + 1, fun n hn => ?_⟩
-  have hb := hN (n + 1) (by omega)
-  rw [Real.norm_of_nonneg (by positivity), Real.norm_of_nonneg (by positivity), pow_succ] at hb
-  have hreal : (4 : ℝ) * (C * ((n : ℝ) + 1) ^ d) ≤ 2 ^ n := by
-    push_cast at hb
-    linarith only [hb]
-  have hnat : 4 * (C * (n + 1) ^ d) ≤ 2 ^ n := by exact_mod_cast hreal
-  have ht := Nat.one_lt_two_pow (n := n) (by omega)
-  omega
+  have hshift : (fun n : ℕ => (C : ℝ) * ((n : ℝ) + 1) ^ d) =o[atTop]
+      fun n => (2 : ℝ) ^ n := by
+    have hs := (h.comp_tendsto (tendsto_add_atTop_nat 1)).const_mul_right
+      (show (1 / 2 : ℝ) ≠ 0 by norm_num)
+    change (fun n : ℕ => (C : ℝ) * (↑(n + 1) : ℝ) ^ d) =o[atTop]
+      (fun n : ℕ => (1 / 2 : ℝ) * 2 ^ (n + 1)) at hs
+    have hexp (n : ℕ) : (1 / 2 : ℝ) * 2 ^ (n + 1) = 2 ^ n := by rw [pow_succ]; ring
+    simpa only [Nat.cast_add, Nat.cast_one, hexp] using hs
+  filter_upwards [eventually_lt_pivot_count_of_isLittleO hshift] with n hn
+  exact_mod_cast hn
 
 /-- Every polynomial pivot budget is exhausted in all sufficiently large dimensions. -/
 theorem eventually_polynomial_fuel_exhausted (C d : ℕ) :
@@ -58,6 +71,45 @@ theorem polynomial_fuel_exhausted (C d : ℕ) :
   obtain ⟨N, hN⟩ := eventually_atTop.mp (eventually_polynomial_fuel_exhausted C d)
   exact ⟨N + 1, Nat.succ_pos _, hN _ (Nat.le_succ _)⟩
 
+private theorem eval_sizePolynomial (p : MvPolynomial (Fin 2) ℝ) (x : ℝ) :
+    (MvPolynomial.eval₂Hom Polynomial.C ![Polynomial.X, 2 * Polynomial.X] p).eval x =
+      p.eval ![x, 2 * x] := by
+  change Polynomial.evalRingHom x (MvPolynomial.eval₂Hom Polynomial.C _ p) = _
+  rw [MvPolynomial.map_eval₂Hom]
+  have hf : (Polynomial.evalRingHom x).comp Polynomial.C = RingHom.id ℝ := by ext r; simp
+  have hg : (fun i : Fin 2 => Polynomial.evalRingHom x (![Polynomial.X, 2 * Polynomial.X] i)) =
+      ![x, 2 * x] := by
+    funext i
+    fin_cases i <;> simp
+  rw [hf, hg]
+  rfl
+
+/-- Every real polynomial in the row and variable counts underestimates the
+exact pivot count in all sufficiently large dimensions. -/
+theorem eventually_bivariate_polynomial_fuel_exhausted (p : MvPolynomial (Fin 2) ℝ) :
+    ∀ᶠ n : ℕ in atTop,
+      let budget := p.eval ![(n : ℝ), 2 * (n : ℝ)]
+      budget < ((2 ^ n - 1 : ℕ) : ℝ) ∧
+        ∀ f : ℕ, (f : ℝ) ≤ budget →
+          (initialDictionary n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
+  let q := MvPolynomial.eval₂Hom Polynomial.C ![Polynomial.X, 2 * Polynomial.X] p
+  have hdegree : q.degree ≤ ((Polynomial.X : Polynomial ℝ) ^ q.natDegree).degree := by
+    rw [Polynomial.degree_X_pow]
+    exact Polynomial.degree_le_natDegree
+  have hpoly : (fun n : ℕ => q.eval (n : ℝ)) =O[atTop] fun n => (n : ℝ) ^ q.natDegree := by
+    have hb := (Polynomial.isBigO_atTop_of_degree_le _ _ hdegree).comp_tendsto
+      (tendsto_natCast_atTop_atTop (R := ℝ))
+    change (fun n : ℕ => q.eval (n : ℝ)) =O[atTop]
+      (fun n : ℕ => ((Polynomial.X : Polynomial ℝ) ^ q.natDegree).eval (n : ℝ)) at hb
+    simpa only [Polynomial.eval_pow, Polynomial.eval_X] using hb
+  have h := hpoly.trans_isLittleO (isLittleO_pow_const_const_pow_of_one_lt (R := ℝ) q.natDegree
+    (show (1 : ℝ) < 2 by norm_num))
+  filter_upwards [eventually_lt_pivot_count_of_isLittleO h] with n hn
+  rw [eval_sizePolynomial] at hn
+  refine ⟨hn, fun f hf => ?_⟩
+  have hlt : f < 2 ^ n - 1 := by exact_mod_cast hf.trans_lt hn
+  exact (dantzigRun_kleeMinty n f).trans (ite_eq_left hlt)
+
 /-- Any real polynomial in the number of rows and the number of variables
 (including slacks) underestimates the exact pivot count on some positive-dimensional
 Chvátal cube. Every natural budget it allows is exhausted on that instance. -/
@@ -67,45 +119,7 @@ theorem bivariate_polynomial_fuel_exhausted (p : MvPolynomial (Fin 2) ℝ) :
       budget < ((2 ^ n - 1 : ℕ) : ℝ) ∧
         ∀ f : ℕ, (f : ℝ) ≤ budget →
           (initialDictionary n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
-  classical
-  let A : ℝ := ∑ m ∈ p.support, |p.coeff m|
-  let C : ℕ := 2 ^ p.totalDegree * Nat.ceil A
-  obtain ⟨N, hN⟩ := eventually_atTop.mp (eventually_lt_pivot_count C p.totalDegree)
-  let n := N + 1
-  let size : Fin 2 → ℝ := ![(n : ℝ), 2 * (n : ℝ)]
-  let M : ℝ := 2 * ((n : ℝ) + 1)
-  have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg _
-  have hM : 1 ≤ M := by dsimp [M]; linarith
-  have hsize (i : Fin 2) : 0 ≤ size i ∧ size i ≤ M := by
-    fin_cases i <;> dsimp [size, M] <;> constructor <;> linarith
-  have hbound : p.eval size ≤ (C : ℝ) * ((n : ℝ) + 1) ^ p.totalDegree := by
-    rw [MvPolynomial.eval_eq]
-    calc
-      _ ≤ ∑ m ∈ p.support, |p.coeff m| * M ^ p.totalDegree := by
-        apply Finset.sum_le_sum
-        intro m hm
-        have hprod : (∏ i ∈ m.support, size i ^ m i) ≤ M ^ p.totalDegree := by
-          calc
-            _ ≤ ∏ i ∈ m.support, M ^ m i := Finset.prod_le_prod₀
-              (fun i _ => pow_nonneg (hsize i).1 _)
-              (fun i _ => pow_le_pow_left₀ (hsize i).1 (hsize i).2 _)
-            _ = M ^ (m.sum fun _ e => e) := Finset.prod_pow_eq_pow_sum _ _ _
-            _ ≤ _ := pow_le_pow_right₀ hM (MvPolynomial.le_totalDegree hm)
-        have hnonneg := Finset.prod_nonneg (s := m.support)
-          (fun i _ => pow_nonneg (hsize i).1 (m i))
-        exact (mul_le_mul_of_nonneg_right (le_abs_self _) hnonneg).trans
-          (mul_le_mul_of_nonneg_left hprod (abs_nonneg _))
-      _ = A * M ^ p.totalDegree := (Finset.sum_mul ..).symm
-      _ ≤ (C : ℝ) * ((n : ℝ) + 1) ^ p.totalDegree := by
-        have hceil := mul_le_mul_of_nonneg_right (Nat.le_ceil A)
-          (pow_nonneg (zero_le_one.trans hM) p.totalDegree)
-        simpa only [C, M, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, mul_pow, mul_assoc,
-          mul_left_comm] using hceil
-  have hcount : (C : ℝ) * ((n : ℝ) + 1) ^ p.totalDegree < ((2 ^ n - 1 : ℕ) : ℝ) := by
-    exact_mod_cast hN n (Nat.le_succ N)
-  have hbudget := hbound.trans_lt hcount
-  refine ⟨n, Nat.succ_pos N, hbudget, fun f hf => ?_⟩
-  have hlt : f < 2 ^ n - 1 := by exact_mod_cast hf.trans_lt hbudget
-  exact (dantzigRun_kleeMinty n f).trans (ite_eq_left hlt)
+  obtain ⟨N, hN⟩ := eventually_atTop.mp (eventually_bivariate_polynomial_fuel_exhausted p)
+  exact ⟨N + 1, Nat.succ_pos _, hN _ (Nat.le_succ _)⟩
 
 end UWCommons.KleeMinty

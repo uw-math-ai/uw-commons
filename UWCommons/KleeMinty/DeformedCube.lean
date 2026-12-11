@@ -78,6 +78,20 @@ theorem feasible_succ_iff (ε : ℚ) {n : ℕ} {x : Fin (n + 1) → ℚ} :
       else lowerEndpoint ε (endpointPoint ε choices i.castSucc) :=
   rfl
 
+/-- The endpoint construction on a prefix depends only on the prefix choices. -/
+theorem endpointPoint_castSucc {ε : ℚ} {n : ℕ} (a : Fin (n + 1) → Bool) (i : Fin n) :
+    endpointPoint ε a i.castSucc = endpointPoint ε (a ∘ Fin.castSucc) i := by
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    induction i using Fin.induction with
+    | zero =>
+      rw [show (0 : Fin (n + 1)).castSucc = 0 from rfl, endpointPoint_zero, endpointPoint_zero]
+      rfl
+    | succ i ih =>
+      rw [Fin.castSucc_succ, endpointPoint_succ, endpointPoint_succ]
+      simp only [Function.comp_apply, Fin.castSucc_succ, ih]
+
 /-- The successive interval has distinct endpoints for a predecessor in the unit interval. -/
 theorem lowerEndpoint_lt_upperEndpoint_of_lt_half {ε x : ℚ} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (hx : x ∈ Set.Icc 0 1) : lowerEndpoint ε x < upperEndpoint ε x := by

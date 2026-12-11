@@ -23,6 +23,14 @@ def constraintNormal (ε : ℚ) (j : Fin n × Bool) : Module.Dual ℚ (Fin n →
   if j.2 then -(LinearMap.proj j.1 + lowerBound ε j.1)
   else LinearMap.proj j.1 - lowerBound ε j.1
 
+@[simp] theorem constraintNormal_false_apply (i : Fin n) (x : Fin n → ℚ) :
+    constraintNormal ε (i, false) x = x i - lowerBound ε i x := by
+  simp [constraintNormal]
+
+@[simp] theorem constraintNormal_true_apply (i : Fin n) (x : Fin n → ℚ) :
+    constraintNormal ε (i, true) x = -(x i + lowerBound ε i x) := by
+  simp [constraintNormal]
+
 /-- The right-hand side when the normal is oriented so that feasible values lie above it. -/
 def constraintThreshold (j : Fin n × Bool) : ℚ := if j.2 then -1 else 0
 
