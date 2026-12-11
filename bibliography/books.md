@@ -310,7 +310,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jon A. Wellner (2005). [Empirical Processes: Theory and Applications](<https://sites.stat.washington.edu/jaw/RESEARCH/TALKS/Delft/emp-proc-delft-big.pdf>). University of Washington.
 - George F. Carrier, Max Krook, Carl E. Pearson (2005). [Functions of a Complex Variable: Theory and Technique](<https://doi.org/10.1137/1.9780898719116>). Society for Industrial and Applied Mathematics eBooks.
 - John B. Garnett, Donald E. Marshall (2005). [Harmonic Measure](<https://doi.org/10.1017/cbo9780511546617>). Cambridge University Press eBooks.
-- Doug Martin, Bernd Scherer (2005). [Modern Portfolio Optimization with NuOPT™, S-PLUS®, and S+Bayes™](<https://link.springer.com/book/10.1007/978-0-387-27586-4>). Springer eBooks.
+- Bernd Scherer, R. Douglas Martin (2005). [Introduction to Modern Portfolio Optimization with NUOPT and S-PLUS](<https://link.springer.com/book/10.1007/978-0-387-27586-4>). Springer eBooks.
 - David H. Collingwood, K. David Prince (2005). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2005-6.pdf>). University of Washington.
 - Werner Krabs (2005). [Spieltheorie](<https://doi.org/10.1007/978-3-322-80087-9>). Vieweg+Teubner eBooks.
 - Thomas Lumley (2005). [Survey Examples from UCLA ATS](<https://faculty.washington.edu/tlumley/old-survey/ucla-examples.pdf>). University of Washington.
@@ -328,6 +328,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Warner, Garth (2006). [Mathematical Aspects of General Relativity](<https://hdl.handle.net/1773/2637>).
 - Eric W. Zivot, Jiahui Wang (2006). [Modeling Financial Time Series with S-PLUS®](<https://doi.org/10.1007/0-387-32348-1>). Springer eBooks.
 - David H. Collingwood, K. David Prince (2006). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2006-7.pdf>). University of Washington.
+- Ricardo A. Maronna, R. Douglas Martin, Víctor J. Yohai (2006). [Robust Statistics: Theory and Methods](<https://doi.org/10.1002/0470010940>). John Wiley & Sons.
 - William A. Stein (2006). [The Congruent Number Problem: A Thousand Year Old Unsolved Problem](<https://wstein.org/simuw06/notes/notes.pdf>). Summer Institute for Mathematics at the University of Washington.
 - Ralph Greenberg (2006). [Topics in Iwasawa Theory](<https://sites.math.washington.edu/~greenber/iwasawabook1.pdf>). University of Washington.
 - Author unrecorded (2006). [Why Are They Called Elliptic Curves?](<https://wstein.org/simuw06/handouts/why_elliptic/index.html>). Summer Institute for Mathematics at the University of Washington.
@@ -540,7 +541,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2018). [Python для сложных задач: наука о данных и машинное обучение](<https://www.piter.com/product/python-dlya-slozhnyh-zadach-nauka-o-dannyh-i-mashinnoe-obuchenie>). Питер.
 - Jake VanderPlas (2018). [Pythonデータサイエンスハンドブック ― Jupyter、NumPy、pandas、Matplotlib、scikit-learnを使ったデータ分析、機械学習](<https://www.oreilly.co.jp/books/9784873118413/>). オライリー・ジャパン.
 - Jake VanderPlas (2018). [Python数据科学手册](<https://hotbook.nbt.edu.cn/nbt/?id=86402&what=detail>). 人民邮电出版社.
-- Doug Martin, Ricardo A. Maronna, Victor J. Yohai, Matías Salibián-Barrera (2018). [Robust Statistics: Theory and Methods (with R)](<https://www.wiley.com/en-ae/Robust+Statistics%3A+Theory+and+Methods+(with+R)%2C+2nd+Edition-p-9781119214687>).
+- Ricardo A. Maronna, R. Douglas Martin, Víctor J. Yohai, Matías Salibián-Barrera (2018). [Robust Statistics: Theory and Methods (with R)](<https://www.wiley.com/en-ae/Robust+Statistics%3A+Theory+and+Methods+(with+R)%2C+2nd+Edition-p-9781119214687>). John Wiley & Sons.
 - Peter M. Guttorp (2018). [Stochastic Modeling of Scientific Data](<https://www.routledge.com/Stochastic-Modeling-of-Scientific-Data/Guttorp/p/book/9780203738252>). Chapman & Hall/CRC.
 - W. O. Criminale, T. L. Jackson, R. D. Joslin (2018). [Theory and Computation of Hydrodynamic Stability](<https://doi.org/10.1017/9781108566834>). Cambridge University Press.
 - Donald E. Marshall (2019). [Complex Analysis](<https://doi.org/10.1017/9781316471227>). Cambridge University Press eBooks.
