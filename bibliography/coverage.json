@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
     "1990s.jsonl": 4858,
-    "2000s.jsonl": 9676,
+    "2000s.jsonl": 9680,
     "2010s.jsonl": 14578,
     "2020s.jsonl": 12853,
     "undated.jsonl": 236
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1453,
-    "work_url": 48082
+    "work_url": 48086
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49547,
+  "records": 49551,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2861,6 +2861,7 @@
     "original-title-page-identifies-uw-editor": 1,
     "original-title-page-marks-author-institution-research-program-and-date": 1,
     "original-title-page-names-volume-editors": 1,
+    "original-title-page-verifies-byline-and-uw-affiliations": 4,
     "original-title-page-verifies-editor-order-and-guttorps-uw-affiliation": 2,
     "original-title-page-verifies-exact-bylines-number-and-uw-research": 1,
     "original-title-page-verifies-tacoma-imprint-degree-year-author-and-committee": 1,
@@ -3762,6 +3763,7 @@
     "publisher-confirms-canonical-edition-doi-and-print-and-electronic-release-dates": 1,
     "publisher-confirms-chapter-byline-and-pages": 7,
     "publisher-confirms-chapter-byline-date-and-pagination": 1,
+    "publisher-confirms-chapter-byline-imprint-and-pagination": 2,
     "publisher-confirms-chapter-doi-and-full-page-range": 7,
     "publisher-confirms-chapter-number-and-title-within-the-print-monograph": 7,
     "publisher-confirms-chapter-page-range": 2,
@@ -5520,6 +5522,7 @@
     "cambridge-journal-publication": 1,
     "cambridge-official-chapter-record": 2,
     "cambridge-official-congress-preface": 34,
+    "cambridge-original-chapter": 2,
     "cambridge-original-congress-preface": 6,
     "cambridge-original-copyright-page": 2,
     "cambridge-original-issue": 1,
@@ -7270,7 +7273,7 @@
     "uw-course-title-page": 3,
     "uw-csde-1993-1996-report": 11,
     "uw-csde-author-title-page": 1,
-    "uw-csde-original-working-paper": 32,
+    "uw-csde-original-working-paper": 36,
     "uw-csde-seminar-abstract": 1,
     "uw-csde-working-paper-cover": 2,
     "uw-cse-technical-report-register": 2,
@@ -7787,7 +7790,7 @@
     "article": 25075,
     "book": 656,
     "book-appendix": 3,
-    "book-chapter": 3896,
+    "book-chapter": 3898,
     "book-review": 219,
     "bulletin-article": 12,
     "commentary": 3,
@@ -7852,7 +7855,7 @@
     "technical-report": 48,
     "thesis": 3,
     "undergraduate-thesis": 23,
-    "working-paper": 62
+    "working-paper": 64
   },
   "snapshot_date": "2026-12-11",
   "sources": {
