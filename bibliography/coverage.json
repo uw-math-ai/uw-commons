@@ -11,20 +11,20 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
     "1990s.jsonl": 4824,
-    "2000s.jsonl": 9643,
+    "2000s.jsonl": 9663,
     "2010s.jsonl": 14578,
     "2020s.jsonl": 12853,
     "undated.jsonl": 236
   },
   "link_coverage": {
     "citation_only": 12,
-    "venue_only": 1442,
-    "work_url": 48026
+    "venue_only": 1443,
+    "work_url": 48045
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49480,
+  "records": 49500,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2263,6 +2263,7 @@
     "organizer-identifies-symposium-date": 653,
     "organizer-identifies-the-bulletin-volume-for-the-49th-session": 1,
     "organizer-identifies-the-three-uw-authors-and-weak-moment-conditions-model": 1,
+    "organizer-identifies-title-date-and-uw-presenters": 20,
     "organizer-identifies-uw-student-and-earlier-presentation-of-the-method": 1,
     "organizer-identifies-uw-student-and-presentation-award": 1,
     "organizer-identifies-uw-student-and-written-paper-award": 1,
@@ -2321,6 +2322,7 @@
     "organizer-published-paper-index": 2,
     "organizer-publisher-archive-verifies-proceedings-imprint-and-conference-dates": 2,
     "organizer-publishes-abstract-and-confirms-presenters-affiliations": 1,
+    "organizer-publishes-abstract-and-event-date": 19,
     "organizer-publishes-original-seminar-abstract": 27,
     "organizer-publishes-seminar-abstract": 19,
     "organizer-publishes-the-abstract-and-names-the-speaker": 1,
@@ -7253,6 +7255,7 @@
     "uw-cse-technical-reports": 40,
     "uw-csss-1999-seminar-abstract": 3,
     "uw-csss-1999-seminar-program": 7,
+    "uw-csss-2000-seminar-program": 20,
     "uw-csss-2000-working-paper-record": 1,
     "uw-csss-2001-seminar-program": 24,
     "uw-csss-2003-original-abstract": 16,
@@ -7261,7 +7264,7 @@
     "uw-csss-archived-2003-program": 18,
     "uw-csss-archived-event-listing": 1,
     "uw-csss-archived-seminar-program": 1,
-    "uw-csss-original-seminar-abstract": 33,
+    "uw-csss-original-seminar-abstract": 52,
     "uw-csss-past-seminars": 34,
     "uw-csss-preprint-index": 173,
     "uw-csss-program": 1,
@@ -7815,8 +7818,8 @@
     "research-announcement": 2,
     "research-notes": 2,
     "review": 809,
-    "seminar-abstract": 544,
-    "seminar-presentation": 108,
+    "seminar-abstract": 563,
+    "seminar-presentation": 109,
     "short-course": 2,
     "software": 1,
     "software-paper": 19,
@@ -7825,7 +7828,7 @@
     "undergraduate-thesis": 23,
     "working-paper": 21
   },
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-11",
   "sources": {
     "adjacent-subfields": {
       "complete": true,
