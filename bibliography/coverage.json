@@ -12,18 +12,18 @@
     "1990s.jsonl": 4558,
     "2000s.jsonl": 8889,
     "2010s.jsonl": 14194,
-    "2020s.jsonl": 12583,
-    "undated.jsonl": 132
+    "2020s.jsonl": 12588,
+    "undated.jsonl": 161
   },
   "link_coverage": {
     "citation_only": 8,
-    "venue_only": 987,
-    "work_url": 45854
+    "venue_only": 989,
+    "work_url": 45886
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46849,
+  "records": 46883,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -1455,6 +1455,7 @@
     "original-dated-title-page": 1,
     "original-demonstration-abstract-complete-byline-and-uw-affiliations": 1,
     "original-dissertation-title-page-gives-title-and-uw-imprint": 1,
+    "original-document-confirms-mathematical-content-and-available-byline": 32,
     "original-documentation-page-verifies-title-date-and-uw-byline": 1,
     "original-ebook-contribution": 1,
     "original-edition-byline-affiliates-pearson-with-uw": 20,
@@ -2849,6 +2850,7 @@
     "uw-institute-roster-identifies-the-postdoctoral-researcher": 1,
     "uw-institutional-profile-identifies-the-author": 30,
     "uw-institutional-publication-index-includes-the-original-book": 1,
+    "uw-instructor-collection-identifies-course-project-and-linked-resource": 34,
     "uw-invited-presenter": 1,
     "uw-joint-institute-appendix-identifies-publication": 254,
     "uw-journal-volume": 1,
@@ -4229,6 +4231,7 @@
     "uw-bothell-faculty-directory": 1,
     "uw-bothell-library-bibliography": 6,
     "uw-bothell-reu": 18,
+    "uw-calculus-project-gallery": 34,
     "uw-ccar": 24,
     "uw-ccar-year-6": 1,
     "uw-center-for-clean-air-research-year-6": 5,
@@ -4358,6 +4361,7 @@
     "uw-ocean-data-lab": 1,
     "uw-official-notices": 20,
     "uw-original-book-homepage": 1,
+    "uw-original-course-pdf": 32,
     "uw-philosophy-newsletter": 1,
     "uw-physics": 3,
     "uw-physics-research-group": 2,
@@ -4555,7 +4559,9 @@
     "conference-poster": 13,
     "conference-presentation": 924,
     "course": 11,
+    "course-handout": 19,
     "course-outline": 5,
+    "course-project": 15,
     "data-paper": 4,
     "dataset": 2,
     "discussion": 2,
