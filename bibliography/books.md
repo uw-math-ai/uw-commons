@@ -204,7 +204,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Neal Koblitz (1984). [p-adic Numbers, p-adic Analysis, and Zeta-Functions, Second Edition](<https://doi.org/10.1007/978-1-4612-1112-9>). Springer.
 - Edward D. Lazowska, John Zahorjan, G. Scott Graham, Kenneth C. Sevcik (1984). [Quantitative system performance: computer system analysis using queueing network models](<https://www.cmg.org/?s2member_file_download=/proceedings/1984/84INT118.pdf>). Prentice-Hall, Inc eBooks.
 - Gerald B. Folland (1984). [Real Analysis: Modern Techniques and Their Applications](<https://books.google.com/books/about/Real_Analysis.html?id=AnIPAQAAMAAJ>). John Wiley & Sons.
-- Jürgen Franke, Wolfgang Karl Härdle, Doug Martin, Sonderforschungsbereich-Stochastische Mathematische Modelle. (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
+- Jürgen Franke, Wolfgang Härdle, Douglas Martin, editors (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
 - Richard Startz (1984). [Study Guide to Accompany Dornbusch and Fischer: Macro-economics](<https://ci.nii.ac.jp/ncid/BA3652519X>). McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1985). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - Reese Martin, Francis E. Greulich, David Baumgartner, Donald P. Hanley (1985). **Timber Harvesting Alternatives**. Washington State University Cooperative Extension.
