@@ -11,22 +11,19 @@ UW Mathematics Technical Report 22 (1970). [Original technical report scan][Klee
 The proceedings version appeared in *Inequalities III* (1972), pp. 159–175.
 
 This formalizes UW Commons milestone **1. Feasible endpoint points** in
-`roadmaps/KleeMinty.md`, using its normalized rational model with
-`ε = 1 / 4`. The first coordinate lies in `[0, 1]`. Each subsequent
-coordinate lies in `[ε * x, 1 - ε * x]`, where `x` is the preceding
-coordinate. Each sequence of lower or upper endpoint choices gives a
+`roadmaps/KleeMinty.md`. In the normalized rational model, feasibility is
+defined by the first interval `[0, 1]` and each subsequent interval
+`[ε * x, 1 - ε * x]`, where `x` is the preceding coordinate. At
+`ε = 1 / 4`, each sequence of lower or upper endpoint choices gives a
 feasible point, and distinct sequences give distinct points. The definitions
-and their coordinate equations in `DeformedCube` take the deformation
-parameter `ε` explicitly.
+and coordinate equations take the deformation parameter `ε` explicitly.
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
 
 public section
 
-namespace UWCommons.KleeMinty
-
-namespace DeformedCube
+namespace UWCommons.KleeMinty.DeformedCube
 
 /-- The lower endpoint of the interval following coordinate `x`. -/
 @[expose] def lowerEndpoint (ε x : ℚ) : ℚ := ε * x
@@ -74,120 +71,78 @@ theorem feasible_succ_iff (ε : ℚ) {n : ℕ} {x : Fin (n + 1) → ℚ} :
       else lowerEndpoint ε (endpointPoint ε choices i.castSucc) :=
   rfl
 
-private theorem mem_unitInterval_of_succ_bounds {ε : ℚ} {n : ℕ} {x : Fin (n + 1) → ℚ}
-    (hsubset : ∀ y ∈ Set.Icc 0 1,
-      Set.Icc (lowerEndpoint ε y) (upperEndpoint ε y) ⊆ Set.Icc 0 1)
-    (hzero : x 0 ∈ Set.Icc 0 1)
-    (hsucc : ∀ i : Fin n, x i.castSucc ∈ Set.Icc 0 1 →
-      x i.succ ∈ Set.Icc (lowerEndpoint ε (x i.castSucc)) (upperEndpoint ε (x i.castSucc)))
-    (i : Fin (n + 1)) : x i ∈ Set.Icc 0 1 := by
-  induction i using Fin.induction with
-  | zero => exact hzero
-  | succ i ih => exact hsubset _ ih (hsucc i ih)
-
-end DeformedCube
-
-/-- The lower endpoint of the interval following coordinate `x` at `ε = 1 / 4`. -/
-@[expose] def lowerEndpoint (x : ℚ) : ℚ := DeformedCube.lowerEndpoint (1 / 4) x
-
-/-- The upper endpoint of the interval following coordinate `x` at `ε = 1 / 4`. -/
-@[expose] def upperEndpoint (x : ℚ) : ℚ := DeformedCube.upperEndpoint (1 / 4) x
-
-/-- Feasibility in the normalized deformed cube at `ε = 1 / 4`. -/
-@[expose] def Feasible {n : ℕ} (x : Fin n → ℚ) : Prop :=
-  DeformedCube.Feasible (1 / 4) x
-
-/-- In dimension zero there are no interval constraints. -/
-theorem feasible_zero (x : Fin 0 → ℚ) : Feasible x :=
-  DeformedCube.feasible_zero (1 / 4) x
-
-/-- In positive dimension feasibility consists of the initial and successive interval bounds. -/
-theorem feasible_succ_iff {n : ℕ} {x : Fin (n + 1) → ℚ} :
-    Feasible x ↔
-      x 0 ∈ Set.Icc 0 1 ∧
-        ∀ i : Fin n, x i.succ ∈
-          Set.Icc (lowerEndpoint (x i.castSucc)) (upperEndpoint (x i.castSucc)) :=
-  DeformedCube.feasible_succ_iff (1 / 4)
-
 private theorem endpoint_bounds {x : ℚ} (hx : x ∈ Set.Icc 0 1) :
-    0 ≤ lowerEndpoint x ∧ lowerEndpoint x < upperEndpoint x ∧ upperEndpoint x ≤ 1 := by
+    0 ≤ lowerEndpoint (1 / 4) x ∧ lowerEndpoint (1 / 4) x < upperEndpoint (1 / 4) x ∧
+      upperEndpoint (1 / 4) x ≤ 1 := by
   have hquarter : (0 : ℚ) ≤ 1 / 4 := by decide +kernel
-  have hlower : 0 ≤ lowerEndpoint x := mul_nonneg hquarter hx.1
+  have hlower : 0 ≤ lowerEndpoint (1 / 4) x := mul_nonneg hquarter hx.1
   refine ⟨hlower, ?_, sub_le_self 1 hlower⟩
-  have hle : lowerEndpoint x ≤ 1 / 4 := by
-    simpa only [lowerEndpoint, DeformedCube.lowerEndpoint, mul_one] using
+  have hle : lowerEndpoint (1 / 4) x ≤ 1 / 4 := by
+    simpa only [lowerEndpoint, mul_one] using
       mul_le_mul_of_nonneg_left hx.2 hquarter
   calc
-    lowerEndpoint x ≤ 1 / 4 := hle
+    lowerEndpoint (1 / 4) x ≤ 1 / 4 := hle
     _ < 1 - 1 / 4 := by decide +kernel
-    _ ≤ upperEndpoint x := sub_le_sub_left hle 1
+    _ ≤ upperEndpoint (1 / 4) x := sub_le_sub_left hle 1
 
-/-- For a predecessor in `[0, 1]`, the lower endpoint is strictly below the upper endpoint. -/
+/-- At `ε = 1 / 4`, the lower endpoint is strictly below the upper endpoint whenever the
+predecessor lies in `[0, 1]`. -/
 theorem lowerEndpoint_lt_upperEndpoint {x : ℚ} (hx : x ∈ Set.Icc 0 1) :
-    lowerEndpoint x < upperEndpoint x :=
+    lowerEndpoint (1 / 4) x < upperEndpoint (1 / 4) x :=
   (endpoint_bounds hx).2.1
 
-private theorem succ_interval_subset_unitInterval (x : ℚ) (hx : x ∈ Set.Icc 0 1) :
-    Set.Icc (lowerEndpoint x) (upperEndpoint x) ⊆ Set.Icc 0 1 := by
+private theorem succ_interval_subset_unitInterval {x : ℚ} (hx : x ∈ Set.Icc 0 1) :
+    Set.Icc (lowerEndpoint (1 / 4) x) (upperEndpoint (1 / 4) x) ⊆ Set.Icc 0 1 := by
   obtain ⟨hlower, _, hupper⟩ := endpoint_bounds hx
   intro y hy
   exact ⟨hlower.trans hy.1, hy.2.trans hupper⟩
 
-/-- Every coordinate of a feasible point lies in `[0, 1]`. -/
-theorem Feasible.mem_unitInterval {n : ℕ} {x : Fin n → ℚ} (hx : Feasible x) (i : Fin n) :
+private theorem mem_unitInterval_of_succ_bounds {n : ℕ} {x : Fin (n + 1) → ℚ}
+    (hzero : x 0 ∈ Set.Icc 0 1)
+    (hsucc : ∀ i : Fin n, x i.castSucc ∈ Set.Icc 0 1 → x i.succ ∈
+      Set.Icc (lowerEndpoint (1 / 4) (x i.castSucc)) (upperEndpoint (1 / 4) (x i.castSucc)))
+    (i : Fin (n + 1)) : x i ∈ Set.Icc 0 1 := by
+  induction i using Fin.induction with
+  | zero => exact hzero
+  | succ i ih => exact succ_interval_subset_unitInterval ih (hsucc i ih)
+
+/-- Every coordinate of a feasible point at `ε = 1 / 4` lies in `[0, 1]`. -/
+theorem Feasible.mem_unitInterval {n : ℕ} {x : Fin n → ℚ} (hx : Feasible (1 / 4) x) (i : Fin n) :
     x i ∈ Set.Icc 0 1 := by
   cases n with
   | zero => exact i.elim0
   | succ n =>
-    obtain ⟨hzero, hsucc⟩ := feasible_succ_iff.mp hx
-    exact DeformedCube.mem_unitInterval_of_succ_bounds (ε := 1 / 4)
-      succ_interval_subset_unitInterval hzero (fun j _ => hsucc j) i
-
-/-- The point given by `choices` in the normalized deformed cube at `ε = 1 / 4`.
-A choice of `false` selects the lower endpoint and `true` selects the upper endpoint. -/
-@[expose] def endpointPoint {n : ℕ} (choices : Fin n → Bool) : Fin n → ℚ :=
-  DeformedCube.endpointPoint (1 / 4) choices
-
-/-- At the first coordinate the choices give zero and one. -/
-@[simp] theorem endpointPoint_zero {n : ℕ} (choices : Fin (n + 1) → Bool) :
-    endpointPoint choices 0 = if choices 0 then 1 else 0 :=
-  DeformedCube.endpointPoint_zero (1 / 4) choices
-
-/-- Each subsequent coordinate selects an endpoint of the interval given by its predecessor. -/
-@[simp] theorem endpointPoint_succ {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n) :
-    endpointPoint choices i.succ =
-      if choices i.succ then upperEndpoint (endpointPoint choices i.castSucc)
-      else lowerEndpoint (endpointPoint choices i.castSucc) :=
-  DeformedCube.endpointPoint_succ (1 / 4) choices i
+    obtain ⟨hzero, hsucc⟩ := (feasible_succ_iff (1 / 4)).mp hx
+    exact mem_unitInterval_of_succ_bounds hzero (fun j _ => hsucc j) i
 
 private theorem endpointPoint_mem_succ_interval {n : ℕ} (choices : Fin (n + 1) → Bool)
-    (i : Fin n) (h : endpointPoint choices i.castSucc ∈ Set.Icc 0 1) :
-    endpointPoint choices i.succ ∈ Set.Icc (lowerEndpoint (endpointPoint choices i.castSucc))
-      (upperEndpoint (endpointPoint choices i.castSucc)) := by
+    (i : Fin n) (h : endpointPoint (1 / 4) choices i.castSucc ∈ Set.Icc 0 1) :
+    endpointPoint (1 / 4) choices i.succ ∈
+      Set.Icc (lowerEndpoint (1 / 4) (endpointPoint (1 / 4) choices i.castSucc))
+        (upperEndpoint (1 / 4) (endpointPoint (1 / 4) choices i.castSucc)) := by
   have hle := (lowerEndpoint_lt_upperEndpoint h).le
   rw [endpointPoint_succ]
   cases choices i.succ with
   | false => exact ⟨le_rfl, hle⟩
   | true => exact ⟨hle, le_rfl⟩
 
-/-- Every coordinate of an endpoint point lies in the unit interval. -/
+/-- Every coordinate of an endpoint point at `ε = 1 / 4` lies in the unit interval. -/
 theorem endpointPoint_mem_unitInterval {n : ℕ} (choices : Fin n → Bool) (i : Fin n) :
-    endpointPoint choices i ∈ Set.Icc 0 1 := by
+    endpointPoint (1 / 4) choices i ∈ Set.Icc 0 1 := by
   cases n with
   | zero => exact i.elim0
   | succ n =>
-    refine DeformedCube.mem_unitInterval_of_succ_bounds (ε := 1 / 4)
-      succ_interval_subset_unitInterval ?_ (endpointPoint_mem_succ_interval choices) i
+    refine mem_unitInterval_of_succ_bounds ?_ (endpointPoint_mem_succ_interval choices) i
     rw [endpointPoint_zero]
     cases choices 0 <;> simp
 
-/-- Every endpoint-choice sequence gives a feasible point. -/
+/-- Every endpoint-choice sequence gives a feasible point at `ε = 1 / 4`. -/
 theorem endpointPoint_feasible {n : ℕ} (choices : Fin n → Bool) :
-    Feasible (endpointPoint choices) := by
+    Feasible (1 / 4) (endpointPoint (1 / 4) choices) := by
   cases n with
-  | zero => exact feasible_zero _
+  | zero => exact feasible_zero (1 / 4) _
   | succ n =>
-    exact feasible_succ_iff.mpr
+    exact (feasible_succ_iff (1 / 4)).mpr
       ⟨endpointPoint_mem_unitInterval choices 0,
         fun i => endpointPoint_mem_succ_interval choices i
           (endpointPoint_mem_unitInterval choices i.castSucc)⟩
@@ -201,9 +156,9 @@ private theorem endpoint_choice_injective {lower upper : ℚ} (h : lower < upper
   · exact (h.ne' hab).elim
   · rfl
 
-/-- Equal endpoint points determine equal choices, coordinate by coordinate. -/
+/-- At `ε = 1 / 4`, equal endpoint points determine equal choices, coordinate by coordinate. -/
 theorem endpointPoint_injective (n : ℕ) :
-    Function.Injective (endpointPoint (n := n)) := by
+    Function.Injective (endpointPoint (1 / 4) (n := n)) := by
   intro a b h
   funext i
   cases n with
@@ -222,8 +177,8 @@ theorem endpointPoint_injective (n : ℕ) :
 
 /-- Upper, lower, upper choices in dimension three give `(1, 1/4, 15/16)`. -/
 example :
-    let x := endpointPoint (fun i : Fin 3 => i != 1)
-    Feasible x ∧ x 0 = 1 ∧ x 1 = 1 / 4 ∧ x 2 = 15 / 16 :=
+    let x := endpointPoint (1 / 4) (fun i : Fin 3 => i != 1)
+    Feasible (1 / 4) x ∧ x 0 = 1 ∧ x 1 = 1 / 4 ∧ x 2 = 15 / 16 :=
   ⟨endpointPoint_feasible _, by decide, by decide +kernel, by decide +kernel⟩
 
-end UWCommons.KleeMinty
+end UWCommons.KleeMinty.DeformedCube
