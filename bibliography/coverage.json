@@ -12,18 +12,18 @@
     "1990s.jsonl": 4558,
     "2000s.jsonl": 8889,
     "2010s.jsonl": 14194,
-    "2020s.jsonl": 12588,
+    "2020s.jsonl": 12602,
     "undated.jsonl": 161
   },
   "link_coverage": {
     "citation_only": 8,
     "venue_only": 989,
-    "work_url": 45886
+    "work_url": 45900
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 46883,
+  "records": 46897,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -2038,6 +2038,7 @@
     "project-contributors-and-uw-affiliations": 2,
     "project-final-report-lists-chapter-and-print-year": 1,
     "project-mentor-identifies-uw-work-origin": 1,
+    "project-page-contains-written-mathematical-model-and-interactive-illustration": 14,
     "project-report-identifies-sampson-as-presenter-of-jandarovs-work": 1,
     "public-contemporaneous-research-report": 2,
     "public-deposit-identifies-original-conference-paper": 2,
@@ -2908,6 +2909,7 @@
     "uw-school-profile-verifies-the-author-appointment": 31,
     "uw-sea-grant-lists-same-team-and-related-experimental-research": 1,
     "uw-seminar-evidence-for-related-research": 6,
+    "uw-showcase-identifies-the-semester-student-credit-and-work-in-progress": 14,
     "uw-source-documents-the-author-affiliation-and-contemporaneous-modeling-research": 4,
     "uw-source-identifies-researcher-in-the-publication-period": 27,
     "uw-source-identifies-the-researcher-in-the-publication-period": 31,
@@ -4471,6 +4473,8 @@
     "uw-workshop-schedule": 26,
     "uw-workshop-slides": 4,
     "uw-wxml": 5,
+    "uw-wxml-curiosity-showcase": 14,
+    "uw-wxml-exposition": 14,
     "uwb-commencement": 1,
     "uwb-crow": 26,
     "uwb-news": 3,
@@ -4561,7 +4565,7 @@
     "course": 11,
     "course-handout": 19,
     "course-outline": 5,
-    "course-project": 15,
+    "course-project": 29,
     "data-paper": 4,
     "dataset": 2,
     "discussion": 2,
