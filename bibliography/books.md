@@ -535,6 +535,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part I](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-1.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part II](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-2.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part III](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-3.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
+- Randall J. LeVeque, Donna A. Calhoun (2011). [Finite Volume Methods and the Clawpack Software](<https://faculty.washington.edu/rjl/ipde/notes/index.html>). University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Randall J. LeVeque (2011). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/uwamath583s11/sphinx/notes/html/index.html>). University of Washington.
 - John M. Lee (2011). [Introduction to Topological Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-7940-7>). Springer.
 - Ralph Greenberg (2011). [Iwasawa Theory, projective modules, and modular representations](<https://doi.org/10.1090/s0065-9266-2010-00608-2>). Memoirs of the American Mathematical Society.
