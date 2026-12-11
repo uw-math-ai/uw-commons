@@ -531,6 +531,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Fotis Lazarinis, Efthimis N. Efthimiadis, Jesús Vilares, John Irving Tait (2008). [Proceedings of the 2nd ACM workshop on Improving non english web searching](<https://doi.org/10.1145/1460027>).
 - Gerald B. Folland (2008). [Quantum Field Theory: A Tourist Guide for Mathematicians](<https://doi.org/10.1090/surv/149>). American Mathematical Society.
 - Gerald van Belle (2008). [Statistical Rules of Thumb, Second Edition](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470377963>). John Wiley & Sons.
+- Terence Tao (2008). [Structure and Randomness: Pages from Year One of a Mathematical Blog](<https://doi.org/10.1090/mbk/059>). American Mathematical Society.
 - Andrew F. Siegel (2008). [Практическая бизнес-статистика](<https://search.rsl.ru/ru/record/01003444088>). Вильямс.
 - Peter D. Hoff (2009). [A First Course in Bayesian Statistical Methods](<https://link.springer.com/book/10.1007/978-0-387-92407-6>). Springer texts in statistics.
 - Gerald B. Folland (2009). [A Guide to Advanced Real Analysis](<https://doi.org/10.5948/upo9780883859155>). Mathematical Association of America.
@@ -561,6 +562,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 2010s
 
 - William Stein (2010). [Algebraic Number Theory, a Computational Approach](<https://wstein.org/edu/2010/581b/stein-algebraic_number_theory.pdf>). UW Math 581b, Algebraic Number Theory.
+- Nick Trefethen (2010). **Approximation Theory in One Hour (lecture handout)**. Milliman Lectures, University of Washington.
 - Warner, Garth (2010). [C*-Algebras](<https://hdl.handle.net/1773/16302>).
 - Christopher D. Hacon, Sándor J. Kovács (2010). [Classification of Higher Dimensional Algebraic Varieties](<https://doi.org/10.1007/978-3-0346-0290-7>). Birkhäuser Basel eBooks.
 - Thomas Lumley (2010). [Complex Surveys: A Guide to Analysis Using R](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470580066>). John Wiley & Sons.
