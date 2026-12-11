@@ -615,6 +615,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2011). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BB04396152>). McGraw-Hill/Irwin.
 - Stephen A. Mitchell (2011). [Notes on principal bundles and classifying spaces](<https://sites.math.washington.edu/~mitchell/Notes/prin.pdf>). University of Washington.
 - Ruth Vanderpool, Course-pack compiler and instructor (2011). [Origami Math Course Pack](<https://faculty.washington.edu/rvanderp/Teaching/Archives/122Spring_11/CoursePak.pdf>). University of Washington Tacoma.
+- Peter Lindenfeld, Suzanne White Brahmia (2011). [Physics: The First Science](<https://books.google.com/books?id=JA8-SdrfxGYC>). Rutgers University Press.
 - Andrew F. Siegel (2011). [Practical Business Statistics, Student Solutions Manual](<https://shop.elsevier.com/books/practical-business-statistics-student-solutions-manual-e-only/siegel/978-0-12-387717-8>). Academic Press.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
 - Dan Suciu, Dan Olteanu, Christopher Ré, Christoph Koch (2011). [Probabilistic Databases](<https://doi.org/10.2200/s00362ed1v01y201105dtm016>). Morgan & Claypool Publishers.
