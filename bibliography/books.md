@@ -210,6 +210,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 ## 1990s
 
+- Klaus Schmidt (1990). [Algebraic Ideas in Ergodic Theory](<https://doi.org/10.1090/cbms/076>). CBMS Regional Conference Series in Mathematics.
 - Caspar R. Curjel (1990). [Exercises in Multivariable and Vector Calculus](<https://katalog.bibliothek.kit.edu/bib/1110106>). McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1990). [Fundamentos de matemáticas universitarias](<https://pmb.unjbg.edu.pe/opac_css/index.php?lvl=notice_display&id=36484>). McGraw-Hill.
 - Carl E. Pearson, editor (1990). [Handbook of Applied Mathematics: Selected Results and Methods](<https://doi.org/10.1007/978-1-4684-1423-3>). Van Nostrand Reinhold.
@@ -348,6 +349,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Akira Okubo, Simon A. Levin (2001). [Diffusion and Ecological Problems: Modern Perspectives](<https://doi.org/10.1007/978-1-4757-4978-6>). Springer-Verlag New York.
 - Martina Morris, Annette Bernhardt, Mark S. Handcock, Marc A. Scott (2001). [Divergent Paths Economic Mobility in the New American Labor Market](<https://www.russellsage.org/publications/divergent-paths>).
 - Mark Kot (2001). [Elements of Mathematical Ecology](<https://amath.washington.edu/research/publications/elements-mathematical-ecology>). Cambridge University Press.
+- Richard L. Smith (2001). [Environmental Statistics](<https://rls.sites.oasis.unc.edu/postscript/rs/envnotes.pdf>). NSF–CBMS Regional Conference on Environmental Statistics.
 - R. R. Phelps (2001). [Lectures on Choquet’s Theorem. Second Edition](<https://doi.org/10.1007/b76887>). Springer Berlin Heidelberg.
 - Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (2001). [Linear Algebra: Modules for Interactive Learning Using Maple 6](<https://lccn.loc.gov/00061852>). Addison-Wesley.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2001). [Macroeconomics](<https://obnb.uk/p10034657-macroeconomics>). McGraw-Hill.
