@@ -231,6 +231,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland (1989). [Harmonic Analysis in Phase Space](<https://press.princeton.edu/books/paperback/9780691085289/harmonic-analysis-in-phase-space>). Princeton University Press.
 - James D. Murray (1989). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08539-4>). Springer Berlin Heidelberg.
 - Branko Grünbaum, G. C. Shephard (1989). [Tilings and Patterns: An Introduction](<https://obnb.uk/p8094519-tilings-and-patterns-an-introduction>). W. H. Freeman.
+- Peter Schiess, Carol A. Whitaker, technical contributors credited in the FAO foreword (1989). [Watershed Management Field Manual: Road Design and Construction in Sensitive Watersheds](<https://www.fao.org/4/t0099e/t0099e00.htm>). Food and Agriculture Organization of the United Nations.
 
 ## 1990s
 
