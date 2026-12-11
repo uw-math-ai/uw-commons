@@ -34,7 +34,9 @@ def projectDictionary (n : ℕ) : (Fin (n + n) → ℚ) →ₗ[ℚ] (Fin n → �
   simp only [projectDictionary, LinearMap.comp_apply, LinearEquiv.coe_coe, normalization_apply]
   congr 1
 
-/-- Express a normalized point in the original variables and upper-row slacks. -/
+/-- Lift a normalized point by applying the inverse triangular coordinate map
+and then Cslib Frontier's `withSlack` to Chvátal's program. The two blocks are
+the scaled distances to the lower and upper coordinate bounds, respectively. -/
 def liftDictionary (y : Fin n → ℚ) : Fin (n + n) → ℚ :=
   withSlack (kleeMintyMatrix n) (kleeMintyRhs n) (denormalize y)
 

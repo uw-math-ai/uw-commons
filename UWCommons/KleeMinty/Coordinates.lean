@@ -49,15 +49,13 @@ theorem scale_succ (i : ℕ) : scale (i + 1) = 100 * scale i := by
 
 @[simp] theorem weightedPrefix_zero (x : Fin (n + 1) → ℚ) :
     weightedPrefix x 0 = x 0 := by
-  have h : Iio (0 : Fin (n + 1)) = ∅ := by
-    ext j
-    simp
-  simp [weightedPrefix, Iic_eq_cons_Iio, h]
+  rw [weightedPrefix, Iic_eq_cons_Iio, sum_cons,
+    show Iio (0 : Fin (n + 1)) = ∅ from Iio_bot]
+  simp
 
 private theorem Iio_succ_eq_Iic_castSucc (i : Fin n) : Iio i.succ = Iic i.castSucc := by
   ext j
-  simp only [mem_Iio, mem_Iic, Fin.lt_def, Fin.le_def, Fin.val_succ, Fin.val_castSucc]
-  omega
+  simp only [mem_Iio, mem_Iic, Fin.le_castSucc_iff]
 
 theorem weightedPrefix_succ (x : Fin (n + 1) → ℚ) (i : Fin n) :
     weightedPrefix x i.succ = x i.succ + 10 * weightedPrefix x i.castSucc := by
@@ -182,9 +180,8 @@ theorem kleeMintyMatrix_mulVec_normalize (x : Fin n → ℚ) (i : Fin n) :
   | succ n =>
     induction i using Fin.cases with
     | zero =>
-      simp [lowerBound_zero, show Iio (0 : Fin (n + 1)) = ∅ by
-        ext j
-        simp [mem_Iio]]
+      rw [show Iio (0 : Fin (n + 1)) = ∅ from Iio_bot]
+      simp
     | succ i =>
       have hp := weightedPrefix_succ x i
       rw [weightedPrefix, Iic_eq_cons_Iio, sum_cons, Nat.sub_self, pow_zero, one_mul] at hp

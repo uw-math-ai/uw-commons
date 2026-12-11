@@ -171,7 +171,9 @@ theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n 
       rw [TauCeti.mem_activeSet, map_add, hw _ hi, add_zero, TauCeti.mem_activeSet.mp hi]
     exact add_eq_left.mp h
 
-/-- An endpoint point has exactly the selected bound active at each coordinate. -/
+/-- For the endpoint construction from Klee and Minty's §4 intervals, the
+chosen bound is active in Tau Ceti's sense, and positive interval width
+excludes the opposite bound. -/
 theorem tight_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Bool) (i : Fin n) (c : Bool) :
     (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold (endpointPoint ε a) ↔

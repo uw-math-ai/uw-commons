@@ -1,11 +1,9 @@
 module
 
 public import UWCommons.KleeMinty.DictionaryBasis
-public import UWCommons.KleeMinty.Faces
+public import UWCommons.KleeMinty.DictionaryFacets
 public import UWCommons.KleeMinty.Pivot
 public import UWCommons.KleeMinty.ReflectedPath
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Logic.Equiv.Prod
 import Mathlib.Tactic.NormNum
 
 /-!
@@ -15,10 +13,10 @@ Victor Klee and George J. Minty, *How Good Is the Simplex Algorithm?*,
 UW Mathematics Technical Report 22 (1970), published in *Inequalities III*
 (1972), pp. 159–175 ([original proceedings scan][KleeMinty]). Section 4,
 pp. 162–164, gives the successive intervals and increasing path. Section 7,
-pp. 170–173, describes Dantzig's rule in terms of the gradient per unit of
-the entering nonbasic variable. Section 8, p. 174, equation (36), gives
-the lower bound on the maximum iteration count. The witness here has
-dimension `n` and `2 * n` facets.
+pp. 171–172, describes Dantzig's rule in terms of the gradient per unit of
+the entering nonbasic variable and defines `Ξ(d, m)` as the longest simplex
+path over simple `d`-polytopes with `m` facets. Section 8, p. 174, equation (36),
+states `Ξ(d, 2d) ≥ 2^d - 1`. The witness here has dimension `n` and `2 * n` facets.
 
 In every dimension, starting from the all-slack dictionary, the largest
 positive reduced-cost rule with the minimum-ratio test takes exactly
@@ -50,17 +48,19 @@ open DeformedCube
 namespace Chvatal
 
 /-- The normalized basic point of the dictionary with index `N`. -/
-def vertex (n N : ℕ) : Fin n → ℚ := dictionaryPoint (vertexDictionary n N)
+@[expose] def vertex (n N : ℕ) : Fin n → ℚ := dictionaryPoint (vertexDictionary n N)
 
 end Chvatal
 
 /-- The normalized basic point returned by Frontier's slack-start Dantzig run
 with the given pivot budget. After termination it is the terminal point. -/
-def normalizedVisit (n fuel : ℕ) : Fin n → ℚ :=
+@[expose] def normalizedVisit (n fuel : ℕ) : Fin n → ℚ :=
   match (initialDictionary n).dantzigRun fuel with
   | .optimal D | .unbounded D _ | .outOfFuel D => dictionaryPoint D
 
 /-- Full normalized worst-case statement for the imported dictionary rule.
+The `run` field identifies each indexed dictionary used in the pivot and
+gradient fields with the corresponding output of the slack-start run.
 The finite visit indices include the initial and terminal vertices. -/
 structure NormalizedWorstCase (n : ℕ) : Prop where
   full_dimensional : affineSpan ℚ (feasibleSet (1 / 10) n) = ⊤
@@ -144,49 +144,6 @@ theorem vertex_eq_endpointPoint (hN : N < 2 ^ n) :
 
 private theorem tenth_nonneg : (0 : ℚ) ≤ 1 / 10 := by norm_num
 private theorem tenth_lt_half : (1 / 10 : ℚ) < 1 / 2 := by norm_num
-
-/-- The face on which an original variable or upper-row slack vanishes. -/
-@[expose] def dictionaryFacet (u : Fin (n + n)) : Set (Fin n → ℚ) :=
-  {y ∈ feasibleSet (1 / 10) n | liftDictionary y u = 0}
-
-private def variableBound (n : ℕ) : Fin (n + n) ≃ Fin n × Bool :=
-  (finSumFinEquiv.symm.trans (Equiv.boolProdEquivSum (Fin n)).symm).trans (Equiv.prodComm _ _)
-
-private theorem dictionaryFacet_eq_singleBoundFace (u : Fin (n + n)) :
-    dictionaryFacet u = singleBoundFace (1 / 10) (variableBound n u) := by
-  ext y
-  induction u using Fin.addCases with
-  | left i =>
-    rw [dictionaryFacet, mem_ofPred_eq, liftDictionary_castAdd_eq_zero_iff]
-    rw [show variableBound n (Fin.castAdd n i) = (i, false) by
-      rw [variableBound, Equiv.trans_apply, Equiv.trans_apply, finSumFinEquiv_symm_apply_castAdd]
-      rfl]
-    simpa only [Bool.false_eq_true, ite_false]
-      using (mem_singleBoundFace_iff (ε := 1 / 10) (x := y) (i := i) (b := false)).symm
-  | right i =>
-    rw [dictionaryFacet, mem_ofPred_eq, liftDictionary_natAdd_eq_zero_iff]
-    rw [show variableBound n (Fin.natAdd n i) = (i, true) by
-      rw [variableBound, Equiv.trans_apply, Equiv.trans_apply, finSumFinEquiv_symm_apply_natAdd]
-      rfl]
-    simpa only [ite_true]
-      using (mem_singleBoundFace_iff (ε := 1 / 10) (x := y) (i := i) (b := true)).symm
-
-/-- The facet variables of Klee and Minty's §7 are exactly the lifted dictionary
-variables. Each facet is the zero set of a unique such variable on the cube. -/
-theorem isFacet_iff_existsUnique_dictionaryFacet {F : Set (Fin n → ℚ)} :
-    IsFacet (1 / 10) F ↔ ∃! u, F = dictionaryFacet u := by
-  simp_rw [isFacet_iff_singleBoundFace tenth_nonneg tenth_lt_half,
-    dictionaryFacet_eq_singleBoundFace]
-  constructor
-  · rintro ⟨j, rfl⟩
-    refine ⟨(variableBound n).symm j,
-      congrArg (singleBoundFace (1 / 10)) ((variableBound n).apply_symm_apply j).symm, ?_⟩
-    intro u hu
-    apply (variableBound n).injective
-    rw [Equiv.apply_symm_apply]
-    exact (singleBoundFace_injective tenth_nonneg tenth_lt_half hu).symm
-  · rintro ⟨u, hu, -⟩
-    exact ⟨variableBound n u, hu⟩
 
 /-- Before and at termination, a run with fuel `k` projects to the normalized
 basic solution of Frontier's dictionary indexed by `k`. -/
@@ -386,24 +343,15 @@ theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) 
   rw [heq, nonbasicGradient_dictionaryRayPoint hD hs ht.ne']
   exact (div_le_div_iff_of_pos_right (scale_pos n)).mpr (hmax u hu)
 
-/-- The normalized objective attains one at the final dictionary. -/
-theorem vertex_terminal_last (n : ℕ) : vertex (n + 1) (2 ^ (n + 1) - 1) (Fin.last n) = 1 := by
-  have hN : 2 ^ (n + 1) - 1 < 2 ^ (n + 1) := by
-    have : 0 < 2 ^ (n + 1) := Nat.two_pow_pos _
-    omega
-  have hv := objConst_eq_scale_mul_dictionaryPoint_last (equivalent_vertexDictionary hN)
-  rw [objConst_dict_top] at hv
-  apply mul_left_cancel₀ (scale_pos n).ne'
-  rw [mul_one]
-  exact hv.symm
-
 /-- The terminal dictionary projects to the unique maximizer over the whole normalized cube. -/
 theorem vertex_terminal_eq_lastUnit (n : ℕ) :
     vertex (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
-  have hpos : 0 < 2 ^ (n + 1) := Nat.two_pow_pos _
-  have hN : 2 ^ (n + 1) - 1 < 2 ^ (n + 1) := by omega
-  exact (last_eq_one_iff (by norm_num : (0 : ℚ) < 1 / 10) (vertex_mem_extremePoints hN).1).mp
-    (vertex_terminal_last n)
+  rw [← reflectedVertex_eq_dantzig_vertex (Nat.sub_lt (Nat.two_pow_pos _) Nat.one_pos)]
+  exact reflectedVertex_terminal (by norm_num) tenth_lt_half n
+
+/-- The normalized objective attains one at the final dictionary. -/
+theorem vertex_terminal_last (n : ℕ) : vertex (n + 1) (2 ^ (n + 1) - 1) (Fin.last n) = 1 := by
+  rw [vertex_terminal_eq_lastUnit, lastUnit_last]
 
 /-- The preceding objective values strictly increase in the normalized units. -/
 theorem vertex_last_lt_of_lt {a b : ℕ} (hab : a < b) (hb : b < 2 ^ (n + 1)) :

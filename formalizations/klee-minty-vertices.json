@@ -2,11 +2,11 @@
   "scope": "theorem",
   "papers": [
     {
-      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, UW Mathematics Technical Report 22 (1970), published in Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175",
+      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. Earlier version: UW Mathematics Technical Report 22 (1970). References use the printed proceedings pagination.",
       "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf",
       "results": [
         {
-          "reference": "§2, p. 160, zero-dimensional faces, and §4, pp. 162–163. The two lifts of each vertex p are (φ(p), p) and (σ − φ(p), p). Iterating this construction with the interval inequalities on p. 163 gives exactly the extreme points classified by lower and upper choices in the rational model.",
+          "reference": "§2, p. 160, zero-dimensional faces, and §4, pp. 162–163, the two lifts (φ(p), p) and (σ − φ(p), p) and the successive interval inequalities. The rational extreme-point classification uses Tau Ceti's active-normal criterion. The local tight_endpointPoint_iff identifies the active bounds by the chosen endpoints and the strict separation of the bounds.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.mem_extremePoints_iff",
           "file": "UWCommons/KleeMinty/Vertices.lean"
         },
@@ -21,12 +21,12 @@
           "file": "UWCommons/KleeMinty/HypercubeGraph.lean"
         },
         {
-          "reference": "§4, pp. 162–163, cube case of the combinatorial equivalence with [0,1] × P. The formalization proves that every nonempty convex face of the normalized region is specified by a unique partial assignment of endpoint bounds.",
+          "reference": "§4, pp. 162–163, cube case of the combinatorial equivalence with [0,1] × P. Every nonempty convex face is specified by a unique partial assignment of endpoint bounds. The local endpointParameter encodes these bounds by 0 and 1 in the successive interval interpolation. UWCommons.Polyhedron.exists_eq_polyhedron_inter_activeSet proves the ordered-field face characterization using Tau Ceti's local slack estimate.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.nonempty_convex_face_iff_existsUnique",
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, p. 162, ‘combinatorially (and even projectively) equivalent to a d-dimensional cube’. The formalization identifies the combinatorial equivalence through inclusion of corresponding nonempty faces.",
+          "reference": "§4, p. 162, combinatorial equivalence to a d-dimensional cube. The formalization proves that corresponding nonempty faces have the same inclusion order.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.coordinateFace_subset_iff_undeformed",
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
@@ -51,33 +51,38 @@
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–164, class (d, 2d) increasing path. Page 164 describes ‘writing down the table for d = k − 1 and then repeating it in reverse order’ and states that ‘the last column entries are strictly increasing from 0 to 1.’ In Lean the path visits every vertex exactly once along edges for every rational 0 < ε < 1/2.",
+          "reference": "§4, pp. 162–164, class (d, 2d) increasing path. Page 164 describes ‘writing down the table for d = k − 1 and then repeating it in reverse order’. For every rational 0 < ε < 1/2 the Lean theorem proves unique occurrence of each vertex, adjacency at consecutive indices, and StrictMono of the last coordinate from 0 at the origin to 1 at the final unit vector.",
           "declaration": "UWCommons.KleeMinty.reflected_hamiltonian_path",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
           "reference": "§7, p. 171, the system (P, Φ, φ₀) with ‘the set of restrictions to X of those coordinate functionals whose vanishing determines a facet of P’. In the class (d, 2d) rational instance, every facet is the zero set on the cube of exactly one lifted original variable or slack.",
           "declaration": "UWCommons.KleeMinty.Chvatal.isFacet_iff_existsUnique_dictionaryFacet",
-          "file": "UWCommons/KleeMinty/Simplex.lean"
+          "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
         },
         {
-          "reference": "§7, p. 171, adjacent vertices have ‘exactly one variable’ in Φₚ ∖ Φₚ′. In the normalized Chvátal program, each neighbor lies on the ray of that variable, which is positive at the neighbor while the other nonbasic variables stay zero.",
+          "reference": "§7, p. 171, adjacent vertices have ‘exactly one variable’ in Φₚ ∖ Φₚ′. In the normalized Chvátal program, each neighbor lies on the ray of that variable, which is positive at the neighbor while the other nonbasic variables stay zero. The local liftDictionary composes the inverse coordinate map with Frontier's withSlack and gives the units of these facet variables.",
           "declaration": "UWCommons.KleeMinty.Chvatal.adjacent_vertex_dictionaryRay",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, pp. 171–172, ‘a simplex path is one which at each stage maximizes the nonbasic gradient.’ Page 171 defines the gradient as (φ₀(p′) − φ₀(p)) / φᵖ˒ᵖ′(p′). The selected edge maximizes that quotient for the last-coordinate objective in Chvátal's dictionary units.",
+          "reference": "§7, pp. 171–172, ‘a simplex path is one which at each stage maximizes the nonbasic gradient.’ Page 171 defines the gradient as the objective gain divided by the value at the neighbor of the unique variable in Φₚ ∖ Φₚ′. The theorem proves this maximization in Chvátal's dictionary units for the dictionaries reached by Frontier's dantzigRun_kleeMinty.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_maximizes_nonbasic_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), ‘Ξ(d, 2d) ≥ 2^d − 1’. Lean proves the concrete rational witness for this bound on the paper's class-wide maximum. The theorem uses affineSpan_feasibleSet_eq_top, card_facets, and card_facets_containing_vertex for the simple class (d, 2d) region, and dantzigStep_maximizes_nonbasic_gradient for the comparison of §7 in Chvátal's dictionary units. Section 2, p. 161, says ‘one starts with an initial vertex p₀ of P’; the §4 witness starts at an objective minimum (p. 162), as does the all-slack dictionary projected to the origin. Frontier's dantzigRun_kleeMinty and isGreatest_kleeMinty supply the run and original objective maximum. The projected run takes exactly 2^d − 1 edge pivots through all vertices and reaches the unique maximum of the last coordinate in positive dimension. All dictionary arithmetic uses rational data, which represent the same pivot calculations over the reals.",
+          "reference": "§8, p. 174, equation (36), Ξ(d, 2d) ≥ 2^d − 1. Section 7, p. 172, defines Ξ(d, m) as the maximum simplex path length over simple d-polytopes with m facets, allowing the objective and facet variables to vary. Lean proves the concrete rational witness with a full-dimensional simple cube, 2d facets, and the nonbasic-gradient comparison of §7. Its all-slack start projects to the origin, the unique last-coordinate minimum for d > 0, as in the increasing construction in §4, pp. 162–164. Frontier's dantzigRun_kleeMinty identifies every reached dictionary (Chvatal.vertexDictionary is Frontier's dict over ℚ) and gives the exact 2^d − 1 pivot count. Frontier's isGreatest_kleeMinty gives the original objective maximum. The projected run visits each geometric vertex once and reaches the unique last-coordinate maximum for d > 0. The corresponding real normalization and interpretation as a bound on the real class-wide maximum are informal.",
           "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§1, p. 159, ‘the number of pivots or iterations that may be required is not majorized by any polynomial function of the two parameters that specify the size of the program.’ Along the class (d, 2d) family in §8, eq. (36), for any C and k some positive dimension d exhausts every pivot budget up to C(d + 1)^k.",
+          "reference": "§1, p. 159, pivot counts need not be bounded by a polynomial in the two size parameters. Along the class (d, 2d) family of §8, p. 174, equation (36), for every natural coefficient C and exponent k there exists a positive dimension d such that every budget up to C(d + 1)^k is exhausted. The proof combines Mathlib's exponential domination estimate with Frontier's dantzigRun_kleeMinty.",
           "declaration": "UWCommons.KleeMinty.polynomial_fuel_exhausted",
+          "file": "UWCommons/KleeMinty/FuelBound.lean"
+        },
+        {
+          "reference": "§1, p. 159, and §8, pp. 174–175, equation (36) and the standard-form row and variable counts. For every real polynomial in those two counts, some positive-dimensional instance has a larger exact pivot count and exhausts every budget allowed by the polynomial. The proof bounds monomials using Mathlib's multivariate polynomial API and imports the exact count from Frontier's dantzigRun_kleeMinty.",
+          "declaration": "UWCommons.KleeMinty.bivariate_polynomial_fuel_exhausted",
           "file": "UWCommons/KleeMinty/FuelBound.lean"
         }
       ]
@@ -87,12 +92,12 @@
       "source": "https://books.google.com/books?vid=ISBN9780716715870",
       "results": [
         {
-          "reference": "Chapter 4, Klee–Minty example, constraint inequalities. UW Commons roadmap milestone 3 proves that Chvátal's constraints and nonnegativity correspond under the triangular linear map to the normalized interval bounds at ε = 1/10.",
+          "reference": "Chapter 4, Klee–Minty example, the triangular constraints xᵢ + 2∑_{j<i} 10^(i−j) xⱼ ≤ 100^(i−1) and nonnegativity in one-based indices, as implemented in Frontier's pinned kleeMintyMatrix and kleeMintyRhs. The triangular linear map takes these constraints to the normalized interval bounds at ε = 1/10. Printed page locator unverified.",
           "declaration": "UWCommons.KleeMinty.chvatalFeasible_iff",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
         {
-          "reference": "Chapter 4, Klee–Minty example, objective function. UW Commons roadmap milestone 3 proves that in positive dimension d Chvátal's objective is 100^(d − 1) times the last coordinate of the normalized point.",
+          "reference": "Chapter 4, Klee–Minty example, the objective with coefficient 10^(d−j) on the one-based variable xⱼ, as implemented in Frontier's pinned kleeMintyObj. The theorem identifies this objective in positive dimension d as 100^(d − 1) times the last normalized coordinate. Printed page locator unverified.",
           "declaration": "UWCommons.KleeMinty.kleeMintyObj_eq_scale_mul_last",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         }

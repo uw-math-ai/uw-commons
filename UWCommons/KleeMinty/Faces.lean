@@ -2,10 +2,10 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
-public import UWCommons.KleeMinty.Parameters
 public import UWCommons.KleeMinty.Vertices
 import Mathlib.Order.Minimal
 import Mathlib.Tactic.NormNum
+import UWCommons.KleeMinty.Parameters
 import UWCommons.KleeMinty.Polyhedron
 
 /-!

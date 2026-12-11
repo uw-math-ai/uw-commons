@@ -40,8 +40,9 @@ theorem exists_mem_openSegment_of_activeSet_subset
   rw [← add_sub_assoc, add_comm ((t / (1 + t)) • y), sub_add_cancel,
     ← add_smul, add_comm (1 / (1 + t)), hsum, one_smul]
 
-/-- A nonempty convex face of a finite polyhedron is defined by the constraints active
-at one of its points. This works over any ordered field. -/
+/-- A nonempty convex face of a finite polyhedron is defined by the constraints
+active at one of its points. This ordered-field version uses Tau Ceti's
+local slack estimate and a point with minimal active set in the face. -/
 theorem exists_eq_polyhedron_inter_activeSet
     {𝕜 E ι : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     [AddCommGroup E] [Module 𝕜 E] [Finite ι]

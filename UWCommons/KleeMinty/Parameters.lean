@@ -143,7 +143,9 @@ def parameterEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
     (feasible_parameterPoint hε₀ hε t.2))
   right_inv x := Subtype.ext (parameterPoint_intervalParameter hε₀ hε x.2)
 
-/-- The value of the interpolation parameter selecting an endpoint. -/
+/-- The fraction of the interval width used by this development's successive
+interpolation. Fractions zero and one select the lower and upper endpoints
+of Klee and Minty's §4 intervals (p. 163). -/
 @[expose] def endpointParameter (b : Bool) : ℚ := if b then 1 else 0
 
 /-- The active bounds of a feasible point are precisely its endpoint parameters. -/
