@@ -148,6 +148,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Akira Ishimaru (1978). [Wave Propagation and Scattering in Random Media. Volume 2, Multiple Scattering, Turbulence, Rough Surfaces, and Remote Sensing](<https://doi.org/10.1016/c2013-0-10906-3>). Academic Press.
 - Edwin Hewitt, Kenneth A. Ross (1979). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-1-4419-8638-2>). Springer.
 - Carl B. Allendoerfer, Cletus O. Oakley (1979). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
+- R. Tyrrell Rockafellar (1979). [La Théorie des sous-gradients et ses applications à l’optimisation: fonctions convexes et non convexes](<https://www.ams.org/journals/notices/198210/198210FullIssue.pdf#page=113>). Presses de l’Université de Montréal.
 
 ## 1980s
 
@@ -163,6 +164,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Sibe Mardešić, Jack Segal (1981). [Shape Theory and Geometric Topology](<https://doi.org/10.1007/bfb0089702>). Lecture notes in mathematics.
 - H. S. M. Coxeter, Chandler Davis, Branko Grünbaum, F. A. Sherk (1981). [The Geometric Vein](<https://doi.org/10.1007/978-1-4612-5648-9>). Springer eBooks.
 - M. Scott Osborne, Garth Warner (1981). [The Theory of Eisenstein Systems](<https://lccn.loc.gov/81010804>). Academic Press.
+- R. Tyrrell Rockafellar (1981). [The Theory of Subgradients and Its Applications to Problems of Optimization: Convex and Nonconvex Functions](<https://openlibrary.org/books/OL3842319M/The_theory_of_subgradients_and_its_applications_to_problems_of_optimization>). Heldermann Verlag.
 - Akira Ishimaru (1981). [Распространение и рассеяние волн в случайно-неоднородных средах. Т. 1. Однократное рассеяние и теория переноса](<https://library.tsc.ru/document/ucat?docid=RU%2F%D0%A2%D0%9D%D0%A6+%D0%A1%D0%9E+%D0%A0%D0%90%D0%9D%2FUCAT%2F535%2F%D0%98859-194599&mode=extended>). Мир.
 - Akira Ishimaru (1981). [Распространение и рассеяние волн в случайно-неоднородных средах. Т. 2. Многократное рассеяние, турбулентность, шероховатые поверхности и дистанционное зондирование](<https://opac.mpei.ru/OpacUnicode/index.php?url=%2Fnotices%2Findex%2FIdNotice%3A235582%2FSource%3Adefault>). Мир.
 - Carl B. Allendoerfer, Cletus O. Oakley (1982). [Fundamentos de matemáticas universitarias](<https://opacbiblioteca.unibe.edu.do/bib/11854>). McGraw-Hill.
@@ -264,6 +266,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen J. Turnovsky (1995). [Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262200981/methods-of-macroeconomic-dynamics/>). The MIT Press.
 - N. P. Chau, J. D. Murray, editor (1995). **Modèles non linéaires: fractals et chaos en biologie**. INSERM Atelier 73.
 - Bruce A. Finlayson (1995). [Numerical Methods for Chemical Engineers](<https://faculty.washington.edu/finlayso/ebook/>). University of Washington.
+- Richard F. Bass (1995). [Probabilistic Techniques in Analysis](<https://link.springer.com/book/9780387943879>). Springer-Verlag New York.
 - Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://faculty.washington.edu/guttorp/mod.html>). Chapman & Hall.
 - John Mordechai Gottman, editor (1995). [The Analysis of Change](<https://doi.org/10.4324/9780203763391>). Lawrence Erlbaum Associates.
 - Neal Koblitz, editor (1996). [Advances in Cryptology – CRYPTO ’96](<https://doi.org/10.1007/3-540-68697-5>). Springer.
@@ -291,7 +294,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Akira Ishimaru (1997). [Wave Propagation and Scattering in Random Media](<https://doi.org/10.1109/9780470547045>). IEEE Press and Oxford University Press.
 - Neal Koblitz (1998). [Algebraic Aspects of Cryptography](<https://doi.org/10.1007/978-3-662-03642-6>). Springer.
 - Randall LeVeque, D. Mihalas, E. Dorfi, E. Mueller (1998). [Computational Methods for Astrophysical Fluid Flow](<https://amath.washington.edu/research/publications/computational-methods-astrophysical-fluid-flow>). Springer-Verlag.
-- Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer eBooks.
+- Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer New York.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>). Springer.
 - Alejandro Adem, Jon Carlson, Stewart Priddy, Peter Webb, editors (1998). [Group Representations: Cohomology, Group Actions and Topology](<https://lccn.loc.gov/97039874>). American Mathematical Society.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (1998). [Macroeconomia](<https://opac.braidense.it/opac_braidense/opaclib?db=solr_braidense&do_cmd=search_show_cmd&fname=none&from=16&item%3A5%3ACollezione%3A%3A%40and%40=Collana+di+istruzione+scientifica&nentries=1&resultForward=opac%2Fbraidense%2Ffull.jsp&saveparams=false&searchForm=opac%2Fbraidense%2Ferror.jsp>). McGraw-Hill Libri Italia.
@@ -404,6 +407,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - George F. Carrier, Max Krook, Carl E. Pearson (2005). [Functions of a Complex Variable: Theory and Technique](<https://doi.org/10.1137/1.9780898719116>). Society for Industrial and Applied Mathematics eBooks.
 - John B. Garnett, Donald E. Marshall (2005). [Harmonic Measure](<https://doi.org/10.1017/cbo9780511546617>). Cambridge University Press eBooks.
 - Bernd Scherer, R. Douglas Martin (2005). [Introduction to Modern Portfolio Optimization with NUOPT and S-PLUS](<https://link.springer.com/book/10.1007/978-0-387-27586-4>). Springer eBooks.
+- P. Alart, O. Maisonneuve, R. T. Rockafellar, editor (2005). [Nonsmooth Mechanics and Analysis: Theoretical and Numerical Advances](<https://doi.org/10.1007/0-387-29195-4>). Springer.
 - David H. Collingwood, K. David Prince (2005). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2005-6.pdf>). University of Washington.
 - Werner Krabs (2005). [Spieltheorie](<https://doi.org/10.1007/978-3-322-80087-9>). Vieweg+Teubner eBooks.
 - Thomas Lumley (2005). [Survey Examples from UCLA ATS](<https://faculty.washington.edu/tlumley/old-survey/ucla-examples.pdf>). University of Washington.
@@ -451,6 +455,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Steve Klee (2007). [Schubert Polynomials](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=35>). Lectures on Schubert Varieties.
 - Soojin Cho (2007). [Schubert varieties and Bruhat order](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=4>). Lectures on Schubert Varieties.
 - Michael Goff (2007). [Smooth Schubert Varieties](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=9>). Lectures on Schubert Varieties.
+- Michael D. Perlman (2007). [STAT 542: Multivariate Statistical Analysis](<https://courses.washington.edu/stat512/542Notes2007.pdf>). University of Washington STAT 542.
 - Kurt Luoto (2007). [The “uber” theorem](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=16>). Lectures on Schubert Varieties.
 - Ka-Kit Tung (2007). [Topics in Mathematical Modeling](<https://amath.washington.edu/research/publications/topics-mathematical-modeling>). Princeton University Press.
 - John Sylvester (2007). [Transmission Eigenvalues and Non-Radiating Sources](<https://sites.math.washington.edu/~sylvest/papers/aip07.pdf>). Conference on Applied Inverse Problems.
@@ -544,6 +549,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Warner, Garth (2012). [Homotopical Topos Theory](<https://hdl.handle.net/1773/19722>).
 - Bruce A. Finlayson (2012). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/9781118309599>). Wiley eBooks.
 - Gunther Uhlmann, editor (2012). [Inverse Problems and Applications: Inside Out II](<https://doi.org/10.1017/9781139424417>). Cambridge University Press.
+- Steen Arne Andersson, Michael D. Perlman (2012). [Lattice-Ordered Conditional Independence Models for Missing Data](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20LCI%20MissData.pdf>). University of Washington STAT 542.
 - Dave Benson (2012). [Modules of constant Jordan type and vector bundles on projective space](<https://sites.math.washington.edu/~pischool/Notes/Benson-Notes.pdf>). Seattle Summer π-School on Cohomology and Support in Representation Theory.
 - Pere Ara, Brown, K., Thomas H. Lenagan, Edward S. Letzter, J. Toby Stafford, J. Zhang (2012). [New Trends in Noncommutative Algebra](<https://doi.org/10.1090/conm/562>). Contemporary mathematics - American Mathematical Society.
 - Anne Greenbaum, Timothy P. Chartier (2012). [Numerical Methods: Design, Analysis, and Computer Implementation of Algorithms](<https://amath.washington.edu/research/publications/numerical-methods-design-analysis-and-computer-implementation-algorithms>). Princeton University Press.
@@ -554,6 +560,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Grigoriy Blekherman, Pablo A. Parrilo, Rekha R. Thomas (2012). [Semidefinite Optimization and Convex Algebraic Geometry](<https://doi.org/10.1137/1.9781611972290>). MOS-SIAM Series on Optimization.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (2012). [Seminar on Stochastic Processes, 1992. Softcover reprint](<https://link.springer.com/content/pdf/bfm:978-1-4612-0339-1/1#page=4>). Birkhäuser Boston.
 - Ties Hoomans, Justine Seidenfeld, Anirban Basu, David Meltzer (2012). [Systematizing the Use of Value of Information Analysis in Prioritizing Systematic Reviews](<https://pubmed.ncbi.nlm.nih.gov/23035303>). PubMed.
+- Michael D. Perlman (2012). [The James-Stein Estimator of the Mean μ of Nₚ(μ, Σ)](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20James-Stein.pdf>). University of Washington STAT 542.
 - Cody Holdaway, Kevin Zatloukal (2012). [The Stable Category of a Frobenius Category Is Triangulated](<https://sites.math.washington.edu/~julia/teaching/581D_Fall2012/StableFrobIsTriang.pdf>). University of Washington.
 - Gareth M. James, Daniela Witten, Trevor J. Hastie, Robert John Tibshirani (2013). [An Introduction to Statistical Learning](<https://doi.org/10.1007/978-1-4614-7138-7>). Springer texts in statistics.
 - John M. Lee (2013). [Axiomatic Geometry](<https://sites.math.washington.edu/~lee/Books/AG/>). American Mathematical Society.
@@ -612,12 +619,17 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2016). [A Whirlwind Tour of Python](<https://www.oreilly.com/library/view/a-whirlwind-tour/9781492037859/>). O’Reilly Media.
 - Josh Swanson (2016). [Algebraic Groups Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Algebraic_Groups_UW2014.pdf>). University of Washington.
 - Stephen A. Mitchell (2016). [An essay on spectral sequences](<https://sites.math.washington.edu/~mitchell/Atopc/spectral.pdf>). University of Washington.
+- Peter D. Hoff (2016). [Chapter 1: Why Bayes?](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/l1.pdf>). University of Washington CSSS/STAT 564.
+- Peter D. Hoff (2016). [Chapter 2: Review of Probability](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/l2.pdf>). University of Washington CSSS/STAT 564.
 - J. Nathan Kutz, Steven L. Brunton, Bingni W. Brunton, Joshua L. Proctor (2016). [Dynamic Mode Decomposition: Data-Driven Modeling of Complex Systems](<https://amath.washington.edu/research/publications/dynamic-mode-decomposition-data-driven-modeling-complex-system>). SIAM.
 - Stephen A. Mitchell (2016). [Fundamental groupoid and local coefficient systems](<https://sites.math.washington.edu/~mitchell/Atopc/lecture.pdf>). University of Washington.
+- Peter D. Hoff (2016). [Linear regression](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/lregression.pdf>). University of Washington CSSS/STAT 564.
 - Johannes G. Hoogeveen, Andrew Dabalen, Elvis Mushi, Alvin Etang, Youdi Schipper, Johannes von Engelhardt (2016). [Mobile Phone Panel Surveys in Developing Countries: A Practical Guide for Microdata Collection](<https://doi.org/10.1596/978-1-4648-0904-0>). World Bank, Washington, DC eBooks.
+- Peter D. Hoff (2016). [Model selection and model averaging](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/vselection.pdf>). University of Washington CSSS/STAT 564.
 - Andrew F. Siegel (2016). [Practical Business Statistics](<https://shop.elsevier.com/books/practical-business-statistics/siegel/978-0-12-804250-2>). Academic Press.
 - Jake VanderPlas (2016). [Python Data Science Handbook: Essential Tools for Working with Data](<https://www.oreilly.com/library/view/python-data-science/9781491912126/>). O’Reilly Media.
 - Krzysztof Burdzy (2016). [Resonance: From Probability to Epistemology and Back](<https://doi.org/10.1142/p1073>). Imperial College Press.
+- Peter D. Hoff (2016). [The Metropolis-Hastings algorithm](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/mhalgorithm.pdf>). University of Washington CSSS/STAT 564.
 - James D. Murray (2016). [マレー数理生物学 応用編: パターン形成の数理とバイオメディカルへの応用](<https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1152929456>). 丸善出版.
 - John M. Lee (2017). [Axiomatic Geometry](<https://orientblackswan.com/details?obsin=304>). Universities Press.
 - Asher Auel, Brendan Hassett, Anthony Várilly‐Alvarado, Bianca Viray (2017). [Brauer Groups and Obstruction Problems: Moduli Spaces and Arithmetic](<https://doi.org/10.1007/978-3-319-46852-5>). Progress in mathematics.
@@ -642,10 +654,12 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Len Holm (2018). [Cost Accounting and Financial Management for Construction Project Managers](<https://doi.org/10.1201/9781315147307>). Routledge eBooks.
 - Bryan R. Kestenbaum (2018). [Epidemiology and Biostatistics: An Introduction to Clinical Research](<https://doi.org/10.1007/978-3-319-96644-1>). Springer eBooks.
 - Bryan R. Kestenbaum (2018). [Epidemiology and Biostatistics: Practice Problem Workbook](<https://doi.org/10.1007/978-3-319-97433-0>). Springer eBooks.
+- Michael D. Perlman (2018). [Finite Invariance Groups](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20Finite%20groups.pdf>). University of Washington STAT 542.
 - Jon F Carlson, Srikanth B. Iyengar, Julia Pevtsova (2018). [Geometric and Topological Aspects of the Representation Theory of Finite Groups](<https://doi.org/10.1007/978-3-319-94033-5>). Springer proceedings in mathematics & statistics.
 - Ørnulf Borgan, Norman E. Breslow, Nilanjan Chatterjee, Mitchell H. Gail, Alastair Scott, C. J. Wild (2018). [Handbook of Statistical Methods for Case-Control Studies](<https://doi.org/10.1201/9781315154084>). Chapman & Hall/CRC eBooks.
 - Giovanni Ciro Migliaccio, Len Holm (2018). [Introduction to Construction Project Engineering](<https://doi.org/10.1201/9781315185811>). Routledge eBooks.
 - John M. Lee (2018). [Introduction to Riemannian Manifolds, Second Edition](<https://doi.org/10.1007/978-3-319-91755-9>). Springer.
+- Michael D. Perlman (2018). [Multivariate Statistical Analysis. Class Notes for STAT 542](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20TabCont2018.pdf>). University of Washington STAT 542.
 - Theodor S. Jacobsen (2018). [Planetary Systems from the Ancient Greeks to Kepler. Electronic Edition](<https://muse.jhu.edu/book/126758>). University of Washington Press.
 - Abel Rodriguez, Bruno Mendes (2018). [Probability, Decisions and Games: A Gentle Introduction using R](<https://www.wiley.com/en-ie/Probability,+Decisions+and+Games:+A+Gentle+Introduction+using+R-p-9781119302643>).
 - Jake VanderPlas (2018). [Python для сложных задач: наука о данных и машинное обучение](<https://www.piter.com/product/python-dlya-slozhnyh-zadach-nauka-o-dannyh-i-mashinnoe-obuchenie>). Питер.
@@ -699,6 +713,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2022). [Python pour la data science](<https://www.oreilly.com/library/view/python-pour-la/9782412070048/>). Éditions First.
 - Margo Bergman (2022). [Quantitative Analysis for Business](<https://uw.pressbooks.pub/quantbusiness/>). University of Washington.
 - Zhen-Qing Chen, Masatoshi Fukushima, Takuya Murayama (2022). [Stochastic Komatu–Loewner Evolutions](<https://doi.org/10.1142/13038>). WORLD SCIENTIFIC eBooks.
+- Peter D. Hoff (2022). [標準ベイズ統計学](<https://www.asakura.co.jp/detail.php?book_code=12267>). Asakura Publishing Co., Ltd.
 - Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani, Jonathan Taylor (2023). [An Introduction to Statistical Learning with Applications in Python](<https://link.springer.com/book/10.1007/978-3-031-38747-0>). Springer texts in statistics.
 - J. L. Nazareth (2023). [Concise Guide to Numerical Algorithmics: The Foundations and Spirit of Scientific Computing](<https://doi.org/10.1007/978-3-031-21762-3>). SpringerBriefs in computer science.
 - Gabriel P. Paternain, Mikko Salo, Gunther Uhlmann (2023). [Geometric Inverse Problems: With Emphasis on Two Dimensions](<https://doi.org/10.1017/9781009039901>). Cambridge University Press.
@@ -770,7 +785,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Sylvester (undated). [Fourier Coefficients of Far Fields and the Convex Scattering Support](<https://sites.math.washington.edu/~sylvest/papers/sylvester.pdf>). University of Washington, Department of Mathematics.
 - Garth Warner (undated). [Functions of a Single Variable](<https://sites.math.washington.edu/~warner/functions_of_a_single_variable.pdf>). University of Washington.
 - Garth Warner (undated). [Functions of Several Variables](<https://sites.math.washington.edu/~warner/functions_of_several_variables.pdf>). University of Washington.
+- Steen Arne Andersson, Michael D. Perlman (undated). [Group Symmetry Covariance Models](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20GroupSymm.2.pdf>). University of Washington STAT 542.
 - Garth Warner (undated). [Homotopical Topos Theory](<https://sites.math.washington.edu/~warner/HTT_Warner.pdf>). University of Washington.
+- Michael D. Perlman (undated). [Introduction to Stochastic Processes. Class Notes for MATH/STAT 396](<https://sites.stat.washington.edu/people/mdperlma/MathStat%20396%20Notes.pdf>). University of Washington MATH/STAT 396.
 - Jon A. Wellner (undated). [Jon Wellner’s Lecture Notes](<https://sites.stat.washington.edu/peter/581/jaw/jaw.html>). University of Washington.
 - Garth Warner (undated). [Lagrangian Mechanics](<https://sites.math.washington.edu/~warner/LM_Warner.pdf>). University of Washington.
 - John Rainwater (undated). **Lindenstrauss spaces which are Asplund spaces**. Rainwater Seminar Notes, University of Washington.
@@ -779,11 +796,14 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (undated). [Notes on the K-theory of Finite Fields](<https://sites.math.northwestern.edu/~jnkf/Mitchell-finitefieldsKtheory.pdf>). University of Washington.
 - Garth Warner (undated). [Periods and Real Numbers](<https://sites.math.washington.edu/~warner/periods_and_real_numbers.pdf>). University of Washington.
 - Garth Warner (undated). [Positivity](<https://sites.math.washington.edu/~warner/Positivity_Warner.pdf>). University of Washington.
+- Michael D. Perlman (undated). [Probability and Mathematical Statistics I](<https://sites.stat.washington.edu/people/mdperlma/STAT%20512%20MDP%20Notes.pdf>). University of Washington Department of Statistics.
+- Michael D. Perlman (undated). [Probability and Mathematical Statistics II. Class Notes for STAT 513](<https://sites.stat.washington.edu/people/mdperlma/STAT%20513%20MDP%20Notes.pdf>). University of Washington STAT 513.
 - John Rainwater (undated). **Problems/Solutions of John Rainwater**.
 - Garth Warner (undated). [Quantum Field Theory Seminar](<https://sites.math.washington.edu/~warner/QFT2Seminar_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Quantum Gauge Theory Seminar](<https://sites.math.washington.edu/~warner/QGTSeminar_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Reconstruction Theory](<https://sites.math.washington.edu/~warner/ReconTh_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Sets and Classes: Operational Theory](<https://sites.math.washington.edu/~warner/Sets_and_Classes.pdf>). University of Washington.
+- Michael D. Perlman (undated). [Some Useful Results from Matrix Theory](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20Matrix%20Results.pdf>). University of Washington STAT 542.
 - Garth Warner (undated). [Surfaces and Area](<https://sites.math.washington.edu/~warner/a101_surfaces_and_area.pdf>). University of Washington.
 - Robert Edouard Moritz (undated). **The College Engineering Notebook**. Ginn and Company.
 - Garth Warner (undated). [The Exponential World](<https://sites.math.washington.edu/~warner/the_exponential_world.pdf>). University of Washington.
