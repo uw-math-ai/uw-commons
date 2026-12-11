@@ -126,6 +126,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Edward D. Lazowska, John Zahorjan, G. Scott Graham, Kenneth C. Sevcik (1984). [Quantitative system performance: computer system analysis using queueing network models](<https://www.cmg.org/?s2member_file_download=/proceedings/1984/84INT118.pdf>). Prentice-Hall, Inc eBooks.
 - Gerald B. Folland (1984). [Real Analysis: Modern Techniques and Their Applications](<https://books.google.com/books/about/Real_Analysis.html?id=AnIPAQAAMAAJ>). John Wiley & Sons.
 - Jürgen Franke, Wolfgang Karl Härdle, Doug Martin, Sonderforschungsbereich-Stochastische Mathematische Modelle. (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
+- Richard Startz (1984). [Study Guide to Accompany Dornbusch and Fischer: Macro-economics](<https://ci.nii.ac.jp/ncid/BA3652519X>). McGraw-Hill.
 - Joseph P. Romano, Andrew F. Siegel (1986). [Counterexamples in Probability and Statistics](<https://katalog.bibliothek.kit.edu/bib/6351>). Wadsworth & Brooks/Cole Advanced Books & Software.
 - Galen R. Shorack, Jon A. Wellner (1986). [Empirical Processes with Applications to Statistics](<https://lccn.loc.gov/85012428>). John Wiley & Sons.
 - Gunther Uhlmann (1986). [Microlocal Analysis and Scattering Theory](<https://hdl.handle.net/1783.1/63294>). VIII Escuela Latinoamericana de Matemáticas.
@@ -137,6 +138,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Haynes R. Miller, Douglas C. Ravenel, editors (1987). [Algebraic Topology. Seattle 1985](<https://link.springer.com/content/pdf/bfm:978-3-540-47986-4/1#page=1>). Springer-Verlag.
 - Sibe Mardešić, Jack Segal (1987). [Geometric Topology and Shape Theory](<https://doi.org/10.1007/bfb0081412>). Lecture notes in mathematics.
 - Norman E. Breslow, Nick E. Day (1987). [Statistical Methods in Cancer Research. Volume II: The Design and Analysis of Cohort Studies](<https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-II-The-Design-And-Analysis-Of-Cohort-Studies-1986>). International Agency for Research on Cancer.
+- Richard Startz (1987). **Study Guide to Accompany Dornbusch and Fischer Macroeconomics**. McGraw-Hill.
 - Ramesh Gangolli, Veeravalli S. Varadarajan (1988). [Harmonic Analysis of Spherical Functions on Real Reductive Groups](<https://doi.org/10.1007/978-3-642-72956-0>). Springer eBooks.
 - George F. Carrier, Carl E. Pearson (1988). [Partial Differential Equations: Theory and Technique](<https://lccn.loc.gov/87028925>). Academic Press.
 - Andrew F. Siegel (1988). [Statistics and Data Analysis: An Introduction](<https://bkp.upatras.gr/Record/77114/Details>). Wiley.
@@ -154,6 +156,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew F. Siegel (1990). **Practical Business Statistics with StatPad**. Irwin.
 - F. James Rohlf (1990). [Proceedings of the Michigan Morphometrics Workshop](<https://deepblue.lib.umich.edu/handle/2027.42/49535>).
 - Stephen A. Mitchell (1990). **Quillen's work on the Atiyah-Swan Conjecture**. University of Washington.
+- Richard Startz (1990). [Study Guide to Accompany Dornbusch and Fischer Macroeconomics](<https://books.google.com/books?id=cZm7AAAAIAAJ>). McGraw-Hill.
 - Ivan Niven, Herbert S. Zuckerman, Hugh L. Montgomery (1991). [An Introduction to the Theory of Numbers. Fifth Edition](<https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/mathematics-16ma/number-theory-16mac/an-introduction-to-the-theory-of-numbers-978-0-471-62546-9>). John Wiley & Sons.
 - Thomas R. Fleming, David P. Harrington (1991). [Counting Processes and Survival Analysis](<https://archive.org/details/countingprocesse0000flem>). Wiley.
 - Akira Ishimaru (1991). [Electromagnetic Wave Propagation, Radiation, and Scattering](<https://opsv-fit.lib.fit.ac.jp/en/recordID/catalog.bib/BA12257959>). Prentice Hall.
@@ -190,10 +193,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - James B. Bassingthwaighte, Larry S. Liebovitch, Bruce J. West (1994). [Fractal Physiology](<https://doi.org/10.1093/oso/9780195080131.001.0001>).
 - Simon A. Levin, editor (1994). [Frontiers in Mathematical Biology](<https://doi.org/10.1007/978-3-642-50124-1>). Springer-Verlag Berlin Heidelberg.
 - Andrew F. Siegel (1994). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA24985691>). Irwin.
+- Richard Startz (1994). [Study Guide to Accompany Dornbusch and Fischer Macroeconomics](<https://books.google.com/books/about/Study_Guide_to_Accompany_Dornbusch_and_F.html?id=WmJaAAAAYAAJ>). McGraw-Hill.
 - Mark S. Handcock, Samprit Chatterjee, Jeffrey S. Simonoff (1995). [A Casebook for a First Course in Statistics and Data Analysis](<https://pages.stern.nyu.edu/~jsimonof/Casebook/Welcome.html>).
 - Gerald B. Folland (1995). [A Course in Abstract Harmonic Analysis](<https://www.finna.fi/Record/oy.997906793906252?lng=en-gb>). CRC Press.
 - Douglas Lind, Brian Marcus (1995). [An Introduction to Symbolic Dynamics and Coding](<https://doi.org/10.1017/cbo9780511626302>). Cambridge University Press.
+- Kar-yiu Wong (1995). [International Trade in Goods and Factor Mobility](<https://mitpress.mit.edu/9780262519519/international-trade-in-goods-and-factor-mobility/>). The MIT Press.
 - Gerald B. Folland (1995). [Introduction to Partial Differential Equations, Second Edition](<https://doi.org/10.1515/9780691213033>). Princeton University Press.
+- Stephen J. Turnovsky (1995). [Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262200981/methods-of-macroeconomic-dynamics/>). The MIT Press.
 - N. P. Chau, J. D. Murray, editor (1995). **Modèles non linéaires: fractals et chaos en biologie**. INSERM Atelier 73.
 - Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://faculty.washington.edu/guttorp/mod.html>). Chapman & Hall.
 - John Mordechai Gottman, editor (1995). [The Analysis of Change](<https://doi.org/10.4324/9780203763391>). Lawrence Erlbaum Associates.
@@ -209,6 +215,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - R. Blümel, William P. Reinhardt (1997). [Chaos in Atomic Physics](<https://doi.org/10.1017/cbo9780511524509>). Cambridge University Press eBooks.
 - Stephen A. Mitchell (1997). [CW-complexes](<https://sites.math.washington.edu/~mitchell/Morse/cw.pdf>). University of Washington.
 - Elizabeth Thompson, Ivar-Harry Pawlowtzki, J. G. Edwards (1997). [Genetic Mapping of Disease Genes](<https://shop.elsevier.com/books/genetic-mapping-of-disease-genes/pawlowtzki/978-0-08-057270-3>).
+- Stephen J. Turnovsky (1997). [International Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262201117/international-macroeconomic-dynamics/>). The MIT Press.
 - Anne Greenbaum (1997). [Iterative Methods for Solving Linear Systems](<https://doi.org/10.1137/1.9781611970937>). SIAM.
 - Werner Krabs (1997). [Mathematische Modellierung](<https://doi.org/10.1007/978-3-322-91135-3>). Vieweg+Teubner eBooks.
 - Andrew F. Siegel (1997). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BB10082727>). Irwin/McGraw-Hill.
@@ -224,6 +231,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer eBooks.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>). Springer.
 - Alejandro Adem, Jon Carlson, Stewart Priddy, Peter Webb, editors (1998). [Group Representations: Cohomology, Group Actions and Topology](<https://lccn.loc.gov/97039874>). American Mathematical Society.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (1998). [Macroeconomia](<https://opac.braidense.it/opac_braidense/opaclib?db=solr_braidense&do_cmd=search_show_cmd&fname=none&from=16&item%3A5%3ACollezione%3A%3A%40and%40=Collana+di+istruzione+scientifica&nentries=1&resultForward=opac%2Fbraidense%2Ffull.jsp&saveparams=false&searchForm=opac%2Fbraidense%2Ferror.jsp>). McGraw-Hill Libri Italia.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (1998). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA35737680>). Irwin/McGraw-Hill.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (1998). [Macroeconomía](<https://bibliotecafcg.uader.edu.ar/cgi-bin/opacmarc/wxis?IsisScript=opac%2Fxis%2Fopac.xis&cid=&curr=1233&db=fcg&task=BIB-RECORD>). McGraw-Hill/Interamericana.
 - James D. Murray (1998). [Mathematical Biology](<https://www.abebooks.co.uk/9787506237376/Mathematical-Biology-Second-Corrected-Edition-7506237377/plp>). 世界图书出版公司.
 - R. Tyrrell Rockafellar (1998). [Network Flows and Monotropic Optimization](<https://sites.math.washington.edu/~rtr/papers/rtr102-NetworkFlows.pdf>). Athena Scientific.
 - R. Tyrrell Rockafellar, Roger J.-B. Wets (1998). [Variational Analysis](<https://doi.org/10.1007/978-3-642-02431-3>). Springer.
@@ -233,10 +243,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Richard F. Bass, Krzysztof Burdzy (1999). [Cutting Brownian Paths](<https://doi.org/10.1090/memo/0657>). Memoirs of the American Mathematical Society.
 - E. Anderson, Zhaojun Bai, Christian H Bischof, L. S. Blackford, James Weldon Demmel, Jack J. Dongarra, Jeremy Du Croz, Sven J. Hammarling, Adam B. Greenbaum, A. McKenney, Dan C. Sorensen (1999). [LAPACK Users' guide (third ed.)](<http://dl.acm.org/citation.cfm?id=323215>). Society for Industrial and Applied Mathematics eBooks.
 - Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (1999). [Linear Algebra: Modules for Interactive Learning Using Maple](<https://openlibrary.org/books/OL10168665M>). Addison-Wesley.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (1999). [Macroeconomia](<https://biblioteca.ipsantarem.pt/Opac/Pages/Search/Results.aspx?Database=105200_GLOBAL&SearchText=AUT%3D%22St.+Aubyn%2C+Maria+de+F%C3%A1tima%22>). McGraw-Hill.
 - Theodor S. Jacobsen (1999). [Planetary Systems from the Ancient Greeks to Kepler](<https://uwapress.uw.edu/book/9780295978215/planetary-systems-from-the-ancient-greeks-to-kepler/>). University of Washington Press.
 - Gerald B. Folland (1999). [Real Analysis: Modern Techniques and Their Applications, Second Edition](<https://www.wiley.com/en-us/shop/general-introductory-mathematics/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166>). John Wiley & Sons.
 - Martina Morris, Mark S. Handcock (1999). [Relative Distribution Methods in the Social Sciences](<https://link.springer.com/book/10.1007/b97852>).
 - Paul G. Goerss, John F. Jardine (1999). [Simplicial Homotopy Theory](<https://doi.org/10.1007/978-3-0348-8707-6>). Birkhäuser Basel eBooks.
+- Kar-yiu Wong (1999). [現代国際貿易論：財貿易と要素移動の統合理論 1](<https://ndlsearch.ndl.go.jp/books/R100000002-I000002805714>). 多賀出版.
+- Kar-yiu Wong (1999). [現代国際貿易論：財貿易と要素移動の統合理論 2](<https://ndlsearch.ndl.go.jp/books/R100000002-I000002825735>). 多賀出版.
 
 ## 2000s
 
@@ -245,6 +258,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Cliff Lunneborg (2000). [Data Analysis by Resampling: Concepts and Applications](<https://stat.uw.edu/node/10180>).
 - John M. Lee (2000). [Introduction to Topological Manifolds](<https://doi.org/10.1007/b98853>). Springer eBooks.
 - Edward B. Curtis, James A. Morrow (2000). [Inverse Problems for Electrical Networks](<https://doi.org/10.1142/4306>). World Scientific.
+- Stephen J. Turnovsky (2000). [Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262201230/methods-of-macroeconomic-dynamics/>). The MIT Press.
 - Cliff Lunneborg (2000). [Modeling Experimental and Observational Data](<https://www.iuniverse.com/en/bookstore/bookdetails/130714-Modeling-Experimental-and-Observational-Data>).
 - Andrew F. Siegel (2000). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA45290574>). Irwin/McGraw-Hill.
 - Andrew F. Siegel (2000). **Practical Business Statistics (Chinese translation of edition 4)**. Irwin/McGraw-Hill.
@@ -260,18 +274,23 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mark Kot (2001). [Elements of Mathematical Ecology](<https://amath.washington.edu/research/publications/elements-mathematical-ecology>). Cambridge University Press.
 - R. R. Phelps (2001). [Lectures on Choquet’s Theorem. Second Edition](<https://doi.org/10.1007/b76887>). Springer Berlin Heidelberg.
 - Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (2001). [Linear Algebra: Modules for Interactive Learning Using Maple 6](<https://lccn.loc.gov/00061852>). Addison-Wesley.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2001). [Macroeconomics](<https://obnb.uk/p10034657-macroeconomics>). McGraw-Hill.
 - Philip K. Maini, Hans G. Othmer, editor (2001). [Mathematical Models for Biological Pattern Formation](<https://doi.org/10.1007/978-1-4613-0133-2>). Springer-Verlag New York.
 - Stephen A. Mitchell (2001). [Notes on Serre fibrations](<https://sites.math.washington.edu/~mitchell/Atopc/serre.pdf>). University of Washington.
 - David H. Collingwood, K. David Prince (2001). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2001.pdf>). University of Washington.
 - Jack Macki, editor (2001). [Proceedings of the Fifth Annual PIMS Industrial Problem Solving Workshop](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/ipsw5.pdf>). Pacific Institute for the Mathematical Sciences.
 - Chris Bose, editor (2001). [Proceedings of the Fourth PIMS Graduate Industrial Math Modelling Camp](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/gimmc4.pdf>). Pacific Institute for the Mathematical Sciences.
 - Adrian E Raftery, Martin A. Tanner, Martin T. Wells (2001). [Statistics in the 21st Century](<https://www.routledge.com/Statistics-in-the-21st-Century/Raftery-Tanner-Wells/p/book/9781584882725>).
+- Kar-yiu Wong (2001). **Tamkang Chair Lectures**. Tamkang University.
+- Stephen J. Turnovsky, Santanu Chatterjee, Michael Hendrickson (2001). [Workbook for Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262700818/workbook-for-methods-of-macroeconomic-dynamics/>). The MIT Press.
 - Jean-Pierre Cole, Andrew J. Schaefer, Joyce W. Yen (2002). [A stochastic intra-ring synchronous optimal network design problem](<https://doi.org/10.18452/2901>). edoc Publication server (Humboldt University of Berlin).
 - Gerald B. Folland (2002). [Advanced Calculus](<https://openlibrary.org/books/OL22741197M/Advanced_calculus>). Prentice Hall.
 - Andrzej Białynicki-Birula, James B. Carrell, William Montgomery McGovern (2002). [Algebraic Quotients. Torus Actions and Cohomology. The Adjoint Representation and the Adjoint Action](<https://doi.org/10.1007/978-3-662-05071-2>). Encyclopaedia of mathematical sciences.
 - Peter John Diggle, Patrick J. Heagerty, Kung‐Yee Liang, Scott L. Zeger (2002). [Analysis of Longitudinal Data](<https://doi.org/10.1093/oso/9780198524847.001.0001>).
 - David Madigan, Martha Nason (2002). [Data reduction: sampling](<https://dl.acm.org/citation.cfm?id=778212.778244>). Oxford University Press eBooks.
 - Randall LeVeque (2002). [Finite Volume Methods for Hyperbolic Problems](<https://amath.washington.edu/research/publications/finite-volume-methods-hyperbolic-problems>). Cambridge University Press.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2002). [Macroeconomia](<https://biblioteca.unimarconi.it/pmb/opac_css/index.php?dcote=33&id=1&lcote=3&location=1&lvl=section_see&main=0&nb_per_page_custom=50&nbr_lignes=412&nc=0&page=5&plettreaut=&ssub=0>). McGraw-Hill.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2002). [Macroeconomía](<https://catalogo.bacn.gov.py/opac_css/index.php?id=1731&lvl=categ_see>). McGraw-Hill.
 - James D. Murray (2002). [Mathematical Biology: I. An Introduction](<https://doi.org/10.1007/b98868>). Springer New York.
 - Shanti S. Gupta, Shanker Shyam S. Panchapakesan (2002). [Multiple Decision Procedures: Theory and Methodology of Selecting and Ranking Populations](<https://doi.org/10.1137/1.9780898719161>). Society for Industrial and Applied Mathematics eBooks.
 - Frank Beatrous, Caspar R. Curjel (2002). [Multivariable Calculus: A Geometric Approach](<https://kansalliskirjasto.finna.fi/Record/vaari.1593304>). Prentice Hall.
@@ -284,15 +303,21 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John M. Gottman, James D. Murray, Catherine C. Swanson, Rebecca Tyson, Kristin R. Swanson (2002). [The Mathematics of Marriage: Dynamic Nonlinear Models](<https://doi.org/10.7551/mitpress/4499.001.0001>). The MIT Press.
 - John D. Kalbfleisch, Ross L. Prentice (2002). [The Statistical Analysis of Failure Time Data](<https://doi.org/10.1002/9781118032985>). Wiley.
 - Andrew F. Siegel (2002). [Практическая бизнес-статистика](<https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=F&I21DBN=IBIS_PRINT&LNG=ru&P21DBN=IBIS&S21FMT=fullw_print&Z21MFN=5972>). Вильямс.
+- Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume I](<https://doi.org/10.1017/cbo9780511610240>). Cambridge University Press.
+- Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume II](<https://doi.org/10.1017/cbo9780511610257>). Cambridge University Press.
+- Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume III](<https://doi.org/10.1017/cbo9780511610264>). Cambridge University Press.
 - Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Graduate Texts in Mathematics 221, Springer, 2003.
 - J. L. Nazareth (2003). [Differentiable Optimization and Equation Solving](<https://doi.org/10.1007/b97521>). Springer eBooks.
 - László Lovász, József Pelikán, Katalin Vesztergombi (2003). [Discrete Mathematics](<https://doi.org/10.1007/b97469>). Undergraduate texts in mathematics.
 - J. Hoffmann-Jørgensen, Jon A. Wellner, Michael B. Marcus (2003). [High Dimensional Probability III](<https://doi.org/10.1007/978-3-0348-8059-6>). Birkhäuser Basel eBooks.
+- Theo S. Eicher, Stephen J. Turnovsky (2003). [Inequality and Growth: Theory and Policy Implications](<https://doi.org/10.7551/mitpress/3750.001.0001>). The MIT Press.
 - Gunther Uhlmann, editor (2003). [Inside Out: Inverse Problems and Applications](<https://doi.org/10.1017/9781009701310>). Cambridge University Press.
 - John M. Lee (2003). [Introduction to Smooth Manifolds](<https://doi.org/10.1007/978-0-387-21752-9>). Graduate texts in mathematics.
 - Giovanni Alessandrini, Gunther Uhlmann, editors (2003). [Inverse Problems: Theory and Applications](<https://doi.org/10.1090/conm/333>). American Mathematical Society.
 - R. R. Phelps (2003). [Lectures on Choquet’s Theorem. Second Edition, Electronic Issue](<https://search.library.upatras.gr/Record/978-3-540-48719-7/Details>). Springer Berlin Heidelberg.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2003). [Makroökonomik](<https://d-nb.info/967187117>). Oldenbourg.
 - James D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Springer New York.
+- Eric Zivot, Jiahui Wang (2003). [Modeling Financial Time Series with S-PLUS](<https://link.springer.com/book/10.1007/978-0-387-21763-5>). Springer New York.
 - Andrew F. Siegel (2003). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA75173343>). McGraw-Hill/Irwin.
 - Andrew F. Siegel (2003). **Practical Business Statistics (Chinese translation of edition 5)**. McGraw-Hill/Irwin.
 - Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs that Really Count](<https://doi.org/10.5948/9781614442080>). American Mathematical Society eBooks.
@@ -301,6 +326,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald van Belle, Lloyd D. Fisher, Patrick J. Heagerty, Thomas Lumley (2004). [Biostatistics: A Methodology for the Health Sciences](<https://onlinelibrary.wiley.com/doi/book/10.1002/0471602396>). John Wiley & Sons.
 - Christopher B. Croke, Michael S. Vogelius, Gunther Uhlmann, Irena Lasiecka, editors (2004). [Geometric Methods in Inverse Problems and PDE Control](<https://doi.org/10.1007/978-1-4684-9375-7>). Springer.
 - Ronald S. Irving (2004). [Integers, Polynomials, and Rings](<https://doi.org/10.1007/b97633>). Springer eBooks.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2004). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA66752179>). McGraw-Hill/Irwin.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2004). [Macroeconomía](<https://pergamo.unlam.edu.ar/pergamo/documento.php?id=PERGAMO.1.23995&recno=23995&ui=1>). McGraw-Hill.
 - Carlos Conca, Raul Manasevich, Gunther Uhlmann, Michael S. Vogelius, editors (2004). [Partial Differential Equations and Inverse Problems](<https://doi.org/10.1090/conm/362>). American Mathematical Society.
 - David H. Collingwood, K. David Prince (2004). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2004-5.pdf>). University of Washington.
 - Danyu Y. Lin, Patrick J. Heagerty, editors (2004). [Proceedings of the Second Seattle Symposium in Biostatistics: Analysis of Correlated Data](<https://doi.org/10.1007/978-1-4419-9076-1>). Springer.
@@ -323,10 +350,11 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - G. Lumer (2006). [Algèbres de fonctions et espaces de Hardy. Édition électronique](<https://doi.org/10.1007/BFb0096045>). Springer Berlin Heidelberg.
 - James R. Morrow, K. Kodaira (2006). [Complex Manifolds](<https://doi.org/10.1090/chel/355>). American Mathematical Society eBooks.
 - Author unrecorded (2006). [Geometric Proof of Associativity](<https://wstein.org/simuw06/handouts/geomgroup/index.html>). Summer Institute for Mathematics at the University of Washington.
+- Theo S. Eicher, Cecilia García-Peñalosa (2006). [Institutions, Development, and Economic Growth](<https://doi.org/10.7551/mitpress/3811.001.0001>). The MIT Press.
 - Bruce A. Finlayson (2006). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/0471776688>). Wiley eBooks.
 - Rekha R. Thomas (2006). [Lectures in Geometric Combinatorics](<https://doi.org/10.1090/stml/033>). Student mathematical library.
 - Warner, Garth (2006). [Mathematical Aspects of General Relativity](<https://hdl.handle.net/1773/2637>).
-- Eric W. Zivot, Jiahui Wang (2006). [Modeling Financial Time Series with S-PLUS®](<https://doi.org/10.1007/0-387-32348-1>). Springer eBooks.
+- Eric Zivot, Jiahui Wang (2006). [Modeling Financial Time Series with S-PLUS®](<https://link.springer.com/book/10.1007/978-0-387-32348-0>). Springer New York.
 - David H. Collingwood, K. David Prince (2006). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2006-7.pdf>). University of Washington.
 - Ricardo A. Maronna, R. Douglas Martin, Víctor J. Yohai (2006). [Robust Statistics: Theory and Methods](<https://doi.org/10.1002/0470010940>). John Wiley & Sons.
 - William A. Stein (2006). [The Congruent Number Problem: A Thousand Year Old Unsolved Problem](<https://wstein.org/simuw06/notes/notes.pdf>). Summer Institute for Mathematics at the University of Washington.
@@ -336,6 +364,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Thomas Lumley (2007). [Complex Survey Samples in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss.pdf>). Washington Statistical Society.
 - Beth Kelly (2007). [Criteria for Smoothness of X_w](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=12>). Lectures on Schubert Varieties.
 - Anton Dochtermann (2007). [Divided difference operators and the Chow cohomology of the flag variety](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=32>). Lectures on Schubert Varieties.
+- Richard Startz (2007). **EViews Illustrated**. Quantitative Micro Software.
 - Randall J. LeVeque (2007). [Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems](<https://doi.org/10.1137/1.9780898717839>). SIAM.
 - Soojin Cho (2007). [Flag Variety](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=2>). Lectures on Schubert Varieties.
 - Brant Jones (2007). [Fulton’s Essential Set](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=6>). Lectures on Schubert Varieties.
@@ -367,6 +396,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Hong Qian, Daniel Beard (2008). [Chemical Biophysics: Quantitative Analysis of Cellular Systems](<https://amath.washington.edu/research/publications/chemical-biophysics-quantitative-analysis-cellular-systems>). Cambridge University Press.
 - Thomas Lumley (2008). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-wnar.pdf>). WNAR 2008.
 - William A. Stein (2008). [Elementary Number Theory: Primes, Congruences, and Secrets](<https://doi.org/10.1007/b13279>). Undergraduate Texts in Mathematics.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2008). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA84029960>). McGraw-Hill.
 - David Levin, Yuval Peres, Elizabeth L. Wilmer (2008). [Markov Chains and Mixing Times](<https://doi.org/10.1090/mbk/058>). American Mathematical Society eBooks.
 - Noriko Yui, Helena A. Verrill, Doran, Charles (2008). [Modular Forms and String Duality](<https://doi.org/10.1090/fic/054>). American Mathematical Society eBooks.
 - Thomas Lumley (2008). [Post-stratification and Calibration](<https://faculty.washington.edu/tlumley/old-survey/wnar-calibrate.pdf>). WNAR 2008.
@@ -379,6 +409,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland (2009). [A Guide to Advanced Real Analysis](<https://doi.org/10.5948/upo9780883859155>). Mathematical Association of America.
 - Thomas Lumley (2009). [An Introduction to R](<https://faculty.washington.edu/tlumley/old-survey/aapoR.pdf>). American Association for Public Opinion Research annual conference.
 - Caren Marzban, Sue Ellen Haupt, Antonello Pasini (2009). [Artificial Intelligence Methods in the Environmental Sciences](<https://link.springer.com/book/10.1007/978-1-4020-9119-3>).
+- Stephen J. Turnovsky (2009). [Capital Accumulation and Economic Growth in a Small Open Economy](<https://doi.org/10.1017/cbo9780511641978>). Cambridge University Press.
 - Thomas Lumley (2009). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-census.pdf>). U.S. Census Bureau.
 - Branko Grünbaum (2009). [Configurations of Points and Lines](<https://www.ams.org/books/gsm/103/>). American Mathematical Society.
 - Branko Grünbaum (2009). [Configurations of Points and Lines](<https://doi.org/10.1090/gsm/103>). Graduate studies in mathematics.
@@ -386,9 +417,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - M. Elizabeth Halloran, Ira M. Longini, Claudio José Struchiner (2009). [Design and Analysis of Vaccine Studies](<https://doi.org/10.1007/978-0-387-68636-3>). Statistics for biology and health.
 - Galen R. Shorack, Jon A. Wellner (2009). [Empirical Processes with Applications to Statistics](<https://my.siam.org/Store/Product/viewproduct/?ProductId=798>). Society for Industrial and Applied Mathematics.
 - Bryan R. Kestenbaum (2009). [Epidemiology and Biostatistics](<https://doi.org/10.1007/978-0-387-88433-2>). Springer eBooks.
+- Richard Startz (2009). [EViews Illustrated for Version 7](<https://openlibrary.org/books/OL25541540M/EViews_illustrated_for_version_7>). Quantitative Micro Software.
 - John Sylvester (2009). [Fixed Frequency Inverse Source Problems](<https://sites.math.washington.edu/~sylvest/papers/delaware-summer-notes.pdf>). Delaware Summer School on Inverse Scattering.
 - Asen L. Dontchev, Ralph Tyrrell Rockafellar (2009). [Implicit Functions and Solution Mappings: A View from Variational Analysis](<https://doi.org/10.1007/978-0-387-87821-8>). Springer monographs in mathematics.
+- Theo S. Eicher, Thomas Strobel (2009). [Information Technology and Productivity Growth: German Trends and OECD Comparisons](<https://www.e-elgar.com/shop/usd/information-technology-and-productivity-growth-9781848440913.html>). Edward Elgar Publishing.
+- Theo S. Eicher, John H. Mutti, Michelle H. Turnovsky (2009). [International Economics](<https://www.routledge.com/International-Economics/Eicher-Mutti-Turnovsky/p/book/9780415772860>). Routledge.
 - Warner, Garth (2009). [Lagrangian Mechanics](<https://hdl.handle.net/1773/4606>).
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2009). [Macroeconomía](<https://catalogosiidca.csuca.org/Record/UES.16148/Details>). McGraw-Hill Interamericana.
 - Pedro Domingos, Daniel Lowd (2009). [Markov Logic: An Interface Layer for Artificial Intelligence](<https://link.springer.com/book/10.1007/978-3-031-01549-6>). Synthesis Lectures on Artificial Intelligence and Machine Learning.
 - Warner, Garth (2009). [Positivity](<https://hdl.handle.net/1773/15549>).
 - David H. Collingwood, K. David Prince (2009). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2009-10.pdf>). University of Washington.
@@ -416,6 +451,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John M. Lee (2011). [Introduction to Topological Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-7940-7>). Springer.
 - Ralph Greenberg (2011). [Iwasawa Theory, projective modules, and modular representations](<https://doi.org/10.1090/s0065-9266-2010-00608-2>). Memoirs of the American Mathematical Society.
 - Bakhadyr Khoussainov, Nodira Khoussainova (2011). [Lectures on Discrete Mathematics for Computer Science](<https://doi.org/10.1142/8084>). Algebra and discrete mathematics.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2011). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BB04396152>). McGraw-Hill/Irwin.
 - Stephen A. Mitchell (2011). [Notes on principal bundles and classifying spaces](<https://sites.math.washington.edu/~mitchell/Notes/prin.pdf>). University of Washington.
 - Andrew F. Siegel (2011). [Practical Business Statistics, Student Solutions Manual](<https://shop.elsevier.com/books/practical-business-statistics-student-solutions-manual-e-only/siegel/978-0-12-387717-8>). Academic Press.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
@@ -464,10 +500,12 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ursula Hamenstädt, Alan W. Reid, Rubi RodrÃ­guez, Steffen Rohde, Michael Wolf (2013). [In the Tradition of Ahlfors-Bers, VI](<https://doi.org/10.1090/conm/590>). Contemporary mathematics - American Mathematical Society.
 - John M. Lee (2013). [Introduction to Smooth Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-9982-5>). Springer.
 - M. Scott Osborne (2013). [Locally Convex Spaces](<https://doi.org/10.1007/978-3-319-02045-7>). Graduate texts in mathematics.
+- Rudiger Dornbusch, Stanley Fischer, Richard Startz (2013). [Macroeconomia](<https://loja.grupoa.com.br/macroeconomia-p990555>). AMGH.
 - Abel Rodriguez, Peter Müller (2013). [Nonparametric Bayesian Inference](<https://projecteuclid.org/eBooks/nsf-cbms-regional-conference-series-in-probability-and-statistics/Nonparametric-Bayesian-Inference/toc/10.1214/cbms/1362163742>).
 - Janós Kollár, Sándor J. Kovács (2013). [Singularities of the Minimal Model Program](<https://doi.org/10.1017/cbo9781139547895>). Cambridge University Press eBooks.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2013). [The Impact of Identity in K–8 Mathematics: Rethinking Equity-Based Practices](<https://discover.library.unt.edu/catalog/b7387997>). National Council of Teachers of Mathematics.
 - Bruce A. Finlayson (2013). [The Method of Weighted Residuals and Variational Principles](<https://doi.org/10.1137/1.9781611973242>). Society for Industrial and Applied Mathematics eBooks.
+- Theo S. Eicher, John H. Mutti, Michelle H. Turnovsky (2013). [国际经济学](<https://aijiaocai.com/textbook/details?textbook_id=490040>). 格致出版社、上海三联书店、上海人民出版社.
 - James D. Murray (2013). [生物数学: 第1卷 第3版](<https://www.sanmin.com.tw/product/index/003603295>). 世界图书出版公司.
 - James D. Murray (2013). [生物数学: 第2卷 第3版](<https://megbook.com.tw/mall/detail.jsp?proID=2029643>). 世界图书出版公司.
 - Mark Kot (2014). [A First Course in the Calculus of Variations](<https://amath.washington.edu/research/publications/first-course-calculus-variations>). American Mathematical Society.
@@ -575,6 +613,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Tim Leung (2021). [Employee Stock Options](<https://doi.org/10.1142/10437>). Modern Trends in Financial Engineering.
 - Tim Leung (2021). [Employee Stock Options, Exercise Timing, Hedging, and Valuation](<https://amath.washington.edu/research/publications/employee-stock-options-exercise-timing-hedging-and-valuation>). World Scientific.
 - Yunbao Ge (2021). [From Geocentric to Heliocentric: How Discoveries Are Made](<https://doi.org/10.1007/978-981-16-7779-3>). Springer eBooks.
+- Eric Zivot (2021). [Introduction to Computational Finance and Financial Econometrics with R](<https://bookdown.org/compfinezbook/introcompfinr/>). Bookdown.
 - Timothy E. Essington (2021). [Introduction to Quantitative Ecology: Mathematical and Statistical Modelling for Beginners](<https://doi.org/10.1093/oso/9780192843470.001.0001>).
 - Steven L. Brunton, J. Nathan Kutz (2021). [Анализ данных в науке и технике](<https://www.dmkpress.com/catalog/computer/data/978-5-97060-910-1/>). ДМК Пресс.
 - Steven L. Brunton, J. Nathan Kutz (2021). [数据驱动的科学和工程：机器学习、动力系统与控制详解](<https://www.96192.com/product/detail/874182>). 机械工业出版社.
@@ -582,6 +621,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - José Manuel Magallanes Reyes (2022). [Data Visualization for Social and Policy Research: A Step-by-Step Approach Using R and Python](<https://doi.org/10.1017/9781108625425>). Cambridge University Press eBooks.
 - Steven L. Brunton, J. Nathan Kutz (2022). [Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control](<https://www.cambridge.org/highereducation/books/data-driven-science-and-engineering/6F9A730B7A9A9F43F68CF21A24BEC339>). Cambridge University Press.
 - Zhen-Qing Chen, Masayoshi Takeda, Toshihiro Uemura (2022). [Dirichlet Forms and Related Topics: In Honor of Masatoshi Fukushima’s Beiju, IWDFRT 2022, Osaka, Japan, August 22–26](<https://doi.org/10.1007/978-981-19-4672-1>). Springer proceedings in mathematics & statistics.
+- Eric Zivot (2022). [Introduction to Computational Finance and Financial Econometrics with R](<https://bookdown.org/compfinezbook/introFinRbook/>). Bookdown.
 - Allison Hintz, Antony T. Smith (2022). [Mathematizing Children’s Literature: Sparking Connections, Joy, and Wonder Through Read-Alouds and Discussion](<https://www.routledge.com/Mathematizing-Childrens-Literature-Sparking-Connections-Joy-and-Won/Hintz-Smith/p/book/9781625311580>). Stenhouse Publishers.
 - Andrew F. Siegel, Michael R. Wagner (2022). [Practical Business Statistics](<https://shop.elsevier.com/books/practical-business-statistics/siegel/978-0-12-820025-4>). Academic Press.
 - Jake VanderPlas (2022). [Python Data Science Handbook: Essential Tools for Working with Data](<https://www.oreilly.com/library/view/python-data-science/9781098121211/>). O’Reilly Media.
