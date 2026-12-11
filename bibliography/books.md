@@ -166,6 +166,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Akira Ishimaru (1978). [Wave Propagation and Scattering in Random Media. Volume 1, Single Scattering and Transport Theory](<https://doi.org/10.1016/b978-0-12-374701-3.x5001-7>). Academic Press.
 - Akira Ishimaru (1978). [Wave Propagation and Scattering in Random Media. Volume 2, Multiple Scattering, Turbulence, Rough Surfaces, and Remote Sensing](<https://doi.org/10.1016/c2013-0-10906-3>). Academic Press.
 - Edwin Hewitt, Kenneth A. Ross (1979). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-1-4419-8638-2>). Springer.
+- Leo J. Fritschen, Lloyd W. Gay (1979). [Environmental Instrumentation](<https://link.springer.com/book/10.1007/978-1-4612-6205-3>). Springer-Verlag.
 - Carl B. Allendoerfer, Cletus O. Oakley (1979). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - R. Tyrrell Rockafellar (1979). [La Théorie des sous-gradients et ses applications à l’optimisation: fonctions convexes et non convexes](<https://www.ams.org/journals/notices/198210/198210FullIssue.pdf#page=113>). Presses de l’Université de Montréal.
 
