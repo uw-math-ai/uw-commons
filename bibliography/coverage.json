@@ -10,7 +10,7 @@
     "1960s.jsonl": 1347,
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
-    "1990s.jsonl": 4824,
+    "1990s.jsonl": 4835,
     "2000s.jsonl": 9663,
     "2010s.jsonl": 14578,
     "2020s.jsonl": 12853,
@@ -18,13 +18,13 @@
   },
   "link_coverage": {
     "citation_only": 12,
-    "venue_only": 1443,
-    "work_url": 48045
+    "venue_only": 1453,
+    "work_url": 48046
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49500,
+  "records": 49511,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -605,6 +605,7 @@
     "authors-bibliography-identifies-the-1982-manuscript": 1,
     "authors-bibliography-identifies-title-date-and-citation-as-personal-notes": 1,
     "authors-book-page-links-the-errata": 1,
+    "authors-cite-an-april-1995-population-association-of-america-paper": 1,
     "authors-cite-earlier-uw-affiliated-denver-presentation": 1,
     "authors-cite-ghoshs-uw-doctoral-dissertation": 1,
     "authors-cite-related-journal-manuscript-under-preparation": 1,
@@ -742,6 +743,7 @@
     "cdc-preserves-this-conference-abstract-with-source-metadata": 1,
     "center-index-confirms-december-6-date-and-uw-economics-affiliation": 1,
     "center-newsletter-records-title-and-plenary-role": 1,
+    "center-register-identifies-working-paper-number-title-and-byline": 11,
     "center-report-confirms-invited-poster-presentation": 1,
     "center-report-confirms-presentation-at-the-2011-isee-meeting-in-barcelona": 1,
     "center-report-confirms-workshop-location-and-date": 1,
@@ -2834,6 +2836,7 @@
     "original-title-page-confirms-title-subtitle-and-authors": 1,
     "original-title-page-credits-klee-as-uw-translator-and-additional-chapter-author": 1,
     "original-title-page-dates-the-eighth-camp-and-names-the-editors": 1,
+    "original-title-page-gives-edition-date-series-and-uw-affiliations": 1,
     "original-title-page-gives-uw-affiliation-and-extended-edition-report-number": 1,
     "original-title-page-identifies-author-affiliation-volume-and-imprint": 2,
     "original-title-page-identifies-author-uw-affiliation-and-revision-date": 1,
@@ -5808,6 +5811,7 @@
     "greenberg-research-page": 11,
     "grunbaum-bibliography": 200,
     "gupta-tutorial-bibliography": 1,
+    "guttmacher-original-article": 1,
     "guttorp-author-talks": 1,
     "guttorp-curriculum-vitae": 2,
     "guttorp-cv": 7,
@@ -7246,6 +7250,7 @@
     "uw-course-text": 20,
     "uw-course-title-and-contents": 2,
     "uw-course-title-page": 3,
+    "uw-csde-1993-1996-report": 11,
     "uw-csde-author-title-page": 1,
     "uw-csde-original-working-paper": 1,
     "uw-csde-seminar-abstract": 1,
@@ -7406,6 +7411,7 @@
     "uw-lumley-cv": 1,
     "uw-lumley-survey-archive": 10,
     "uw-lumley-tutorials": 1,
+    "uw-madison-irp-original-report": 1,
     "uw-masiello-research-group": 1,
     "uw-math-across-campus": 1,
     "uw-math-ai-lab": 1,
@@ -7826,7 +7832,7 @@
     "technical-report": 48,
     "thesis": 3,
     "undergraduate-thesis": 23,
-    "working-paper": 21
+    "working-paper": 32
   },
   "snapshot_date": "2026-12-11",
   "sources": {
