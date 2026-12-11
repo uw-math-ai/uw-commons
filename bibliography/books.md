@@ -341,6 +341,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (1998). [Macroeconomía](<https://bibliotecafcg.uader.edu.ar/cgi-bin/opacmarc/wxis?IsisScript=opac%2Fxis%2Fopac.xis&cid=&curr=1233&db=fcg&task=BIB-RECORD>). McGraw-Hill/Interamericana.
 - James D. Murray (1998). [Mathematical Biology](<https://www.abebooks.co.uk/9787506237376/Mathematical-Biology-Second-Corrected-Edition-7506237377/plp>). 世界图书出版公司.
 - R. Tyrrell Rockafellar (1998). [Network Flows and Monotropic Optimization](<https://sites.math.washington.edu/~rtr/papers/rtr102-NetworkFlows.pdf>). Athena Scientific.
+- Stephen P. Kaluzny, Silvia C. Vega, Tamre P. Cardoso, Alice A. Shelly (1998). [S+SpatialStats: User’s Manual for Windows® and UNIX®](<https://doi.org/10.1007/978-1-4615-7826-0>). Springer New York.
 - R. Tyrrell Rockafellar, Roger J.-B. Wets (1998). [Variational Analysis](<https://doi.org/10.1007/978-3-642-02431-3>). Springer.
 - William Morris, Daniel Doak, Martha Groom, Peter Kareiva, John Fieberg, Leah Gerber, Peter Murphy, Diane Thomson (1999). [A Practical Handbook for Population Viability Analysis](<https://www.cbd.int/doc/pa/tools/A%20Practical%20Handbook%20for%20Population%20Viability%20Analysis.pdf>). The Nature Conservancy.
 - Francis E. Greulich, Donald P. Hanley, Joseph F. McNeel, David Baumgartner (1999). [A Primer for Timber Harvesting](<https://rex.libraries.wsu.edu/esploro/outputs/report/A-primer-for-timber-harvesting/99900502854001842>). Washington State University Cooperative Extension.
@@ -373,6 +374,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew F. Siegel (2000). **Practical Business Statistics (Chinese translation of edition 4)**. Irwin/McGraw-Hill.
 - David H. Collingwood, K. David Prince (2000). **Precalculus: A First Course in Problem Solving**. University of Washington.
 - Galen R. Shorack (2000). [Probability for Statisticians](<https://doi.org/10.1007/b98901>). Springer eBooks.
+- Stephen P. Kaluzny, Silvia C. Vega, Tamre P. Cardoso, Alice A. Shelly (2000). [S+SPATIALSTATS ユーザーズマニュアル](<https://www.msi.co.jp/solution/splus/download/pdf/spatial.pdf>). Mathematical Systems Inc. (株式会社 数理システム).
 - Jon Wakefield, Paul Elliott, Nicola Best, David Briggs (2000). [Spatial Epidemiology: Methods and Applications](<https://academic.oup.com/book/8189>).
 - Elizabeth A. Thompson (2000). [Statistical Inference from Genetic Data on Pedigrees](<https://doi.org/10.1214/cbms/1462106037>). Institute of Mathematical Statistics and American Statistical Association.
 - Caspar Curjel, Rose L. Pugh (2000). **Teacher's manual for geometric reasoning in 3-space**.
