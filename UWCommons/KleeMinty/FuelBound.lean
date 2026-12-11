@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Order.Filter.AtTopBot.Defs
 public import UWCommons.KleeMinty.DictionaryBasis
-public import UWCommons.KleeMinty.NormalizedDictionary
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

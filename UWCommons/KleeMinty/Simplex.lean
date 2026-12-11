@@ -4,6 +4,8 @@ public import UWCommons.KleeMinty.DictionaryBasis
 public import UWCommons.KleeMinty.Faces
 public import UWCommons.KleeMinty.Pivot
 public import UWCommons.KleeMinty.ReflectedPath
+import Mathlib.Logic.Equiv.Fin.Basic
+import Mathlib.Logic.Equiv.Prod
 import Mathlib.Tactic.NormNum
 
 /-!
@@ -147,15 +149,8 @@ private theorem tenth_lt_half : (1 / 10 : ℚ) < 1 / 2 := by norm_num
 @[expose] def dictionaryFacet (u : Fin (n + n)) : Set (Fin n → ℚ) :=
   {y ∈ feasibleSet (1 / 10) n | liftDictionary y u = 0}
 
-private def variableBound (n : ℕ) : Fin (n + n) ≃ Fin n × Bool where
-  toFun := Fin.addCases (fun i => (i, false)) (fun i => (i, true))
-  invFun := fun (i, b) => cond b (Fin.natAdd n i) (Fin.castAdd n i)
-  left_inv u := by
-    induction u using Fin.addCases <;>
-      simp only [Fin.addCases_left, Fin.addCases_right, Bool.cond_false, Bool.cond_true]
-  right_inv := by
-    rintro ⟨i, b⟩
-    cases b <;> simp only [Bool.cond_false, Bool.cond_true, Fin.addCases_left, Fin.addCases_right]
+private def variableBound (n : ℕ) : Fin (n + n) ≃ Fin n × Bool :=
+  (finSumFinEquiv.symm.trans (Equiv.boolProdEquivSum (Fin n)).symm).trans (Equiv.prodComm _ _)
 
 private theorem dictionaryFacet_eq_singleBoundFace (u : Fin (n + n)) :
     dictionaryFacet u = singleBoundFace (1 / 10) (variableBound n u) := by
@@ -163,11 +158,17 @@ private theorem dictionaryFacet_eq_singleBoundFace (u : Fin (n + n)) :
   induction u using Fin.addCases with
   | left i =>
     rw [dictionaryFacet, mem_ofPred_eq, liftDictionary_castAdd_eq_zero_iff]
-    simpa only [variableBound, Equiv.coe_fn_mk, Fin.addCases_left, Bool.false_eq_true, ite_false]
+    rw [show variableBound n (Fin.castAdd n i) = (i, false) by
+      rw [variableBound, Equiv.trans_apply, Equiv.trans_apply, finSumFinEquiv_symm_apply_castAdd]
+      rfl]
+    simpa only [Bool.false_eq_true, ite_false]
       using (mem_singleBoundFace_iff (ε := 1 / 10) (x := y) (i := i) (b := false)).symm
   | right i =>
     rw [dictionaryFacet, mem_ofPred_eq, liftDictionary_natAdd_eq_zero_iff]
-    simpa only [variableBound, Equiv.coe_fn_mk, Fin.addCases_right, ite_true]
+    rw [show variableBound n (Fin.natAdd n i) = (i, true) by
+      rw [variableBound, Equiv.trans_apply, Equiv.trans_apply, finSumFinEquiv_symm_apply_natAdd]
+      rfl]
+    simpa only [ite_true]
       using (mem_singleBoundFace_iff (ε := 1 / 10) (x := y) (i := i) (b := true)).symm
 
 /-- The facet variables of Klee and Minty's §7 are exactly the lifted dictionary

@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.SetTheory.Cardinal.Finite
 public import UWCommons.KleeMinty.Vertices
 import Mathlib.Tactic.Linarith
 
@@ -9,8 +8,8 @@ import Mathlib.Tactic.Linarith
 
 The independently defined segment faces have extreme points at their ends.
 Combining this fact with the active-bound characterization identifies the
-whole geometric graph with the usual cube graph. Each vertex has precisely
-one neighbor per coordinate.
+whole geometric graph with the usual cube graph. The bridge to PaperLib's
+graph API is in `UWCommons.KleeMinty.HypercubeGraph`.
 -/
 
 public section
@@ -68,7 +67,7 @@ theorem adjacent_iff_exists_choices (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     exact (adjacent_endpointPoint_iff hε₀ hε a b).mpr h
 
 /-- Flip the choice at `i` and leave every other choice as it was. -/
-def flipChoice (a : Fin n → Bool) (i : Fin n) : Fin n → Bool :=
+@[expose] def flipChoice (a : Fin n → Bool) (i : Fin n) : Fin n → Bool :=
   Function.update a i (!a i)
 
 @[simp] theorem flipChoice_same (a : Fin n → Bool) (i : Fin n) : flipChoice a i i = !a i := by
@@ -78,45 +77,11 @@ def flipChoice (a : Fin n → Bool) (i : Fin n) : Fin n → Bool :=
     flipChoice a i j = a j := by
   simp [flipChoice, h]
 
-private theorem not_eq_flip (b : Bool) : b ≠ !b := by cases b <;> decide
-
 /-- Flipping any one choice moves from an endpoint point to an adjacent vertex. -/
 theorem adjacent_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) (i : Fin n) :
     Adjacent ε (endpointPoint ε a) (endpointPoint ε (flipChoice a i)) :=
   (adjacent_endpointPoint_iff hε₀ hε _ _).mpr
-    ⟨i, by simpa only [flipChoice_same] using not_eq_flip (a i),
+    ⟨i, by simpa only [flipChoice_same] using (Bool.not_ne_self (a i)).symm,
       fun _ hj => (flipChoice_of_ne a hj).symm⟩
-
-private theorem flipChoice_injective (a : Fin n → Bool) : Function.Injective (flipChoice a) := by
-  intro i j h
-  by_contra hij
-  have he := congrFun h i
-  rw [flipChoice_same, flipChoice_of_ne a hij] at he
-  exact not_eq_flip (a i) he.symm
-
-/-- The unique coordinate that changed identifies the neighbors of a vertex with `Fin n`. -/
-noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
-    Fin n ≃ {y : Fin n → ℚ // Adjacent ε (endpointPoint ε a) y} :=
-  Equiv.ofBijective (fun i => ⟨endpointPoint ε (flipChoice a i), adjacent_flipChoice hε₀ hε a i⟩)
-    (by
-      have hinj := endpointPoint_injective_of_lt_half hε₀ hε n
-      constructor
-      · intro i j h
-        exact flipChoice_injective a (hinj (congrArg Subtype.val h))
-      · rintro ⟨y, hy⟩
-        obtain ⟨c, b, hc, rfl, i, hdiff, hsame⟩ := (adjacent_iff_exists_choices hε₀ hε).mp hy
-        rw [hinj hc] at hdiff hsame
-        refine ⟨i, Subtype.ext (congrArg (endpointPoint ε) (funext fun j => ?_))⟩
-        obtain rfl | hj := eq_or_ne j i
-        · rw [flipChoice_same]
-          cases ha : a j <;> cases hb : b j <;> simp_all
-        · rw [flipChoice_of_ne a hj, hsame j hj])
-
-/-- Every geometric vertex has degree `n`. -/
-theorem card_neighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → ℚ}
-    (hx : x ∈ (feasibleSet ε n).extremePoints ℚ) :
-    Nat.card {y : Fin n → ℚ // Adjacent ε x y} = n := by
-  obtain ⟨a, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hx
-  rw [← Nat.card_congr (endpointNeighbors hε₀ hε a), Nat.card_fin]
 
 end UWCommons.KleeMinty.DeformedCube

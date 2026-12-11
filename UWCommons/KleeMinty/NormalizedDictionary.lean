@@ -1,6 +1,7 @@
 module
 
 public import UWCommons.KleeMinty.Coordinates
+public import UWCommons.KleeMinty.DictionaryBasis
 
 /-!
 # Dictionary solutions in normalized coordinates
@@ -21,11 +22,6 @@ namespace UWCommons.KleeMinty
 open DeformedCube
 
 variable {n : ℕ}
-
-/-- The initial dictionary of Chvátal's program. The first block of variables is
-the original variables and the second block is the upper-row slacks. -/
-@[expose] def initialDictionary (n : ℕ) : Dictionary (Fin (n + n)) ℚ :=
-  slackDictionary (kleeMintyMatrix n) (kleeMintyRhs n) (kleeMintyObj n)
 
 /-- Normalize the original variables of a dictionary solution. This is linear
 on the whole dictionary variable space, so it can also transport directions. -/

@@ -94,9 +94,9 @@ theorem choices_last_upper_half {N : ℕ} (hlo : 2 ^ n ≤ N) (hhi : N < 2 ^ (n 
 
 private theorem choices_castSucc_upper_half {N : ℕ} (hN : N < 2 ^ (n + 1)) (i : Fin n) :
     reflectedChoices (n + 1) N i.castSucc = reflectedChoices n (2 ^ (n + 1) - (N + 1)) i := by
-  simp only [reflectedChoices, testBit_grayCode, Fin.val_castSucc, Nat.testBit_two_pow_sub_succ hN,
-    show (i : ℕ) < n + 1 by omega, show (i : ℕ) + 1 < n + 1 by omega, decide_true, Bool.true_and]
-  cases N.testBit i <;> cases N.testBit (i + 1) <;> rfl
+  rw [reflectedChoices, reflectedChoices, Fin.val_castSucc, Nat.add_comm N 1, ← Nat.sub_sub,
+    grayCode_two_pow_sub_one_sub (Nat.succ_pos n) hN, Nat.succ_sub_one,
+    Nat.testBit_xor, Nat.testBit_two_pow_of_ne i.isLt.ne', Bool.xor_false]
 
 /-- In the lower half of the reflected path the prefix is the previous path in forward order. -/
 theorem reflectedVertex_lower_half_castSucc (N : ℕ) (i : Fin n) :

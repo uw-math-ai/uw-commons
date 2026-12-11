@@ -140,33 +140,36 @@ theorem eq_endpointPoint_of_eq_bound {x : Fin n → ℚ} (choices : Fin n → Bo
 /-- The extreme points of the deformed cube are exactly the endpoint points. -/
 theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → ℚ} :
     x ∈ (feasibleSet ε n).extremePoints ℚ ↔ ∃ choices, endpointPoint ε choices = x := by
+  rw [feasibleSet_eq_polyhedron, TauCeti.mem_extremePoints_polyhedron_iff,
+    ← feasibleSet_eq_polyhedron]
   constructor
-  · intro hx
+  · rintro ⟨hx, hkernel⟩
     let choices (i : Fin n) : Bool := decide (x i ≠ lowerBound ε i x)
-    have htight (i : Fin n) (c : Bool) (hc : Tight ε x i c) :
-        Tight ε (endpointPoint ε choices) i c := by
+    refine ⟨choices, sub_eq_zero.mp (hkernel (endpointPoint ε choices - x) ?_)⟩
+    rintro ⟨i, c⟩ hc
+    have htight : Tight ε (endpointPoint ε choices) i c := by
       have hchoice : choices i = c := by
         cases c with
         | false =>
           have h := mem_activeSet_iff_bound.mp hc
           simp [choices, h]
         | true =>
-          have hwidth := lowerBound_lt_upperBound hε₀ hε hx.1 i
+          have hwidth := lowerBound_lt_upperBound hε₀ hε hx i
           have h := mem_activeSet_iff_bound.mp hc
           change x i = 1 - lowerBound ε i x at h
           exact decide_eq_true (h.trans_ne hwidth.ne')
       simpa only [hchoice] using tight_endpointPoint (ε := ε) choices i
-    have hy := endpointPoint_feasible_of_lt_half hε₀ hε choices
-    obtain ⟨z, hz, hseg⟩ := exists_mem_openSegment_of_tight hx.1 htight
-    exact ⟨choices, hx.2 hy hz hseg⟩
+    rw [map_sub, TauCeti.mem_activeSet.mp htight, TauCeti.mem_activeSet.mp hc, sub_self]
   · rintro ⟨choices, rfl⟩
-    refine ⟨endpointPoint_feasible_of_lt_half hε₀ hε choices, ?_⟩
-    intro y hy z hz hseg
-    funext i
-    apply coord_eq_of_tight i
-    intro j _
-    have h := tight_endpointPoint (ε := ε) choices j
-    exact Or.inr ⟨choices j, (tight_of_mem_openSegment hy hz hseg h).1, h⟩
+    refine ⟨endpointPoint_feasible_of_lt_half hε₀ hε choices, fun w hw => ?_⟩
+    -- A displacement in the common kernel preserves all the selected bounds.
+    have h : endpointPoint ε choices + w = endpointPoint ε choices := by
+      apply eq_endpointPoint_of_eq_bound choices
+      intro i
+      have hi := tight_endpointPoint (ε := ε) choices i
+      apply mem_activeSet_iff_bound.mp
+      rw [TauCeti.mem_activeSet, map_add, hw _ hi, add_zero, TauCeti.mem_activeSet.mp hi]
+    exact add_eq_left.mp h
 
 /-- An endpoint point has exactly the selected bound active at each coordinate. -/
 theorem tight_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)

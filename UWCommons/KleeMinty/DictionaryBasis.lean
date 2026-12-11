@@ -15,7 +15,14 @@ public section
 
 open Cslib.Algorithms.Lean.Simplex Cslib.Algorithms.Lean.Simplex.KleeMinty
 
-namespace UWCommons.KleeMinty.Chvatal
+namespace UWCommons.KleeMinty
+
+/-- The initial dictionary of Chvátal's program. The first block of variables is
+the original variables and the second block is the upper-row slacks. -/
+@[expose] def initialDictionary (n : ℕ) : Dictionary (Fin (n + n)) ℚ :=
+  slackDictionary (kleeMintyMatrix n) (kleeMintyRhs n) (kleeMintyObj n)
+
+namespace Chvatal
 
 /-- The indexed dictionaries supplied by Cslib Frontier, specialized to rational coefficients. -/
 abbrev vertexDictionary (n N : ℕ) : Dictionary (Fin (n + n)) ℚ := dict n N
@@ -53,4 +60,6 @@ theorem var_mem_basis_iff {M : ℕ} (i : Fin n) (c : Bool) :
 theorem pair_var_eq (i : Fin n) (c : Bool) : pair (var i c) = i := by
   cases c <;> simp only [var_false, var_true, pair, Fin.append_left, Fin.append_right, id]
 
-end UWCommons.KleeMinty.Chvatal
+end Chvatal
+
+end UWCommons.KleeMinty

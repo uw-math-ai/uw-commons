@@ -16,6 +16,11 @@
           "file": "UWCommons/KleeMinty/Graph.lean"
         },
         {
+          "reference": "§4, pp. 162–163, combinatorial equivalence to a cube. The endpoint map transports PaperLib's Boolean hypercube degree theorem, giving exactly d geometric neighbors at each vertex.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.card_neighbors",
+          "file": "UWCommons/KleeMinty/HypercubeGraph.lean"
+        },
+        {
           "reference": "§4, pp. 162–163, cube case of the combinatorial equivalence with [0,1] × P. The formalization proves that every nonempty convex face of the normalized region is specified by a unique partial assignment of endpoint bounds.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.nonempty_convex_face_iff_existsUnique",
           "file": "UWCommons/KleeMinty/Faces.lean"
