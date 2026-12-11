@@ -217,6 +217,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Akira Ishimaru (1986). [随机介质中波的传播和散射](<https://www.lib.tongji.edu.cn/themes/357/userfiles/download/2024/4/25/3m2c8zkzaapcvla.pdf#page=403>). 科学出版社.
 - Neal Koblitz (1987). [A Course in Number Theory and Cryptography](<https://doi.org/10.1007/978-1-4684-0310-7>). Springer.
 - Haynes R. Miller, Douglas C. Ravenel, editors (1987). [Algebraic Topology. Seattle 1985](<https://link.springer.com/content/pdf/bfm:978-3-540-47986-4/1#page=1>). Springer-Verlag.
+- Gordon L. Swartzman, Stephen P. Kaluzny (1987). [Ecological Simulation Primer](<https://archive.org/details/ecologicalsimula0000swar>). Macmillan and Collier Macmillan.
 - Mathematical Society of Japan (1987). [Encyclopedic Dictionary of Mathematics](<https://ndlsearch.ndl.go.jp/en/books/R100000136-I1970867909870118433>). MIT Press.
 - Sibe Mardešić, Jack Segal (1987). [Geometric Topology and Shape Theory](<https://doi.org/10.1007/bfb0081412>). Lecture notes in mathematics.
 - Norman E. Breslow, Nick E. Day (1987). [Statistical Methods in Cancer Research. Volume II: The Design and Analysis of Cohort Studies](<https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-II-The-Design-And-Analysis-Of-Cohort-Studies-1986>). International Agency for Research on Cancer.
