@@ -471,7 +471,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (2014). [The Poincaré Conjecture and the h-cobordism theorem](<https://sites.math.washington.edu/~mitchell/Morse/pc.pdf>). University of Washington.
 - James D. Murray (2014). [マレー数理生物学入門](<https://ndlsearch.ndl.go.jp/books/R100000002-I025130595>). 丸善出版.
 - Christopher W. Zobel, Nezih Altay, Mark P. Haselkorn (2015). [Advances in Managing Humanitarian Operations](<https://doi.org/10.1007/978-3-319-24418-1>). International series in management science/operations research/International series in operations research & management science.
-- Matthew M. Conroy, Jennifer L. Taggart (2015). [An Introduction to Mathematical Reasoning](<https://sites.math.washington.edu/~conroy/2019/m300-win2019/conroyTaggart300.pdf>). University of Washington.
+- Matthew M. Conroy, Jennifer L. Taggart (2015). [An Introduction to Mathematical Reasoning](<https://sites.math.washington.edu/~conroy/m300-general/ConroyTaggartIMR.pdf>). University of Washington.
 - Marina Meila, Christian Hennig, Fionn Murtagh, Roberto Rocci (2015). [Handbook of Cluster Analysis](<https://www.routledge.com/Handbook-of-Cluster-Analysis/Hennig-Meila-Murtagh-Rocci/p/book/9780367570408>).
 - Stephen A. Mitchell (2015). [Injectives and Ext](<https://sites.math.washington.edu/~mitchell/Algh/ext.pdf>). University of Washington.
 - Stephen A. Mitchell (2015). [Lecture on CW-complexes](<https://sites.math.washington.edu/~mitchell/Atop/cw.pdf>). University of Washington.
