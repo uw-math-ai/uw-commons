@@ -274,6 +274,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Mordechai Gottman, editor (1995). [The Analysis of Change](<https://doi.org/10.4324/9780203763391>). Lawrence Erlbaum Associates.
 - Neal Koblitz, editor (1996). [Advances in Cryptology – CRYPTO ’96](<https://doi.org/10.1007/3-540-68697-5>). Springer.
 - Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
+- David Bao, Shiing-Shen Chern, Zhongmin Shen (1996). [Finsler Geometry](<https://doi.org/10.1090/conm/196>). American Mathematical Society.
 - Donald G. Saari, Zhihong Xia (1996). [Hamiltonian Dynamics and Celestial Mechanics](<https://doi.org/10.1090/conm/198>). American Mathematical Society.
 - Peter Guttorp (1996). [Lecture Notes Summaries for Spring 1996](<https://sites.stat.washington.edu/peter/581/notes3.html>). University of Washington.
 - Loyce M. Adams, John Lawrence Nazareth (1996). [Linear and Nonlinear Conjugate Gradient-Related Methods](<https://ci.nii.ac.jp/ncid/BA29081336>). Society for Industrial and Applied Mathematics.
