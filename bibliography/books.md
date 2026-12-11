@@ -466,6 +466,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Danyu Y. Lin, Patrick J. Heagerty, editors (2004). [Proceedings of the Second Seattle Symposium in Biostatistics: Analysis of Correlated Data](<https://doi.org/10.1007/978-1-4419-9076-1>). Springer.
 - Harvey Checkoway, Neil E. Pearce, David Kriebel (2004). [Research Methods in Occupational Epidemiology](<https://doi.org/10.1093/acprof:oso/9780195092424.001.0001>). Oxford University Press eBooks.
 - Serkan Hoşten, Jon Lee, Rekha R. Thomas (2004). [Trends in Optimization](<https://doi.org/10.1090/psapm/061>). Proceedings of symposia in applied mathematics.
+- Geof H. Givens, Jennifer A. Hoeting (2005). [Computational Statistics](<https://orbiscascade-washington.primo.exlibrisgroup.com/permalink/01ALLIANCE_UW/1juclfo/alma99132479700001452>). John Wiley & Sons.
 - Thomas R. Fleming, David P. Harrington (2005). [Counting Processes and Survival Analysis](<https://doi.org/10.1002/9781118150672>). Wiley.
 - Jon A. Wellner (2005). [Empirical Processes: Theory and Applications](<https://sites.stat.washington.edu/jaw/RESEARCH/TALKS/Delft/emp-proc-delft-big.pdf>). University of Washington.
 - George F. Carrier, Max Krook, Carl E. Pearson (2005). [Functions of a Complex Variable: Theory and Technique](<https://doi.org/10.1137/1.9780898719116>). Society for Industrial and Applied Mathematics eBooks.
@@ -647,6 +648,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jon Wakefield (2013). [Bayesian and Frequentist Regression Methods](<https://link.springer.com/book/10.1007/978-1-4419-0925-1>). Springer series in statistics.
 - Ron Irving (2013). [Beyond the Quadratic Formula](<https://doi.org/10.5948/9781614441120>). American Mathematical Society eBooks.
 - Steven Vogel (2013). [Comparative Biomechanics: Life's Physical World](<https://press.princeton.edu/books/hardcover/9780691155661/comparative-biomechanics>). Princeton University Press.
+- Geof H. Givens, Jennifer A. Hoeting (2013). [Computational Statistics](<https://doi.org/10.1002/9781118555552>). John Wiley & Sons.
 - J. Nathan Kutz (2013). [Data-Driven Modeling & Scientific Computation: Methods for Complex Systems & Big Data](<https://amath.washington.edu/research/publications/data-driven-modeling-scientific-computation-methods-complex-systems-big-data>). Oxford University Press.
 - John Byron Manchak (2013). [Global Space Time Structure](<https://doi.org/10.1093/oxfordhb/9780195392043.013.0017>). Oxford University Press eBooks.
 - Christian Houdré, David M. Mason, Jan Rosiński, Jon A. Wellner (2013). [High Dimensional Probability VI: The Banff Volume](<https://doi.org/10.1007/978-3-0348-0490-5>). Progress in probability.
@@ -765,6 +767,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Len Holm, John E. Schaufelberger (2019). [Construction Superintendents: Essential Skills for the Next Generation](<https://doi.org/10.1201/9780429400575>). Routledge eBooks.
 - Susan S. Ellenberg, Thomas R. Fleming, David L. DeMets (2019). [Data Monitoring Committees in Clinical Trials: A Practical Perspective](<https://doi.org/10.1002/9781119512684>). Wiley eBooks.
 - Steven L. Brunton, J. Nathan Kutz (2019). [Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control](<https://www.cambridge.org/core/books/datadriven-science-and-engineering/77D52B171B60A496EAFE4DB662ADC36E>). Cambridge University Press.
+- Alan E. Gelfand, Montserrat Fuentes, Jennifer A. Hoeting, Richard L. Smith (2019). [Handbook of Environmental and Ecological Statistics](<https://doi.org/10.1201/9781315152509>). Chapman & Hall/CRC.
 - Adrian E Raftery, Charles Bouveyron, Gilles Celeux, T. Brendan Murphy (2019). [Model-Based Clustering and Classification for Data Science With Applications in R](<https://www.cambridge.org/core/books/modelbased-clustering-and-classification-for-data-science/E92503A3984DC4F1F2006382D0E3A2D7>). Cambridge University Press eBooks.
 - Abdelmonem A. Afifi, Susanne J. May, Robin A. Donatello, Virginia A. Clark (2019). [Practical Multivariate Analysis](<https://doi.org/10.1201/9781315203737>). Chapman & Hall/CRC eBooks.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2019). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2019.pdf>). University of Washington.
