@@ -11,19 +11,19 @@
     "1980s.jsonl": 2620,
     "1990s.jsonl": 4558,
     "2000s.jsonl": 8904,
-    "2010s.jsonl": 14209,
+    "2010s.jsonl": 14236,
     "2020s.jsonl": 12659,
     "undated.jsonl": 198
   },
   "link_coverage": {
     "citation_only": 8,
-    "venue_only": 989,
+    "venue_only": 1016,
     "work_url": 46024
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 47021,
+  "records": 47048,
   "records_by_evidence": {
     "1998-book-imprint-and-event": 29,
     "2023-journal-article-identifies-uw-biostatistics-affiliation": 1,
@@ -1021,6 +1021,7 @@
     "institutional-repository-verifies-printed-author-affiliation": 5,
     "institutional-repository-verifies-report-title-byline-number-and-date": 2,
     "institutional-repository-verifies-title-byline-and-uw-affiliations": 1,
+    "instructor-confirms-december-2018-poster-session-and-project-count": 27,
     "instructor-course-archive-identifies-simuw-course": 1,
     "instructor-linked-course-notes": 1,
     "instructor-repository-course-title-and-daily-schedule": 1,
@@ -1994,6 +1995,7 @@
     "printed-uw-editor-address": 2,
     "printed-uw-managing-editor-addresses": 1,
     "printed-uw-permanent-address": 1,
+    "printed-uw-program-confirms-project-title-team-and-session": 27,
     "printed-uw-report-number-and-date": 1,
     "printed-uw-research-and-author-affiliation": 1,
     "printed-uw-symposium-and-proceedings": 41,
@@ -3174,6 +3176,7 @@
     "bernoulli-society": 1,
     "bernoulli-society-announcement": 1,
     "bibliotheque-nationale-de-france": 4,
+    "billey-course-archive": 27,
     "biodiversity-heritage-library": 1,
     "biometrika": 1,
     "biometrika-publisher": 1,
@@ -4364,6 +4367,7 @@
     "uw-math-in-motion-writeup": 2,
     "uw-math-newsletter": 3,
     "uw-math-reu": 1,
+    "uw-math381-2018-poster-program": 27,
     "uw-math381-acknowledgments": 2,
     "uw-math381-title-contents": 10,
     "uw-mathematics": 22,
@@ -4607,7 +4611,7 @@
     "course": 11,
     "course-handout": 44,
     "course-outline": 5,
-    "course-project": 32,
+    "course-project": 59,
     "data-paper": 4,
     "dataset": 2,
     "discussion": 2,
