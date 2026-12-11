@@ -312,6 +312,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (1999). [Linear Algebra: Modules for Interactive Learning Using Maple](<https://openlibrary.org/books/OL10168665M>). Addison-Wesley.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (1999). [Macroeconomia](<https://biblioteca.ipsantarem.pt/Opac/Pages/Search/Results.aspx?Database=105200_GLOBAL&SearchText=AUT%3D%22St.+Aubyn%2C+Maria+de+F%C3%A1tima%22>). McGraw-Hill.
 - Theodor S. Jacobsen (1999). [Planetary Systems from the Ancient Greeks to Kepler](<https://uwapress.uw.edu/book/9780295978215/planetary-systems-from-the-ancient-greeks-to-kepler/>). University of Washington Press.
+- Vladimir A. Sharafutdinov (1999). [Ray Transform on Riemannian Manifolds](<https://web.archive.org/web/20060904232605id_/http://www.ima.umn.edu:80/talks/workshops/7-16-27.2001/sharafutdinov/Ray_transform.pdf>). University of Washington, Seattle.
+- Vladimir A. Sharafutdinov (1999). [Ray Transform on Riemannian Manifolds](<https://old.math.nsc.ru/~sharafutdinov/files/Lectures.pdf>). University of Oulu.
 - Gerald B. Folland (1999). [Real Analysis: Modern Techniques and Their Applications, Second Edition](<https://www.wiley.com/en-us/shop/general-introductory-mathematics/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166>). John Wiley & Sons.
 - Mark S. Handcock, Martina Morris (1999). [Relative Distribution Methods in the Social Sciences](<https://link.springer.com/book/10.1007/b97852>). Springer-Verlag, New York.
 - Paul G. Goerss, John F. Jardine (1999). [Simplicial Homotopy Theory](<https://doi.org/10.1007/978-3-0348-8707-6>). Birkhäuser Basel eBooks.
