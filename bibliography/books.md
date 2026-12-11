@@ -419,6 +419,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (2011). [Notes on principal bundles and classifying spaces](<https://sites.math.washington.edu/~mitchell/Notes/prin.pdf>). University of Washington.
 - Andrew F. Siegel (2011). [Practical Business Statistics, Student Solutions Manual](<https://shop.elsevier.com/books/practical-business-statistics-student-solutions-manual-e-only/siegel/978-0-12-387717-8>). Academic Press.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
+- Dan Suciu, Dan Olteanu, Christopher Ré, Christoph Koch (2011). [Probabilistic Databases](<https://doi.org/10.2200/s00362ed1v01y201105dtm016>). Morgan & Claypool Publishers.
 - Warner, Garth (2011). [Reconstruction Theory](<https://hdl.handle.net/1773/16351>).
 - Stephen A. Mitchell (2011). [Some background material](<https://sites.math.washington.edu/~mitchell/Quillen/outline.pdf>). University of Washington.
 - Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2011). [Statistical Methods in Diagnostic Medicine](<https://doi.org/10.1002/9780470906514>). Wiley series in probability and statistics.
@@ -490,7 +491,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - James D. Murray (2014). [マレー数理生物学入門](<https://ndlsearch.ndl.go.jp/books/R100000002-I025130595>). 丸善出版.
 - Christopher W. Zobel, Nezih Altay, Mark P. Haselkorn (2015). [Advances in Managing Humanitarian Operations](<https://doi.org/10.1007/978-3-319-24418-1>). International series in management science/operations research/International series in operations research & management science.
 - Matthew M. Conroy, Jennifer L. Taggart (2015). [An Introduction to Mathematical Reasoning](<https://sites.math.washington.edu/~conroy/m300-general/ConroyTaggartIMR.pdf>). University of Washington.
-- Marina Meila, Christian Hennig, Fionn Murtagh, Roberto Rocci (2015). [Handbook of Cluster Analysis](<https://www.routledge.com/Handbook-of-Cluster-Analysis/Hennig-Meila-Murtagh-Rocci/p/book/9780367570408>).
+- Christian Hennig, Marina Meila, Fionn Murtagh, Roberto Rocci (2015). [Handbook of Cluster Analysis](<https://www.routledge.com/Handbook-of-Cluster-Analysis/Hennig-Meila-Murtagh-Rocci/p/book/9780367570408>). Chapman & Hall/CRC.
 - Stephen A. Mitchell (2015). [Injectives and Ext](<https://sites.math.washington.edu/~mitchell/Algh/ext.pdf>). University of Washington.
 - Stephen A. Mitchell (2015). [Lecture on CW-complexes](<https://sites.math.washington.edu/~mitchell/Atop/cw.pdf>). University of Washington.
 - Angus Chung (2015). [Notes on Homological Algebra](<https://sites.math.washington.edu/~mitchell/Algh/chung.pdf>). University of Washington.
