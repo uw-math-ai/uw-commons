@@ -6,79 +6,90 @@
       "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf",
       "results": [
         {
-          "reference": "§2, p. 160, and §4, pp. 162–163, the vertices of the normalized cube as independently defined extreme points",
+          "reference": "§2, p. 160, zero-dimensional faces, and §4, pp. 162–163. The two lifts of each vertex p are (φ(p), p) and (σ − φ(p), p). Iterating this construction with the interval inequalities on p. 163 gives exactly the extreme points classified by lower and upper choices in the rational model.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.mem_extremePoints_iff",
           "file": "UWCommons/KleeMinty/Vertices.lean"
         },
         {
-          "reference": "§2, p. 160, and §4, pp. 162–164, the edges of the normalized cube as independently defined segment faces",
+          "reference": "§2, p. 160, one-dimensional faces, §4, pp. 162–163, combinatorial equivalence to a cube, and §7, p. 171, adjacency by one disappearing active bound. Nondegenerate segment faces of the rational cube join exactly the endpoint points differing in one choice.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.adjacent_iff_exists_choices",
           "file": "UWCommons/KleeMinty/Graph.lean"
         },
         {
-          "reference": "§4, pp. 162–163, cube case, classification of nonempty faces by partial endpoint assignments",
+          "reference": "§4, pp. 162–163, cube case of the combinatorial equivalence with [0,1] × P. The formalization proves that every nonempty convex face of the normalized region is specified by a unique partial assignment of endpoint bounds.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.nonempty_convex_face_iff_existsUnique",
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–163, combinatorial equivalence of the cube instances through preservation of face inclusion",
+          "reference": "§4, p. 162, ‘combinatorially (and even projectively) equivalent to a d-dimensional cube’. The formalization identifies the combinatorial equivalence through inclusion of corresponding nonempty faces.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.coordinateFace_subset_iff_undeformed",
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§2, p. 160, and §4, pp. 162–163, incident vertices of each face correspond under the endpoint assignments",
+          "reference": "§2, p. 160, vertex definition, and §4, pp. 162–163, cube construction. The formalization identifies a face's vertices with the endpoint choices extending its partial assignment.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.mem_extremePoints_coordinateFace_iff",
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–163, cube instance of class (n, 2n), full affine span",
+          "reference": "§4, pp. 162–163, class (d, 2d) cube specialization. The normalized feasible region spans its full d-dimensional affine space.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.affineSpan_feasibleSet_eq_top",
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–163, cube instance of class (n, 2n), the 2n distinct facets",
+          "reference": "§4, pp. 162–163, class (d, 2d) cube specialization. The normalized feasible region has exactly 2d facets, one for each defining bound.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.card_facets",
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§2, p. 160, and §4, pp. 162–163, simplicity of the deformed cube through the n facets incident to each vertex",
+          "reference": "§2, p. 160, simple polyhedra, and §4, pp. 162–163, class (d, 2d) cube specialization. Each vertex of the normalized region lies on exactly d facets.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.card_facets_containing_vertex",
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–163, the reflected path visits all 2^n vertices in increasing last-coordinate order for every rational 0 < ε < 1/2",
+          "reference": "§4, pp. 162–164, class (d, 2d) increasing path. Page 164 describes ‘writing down the table for d = k − 1 and then repeating it in reverse order’ and states that ‘the last column entries are strictly increasing from 0 to 1.’ In Lean the path visits every vertex exactly once along edges for every rational 0 < ε < 1/2.",
           "declaration": "UWCommons.KleeMinty.reflected_hamiltonian_path",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§4, p. 163, the interval constraints with ε = 1/10 correspond to Chvátal’s inequalities in Linear Programming, Chapter 4",
-          "declaration": "UWCommons.KleeMinty.chvatalFeasible_iff",
-          "file": "UWCommons/KleeMinty/Coordinates.lean"
+          "reference": "§7, p. 171, the system (P, Φ, φ₀) with ‘the set of restrictions to X of those coordinate functionals whose vanishing determines a facet of P’. In the class (d, 2d) rational instance, every facet is the zero set on the cube of exactly one lifted original variable or slack.",
+          "declaration": "UWCommons.KleeMinty.Chvatal.isFacet_iff_existsUnique_dictionaryFacet",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§4, p. 163, the last-coordinate objective is a positive rescaling of Chvátal’s objective in Linear Programming, Chapter 4",
-          "declaration": "UWCommons.KleeMinty.kleeMintyObj_eq_scale_mul_last",
-          "file": "UWCommons/KleeMinty/Coordinates.lean"
-        },
-        {
-          "reference": "§7, p. 171, each edge out of a vertex is parametrized by the unique nonbasic variable that becomes positive",
+          "reference": "§7, p. 171, adjacent vertices have ‘exactly one variable’ in Φₚ ∖ Φₚ′. In the normalized Chvátal program, each neighbor lies on the ray of that variable, which is positive at the neighbor while the other nonbasic variables stay zero.",
           "declaration": "UWCommons.KleeMinty.Chvatal.adjacent_vertex_dictionaryRay",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, pp. 171–172, the pivot maximizes the nonbasic gradient among geometric neighbors in the original Chvátal dictionary variable units",
+          "reference": "§7, pp. 171–172, ‘a simplex path is one which at each stage maximizes the nonbasic gradient.’ Page 171 defines the gradient as (φ₀(p′) − φ₀(p)) / φᵖ˒ᵖ′(p′). The selected edge maximizes that quotient for the last-coordinate objective in Chvátal's dictionary units.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_maximizes_nonbasic_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), a class (n, 2n) witness for Ξ(n, 2n) ≥ 2^n − 1. Frontier’s dantzigRun_kleeMinty and isGreatest_kleeMinty supply the Chvátal run and optimum. The theorem identifies the normalized trajectory and its unique optimum in positive dimension",
+          "reference": "§8, p. 174, equation (36), ‘Ξ(d, 2d) ≥ 2^d − 1’. Lean proves the concrete rational witness for this bound on the paper's class-wide maximum. The theorem uses affineSpan_feasibleSet_eq_top, card_facets, and card_facets_containing_vertex for the simple class (d, 2d) region, and dantzigStep_maximizes_nonbasic_gradient for the comparison of §7 in Chvátal's dictionary units. Section 2, p. 161, says ‘one starts with an initial vertex p₀ of P’; the §4 witness starts at an objective minimum (p. 162), as does the all-slack dictionary projected to the origin. Frontier's dantzigRun_kleeMinty and isGreatest_kleeMinty supply the run and original objective maximum. The projected run takes exactly 2^d − 1 edge pivots through all vertices and reaches the unique maximum of the last coordinate in positive dimension. All dictionary arithmetic uses rational data, which represent the same pivot calculations over the reals.",
           "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§1, p. 159, and §8, p. 175, every polynomial pivot budget in the dimension is exhausted on some positive-dimensional cube instance",
+          "reference": "§1, p. 159, ‘the number of pivots or iterations that may be required is not majorized by any polynomial function of the two parameters that specify the size of the program.’ Along the class (d, 2d) family in §8, eq. (36), for any C and k some positive dimension d exhausts every pivot budget up to C(d + 1)^k.",
           "declaration": "UWCommons.KleeMinty.polynomial_fuel_exhausted",
           "file": "UWCommons/KleeMinty/FuelBound.lean"
+        }
+      ]
+    },
+    {
+      "citation": "Vašek Chvátal, Linear Programming, W. H. Freeman, 1983",
+      "source": "https://books.google.com/books?vid=ISBN9780716715870",
+      "results": [
+        {
+          "reference": "Chapter 4, Klee–Minty example, constraint inequalities. UW Commons roadmap milestone 3 proves that Chvátal's constraints and nonnegativity correspond under the triangular linear map to the normalized interval bounds at ε = 1/10.",
+          "declaration": "UWCommons.KleeMinty.chvatalFeasible_iff",
+          "file": "UWCommons/KleeMinty/Coordinates.lean"
+        },
+        {
+          "reference": "Chapter 4, Klee–Minty example, objective function. UW Commons roadmap milestone 3 proves that in positive dimension d Chvátal's objective is 100^(d − 1) times the last coordinate of the normalized point.",
+          "declaration": "UWCommons.KleeMinty.kleeMintyObj_eq_scale_mul_last",
+          "file": "UWCommons/KleeMinty/Coordinates.lean"
         }
       ]
     }

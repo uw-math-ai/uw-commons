@@ -123,7 +123,7 @@ theorem eq_dictionaryRayPoint_of_other_nonbasic_zero
 
 /-- Klee and Minty's nonbasic gradient (p. 171), for the normalized last-coordinate
 objective, measured in the original dictionary's nonbasic variable `s`. -/
-def nonbasicGradient (D : Dictionary (Fin ((n + 1) + (n + 1))) ℚ)
+@[expose] def nonbasicGradient (D : Dictionary (Fin ((n + 1) + (n + 1))) ℚ)
     (s : Fin ((n + 1) + (n + 1))) (y : Fin (n + 1) → ℚ) : ℚ :=
   (y (Fin.last n) - dictionaryPoint D (Fin.last n)) / liftDictionary y s
 

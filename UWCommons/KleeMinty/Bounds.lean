@@ -44,4 +44,19 @@ theorem feasible_iff_bounds {x : Fin n → ℚ} :
     simp only [Fin.forall_fin_succ, feasible_succ_iff, lowerBound_zero, lowerBound_succ,
       sub_zero, upperEndpoint]
 
+/-- Each feasible coordinate has distinct lower and upper bounds. -/
+theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    {x : Fin n → ℚ} (hx : Feasible ε x) (i : Fin n) :
+    lowerBound ε i x < 1 - lowerBound ε i x := by
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    cases i using Fin.cases with
+    | zero =>
+      simp only [lowerBound_zero, sub_zero, zero_lt_one]
+    | succ j =>
+      simpa only [lowerBound_succ, upperEndpoint] using
+        lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε
+          (hx.mem_unitInterval_of_nonneg hε₀ j.castSucc)
+
 end UWCommons.KleeMinty.DeformedCube

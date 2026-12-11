@@ -88,7 +88,9 @@ theorem lowerEndpoint_lt_upperEndpoint_of_lt_half {ε x : ℚ} (hε₀ : 0 ≤ �
     simpa only [mul_two] using (lt_div_iff₀ (by decide : (0 : ℚ) < 2)).mp hε
   exact (hle.trans_lt hhalf).trans_le (sub_le_sub_left hle 1)
 
-private theorem mem_unitInterval_of_succ_bounds {ε : ℚ} (hε₀ : 0 ≤ ε)
+/-- Successive interval bounds keep a point in the unit cube, even when each bound
+has only been proved for predecessors in the unit interval. -/
+theorem mem_unitInterval_of_succ_bounds {ε : ℚ} (hε₀ : 0 ≤ ε)
     {n : ℕ} {x : Fin (n + 1) → ℚ} (hzero : x 0 ∈ Set.Icc 0 1)
     (hsucc : ∀ i : Fin n, x i.castSucc ∈ Set.Icc 0 1 → x i.succ ∈
       Set.Icc (lowerEndpoint ε (x i.castSucc)) (upperEndpoint ε (x i.castSucc)))

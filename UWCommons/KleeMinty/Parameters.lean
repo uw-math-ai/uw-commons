@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
-public import UWCommons.KleeMinty.Vertices
-import Mathlib.Tactic.Linarith
+public import UWCommons.KleeMinty.Convex
+import Mathlib.Analysis.Convex.Segment
 import Mathlib.Tactic.Ring
 
 /-!
@@ -32,16 +32,8 @@ open AffineMap
 
 private theorem intervalInterpolation_mem_iff {l t : ℚ} (hl : l < 1 - l) :
     lineMap l (1 - l) t ∈ Icc l (1 - l) ↔ t ∈ Icc 0 1 := by
-  rw [lineMap_apply_ring']
-  let w := (1 - l) - l
-  have hw : 0 < w := sub_pos.mpr hl
-  rw [add_comm (t * ((1 - l) - l)) l]
-  change l ≤ l + t * w ∧ l + t * w ≤ 1 - l ↔ 0 ≤ t ∧ t ≤ 1
-  rw [le_add_iff_nonneg_right, ← le_sub_iff_add_le']
-  exact ⟨fun h => ⟨nonneg_of_mul_nonneg_left h.1 hw,
-      (mul_le_mul_iff_right₀ hw).mp (by simpa only [mul_one, mul_comm w t] using h.2)⟩,
-    fun h => ⟨mul_nonneg h.1 hw.le,
-      by simpa only [mul_one, mul_comm w t] using (mul_le_mul_iff_right₀ hw).mpr h.2⟩⟩
+  rw [← segment_eq_Icc hl.le, segment_eq_image_lineMap]
+  exact (lineMap_injective ℚ hl.ne).mem_set_image
 
 /-- Make each coordinate the indicated fraction of the way across its interval. -/
 @[expose] def parameterPoint (ε : ℚ) : {n : ℕ} → (Fin n → ℚ) → Fin n → ℚ
@@ -93,13 +85,9 @@ private theorem parameterPoint_mem_succ_interval (hε₀ : 0 ≤ ε) (hε : ε <
 
 private theorem parameterPoint_mem_unitInterval (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {t : Fin (n + 1) → ℚ} (ht : ∀ i, t i ∈ Icc 0 1) (i : Fin (n + 1)) :
-    parameterPoint ε t i ∈ Icc 0 1 := by
-  induction i using Fin.induction with
-  | zero => simpa only [parameterPoint_zero] using ht 0
-  | succ i ih =>
-    obtain ⟨hlo, hhi⟩ := parameterPoint_mem_succ_interval hε₀ hε i (ht i.succ) ih
-    have hl : 0 ≤ lowerEndpoint ε (parameterPoint ε t i.castSucc) := mul_nonneg hε₀ ih.1
-    exact ⟨hl.trans hlo, hhi.trans (sub_le_self 1 hl)⟩
+    parameterPoint ε t i ∈ Icc 0 1 :=
+  mem_unitInterval_of_succ_bounds hε₀ (x := parameterPoint ε t) (ht 0)
+    (fun j => parameterPoint_mem_succ_interval hε₀ hε j (ht j.succ)) i
 
 /-- Every parameter point in the ordinary unit cube produces a feasible deformed point. -/
 theorem feasible_parameterPoint (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)

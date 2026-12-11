@@ -1,7 +1,8 @@
 module
 
-public import UWCommons.KleeMinty.Simplex
 public import Mathlib.Order.Filter.AtTopBot.Defs
+public import UWCommons.KleeMinty.DictionaryBasis
+public import UWCommons.KleeMinty.NormalizedDictionary
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -42,7 +43,7 @@ theorem eventually_polynomial_fuel_exhausted (C d : ℕ) :
     ∀ᶠ n : ℕ in atTop, ∀ f ≤ C * (n + 1) ^ d,
       (initialDictionary n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
   filter_upwards [eventually_lt_pivot_count C d] with n hn f hf
-  exact ((normalized_dantzig_worst_case n).run f).trans (ite_eq_left (hf.trans_lt hn))
+  exact (dantzigRun_kleeMinty n f).trans (ite_eq_left (hf.trans_lt hn))
 
 /-- For any natural coefficient and exponent, some positive-dimensional cube
 exhausts every pivot budget up to that monomial in the dimension plus one. -/

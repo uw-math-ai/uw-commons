@@ -3,6 +3,7 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 public import UWCommons.KleeMinty.Parameters
+public import UWCommons.KleeMinty.Vertices
 import Mathlib.Order.Minimal
 import Mathlib.Tactic.NormNum
 import UWCommons.KleeMinty.Polyhedron
@@ -52,7 +53,7 @@ theorem exists_faceByBounds_eq {F : Set (Fin n → ℚ)} (hF : F.Nonempty)
     ∃ x ∈ F, F = faceByBounds ε (TauCeti.activeSet (constraintNormal ε) constraintThreshold x) := by
   rw [feasibleSet_eq_polyhedron] at he
   simpa only [faceByBounds, feasibleSet_eq_polyhedron] using
-    exists_eq_polyhedron_inter_activeSet hF hc he
+    UWCommons.Polyhedron.exists_eq_polyhedron_inter_activeSet hF hc he
 
 /-- The bounds specified by a partial endpoint assignment. The value `none` leaves the
 coordinate free. -/
@@ -249,6 +250,13 @@ private theorem specifiedBounds_update_none (j : Fin n × Bool) :
   · simp [eq_comm]
   · simp [hki]
 
+theorem mem_singleBoundFace_iff {x : Fin n → ℚ} {i : Fin n} {b : Bool} :
+    x ∈ singleBoundFace ε (i, b) ↔ x ∈ feasibleSet ε n ∧
+      x i = if b then 1 - lowerBound ε i x else lowerBound ε i x := by
+  unfold singleBoundFace coordinateFace faceByBounds
+  rw [specifiedBounds_update_none, mem_ofPred_eq, singleton_subset_iff,
+    mem_activeSet_iff_bound]
+
 theorem isProperFace_singleBoundFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (j : Fin n × Bool) :
     IsProperFace ε (singleBoundFace ε j) := by
   rw [singleBoundFace, isProperFace_coordinateFace_iff hε₀ hε, specifiedBounds_update_none]
@@ -275,7 +283,7 @@ theorem isFacet_iff_singleBoundFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     have hkj := mem_singleton_iff.mp (hsub hk)
     exact singleton_subset_iff.mpr (hkj ▸ hk)
 
-private theorem singleBoundFace_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+theorem singleBoundFace_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     Function.Injective (singleBoundFace ε (n := n)) := by
   intro j k heq
   have hspec := (coordinateFace_subset_iff hε₀ hε).mp heq.subset
@@ -306,8 +314,7 @@ theorem card_facets_containing_vertex (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
   obtain ⟨a, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hx
   have hmem (i : Fin n) (c : Bool) :
       endpointPoint ε a ∈ singleBoundFace ε (i, c) ↔ a i = c := by
-    unfold singleBoundFace coordinateFace faceByBounds
-    rw [specifiedBounds_update_none, mem_ofPred_eq, singleton_subset_iff,
+    rw [mem_singleBoundFace_iff, ← mem_activeSet_iff_bound,
       tight_endpointPoint_iff hε₀ hε, and_iff_right hx.1]
   let f (i : Fin n) : {F : Set (Fin n → ℚ) // IsFacet ε F ∧ endpointPoint ε a ∈ F} :=
     ⟨singleBoundFace ε (i, a i), (isFacet_iff_singleBoundFace hε₀ hε).mpr ⟨_, rfl⟩,

@@ -54,7 +54,7 @@ theorem exists_mem_openSegment_of_activeBounds_subset {x y : Fin n → ℚ}
       TauCeti.activeSet (constraintNormal ε) constraintThreshold y) :
     ∃ z ∈ feasibleSet ε n, x ∈ openSegment ℚ y z := by
   rw [feasibleSet_eq_polyhedron] at hx ⊢
-  exact exists_mem_openSegment_of_activeSet_subset hx hy
+  exact UWCommons.Polyhedron.exists_mem_openSegment_of_activeSet_subset hx hy
 
 private theorem tight_of_mem_openSegment {x y z : Fin n → ℚ}
     (hx : x ∈ feasibleSet ε n) (hy : y ∈ feasibleSet ε n) (hz : z ∈ openSegment ℚ x y)
@@ -84,21 +84,6 @@ theorem endpointPoint_eq_bound (choices : Fin n → Bool) (i : Fin n) :
 private theorem tight_endpointPoint (choices : Fin n → Bool) (i : Fin n) :
     Tight ε (endpointPoint ε choices) i (choices i) :=
   mem_activeSet_iff_bound.mpr (endpointPoint_eq_bound choices i)
-
-/-- Each feasible coordinate has distinct lower and upper bounds. -/
-theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {x : Fin n → ℚ} (hx : Feasible ε x) (i : Fin n) :
-    lowerBound ε i x < 1 - lowerBound ε i x := by
-  cases n with
-  | zero => exact i.elim0
-  | succ n =>
-    cases i using Fin.cases with
-    | zero =>
-      simp only [lowerBound_zero, sub_zero, zero_lt_one]
-    | succ j =>
-      simpa only [lowerBound_succ, upperEndpoint] using
-        lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε
-          (hx.mem_unitInterval_of_nonneg hε₀ j.castSucc)
 
 private theorem choice_eq_of_tight {x : Fin n → ℚ} {i : Fin n}
     (hwidth : lowerBound ε i x < 1 - lowerBound ε i x) {a b : Bool}

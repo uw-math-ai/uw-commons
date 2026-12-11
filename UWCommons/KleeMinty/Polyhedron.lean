@@ -8,14 +8,16 @@ import Mathlib.Order.Minimal
 
 Tau Ceti's local slack estimate gives a short extrapolation along the active
 hyperplanes. Over an ordered field this characterizes each nonempty convex face
-by the constraints active at a suitable point of the face.
+by the constraints active at a suitable point of the face. For real affine
+halfspaces, see Tau Ceti's `IsExtreme.eq_setOf_active` in
+`TauCeti.Analysis.Convex.Polyhedron.Face`.
 -/
 
 public section
 
 open Set
 
-namespace UWCommons.KleeMinty
+namespace UWCommons.Polyhedron
 
 /-- In a finite intersection of half-spaces, one can extrapolate a short distance from `x`
 away from any point `y` satisfying all the equations active at `x`. -/
@@ -70,4 +72,4 @@ theorem exists_eq_polyhedron_inter_activeSet
     obtain ⟨z, hz, hxseg⟩ := exists_mem_openSegment_of_activeSet_subset (he.subset hx.1) hy.2
     exact he.left_mem_of_mem_openSegment hy.1 hz hx.1 hxseg
 
-end UWCommons.KleeMinty
+end UWCommons.Polyhedron
