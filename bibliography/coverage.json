@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
     "1990s.jsonl": 4879,
-    "2000s.jsonl": 9920,
+    "2000s.jsonl": 9939,
     "2010s.jsonl": 14582,
     "2020s.jsonl": 12861,
     "undated.jsonl": 237
@@ -19,10 +19,10 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1494,
-    "work_url": 48319
+    "work_url": 48338
   },
   "partial_sources": [],
-  "records": 49825,
+  "records": 49844,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2267,6 +2267,7 @@
     "official-syllabus-identifies-uw-instructor-and-course": 1,
     "official-university-record-verifies-full-name-and-uw-student-affiliation": 3,
     "official-university-roster-corroborates-student-identity": 4,
+    "official-uw-report-index-identifies-the-component-and-final-report-release": 18,
     "official-uw-seminar-date-and-speaker": 1,
     "official-volume-verifies-the-exact-chapter-title-and-byline": 1,
     "official-workshop-program": 1,
@@ -2577,6 +2578,7 @@
     "original-chapter-opening-page": 7,
     "original-chapter-prints-affiliation-byline-and-contributor-sections": 1,
     "original-cohort-design-article-documents-the-uw-investigators": 1,
+    "original-component-title-page-identifies-title-and-full-byline": 18,
     "original-conference-abstract-confirms-date-byline-and-uw-affiliation": 1,
     "original-conference-paper-identifies-the-uw-author-affiliation": 1,
     "original-conference-paper-title-page": 1,
@@ -2985,6 +2987,7 @@
     "original-title-page-identifies-degree-year-and-committee": 2,
     "original-title-page-identifies-edition-imprint-and-published-affiliation": 1,
     "original-title-page-identifies-full-author-uw-degree-and-year": 1,
+    "original-title-page-identifies-institutional-author-and-final-report-date": 1,
     "original-title-page-identifies-part-number-publisher-pages-and-uw-byline": 1,
     "original-title-page-identifies-the-2021-uw-economics-dissertation": 7,
     "original-title-page-identifies-the-author-quarter-and-department": 1,
@@ -5279,6 +5282,7 @@
     "uw-project-report-identifies-graduate-research-origin": 1,
     "uw-project-report-lists-publication-under-student-research": 1,
     "uw-project-table-indexes-written-commentary": 56,
+    "uw-publication-index-identifies-commissioning-agency-release-date-and-separately-credited-components": 1,
     "uw-published-archive-of-quarterly-abstracts": 27,
     "uw-publisher-confirms-title-byline-and-year": 3,
     "uw-publisher-confirms-title-byline-year-report-number-and-length": 1,
@@ -8001,6 +8005,9 @@
     "uw-rti-fact-sheet-archive": 1,
     "uw-rti-final-report-version": 1,
     "uw-rti-fuel-removal-project": 1,
+    "uw-rti-future-forests-component-pdf": 18,
+    "uw-rti-future-forests-executive-summary": 1,
+    "uw-rti-future-forests-final-report": 19,
     "uw-rti-ncssf-project": 2,
     "uw-rti-original-executive-summary": 1,
     "uw-rti-original-fact-sheet": 1,
@@ -8337,7 +8344,7 @@
     "short-course": 2,
     "software": 1,
     "software-paper": 19,
-    "technical-report": 87,
+    "technical-report": 106,
     "thesis": 3,
     "undergraduate-thesis": 23,
     "working-paper": 76
