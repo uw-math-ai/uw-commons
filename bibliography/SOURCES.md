@@ -1152,3 +1152,7 @@ Original reports document UW’s hydroacoustic abundance estimates, linear discr
 ### Chignik regression studies and graduate research, 1988–1994
 
 UW reports describe comparisons of exponential and square-root regressions, quantitative predation estimates, and hydrological and population models. Work-specific library holdings identify three graduate theses. Journal and proceedings records link the research to published versions and preserve their original titles and pagination. [FRI-UW-8810](https://hdl.handle.net/1773/4093) · [FRI-UW-8914](https://hdl.handle.net/1773/4117) · [Ruggerone’s dissertation](https://orbiscascade-washington.primo.exlibrisgroup.com/permalink/01ALLIANCE_UW/1juclfo/alma99120783100001452) · [Workshop proceedings](https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/143215.pdf#page=26)
+
+### Chignik migration and hydrology models, 1995–2007
+
+Original UW reports verify the bylines and printed report numbers for the later Chignik series. They include mixed-stock escapement models, regressions for river discharge and temperature, and comparisons of juvenile abundance estimates. The catalog links the 2005 field report and Chasco’s UW thesis to the published Bayesian run reconstruction model. [Chignik Lakes Research, 1997 field season](https://hdl.handle.net/1773/4249) · [Hydrology and population models, 2000–2002](https://hdl.handle.net/1773/4531) · [Mixed-stock escapement report](https://hdl.handle.net/1773/4549) · [Published reconstruction model](https://doi.org/10.1139/f07-105)
