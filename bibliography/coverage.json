@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
     "1990s.jsonl": 4874,
-    "2000s.jsonl": 9853,
+    "2000s.jsonl": 9859,
     "2010s.jsonl": 14582,
     "2020s.jsonl": 12861,
     "undated.jsonl": 237
@@ -19,10 +19,10 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1474,
-    "work_url": 48267
+    "work_url": 48273
   },
   "partial_sources": [],
-  "records": 49753,
+  "records": 49759,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2960,6 +2960,7 @@
     "original-title-page-identifies-author-affiliation-volume-and-imprint": 2,
     "original-title-page-identifies-author-uw-affiliation-and-revision-date": 1,
     "original-title-page-identifies-authors-date-and-uw-imprint": 1,
+    "original-title-page-identifies-byline-uw-issuer-series-number-and-month": 6,
     "original-title-page-identifies-course-author-and-uw-department": 3,
     "original-title-page-identifies-degree-year-and-committee": 2,
     "original-title-page-identifies-edition-imprint-and-published-affiliation": 1,
@@ -5274,6 +5275,7 @@
     "uw-seminar-program-gives-the-date-presenter-title-and-written-abstract": 36,
     "uw-series-documents-the-earlier-version-of-the-same-title-by-the-same-authors": 1,
     "uw-series-identifies-the-working-paper-and-matching-journal-publication": 1,
+    "uw-series-index-identifies-the-working-paper": 6,
     "uw-series-supplies-author-order-date-and-report-number": 6,
     "uw-showcase-identifies-the-semester-student-credit-and-work-in-progress": 14,
     "uw-source-documents-the-author-affiliation-and-contemporaneous-modeling-research": 4,
@@ -7939,6 +7941,8 @@
     "uw-siggraph-author-copy": 1,
     "uw-simuw": 8,
     "uw-smc-original-fact-sheet": 1,
+    "uw-smc-working-paper-original": 6,
+    "uw-smc-working-papers-index": 6,
     "uw-special-collections": 58,
     "uw-spectral-clustering-project-bibliography": 1,
     "uw-spring-2006-cfd-projects": 7,
@@ -8243,7 +8247,7 @@
     "short-course": 2,
     "software": 1,
     "software-paper": 19,
-    "technical-report": 50,
+    "technical-report": 56,
     "thesis": 3,
     "undergraduate-thesis": 23,
     "working-paper": 76
