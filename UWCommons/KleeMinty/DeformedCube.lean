@@ -15,7 +15,8 @@ This formalizes UW Commons milestone **1. Feasible endpoint points** in
 `ε = 1 / 4`. The first coordinate lies in `[0, 1]`. Each subsequent
 coordinate lies in `[ε * x, 1 - ε * x]`, where `x` is the preceding
 coordinate. Each sequence of lower or upper endpoint choices gives a
-feasible point, and distinct sequences give distinct points.
+feasible point, and distinct sequences give distinct points. The definitions
+in `DeformedCube` take the deformation parameter `ε` explicitly.
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
@@ -24,21 +25,42 @@ public section
 
 namespace UWCommons.KleeMinty
 
-/-- The lower endpoint `ε * x` of the interval following coordinate `x`, with `ε = 1 / 4`. -/
-@[expose] def lowerEndpoint (x : ℚ) : ℚ := (1 / 4) * x
+namespace DeformedCube
 
-/-- The upper endpoint `1 - ε * x` of the interval following coordinate `x`, with `ε = 1 / 4`. -/
-@[expose] def upperEndpoint (x : ℚ) : ℚ := 1 - lowerEndpoint x
+/-- The lower endpoint of the interval following coordinate `x`. -/
+@[expose] def lowerEndpoint (ε x : ℚ) : ℚ := ε * x
+
+/-- The upper endpoint of the interval following coordinate `x`. -/
+@[expose] def upperEndpoint (ε x : ℚ) : ℚ := 1 - lowerEndpoint ε x
 
 /-- The initial coordinate lies in `[0, 1]` and each subsequent coordinate lies in
-`[ε * x, 1 - ε * x]`, where `x` is its predecessor and `ε = 1 / 4`.
-The empty tuple is feasible. -/
-@[expose] def Feasible : {n : ℕ} → (Fin n → ℚ) → Prop
+`[ε * x, 1 - ε * x]`, where `x` is its predecessor. The empty tuple is feasible. -/
+@[expose] def Feasible (ε : ℚ) : {n : ℕ} → (Fin n → ℚ) → Prop
   | 0, _ => True
   | n + 1, x =>
     x 0 ∈ Set.Icc 0 1 ∧
       ∀ i : Fin n, x i.succ ∈
-        Set.Icc (lowerEndpoint (x i.castSucc)) (upperEndpoint (x i.castSucc))
+        Set.Icc (lowerEndpoint ε (x i.castSucc)) (upperEndpoint ε (x i.castSucc))
+
+/-- Follow the chosen endpoints from the first coordinate onward. A choice of `false`
+selects the lower endpoint and `true` selects the upper endpoint. -/
+@[expose] def endpointPoint (ε : ℚ) : {n : ℕ} → (Fin n → Bool) → (Fin n → ℚ)
+  | 0, _ => Fin.elim0
+  | _ + 1, choices =>
+    Fin.induction (if choices 0 then 1 else 0) fun i x =>
+      if choices i.succ then upperEndpoint ε x else lowerEndpoint ε x
+
+end DeformedCube
+
+/-- The lower endpoint of the interval following coordinate `x` at `ε = 1 / 4`. -/
+@[expose] def lowerEndpoint (x : ℚ) : ℚ := DeformedCube.lowerEndpoint (1 / 4) x
+
+/-- The upper endpoint of the interval following coordinate `x` at `ε = 1 / 4`. -/
+@[expose] def upperEndpoint (x : ℚ) : ℚ := DeformedCube.upperEndpoint (1 / 4) x
+
+/-- Feasibility in the normalized deformed cube at `ε = 1 / 4`. -/
+@[expose] def Feasible {n : ℕ} (x : Fin n → ℚ) : Prop :=
+  DeformedCube.Feasible (1 / 4) x
 
 /-- In dimension zero there are no interval constraints. -/
 theorem feasible_zero (x : Fin 0 → ℚ) : Feasible x := trivial
@@ -57,7 +79,8 @@ private theorem endpoint_bounds {x : ℚ} (hx : x ∈ Set.Icc 0 1) :
   have hlower : 0 ≤ lowerEndpoint x := mul_nonneg hquarter hx.1
   refine ⟨hlower, ?_, sub_le_self 1 hlower⟩
   have hle : lowerEndpoint x ≤ 1 / 4 := by
-    simpa only [lowerEndpoint, mul_one] using mul_le_mul_of_nonneg_left hx.2 hquarter
+    simpa only [lowerEndpoint, DeformedCube.lowerEndpoint, mul_one] using
+      mul_le_mul_of_nonneg_left hx.2 hquarter
   calc
     lowerEndpoint x ≤ 1 / 4 := hle
     _ < 1 - 1 / 4 := by decide +kernel
@@ -92,13 +115,10 @@ theorem Feasible.mem_unitInterval {n : ℕ} {x : Fin n → ℚ} (hx : Feasible x
     obtain ⟨hzero, hsucc⟩ := feasible_succ_iff.mp hx
     exact mem_unitInterval_of_succ_bounds hzero (fun j _ => hsucc j) i
 
-/-- Follow the chosen endpoints from the first coordinate onward. A choice of `false`
-selects the lower endpoint and `true` selects the upper endpoint. -/
-@[expose] def endpointPoint : {n : ℕ} → (Fin n → Bool) → (Fin n → ℚ)
-  | 0, _ => Fin.elim0
-  | _ + 1, choices =>
-    Fin.induction (if choices 0 then 1 else 0) fun i x =>
-      if choices i.succ then upperEndpoint x else lowerEndpoint x
+/-- The point given by `choices` in the normalized deformed cube at `ε = 1 / 4`.
+A choice of `false` selects the lower endpoint and `true` selects the upper endpoint. -/
+@[expose] def endpointPoint {n : ℕ} (choices : Fin n → Bool) : Fin n → ℚ :=
+  DeformedCube.endpointPoint (1 / 4) choices
 
 /-- At the first coordinate the choices give zero and one. -/
 @[simp] theorem endpointPoint_zero {n : ℕ} (choices : Fin (n + 1) → Bool) :
