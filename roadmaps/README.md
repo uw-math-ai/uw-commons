@@ -10,8 +10,8 @@ build command, and any imported code or attribution.
 | Priority | Work | Next milestone |
 | --- | --- | --- |
 | 1 | [Klee and Minty, simplex worst case](KleeMinty.md) | Construct the feasible endpoint points and prove distinctness in every dimension |
-| 2 | [Michael, continuous selections](MichaelSelections.md) | Match the approximate-selection prerequisites to the pinned libraries |
-| 3 | [Rockafellar, cyclic monotonicity](RockafellarCyclicMonotonicity.md) | Match the cyclic monotonicity and subdifferential APIs to the pinned libraries |
+| 2 | [Michael, continuous selections](MichaelSelections.md) | Extend a selection prescribed on a closed subset |
+| 3 | [Rockafellar, cyclic monotonicity](RockafellarCyclicMonotonicity.md) | Specialize the existing pairing theorem to a real normed space and its continuous dual |
 
 Use Mathlib, Tau Ceti, Lean Pool, and PaperLib when they already provide a
 result or prerequisite. A focused adapter is sufficient when a target already
