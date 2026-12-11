@@ -20,9 +20,9 @@ a nondegenerate segment that is a face exactly when their choices differ at
 one index (`adjacent_endpointPoint_iff`). The proofs apply for `0 ≤ ε < 1 / 2`,
 including the undeformed cube and dimension zero.
 
-The finite half-space presentation uses Tau Ceti's polyhedron API. The
-coordinate recurrence determines a point from its tight endpoint bounds,
-with one free coordinate along an edge.
+The finite half-space presentation uses Tau Ceti's polyhedron API. Along an edge,
+the shared choices give tight endpoint bounds, leaving one coordinate free
+(`segment_eq_of_one_choice`).
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
@@ -189,11 +189,14 @@ private theorem tight_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
   exact ⟨choice_eq_of_tight (lowerBound_lt_upperBound hε₀ hε hx i)
       (tight_endpointPoint a i), fun h => h ▸ tight_endpointPoint a i⟩
 
-private theorem segment_eq_of_one_choice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+/-- For endpoint points whose choices differ only at `k`, their segment consists of
+the feasible points at which each shared endpoint constraint is active. -/
+theorem segment_eq_of_one_choice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {a b : Fin n → Bool} {k : Fin n} (hk : a k ≠ b k)
     (hsame : ∀ i ≠ k, a i = b i) :
     segment ℚ (endpointPoint ε a) (endpointPoint ε b) =
-      {z ∈ feasibleSet ε n | ∀ i ≠ k, Tight ε z i (a i)} := by
+      {z ∈ feasibleSet ε n | ∀ i ≠ k,
+        (i, a i) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold z} := by
   let x := endpointPoint ε a
   let y := endpointPoint ε b
   have hx := endpointPoint_feasible_of_lt_half hε₀ hε a

@@ -1,0 +1,47 @@
+module
+
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import UWCommons.KleeMinty.DeformedCube
+
+/-!
+# Uniform coordinate bounds for the Klee–Minty deformed cube
+
+The first lower bound is zero, and each subsequent lower bound is a linear
+functional of the preceding coordinate. This gives a uniform interval
+description of feasibility in every dimension.
+-/
+
+public section
+
+open Set
+
+namespace UWCommons.KleeMinty.DeformedCube
+
+variable {n : ℕ} {ε : ℚ}
+
+/-- The lower endpoint at a coordinate, as a linear functional of the point. -/
+def lowerBound (ε : ℚ) : {n : ℕ} → Fin n → Module.Dual ℚ (Fin n → ℚ)
+  | 0, i => i.elim0
+  | _ + 1, i => Fin.cases 0 (fun j => ε • LinearMap.proj j.castSucc) i
+
+/-- The first coordinate has lower endpoint zero. -/
+@[simp] theorem lowerBound_zero (x : Fin (n + 1) → ℚ) : lowerBound ε 0 x = 0 := by
+  simp only [lowerBound, Fin.cases_zero, LinearMap.zero_apply]
+
+/-- The lower endpoint at a successor depends on its predecessor. -/
+@[simp] theorem lowerBound_succ (x : Fin (n + 1) → ℚ) (i : Fin n) :
+    lowerBound ε i.succ x = lowerEndpoint ε (x i.castSucc) := by
+  simp only [lowerBound, Fin.cases_succ, LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul,
+    lowerEndpoint]
+
+/-- The interval characterization, with the same form for every coordinate. -/
+theorem feasible_iff_bounds {x : Fin n → ℚ} :
+    Feasible ε x ↔ ∀ i, x i ∈ Icc (lowerBound ε i x) (1 - lowerBound ε i x) := by
+  cases n with
+  | zero => exact ⟨fun _ i => i.elim0, fun _ => feasible_zero ε x⟩
+  | succ n =>
+    simp only [Fin.forall_fin_succ, feasible_succ_iff, lowerBound_zero, lowerBound_succ,
+      sub_zero, upperEndpoint]
+
+end UWCommons.KleeMinty.DeformedCube
