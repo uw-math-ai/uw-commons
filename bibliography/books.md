@@ -137,6 +137,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Robert B. Warfield (1976). [Nilpotent Groups](<https://doi.org/10.1007/bfb0080152>). Lecture notes in mathematics.
 - George F. Carrier, Carl E. Pearson (1976). [Partial Differential Equations: Theory and Technique](<https://www.sciencedirect.com/book/9780121604509/partial-differential-equations>). Academic Press.
 - Carl B. Allendoerfer, Cletus O. Oakley, Donald R. Kerr, Jr. (1977). [Elementary Functions](<https://lccn.loc.gov/76010242>). McGraw-Hill.
+- Mathematical Society of Japan (1977). [Encyclopedic Dictionary of Mathematics](<https://ndlsearch.ndl.go.jp/books/R100000002-I000006286992>). MIT Press.
 - Robert E. Odeh, D. B. Owen, Z. W. Birnbaum, L. Fisher, compilers (1977). [Pocket Book of Statistical Tables](<https://books.google.com/books/about/Pocket_Book_of_Statistical_Tables.html?id=yI64AAAAIAAJ>). Marcel Dekker.
 - Carl B. Allendoerfer, Cletus O. Oakley (1978). [Fundamentos de álgebra](<https://iris.sena.edu.co/Record/26563/Details?sid=1551856>). Libros McGraw-Hill.
 - Branko Grünbaum, G. C. Shephard (1978). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf>). University of Washington.
@@ -154,6 +155,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 - Maynard G. Arsove, Heinz Leutwiler (1980). [Algebraic potential theory](<https://doi.org/10.1090/memo/0226>). Memoirs of the American Mathematical Society.
 - Ivan Niven, Herbert S. Zuckerman (1980). [An Introduction to the Theory of Numbers. Fourth Edition](<https://lccn.loc.gov/79024869>). John Wiley & Sons.
+- Mathematical Society of Japan (1980). [Encyclopedic Dictionary of Mathematics](<https://ci.nii.ac.jp/ncid/BA61674941>). MIT Press.
 - Carl B. Allendoerfer, Cletus O. Oakley (1980). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - Bruce A. Finlayson (1980). [Nonlinear Analysis in Chemical Engineering](<https://lccn.loc.gov/79041698>). McGraw-Hill Chemical Engineering Series.
 - Neal Koblitz (1980). [p-adic Analysis: A Short Course on Recent Work](<https://doi.org/10.1017/CBO9780511526107>). Cambridge University Press.
@@ -195,6 +197,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Akira Ishimaru (1986). [随机介质中波的传播和散射](<https://www.lib.tongji.edu.cn/themes/357/userfiles/download/2024/4/25/3m2c8zkzaapcvla.pdf#page=403>). 科学出版社.
 - Neal Koblitz (1987). [A Course in Number Theory and Cryptography](<https://doi.org/10.1007/978-1-4684-0310-7>). Springer.
 - Haynes R. Miller, Douglas C. Ravenel, editors (1987). [Algebraic Topology. Seattle 1985](<https://link.springer.com/content/pdf/bfm:978-3-540-47986-4/1#page=1>). Springer-Verlag.
+- Mathematical Society of Japan (1987). [Encyclopedic Dictionary of Mathematics](<https://ndlsearch.ndl.go.jp/en/books/R100000136-I1970867909870118433>). MIT Press.
 - Sibe Mardešić, Jack Segal (1987). [Geometric Topology and Shape Theory](<https://doi.org/10.1007/bfb0081412>). Lecture notes in mathematics.
 - Norman E. Breslow, Nick E. Day (1987). [Statistical Methods in Cancer Research. Volume II: The Design and Analysis of Cohort Studies](<https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-II-The-Design-And-Analysis-Of-Cohort-Studies-1986>). International Agency for Research on Cancer.
 - Richard Startz (1987). **Study Guide to Accompany Dornbusch and Fischer Macroeconomics**. McGraw-Hill.
@@ -246,7 +249,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Richard A. Brualdi, Shmuel Friedland, Victor L. Klee (1993). [Combinatorial and Graph-Theoretical Problems in Linear Algebra](<https://doi.org/10.1007/978-1-4613-8354-3>). The IMA volumes in mathematics and its applications.
 - R. R. Phelps (1993). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-540-46077-0>). Lecture notes in mathematics.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1993). [Efficient and Adaptive Estimation for Semiparametric Models](<https://lccn.loc.gov/92033799>). Johns Hopkins University Press.
+- Mathematical Society of Japan (1993). [Encyclopedic Dictionary of Mathematics](<https://books.google.com/books?id=WHjO9K6xEm4C>). MIT Press.
 - Hans G. Othmer, Philip K. Maini, James D. Murray, editor (1993). [Experimental and Theoretical Advances in Biological Pattern Formation](<https://doi.org/10.1007/978-1-4615-2433-5>). Plenum Press.
+- Elias M. Stein (1993). [Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals](<https://doi.org/10.1515/9781400883929>). Princeton Mathematical Series.
 - Neal Koblitz (1993). [Introduction to Elliptic Curves and Modular Forms, Second Edition](<https://doi.org/10.1007/978-1-4612-0909-6>). Springer.
 - James D. Murray (1993). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08542-4>). Springer Berlin Heidelberg.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992](<https://lccn.loc.gov/93022016>). Birkhäuser Boston.
