@@ -62,11 +62,29 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Z. W. Birnbaum (1962). [Introduction to Probability and Mathematical Statistics](<https://iucat.iu.edu/iub/3892274>). Harper.
 - Mahlon M. Day (1962). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-41637-2>). Springer-Verlag.
 - Edwin Hewitt, Kenneth A. Ross (1963). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-3-662-40409-6>). Springer.
+- Edgar H. Brown Jr. (1963). **Abstract homotopy theory**. AMS Summer Topology Institute, University of Washington.
+- John W. Milnor, Morris W. Hirsch (1963). **An unusual involution on S⁷**. AMS Summer Topology Institute, University of Washington.
+- James D. Stasheff (1963). **Classification theorem for fibre spaces**. AMS Summer Topology Institute, University of Washington.
+- Pierre E. Conner, Edwin E. Floyd (1963). **Cobordism theories (intrinsic homology theories)**. AMS Summer Topology Institute, University of Washington.
+- J. Frank Adams (1963). **Cohomology operations**. AMS Summer Topology Institute, University of Washington.
 - Victor L. Klee, editor (1963). [Convexity](<https://doi.org/10.1090/pspum/007>). American Mathematical Society.
+- Richard S. Palais, Stephen Smale (1963). **Generalized Morse theory**. AMS Summer Topology Institute, University of Washington.
+- Albrecht Dold (1963). [Half exact functors and cohomology](<https://math.mit.edu/~hrm/manuscripts/dold-half-exact-functors.pdf>). AMS Summer Topology Institute, University of Washington.
+- James R. Munkres (1963). **Higher obstructions to smoothing**. AMS Summer Topology Institute, University of Washington.
+- Edwin H. Spanier (1963). **Higher order operations**. AMS Summer Topology Institute, University of Washington.
+- Michael G. Barratt (1963). [Homotopy operations and homotopy groups](<https://math.mit.edu/~hrm/manuscripts/barratt-homotopy-operations.pdf>). AMS Summer Topology Institute, University of Washington.
+- Morris W. Hirsch (1963). **Immersions and imbeddings of projective spaces**. AMS Summer Topology Institute, University of Washington.
+- Michael F. Atiyah (1963). **Index of elliptic operators on compact manifolds**. AMS Summer Topology Institute, University of Washington.
+- Michael F. Atiyah (1963). **Index theorem for manifolds with boundary**. AMS Summer Topology Institute, University of Washington.
 - R. R. Phelps (1963). **Lectures on Choquet’s Theorem**. University of Washington.
+- Friedrich Hirzebruch (1963). **Lectures on K-theory**. AMS Summer Topology Institute, University of Washington.
 - John L. Kelley, I. Namioka, William F. Donoghue, Kenneth R. Lucas, B. J. Pettis, Ebbe Thue Poulsen, G. Baley Price, Wendy J. Robertson, W. R. Scott, Kennan T. Smith (1963). [Linear Topological Spaces](<https://doi.org/10.1007/978-3-662-41914-4>). Graduate texts in mathematics.
 - Carl B. Allendoerfer (1963). **Mathematics for Parents**.
+- William S. Massey, Franklin P. Peterson (1963). [On the cohomology algebra of fibre bundles whose fibre is totally non-homologous to zero](<https://math.mit.edu/~hrm/manuscripts/massey-peterson-cohomology-algebra.pdf>). AMS Summer Topology Institute, University of Washington.
+- Michael F. Atiyah, Raoul Bott (1963). **Periodicity theorem for complex vector bundles**. AMS Summer Topology Institute, University of Washington.
 - Carl B. Allendoerfer, Cletus O. Oakley (1963). [Principles of Mathematics](<https://lccn.loc.gov/63012123>). McGraw-Hill.
+- Edgar H. Brown Jr., Franklin P. Peterson (1963). **Relations between Stiefel–Whitney classes**. AMS Summer Topology Institute, University of Washington.
+- Peter J. Hilton (1963). **Spectral sequence for factoring maps**. AMS Summer Topology Institute, University of Washington.
 - Ross A. Beaumont, Richard S. Pierce (1963). [The Algebraic Foundations of Mathematics](<https://archive.org/details/algebraicfoundat0000beau>). Addison-Wesley Publishing Company.
 - Stuart Carter Dodd (1963). [The Probable Acts of Man](<https://search.worldcat.org/title/2680291>). Department of Sociology and Anthropology, State University of Iowa.
 - Hugo Hadwiger, Hans Debrunner (1964). [Combinatorial Geometry in the Plane](<https://archive.org/details/combinatorialgeo0000hadw>). Holt, Rinehart and Winston.
