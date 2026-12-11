@@ -441,6 +441,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Venkatesan Guruswami (2006). [Algorithmic Results in List Decoding](<https://doi.org/10.1561/9781601980052>). now publishers, Inc. eBooks.
 - G. Lumer (2006). [Algèbres de fonctions et espaces de Hardy. Édition électronique](<https://doi.org/10.1007/BFb0096045>). Springer Berlin Heidelberg.
 - James R. Morrow, K. Kodaira (2006). [Complex Manifolds](<https://doi.org/10.1090/chel/355>). American Mathematical Society eBooks.
+- John M. Lee (2006). [Fredholm operators and Einstein metrics on conformally compact manifolds](<https://doi.org/10.1090/memo/0864>). Memoirs of the American Mathematical Society.
 - Author unrecorded (2006). [Geometric Proof of Associativity](<https://wstein.org/simuw06/handouts/geomgroup/index.html>). Summer Institute for Mathematics at the University of Washington.
 - Theo S. Eicher, Cecilia García-Peñalosa (2006). [Institutions, Development, and Economic Growth](<https://doi.org/10.7551/mitpress/3811.001.0001>). The MIT Press.
 - Bruce A. Finlayson (2006). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/0471776688>). Wiley eBooks.
