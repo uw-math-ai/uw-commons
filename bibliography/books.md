@@ -210,6 +210,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 ## 1990s
 
+- Klaus Schmidt (1990). [Algebraic Ideas in Ergodic Theory](<https://doi.org/10.1090/cbms/076>). CBMS Regional Conference Series in Mathematics.
 - Caspar R. Curjel (1990). [Exercises in Multivariable and Vector Calculus](<https://katalog.bibliothek.kit.edu/bib/1110106>). McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1990). [Fundamentos de matemáticas universitarias](<https://pmb.unjbg.edu.pe/opac_css/index.php?lvl=notice_display&id=36484>). McGraw-Hill.
 - Carl E. Pearson, editor (1990). [Handbook of Applied Mathematics: Selected Results and Methods](<https://doi.org/10.1007/978-1-4684-1423-3>). Van Nostrand Reinhold.
