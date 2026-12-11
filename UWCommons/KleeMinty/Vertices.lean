@@ -1,12 +1,8 @@
 module
 
 public import Mathlib.Analysis.Convex.Extreme
-public import UWCommons.KleeMinty.DeformedCube
+public import UWCommons.KleeMinty.Convex
 import Mathlib.Analysis.Convex.Segment
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring.RingNF
-import TauCeti.Analysis.Convex.Polyhedron.Extreme
 
 /-!
 # Vertices and edges of the Klee–Minty deformed cube
@@ -16,7 +12,7 @@ UW Mathematics Technical Report 22 (1970). The proceedings version appeared in
 *Inequalities III* (1972), pp. 159–175. [Proceedings scan][KleeMinty].
 
 This is UW Commons milestone **2. Vertices and edges** in `roadmaps/KleeMinty.md`.
-The normalized rational model of the simplex lower-bound construction uses
+The roadmap's normalized rational model of the Klee–Minty construction uses
 `[0, 1]` for the first coordinate and `[ε * x, 1 - ε * x]` for each subsequent
 coordinate, where `x` is its predecessor. Every vertex is obtained by making
 one endpoint choice per coordinate (`mem_extremePoints_iff`). Two vertices span
@@ -65,75 +61,21 @@ A segment is convex, so Mathlib's open-segment face condition suffices. -/
 @[expose] def Adjacent (ε : ℚ) (x y : Fin n → ℚ) : Prop :=
   x ≠ y ∧ IsExtreme ℚ (feasibleSet ε n) (segment ℚ x y)
 
-private def lowerBound (ε : ℚ) : {n : ℕ} → Fin n → Module.Dual ℚ (Fin n → ℚ)
-  | 0, i => i.elim0
-  | _ + 1, i => Fin.cases 0 (fun j => ε • LinearMap.proj j.castSucc) i
+private abbrev Tight (ε : ℚ) (x : Fin n → ℚ) (i : Fin n) (c : Bool) : Prop :=
+  (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x
 
-private def normal (ε : ℚ) (j : Fin n × Bool) : Module.Dual ℚ (Fin n → ℚ) :=
-  if j.2 then -lowerBound ε j.1 - LinearMap.proj j.1
-  else LinearMap.proj j.1 - lowerBound ε j.1
-
-private def threshold (j : Fin n × Bool) : ℚ := if j.2 then -1 else 0
-
-private def slack (ε : ℚ) (x : Fin n → ℚ) (i : Fin n) (upper : Bool) : ℚ :=
-  normal ε (i, upper) x - threshold (i, upper)
-
-private theorem slack_eq (x : Fin n → ℚ) (i : Fin n) (upper : Bool) :
-    slack ε x i upper =
-      if upper then 1 - lowerBound ε i x - x i else x i - lowerBound ε i x := by
-  cases upper <;> simp [slack, normal, threshold]
-  ring
-
-private theorem feasible_iff_bounds {x : Fin n → ℚ} :
-    Feasible ε x ↔ ∀ i, x i ∈ Icc (lowerBound ε i x) (1 - lowerBound ε i x) := by
-  cases n with
-  | zero =>
-    exact ⟨fun _ i => i.elim0, fun _ => feasible_zero ε x⟩
-  | succ n =>
-    simp only [Fin.forall_fin_succ, feasible_succ_iff, lowerBound, Fin.cases_zero, Fin.cases_succ,
-      LinearMap.zero_apply, LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul, sub_zero,
-      upperEndpoint, lowerEndpoint]
-
-private theorem feasibleSet_eq_polyhedron :
-    feasibleSet ε n = TauCeti.polyhedron (normal ε) threshold := by
-  ext x
-  rw [mem_feasibleSet, feasible_iff_bounds, TauCeti.mem_polyhedron, Prod.forall]
-  have hb (i : Fin n) (c : Bool) :
-      threshold (i, c) ≤ normal ε (i, c) x ↔ 0 ≤ slack ε x i c := sub_nonneg.symm
-  simp only [hb, Bool.forall_bool, slack_eq, mem_Icc, Bool.false_eq_true, ite_false, ite_true,
-    sub_nonneg]
-
-private theorem active_iff {x : Fin n → ℚ} {j : Fin n × Bool} :
-    j ∈ TauCeti.activeSet (normal ε) threshold x ↔ slack ε x j.1 j.2 = 0 :=
-  TauCeti.mem_activeSet.trans sub_eq_zero.symm
-
-private theorem slack_combo (x y : Fin n → ℚ) {a b : ℚ} (hab : a + b = 1)
-    (i : Fin n) (c : Bool) :
-    slack ε (a • x + b • y) i c = a * slack ε x i c + b * slack ε y i c := by
-  simp only [slack, map_add, map_smul, smul_eq_mul]
-  linear_combination threshold (i, c) * hab
-
-/-- The feasibility inequalities are affine, so the deformed cube is convex. -/
-theorem convex_feasibleSet (ε : ℚ) (n : ℕ) : Convex ℚ (feasibleSet ε n) := by
-  rw [feasibleSet_eq_polyhedron]
-  exact TauCeti.convex_polyhedron
-
-private theorem slack_eq_zero_of_mem_openSegment {x y z : Fin n → ℚ}
+private theorem tight_of_mem_openSegment {x y z : Fin n → ℚ}
     (hx : x ∈ feasibleSet ε n) (hy : y ∈ feasibleSet ε n) (hz : z ∈ openSegment ℚ x y)
-    {i : Fin n} {c : Bool} (h : slack ε z i c = 0) :
-    slack ε x i c = 0 ∧ slack ε y i c = 0 := by
+    {i : Fin n} {c : Bool} (h : Tight ε z i c) : Tight ε x i c ∧ Tight ε y i c := by
   rw [feasibleSet_eq_polyhedron] at hx hy
-  have hactive : (i, c) ∈ TauCeti.activeSet (normal ε) threshold z := active_iff.mpr h
-  obtain ⟨h₁, h₂⟩ := TauCeti.mem_activeSet_of_mem_openSegment hx hy hz hactive
-  exact ⟨active_iff.mp h₁, active_iff.mp h₂⟩
+  exact TauCeti.mem_activeSet_of_mem_openSegment hx hy hz h
 
 private theorem exists_mem_openSegment_of_tight {x y : Fin n → ℚ}
     (hx : x ∈ feasibleSet ε n)
-    (htight : ∀ i c, slack ε x i c = 0 → slack ε y i c = 0) :
+    (htight : ∀ i c, Tight ε x i c → Tight ε y i c) :
     ∃ z ∈ feasibleSet ε n, x ∈ openSegment ℚ y z := by
   rw [feasibleSet_eq_polyhedron] at hx ⊢
-  exact exists_mem_openSegment_of_activeSet_subset hx fun j hj =>
-    active_iff.mpr (htight j.1 j.2 (active_iff.mp hj))
+  exact exists_mem_openSegment_of_activeSet_subset hx fun j hj => htight j.1 j.2 hj
 
 private theorem endpointPoint_eq_bound (choices : Fin n → Bool) (i : Fin n) :
     endpointPoint ε choices i =
@@ -144,14 +86,12 @@ private theorem endpointPoint_eq_bound (choices : Fin n → Bool) (i : Fin n) :
   | succ n =>
     cases i using Fin.cases with
     | zero =>
-      simp only [endpointPoint_zero, lowerBound, Fin.cases_zero, LinearMap.zero_apply, sub_zero]
-    | succ i => simp only [endpointPoint_succ, lowerBound, Fin.cases_succ, LinearMap.smul_apply,
-        LinearMap.proj_apply, smul_eq_mul, lowerEndpoint, upperEndpoint]
+      simp only [endpointPoint_zero, lowerBound_zero, sub_zero]
+    | succ i => simp only [endpointPoint_succ, lowerBound_succ, upperEndpoint]
 
-private theorem slack_endpointPoint (choices : Fin n → Bool) (i : Fin n) :
-    slack ε (endpointPoint ε choices) i (choices i) = 0 := by
-  rw [slack_eq, endpointPoint_eq_bound]
-  cases choices i <;> simp
+private theorem tight_endpointPoint (choices : Fin n → Bool) (i : Fin n) :
+    Tight ε (endpointPoint ε choices) i (choices i) :=
+  mem_activeSet_iff_bound.mpr (endpointPoint_eq_bound choices i)
 
 private theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {x : Fin n → ℚ} (hx : Feasible ε x) (i : Fin n) :
@@ -161,45 +101,53 @@ private theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
   | succ n =>
     cases i using Fin.cases with
     | zero =>
-      simpa only [lowerBound, Fin.cases_zero, LinearMap.zero_apply, sub_zero] using
-        (zero_lt_one : (0 : ℚ) < 1)
+      simp only [lowerBound_zero, sub_zero, zero_lt_one]
     | succ j =>
-      exact lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε
-        (hx.mem_unitInterval_of_nonneg hε₀ j.castSucc)
+      simpa only [lowerBound_succ, upperEndpoint] using
+        lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε
+          (hx.mem_unitInterval_of_nonneg hε₀ j.castSucc)
 
-private theorem choice_eq_of_slack_eq_zero {x : Fin n → ℚ} {i : Fin n}
+private theorem choice_eq_of_tight {x : Fin n → ℚ} {i : Fin n}
     (hwidth : lowerBound ε i x < 1 - lowerBound ε i x) {a b : Bool}
-    (ha : slack ε x i a = 0) (hb : slack ε x i b = 0) : a = b := by
-  cases a <;> cases b <;> simp [slack_eq] at ha hb ⊢ <;> linarith
+    (ha : Tight ε x i a) (hb : Tight ε x i b) : a = b := by
+  have heq := (mem_activeSet_iff_bound.mp ha).symm.trans (mem_activeSet_iff_bound.mp hb)
+  cases a <;> cases b
+  · rfl
+  · exact (hwidth.ne heq).elim
+  · exact (hwidth.ne' heq).elim
+  · rfl
 
 -- Work from the first coordinate to i. A common tight bound determines the next
 -- coordinate once its predecessor is known.
 private theorem coord_eq_of_tight {x y : Fin n → ℚ} (i : Fin n)
-    (h : ∀ j ≤ i, x j = y j ∨ ∃ c, slack ε x j c = 0 ∧ slack ε y j c = 0) :
+    (h : ∀ j ≤ i, x j = y j ∨ ∃ c, Tight ε x j c ∧ Tight ε y j c) :
     x i = y i := by
   have step (j : Fin n) (hb : lowerBound ε j x = lowerBound ε j y)
-      (hj : x j = y j ∨ ∃ c, slack ε x j c = 0 ∧ slack ε y j c = 0) : x j = y j := by
+      (hj : x j = y j ∨ ∃ c, Tight ε x j c ∧ Tight ε y j c) : x j = y j := by
     rcases hj with heq | ⟨c, hx, hy⟩
     · exact heq
-    · cases c <;> simp [slack_eq, hb] at hx hy <;> linarith
+    · have hbound := mem_activeSet_iff_bound.mp hx
+      rw [hb] at hbound
+      exact hbound.trans (mem_activeSet_iff_bound.mp hy).symm
   cases n with
   | zero => exact i.elim0
   | succ n =>
     induction i using Fin.induction with
-    | zero => exact step 0 rfl (h 0 le_rfl)
+    | zero => exact step 0 (by simp only [lowerBound_zero]) (h 0 le_rfl)
     | succ i ih =>
       have hp := ih (fun j hj => h j (hj.trans Fin.castSucc_lt_succ.le))
-      exact step i.succ (congrArg (lowerEndpoint ε) hp) (h i.succ le_rfl)
+      exact step i.succ (by simp only [lowerBound_succ, hp]) (h i.succ le_rfl)
 
 private theorem lowerBound_eq_of_tight_before {x y : Fin n → ℚ} (i : Fin n)
-    (h : ∀ j < i, ∃ c, slack ε x j c = 0 ∧ slack ε y j c = 0) :
+    (h : ∀ j < i, ∃ c, Tight ε x j c ∧ Tight ε y j c) :
     lowerBound ε i x = lowerBound ε i y := by
   cases n with
   | zero => exact i.elim0
   | succ n =>
     cases i using Fin.cases with
-    | zero => rfl
+    | zero => simp only [lowerBound_zero]
     | succ i =>
+      rw [lowerBound_succ, lowerBound_succ]
       exact congrArg (lowerEndpoint ε) (coord_eq_of_tight i.castSucc
         (fun j hj => Or.inr (h j (hj.trans_lt Fin.castSucc_lt_succ))))
 
@@ -208,18 +156,20 @@ theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n 
     x ∈ (feasibleSet ε n).extremePoints ℚ ↔ ∃ choices, endpointPoint ε choices = x := by
   constructor
   · intro hx
-    let choices (i : Fin n) : Bool := if slack ε x i false = 0 then false else true
-    have htight (i : Fin n) (c : Bool) (hc : slack ε x i c = 0) :
-        slack ε (endpointPoint ε choices) i c = 0 := by
+    let choices (i : Fin n) : Bool := decide (x i ≠ lowerBound ε i x)
+    have htight (i : Fin n) (c : Bool) (hc : Tight ε x i c) :
+        Tight ε (endpointPoint ε choices) i c := by
       have hchoice : choices i = c := by
         cases c with
-        | false => exact ite_eq_left hc
+        | false =>
+          have h := mem_activeSet_iff_bound.mp hc
+          simp [choices, h]
         | true =>
-          apply ite_eq_right
-          intro hlower
           have hwidth := lowerBound_lt_upperBound hε₀ hε hx.1 i
-          exact Bool.false_ne_true (choice_eq_of_slack_eq_zero hwidth hlower hc)
-      simpa only [hchoice] using slack_endpointPoint (ε := ε) choices i
+          have h := mem_activeSet_iff_bound.mp hc
+          change x i = 1 - lowerBound ε i x at h
+          exact decide_eq_true (h.trans_ne hwidth.ne')
+      simpa only [hchoice] using tight_endpointPoint (ε := ε) choices i
     have hy := endpointPoint_feasible_of_lt_half hε₀ hε choices
     obtain ⟨z, hz, hseg⟩ := exists_mem_openSegment_of_tight hx.1 htight
     exact ⟨choices, hx.2 hy hz hseg⟩
@@ -229,41 +179,45 @@ theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n 
     funext i
     apply coord_eq_of_tight i
     intro j _
-    have h := slack_endpointPoint (ε := ε) choices j
-    exact Or.inr ⟨choices j, (slack_eq_zero_of_mem_openSegment hy hz hseg h).1, h⟩
+    have h := tight_endpointPoint (ε := ε) choices j
+    exact Or.inr ⟨choices j, (tight_of_mem_openSegment hy hz hseg h).1, h⟩
 
-private theorem slack_endpointPoint_eq_zero_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+private theorem tight_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Bool) (i : Fin n) (c : Bool) :
-    slack ε (endpointPoint ε a) i c = 0 ↔ a i = c := by
+    Tight ε (endpointPoint ε a) i c ↔ a i = c := by
   have hx := endpointPoint_feasible_of_lt_half hε₀ hε a
-  exact ⟨choice_eq_of_slack_eq_zero (lowerBound_lt_upperBound hε₀ hε hx i)
-      (slack_endpointPoint a i), fun h => h ▸ slack_endpointPoint a i⟩
+  exact ⟨choice_eq_of_tight (lowerBound_lt_upperBound hε₀ hε hx i)
+      (tight_endpointPoint a i), fun h => h ▸ tight_endpointPoint a i⟩
 
 private theorem segment_eq_of_one_choice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {a b : Fin n → Bool} {k : Fin n} (hk : a k ≠ b k)
     (hsame : ∀ i ≠ k, a i = b i) :
     segment ℚ (endpointPoint ε a) (endpointPoint ε b) =
-      {z ∈ feasibleSet ε n | ∀ i ≠ k, slack ε z i (a i) = 0} := by
+      {z ∈ feasibleSet ε n | ∀ i ≠ k, Tight ε z i (a i)} := by
   let x := endpointPoint ε a
   let y := endpointPoint ε b
   have hx := endpointPoint_feasible_of_lt_half hε₀ hε a
   have hy := endpointPoint_feasible_of_lt_half hε₀ hε b
   have hleft {z : Fin n → ℚ} (hz : z ∈ segment ℚ x y) :
-      z ∈ feasibleSet ε n ∧ ∀ i ≠ k, slack ε z i (a i) = 0 := by
+      z ∈ feasibleSet ε n ∧ ∀ i ≠ k, Tight ε z i (a i) := by
     refine ⟨(convex_feasibleSet ε n).segment_subset hx hy hz, ?_⟩
     intro i hi
+    have hxt := TauCeti.mem_activeSet.mp (tight_endpointPoint (ε := ε) a i)
+    have hyt : Tight ε y i (a i) := (hsame i hi).symm ▸ tight_endpointPoint b i
     obtain ⟨r, s, _, _, hrs, rfl⟩ := hz
-    rw [slack_combo x y hrs, slack_endpointPoint a i, hsame i hi, slack_endpointPoint b i]
-    simp
+    apply TauCeti.mem_activeSet.mpr
+    change constraintNormal ε (i, a i) (r • x + s • y) = _
+    rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul, hxt,
+      TauCeti.mem_activeSet.mp hyt, ← add_mul, hrs, one_mul]
   refine Subset.antisymm (fun _ => hleft) ?_
   rintro z ⟨hz, htight⟩
   change z ∈ segment ℚ x y
   have hybound : lowerBound ε k y = lowerBound ε k x :=
     lowerBound_eq_of_tight_before k fun i hi => ⟨a i,
-      (hsame i hi.ne) ▸ slack_endpointPoint b i, slack_endpointPoint a i⟩
+      (hsame i hi.ne).symm ▸ tight_endpointPoint b i, tight_endpointPoint a i⟩
   have hzbound : lowerBound ε k z = lowerBound ε k x :=
     lowerBound_eq_of_tight_before k fun i hi =>
-      ⟨a i, htight i hi.ne, slack_endpointPoint a i⟩
+      ⟨a i, htight i hi.ne, tight_endpointPoint a i⟩
   have hwidth : lowerBound ε k x ≤ 1 - lowerBound ε k x :=
     (lowerBound_lt_upperBound hε₀ hε hx k).le
   have hzk : z k ∈ segment ℚ (x k) (y k) := by
@@ -319,12 +273,12 @@ theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b :
     have hm₀ : m ∈ openSegment ℚ x y := midpoint_mem_openSegment x y
     have hm := openSegment_subset_segment ℚ x y hm₀
     have hw := endpointPoint_feasible_of_lt_half hε₀ hε c
-    have htight (j : Fin n) (d : Bool) (hd : slack ε m j d = 0) : slack ε w j d = 0 := by
-      obtain ⟨hxd, hyd⟩ := slack_eq_zero_of_mem_openSegment hx hy hm₀ hd
-      apply (slack_endpointPoint_eq_zero_iff hε₀ hε c j d).mpr
+    have htight (j : Fin n) (d : Bool) (hd : Tight ε m j d) : Tight ε w j d := by
+      obtain ⟨hxd, hyd⟩ := tight_of_mem_openSegment hx hy hm₀ hd
+      apply (tight_endpointPoint_iff hε₀ hε c j d).mpr
       obtain rfl | hj := eq_or_ne j k
-      · simpa [c] using (slack_endpointPoint_eq_zero_iff hε₀ hε b j d).mp hyd
-      · simpa [c, hj] using (slack_endpointPoint_eq_zero_iff hε₀ hε a j d).mp hxd
+      · simpa [c] using (tight_endpointPoint_iff hε₀ hε b j d).mp hyd
+      · simpa [c, hj] using (tight_endpointPoint_iff hε₀ hε a j d).mp hxd
     obtain ⟨z, hz, hseg⟩ := exists_mem_openSegment_of_tight (hadj.2.subset hm) htight
     have hwmem := hadj.2.left_mem_of_mem_openSegment hw hz hm hseg
     have hext := (mem_extremePoints_iff hε₀ hε).mpr ⟨c, rfl⟩
@@ -335,6 +289,6 @@ theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b :
     rw [segment_eq_of_one_choice hε₀ hε hk hsame]
     refine ⟨fun _ hz => hz.1, ?_⟩
     intro u hu v hv z hz hseg
-    exact ⟨hu, fun i hi => (slack_eq_zero_of_mem_openSegment hu hv hseg (hz.2 i hi)).1⟩
+    exact ⟨hu, fun i hi => (tight_of_mem_openSegment hu hv hseg (hz.2 i hi)).1⟩
 
 end UWCommons.KleeMinty.DeformedCube
