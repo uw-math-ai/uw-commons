@@ -11,7 +11,7 @@
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
     "1990s.jsonl": 4883,
-    "2000s.jsonl": 9951,
+    "2000s.jsonl": 9959,
     "2010s.jsonl": 14583,
     "2020s.jsonl": 12861,
     "undated.jsonl": 237
@@ -19,10 +19,10 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1499,
-    "work_url": 48350
+    "work_url": 48358
   },
   "partial_sources": [],
-  "records": 49861,
+  "records": 49869,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -2771,6 +2771,7 @@
     "original-numbered-abstract-gives-title-and-receipt-date": 2,
     "original-numbered-abstract-identifies-the-part-byline-and-received-date": 2,
     "original-numbered-fact-sheet-gives-the-title-and-identifies-the-uw-series": 10,
+    "original-numbered-fact-sheet-gives-title-and-identifies-the-uw-series": 8,
     "original-numbered-first-page-confirms-title-and-byline": 7,
     "original-numbered-last-page": 7,
     "original-numbered-page-verifies-the-ending-page": 3,
@@ -5092,6 +5093,7 @@
     "uw-archive-identifies-seminar-date-title-and-speaker": 84,
     "uw-archive-identifies-the-research-note": 3,
     "uw-archive-indexes-original-draft-and-date": 1,
+    "uw-archive-supplies-attribution-and-issue-date": 8,
     "uw-author-affiliation": 15,
     "uw-author-bibliography-and-pagination": 1,
     "uw-author-bibliography-citation": 1,
@@ -8030,7 +8032,7 @@
     "uw-rosendall-thesis-references": 2,
     "uw-rti-2003-activity-report": 3,
     "uw-rti-author-bibliography": 3,
-    "uw-rti-fact-sheet-archive": 11,
+    "uw-rti-fact-sheet-archive": 19,
     "uw-rti-final-report-version": 1,
     "uw-rti-fuel-removal-project": 1,
     "uw-rti-future-forests-component-pdf": 18,
@@ -8038,7 +8040,7 @@
     "uw-rti-future-forests-final-report": 19,
     "uw-rti-ncssf-project": 2,
     "uw-rti-original-executive-summary": 1,
-    "uw-rti-original-fact-sheet": 11,
+    "uw-rti-original-fact-sheet": 19,
     "uw-rti-original-fuel-removal-report": 1,
     "uw-rti-original-model-report": 1,
     "uw-rti-original-ncssf-component-report": 2,
@@ -8373,7 +8375,7 @@
     "short-course": 2,
     "software": 1,
     "software-paper": 19,
-    "technical-report": 120,
+    "technical-report": 128,
     "thesis": 3,
     "undergraduate-thesis": 23,
     "working-paper": 76
