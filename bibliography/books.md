@@ -276,6 +276,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
 - Peter Guttorp (1996). [Lecture Notes Summaries for Spring 1996](<https://sites.stat.washington.edu/peter/581/notes3.html>). University of Washington.
 - Loyce M. Adams, John Lawrence Nazareth (1996). [Linear and Nonlinear Conjugate Gradient-Related Methods](<https://ci.nii.ac.jp/ncid/BA29081336>). Society for Industrial and Applied Mathematics.
+- Joseph E. Bonin, James G. Oxley, Brigitte Servatius (1996). [Matroid Theory](<https://doi.org/10.1090/conm/197>). American Mathematical Society.
 - J. Kevorkian, Julian D. Cole (1996). [Multiple Scale and Singular Perturbation Methods](<https://doi.org/10.1007/978-1-4612-3968-0>). Applied mathematical sciences.
 - Andrew F. Siegel, Charles J. Morgan (1996). [Statistics and Data Analysis: An Introduction](<https://ci.nii.ac.jp/ncid/BA27357243>). Wiley.
 - Christopher V. Jones (1996). [Visualization and Optimization](<https://doi.org/10.1007/978-1-4615-4121-9>). Operations research, computer science. Interface series.
