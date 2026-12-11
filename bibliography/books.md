@@ -273,6 +273,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Peter Guttorp (1995). [Stochastic Modeling of Scientific Data](<https://faculty.washington.edu/guttorp/mod.html>). Chapman & Hall.
 - John Mordechai Gottman, editor (1995). [The Analysis of Change](<https://doi.org/10.4324/9780203763391>). Lawrence Erlbaum Associates.
 - Neal Koblitz, editor (1996). [Advances in Cryptology – CRYPTO ’96](<https://doi.org/10.1007/3-540-68697-5>). Springer.
+- Yuriko Y. Renardy, Adrian V. Coward, Demetrios T. Papageorgiou, Shu-Ming Sun (1996). [Advances in Multi-Fluid Flows](<https://www.loc.gov/item/96069427/>). Society for Industrial and Applied Mathematics.
 - Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
 - David Bao, Shiing-Shen Chern, Zhongmin Shen (1996). [Finsler Geometry](<https://doi.org/10.1090/conm/196>). American Mathematical Society.
 - Donald G. Saari, Zhihong Xia (1996). [Hamiltonian Dynamics and Celestial Mechanics](<https://doi.org/10.1090/conm/198>). American Mathematical Society.
