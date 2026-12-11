@@ -538,6 +538,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Randall J. LeVeque (2011). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/uwamath583s11/sphinx/notes/html/index.html>). University of Washington.
 - John M. Lee (2011). [Introduction to Topological Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-7940-7>). Springer.
 - Ralph Greenberg (2011). [Iwasawa Theory, projective modules, and modular representations](<https://doi.org/10.1090/s0065-9266-2010-00608-2>). Memoirs of the American Mathematical Society.
+- Guillaume Bal (2011). **Lecture notes on generalized X-ray transforms**. University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Bakhadyr Khoussainov, Nodira Khoussainova (2011). [Lectures on Discrete Mathematics for Computer Science](<https://doi.org/10.1142/8084>). Algebra and discrete mathematics.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2011). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BB04396152>). McGraw-Hill/Irwin.
 - Stephen A. Mitchell (2011). [Notes on principal bundles and classifying spaces](<https://sites.math.washington.edu/~mitchell/Notes/prin.pdf>). University of Washington.
@@ -545,10 +546,12 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
 - Dan Suciu, Dan Olteanu, Christopher Ré, Christoph Koch (2011). [Probabilistic Databases](<https://doi.org/10.2200/s00362ed1v01y201105dtm016>). Morgan & Claypool Publishers.
 - Warner, Garth (2011). [Reconstruction Theory](<https://hdl.handle.net/1773/16351>).
+- François Monard (2011). [RTG IPDE Summer School 2011](<https://people.ucsc.edu/~fmonard/UWSummer2011/NotesRayTransforms.pdf>). University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Stephen A. Mitchell (2011). [Some background material](<https://sites.math.washington.edu/~mitchell/Quillen/outline.pdf>). University of Washington.
 - Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2011). [Statistical Methods in Diagnostic Medicine](<https://doi.org/10.1002/9780470906514>). Wiley series in probability and statistics.
 - Sigal Gottlieb, David Ketcheson, Chi-Wang Shu (2011). [Strong Stability Preserving Runge-Kutta and Multistep Time Discretizations](<https://lccn.loc.gov/2010048026>). World Scientific.
 - Charles Fefferman, C. Robin Graham (2011). [The Ambient Metric](<https://doi.org/10.23943/princeton/9780691153131.001.0001>). Princeton University Press.
+- Stephen McDowall (2011). [The X-Ray and Attenuated X-Ray Transforms](<https://people.ucsc.edu/~fmonard/UWSummer2011/X-Ray3.pdf>). University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Guillaume Bal, David V. Finch, Peter Kuchment, John C. Schotland, Plamen D. Stefanov, Gunther Uhlmann, editors (2011). [Tomography and Inverse Transport Theory](<https://doi.org/10.1090/conm/559>). American Mathematical Society.
 - James D. Murray (2011). [Математическая биология. Том II. Пространственные модели и их приложения в биомедицине](<https://urss.ru/cgi-bin/db.pl?blang=ru&id=123802&lang=Ru&page=Book>). НИЦ «Регулярная и хаотическая динамика» / Институт компьютерных исследований.
 - William Stein (2012). [Algebraic Number Theory, a Computational Approach](<https://wstein.org/books/ant/ant.pdf>). William Stein, author-hosted textbook.
