@@ -1,0 +1,154 @@
+module
+
+public import Mathlib.Algebra.Order.Ring.Rat
+public import Mathlib.Order.Interval.Set.Defs
+
+/-!
+# Feasible endpoint points of the Klee–Minty deformed cube
+
+Victor Klee and George J. Minty, *How Good Is the Simplex Algorithm?*,
+UW Mathematics Technical Report 22 (1970), published in *Inequalities III*
+(1972), pp. 159–175. [Original scan][KleeMinty].
+
+This formalizes UW Commons milestone **1. Feasible endpoint points** in
+`roadmaps/KleeMinty.md`, using its normalized rational model with
+`ε = 1 / 4`. The first coordinate lies in `[0, 1]`. Each subsequent
+coordinate lies in `[ε * x, 1 - ε * x]`, where `x` is the preceding
+coordinate. Each sequence of lower or upper endpoint choices gives a
+feasible point, and distinct sequences give distinct points.
+
+[KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
+-/
+
+public section
+
+namespace UWCommons.KleeMinty
+
+/-- The lower endpoint of the interval following coordinate `x`. -/
+@[expose] def lowerEndpoint (x : ℚ) : ℚ := (1 / 4) * x
+
+/-- The upper endpoint of the interval following coordinate `x`. -/
+@[expose] def upperEndpoint (x : ℚ) : ℚ := 1 - lowerEndpoint x
+
+/-- The interval constraints of the normalized cube. The empty tuple is feasible. -/
+@[expose] def Feasible : {n : ℕ} → (Fin n → ℚ) → Prop
+  | 0, _ => True
+  | n + 1, x =>
+    x 0 ∈ Set.Icc 0 1 ∧
+      ∀ i : Fin n, x i.succ ∈
+        Set.Icc (lowerEndpoint (x i.castSucc)) (upperEndpoint (x i.castSucc))
+
+/-- In dimension zero there are no interval constraints. -/
+theorem feasible_zero (x : Fin 0 → ℚ) : Feasible x := trivial
+
+/-- In positive dimension feasibility consists of the initial and successive interval bounds. -/
+theorem feasible_succ_iff {n : ℕ} {x : Fin (n + 1) → ℚ} :
+    Feasible x ↔
+      x 0 ∈ Set.Icc 0 1 ∧
+        ∀ i : Fin n, x i.succ ∈
+          Set.Icc (lowerEndpoint (x i.castSucc)) (upperEndpoint (x i.castSucc)) :=
+  Iff.rfl
+
+/-- Follow the chosen endpoints from the first coordinate onward. A choice of `false`
+selects the lower endpoint and `true` selects the upper endpoint. -/
+@[expose] def endpointPoint : {n : ℕ} → (Fin n → Bool) → (Fin n → ℚ)
+  | 0, _ => Fin.elim0
+  | _ + 1, choices =>
+    Fin.induction (if choices 0 then 1 else 0) fun i x =>
+      if choices i.succ then upperEndpoint x else lowerEndpoint x
+
+/-- At the first coordinate the choices give zero and one. -/
+@[simp] theorem endpointPoint_zero {n : ℕ} (choices : Fin (n + 1) → Bool) :
+    endpointPoint choices 0 = if choices 0 then 1 else 0 :=
+  rfl
+
+/-- Each subsequent coordinate selects an endpoint of the interval given by its predecessor. -/
+@[simp] theorem endpointPoint_succ {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n) :
+    endpointPoint choices i.succ =
+      if choices i.succ then upperEndpoint (endpointPoint choices i.castSucc)
+      else lowerEndpoint (endpointPoint choices i.castSucc) :=
+  rfl
+
+private theorem endpoint_bounds {x : ℚ} (hx : x ∈ Set.Icc 0 1) :
+    0 ≤ lowerEndpoint x ∧ lowerEndpoint x < upperEndpoint x ∧ upperEndpoint x ≤ 1 := by
+  have hquarter : (0 : ℚ) ≤ 1 / 4 := by decide +kernel
+  have hlower : 0 ≤ lowerEndpoint x := mul_nonneg hquarter hx.1
+  refine ⟨hlower, ?_, sub_le_self 1 hlower⟩
+  have hle : lowerEndpoint x ≤ 1 / 4 := by
+    simpa only [lowerEndpoint, mul_one] using mul_le_mul_of_nonneg_left hx.2 hquarter
+  calc
+    lowerEndpoint x ≤ 1 / 4 := hle
+    _ < 1 - 1 / 4 := by decide +kernel
+    _ ≤ upperEndpoint x := sub_le_sub_left hle 1
+
+private theorem endpointPoint_mem_succ_interval {n : ℕ} (choices : Fin (n + 1) → Bool)
+    (i : Fin n) (h : endpointPoint choices i.castSucc ∈ Set.Icc 0 1) :
+    endpointPoint choices i.succ ∈ Set.Icc (lowerEndpoint (endpointPoint choices i.castSucc))
+      (upperEndpoint (endpointPoint choices i.castSucc)) := by
+  have hle := (endpoint_bounds h).2.1.le
+  rw [endpointPoint_succ]
+  cases choices i.succ with
+  | false => exact ⟨le_rfl, hle⟩
+  | true => exact ⟨hle, le_rfl⟩
+
+/-- Every coordinate of an endpoint point lies in the unit interval. -/
+theorem endpointPoint_mem_unitInterval {n : ℕ} (choices : Fin n → Bool) (i : Fin n) :
+    endpointPoint choices i ∈ Set.Icc 0 1 := by
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    induction i using Fin.induction with
+    | zero =>
+      rw [endpointPoint_zero]
+      cases choices 0 <;> simp
+    | succ i ih =>
+      obtain ⟨hlower, _, hupper⟩ := endpoint_bounds ih
+      have hi := endpointPoint_mem_succ_interval choices i ih
+      exact ⟨hlower.trans hi.1, hi.2.trans hupper⟩
+
+/-- Every endpoint-choice sequence gives a feasible point. -/
+theorem endpointPoint_feasible {n : ℕ} (choices : Fin n → Bool) :
+    Feasible (endpointPoint choices) := by
+  cases n with
+  | zero => exact feasible_zero _
+  | succ n =>
+    exact feasible_succ_iff.mpr
+      ⟨endpointPoint_mem_unitInterval choices 0,
+        fun i => endpointPoint_mem_succ_interval choices i
+          (endpointPoint_mem_unitInterval choices i.castSucc)⟩
+
+private theorem endpoint_choice_injective {lower upper : ℚ} (h : lower < upper) :
+    Function.Injective (fun b : Bool => if b then upper else lower) := by
+  intro a b hab
+  cases a <;> cases b
+  · rfl
+  · exact (h.ne hab).elim
+  · exact (h.ne' hab).elim
+  · rfl
+
+/-- Equal endpoint points determine equal choices, coordinate by coordinate. -/
+theorem endpointPoint_injective (n : ℕ) :
+    Function.Injective (endpointPoint (n := n)) := by
+  intro a b h
+  funext i
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    cases i using Fin.cases with
+    | zero =>
+      apply endpoint_choice_injective (by decide : (0 : ℚ) < 1)
+      simpa only [endpointPoint_zero] using congrFun h 0
+    | succ i =>
+      have hprev := congrFun h i.castSucc
+      have hnext := congrFun h i.succ
+      rw [endpointPoint_succ, endpointPoint_succ, ← hprev] at hnext
+      have hlt := (endpoint_bounds (endpointPoint_mem_unitInterval a i.castSucc)).2.1
+      exact endpoint_choice_injective hlt hnext
+
+/-- Upper, lower, upper choices in dimension three give `(1, 1/4, 15/16)`. -/
+example :
+    let x := endpointPoint (fun i : Fin 3 => i != 1)
+    Feasible x ∧ x 0 = 1 ∧ x 1 = 1 / 4 ∧ x 2 = 15 / 16 :=
+  ⟨endpointPoint_feasible _, by decide, by decide +kernel, by decide +kernel⟩
+
+end UWCommons.KleeMinty
