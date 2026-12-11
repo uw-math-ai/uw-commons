@@ -2,24 +2,26 @@ module
 
 public import Mathlib.Analysis.Convex.Extreme
 public import UWCommons.KleeMinty.DeformedCube
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Analysis.Convex.Segment
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring.RingNF
 import TauCeti.Analysis.Convex.Polyhedron.Extreme
 
 /-!
 # Vertices and edges of the Klee–Minty deformed cube
 
 Victor Klee and George J. Minty, *How Good Is the Simplex Algorithm?*,
-UW Mathematics Technical Report 22 (1970), published in *Inequalities III*
-(1972), pp. 159–175. [Original scan][KleeMinty].
+UW Mathematics Technical Report 22 (1970). The proceedings version appeared in
+*Inequalities III* (1972), pp. 159–175. [Proceedings scan][KleeMinty].
 
 This is UW Commons milestone **2. Vertices and edges** in `roadmaps/KleeMinty.md`.
 The normalized rational model of the simplex lower-bound construction uses
 `[0, 1]` for the first coordinate and `[ε * x, 1 - ε * x]` for each subsequent
 coordinate, where `x` is its predecessor. Every vertex is obtained by making
-one endpoint choice per coordinate. Two vertices are joined by an edge exactly
-when their choices differ at one index. The proofs apply for `0 ≤ ε < 1 / 2`,
+one endpoint choice per coordinate (`mem_extremePoints_iff`). Two vertices span
+a nondegenerate segment that is a face exactly when their choices differ at
+one index (`adjacent_endpointPoint_iff`). The proofs apply for `0 ≤ ε < 1 / 2`,
 including the undeformed cube and dimension zero.
 
 The finite half-space presentation uses Tau Ceti's polyhedron API. The
@@ -31,9 +33,30 @@ with one free coordinate along an edge.
 
 public section
 
-namespace UWCommons.KleeMinty.DeformedCube
-
 open Set
+
+/-- In a finite intersection of half-spaces, one can extrapolate a short distance from `x`
+away from any point `y` satisfying all the equations active at `x`. -/
+private theorem exists_mem_openSegment_of_activeSet_subset
+    {𝕜 E ι : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+    [AddCommGroup E] [Module 𝕜 E] [Finite ι]
+    {f : ι → Module.Dual 𝕜 E} {c : ι → 𝕜} {x y : E}
+    (hx : x ∈ TauCeti.polyhedron f c) (hactive : TauCeti.activeSet f c x ⊆ TauCeti.activeSet f c y) :
+    ∃ z ∈ TauCeti.polyhedron f c, x ∈ openSegment 𝕜 y z := by
+  obtain ⟨t, ht, hstep⟩ := TauCeti.exists_pos_forall_add_smul_mem_polyhedron hx (x - y)
+  have hz := hstep t (abs_of_pos ht).le fun j hj => by
+    rw [map_sub, TauCeti.mem_activeSet.mp hj, TauCeti.mem_activeSet.mp (hactive hj),
+      sub_self, mul_zero]
+  have hden : 0 < 1 + t := add_pos zero_lt_one ht
+  have hsum : t / (1 + t) + 1 / (1 + t) = 1 := by
+    rw [← add_div, add_comm t 1, div_self hden.ne']
+  refine ⟨x + t • (x - y), hz, t / (1 + t), 1 / (1 + t), div_pos ht hden,
+    div_pos zero_lt_one hden, hsum, ?_⟩
+  rw [smul_add, smul_smul, mul_comm (1 / (1 + t)) t, mul_one_div, smul_sub]
+  rw [← add_sub_assoc, add_comm ((t / (1 + t)) • y), sub_add_cancel,
+    ← add_smul, add_comm (1 / (1 + t)), hsum, one_smul]
+
+namespace UWCommons.KleeMinty.DeformedCube
 
 variable {n : ℕ} {ε : ℚ}
 
@@ -104,25 +127,13 @@ private theorem slack_eq_zero_of_mem_openSegment {x y z : Fin n → ℚ}
   obtain ⟨h₁, h₂⟩ := TauCeti.mem_activeSet_of_mem_openSegment hx hy hz hactive
   exact ⟨active_iff.mp h₁, active_iff.mp h₂⟩
 
--- A feasible point satisfying all the tight inequalities of x can serve as an
--- endpoint of an open segment through x. Take a small step from x away from it.
 private theorem exists_mem_openSegment_of_tight {x y : Fin n → ℚ}
     (hx : x ∈ feasibleSet ε n)
     (htight : ∀ i c, slack ε x i c = 0 → slack ε y i c = 0) :
     ∃ z ∈ feasibleSet ε n, x ∈ openSegment ℚ y z := by
   rw [feasibleSet_eq_polyhedron] at hx ⊢
-  obtain ⟨t, ht, hstep⟩ := TauCeti.exists_pos_forall_add_smul_mem_polyhedron hx (x - y)
-  have hz := hstep t (abs_of_pos ht).le fun j hj => by
-    have hy := active_iff.mpr (htight j.1 j.2 (active_iff.mp hj))
-    rw [map_sub, TauCeti.mem_activeSet.mp hj, TauCeti.mem_activeSet.mp hy, sub_self, mul_zero]
-  have ht₁ : 0 < 1 + t := add_pos zero_lt_one ht
-  refine ⟨x + t • (x - y), hz, t / (1 + t), 1 / (1 + t), div_pos ht ht₁,
-    div_pos zero_lt_one ht₁, ?_, ?_⟩
-  · rw [← add_div, add_comm t 1, div_self ht₁.ne']
-  · funext i
-    simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-    field_simp [ht₁.ne']
-    ring
+  exact exists_mem_openSegment_of_activeSet_subset hx fun j hj =>
+    active_iff.mpr (htight j.1 j.2 (active_iff.mp hj))
 
 private theorem endpointPoint_eq_bound (choices : Fin n → Bool) (i : Fin n) :
     endpointPoint ε choices i =
@@ -303,9 +314,9 @@ theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b :
     let w := endpointPoint ε c
     have hwx : w ≠ x := hinj.ne fun h => hk (by simpa [c] using (congrFun h k).symm)
     have hwy : w ≠ y := hinj.ne fun h => hne (by simpa [c, hi] using congrFun h i)
-    let m : Fin n → ℚ := (1 / 2 : ℚ) • x + (1 / 2 : ℚ) • y
-    have hm₀ : m ∈ openSegment ℚ x y :=
-      ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, rfl⟩
+    let : Invertible (2 : ℚ) := invertibleOfNonzero (by decide)
+    let m := midpoint ℚ x y
+    have hm₀ : m ∈ openSegment ℚ x y := midpoint_mem_openSegment x y
     have hm := openSegment_subset_segment ℚ x y hm₀
     have hw := endpointPoint_feasible_of_lt_half hε₀ hε c
     have htight (j : Fin n) (d : Bool) (hd : slack ε m j d = 0) : slack ε w j d = 0 := by
