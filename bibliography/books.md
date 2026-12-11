@@ -472,6 +472,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Harvey Checkoway, Neil E. Pearce, David Kriebel (2004). [Research Methods in Occupational Epidemiology](<https://doi.org/10.1093/acprof:oso/9780195092424.001.0001>). Oxford University Press eBooks.
 - Serkan Hoşten, Jon Lee, Rekha R. Thomas (2004). [Trends in Optimization](<https://doi.org/10.1090/psapm/061>). Proceedings of symposia in applied mathematics.
 - Stephanie Green, Jacqueline Benedetti, John Crowley (2004). [米国SWOGに学ぶがん臨床試験の実践 : 臨床医と統計家の協調をめざして](<https://ndlsearch.ndl.go.jp/books/R100000002-I000007474549>). Igaku-Shoin (医学書院), Tokyo.
+- Robert Gentleman, Vincent J. Carey, Wolfgang Huber, Rafael A. Irizarry, Sandrine Dudoit (2005). [Bioinformatics and Computational Biology Solutions Using R and Bioconductor](<https://doi.org/10.1007/0-387-29362-0>). Springer.
 - Geof H. Givens, Jennifer A. Hoeting (2005). [Computational Statistics](<https://orbiscascade-washington.primo.exlibrisgroup.com/permalink/01ALLIANCE_UW/1juclfo/alma99132479700001452>). John Wiley & Sons.
 - Thomas R. Fleming, David P. Harrington (2005). [Counting Processes and Survival Analysis](<https://doi.org/10.1002/9781118150672>). Wiley.
 - Jon A. Wellner (2005). [Empirical Processes: Theory and Applications](<https://sites.stat.washington.edu/jaw/RESEARCH/TALKS/Delft/emp-proc-delft-big.pdf>). University of Washington.
@@ -542,6 +543,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Barry Mazur, William A. Stein (2007). [What Is Riemann’s Hypothesis?](<https://wstein.org/edu/2007/simuw07/notes/rh.pdf>). Summer Institute for Mathematics at the University of Washington.
 - Richard B. Melrose, Gunther Uhlmann (2008). [An Introduction to Microlocal Analysis](<https://math.mit.edu/~rbm/books/imaast.pdf>). Massachusetts Institute of Technology, Department of Mathematics.
 - Brian C. Fabien (2008). [Analytical System Dynamics: Modeling and Simulation](<https://doi.org/10.1007/978-0-387-85605-6>). Springer eBooks.
+- Florian Hahne, Wolfgang Huber, Robert Gentleman, Seth Falcon (2008). [Bioconductor Case Studies](<https://doi.org/10.1007/978-0-387-77240-0>). Springer.
 - Warner, Garth (2008). [Bosonic Quantum Field Theory](<https://hdl.handle.net/1773/3710>).
 - Hong Qian, Daniel Beard (2008). [Chemical Biophysics: Quantitative Analysis of Cellular Systems](<https://amath.washington.edu/research/publications/chemical-biophysics-quantitative-analysis-cellular-systems>). Cambridge University Press.
 - Thomas Lumley (2008). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-wnar.pdf>). WNAR 2008.
@@ -553,6 +555,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David H. Collingwood, K. David Prince (2008). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2008-9.pdf>). University of Washington.
 - Fotis Lazarinis, Efthimis N. Efthimiadis, Jesús Vilares, John Irving Tait (2008). [Proceedings of the 2nd ACM workshop on Improving non english web searching](<https://doi.org/10.1145/1460027>).
 - Gerald B. Folland (2008). [Quantum Field Theory: A Tourist Guide for Mathematicians](<https://doi.org/10.1090/surv/149>). American Mathematical Society.
+- Robert Gentleman (2008). [R Programming for Bioinformatics](<https://doi.org/10.1201/9781420063684>). Chapman & Hall/CRC.
 - Gerald van Belle (2008). [Statistical Rules of Thumb, Second Edition](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470377963>). John Wiley & Sons.
 - Terence Tao (2008). [Structure and Randomness: Pages from Year One of a Mathematical Blog](<https://doi.org/10.1090/mbk/059>). American Mathematical Society.
 - Andrew F. Siegel (2008). [Практическая бизнес-статистика](<https://search.rsl.ru/ru/record/01003444088>). Вильямс.
