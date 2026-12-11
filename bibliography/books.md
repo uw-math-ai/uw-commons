@@ -467,6 +467,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ronald S. Irving (2004). [Integers, Polynomials, and Rings](<https://doi.org/10.1007/b97633>). Springer eBooks.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2004). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA66752179>). McGraw-Hill/Irwin.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2004). [Macroeconomía](<https://pergamo.unlam.edu.ar/pergamo/documento.php?id=PERGAMO.1.23995&recno=23995&ui=1>). McGraw-Hill.
+- Stephen Monk (2004). [Making Sense of Calculus, Part I: Rate of Change and Accumulation: Analyzing Phenomena of Change — Introduction](<https://courses.washington.edu/gsmonk/m421/Introduction%20%2704.pdf>). University of Washington.
 - Julian Besag (2004). [Markov Chain Monte Carlo Methods for Statistical Inference](<https://imsarchives.nus.edu.sg/oldwww/Programs/mcmc/files/besag_tl.pdf>). Institute for Mathematical Sciences, National University of Singapore.
 - Carlos Conca, Raul Manasevich, Gunther Uhlmann, Michael S. Vogelius, editors (2004). [Partial Differential Equations and Inverse Problems](<https://doi.org/10.1090/conm/362>). American Mathematical Society.
 - David H. Collingwood, K. David Prince (2004). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2004-5.pdf>). University of Washington.
@@ -526,6 +527,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Soojin Cho (2007). [Introduction](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=1>). Lectures on Schubert Varieties.
 - Sara Billey (2007). [Izzet Coskun’s Lecture](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=30>). Lectures on Schubert Varieties.
 - Sara Billey’s Spring 2007 Course (2007). [Lectures on Schubert Varieties](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf>). University of Washington.
+- Stephen Monk (2007). [Making Sense of Calculus, Volume I: The Mathematics of Change and Variation](<https://courses.washington.edu/gsmonk/m421/FirstRdg.pdf>). University of Washington.
+- Stephen Monk (2007). [Making Sense of Calculus, Volume II: Reasoning about Infinite Processes](<https://courses.washington.edu/gsmonk/m497/TOCpartII.pdf>). University of Washington.
 - R. M. Blumenthal, R. K. Getoor (2007). [Markov Processes and Potential Theory. Dover Reprint](<https://lccn.loc.gov/2007024512>). Dover Publications.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079/01>). American Mathematical Society.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
