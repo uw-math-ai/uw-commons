@@ -895,6 +895,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ruth Vanderpool (2026). [Precalculus I: Functions Worksheets](<https://faculty.washington.edu/rvanderp/Teaching/115Worksheets/Fractions&Dimensions.pdf>). University of Washington Tacoma.
 - Jake VanderPlas (2026). [Python для сложных задач: наука о данных. 2-е межд. изд.](<https://www.piter.com/product/python-dlya-slozhnyh-zadach-nauka-o-dannyh-2-e-mezhd-izd>). Питер.
 - Tiernan Kennedy, Thomas A. Mayer, Friedrich Christian Simmel, Chris Thachuk (2026). [Systematic incorporation of non-natural base pairs for increased toehold-mediated strand displacement kinetics in random DNA pools — NAR 2026 submission](<https://doi.org/10.5281/zenodo.20469406>). Zenodo (CERN European Organization for Nuclear Research).
+- Duong Than (2026). [The Financial Field Guide: A Mathematical Tool Kit to Conquer the Economic Wilderness](<https://www.cairn-learning.com/financial-field-guide/>). Cairn Learning / MathMaster.
 - Daniel Seung Kim (2026). [US vs. Global Site Enrollment and Participation-to-Prevalence Ratios in Practice-Informing Cardiovascular-Kidney-Metabolic Guideline Trials - DATA AND CODE](<https://doi.org/10.5281/zenodo.22756556>). Zenodo (CERN European Organization for Nuclear Research).
 - Steven L. Brunton, J. Nathan Kutz (2026). [数据驱动的科学和工程：机器学习、动力系统与控制详解（原书第2版）](<https://item.xhsd.com/items/110000104814497>). 机械工业出版社.
 - Douglas Lind, Brian Marcus (2026). [記号力学系：基礎と符号化への応用](<https://www.morikita.co.jp/books/mid/085612>). 森北出版.
