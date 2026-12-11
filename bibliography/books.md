@@ -260,6 +260,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Simon A. Levin, editor (1994). [Frontiers in Mathematical Biology](<https://doi.org/10.1007/978-3-642-50124-1>). Springer-Verlag Berlin Heidelberg.
 - Andrew F. Siegel (1994). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA24985691>). Irwin.
 - Richard Startz (1994). [Study Guide to Accompany Dornbusch and Fischer Macroeconomics](<https://books.google.com/books/about/Study_Guide_to_Accompany_Dornbusch_and_F.html?id=WmJaAAAAYAAJ>). McGraw-Hill.
+- Eric Todd Quinto, Margaret Cheney, Peter Kuchment (1994). [Tomography, Impedance Imaging, and Integral Geometry](<https://ci.nii.ac.jp/ncid/BA23634669>). American Mathematical Society.
 - Mark S. Handcock, Samprit Chatterjee, Jeffrey S. Simonoff (1995). [A Casebook for a First Course in Statistics and Data Analysis](<https://pages.stern.nyu.edu/~jsimonof/Casebook/Welcome.html>).
 - Gerald B. Folland (1995). [A Course in Abstract Harmonic Analysis](<https://www.finna.fi/Record/oy.997906793906252?lng=en-gb>). CRC Press.
 - Douglas Lind, Brian Marcus (1995). [An Introduction to Symbolic Dynamics and Coding](<https://doi.org/10.1017/cbo9780511626302>). Cambridge University Press.
