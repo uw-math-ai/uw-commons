@@ -3,7 +3,7 @@
 import hashlib
 import json
 import os
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 
@@ -40,5 +40,17 @@ if __name__ == "__main__":
         print(json.dumps([i for i, sources in enumerate(assignments) if sources]))
     elif sys.argv[1] == "files":
         sys.stdout.buffer.write(b"".join(os.fsencode(p) + b"\0" for p in assignments[int(sys.argv[2])]))
+    elif sys.argv[1] == "audit":
+        print("module\nmeta import Lean")
+        sources = assignments[int(sys.argv[2])]
+        for source in sources:
+            if not source.startswith("UWCommons"):
+                continue
+            segments = PurePosixPath(source).with_suffix("").parts
+            if any(not segment.isidentifier() for segment in segments):
+                raise SystemExit(f"Invalid Lean module path: {source}")
+            module = ".".join(f"«{segment}»" for segment in segments)
+            print(f"import all {module}")
+        print(Path("scripts/AuditAxioms.lean").read_text())
     else:
-        raise SystemExit("Usage: ci.py matrix | ci.py files SHARD")
+        raise SystemExit("Usage: ci.py matrix | ci.py {files,audit} SHARD")
