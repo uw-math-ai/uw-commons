@@ -804,7 +804,6 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David I. Ketcheson, Randall J. LeVeque, Mauricio J. del Razo (2020). [Riemann Problems and Jupyter Solutions: Theory and Approximate Solvers for Hyperbolic PDEs](<https://doi.org/10.1137/1.9781611976212>). Society for Industrial and Applied Mathematics.
 - Narayanarao Samba Kumar, Kota Ullas Karanth, James David Nichols, Srinivas Vaidyanathan, Beth Gardner, Jagdish Krishnaswamy (2020). [Spatial Dynamics and Ecology of Large Ungulate Populations in Tropical Forests of India](<https://doi.org/10.1007/978-981-15-6934-0>). Springer eBooks.
 - Donald B Percival, Andrew T. Walden (2020). [Spectral Analysis for Univariate Time Series](<https://www.cambridge.org/us/universitypress/subjects/statistics-probability/statistics-physical-sciences-and-engineering/spectral-analysis-univariate-time-series>). Cambridge University Press eBooks.
-- Ruth Etzioni, Micha Mandel, Roman Gulati (2020). [Statistics for Health Data Science: An Organic Approach](<https://doi.org/10.1007/978-3-030-59889-1>). Springer texts in statistics.
 - Pablo A. Parrilo, Rekha R. Thomas (2020). [Sum of Squares: Theory and Applications](<https://doi.org/10.1090/psapm/077>). Proceedings of symposia in applied mathematics.
 - Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani (2021). [An Introduction to Statistical Learning with Applications in R](<https://link.springer.com/book/10.1007/978-1-0716-1418-1>). Springer texts in statistics.
 - Douglas Lind, Brian Marcus (2021). [An Introduction to Symbolic Dynamics and Coding, Second Edition](<https://doi.org/10.1017/9781108899727>). Cambridge University Press.
@@ -813,6 +812,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Yunbao Ge (2021). [From Geocentric to Heliocentric: How Discoveries Are Made](<https://doi.org/10.1007/978-981-16-7779-3>). Springer eBooks.
 - Eric Zivot (2021). [Introduction to Computational Finance and Financial Econometrics with R](<https://bookdown.org/compfinezbook/introcompfinr/>). Bookdown.
 - Timothy E. Essington (2021). [Introduction to Quantitative Ecology: Mathematical and Statistical Modelling for Beginners](<https://doi.org/10.1093/oso/9780192843470.001.0001>).
+- Ruth Etzioni, Micha Mandel, Roman Gulati (2021). [Statistics for Health Data Science: An Organic Approach](<https://doi.org/10.1007/978-3-030-59889-1>). Springer Texts in Statistics.
 - Steven L. Brunton, J. Nathan Kutz (2021). [Анализ данных в науке и технике](<https://www.dmkpress.com/catalog/computer/data/978-5-97060-910-1/>). ДМК Пресс.
 - Steven L. Brunton, J. Nathan Kutz (2021). [数据驱动的科学和工程：机器学习、动力系统与控制详解](<https://www.96192.com/product/detail/874182>). 机械工业出版社.
 - William Dudarov (2022). [Bi-colored Lattice Models, Charge, and the Combinatorics of Weyl Group Multiple Dirichlet Series](<https://naprienko.com/files/05-31-2022-will.pdf>). Solvable Lattice Models Seminar.
