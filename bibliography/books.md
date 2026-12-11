@@ -312,7 +312,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (1999). [Macroeconomia](<https://biblioteca.ipsantarem.pt/Opac/Pages/Search/Results.aspx?Database=105200_GLOBAL&SearchText=AUT%3D%22St.+Aubyn%2C+Maria+de+F%C3%A1tima%22>). McGraw-Hill.
 - Theodor S. Jacobsen (1999). [Planetary Systems from the Ancient Greeks to Kepler](<https://uwapress.uw.edu/book/9780295978215/planetary-systems-from-the-ancient-greeks-to-kepler/>). University of Washington Press.
 - Gerald B. Folland (1999). [Real Analysis: Modern Techniques and Their Applications, Second Edition](<https://www.wiley.com/en-us/shop/general-introductory-mathematics/real-analysis-modern-techniques-and-their-applications-2nd-edition-p-9780471317166>). John Wiley & Sons.
-- Martina Morris, Mark S. Handcock (1999). [Relative Distribution Methods in the Social Sciences](<https://link.springer.com/book/10.1007/b97852>).
+- Mark S. Handcock, Martina Morris (1999). [Relative Distribution Methods in the Social Sciences](<https://link.springer.com/book/10.1007/b97852>). Springer-Verlag, New York.
 - Paul G. Goerss, John F. Jardine (1999). [Simplicial Homotopy Theory](<https://doi.org/10.1007/978-3-0348-8707-6>). Birkhäuser Basel eBooks.
 - Kar-yiu Wong (1999). [現代国際貿易論：財貿易と要素移動の統合理論 1](<https://ndlsearch.ndl.go.jp/books/R100000002-I000002805714>). 多賀出版.
 - Kar-yiu Wong (1999). [現代国際貿易論：財貿易と要素移動の統合理論 2](<https://ndlsearch.ndl.go.jp/books/R100000002-I000002825735>). 多賀出版.
@@ -349,20 +349,25 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Adrian E Raftery, Martin A. Tanner, Martin T. Wells (2001). [Statistics in the 21st Century](<https://www.routledge.com/Statistics-in-the-21st-Century/Raftery-Tanner-Wells/p/book/9781584882725>).
 - Kar-yiu Wong (2001). **Tamkang Chair Lectures**. Tamkang University.
 - Stephen J. Turnovsky, Santanu Chatterjee, Michael Hendrickson (2001). [Workbook for Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262700818/workbook-for-methods-of-macroeconomic-dynamics/>). The MIT Press.
+- Kevin Quinn (2002). [A Review of Some Basic Mathematical Concepts and Differential Calculus](<https://sites.stat.washington.edu/people/handcock/505/Lectures/mathreview.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS/POLS 494.
+- Kevin Quinn (2002). [A Review of Some Basic Mathematical Concepts and Differential Calculus](<https://sites.stat.washington.edu/handcock/536/mathreview.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS/SOC/STAT 536.
 - Jean-Pierre Cole, Andrew J. Schaefer, Joyce W. Yen (2002). [A stochastic intra-ring synchronous optimal network design problem](<https://doi.org/10.18452/2901>). edoc Publication server (Humboldt University of Berlin).
 - Gerald B. Folland (2002). [Advanced Calculus](<https://openlibrary.org/books/OL22741197M/Advanced_calculus>). Prentice Hall.
 - Andrzej Białynicki-Birula, James B. Carrell, William Montgomery McGovern (2002). [Algebraic Quotients. Torus Actions and Cohomology. The Adjoint Representation and the Adjoint Action](<https://doi.org/10.1007/978-3-662-05071-2>). Encyclopaedia of mathematical sciences.
 - Peter John Diggle, Patrick J. Heagerty, Kung‐Yee Liang, Scott L. Zeger (2002). [Analysis of Longitudinal Data](<https://doi.org/10.1093/oso/9780198524847.001.0001>).
 - David Madigan, Martha Nason (2002). [Data reduction: sampling](<https://dl.acm.org/citation.cfm?id=778212.778244>). Oxford University Press eBooks.
 - Randall LeVeque (2002). [Finite Volume Methods for Hyperbolic Problems](<https://amath.washington.edu/research/publications/finite-volume-methods-hyperbolic-problems>). Cambridge University Press.
+- Author unrecorded (2002). [Functions and Limits](<https://sites.stat.washington.edu/people/handcock/505/Lectures/lec5.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 505.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2002). [Macroeconomia](<https://biblioteca.unimarconi.it/pmb/opac_css/index.php?dcote=33&id=1&lcote=3&location=1&lvl=section_see&main=0&nb_per_page_custom=50&nbr_lignes=412&nc=0&page=5&plettreaut=&ssub=0>). McGraw-Hill.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2002). [Macroeconomía](<https://catalogo.bacn.gov.py/opac_css/index.php?id=1731&lvl=categ_see>). McGraw-Hill.
 - James D. Murray (2002). [Mathematical Biology: I. An Introduction](<https://doi.org/10.1007/b98868>). Springer New York.
+- Author unrecorded (2002). [Matrix Notation and Literacy](<https://sites.stat.washington.edu/people/handcock/505/Lectures/lec4.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 505.
 - Shanti S. Gupta, Shanker Shyam S. Panchapakesan (2002). [Multiple Decision Procedures: Theory and Methodology of Selecting and Ranking Populations](<https://doi.org/10.1137/1.9780898719161>). Society for Industrial and Applied Mathematics eBooks.
 - Frank Beatrous, Caspar R. Curjel (2002). [Multivariable Calculus: A Geometric Approach](<https://kansalliskirjasto.finna.fi/Record/vaari.1593304>). Prentice Hall.
 - David H. Collingwood, K. David Prince (2002). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/gnubook02.pdf>). University of Washington.
 - Manfred Trummer, editor (2002). [Proceedings of the Fifth PIMS Graduate Industrial Math Modelling Camp](<https://pims.math.ca/files/gimmc5.pdf>). Pacific Institute for the Mathematical Sciences.
 - Jack Macki, editor (2002). [Proceedings of the Sixth Annual PIMS Industrial Problem Solving Workshop](<https://www.pims.math.ca/sites/default/files/assets/publication_issue/file/ipsw6.pdf>). Pacific Institute for the Mathematical Sciences.
+- Author unrecorded (2002). [Random Variables and Distributions](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec1.pdf>). University of Washington Center for Statistics and the Social Sciences.
 - Xiao-Hua Zhou, Nancy A. Obuchowski, Donna K. McClish (2002). [Statistical Methods in Diagnostic Medicine](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470317082>). John Wiley & Sons.
 - Gerald van Belle (2002). [Statistical Rules of Thumb](<https://ci.nii.ac.jp/ncid/BA56544583>). Wiley-Interscience.
 - David Madigan, Martha Nason (2002). [Statistics perspective on data and knowledge](<http://dl.acm.org/citation.cfm?id=778212.778237>). Oxford University Press eBooks.
@@ -372,9 +377,16 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume I](<https://doi.org/10.1017/cbo9780511610240>). Cambridge University Press.
 - Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume II](<https://doi.org/10.1017/cbo9780511610257>). Cambridge University Press.
 - Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume III](<https://doi.org/10.1017/cbo9780511610264>). Cambridge University Press.
+- Mark S. Handcock (2003). [Basic Distributional Concepts](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec2.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Graduate Texts in Mathematics 221, Springer, 2003.
 - J. L. Nazareth (2003). [Differentiable Optimization and Equation Solving](<https://doi.org/10.1007/b97521>). Springer eBooks.
 - László Lovász, József Pelikán, Katalin Vesztergombi (2003). [Discrete Mathematics](<https://doi.org/10.1007/b97469>). Undergraduate texts in mathematics.
+- Mark S. Handcock (2003). **Distributional Methods, Lecture 11**. University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
+- Mark S. Handcock (2003). **Distributional Methods, Lecture 12**. University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
+- Mark S. Handcock (2003). **Distributional Methods, Lecture 9**. University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
+- Mark S. Handcock (2003). [Estimating a Univariate Density](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec5.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
+- Mark S. Handcock (2003). [Estimating a Univariate Density Using Smoother Methods](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec6.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
+- Mark S. Handcock (2003). [Estimating a Univariate Distribution](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec4.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - J. Hoffmann-Jørgensen, Jon A. Wellner, Michael B. Marcus (2003). [High Dimensional Probability III](<https://doi.org/10.1007/978-3-0348-8059-6>). Birkhäuser Basel eBooks.
 - Theo S. Eicher, Stephen J. Turnovsky (2003). [Inequality and Growth: Theory and Policy Implications](<https://doi.org/10.7551/mitpress/3750.001.0001>). The MIT Press.
 - Gunther Uhlmann, editor (2003). [Inside Out: Inverse Problems and Applications](<https://doi.org/10.1017/9781009701310>). Cambridge University Press.
@@ -387,11 +399,15 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - James D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Springer New York.
 - Eric Zivot, Jiahui Wang (2003). [Modeling Financial Time Series with S-PLUS](<https://link.springer.com/book/10.1007/978-0-387-21763-5>). Springer New York.
 - Bruce A. Finlayson (2003). [Nonlinear Analysis in Chemical Engineering](<https://www.chemecomp.com/resale/Nonlinear/index.htm>). Ravenna Park Publishing.
+- Mark S. Handcock (2003). [Nonparametric Regression](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec8.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - Andrew F. Siegel (2003). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA75173343>). McGraw-Hill/Irwin.
 - Andrew F. Siegel (2003). **Practical Business Statistics (Chinese translation of edition 5)**. McGraw-Hill/Irwin.
+- Mark S. Handcock (2003). [Problems and Solutions for Density Estimation](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec7.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs that Really Count](<https://doi.org/10.5948/9781614442080>). American Mathematical Society eBooks.
 - Zelda B. Zabinsky (2003). [Stochastic Adaptive Search for Global Optimization](<https://doi.org/10.1007/978-1-4419-9182-9>). Nonconvex optimization and its applications.
+- Mark S. Handcock (2003). [The Relative Distribution](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec10.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - W. O. Criminale, T. L. Jackson, R. D. Joslin (2003). [Theory and Computation of Hydrodynamic Stability](<https://doi.org/10.1017/cbo9780511550317>). Cambridge University Press.
+- Mark S. Handcock (2003). [Working with Distributions](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec3.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - Gerald van Belle, Lloyd D. Fisher, Patrick J. Heagerty, Thomas Lumley (2004). [Biostatistics: A Methodology for the Health Sciences](<https://onlinelibrary.wiley.com/doi/book/10.1002/0471602396>). John Wiley & Sons.
 - Christopher B. Croke, Michael S. Vogelius, Gunther Uhlmann, Irena Lasiecka, editors (2004). [Geometric Methods in Inverse Problems and PDE Control](<https://doi.org/10.1007/978-1-4684-9375-7>). Springer.
 - Ronald S. Irving (2004). [Integers, Polynomials, and Rings](<https://doi.org/10.1007/b97633>). Springer eBooks.
