@@ -614,6 +614,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Bakhadyr Khoussainov, Nodira Khoussainova (2011). [Lectures on Discrete Mathematics for Computer Science](<https://doi.org/10.1142/8084>). Algebra and discrete mathematics.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2011). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BB04396152>). McGraw-Hill/Irwin.
 - Stephen A. Mitchell (2011). [Notes on principal bundles and classifying spaces](<https://sites.math.washington.edu/~mitchell/Notes/prin.pdf>). University of Washington.
+- Ruth Vanderpool, Course-pack compiler and instructor (2011). [Origami Math Course Pack](<https://faculty.washington.edu/rvanderp/Teaching/Archives/122Spring_11/CoursePak.pdf>). University of Washington Tacoma.
 - Andrew F. Siegel (2011). [Practical Business Statistics, Student Solutions Manual](<https://shop.elsevier.com/books/practical-business-statistics-student-solutions-manual-e-only/siegel/978-0-12-387717-8>). Academic Press.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2011). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2011-12backup.pdf>). University of Washington.
 - Dan Suciu, Dan Olteanu, Christopher Ré, Christoph Koch (2011). [Probabilistic Databases](<https://doi.org/10.2200/s00362ed1v01y201105dtm016>). Morgan & Claypool Publishers.
@@ -779,11 +780,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ricardo A. Maronna, R. Douglas Martin, Víctor J. Yohai, Matías Salibián-Barrera (2018). [Robust Statistics: Theory and Methods (with R)](<https://www.wiley.com/en-ae/Robust+Statistics%3A+Theory+and+Methods+(with+R)%2C+2nd+Edition-p-9781119214687>). John Wiley & Sons.
 - Peter M. Guttorp (2018). [Stochastic Modeling of Scientific Data](<https://www.routledge.com/Stochastic-Modeling-of-Scientific-Data/Guttorp/p/book/9780203738252>). Chapman & Hall/CRC.
 - W. O. Criminale, T. L. Jackson, R. D. Joslin (2018). [Theory and Computation of Hydrodynamic Stability](<https://doi.org/10.1017/9781108566834>). Cambridge University Press.
+- Ruth Vanderpool (2019). [Applied Topology: Spatial Graphs, Knots, and Symmetry Worksheets](<https://faculty.washington.edu/rvanderp/Teaching/342Worksheets/KnotIntro.pdf>). University of Washington Tacoma.
 - Donald E. Marshall (2019). [Complex Analysis](<https://doi.org/10.1017/9781316471227>). Cambridge University Press eBooks.
 - John E. Schaufelberger, Giovanni Ciro Migliaccio (2019). [Construction Equipment Management](<https://doi.org/10.1201/9781351117463>). Routledge eBooks.
 - Len Holm, John E. Schaufelberger (2019). [Construction Superintendents: Essential Skills for the Next Generation](<https://doi.org/10.1201/9780429400575>). Routledge eBooks.
 - Susan S. Ellenberg, Thomas R. Fleming, David L. DeMets (2019). [Data Monitoring Committees in Clinical Trials: A Practical Perspective](<https://doi.org/10.1002/9781119512684>). Wiley eBooks.
 - Steven L. Brunton, J. Nathan Kutz (2019). [Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control](<https://www.cambridge.org/core/books/datadriven-science-and-engineering/77D52B171B60A496EAFE4DB662ADC36E>). Cambridge University Press.
+- Ruth Vanderpool (2019). [Foundations of Geometry Worksheets](<https://faculty.washington.edu/rvanderp/Teaching/344Worksheets/ProofRefresh.pdf>). University of Washington Tacoma.
 - Alan E. Gelfand, Montserrat Fuentes, Jennifer A. Hoeting, Richard L. Smith (2019). [Handbook of Environmental and Ecological Statistics](<https://doi.org/10.1201/9781315152509>). Chapman & Hall/CRC.
 - Adrian E Raftery, Charles Bouveyron, Gilles Celeux, T. Brendan Murphy (2019). [Model-Based Clustering and Classification for Data Science With Applications in R](<https://www.cambridge.org/core/books/modelbased-clustering-and-classification-for-data-science/E92503A3984DC4F1F2006382D0E3A2D7>). Cambridge University Press eBooks.
 - Abdelmonem A. Afifi, Susanne J. May, Robin A. Donatello, Virginia A. Clark (2019). [Practical Multivariate Analysis](<https://doi.org/10.1201/9781315203737>). Chapman & Hall/CRC eBooks.
@@ -815,6 +818,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ruth Etzioni, Micha Mandel, Roman Gulati (2021). [Statistics for Health Data Science: An Organic Approach](<https://doi.org/10.1007/978-3-030-59889-1>). Springer Texts in Statistics.
 - Steven L. Brunton, J. Nathan Kutz (2021). [Анализ данных в науке и технике](<https://www.dmkpress.com/catalog/computer/data/978-5-97060-910-1/>). ДМК Пресс.
 - Steven L. Brunton, J. Nathan Kutz (2021). [数据驱动的科学和工程：机器学习、动力系统与控制详解](<https://www.96192.com/product/detail/874182>). 机械工业出版社.
+- Ruth Vanderpool (2022). [Abstract Algebra: Symmetry, Modular Arithmetic, Cycles, and Cosets](<https://faculty.washington.edu/rvanderp/Teaching/Archives/402Fall_22/Pinwheel.pdf>). University of Washington Tacoma.
 - William Dudarov (2022). [Bi-colored Lattice Models, Charge, and the Combinatorics of Weyl Group Multiple Dirichlet Series](<https://naprienko.com/files/05-31-2022-will.pdf>). Solvable Lattice Models Seminar.
 - José Manuel Magallanes Reyes (2022). [Data Visualization for Social and Policy Research: A Step-by-Step Approach Using R and Python](<https://doi.org/10.1017/9781108625425>). Cambridge University Press eBooks.
 - Steven L. Brunton, J. Nathan Kutz (2022). [Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control](<https://www.cambridge.org/highereducation/books/data-driven-science-and-engineering/6F9A730B7A9A9F43F68CF21A24BEC339>). Cambridge University Press.
@@ -828,6 +832,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Zhen-Qing Chen, Masatoshi Fukushima, Takuya Murayama (2022). [Stochastic Komatu–Loewner Evolutions](<https://doi.org/10.1142/13038>). WORLD SCIENTIFIC eBooks.
 - Peter D. Hoff (2022). [標準ベイズ統計学](<https://www.asakura.co.jp/detail.php?book_code=12267>). Asakura Publishing Co., Ltd.
 - Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani, Jonathan Taylor (2023). [An Introduction to Statistical Learning with Applications in Python](<https://link.springer.com/book/10.1007/978-3-031-38747-0>). Springer texts in statistics.
+- Ruth Vanderpool (2023). [Applied Topology: Topological Data Analysis Worksheets](<https://faculty.washington.edu/rvanderp/Teaching/Archives/342Spring_23/SetsGraphs.pdf>). University of Washington Tacoma.
 - J. L. Nazareth (2023). [Concise Guide to Numerical Algorithmics: The Foundations and Spirit of Scientific Computing](<https://doi.org/10.1007/978-3-031-21762-3>). SpringerBriefs in computer science.
 - Gabriel P. Paternain, Mikko Salo, Gunther Uhlmann (2023). [Geometric Inverse Problems: With Emphasis on Two Dimensions](<https://doi.org/10.1017/9781009039901>). Cambridge University Press.
 - Jake VanderPlas (2023). [Handbuch Data Science mit Python: Grundlegende Tools für die Arbeit mit Daten](<https://www.oreilly.com/library/view/handbuch-data-science/9783960092254/>). O’Reilly (dpunkt.verlag).
@@ -844,6 +849,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2023). [파이썬 데이터 사이언스 핸드북 (개정판): IPython, Jupyter, NumPy, Pandas, Matplotlib, Scikit-Learn 라이브러리를 활용한 데이터 과학과 머신러닝](<https://wikibook.co.kr/pydsr/>). 위키북스.
 - Gerald B. Folland (2024). [Advanced Calculus, Second Edition](<https://sites.math.washington.edu/~folland/AdvCalc24.pdf>). University of Washington author-hosted edition.
 - Fang Han (2024). [An Introduction to Permutation Processes (version 0.5)](<https://arxiv.org/abs/2407.09664>). arXiv.
+- Ruth Vanderpool (2024). [Constructions (with straightedges & compass)](<https://faculty.washington.edu/rvanderp/Teaching/Archives/403Spring_24/ConstructionField.pdf>). University of Washington Tacoma.
 - Maria del Rosario Zavala, Julia Maria Aguirre (2024). [Cultivating Mathematical Hearts: Culturally Responsive Mathematics Teaching in Elementary Classrooms](<https://www.corwin.com/books/mathematical-heart-277718>). Corwin.
 - John M. Lee (2024). [Introduction to Complex Manifolds](<https://sites.math.washington.edu/~lee/Books/ICM/>). American Mathematical Society.
 - Daniel Hanson (2024). [Learning Modern C++ for Finance: Foundations for Quantitative Programming](<https://www.oreilly.com/library/view/learning-modern-c/9781098100797/>). O’Reilly Media.
@@ -857,6 +863,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jayadev S. Athreya, Howard Masur (2024). [Translation Surfaces](<https://doi.org/10.1090/gsm/242>). Graduate studies in mathematics.
 - Daniel Hanson (2025). [Apprendre le C++ moderne pour la finance](<https://www.oreilly.com/library/view/apprendre-le-c/9798341630925/>). O’Reilly Media.
 - Daniel Hanson (2025). [Aprender C++ moderno para finanzas](<https://www.oreilly.com/library/view/aprender-c-moderno/9798341629745/>). O’Reilly Media.
+- Ruth Vanderpool (2025). [Foundations of Geometry: The Hyperbolic Half-Plane Worksheets](<https://faculty.washington.edu/rvanderp/Teaching/344Worksheets/2Dhalfplane.pdf>). University of Washington Tacoma.
 - Yong-Woo Kim (2025). [Fundamentals of Construction Project Delivery Systems](<https://doi.org/10.1201/9781003628842>). Routledge eBooks.
 - Jake VanderPlas (2025). [Guia do Python para Data Science: Ferramentas Essenciais para o Trabalho com Dados](<https://altabooks.com.br/produto/guia-do-python-para-data-science-traducao-da-segunda-edicao/>). Alta Books.
 - Steven Vogel (2025). [Life's Devices: The Physical World of Animals and Plants](<https://press.princeton.edu/books/paperback/9780691270586/lifes-devices>). Princeton University Press.
@@ -873,14 +880,19 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Percy A. Deift, Guillaume Dubach, Carlos Tomei, Thomas Trogdon (2025). [The Toda Lattice and Universality for the Computation of the Eigenvalues of a Random Matrix](<https://doi.org/10.1017/9781009664332>). Cambridge University Press eBooks.
 - Stefan Steinerberger (2025). [The Unreasonable Elegance of Mathematics](<https://doi.org/10.1007/978-3-032-03815-9>). Springer undergraduate mathematics series.
 - Daniel Hanson (2025). [金融のためのモダンC++を学ぶ](<https://www.oreilly.com/library/view/jin-rong-notamenomodanc-woxue-bu/9798341633612/>). O’Reilly Media.
+- Ruth Vanderpool (2026). [A Finite, Infinite Sum](<https://faculty.washington.edu/rvanderp/Personal/GeometricSeries.pdf>). University of Washington Tacoma Creative Educational Experiences.
 - Chirag Shah (2026). [A Hands-On Introduction to Data Science with Python](<https://doi.org/10.1017/9781009588911>). Cambridge University Press eBooks.
 - Chirag Shah (2026). [A Hands-On Introduction to Data Science with R](<https://doi.org/10.1017/9781009589024>). Cambridge University Press eBooks.
 - Jonathan D. Bakker (2026). [Applied Multivariate Statistics in R](<https://uw.pressbooks.pub/appliedmultivariatestatistics/>). University of Washington.
 - J. Nathan Kutz (2026). [Data-Driven Modeling & Scientific Computation: Methods for Complex Systems & Big Data](<https://doi.org/10.1093/oso/9780198929093.001.0001>). Oxford University Press.
+- Ruth Vanderpool (2026). [Folding Surface Area](<https://faculty.washington.edu/rvanderp/Personal/Surface%20Area.pdf>). University of Washington Tacoma Creative Educational Experiences.
 - Antje Hoering, Megan Othus, John Crowley (2026). [Handbook of Statistics in Clinical Oncology](<https://www.routledge.com/Handbook-of-Statistics-in-Clinical-Oncology/Hoering-Othus-Crowley/p/book/9781032596952>). Chapman & Hall/CRC.
 - Patricia A. Areán, Michael D. Pullmann (2026). [High-Quality Psychosocial Interventions Research: From Conception to Piloting to Population Based Trials](<https://doi.org/10.1093/oso/9780197681923.001.0001>).
 - Krzysztof Burdzy (2026). [Hypocrisy++: On Philosophy of Probability and Sociology of Ideologies](<https://doi.org/10.1142/14105>). World Scientific.
+- Ruth Vanderpool (2026). [Mathematics for Elementary School Teachers: Arithmetic and Algebra Worksheets](<https://faculty.washington.edu/rvanderp/Teaching/171Worksheets/ProblemSolving.pdf>). University of Washington Tacoma.
 - Steven L. Brunton (2026). [Optimization: A Bootcamp for Machine Learning, Inverse Problems, and Control](<https://doi.org/10.1017/9781009755856>). Cambridge University Press eBooks.
+- Ruth Vanderpool (2026). [Patterns on the Plane](<https://faculty.washington.edu/rvanderp/Personal/SymmetriesDescriptions.pdf>). University of Washington Tacoma Creative Educational Experiences.
+- Ruth Vanderpool (2026). [Precalculus I: Functions Worksheets](<https://faculty.washington.edu/rvanderp/Teaching/115Worksheets/Fractions&Dimensions.pdf>). University of Washington Tacoma.
 - Jake VanderPlas (2026). [Python для сложных задач: наука о данных. 2-е межд. изд.](<https://www.piter.com/product/python-dlya-slozhnyh-zadach-nauka-o-dannyh-2-e-mezhd-izd>). Питер.
 - Tiernan Kennedy, Thomas A. Mayer, Friedrich Christian Simmel, Chris Thachuk (2026). [Systematic incorporation of non-natural base pairs for increased toehold-mediated strand displacement kinetics in random DNA pools — NAR 2026 submission](<https://doi.org/10.5281/zenodo.20469406>). Zenodo (CERN European Organization for Nuclear Research).
 - Daniel Seung Kim (2026). [US vs. Global Site Enrollment and Participation-to-Prevalence Ratios in Practice-Informing Cardiovascular-Kidney-Metabolic Guideline Trials - DATA AND CODE](<https://doi.org/10.5281/zenodo.22756556>). Zenodo (CERN European Organization for Nuclear Research).
