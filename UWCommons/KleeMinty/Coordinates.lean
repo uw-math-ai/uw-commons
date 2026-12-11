@@ -3,6 +3,8 @@ module
 public import CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 public import UWCommons.KleeMinty.Bounds
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Order.Interval.Finset.SuccPred
+import Mathlib.Order.SuccPred.Fin
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
@@ -54,8 +56,8 @@ theorem scale_succ (i : ℕ) : scale (i + 1) = 100 * scale i := by
   simp
 
 private theorem Iio_succ_eq_Iic_castSucc (i : Fin n) : Iio i.succ = Iic i.castSucc := by
-  ext j
-  simp only [mem_Iio, mem_Iic, Fin.le_castSucc_iff]
+  rw [← Fin.orderSucc_castSucc, Iio_succ_eq_Iic_of_not_isMax]
+  exact not_isMax_iff.mpr ⟨Fin.last n, Fin.castSucc_lt_last i⟩
 
 theorem weightedPrefix_succ (x : Fin (n + 1) → ℚ) (i : Fin n) :
     weightedPrefix x i.succ = x i.succ + 10 * weightedPrefix x i.castSucc := by
@@ -240,8 +242,7 @@ theorem kleeMintyObj_eq_scale_mul_last (x : Fin (n + 1) → ℚ) :
     kleeMintyObj (n + 1) ⬝ᵥ x = scale n * normalize x (Fin.last n) := by
   calc
     kleeMintyObj (n + 1) ⬝ᵥ x = weightedPrefix x (Fin.last n) := by
-      have h : Iic (Fin.last n) = univ := Finset.eq_univ_of_forall fun j =>
-        mem_Iic.mpr (Fin.le_last j)
+      have h : Iic (Fin.last n) = univ := Fin.top_eq_last n ▸ Iic_top
       simp [dotProduct, kleeMintyObj, weightedPrefix, h]
     _ = scale n * normalize x (Fin.last n) := (scale_mul_normalize x (Fin.last n)).symm
 

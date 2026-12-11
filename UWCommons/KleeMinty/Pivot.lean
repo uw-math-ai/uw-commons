@@ -45,14 +45,12 @@ theorem dictionaryPoint_pivot (hr : r ∈ D.basis) (hs : s ∉ D.basis) (hc : D.
     dictionaryPoint (D.pivot r s) = dictionaryRayPoint D s (D.ratio s r) := by
   rw [dictionaryPoint, D.basicSolution_pivot hr hs hc, project_along_dictionaryRay]
 
-/-- The normalized segment of a selected Dantzig pivot is parametrized by the
-entering variable, up to the ratio of the selected leaving row. -/
-theorem segment_dictionaryPoint_dantzigPivot (hD : D.Feasible) (hstep : D.dantzigStep = .pivot r s) :
+/-- The segment from a feasible dictionary's basic point to its pivot point is
+parametrized by the entering variable, up to the ratio of the leaving row. -/
+theorem segment_dictionaryPoint_pivot (hD : D.Feasible) (hr : r ∈ D.basis) (hs : s ∉ D.basis)
+    (hc : D.coeff r s < 0) :
     segment ℚ (dictionaryPoint D) (dictionaryPoint (D.pivot r s)) =
       dictionaryRayPoint D s '' Icc 0 (D.ratio s r) := by
-  obtain ⟨he, hl⟩ := D.dantzigStep_eq_pivot_iff.mp hstep
-  obtain ⟨hs, _, _, _⟩ := D.dantzigEntering_eq_some_iff.mp he
-  obtain ⟨hr, hc, _, _⟩ := D.blandLeaving_eq_some_iff.mp hl
   have hθ := D.ratio_nonneg hD hr hc
   rw [dictionaryPoint_pivot hr hs hc.ne, segment_eq_image']
   simp only [dictionaryRayPoint, add_sub_cancel_left, smul_smul]
@@ -60,6 +58,15 @@ theorem segment_dictionaryPoint_dantzigPivot (hD : D.Feasible) (hstep : D.dantzi
     _ = dictionaryRayPoint D s '' ((fun t : ℚ => t * D.ratio s r) '' Icc 0 1) :=
       (image_image _ _ _).symm
     _ = _ := by rw [image_mul_right_Icc zero_le_one hθ, zero_mul, one_mul]
+
+/-- The selected Dantzig pivot realizes the segment up to its minimum-ratio step. -/
+theorem segment_dictionaryPoint_dantzigPivot (hD : D.Feasible) (hstep : D.dantzigStep = .pivot r s) :
+    segment ℚ (dictionaryPoint D) (dictionaryPoint (D.pivot r s)) =
+      dictionaryRayPoint D s '' Icc 0 (D.ratio s r) := by
+  obtain ⟨he, hl⟩ := D.dantzigStep_eq_pivot_iff.mp hstep
+  obtain ⟨hs, _, _, _⟩ := D.dantzigEntering_eq_some_iff.mp he
+  obtain ⟨hr, hc, _, _⟩ := D.blandLeaving_eq_some_iff.mp hl
+  exact segment_dictionaryPoint_pivot hD hr hs hc
 
 /-- Lift the normalized line back to the dictionary. The entering variable has value
 `t`, and the other nonbasic variables retain their value zero. -/
@@ -121,11 +128,11 @@ theorem eq_dictionaryRayPoint_of_other_nonbasic_zero
       rw [← project_along_dictionaryRay]
       exact congrArg (projectDictionary n) hline
 
-/-- Klee and Minty's nonbasic gradient (p. 171), for the normalized last-coordinate
-objective, measured in the original dictionary's nonbasic variable `s`. -/
-@[expose] def nonbasicGradient (D : Dictionary (Fin ((n + 1) + (n + 1))) ℚ)
-    (s : Fin ((n + 1) + (n + 1))) (y : Fin (n + 1) → ℚ) : ℚ :=
-  (y (Fin.last n) - dictionaryPoint D (Fin.last n)) / liftDictionary y s
+/-- Klee and Minty's nonbasic gradient (p. 171), for normalized objective
+coordinate `i`, measured in the original dictionary's nonbasic variable `s`. -/
+@[expose] def nonbasicGradient (D : Dictionary (Fin (n + n)) ℚ)
+    (i : Fin n) (s : Fin (n + n)) (y : Fin n → ℚ) : ℚ :=
+  (y i - dictionaryPoint D i) / liftDictionary y s
 
 /-- The normalized last-coordinate objective changes at the dictionary's reduced
 cost divided by the final coordinate's scale. -/
@@ -145,7 +152,7 @@ reduced cost, independent of the step length. -/
 theorem nonbasicGradient_dictionaryRayPoint
     {D : Dictionary (Fin ((n + 1) + (n + 1))) ℚ} {s : Fin ((n + 1) + (n + 1))}
     (hD : (initialDictionary (n + 1)).Equivalent D) (hs : s ∉ D.basis) {t : ℚ} (ht : t ≠ 0) :
-    nonbasicGradient D s (dictionaryRayPoint D s t) = D.objCoeff s / scale n := by
+    nonbasicGradient D (Fin.last n) s (dictionaryRayPoint D s t) = D.objCoeff s / scale n := by
   rw [nonbasicGradient, liftDictionary_dictionaryRayPoint hD hs]
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, D.basicSolution_of_notMem hs, D.ray_self,
     mul_one, zero_add]

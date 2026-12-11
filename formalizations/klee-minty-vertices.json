@@ -71,6 +71,11 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
+          "reference": "§7, p. 172, definition of symmetric simplex path, and p. 173, equation (31) in the proof of (29), specialized to the rational cube at ε = 1/10. The path visits all vertices exactly once. It strictly maximizes the nonbasic gradient in the forward direction for the last-coordinate objective and in reverse for its negation, using the same lifted facet variables in both directions. The proof reuses Frontier's closed reduced costs and PaperLib's reflection identity for the binary-reflected Gray code.",
+          "declaration": "UWCommons.KleeMinty.normalized_symmetric_simplex_path",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
           "reference": "§8, p. 174, equation (36), Ξ(d, 2d) ≥ 2^d − 1. Section 7, p. 172, defines Ξ(d, m) as the maximum simplex path length over simple d-polytopes with m facets, allowing the objective and facet variables to vary. Lean proves the concrete rational witness with a full-dimensional simple cube, 2d facets, and the nonbasic-gradient comparison of §7. Its all-slack start projects to the origin, the unique last-coordinate minimum for d > 0, as in the increasing construction in §4, pp. 162–164. Frontier's dantzigRun_kleeMinty identifies every reached dictionary (Chvatal.vertexDictionary is Frontier's dict over ℚ) and gives the exact 2^d − 1 pivot count. Frontier's isGreatest_kleeMinty gives the original objective maximum. The projected run visits each geometric vertex once and reaches the unique last-coordinate maximum for d > 0. The corresponding real normalization and interpretation as a bound on the real class-wide maximum are informal.",
           "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
           "file": "UWCommons/KleeMinty/Simplex.lean"

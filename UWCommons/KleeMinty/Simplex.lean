@@ -5,6 +5,7 @@ public import UWCommons.KleeMinty.DictionaryFacets
 public import UWCommons.KleeMinty.Pivot
 public import UWCommons.KleeMinty.ReflectedPath
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # The Klee–Minty worst case in normalized coordinates
@@ -58,6 +59,15 @@ with the given pivot budget. After termination it is the terminal point. -/
   match (initialDictionary n).dantzigRun fuel with
   | .optimal D | .unbounded D _ | .outOfFuel D => dictionaryPoint D
 
+/-- A step with a unique gradient-maximizing neighbor in the sense of Klee and
+Minty, §7, p. 172. The objective is `orientation` times coordinate `i`. -/
+@[expose] def StrictGradientStep {n : ℕ} (D : Dictionary (Fin (n + n)) ℚ)
+    (i : Fin n) (orientation : ℚ) (z : Fin n → ℚ) : Prop :=
+  ∃ s ∉ D.basis, Adjacent (1 / 10) (dictionaryPoint D) z ∧ 0 < liftDictionary z s ∧
+    ∀ ⦃y⦄, Adjacent (1 / 10) (dictionaryPoint D) y → y ≠ z →
+      ∀ u ∉ D.basis, 0 < liftDictionary y u →
+        orientation * nonbasicGradient D i u y < orientation * nonbasicGradient D i s z
+
 /-- Full normalized worst-case statement for the imported dictionary rule.
 The `run` field identifies each indexed dictionary used in the pivot and
 gradient fields with the corresponding output of the slack-start run.
@@ -89,9 +99,8 @@ structure NormalizedWorstCase (n : ℕ) : Prop where
     0 < liftDictionary (normalizedVisit n (k + 1)) s ∧
       ∀ ⦃y⦄, Adjacent (1 / 10) (normalizedVisit n k) y →
         ∀ u ∉ (Chvatal.vertexDictionary n k).basis, 0 < liftDictionary y u →
-          (y i - normalizedVisit n k i) / liftDictionary y u ≤
-            (normalizedVisit n (k + 1) i - normalizedVisit n k i) /
-              liftDictionary (normalizedVisit n (k + 1)) s
+          nonbasicGradient (Chvatal.vertexDictionary n k) i u y ≤
+            nonbasicGradient (Chvatal.vertexDictionary n k) i s (normalizedVisit n (k + 1))
   optimal (i : Fin n) (hi : i.val + 1 = n) :
     IsGreatest ((fun y : Fin n → ℚ => y i) '' feasibleSet (1 / 10) n) 1
   terminal (i : Fin n) (hi : i.val + 1 = n) :
@@ -259,6 +268,43 @@ theorem dantzigStep_sweeps_edge (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
     rw [hp] at hsegment
     exact hsegment
 
+/-- At each indexed vertex, exactly the nonbasic dictionary variables vanish. -/
+theorem liftDictionary_vertex_eq_zero_iff {u : Fin (n + n)} (hN : N < 2 ^ n) :
+    liftDictionary (vertex n N) u = 0 ↔ u ∉ (vertexDictionary n N).basis := by
+  rw [vertex_eq_endpointPoint hN]
+  induction u using Fin.addCases with
+  | left i =>
+    rw [← var_true i, liftDictionary_var_endpointPoint_eq_zero_iff, var_mem_basis_iff]
+  | right i =>
+    rw [← var_false i, liftDictionary_var_endpointPoint_eq_zero_iff, var_mem_basis_iff]
+
+/-- The nonbasic variable that becomes positive on an edge specifies the
+unique coordinate to flip at the starting vertex. -/
+theorem adjacent_eq_flip_of_nonbasic_pos (hN : N < 2 ^ n) {y : Fin n → ℚ}
+    (hy : Adjacent (1 / 10) (vertex n N) y) {s : Fin (n + n)}
+    (hs : s ∉ (vertexDictionary n N).basis) (hpos : 0 < liftDictionary y s) :
+    y = endpointPoint (1 / 10) (flipChoice (choices n N) (pair s)) := by
+  obtain ⟨a, b, ha, rfl, i, hne, hsame⟩ :=
+    (adjacent_iff_exists_choices tenth_nonneg tenth_lt_half).mp hy
+  have ha' := endpointPoint_injective_of_lt_half tenth_nonneg tenth_lt_half n
+    (ha.trans (vertex_eq_endpointPoint hN))
+  subst a
+  have hb : b (pair s) = !choices n N (pair s) := by
+    by_contra h
+    apply hpos.ne'
+    rw [eq_nonbasic_var_of_notMem hs, liftDictionary_var_endpointPoint_eq_zero_iff]
+    exact h
+  have hi : pair s = i := by
+    by_contra h
+    exact Bool.not_ne_self _ (hb.symm.trans (hsame _ h).symm)
+  rw [hi]
+  congr 1
+  funext j
+  rcases eq_or_ne j i with rfl | hj
+  · rw [flipChoice_same, ← hi]
+    exact hb
+  · rw [flipChoice_of_ne _ hj, hsame _ hj]
+
 /-- Each geometric neighbor lies on the line of its unique changed nonbasic variable, which is
 positive at that neighbor. The other nonbasic variables stay at zero. -/
 theorem adjacent_vertex_dictionaryRay (hN : N < 2 ^ n) {y : Fin n → ℚ}
@@ -276,23 +322,9 @@ theorem adjacent_vertex_dictionaryRay (hN : N < 2 ^ n) {y : Fin n → ℚ}
   have hD := equivalent_vertexDictionary hN
   have hzero (u : Fin (n + n)) (hu : u ∉ (vertexDictionary n N).basis) (hne : u ≠ s) :
       liftDictionary (endpointPoint (1 / 10) b) u = 0 := by
-    induction u using Fin.addCases with
-    | left j =>
-      have hc := Bool.eq_false_of_not_eq_true fun h => hu ((castAdd_mem_basis_iff j).mpr h)
-      have hji : j ≠ i := by
-        rintro rfl
-        exact hne (by simp only [s, hc, Bool.not_false, var_true])
-      have hb : b j = false := (hsame j hji).symm.trans hc
-      apply (liftDictionary_castAdd_eq_zero_iff _ _).mpr
-      simpa only [hb, Bool.false_eq_true, ite_false] using endpointPoint_eq_bound b j
-    | right j =>
-      have hc := Bool.eq_true_of_not_eq_false fun h => hu ((natAdd_mem_basis_iff j).mpr h)
-      have hji : j ≠ i := by
-        rintro rfl
-        exact hne (by simp only [s, hc, Bool.not_true, var_false])
-      have hb : b j = true := (hsame j hji).symm.trans hc
-      apply (liftDictionary_natAdd_eq_zero_iff _ _).mpr
-      simpa only [hb, ↓reduceIte] using endpointPoint_eq_bound b j
+    have hji : pair u ≠ i := fun h => hne ((eq_nonbasic_var_of_notMem hu).trans (by rw [h]))
+    rw [eq_nonbasic_var_of_notMem hu, liftDictionary_var_endpointPoint_eq_zero_iff, ← hsame _ hji]
+    exact (Bool.not_ne_self _).symm
   have hyLine := eq_dictionaryRayPoint_of_other_nonbasic_zero hD hs _ hzero
   have hyFeas := (liftDictionary_mem_feasibleSet_iff hD _).mpr hy.mem_extremePoints.2.1
   have hnonneg := ((vertexDictionary n N).mem_feasibleSet.mp hyFeas).2 s
@@ -305,6 +337,22 @@ theorem adjacent_vertex_dictionaryRay (hN : N < 2 ^ n) {y : Fin n → ℚ}
     by_contra hne
     exact hu.2.1.ne' (hzero u hu.1 hne)
 
+/-- Each geometric gradient in dictionary units is the reduced cost, divided
+by the positive scale used to normalize the last coordinate. -/
+theorem nonbasicGradient_eq_scaled_objCoeff {N : ℕ} (hN : N < 2 ^ (n + 1))
+    {y : Fin (n + 1) → ℚ} (hy : Adjacent (1 / 10) (vertex (n + 1) N) y)
+    {u : Fin ((n + 1) + (n + 1))} (hu : u ∉ (vertexDictionary (n + 1) N).basis)
+    (hpos : 0 < liftDictionary y u) :
+    nonbasicGradient (vertexDictionary (n + 1) N) (Fin.last n) u y =
+      (vertexDictionary (n + 1) N).objCoeff u / scale n := by
+  obtain ⟨s, ⟨hs, _, hline, hzero⟩, _⟩ := adjacent_vertex_dictionaryRay hN hy
+  have he : u = s := by
+    by_contra hne
+    exact hpos.ne' (hzero u hu hne)
+  subst s
+  exact (congrArg (nonbasicGradient (vertexDictionary (n + 1) N) (Fin.last n) u) hline).trans
+    (nonbasicGradient_dictionaryRayPoint (equivalent_vertexDictionary hN) hs hpos.ne')
+
 /-- The actual pivot maximizes Klee and Minty's nonbasic gradient among all
 geometric neighbors, using the original dictionary variables as units. -/
 theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) - 1)
@@ -313,9 +361,9 @@ theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) 
     0 < liftDictionary (vertex (n + 1) (N + 1)) s ∧
       ∀ ⦃y⦄, Adjacent (1 / 10) (vertex (n + 1) N) y →
         ∀ u ∉ (vertexDictionary (n + 1) N).basis, 0 < liftDictionary y u →
-          nonbasicGradient (vertexDictionary (n + 1) N) u y ≤
-            nonbasicGradient (vertexDictionary (n + 1) N) s (vertex (n + 1) (N + 1)) := by
-  obtain ⟨r', s', hs', hp, _⟩ := dantzigStep_edge hN
+          nonbasicGradient (vertexDictionary (n + 1) N) (Fin.last n) u y ≤
+            nonbasicGradient (vertexDictionary (n + 1) N) (Fin.last n) s (vertex (n + 1) (N + 1)) := by
+  obtain ⟨r', s', hs', hp, hadj⟩ := dantzigStep_edge hN
   obtain ⟨rfl, rfl⟩ := Step.pivot.inj (hstep.symm.trans hs')
   obtain ⟨he, hl⟩ := (vertexDictionary (n + 1) N).dantzigStep_eq_pivot_iff.mp hstep
   obtain ⟨hs, _, hmax, _⟩ := (vertexDictionary (n + 1) N).dantzigEntering_eq_some_iff.mp he
@@ -325,23 +373,117 @@ theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) 
   have heq := dictionaryPoint_pivot hr hs hc.ne
   rw [hp] at heq
   have ht := (dantzigStep_sweeps_edge hN hstep).1
-  refine ⟨?_, ?_⟩
-  · change 0 < liftDictionary (dictionaryPoint (vertexDictionary (n + 1) (N + 1))) s
+  have hpos : 0 < liftDictionary (vertex (n + 1) (N + 1)) s := by
+    change 0 < liftDictionary (dictionaryPoint (vertexDictionary (n + 1) (N + 1))) s
     rw [heq, liftDictionary_dictionaryRayPoint hD hs]
     simpa only [Pi.add_apply, Pi.smul_apply, smul_eq_mul,
       (vertexDictionary (n + 1) N).basicSolution_of_notMem hs,
       (vertexDictionary (n + 1) N).ray_self, mul_one, zero_add] using ht
+  refine ⟨hpos, ?_⟩
   intro y hy v hv hvpos
-  obtain ⟨u, ⟨hu, hpos, hline, hzero⟩, _⟩ := adjacent_vertex_dictionaryRay (by omega) hy
-  have hvu : v = u := by
-    by_contra hne
-    exact hvpos.ne' (hzero v hv hne)
-  subst v
-  rw [(congrArg (nonbasicGradient (vertexDictionary (n + 1) N) u) hline).trans
-      (nonbasicGradient_dictionaryRayPoint hD hu hpos.ne')]
-  change _ ≤ nonbasicGradient _ s (dictionaryPoint (vertexDictionary (n + 1) (N + 1)))
-  rw [heq, nonbasicGradient_dictionaryRayPoint hD hs ht.ne']
-  exact (div_le_div_iff_of_pos_right (scale_pos n)).mpr (hmax u hu)
+  rw [nonbasicGradient_eq_scaled_objCoeff (by omega) hy hv hvpos,
+    nonbasicGradient_eq_scaled_objCoeff (by omega) hadj hs hpos]
+  exact (div_le_div_iff_of_pos_right (scale_pos n)).mpr (hmax v hv)
+
+/-- The dictionary step's next vertex strictly beats every other neighbor for
+the nonbasic gradient, regardless of index tie breaking. -/
+theorem dantzigStep_strictGradientStep {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
+    StrictGradientStep (vertexDictionary (n + 1) N) (Fin.last n) 1 (vertex (n + 1) (N + 1)) := by
+  obtain ⟨r, s, hstep, _, hadj⟩ := dantzigStep_edge hN
+  have he := ((vertexDictionary _ N).dantzigStep_eq_pivot_iff.mp hstep).1
+  have hs := ((vertexDictionary _ N).dantzigEntering_eq_some_iff.mp he).1
+  obtain ⟨hpos, hmax⟩ := dantzigStep_maximizes_nonbasic_gradient hN hstep
+  refine ⟨s, hs, hadj, hpos, ?_⟩
+  intro y hy hne u hu hypos
+  simp only [one_mul]
+  apply lt_of_le_of_ne (hmax hy u hu hypos)
+  intro h
+  have hN' : N < 2 ^ (n + 1) := by omega
+  rw [nonbasicGradient_eq_scaled_objCoeff hN' hy hu hypos,
+    nonbasicGradient_eq_scaled_objCoeff hN' hadj hs hpos] at h
+  have hc := (div_left_inj₀ (scale_pos n).ne').mp h
+  have heq := objCoeff_abs_injective_on_nonbasic hu hs (congrArg abs hc)
+  subst u
+  exact hne ((adjacent_eq_flip_of_nonbasic_pos hN' hy hs hypos).trans
+    (adjacent_eq_flip_of_nonbasic_pos hN' hadj hs hpos).symm)
+
+/-- Reflecting the cube exchanges the lower and upper facet variables at the
+last coordinate. The other facet variables keep their values and units. -/
+private def reflectVariable (u : Fin ((n + 1) + (n + 1))) : Fin ((n + 1) + (n + 1)) :=
+  Fin.addCases (fun i => if i = Fin.last n then Fin.natAdd (n + 1) i else Fin.castAdd (n + 1) i)
+    (fun i => if i = Fin.last n then Fin.castAdd (n + 1) i else Fin.natAdd (n + 1) i) u
+
+private theorem reflectVariable_reflectVariable (u : Fin ((n + 1) + (n + 1))) :
+    reflectVariable (reflectVariable u) = u := by
+  induction u using Fin.addCases <;> rename_i i <;> by_cases hi : i = Fin.last n <;>
+    simp only [reflectVariable, Fin.addCases_left, Fin.addCases_right, hi, ite_true, ite_false]
+
+private theorem liftDictionary_reflectLast (y : Fin (n + 1) → ℚ)
+    (u : Fin ((n + 1) + (n + 1))) :
+    liftDictionary (reflectLast y) (reflectVariable u) = liftDictionary y u := by
+  induction u using Fin.addCases <;> rename_i i <;> rcases eq_or_ne i (Fin.last n) with rfl | hi
+  · simp only [reflectVariable, Fin.addCases_left, ite_true, liftDictionary_natAdd,
+      liftDictionary_castAdd, lowerBound_reflectLast, reflectLast_last]
+    ring
+  · simp only [reflectVariable, Fin.addCases_left, ite_eq_right hi, liftDictionary_castAdd,
+      lowerBound_reflectLast, reflectLast_apply_of_ne _ hi]
+  · simp only [reflectVariable, Fin.addCases_right, ite_true, liftDictionary_castAdd,
+      liftDictionary_natAdd, lowerBound_reflectLast, reflectLast_last]
+    ring
+  · simp only [reflectVariable, Fin.addCases_right, ite_eq_right hi, liftDictionary_natAdd,
+      lowerBound_reflectLast, reflectLast_apply_of_ne _ hi]
+
+/-- Reversing an edge of the run strictly maximizes the nonbasic gradient
+for the negated objective, using the same facet variables as the forward run. -/
+theorem reverse_strictGradientStep {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
+    StrictGradientStep (vertexDictionary (n + 1) (N + 1)) (Fin.last n) (-1) (vertex (n + 1) N) := by
+  let M := 2 ^ (n + 1) - 1 - (N + 1)
+  have hM : M < 2 ^ (n + 1) - 1 := by dsimp [M]; omega
+  have hforward (j : ℕ) (hj : j < 2 ^ (n + 1)) :
+      vertex (n + 1) (2 ^ (n + 1) - 1 - j) = reflectLast (vertex (n + 1) j) := by
+    rw [← reflectedVertex_eq_dantzig_vertex hj,
+      ← reflectedVertex_eq_dantzig_vertex (by omega : 2 ^ (n + 1) - 1 - j < 2 ^ (n + 1))]
+    exact reflectedVertex_reverse hj
+  have hsrc := hforward (N + 1) (by omega)
+  change vertex (n + 1) M = _ at hsrc
+  have hdest := hforward N (by omega)
+  rw [show 2 ^ (n + 1) - 1 - N = M + 1 by dsimp [M]; omega] at hdest
+  have hLift (y : Fin (n + 1) → ℚ) (u : Fin ((n + 1) + (n + 1))) :
+      liftDictionary y (reflectVariable u) = liftDictionary (reflectLast y) u := by
+    rw [← liftDictionary_reflectLast (reflectLast y) u, reflectLast_involutive n]
+  have hvar (u : Fin ((n + 1) + (n + 1))) :
+      reflectVariable u ∉ (vertexDictionary (n + 1) (N + 1)).basis ↔
+        u ∉ (vertexDictionary (n + 1) M).basis := by
+    rw [← liftDictionary_vertex_eq_zero_iff (by omega : N + 1 < 2 ^ (n + 1)),
+      ← liftDictionary_vertex_eq_zero_iff (by omega : M < 2 ^ (n + 1)), hsrc, hLift]
+  have hgrad (y : Fin (n + 1) → ℚ) (u : Fin ((n + 1) + (n + 1))) :
+      nonbasicGradient (vertexDictionary (n + 1) M) (Fin.last n) u (reflectLast y) =
+        -nonbasicGradient (vertexDictionary (n + 1) (N + 1)) (Fin.last n) (reflectVariable u) y := by
+    unfold nonbasicGradient
+    change (reflectLast y (Fin.last n) - vertex (n + 1) M (Fin.last n)) / _ =
+      -((y (Fin.last n) - vertex (n + 1) (N + 1) (Fin.last n)) / _)
+    rw [hsrc, reflectLast_last, reflectLast_last, ← hLift, ← neg_div]
+    congr 1
+    ring
+  obtain ⟨s, hs, _, hpos, hmax⟩ := dantzigStep_strictGradientStep hM
+  obtain ⟨_, _, _, _, hadj⟩ := dantzigStep_edge hN
+  refine ⟨reflectVariable s, (hvar s).mpr hs, hadj.symm, ?_, ?_⟩
+  · rw [hLift, ← hdest]
+    exact hpos
+  intro y hy hne u hu hypos
+  have hy' : Adjacent (1 / 10) (vertex (n + 1) M) (reflectLast y) :=
+    hsrc ▸ Adjacent.reflectLast tenth_nonneg tenth_lt_half hy
+  have hne' : reflectLast y ≠ vertex (n + 1) (M + 1) := by
+    rw [hdest]
+    exact fun h => hne ((reflectLast_involutive n).injective h)
+  have hu' : reflectVariable u ∉ (vertexDictionary (n + 1) M).basis :=
+    (hvar _).mp (by simpa only [reflectVariable_reflectVariable] using hu)
+  have hypos' : 0 < liftDictionary (reflectLast y) (reflectVariable u) := by
+    rw [liftDictionary_reflectLast]
+    exact hypos
+  have h := hmax hy' hne' (reflectVariable u) hu' hypos'
+  rw [one_mul, one_mul, hdest, hgrad, hgrad, reflectVariable_reflectVariable] at h
+  simpa only [neg_one_mul] using h
 
 /-- The terminal dictionary projects to the unique maximizer over the whole normalized cube. -/
 theorem vertex_terminal_eq_lastUnit (n : ℕ) :
@@ -423,8 +565,7 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase n where
     | zero => exact i.elim0
     | succ n =>
       obtain rfl : i = Fin.last n := Fin.ext (by simpa using hi)
-      simpa only [nonbasicGradient, Chvatal.vertex] using
-        Chvatal.dantzigStep_maximizes_nonbasic_gradient hk hs
+      exact Chvatal.dantzigStep_maximizes_nonbasic_gradient hk hs
   optimal i hi := use_last_coordinate
     (P := fun {m} j => IsGreatest ((fun y : Fin m → ℚ => y j) '' feasibleSet (1 / 10) m) 1)
     isGreatest_normalized i hi
@@ -445,5 +586,33 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase n where
       (P := fun {n} i => b < 2 ^ n → Chvatal.vertex n a i < Chvatal.vertex n b i)
       (fun _ => Chvatal.vertex_last_lt_of_lt hab) i hi
     exact h hb
+
+/-- The normalized Chvátal trajectory is a symmetric simplex path as in Klee
+and Minty, §7, pp. 171–173. It visits every vertex once, strictly increasing
+the last coordinate. At each vertex the next vertex uniquely maximizes its
+nonbasic gradient, and the previous vertex uniquely maximizes the gradient
+of the negated objective, with the same lifted facet variables. -/
+theorem normalized_symmetric_simplex_path (n : ℕ) :
+    let d := n + 1
+    let path := fun k : Fin (2 ^ d) => normalizedVisit d k
+    (∀ y, y ∈ (feasibleSet (1 / 10) d).extremePoints ℚ ↔ ∃! k, path k = y) ∧
+      StrictMono (fun k => path k (Fin.last n)) ∧
+      ∀ k < 2 ^ d - 1,
+        StrictGradientStep (Chvatal.vertexDictionary d k) (Fin.last n) 1
+          (normalizedVisit d (k + 1)) ∧
+        StrictGradientStep (Chvatal.vertexDictionary d (k + 1)) (Fin.last n) (-1)
+          (normalizedVisit d k) := by
+  have hw := normalized_dantzig_worst_case (n + 1)
+  refine ⟨?_, ?_, ?_⟩
+  · intro y
+    rw [hw.extreme_iff]
+    exact ⟨fun ⟨k, hk⟩ => ⟨k, hk, fun j hj => hw.distinct (hj.trans hk.symm)⟩,
+      fun ⟨k, hk, _⟩ => ⟨k, hk⟩⟩
+  · intro a b hab
+    exact hw.improving hab b.isLt (Fin.last n) rfl
+  · intro k hk
+    rw [normalizedVisit_eq_vertex (by omega : k + 1 < 2 ^ (n + 1)),
+      normalizedVisit_eq_vertex (by omega : k < 2 ^ (n + 1))]
+    exact ⟨Chvatal.dantzigStep_strictGradientStep hk, Chvatal.reverse_strictGradientStep hk⟩
 
 end UWCommons.KleeMinty

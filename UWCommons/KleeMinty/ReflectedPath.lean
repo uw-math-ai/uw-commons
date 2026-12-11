@@ -34,6 +34,55 @@ open DeformedCube
 
 variable {ε : ℚ} {n : ℕ}
 
+/-- Reflect the last coordinate in its interval's midpoint, leaving the prefix fixed. -/
+@[expose] def reflectLast (x : Fin (n + 1) → ℚ) : Fin (n + 1) → ℚ :=
+  Fin.lastCases (1 - x (Fin.last n)) (x ∘ Fin.castSucc)
+
+@[simp] theorem reflectLast_last (x : Fin (n + 1) → ℚ) :
+    reflectLast x (Fin.last n) = 1 - x (Fin.last n) := Fin.lastCases_last ..
+
+@[simp] theorem reflectLast_castSucc (x : Fin (n + 1) → ℚ) (i : Fin n) :
+    reflectLast x i.castSucc = x i.castSucc := Fin.lastCases_castSucc ..
+
+theorem reflectLast_apply_of_ne (x : Fin (n + 1) → ℚ) {i : Fin (n + 1)}
+    (hi : i ≠ Fin.last n) : reflectLast x i = x i := by
+  induction i using Fin.lastCases with
+  | last => exact (hi rfl).elim
+  | cast j => exact reflectLast_castSucc x j
+
+theorem reflectLast_involutive (n : ℕ) : Function.Involutive (reflectLast (n := n)) := by
+  intro x
+  funext i
+  induction i using Fin.lastCases <;> simp
+
+@[simp] theorem lowerBound_reflectLast (x : Fin (n + 1) → ℚ) (i : Fin (n + 1)) :
+    lowerBound ε i (reflectLast x) = lowerBound ε i x := by
+  induction i using Fin.cases <;> simp
+
+/-- Reflecting the last coordinate interchanges the last two endpoints. -/
+theorem reflectLast_endpointPoint (a : Fin (n + 1) → Bool) :
+    reflectLast (endpointPoint ε a) = endpointPoint ε (flipChoice a (Fin.last n)) := by
+  apply eq_endpointPoint_of_eq_bound
+  intro i
+  rw [lowerBound_reflectLast]
+  have h := endpointPoint_eq_bound (ε := ε) a i
+  rcases eq_or_ne i (Fin.last n) with rfl | hi
+  · rw [reflectLast_last, flipChoice_same, h]
+    cases a (Fin.last n) <;> simp
+  · rw [reflectLast_apply_of_ne _ hi, flipChoice_of_ne a hi, h]
+
+/-- The last-coordinate reflection preserves the geometric edges of the cube. -/
+theorem DeformedCube.Adjacent.reflectLast (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x y : Fin (n + 1) → ℚ}
+    (h : Adjacent ε x y) : Adjacent ε (reflectLast x) (reflectLast y) := by
+  obtain ⟨a, b, rfl, rfl, i, hi, hsame⟩ := (adjacent_iff_exists_choices hε₀ hε).mp h
+  rw [reflectLast_endpointPoint, reflectLast_endpointPoint, adjacent_endpointPoint_iff hε₀ hε]
+  have heq (j : Fin (n + 1)) : flipChoice a (Fin.last n) j = flipChoice b (Fin.last n) j ↔
+      a j = b j := by
+    rcases eq_or_ne j (Fin.last n) with rfl | hj
+    · simp
+    · simp only [flipChoice_of_ne _ hj]
+  exact ⟨i, hi ∘ (heq i).mp, fun j hj => (heq j).mpr (hsame j hj)⟩
+
 private theorem endpointPoint_castSucc (a : Fin (n + 1) → Bool) (i : Fin n) :
     endpointPoint ε a i.castSucc = endpointPoint ε (a ∘ Fin.castSucc) i := by
   cases n with
@@ -79,6 +128,21 @@ theorem reflectedChoices_bijective (n : ℕ) :
 /-- The vertex in the reflected order at index `N`, with arbitrary rational deformation. -/
 @[expose] def reflectedVertex (ε : ℚ) (n N : ℕ) : Fin n → ℚ :=
   endpointPoint ε (reflectedChoices n N)
+
+/-- Reversing the reflected order is the last-coordinate reflection. -/
+theorem reflectedVertex_reverse {N : ℕ} (hN : N < 2 ^ (n + 1)) :
+    reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1 - N) =
+      reflectLast (reflectedVertex ε (n + 1) N) := by
+  simp only [reflectedVertex, reflectLast_endpointPoint]
+  congr 1
+  funext i
+  rw [reflectedChoices, grayCode_two_pow_sub_one_sub (Nat.succ_pos n) hN,
+    Nat.succ_sub_one, Nat.testBit_xor]
+  induction i using Fin.lastCases with
+  | last => simp [reflectedChoices]
+  | cast i =>
+    rw [flipChoice_of_ne _ i.castSucc_ne_last, reflectedChoices, Fin.val_castSucc,
+      Nat.testBit_two_pow_of_ne i.isLt.ne', Bool.xor_false]
 
 /-- At a lower-half index, the new endpoint choice is lower. -/
 theorem choices_last_lower_half {N : ℕ} (hN : N < 2 ^ n) :

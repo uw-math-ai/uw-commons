@@ -36,6 +36,12 @@ noncomputable def hypercubeNeighborEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) 
     obtain ⟨b, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hy.mem_extremePoints.2
     exact ⟨⟨b, (hadj b).mp hy⟩, rfl⟩
 
+@[simp] theorem hypercubeNeighborEquiv_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : Fin n → Bool) (b : (SimpleGraph.hypercubeGraph n).neighborSet a) :
+    (hypercubeNeighborEquiv hε₀ hε a b).val = endpointPoint ε b := by
+  unfold hypercubeNeighborEquiv
+  rfl
+
 /-- Flipping the choice at each coordinate enumerates the geometric neighbors. -/
 noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
     Fin n ≃ {y : Fin n → ℚ // Adjacent ε (endpointPoint ε a) y} := by
@@ -57,6 +63,12 @@ noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : 
   · rintro ⟨b, hb⟩
     obtain ⟨i, rfl⟩ := (adj_iff b).mp hb
     exact ⟨i, rfl⟩
+
+@[simp] theorem endpointNeighbors_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : Fin n → Bool) (i : Fin n) :
+    (endpointNeighbors hε₀ hε a i).val = endpointPoint ε (flipChoice a i) := by
+  unfold endpointNeighbors
+  exact hypercubeNeighborEquiv_apply_val hε₀ hε a _
 
 /-- Every geometric vertex has degree `n`. -/
 theorem card_neighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → ℚ}
