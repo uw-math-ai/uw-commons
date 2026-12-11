@@ -679,6 +679,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ørnulf Borgan, Norman E. Breslow, Nilanjan Chatterjee, Mitchell H. Gail, Alastair Scott, C. J. Wild (2018). [Handbook of Statistical Methods for Case-Control Studies](<https://doi.org/10.1201/9781315154084>). Chapman & Hall/CRC eBooks.
 - Giovanni Ciro Migliaccio, Len Holm (2018). [Introduction to Construction Project Engineering](<https://doi.org/10.1201/9781315185811>). Routledge eBooks.
 - John M. Lee (2018). [Introduction to Riemannian Manifolds, Second Edition](<https://doi.org/10.1007/978-3-319-91755-9>). Springer.
+- Plamen Stefanov, Gunther Uhlmann (2018). [Microlocal Analysis and Integral Geometry](<https://web.archive.org/web/20220120113100id_/https://www.math.purdue.edu/~stefanop/publications/book.pdf>). Authors’ working draft.
 - Michael D. Perlman (2018). [Multivariate Statistical Analysis. Class Notes for STAT 542](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20TabCont2018.pdf>). University of Washington STAT 542.
 - Theodor S. Jacobsen (2018). [Planetary Systems from the Ancient Greeks to Kepler. Electronic Edition](<https://muse.jhu.edu/book/126758>). University of Washington Press.
 - Abel Rodriguez, Bruno Mendes (2018). [Probability, Decisions and Games: A Gentle Introduction using R](<https://www.wiley.com/en-ie/Probability,+Decisions+and+Games:+A+Gentle+Introduction+using+R-p-9781119302643>).
@@ -813,6 +814,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Rainwater (undated). **Lindenstrauss spaces which are Asplund spaces**. Rainwater Seminar Notes, University of Washington.
 - Garth Warner (undated). [Local and Global Analysis](<https://sites.math.washington.edu/~warner/Local_and_Global_Analysis.pdf>). University of Washington.
 - Garth Warner (undated). [Mathematical Aspects of General Relativity](<https://sites.math.washington.edu/~warner/MAGR_Warner.pdf>). University of Washington.
+- Plamen Stefanov, Gunther Uhlmann (undated). [Microlocal Analysis and Integral Geometry](<https://bookstore.ams.org/view?ProductCode=GSM/256>). American Mathematical Society (forthcoming).
 - Stephen A. Mitchell (undated). [Notes on the K-theory of Finite Fields](<https://sites.math.northwestern.edu/~jnkf/Mitchell-finitefieldsKtheory.pdf>). University of Washington.
 - Garth Warner (undated). [Periods and Real Numbers](<https://sites.math.washington.edu/~warner/periods_and_real_numbers.pdf>). University of Washington.
 - Garth Warner (undated). [Positivity](<https://sites.math.washington.edu/~warner/Positivity_Warner.pdf>). University of Washington.
