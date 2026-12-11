@@ -284,6 +284,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Bruce A. Finlayson, Brigette M. Rosendall, Garr Godfrey, Shinhak Lee (1994). **Chemical Reactor Design Tool: Student Manual and Textbook Supplement**. University of Washington Department of Chemical Engineering.
 - James B. Bassingthwaighte, Larry S. Liebovitch, Bruce J. West (1994). [Fractal Physiology](<https://doi.org/10.1093/oso/9780195080131.001.0001>).
 - Simon A. Levin, editor (1994). [Frontiers in Mathematical Biology](<https://doi.org/10.1007/978-3-642-50124-1>). Springer-Verlag Berlin Heidelberg.
+- Robert T. Paine (1994). [Marine Rocky Shores and Community Ecology: An Experimentalist’s Perspective](<https://www.int-res.com/ee-books/marine-books/ee4>). Ecology Institute.
 - Andrew F. Siegel (1994). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA24985691>). Irwin.
 - Richard Startz (1994). [Study Guide to Accompany Dornbusch and Fischer Macroeconomics](<https://books.google.com/books/about/Study_Guide_to_Accompany_Dornbusch_and_F.html?id=WmJaAAAAYAAJ>). McGraw-Hill.
 - Eric Todd Quinto, Margaret Cheney, Peter Kuchment (1994). [Tomography, Impedance Imaging, and Integral Geometry](<https://ci.nii.ac.jp/ncid/BA23634669>). American Mathematical Society.
