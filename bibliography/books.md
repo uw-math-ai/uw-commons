@@ -631,6 +631,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Angus Chung (2015). [Notes on Homological Algebra](<https://sites.math.washington.edu/~mitchell/Algh/chung.pdf>). University of Washington.
 - Barry Mazur, William A. Stein (2015). [Prime Numbers and the Riemann Hypothesis](<https://doi.org/10.1017/cbo9781316182277>). Cambridge University Press eBooks.
 - Narendra Agrawal, Stephen A. Smith (2015). [Retail Supply Chain Management: Quantitative Models and Empirical Studies](<https://doi.org/10.1007/978-1-4899-7562-1>). International series in management science/operations research/International series in operations research & management science.
+- François Monard (2015). [Selected topics in Complex Analysis](<https://people.ucsc.edu/~fmonard/Math428Lectures.pdf>). University of Washington, Department of Mathematics.
 - Andrew Clark, Basel Alomair, Linda G. Bushnell, Radha Poovendran (2015). [Submodularity in Dynamics and Control of Networked Systems](<https://doi.org/10.1007/978-3-319-26977-1>). Communications and control engineering/Communications and control engineering series.
 - Stephen A. Mitchell (2015). [The Jacobson radical](<https://sites.math.washington.edu/~mitchell/Algh/jac.pdf>). University of Washington.
 - Gerald B. Folland (2016). [A Course in Abstract Harmonic Analysis, Second Edition](<https://doi.org/10.1201/b19172>). CRC Press.
