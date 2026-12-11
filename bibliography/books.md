@@ -2,6 +2,10 @@
 
 The [catalog records](records/) contain additional sources and links. Index classifications can include mathematical works from adjacent fields.
 
+## 1890s
+
+- Joseph Marion Taylor (1896). [Determinants: Designed for High Schools and the Lower Classes of Colleges and Universities](<https://archive.org/details/cu31924031245826>). Werner School Book Company.
+
 ## 1910s
 
 - Robert E. Moritz (1911). [College mathematics notebook : for classes in advanced algebra, trigonometry, analytical geometry, and calculus](<https://ci.nii.ac.jp/ncid/BA57187550>). Ginn eBooks.
@@ -9,9 +13,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Robert E. Moritz (1912). [Elements of Plane Trigonometry: High School Edition](<https://ci.nii.ac.jp/ncid/BB03164344>). John Wiley & Sons.
 - Robert E. Moritz (1913). [A Text-Book on Spherical Trigonometry](<https://ci.nii.ac.jp/ncid/BA55609253>). John Wiley & Sons and Chapman & Hall.
 - Robert E. Moritz (1913). [Plane and Spherical Trigonometry (with Five-Place Tables): A Text-Book for Technical Schools and Colleges](<https://archive.org/details/planesphericaltr00mori>). John Wiley & Sons and Chapman & Hall.
-- Robert E. Moritz (1913). [Plane and spherical trigonometry : a text-book for technical schools and colleges](<https://ci.nii.ac.jp/ncid/BA2180842X>). Wiley eBooks.
 - Robert E. Moritz (1914). [Memorabilia Mathematica, or The Philomath’s Quotation-Book](<https://www.gutenberg.org/ebooks/44730>). Macmillan.
-- Eric Temple Bell (1915). [An arithmetical theory of certain numerical functions](<https://ci.nii.ac.jp/ncid/BA64349481>). University of Washington Press eBooks.
+- Eric Temple Bell (1915). [An Arithmetical Theory of Certain Numerical Functions](<https://archive.org/details/arithmeticaltheo00bellrich>). University of Washington Publications in Mathematical and Physical Sciences.
 - Robert E. Moritz (1915). [Elements of Plane Trigonometry: A Text-Book for High Schools, Technical Schools and Colleges](<https://books.google.com/books?id=UalPAAAAYAAJ>). John Wiley & Sons.
 - Robert E. Moritz (1919). [A Short Course in College Mathematics: Comprising Thirty-Six Lessons on Algebra, Coordinate Methods, and Plane Trigonometry](<https://archive.org/details/cu31924031218567>). Macmillan.
 
@@ -19,7 +22,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 
 - Roy Martin Winger (1923). [An Introduction to Projective Geometry](<https://books.google.com/books?id=gM9AAAAAIAAJ>). D. C. Heath & Company.
 - Robert E. Moritz (1923). [Cyclic-Harmonic Curves: A Study in Polar Coordinates](<https://ci.nii.ac.jp/ncid/BB25605476>). University of Washington Publications in Mathematics.
+- Lloyd Leroy Smail (1923). [Elements of the Theory of Infinite Processes](<https://archive.org/details/bwb_S0-BID-919/page/n8/mode/1up>). McGraw-Hill Book Company.
 - George Irving Gavett (1925). [A First Course in Statistical Method](<https://catalog.hathitrust.org/Record/006598271>). McGraw-Hill Book Company.
+- Lloyd Leroy Smail (1925). [History and Synopsis of the Theory of Summable Infinite Processes](<https://lccn.loc.gov/25027137/mods>). University of Oregon Publications.
 - Eric Temple Bell, Roy Martin Winger, Allen Fuller Carpenter, Lewis Irving Neikirk, Robert Édouard Moritz (1926). [Five studies in mathematics,](<http://hdl.handle.net/2027/uc1.31210006207953>). University of Michigan Library Repository.
 
 ## 1930s
@@ -725,6 +730,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (undated). [Reconstruction Theory](<https://sites.math.washington.edu/~warner/ReconTh_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Sets and Classes: Operational Theory](<https://sites.math.washington.edu/~warner/Sets_and_Classes.pdf>). University of Washington.
 - Garth Warner (undated). [Surfaces and Area](<https://sites.math.washington.edu/~warner/a101_surfaces_and_area.pdf>). University of Washington.
+- Robert Edouard Moritz (undated). **The College Engineering Notebook**. Ginn and Company.
 - Garth Warner (undated). [The Exponential World](<https://sites.math.washington.edu/~warner/the_exponential_world.pdf>). University of Washington.
 - Garth Warner (undated). [Topics in Topology and Homotopy Theory](<https://sites.math.washington.edu/~warner/TTHT_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [Zeros](<https://sites.math.washington.edu/~warner/Warner_Zeros.pdf>). University of Washington.
