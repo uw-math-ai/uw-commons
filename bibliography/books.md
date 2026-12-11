@@ -604,6 +604,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - François Monard (2014). [An excursion through the art, math and applications of origami](<https://people.ucsc.edu/~fmonard/origamiSIMUW.pdf>). Summer Institute in Mathematics at the University of Washington.
 - Krzysztof Burdzy (2014). [Brownian Motion and its Applications to Mathematical Analysis](<https://doi.org/10.1007/978-3-319-04394-4>). Lecture notes in mathematics.
 - Zhen-Qing Chen, Niels Jacob, Masayoshi Takeda, Toshihiro Uemura (2014). [Festschrift Masatoshi Fukushima](<https://doi.org/10.1142/9129>). Interdisciplinary mathematical sciences.
+- Mikko Salo (2014). [Geodesic ray transforms and tensor tomography](<https://web.archive.org/web/20140422015202id_/http://www.math.washington.edu:80/~fmonard/talksIHP2014/Salo_IHP2014.pdf>). Inverse Problems and Imaging Conference, Institut Henri Poincaré.
 - Josh Swanson (2014). [Group Cohomology Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Group_Cohomology_UW2014.pdf>). University of Washington.
 - Elena A. Erosheva, Edoardo M. Airoldi, David Blei, Stephen E. Fienberg (2014). [Handbook of Mixed Membership Models and Their Applications](<https://www.routledge.com/Handbook-of-Mixed-Membership-Models-and-Their-Applications/Airoldi-Blei-Erosheva-Fienberg/p/book/9780367330842>).
 - Randall J. LeVeque (2014). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/classes/am583s2014/notes/>). University of Washington.
