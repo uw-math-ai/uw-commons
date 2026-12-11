@@ -1,0 +1,85 @@
+name: Lean API documentation
+
+on:
+  pull_request:
+    branches: [main]
+    paths: [".github/workflows/docs.yml", "docbuild/**"]
+  push:
+    branches: [main]
+    paths: ["UWCommons/**", "UWCommons.lean", "lean-toolchain", "lakefile.toml", "lake-manifest.json", "docbuild/**", ".github/workflows/docs.yml"]
+  schedule:
+    - cron: "38 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-api-docs-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Lean API documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      LAKE_CONFIG: ${{ github.workspace }}/scripts/lake-cache.toml
+      LAKE_RESTORE_ARTIFACTS: "true"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: ~/.elan/toolchains
+          key: lean-toolchain-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: .lake/packages
+          key: lean-sources-v1-${{ runner.os }}-${{ hashFiles('lake-manifest.json') }}
+      - uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: |
+            .lake/build
+            .lake/packages/*/.lake/build
+          key: uw-docs-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'docbuild/lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            uw-docs-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'docbuild/lakefile.toml') }}-
+            uw-lean-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-
+      - name: Build API pages
+        run: |
+          scripts/cache.sh
+          lake --dir docbuild update
+          lake --dir docbuild build UWCommons:docs
+          test -s docbuild/.lake/build/doc/index.html
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: docbuild/.lake/build/doc
+
+  publish:
+    name: Publish Lean API documentation
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy Pages
+        id: publish
+        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128

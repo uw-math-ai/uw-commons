@@ -19,7 +19,7 @@ The direct dependencies are [Mathlib](https://github.com/leanprover-community/ma
 
 ## Contribute a work
 
-See the [ordered roadmaps](roadmaps/) for formalization targets and [review criteria](REVIEWING.md) for how contributions are evaluated.
+See the [ordered roadmaps](roadmaps/) for formalization targets and [review criteria](REVIEWING.md) for how contributions are evaluated. The [Lean API documentation](https://uw-math-ai.github.io/uw-commons/) is generated from the library on `main`.
 
 Put each work in its own directory under `UWCommons/`, for example `UWCommons/AuthorShortTitle/`. Cite the original source and identify the theorem, section, or page formalized. Use an arXiv ID, DOI, or stable source link where available. Record attribution and applicable licenses when porting existing code.
 
