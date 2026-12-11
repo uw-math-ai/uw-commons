@@ -4,6 +4,11 @@ Victor Klee and George J. Minty, *How Good Is the Simplex Algorithm?*,
 UW Mathematics technical report 22 (1970), published in *Inequalities III*
 (1972), pp. 159–175. [Original scan](https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf).
 
+The pinned cslib-frontier dependency already proves the run length and optimality
+for Chvátal's presentation in
+[`dantzigRun_kleeMinty`](https://github.com/cslib-community/cslib-frontier/blob/3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c/CslibFrontier/Algorithms/Lean/Simplex/KleeMinty.lean).
+UW Commons will connect that result to a reusable geometric model of the deformed cube.
+
 ## 1. Feasible endpoint points
 
 In dimension `n`, use coordinates `Fin n → ℚ` with the first interval
@@ -16,16 +21,20 @@ positive-dimensional example. This is a normalized deformed-cube milestone.
 
 ## 2. Vertices and edges
 
-Characterize all extreme points and prove that two vertices share an edge
-exactly when their endpoint choices differ in one coordinate. Use a geometric
-definition of extreme point and edge, with a clear account of how the chosen
-rational or real model connects to the linear inequalities.
+Generalize the interval parameter to `0 < ε < 1/2` and preserve the endpoint
+construction. Characterize the extreme points and the adjacency of vertices
+where those geometric results are missing upstream. Use independent geometric
+definitions of extreme point and edge. Keep any remaining adjacency work
+separate if the vertex characterization is already a coherent milestone.
 
-## 3. Pivot rule and exponential trajectory
+## 3. Normalized coordinates and the existing simplex result
 
-Write down the dictionary and reduced costs for the selected Klee–Minty
-example and verify the change of variables to the chosen presentation.
-Specify the entering and leaving rules and their tie conditions. Prove the
-actual pivot trajectory starting at the designated initial basis, its length
-`2^n - 1`, and termination at an optimum. An improving path alone does
-not establish the behavior of a pivot rule.
+For Chvátal coordinates `x` and a zero-based index `i`, write
+`zᵢ = ∑_{j≤i} 10^(i-j) xⱼ` and `yᵢ = zᵢ / 100^i`. The inverse uses
+`x₀ = y₀` and `xᵢ = 100^i yᵢ - 10 * 100^(i-1) yᵢ₋₁` for positive
+indices. Prove feasibility equivalence with the normalized cube at
+`ε = 1/10` and identify the objective as a positive multiple of the final
+normalized coordinate. Reuse the upstream run-length theorem and make any
+statement about normalized pivot steps conditional on the corresponding
+dictionary and rule, since a geometric coordinate change alone says nothing
+about which pivot an algorithm picks.
