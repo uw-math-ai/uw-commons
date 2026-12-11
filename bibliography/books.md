@@ -207,6 +207,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jürgen Franke, Wolfgang Karl Härdle, Doug Martin, Sonderforschungsbereich-Stochastische Mathematische Modelle. (1984). [Robust and Nonlinear Time Series Analysis](<https://doi.org/10.1007/978-1-4615-7821-5>). Lecture notes in statistics.
 - Richard Startz (1984). [Study Guide to Accompany Dornbusch and Fischer: Macro-economics](<https://ci.nii.ac.jp/ncid/BA3652519X>). McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1985). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
+- Reese Martin, Francis E. Greulich, David Baumgartner, Donald P. Hanley (1985). **Timber Harvesting Alternatives**. Washington State University Cooperative Extension.
 - Joseph P. Romano, Andrew F. Siegel (1986). [Counterexamples in Probability and Statistics](<https://katalog.bibliothek.kit.edu/bib/6351>). Wadsworth & Brooks/Cole Advanced Books & Software.
 - Galen R. Shorack, Jon A. Wellner (1986). [Empirical Processes with Applications to Statistics](<https://lccn.loc.gov/85012428>). John Wiley & Sons.
 - Gunther Uhlmann (1986). [Microlocal Analysis and Scattering Theory](<https://hdl.handle.net/1783.1/63294>). VIII Escuela Latinoamericana de Matemáticas.
@@ -341,6 +342,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - R. Tyrrell Rockafellar (1998). [Network Flows and Monotropic Optimization](<https://sites.math.washington.edu/~rtr/papers/rtr102-NetworkFlows.pdf>). Athena Scientific.
 - R. Tyrrell Rockafellar, Roger J.-B. Wets (1998). [Variational Analysis](<https://doi.org/10.1007/978-3-642-02431-3>). Springer.
 - William Morris, Daniel Doak, Martha Groom, Peter Kareiva, John Fieberg, Leah Gerber, Peter Murphy, Diane Thomson (1999). [A Practical Handbook for Population Viability Analysis](<https://www.cbd.int/doc/pa/tools/A%20Practical%20Handbook%20for%20Population%20Viability%20Analysis.pdf>). The Nature Conservancy.
+- Francis E. Greulich, Donald P. Hanley, Joseph F. McNeel, David Baumgartner (1999). [A Primer for Timber Harvesting](<https://rex.libraries.wsu.edu/esploro/outputs/report/A-primer-for-timber-harvesting/99900502854001842>). Washington State University Cooperative Extension.
 - Jane Cronin, O’Malley, Robert, Jr. (1999). [Analyzing Multiscale Phenomena Using Singular Perturbation Methods](<https://doi.org/10.1090/psapm/056>). Proceedings of symposia in applied mathematics.
 - John H. Coates, Kenneth A. Ribet, Ralph Greenberg, Karl Rubin (1999). [Arithmetic Theory of Elliptic Curves](<https://doi.org/10.1007/bfb0093451>). Springer.
 - Richard F. Bass, Krzysztof Burdzy (1999). [Cutting Brownian Paths](<https://doi.org/10.1090/memo/0657>). Memoirs of the American Mathematical Society.
