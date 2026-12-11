@@ -10,7 +10,7 @@
     "1960s.jsonl": 1347,
     "1970s.jsonl": 1803,
     "1980s.jsonl": 2742,
-    "1990s.jsonl": 4835,
+    "1990s.jsonl": 4849,
     "2000s.jsonl": 9663,
     "2010s.jsonl": 14578,
     "2020s.jsonl": 12853,
@@ -19,12 +19,12 @@
   "link_coverage": {
     "citation_only": 12,
     "venue_only": 1453,
-    "work_url": 48046
+    "work_url": 48060
   },
   "partial_sources": [
     "department-biostatistics-after-2020"
   ],
-  "records": 49511,
+  "records": 49525,
   "records_by_evidence": {
     "1919-reprint-confirms-the-1915-citation-and-uw-byline": 1,
     "1919-reprint-identifies-bell-and-his-uw-affiliation": 2,
@@ -5079,6 +5079,7 @@
     "work-citation-and-page-range": 1,
     "work-level-journal-record-identifies-the-discussion-paper": 3,
     "working-group-organizer-lists-research-and-the-uw-coauthored-reports": 8,
+    "working-paper-byline-and-contemporaneous-uw-affiliation": 14,
     "working-paper-gives-the-full-author-names": 1,
     "workshop-abstract-documents-the-earlier-report-on-the-same-finite-complexes": 1,
     "workshop-announces-the-same-author-under-the-series-register-title": 1,
@@ -7252,7 +7253,7 @@
     "uw-course-title-page": 3,
     "uw-csde-1993-1996-report": 11,
     "uw-csde-author-title-page": 1,
-    "uw-csde-original-working-paper": 1,
+    "uw-csde-original-working-paper": 15,
     "uw-csde-seminar-abstract": 1,
     "uw-csde-working-paper-cover": 2,
     "uw-cse-technical-report-register": 2,
@@ -7807,7 +7808,7 @@
     "letter": 208,
     "manual": 1,
     "manuscript": 6,
-    "masters-thesis": 1050,
+    "masters-thesis": 1051,
     "mathematical-problem": 21,
     "other": 117,
     "preprint": 2558,
@@ -7832,7 +7833,7 @@
     "technical-report": 48,
     "thesis": 3,
     "undergraduate-thesis": 23,
-    "working-paper": 32
+    "working-paper": 45
   },
   "snapshot_date": "2026-12-11",
   "sources": {
