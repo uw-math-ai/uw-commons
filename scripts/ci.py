@@ -52,5 +52,11 @@ if __name__ == "__main__":
             module = ".".join(f"«{segment}»" for segment in segments)
             print(f"import all {module}")
         print(Path("scripts/AuditAxioms.lean").read_text())
+        scope = json.loads(os.getenv("UW_COMMONS_FORMALIZATION") or '{"results":[]}')
+        for result in scope["results"]:
+            if result["file"] in sources:
+                declaration = result["name"]
+                module = ".".join(PurePosixPath(result["file"]).with_suffix("").parts)
+                print(f"run_cmd verifyFormalizationTheorem `{declaration} `{module}")
     else:
         raise SystemExit("Usage: ci.py matrix | ci.py {files,audit} SHARD")

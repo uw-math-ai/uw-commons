@@ -20,3 +20,13 @@ inequality with the one in the paper. State the characterization of a
 relation contained in a subdifferential. Treat the empty relation explicitly
 where a construction starts from a point in the graph. The Banach-space
 maximality characterization is a later milestone.
+
+## 2. Complete the subdifferential characterization
+
+The containment result in section 1 is available on the library baseline.
+Bundle the complete characterization of maximal cyclically monotone
+relations on a real Banach space and its continuous dual with the
+maximal-monotonicity result and the uniqueness of the potential up to an
+additive constant. Compare statements and assumptions against the paper's
+numbered theorems and map them to public Lean declarations. Reuse the
+existing pairing theorem and Mathlib convex-analysis infrastructure.

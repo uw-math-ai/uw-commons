@@ -12,3 +12,13 @@ run_cmd do
           for axiomName in axs do
             unless allowed.contains axiomName do
               logError m!"{owner}: {name} depends on the unapproved axiom {axiomName}"
+
+open Lean Elab Command in
+meta def verifyFormalizationTheorem (name module : Name) : CommandElabM Unit := do
+  let env ← getEnv
+  let some (.thmInfo _) := env.find? name
+    | throwError "Completion record must identify a theorem: {name}"
+  let owner := (env.getModuleIdxFor? name).bind fun index =>
+    env.allImportedModuleNames[index.toNat]?
+  unless owner == some module do
+    throwError "Completion theorem {name} must be defined in {module}"

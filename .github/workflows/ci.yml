@@ -28,10 +28,25 @@ jobs:
     outputs:
       shards: ${{ steps.plan.outputs.shards }}
       sources: ${{ steps.plan.outputs.sources }}
+      formalization: ${{ steps.scope.outputs.report }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - name: Test formalization scope checks
+        run: python3 -B -m unittest discover -s scripts -p test_formalization_scope.py
+      - name: Check formalization scope and size
+        id: scope
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: |
+          report='{"results":[]}'
+          if [[ -n "$BASE_COMMIT" ]]; then
+            git fetch --no-tags --depth=1 origin "$BASE_COMMIT"
+            report=$(python3 scripts/formalization_scope.py "$BASE_COMMIT" HEAD)
+            echo "$report"
+          fi
+          printf 'report=%s\n' "$report" >> "$GITHUB_OUTPUT"
       - id: plan
         run: |
           printf 'shards=%s\n' "$(python3 scripts/ci.py matrix)" >> "$GITHUB_OUTPUT"
@@ -42,7 +57,7 @@ jobs:
     name: Lean shard ${{ matrix.shard }}
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
@@ -126,9 +141,10 @@ jobs:
             echo 'rebuilt=true' >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Audit library axioms
+      - name: Verify completion declarations and audit library axioms
         env:
           SHARD: ${{ matrix.shard }}
+          UW_COMMONS_FORMALIZATION: ${{ needs.plan.outputs.formalization }}
         run: |
           python3 scripts/ci.py audit "$SHARD" > "$RUNNER_TEMP/UWCommonsAudit.lean"
           lake env lean "$RUNNER_TEMP/UWCommonsAudit.lean"
