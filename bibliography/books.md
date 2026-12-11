@@ -372,9 +372,16 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume I](<https://doi.org/10.1017/cbo9780511610240>). Cambridge University Press.
 - Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume II](<https://doi.org/10.1017/cbo9780511610257>). Cambridge University Press.
 - Mathias Dewatripont, Lars Peter Hansen, Stephen J. Turnovsky (2003). [Advances in Economics and Econometrics: Theory and Applications, Eighth World Congress, Volume III](<https://doi.org/10.1017/cbo9780511610264>). Cambridge University Press.
+- Mark S. Handcock (2003). [Basic Distributional Concepts](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec2.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - Branko Grünbaum (2003). [Convex Polytopes, Second Edition](<https://doi.org/10.1007/978-1-4613-0019-9>). Graduate Texts in Mathematics 221, Springer, 2003.
 - J. L. Nazareth (2003). [Differentiable Optimization and Equation Solving](<https://doi.org/10.1007/b97521>). Springer eBooks.
 - László Lovász, József Pelikán, Katalin Vesztergombi (2003). [Discrete Mathematics](<https://doi.org/10.1007/b97469>). Undergraduate texts in mathematics.
+- Mark S. Handcock (2003). **Distributional Methods, Lecture 11**. University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
+- Mark S. Handcock (2003). **Distributional Methods, Lecture 12**. University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
+- Mark S. Handcock (2003). **Distributional Methods, Lecture 9**. University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
+- Mark S. Handcock (2003). [Estimating a Univariate Density](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec5.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
+- Mark S. Handcock (2003). [Estimating a Univariate Density Using Smoother Methods](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec6.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
+- Mark S. Handcock (2003). [Estimating a Univariate Distribution](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec4.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - J. Hoffmann-Jørgensen, Jon A. Wellner, Michael B. Marcus (2003). [High Dimensional Probability III](<https://doi.org/10.1007/978-3-0348-8059-6>). Birkhäuser Basel eBooks.
 - Theo S. Eicher, Stephen J. Turnovsky (2003). [Inequality and Growth: Theory and Policy Implications](<https://doi.org/10.7551/mitpress/3750.001.0001>). The MIT Press.
 - Gunther Uhlmann, editor (2003). [Inside Out: Inverse Problems and Applications](<https://doi.org/10.1017/9781009701310>). Cambridge University Press.
@@ -387,11 +394,16 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - James D. Murray (2003). [Mathematical Biology: II: Spatial Models and Biomedical Applications](<https://doi.org/10.1007/b98869>). Springer New York.
 - Eric Zivot, Jiahui Wang (2003). [Modeling Financial Time Series with S-PLUS](<https://link.springer.com/book/10.1007/978-0-387-21763-5>). Springer New York.
 - Bruce A. Finlayson (2003). [Nonlinear Analysis in Chemical Engineering](<https://www.chemecomp.com/resale/Nonlinear/index.htm>). Ravenna Park Publishing.
+- Mark S. Handcock (2003). [Nonparametric Regression](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec8.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - Andrew F. Siegel (2003). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA75173343>). McGraw-Hill/Irwin.
 - Andrew F. Siegel (2003). **Practical Business Statistics (Chinese translation of edition 5)**. McGraw-Hill/Irwin.
+- Mark S. Handcock (2003). [Problems and Solutions for Density Estimation](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec7.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - Arthur T. Benjamin, Jennifer J. Quinn (2003). [Proofs that Really Count](<https://doi.org/10.5948/9781614442080>). American Mathematical Society eBooks.
+- Mark S. Handcock (2003). [Random Variables and Distributions](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec1.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - Zelda B. Zabinsky (2003). [Stochastic Adaptive Search for Global Optimization](<https://doi.org/10.1007/978-1-4419-9182-9>). Nonconvex optimization and its applications.
+- Mark S. Handcock (2003). [The Relative Distribution](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec10.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - W. O. Criminale, T. L. Jackson, R. D. Joslin (2003). [Theory and Computation of Hydrodynamic Stability](<https://doi.org/10.1017/cbo9780511550317>). Cambridge University Press.
+- Mark S. Handcock (2003). [Working with Distributions](<https://sites.stat.washington.edu/people/handcock/594/Lectures/lec3.pdf>). University of Washington Center for Statistics and the Social Sciences, CSSS 594 / SOC 590C.
 - Gerald van Belle, Lloyd D. Fisher, Patrick J. Heagerty, Thomas Lumley (2004). [Biostatistics: A Methodology for the Health Sciences](<https://onlinelibrary.wiley.com/doi/book/10.1002/0471602396>). John Wiley & Sons.
 - Christopher B. Croke, Michael S. Vogelius, Gunther Uhlmann, Irena Lasiecka, editors (2004). [Geometric Methods in Inverse Problems and PDE Control](<https://doi.org/10.1007/978-1-4684-9375-7>). Springer.
 - Ronald S. Irving (2004). [Integers, Polynomials, and Rings](<https://doi.org/10.1007/b97633>). Springer eBooks.
