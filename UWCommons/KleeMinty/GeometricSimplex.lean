@@ -2,7 +2,8 @@ module
 
 public import Mathlib.Data.Set.Card
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
-public import UWCommons.KleeMinty.ConvexFace
+public import UWCommons.KleeMinty.ConvexGeometry.Facet
+public import UWCommons.KleeMinty.ConvexGeometry.SegmentAdjacent
 import UWCommons.KleeMinty.PathLength
 
 /-!
@@ -22,7 +23,7 @@ The `visits` field says the trajectory covers the full vertex set.
 
 public section
 
-open Set UWCommons.ConvexGeometry
+open Set UWCommons.KleeMinty.ConvexGeometry
 
 namespace UWCommons.KleeMinty
 
@@ -81,11 +82,11 @@ structure HamiltonianSimplexPath {d m length : ℕ} (P : Set (Fin d → K))
     GeometricSimplexPath P objective facetVar path where
   full_dimensional : affineSpan K P = ⊤
   polytope : P = convexHull K (range path)
-  facets : Nat.card {F : Set (Fin d → K) // IsFacetOf (K := K) P F} = m
+  facets : Nat.card {F : Set (Fin d → K) // IsFacetOf K P F} = m
   simple : ∀ x ∈ P.extremePoints K,
-    Nat.card {F : Set (Fin d → K) // IsFacetOf (K := K) P F ∧ x ∈ F} = d
+    Nat.card {F : Set (Fin d → K) // IsFacetOf K P F ∧ x ∈ F} = d
   presentation : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x
-  facet_variables : ∀ F, IsFacetOf (K := K) P F ↔ ∃! u, F = {x ∈ P | facetVar u x = 0}
+  facet_variables : ∀ F, IsFacetOf K P F ↔ ∃! u, F = {x ∈ P | facetVar u x = 0}
   visits : range path = P.extremePoints K
 
 end UWCommons.KleeMinty

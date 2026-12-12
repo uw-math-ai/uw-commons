@@ -1,15 +1,17 @@
 module
 
 public import UWCommons.KleeMinty.DictionaryBasis
-public import UWCommons.KleeMinty.ReflectedPath
+public import UWCommons.KleeMinty.GrayCode
 import all CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 
 /-!
 # Reflected endpoint choices in the simplex dictionaries
 
 This adapter translates Cslib Frontier's Gray bits and variable pairs into the
-endpoint choices and lifted variables of the normalized cube. The basis
-identification uses the pinned dictionary's public membership properties.
+endpoint choices and lifted variables of the normalized cube. The comparison
+unfolds Frontier's non-exposed definitions `flipped` and `var`. Basis membership
+and the pivot at the lowest zero bit then follow from Frontier's exported
+membership and pivot lemmas.
 -/
 
 public section

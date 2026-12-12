@@ -2,11 +2,11 @@ module
 
 public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.Objective
-public import PaperLib.Analysis.Holder.HilbertCurve.GrayCode
+public import UWCommons.KleeMinty.GrayCode
 public import PaperLib.Combinatorics.Words.GrayCode
-import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
-import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.Fin.Rev
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
@@ -45,92 +45,9 @@ private theorem lowerEndpoint_lt_upperEndpoint_of_two (hε₀ : 0 ≤ ε) (hε :
   change ε * a < 1 - ε * b
   linarith
 
-/-- The binary-reflected Gray code as a sequence of endpoint choices. -/
-@[expose] def reflectedChoices (n N : ℕ) (i : Fin n) : Bool :=
-  (grayCode N).testBit i
-
-private theorem reflectedChoices_xor_mask (N : ℕ) (i : Fin n) :
-    reflectedChoices n (N ^^^ (2 ^ (i.val + 1) - 1)) = flipChoice (reflectedChoices n N) i := by
-  funext j
-  have hmask := grayCode_two_pow_sub_one (d := i.val + 1) (by omega)
-  simp only [Nat.add_sub_cancel] at hmask
-  change (grayCode (N ^^^ (2 ^ (i.val + 1) - 1))).testBit j = _
-  rw [grayCode_xor, hmask, Nat.testBit_xor]
-  obtain rfl | hji := eq_or_ne j i
-  · simp [reflectedChoices]
-  · rw [Nat.testBit_two_pow_of_ne (Fin.val_ne_of_ne hji).symm,
-      Bool.xor_false, flipChoice_of_ne _ hji]
-    rfl
-
-/-- The reflected index of the neighbor that flips coordinate `i` is obtained by
-complementing all binary index bits through `i`. It is later in the order
-exactly when bit `i` of the starting index is zero. -/
-theorem exists_reflectedChoices_flipChoice (N : Fin (2 ^ n)) (i : Fin n) :
-    ∃ M : Fin (2 ^ n), reflectedChoices n M = flipChoice (reflectedChoices n N) i ∧
-      (N < M ↔ N.val.testBit i = false) := by
-  have hmask : 2 ^ (i.val + 1) - 1 < 2 ^ n := by
-    have hle : (2 : ℕ) ^ (i.val + 1) ≤ 2 ^ n := Nat.pow_le_pow_right (by decide) i.isLt
-    have hpos := Nat.two_pow_pos (i.val + 1)
-    omega
-  let M : Fin (2 ^ n) := ⟨N.val ^^^ (2 ^ (i.val + 1) - 1), Nat.xor_lt_two_pow N.isLt hmask⟩
-  refine ⟨M, reflectedChoices_xor_mask N i, ?_⟩
-  have hbit : M.val.testBit i = !N.val.testBit i := by
-    simp [M, Nat.testBit_xor, Nat.testBit_two_pow_sub_one]
-  have hagree (j : ℕ) (hj : i.val < j) : N.val.testBit j = M.val.testBit j := by
-    simp [M, Nat.testBit_xor, Nat.testBit_two_pow_sub_one, show ¬j < i.val + 1 by omega]
-  cases h : N.val.testBit i
-  · rw [h, Bool.not_false] at hbit
-    exact iff_of_true (Nat.lt_of_testBit i h hbit hagree) rfl
-  · rw [h, Bool.not_true] at hbit
-    exact iff_of_false (not_lt_of_gt (Nat.lt_of_testBit i hbit h fun j hj => (hagree j hj).symm))
-      Bool.false_ne_true.symm
-
-/-- Incrementing the index flips the endpoint at its lowest zero bit. -/
-theorem reflectedChoices_succ_of_lowest_zero {N : ℕ} {i : Fin n} (hi : N.testBit i = false)
-    (hfirst : ∀ j < (i : ℕ), N.testBit j = true) :
-    reflectedChoices n (N + 1) = flipChoice (reflectedChoices n N) i := by
-  rw [← reflectedChoices_xor_mask]
-  congr 1
-  apply Nat.eq_of_testBit_eq
-  intro j
-  rw [Nat.testBit_add_one_of_lowest hi hfirst, Nat.testBit_xor, Nat.testBit_two_pow_sub_one]
-  by_cases hj : j ≤ i.val <;> simp [hj, show j < i.val + 1 ↔ j ≤ i.val from Nat.lt_succ_iff]
-
-/-- Each index other than the last has a lowest zero bit in the dimension. -/
-theorem exists_lowest_zero {N : ℕ} (hN : N < 2 ^ n - 1) :
-    ∃ i : Fin n, N.testBit i = false ∧ ∀ j < (i : ℕ), N.testBit j = true := by
-  have hzero : ∃ j, j < n ∧ N.testBit j = false := by
-    by_contra! h
-    have heq : N = 2 ^ n - 1 := by
-      apply Nat.eq_of_testBit_eq
-      intro j
-      rw [Nat.testBit_two_pow_sub_one]
-      by_cases hj : j < n
-      · simp [hj, Bool.eq_true_of_not_eq_false (h j hj)]
-      · have hlt : N < 2 ^ j :=
-          (hN.trans_le (Nat.sub_le _ _)).trans_le (Nat.pow_le_pow_right (by decide) (Nat.le_of_not_gt hj))
-        simp [hj, Nat.testBit_lt_two_pow hlt]
-    omega
-  have hj := Nat.find_spec hzero
-  refine ⟨⟨Nat.find hzero, hj.1⟩, hj.2, fun j hj' => ?_⟩
-  exact Bool.eq_true_of_not_eq_false fun h => Nat.find_min hzero hj' ⟨hj'.trans hj.1, h⟩
-
 /-- The vertex in the reflected order at index `N`, with arbitrary deformation parameter. -/
 @[expose] def reflectedVertex (ε : K) (n N : ℕ) : Fin n → K :=
   endpointPointOver ε (reflectedChoices n N)
-
-/-- Reversal flips the last choice of the reflected Gray code. -/
-theorem reflectedChoices_reverse {N : ℕ} (hN : N < 2 ^ (n + 1)) :
-    reflectedChoices (n + 1) (2 ^ (n + 1) - 1 - N) =
-      flipChoice (reflectedChoices (n + 1) N) (Fin.last n) := by
-  funext i
-  rw [reflectedChoices, grayCode_two_pow_sub_one_sub (Nat.succ_pos n) hN,
-    Nat.succ_sub_one, Nat.testBit_xor]
-  induction i using Fin.lastCases with
-  | last => simp [reflectedChoices]
-  | cast i =>
-    rw [flipChoice_of_ne _ i.castSucc_ne_last, reflectedChoices, Fin.val_castSucc,
-      Nat.testBit_two_pow_of_ne i.isLt.ne', Bool.xor_false]
 
 /-- The dictionary bits read from low to high are PaperLib's reflected words in
 reverse coordinate order. -/
@@ -266,20 +183,9 @@ theorem reflectedVertex_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : �
 /-- Consecutive reflected vertices are joined by a geometric edge for every allowed deformation. -/
 theorem adjacent_reflectedVertex_succ (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {N : ℕ}
     (hN : N < 2 ^ n - 1) : Adjacent ε (reflectedVertex ε n N) (reflectedVertex ε n (N + 1)) := by
-  have hs : N + 1 < 2 ^ n := by omega
-  have hxor := grayCode_xor_grayCode_succ N
-  let j := padicValNat 2 (N + 1)
-  have hx : grayCode N ^^^ grayCode (N + 1) = 2 ^ j := hxor
-  have hj : j < n := by
-    have hb := Nat.xor_lt_two_pow (grayCode_lt_two_pow_iff.mpr (Nat.lt_of_succ_lt hs))
-      (grayCode_lt_two_pow_iff.mpr hs)
-    rw [hx] at hb
-    exact (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp hb
-  apply (adjacent_endpointPoint_iff hε₀ hε _ _).mpr
-  refine ⟨⟨j, hj⟩, ?_, fun i hi => testBit_grayCode_eq_succ_of_ne hx (Fin.val_ne_of_ne hi)⟩
-  change (grayCode N).testBit j ≠ (grayCode (N + 1)).testBit j
-  rw [testBit_grayCode_succ_at_step hx]
-  cases (grayCode N).testBit j <;> decide
+  obtain ⟨i, hi, hfirst⟩ := exists_lowest_zero hN
+  rw [reflectedVertex, reflectedVertex, reflectedChoices_succ_of_lowest_zero hi hfirst]
+  exact adjacent_flipChoice hε₀ hε _ i
 
 /-- The last coordinate strictly increases along the entire reflected path. -/
 theorem reflectedVertex_last_strictMono (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ) :
@@ -397,5 +303,32 @@ theorem isGreatest_increasingEdgePath_length (hε₀ : 0 < ε) (hε : ε < 1 / 2
       exact adjacent_reflectedVertex_succ hε₀.le hε i.isLt
   · rintro k ⟨_, _, hp⟩
     exact hp.length_le hε₀.le hε
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- The four vertices in the order printed by Klee and Minty in §4, p. 163. -/
+theorem reflectedVertex_two (ε : K) :
+    (fun i : Fin 4 => reflectedVertex ε 2 i) =
+      ![![0, 0], ![1, ε], ![1, 1 - ε], ![0, 1]] := by
+  funext i j
+  refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun k => k.elim0) j) j
+  all_goals
+    simp only [reflectedVertex, endpointPointOver_zero, endpointPointOver_succ,
+      Fin.castSucc_zero]
+    fin_cases i <;> norm_num [reflectedChoices, grayCode_def,
+      lowerEndpointOver, upperEndpointOver, Nat.testBit, Nat.shiftRight_eq_div_pow]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- The eight vertices in the order printed by Klee and Minty in §4, p. 163. -/
+theorem reflectedVertex_three (ε : K) :
+    (fun i : Fin 8 => reflectedVertex ε 3 i) =
+      ![![0, 0, 0], ![1, ε, ε ^ 2], ![1, 1 - ε, ε * (1 - ε)], ![0, 1, ε],
+        ![0, 1, 1 - ε], ![1, 1 - ε, 1 - ε * (1 - ε)], ![1, ε, 1 - ε ^ 2], ![0, 0, 1]] := by
+  funext i j
+  refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun k => Fin.cases ?_ (fun l => l.elim0) k) j) j
+  all_goals
+    simp only [reflectedVertex, endpointPointOver_zero, endpointPointOver_succ,
+      Fin.castSucc_zero, Fin.castSucc_succ]
+    fin_cases i <;> norm_num [reflectedChoices, grayCode_def,
+      lowerEndpointOver, upperEndpointOver, Nat.testBit, Nat.shiftRight_eq_div_pow, pow_two]
 
 end UWCommons.KleeMinty

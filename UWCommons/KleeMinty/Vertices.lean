@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Analysis.Convex.Extreme
+public import Mathlib.Data.Set.Card
+import Mathlib.Data.Fintype.BigOperators
 public import UWCommons.KleeMinty.Convex
 
 /-!
@@ -132,6 +134,18 @@ noncomputable def endpointVertexEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     (endpointVertexEquiv hε₀ hε a).val = endpointPointOver ε a := by
   unfold endpointVertexEquiv
   rfl
+
+/-- The extreme points form a finite set. -/
+theorem finite_extremePoints (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    ((feasibleSet ε n).extremePoints K).Finite := by
+  let : Finite ((feasibleSet ε n).extremePoints K) := Finite.of_equiv _ (endpointVertexEquiv hε₀ hε)
+  exact Set.toFinite _
+
+/-- There are two endpoint choices at each coordinate, giving exactly `2 ^ n` vertices. -/
+theorem ncard_extremePoints (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    ((feasibleSet ε n).extremePoints K).ncard = 2 ^ n := by
+  rw [← Nat.card_coe_set_eq, ← Nat.card_congr (endpointVertexEquiv hε₀ hε),
+    Nat.card_eq_fintype_card, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin]
 
 /-- For the normalized successive-interval construction, the
 chosen bound is active in Tau Ceti's sense, and positive interval width

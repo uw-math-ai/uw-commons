@@ -1,12 +1,13 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import UWCommons.KleeMinty.ConvexGeometry.SegmentAdjacent
+public import UWCommons.KleeMinty.EndpointChoices
 public import UWCommons.KleeMinty.Faces
 import Mathlib.Analysis.Convex.Segment
-import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Ring
 import UWCommons.KleeMinty.PathLength
-import UWCommons.KleeMinty.Polyhedron
+import UWCommons.KleeMinty.Polyhedron.Face
 
 /-!
 # The graph of the deformed cube
@@ -23,7 +24,7 @@ Simplex Algorithm?* ([proceedings scan][KleeMinty]).
 
 public section
 
-open Set UWCommons.ConvexGeometry
+open Set UWCommons.KleeMinty.ConvexGeometry
 
 namespace UWCommons.KleeMinty.DeformedCube
 
@@ -59,7 +60,7 @@ theorem exists_mem_openSegment_of_activeBounds_subset {x y : Fin n → K}
       TauCeti.activeSet (constraintNormal ε) constraintThreshold y) :
     ∃ z ∈ feasibleSet ε n, x ∈ openSegment K y z := by
   rw [feasibleSet_eq_polyhedron] at hx ⊢
-  exact UWCommons.Polyhedron.exists_mem_openSegment_of_activeSet_subset hx hy
+  exact UWCommons.KleeMinty.Polyhedron.exists_mem_openSegment_of_activeSet_subset hx hy
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 private theorem lowerBound_eq_of_tight_before {x y : Fin n → K} (i : Fin n)
@@ -216,41 +217,12 @@ theorem adjacent_iff_exists_choices (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
   · rintro ⟨a, b, rfl, rfl, h⟩
     exact (adjacent_endpointPoint_iff hε₀ hε a b).mpr h
 
-/-- Flip the choice at `i` and leave every other choice as it was. -/
-@[expose] def flipChoice (a : Fin n → Bool) (i : Fin n) : Fin n → Bool :=
-  Function.update a i (!a i)
-
-@[simp] theorem flipChoice_same (a : Fin n → Bool) (i : Fin n) : flipChoice a i i = !a i := by
-  simp [flipChoice]
-
-@[simp] theorem flipChoice_of_ne (a : Fin n → Bool) {i j : Fin n} (h : j ≠ i) :
-    flipChoice a i j = a j := by
-  simp [flipChoice, h]
-
 /-- Flipping any one choice moves from an endpoint point to an adjacent vertex. -/
 theorem adjacent_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) (i : Fin n) :
     Adjacent ε (endpointPointOver ε a) (endpointPointOver ε (flipChoice a i)) :=
   (adjacent_endpointPoint_iff hε₀ hε _ _).mpr
     ⟨i, by simpa only [flipChoice_same] using (Bool.not_ne_self (a i)).symm,
       fun _ hj => (flipChoice_of_ne a hj).symm⟩
-
-/-- The neighbors of an endpoint vertex are exactly its one-choice flips. -/
-theorem adjacent_endpointPoint_iff_exists_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (a : Fin n → Bool) (y : Fin n → K) :
-    Adjacent ε (endpointPointOver ε a) y ↔
-      ∃ i, endpointPointOver ε (flipChoice a i) = y := by
-  constructor
-  · intro h
-    obtain ⟨b, c, hb, rfl, i, hi, hoff⟩ := (adjacent_iff_exists_choices hε₀ hε).mp h
-    obtain rfl : b = a := endpointPoint_injective_of_lt_half hε₀ hε n hb
-    refine ⟨i, congrArg (endpointPointOver ε) ?_⟩
-    funext j
-    obtain rfl | hj := eq_or_ne j i
-    · rw [flipChoice_same]
-      exact (Bool.eq_not_iff.mpr hi.symm).symm
-    · rw [flipChoice_of_ne _ hj, hoff j hj]
-  · rintro ⟨i, rfl⟩
-    exact adjacent_flipChoice hε₀ hε a i
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Flipping a choice leaves the interval at the flipped coordinate unchanged. -/
@@ -327,14 +299,12 @@ path has at most one edge fewer than the cube has vertices. -/
 theorem IncreasingEdgePath.length_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {objective : (Fin n → K) →ₗ[K] K} {k : ℕ} {p : Fin (k + 1) → Fin n → K}
     (hp : IncreasingEdgePath ε objective p) : k ≤ 2 ^ n - 1 := by
-  let vertexEquiv := endpointVertexEquiv hε₀ hε (n := n)
-  let : Finite ((feasibleSet ε n).extremePoints K) := Finite.of_equiv _ vertexEquiv
+  let : Finite ((feasibleSet ε n).extremePoints K) := finite_extremePoints hε₀ hε
   let visit (i : Fin (k + 1)) : (feasibleSet ε n).extremePoints K := ⟨p i, hp.1 i⟩
   have hmono : StrictMono ((fun x : (feasibleSet ε n).extremePoints K => objective x.val) ∘ visit) :=
     hp.2.1
   have hcard := path_length_lt_card hmono
-  rw [← Nat.card_congr vertexEquiv, Nat.card_eq_fintype_card,
-    Fintype.card_fun, Fintype.card_bool, Fintype.card_fin] at hcard
+  rw [Nat.card_coe_set_eq, ncard_extremePoints hε₀ hε] at hcard
   exact Nat.le_sub_one_of_lt hcard
 
 end UWCommons.KleeMinty

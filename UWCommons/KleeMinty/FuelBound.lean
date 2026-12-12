@@ -21,7 +21,11 @@ coordinate and twice as many variables as rows in standard form. The variables
 are the original coordinates and one slack per row. Mathlib’s exponential growth
 bound and Cslib Frontier’s
 `dantzigRun_kleeMinty` give eventual exhaustion of any polynomial pivot budget
-in these two counts along the cube family.
+in these two counts along the cube family. This gives the polynomial-budget
+consequence announced on p. 159 of Klee and Minty's *How Good Is the Simplex
+Algorithm?* from the cube bound on p. 174, equation (36) ([proceedings scan][KleeMinty]).
+
+[KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
 
 public section

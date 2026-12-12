@@ -4,6 +4,7 @@ public import UWCommons.KleeMinty.GeometricSimplex
 public import UWCommons.KleeMinty.ReflectedPath
 public import UWCommons.KleeMinty.ScaledFacets
 import UWCommons.KleeMinty.Hull
+import UWCommons.KleeMinty.HypercubeGraph
 import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
 import Mathlib.Tactic.FieldSimp
 

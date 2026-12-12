@@ -77,18 +77,6 @@ theorem normalizedVisit_eq_frontier_dictionary (n fuel : ℕ) :
   · rw [min_eq_left h.le]
   · rw [min_eq_right (Nat.le_of_not_gt h)]
 
-/-- An improving step with a unique gradient-maximizing neighbor in the lifted
-dictionary units. The objective is `orientation` times coordinate `i`. -/
-@[expose] def StrictGradientStep {n : ℕ} (D : Dictionary (Fin (n + n)) K)
-    (i : Fin n) (orientation : K) (z : Fin n → K) : Prop :=
-  (∀ y, Adjacent (1 / 10) (dictionaryPoint D) y →
-    ∃! u, u ∉ D.basis ∧ 0 < liftDictionary y u) ∧
-  ∃ s ∉ D.basis, Adjacent (1 / 10) (dictionaryPoint D) z ∧ 0 < liftDictionary z s ∧
-    0 < orientation * nonbasicGradient D i s z ∧
-    ∀ ⦃y⦄, Adjacent (1 / 10) (dictionaryPoint D) y → y ≠ z →
-      ∀ u ∉ D.basis, 0 < liftDictionary y u →
-        orientation * nonbasicGradient D i u y < orientation * nonbasicGradient D i s z
-
 /-- Full normalized worst-case statement for the imported dictionary rule.
 The `run` field identifies each indexed dictionary used in the pivot and
 gradient fields with the corresponding output of the slack-start run.
@@ -551,18 +539,21 @@ theorem dantzigStep_strictly_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^
   have hnext : vertex (K := K) (n + 1) (N + 1) = z := hunique _ ⟨hadj, hpos⟩
   exact hne (hyz.trans hnext.symm)
 
-/-- The selected pivot is a strict geometric gradient step in the dictionary units. -/
-theorem dantzigStep_strictGradientStep {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
-    StrictGradientStep (vertexDictionary (K := K) (n + 1) N) (Fin.last n) 1
-      (vertex (K := K) (n + 1) (N + 1)) := by
+/-- The selected dictionary pivot is a strict simplex step with the lifted
+facet variables and the last coordinate as the affine objective. -/
+theorem dantzigStep_isStrictSimplexStep {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
+    IsStrictSimplexStep (feasibleSet (1 / 10 : K) (n + 1))
+      (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable
+      (vertex (K := K) (n + 1) N) (vertex (K := K) (n + 1) (N + 1)) := by
   obtain ⟨r, s, hstep, _, hadj⟩ := dantzigStep_edge (K := K) hN
   have he := ((vertexDictionary _ N).dantzigStep_eq_pivot_iff.mp hstep).1
   have hs := ((vertexDictionary _ N).dantzigEntering_eq_some_iff.mp he).1
   obtain ⟨hpos, hgrad, hmax⟩ := dantzigStep_strictly_maximizes_nonbasic_gradient hN hstep
-  refine ⟨fun _ => adjacent_vertex_unique_nonbasic_pos (by omega), s, hs, hadj, hpos, ?_, ?_⟩
-  · simpa only [one_mul] using hgrad
-  · intro y hy hne u hu hpositive
-    simpa only [one_mul] using hmax hy hne u hu hpositive
+  have hN' : N < 2 ^ (n + 1) := by omega
+  simp only [IsStrictSimplexStep, dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN',
+    LinearMap.coe_toAffineMap, LinearMap.proj_apply]
+  exact ⟨fun _ => adjacent_vertex_unique_nonbasic_pos hN', s, hs, hadj, hpos, hgrad,
+    fun _ hy hne u hu => hmax hy hne u hu.1 hu.2⟩
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 private theorem reflectedFacetWeight_tenth (n : ℕ) :
@@ -570,28 +561,6 @@ private theorem reflectedFacetWeight_tenth (n : ℕ) :
   funext i
   rw [reflectedFacetWeight, ← inv_pow, one_div, inv_inv, pow_mul, scale]
   norm_num
-
-/-- Reversing an edge of the run strictly maximizes the nonbasic gradient
-for the negated objective, using the same facet variables as the forward run. -/
-theorem reverse_strictGradientStep {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
-    StrictGradientStep (vertexDictionary (K := K) (n + 1) (N + 1)) (Fin.last n) (-1)
-      (vertex (K := K) (n + 1) N) := by
-  have hprev : N < 2 ^ (n + 1) := by omega
-  have hnext : N + 1 < 2 ^ (n + 1) := by omega
-  have h := (reflected_symmetric_simplex_step (ε := (1 / 10 : K))
-    (by norm_num) (by norm_num) hN).2
-  rw [reflectedFacetWeight_tenth, reflectedVertex_eq_dantzig_vertex hprev,
-    reflectedVertex_eq_dantzig_vertex hnext] at h
-  change IsStrictSimplexStep (feasibleSet (1 / 10 : K) (n + 1))
-    (-(LinearMap.proj (R := K) (φ := fun _ : Fin (n + 1) => K) (Fin.last n)).toAffineMap)
-    dictionaryFacetVariable (vertex (K := K) (n + 1) (N + 1)) (vertex (K := K) (n + 1) N) at h
-  have hzero (u : Fin ((n + 1) + (n + 1))) :
-      liftDictionary (dictionaryPoint (vertexDictionary (K := K) (n + 1) (N + 1))) u = 0 ↔
-        u ∉ (vertexDictionary (K := K) (n + 1) (N + 1)).basis :=
-    liftDictionary_vertex_eq_zero_iff hnext
-  simpa only [IsStrictSimplexStep, StrictGradientStep, Adjacent, dictionaryFacetVariable_apply,
-    hzero, vertex, nonbasicGradient, LinearMap.coe_toAffineMap, LinearMap.proj_apply,
-    FunLike.coe_neg, Pi.neg_apply, neg_sub_neg, neg_one_mul, ← neg_div, neg_sub, and_imp] using h
 
 /-- The terminal dictionary projects to the unique maximizer over the whole normalized cube. -/
 theorem vertex_terminal_eq_lastUnit (n : ℕ) :
@@ -705,14 +674,16 @@ nonbasic gradient, and the previous vertex uniquely maximizes the gradient
 of the negated objective, with the same lifted facet variables. -/
 theorem normalized_symmetric_simplex_path (n : ℕ) :
     let d := n + 1
+    let P := feasibleSet (1 / 10 : K) d
+    let objective : (Fin d → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
     let path := fun k : Fin (2 ^ d) => normalizedVisit (K := K) d k
-    (∀ y, y ∈ (feasibleSet (1 / 10) d).extremePoints K ↔ ∃! k, path k = y) ∧
+    (∀ y, y ∈ P.extremePoints K ↔ ∃! k, path k = y) ∧
       StrictMono (fun k => path k (Fin.last n)) ∧
       ∀ k < 2 ^ d - 1,
-        StrictGradientStep (Chvatal.vertexDictionary (K := K) d k) (Fin.last n) 1
-          (normalizedVisit (K := K) d (k + 1)) ∧
-        StrictGradientStep (Chvatal.vertexDictionary (K := K) d (k + 1)) (Fin.last n) (-1)
-          (normalizedVisit (K := K) d k) := by
+        IsStrictSimplexStep P objective dictionaryFacetVariable
+          (normalizedVisit (K := K) d k) (normalizedVisit (K := K) d (k + 1)) ∧
+        IsStrictSimplexStep P (-objective) dictionaryFacetVariable
+          (normalizedVisit (K := K) d (k + 1)) (normalizedVisit (K := K) d k) := by
   have hw := normalized_dantzig_worst_case (K := K) (n + 1)
   refine ⟨?_, ?_, ?_⟩
   · intro y
@@ -722,9 +693,15 @@ theorem normalized_symmetric_simplex_path (n : ℕ) :
   · intro a b hab
     exact hw.improving hab b.isLt (Fin.last n) rfl
   · intro k hk
-    rw [normalizedVisit_eq_vertex (by omega : k + 1 < 2 ^ (n + 1)),
-      normalizedVisit_eq_vertex (by omega : k < 2 ^ (n + 1))]
-    exact ⟨Chvatal.dantzigStep_strictGradientStep hk, Chvatal.reverse_strictGradientStep hk⟩
+    have hk' : k < 2 ^ (n + 1) := by omega
+    have hnext : k + 1 < 2 ^ (n + 1) := by omega
+    rw [normalizedVisit_eq_vertex hnext, normalizedVisit_eq_vertex hk']
+    refine ⟨Chvatal.dantzigStep_isStrictSimplexStep hk, ?_⟩
+    have h := (reflected_symmetric_simplex_step (ε := (1 / 10 : K))
+      (by norm_num) (by norm_num) hk).2
+    rw [Chvatal.reflectedFacetWeight_tenth, reflectedVertex_eq_dantzig_vertex hk',
+      reflectedVertex_eq_dantzig_vertex hnext] at h
+    exact h
 
 /-- The projection of Frontier's Dantzig run is a strict Hamiltonian simplex path.
 The feasible region, affine objective and facet variables are those of the
@@ -759,16 +736,10 @@ theorem isGreatest_normalized_simplex_path_length (n : ℕ) :
         (path : Fin (k + 1) → Fin d → K), GeometricSimplexPath P objective facetVar path}
       (2 ^ d - 1) := by
   dsimp only
-  have hw := normalized_dantzig_worst_case (K := K) (n + 1)
-  have hrange : (feasibleSet (1 / 10 : K) (n + 1)).extremePoints K =
-      range (fun i : Fin (2 ^ (n + 1)) => normalizedVisit (K := K) (n + 1) i) :=
-    Set.ext hw.extreme_iff
-  have hfinite : ((feasibleSet (1 / 10 : K) (n + 1)).extremePoints K).Finite :=
-    hrange.symm ▸ finite_range _
   refine ⟨⟨_, _, _, (normalized_hamiltonian_simplex_path (K := K) n).toGeometricSimplexPath⟩, ?_⟩
   rintro k ⟨_, _, _, hpath⟩
-  have hlt := hpath.length_lt_ncard hfinite
-  rw [hrange, ncard_range_of_injective hw.distinct, Nat.card_fin] at hlt
+  have hlt := hpath.length_lt_ncard (finite_extremePoints Chvatal.tenth_nonneg Chvatal.tenth_lt_half)
+  rw [ncard_extremePoints Chvatal.tenth_nonneg Chvatal.tenth_lt_half] at hlt
   omega
 
 /-- For each positive dimension `d`, a simple real `d`-polytope with `d + d` facets

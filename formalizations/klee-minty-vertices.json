@@ -11,6 +11,11 @@
           "file": "UWCommons/KleeMinty/Vertices.lean"
         },
         {
+          "reference": "§4, pp. 162–163, the successive-interval d-cube has exactly 2^d vertices. The proof counts the finite endpoint choices under the equivalence with the geometric extreme points.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.ncard_extremePoints",
+          "file": "UWCommons/KleeMinty/Vertices.lean"
+        },
+        {
           "reference": "§2, p. 160, one-dimensional faces, §4, pp. 162–163, combinatorial equivalence to a cube, and §7, p. 171, adjacency by one facet variable becoming positive. Nondegenerate segment faces join exactly the endpoint points differing in one choice. The proof uses the classification of convex faces by their tight bounds and Tau Ceti's segment endpoint criterion.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.adjacent_iff_exists_choices",
           "file": "UWCommons/KleeMinty/Graph.lean"
@@ -26,7 +31,7 @@
           "file": "UWCommons/KleeMinty/HypercubeGraph.lean"
         },
         {
-          "reference": "§4, pp. 162–163, cube case of the combinatorial equivalence with [0,1] × P. Every nonempty convex face is specified by a unique partial assignment of endpoint bounds. The local endpointParameter encodes these bounds by 0 and 1 in the successive interval interpolation. UWCommons.Polyhedron.exists_eq_polyhedron_inter_activeSet proves the ordered-field face characterization using Tau Ceti's local slack estimate.",
+          "reference": "§4, pp. 162–163, cube case of the combinatorial equivalence with [0,1] × P. Every nonempty convex face is specified by a unique partial assignment of endpoint bounds. The local endpointParameter encodes these bounds by 0 and 1 in the successive interval interpolation. UWCommons.KleeMinty.Polyhedron.exists_eq_polyhedron_inter_activeSet proves the ordered-field face characterization using Tau Ceti's local slack estimate.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.nonempty_convex_face_iff_existsUnique",
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
@@ -126,6 +131,16 @@
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
+          "reference": "§4, p. 163, the four vertices of the printed increasing path for d = 2, in the printed order. The theorem computes the entire path at an arbitrary value of ε.",
+          "declaration": "UWCommons.KleeMinty.reflectedVertex_two",
+          "file": "UWCommons/KleeMinty/ReflectedPath.lean"
+        },
+        {
+          "reference": "§4, p. 163, the eight vertices of the printed increasing path for d = 3, in the printed order. The theorem computes the entire path at an arbitrary value of ε.",
+          "declaration": "UWCommons.KleeMinty.reflectedVertex_three",
+          "file": "UWCommons/KleeMinty/ReflectedPath.lean"
+        },
+        {
           "reference": "§2, pp. 160–161, length and height of increasing edge paths, and §4, pp. 162–164, the deformed cube has height 2^d − 1. The reflected path attains this length for the last coordinate, and strict improvement bounds any path for any linear objective by the number of vertices minus one.",
           "declaration": "UWCommons.KleeMinty.isGreatest_increasingEdgePath_length",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
@@ -156,7 +171,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, p. 173, inequality (33) and scalings (34)–(35), specialized to δ = 1/10 and τ = 100^n for the extension from dimension n to n+1. The absolute gradient of an edge changing only the appended bound is strictly smaller than one tenth of that of every oriented prefix edge.",
+          "reference": "§7, p. 173, inequality (33) and scalings (34)–(35), specialized to δ = 1/10 and τ = 100^n for the extension from dimension n to n+1. The absolute gradient of an edge changing only the appended bound is strictly smaller than one tenth of the absolute gradient of every oriented edge in the lower-dimensional prefix cube, measured there before the extension.",
           "declaration": "UWCommons.KleeMinty.Chvatal.appendFacet_gradient_lt_scaled_prefix_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },

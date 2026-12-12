@@ -26,7 +26,7 @@ open Finset
 
 namespace UWCommons.KleeMinty.Chvatal
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [Field K]
 
 open DeformedCube
 
@@ -35,13 +35,12 @@ variable {n : ℕ}
 /-- The dilation at the zero-based coordinate `i`. -/
 @[expose] def scale (i : ℕ) : K := 100 ^ i
 
+variable [LinearOrder K] [IsStrictOrderedRing K] in
 theorem scale_pos (i : ℕ) : 0 < (scale i : K) := by
   exact pow_pos (by norm_num : (0 : K) < 100) i
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
 @[simp] theorem scale_zero : (scale 0 : K) = 1 := pow_zero _
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem scale_succ (i : ℕ) : (scale (i + 1) : K) = 100 * scale i := by
   rw [scale, pow_succ', ← scale]
 
@@ -49,7 +48,6 @@ theorem scale_succ (i : ℕ) : (scale (i + 1) : K) = 100 * scale i := by
 @[expose] def weightedPrefix (x : Fin n → K) (i : Fin n) : K :=
   ∑ j ∈ Iic i, 10 ^ ((i : ℕ) - j) * x j
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
 @[simp] theorem weightedPrefix_zero (x : Fin (n + 1) → K) :
     weightedPrefix x 0 = x 0 := by
   rw [weightedPrefix, Iic_eq_cons_Iio, sum_cons,
@@ -60,7 +58,6 @@ private theorem Iio_succ_eq_Iic_castSucc (i : Fin n) : Iio i.succ = Iic i.castSu
   rw [← Fin.orderSucc_castSucc, Iio_succ_eq_Iic_of_not_isMax]
   exact not_isMax_iff.mpr ⟨Fin.last n, Fin.castSucc_lt_last i⟩
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem weightedPrefix_succ (x : Fin (n + 1) → K) (i : Fin n) :
     weightedPrefix x i.succ = x i.succ + 10 * weightedPrefix x i.castSucc := by
   rw [weightedPrefix, Iic_eq_cons_Iio, sum_cons, Nat.sub_self, pow_zero, one_mul,
@@ -83,23 +80,28 @@ theorem weightedPrefix_succ (x : Fin (n + 1) → K) (i : Fin n) :
 @[expose] def denormalize (y : Fin n → K) (i : Fin n) : K :=
   scale i * (y i - lowerBound (1 / 10) i y)
 
+variable [CharZero K]
+
+/-- The coordinate scale is invertible in a field of characteristic zero. -/
+theorem scale_ne_zero (i : ℕ) : (scale i : K) ≠ 0 :=
+  pow_ne_zero i (by norm_num)
+
 theorem scale_mul_normalize (x : Fin n → K) (i : Fin n) :
     scale i * normalize x i = weightedPrefix x i := by
-  rw [normalize, mul_div_cancel₀ _ (scale_pos i).ne']
+  rw [normalize, mul_div_cancel₀ _ (scale_ne_zero i)]
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
+omit [CharZero K] in
 @[simp] theorem normalize_zero (x : Fin (n + 1) → K) : normalize x 0 = x 0 := by
   simp [normalize]
 
 /-- At the successor coordinate, the previous normalized coordinate enters with factor `1/10`. -/
 theorem normalize_succ (x : Fin (n + 1) → K) (i : Fin n) :
     normalize x i.succ = x i.succ / scale i.succ + (1 / 10) * normalize x i.castSucc := by
-  have hi := scale_pos (K := K) i
   simp only [normalize, weightedPrefix_succ, Fin.val_succ, scale_succ, Fin.val_castSucc]
-  field_simp
+  field_simp [scale_ne_zero i]
   ring
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
+omit [CharZero K] in
 @[simp] theorem denormalize_zero (y : Fin (n + 1) → K) : denormalize y 0 = y 0 := by
   simp [denormalize]
 
@@ -118,7 +120,7 @@ theorem denormalize_succ (y : Fin (n + 1) → K) (i : Fin n) :
     | zero => simp
     | succ i =>
       rw [denormalize, lowerBound_succ, lowerEndpointOver, normalize_succ, add_sub_cancel_right,
-        mul_div_cancel₀ _ (scale_pos i.succ).ne']
+        mul_div_cancel₀ _ (scale_ne_zero i.succ)]
 
 @[simp] theorem normalize_denormalize (y : Fin n → K) : normalize (denormalize y) = y := by
   funext i
@@ -128,7 +130,7 @@ theorem denormalize_succ (y : Fin (n + 1) → K) (i : Fin n) :
     induction i using Fin.induction with
     | zero => simp
     | succ i ih =>
-      rw [normalize_succ, ih, denormalize, mul_div_cancel_left₀ _ (scale_pos i.succ).ne',
+      rw [normalize_succ, ih, denormalize, mul_div_cancel_left₀ _ (scale_ne_zero i.succ),
         lowerBound_succ, lowerEndpointOver, sub_add_cancel]
 
 /-- The normalization acts by a linear equivalence on the entire ambient space. -/
