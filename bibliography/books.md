@@ -668,6 +668,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Thomas Lumley (2010). [R and the Survey Package: Day 1, Analysis and Programming in R](<https://faculty.washington.edu/tlumley/old-survey/R-wss.pdf>). Washington Statistical Society.
 - Peter Kuchment, Gunther Uhlmann (2010). **The Radon and X-Ray Transforms**. University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Thomas Lumley (2010). [The Survey Package in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss-2010.pdf>). Washington Statistical Society.
+- Victor Klee (2010). [Unsolved Problems in Intuitive Geometry, annotated reproduction](<https://sites.math.washington.edu/~reu/papers/2010/mark/Unsolved_Problems_In_Intuitive_Geometry.pdf>). University of Washington Mathematics REU Paper Archive.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part I](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-1.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part II](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-2.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
 - Randall J. LeVeque (2011). [Clawpack Tutorial Part III](<https://depts.washington.edu/clawpack/links/tutorials/clawpack-waves-3.pdf>). WAVES 2011, 10th International Conference on Mathematical and Numerical Aspects of Waves.
