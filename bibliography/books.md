@@ -97,7 +97,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - School Mathematics Study Group (1964). [Circular Functions](<https://files.eric.ed.gov/fulltext/ED175661.pdf>). School Mathematics Study Group, Stanford University.
 - Hugo Hadwiger, Hans Debrunner (1964). [Combinatorial Geometry in the Plane](<https://archive.org/details/combinatorialgeo0000hadw>). Holt, Rinehart and Winston.
 - School Mathematics Study Group (1964). [Functions](<https://files.eric.ed.gov/fulltext/ED175660.pdf>). School Mathematics Study Group, Stanford University.
-- Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
+- Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes: Rank Formulas and Homotopy-Commutativity](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
 - Roy Dubisch (1964). [Lattices to Logic](<https://archive.org/details/latticestologic00dubi>). Blaisdell Publishing Company.
 - J. R. Isbell (1964). [Uniform Spaces](<https://doi.org/10.1090/surv/012>). American Mathematical Society.
 - Carl B. Allendoerfer, Cletus O. Oakley (1965). [Fundamentals of Freshman Mathematics](<https://lccn.loc.gov/64007934>). McGraw-Hill.
@@ -111,7 +111,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Carl B. Allendoerfer, Cletus O. Oakley (1967). [Fundamentals of College Algebra](<https://lccn.loc.gov/66022291>). McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1967). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - Branko Grünbaum (1967). **Graphs and complexes**. University of Washington.
-- Martin Arkowitz, C. R. Curjel (1967). [Groups of Homotopy Classes](<https://doi.org/10.1007/bfb0099647>). Lecture notes in mathematics.
+- Martin Arkowitz, C. R. Curjel (1967). [Groups of Homotopy Classes: Rank Formulas and Homotopy-Commutativity](<https://doi.org/10.1007/bfb0099647>). Lecture notes in mathematics.
 - Carl B. Allendoerfer, Cletus O. Oakley (1967). [Introducción moderna a la matemática superior](<https://biblioeco.unsa.edu.ar/pmb/opac_css/index.php?lvl=notice_display&id=4871>). McGraw-Hill.
 - G. Lumer (1968). [Algèbres de fonctions et espaces de Hardy](<https://ci.nii.ac.jp/ncid/BA06769184>). Springer Berlin Heidelberg.
 - Ivan Niven, Herbert S. Zuckerman (1968). [An Introduction to the Theory of Numbers. Second Edition, First Corrected Printing](<https://archive.org/details/introductiontoth0000nive_c6n6>). John Wiley & Sons.
@@ -319,6 +319,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - James B. Bassingthwaighte, Larry S. Liebovitch, Bruce J. West (1994). [Fractal Physiology](<https://doi.org/10.1093/oso/9780195080131.001.0001>).
 - Simon A. Levin, editor (1994). [Frontiers in Mathematical Biology](<https://doi.org/10.1007/978-3-642-50124-1>). Springer-Verlag Berlin Heidelberg.
 - Robert T. Paine (1994). [Marine Rocky Shores and Community Ecology: An Experimentalist’s Perspective](<https://www.int-res.com/ee-books/marine-books/ee4>). Ecology Institute.
+- Caspar R. Curjel (1994). **Multivariable Calculus**. University of Washington Department of Mathematics.
 - Andrew F. Siegel (1994). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA24985691>). Irwin.
 - Richard Startz (1994). [Study Guide to Accompany Dornbusch and Fischer Macroeconomics](<https://books.google.com/books/about/Study_Guide_to_Accompany_Dornbusch_and_F.html?id=WmJaAAAAYAAJ>). McGraw-Hill.
 - Eric Todd Quinto, Margaret Cheney, Peter Kuchment (1994). [Tomography, Impedance Imaging, and Integral Geometry](<https://ci.nii.ac.jp/ncid/BA23634669>). American Mathematical Society.
