@@ -853,6 +853,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (2015). [Injectives and Ext](<https://sites.math.washington.edu/~mitchell/Algh/ext.pdf>). University of Washington.
 - Richard S. Pierce (2015). [Introduction to the Theory of Abstract Algebras](<https://store.doverpublications.com/products/9780486789989>). Dover Publications.
 - Diane Maclagan, Bernd Sturmfels (2015). [Introduction to Tropical Geometry](<https://doi.org/10.1090/gsm/161>). Graduate Studies in Mathematics.
+- Andrew You (2015). [Kolya and Avi’s Talk](<https://sites.math.washington.edu/~reu/papers/current/andrew/KolyaAvi_Talk.pdf>). UW Mathematics REU Paper Archive.
 - Stephen A. Mitchell (2015). [Lecture on CW-complexes](<https://sites.math.washington.edu/~mitchell/Atop/cw.pdf>). University of Washington.
 - Hart Smith (2015). [Math 526/556 Spring 2015](<https://sites.math.washington.edu/~hart/m556/>). University of Washington, Department of Mathematics.
 - Angus Chung (2015). [Notes on Homological Algebra](<https://sites.math.washington.edu/~mitchell/Algh/chung.pdf>). University of Washington.
@@ -861,6 +862,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - François Monard (2015). [Selected topics in Complex Analysis](<https://people.ucsc.edu/~fmonard/Math428Lectures.pdf>). University of Washington, Department of Mathematics.
 - Andrew Clark, Basel Alomair, Linda G. Bushnell, Radha Poovendran (2015). [Submodularity in Dynamics and Control of Networked Systems](<https://doi.org/10.1007/978-3-319-26977-1>). Communications and control engineering/Communications and control engineering series.
 - Stephen A. Mitchell (2015). [The Jacobson radical](<https://sites.math.washington.edu/~mitchell/Algh/jac.pdf>). University of Washington.
+- Andrew You (2015). [UW REU 15: Nick Reichert’s Talk](<https://sites.math.washington.edu/~reu/papers/current/andrew/NickReichert_Talk.pdf>). UW Mathematics REU Paper Archive.
 - Gerald B. Folland (2016). [A Course in Abstract Harmonic Analysis, Second Edition](<https://doi.org/10.1201/b19172>). CRC Press.
 - Jake VanderPlas (2016). [A Whirlwind Tour of Python](<https://www.oreilly.com/library/view/a-whirlwind-tour/9781492037859/>). O’Reilly Media.
 - Josh Swanson (2016). [Algebraic Groups Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Algebraic_Groups_UW2014.pdf>). University of Washington.
