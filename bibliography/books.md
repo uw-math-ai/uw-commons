@@ -776,6 +776,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Anne Greenbaum, Timothy P. Chartier (2012). [Numerical Methods: Design, Analysis, and Computer Implementation of Algorithms](<https://amath.washington.edu/research/publications/numerical-methods-design-analysis-and-computer-implementation-algorithms>). Princeton University Press.
 - Andrew F. Siegel (2012). [Practical Business Statistics](<https://www.sciencedirect.com/book/monograph/9780123852083/practical-business-statistics>). Academic Press.
 - Thomas R. Fleming, Bruce S. Weir, editors (2012). [Proceedings of the Fourth Seattle Symposium in Biostatistics: Clinical Trials](<https://doi.org/10.1007/978-1-4614-5245-4>). Springer.
+- Gregory V. Bard (2012). [SAGE for Undergraduates: How to Get Started](<https://wstein.org/edu/2012/1062/misc/bard-sage_for_undergraduates-how_to_get_started.pdf>). University of Washington Department of Mathematics, MATH 480A/582E, Winter 2012.
 - Christopher M. Drupieski (2012). [Second cohomology for finite groups of Lie type](<https://sites.math.washington.edu/~pischool/Notes/Drupieski.pdf>). UW Workshop on Cohomology and Support in Representation Theory and Related Topics.
 - Peter Guttorp, David R. Brillinger, editor (2012). [Selected Works of David Brillinger](<https://link.springer.com/book/10.1007/978-1-4614-1344-8>). Springer.
 - Grigoriy Blekherman, Pablo A. Parrilo, Rekha R. Thomas (2012). [Semidefinite Optimization and Convex Algebraic Geometry](<https://doi.org/10.1137/1.9781611972290>). MOS-SIAM Series on Optimization.
