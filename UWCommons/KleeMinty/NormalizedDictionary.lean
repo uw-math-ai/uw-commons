@@ -2,9 +2,7 @@ module
 
 public import UWCommons.KleeMinty.Coordinates
 public import UWCommons.KleeMinty.ChvatalDictionary
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Logic.Equiv.Prod
-import Mathlib.Logic.Equiv.Sum
+public import UWCommons.KleeMinty.FacetIndex
 
 /-!
 # Dictionary solutions in normalized coordinates
@@ -22,13 +20,17 @@ open Set Matrix Cslib.Algorithms.Lean.Simplex
 
 namespace UWCommons.KleeMinty
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [Field K]
 
 open Chvatal
 
 open DeformedCube
 
 variable {n : ℕ}
+
+section
+
+variable [CharZero K]
 
 /-- Normalize the original variables of a dictionary solution. This is linear
 on the whole dictionary variable space, so it can also transport directions. -/
@@ -40,6 +42,10 @@ def projectDictionary (n : ℕ) : (Fin (n + n) → K) →ₗ[K] (Fin n → K) :=
     projectDictionary n z = normalize (fun i => z (Fin.castAdd n i)) := by
   simp only [projectDictionary, LinearMap.comp_apply, LinearEquiv.coe_coe, normalization_apply]
   congr 1
+
+end
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Lift a normalized point by applying the inverse triangular coordinate map
 and then Cslib Frontier's `withSlack` to Chvátal's program. The two blocks are
@@ -170,39 +176,5 @@ theorem dictionaryPoint_eq_upperBound_of_notMem_basis
   apply (liftDictionary_natAdd_eq_zero_iff _ _).mp
   change liftDictionary (projectDictionary n D.basicSolution) (Fin.natAdd n i) = 0
   rw [liftDictionary_projectDictionary hD D.isSolution_basicSolution, D.basicSolution_of_notMem hi]
-
-namespace Chvatal
-
-/-- Label the original variable by the upper endpoint choice and the row slack
-by the lower endpoint choice. The label describes where the variable is basic. -/
-@[expose] def endpointBasicVariableEquiv (n : ℕ) : (Fin n × Bool) ≃ Fin (n + n) :=
-  (Equiv.prodComm (Fin n) Bool).trans
-    ((Equiv.boolProdEquivSum (Fin n)).trans ((Equiv.sumComm (Fin n) (Fin n)).trans finSumFinEquiv))
-
-/-- The variable that is positive at the chosen endpoint of coordinate `i`. -/
-@[expose] def endpointBasicVariable (i : Fin n) (b : Bool) : Fin (n + n) :=
-  endpointBasicVariableEquiv n (i, b)
-
-@[simp] theorem endpointBasicVariable_false (i : Fin n) :
-    endpointBasicVariable i false = Fin.natAdd n i := rfl
-
-@[simp] theorem endpointBasicVariable_true (i : Fin n) :
-    endpointBasicVariable i true = Fin.castAdd n i := rfl
-
-/-- The normalized coordinate corresponding to an original variable or its slack. -/
-@[expose] def variablePair (u : Fin (n + n)) : Fin n :=
-  ((endpointBasicVariableEquiv n).symm u).1
-
-@[simp] theorem variablePair_endpointBasicVariable (i : Fin n) (c : Bool) :
-    variablePair (endpointBasicVariable i c) = i :=
-  congrArg Prod.fst ((endpointBasicVariableEquiv n).symm_apply_apply (i, c))
-
-@[simp] theorem variablePair_castAdd (i : Fin n) : variablePair (Fin.castAdd n i) = i :=
-  variablePair_endpointBasicVariable i true
-
-@[simp] theorem variablePair_natAdd (i : Fin n) : variablePair (Fin.natAdd n i) = i :=
-  variablePair_endpointBasicVariable i false
-
-end Chvatal
 
 end UWCommons.KleeMinty

@@ -9,11 +9,11 @@ public section
 
 namespace UWCommons.KleeMinty.ConvexGeometry
 
-variable {K E : Type*} [Field K] [LinearOrder K] [AddCommGroup E] [Module K E]
+variable {K E : Type*} [Semiring K] [PartialOrder K] [AddCommMonoid E] [SMul K E]
 
 /-- The convex faces of a set, ordered by inclusion. -/
-abbrev ConvexFaceOf (K : Type*) [Field K] [LinearOrder K] {E : Type*}
-    [AddCommGroup E] [Module K E] (P : Set E) :=
+abbrev ConvexFaceOf (K : Type*) [Semiring K] [PartialOrder K] {E : Type*}
+    [AddCommMonoid E] [SMul K E] (P : Set E) :=
   {F : Set E // Convex K F ∧ IsExtreme K P F}
 
 instance (P : Set E) : OrderBot (ConvexFaceOf K P) where
@@ -23,8 +23,8 @@ instance (P : Set E) : OrderBot (ConvexFaceOf K P) where
 @[simp] theorem convexFaceOf_bot_val (P : Set E) : (⊥ : ConvexFaceOf K P).val = ∅ := rfl
 
 /-- The nonempty convex faces of a set, ordered by inclusion. -/
-abbrev NonemptyConvexFaceOf (K : Type*) [Field K] [LinearOrder K] {E : Type*}
-    [AddCommGroup E] [Module K E] (P : Set E) :=
+abbrev NonemptyConvexFaceOf (K : Type*) [Semiring K] [PartialOrder K] {E : Type*}
+    [AddCommMonoid E] [SMul K E] (P : Set E) :=
   {F : Set E // F.Nonempty ∧ Convex K F ∧ IsExtreme K P F}
 
 private theorem convexFace_ne_bot_iff {P : Set E} (F : ConvexFaceOf K P) :

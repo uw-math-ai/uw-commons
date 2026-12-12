@@ -3,6 +3,7 @@ module
 public import PaperLib.Analysis.Holder.HilbertCurve.GrayCode
 public import PaperLib.Combinatorics.Words.GrayCode
 public import UWCommons.KleeMinty.EndpointChoices
+import UWCommons.KleeMinty.Bitwise
 import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
 import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.Fin.Rev
@@ -73,21 +74,8 @@ theorem reflectedChoices_succ_of_lowest_zero {N : ℕ} {i : Fin n} (hi : N.testB
 /-- Each index other than the last has a lowest zero bit in the dimension. -/
 theorem exists_lowest_zero {N : ℕ} (hN : N < 2 ^ n - 1) :
     ∃ i : Fin n, N.testBit i = false ∧ ∀ j < (i : ℕ), N.testBit j = true := by
-  have hzero : ∃ j, j < n ∧ N.testBit j = false := by
-    by_contra! h
-    have heq : N = 2 ^ n - 1 := by
-      apply Nat.eq_of_testBit_eq
-      intro j
-      rw [Nat.testBit_two_pow_sub_one]
-      by_cases hj : j < n
-      · simp [hj, Bool.eq_true_of_not_eq_false (h j hj)]
-      · have hlt : N < 2 ^ j :=
-          (hN.trans_le (Nat.sub_le _ _)).trans_le (Nat.pow_le_pow_right (by decide) (Nat.le_of_not_gt hj))
-        simp [hj, Nat.testBit_lt_two_pow hlt]
-    omega
-  have hj := Nat.find_spec hzero
-  refine ⟨⟨Nat.find hzero, hj.1⟩, hj.2, fun j hj' => ?_⟩
-  exact Bool.eq_true_of_not_eq_false fun h => Nat.find_min hzero hj' ⟨hj'.trans hj.1, h⟩
+  obtain ⟨i, hi, hbit, hfirst⟩ := exists_lowest_zero_bit (n := n) (N := N) (by omega)
+  exact ⟨⟨i, hi⟩, hbit, hfirst⟩
 
 /-- Reversal flips the last choice of the reflected Gray code. -/
 theorem reflectedChoices_reverse {N : ℕ} (hN : N < 2 ^ (n + 1)) :

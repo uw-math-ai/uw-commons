@@ -444,8 +444,10 @@ theorem abs_nonbasicGradient_eq_inv_scale_of_last {N : ℕ} (hN : N < 2 ^ (n + 1
     |nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y| = 1 / scale n := by
   rw [abs_nonbasicGradient_eq_pow_div_scale hN hy hu hpos, hlast, Fin.val_last, Nat.sub_self, pow_zero]
 
-/-- In Chvátal's units, every oriented edge changing only the appended choice has smaller absolute
-gradient than `1 / 10` times that of every oriented edge in the prefix cube. -/
+/-- Every oriented edge changing only the appended choice has smaller absolute
+gradient than `1 / 10` times that of every oriented edge in the prefix cube.
+Use each cube's last coordinate as its objective and its lifted Chvátal facet
+variable as denominator. The prefix already has positive dimension when `n = 0`. -/
 theorem appendFacet_gradient_lt_scaled_prefix_gradient {N M : ℕ}
     (hN : N < 2 ^ (n + 1)) (hM : M < 2 ^ (n + 2))
     {y : Fin (n + 1) → K} (hy : Adjacent (1 / 10) (vertex (K := K) (n + 1) N) y)
@@ -495,42 +497,6 @@ theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) 
     nonbasicGradient_eq_scaled_objCoeff (by omega) hadj hs hpos]
   exact (div_le_div_iff_of_pos_right (scale_pos n)).mpr (hmax v hv)
 
-/-- The entering variable is positive at the next vertex. Its normalized gradient is
-positive and strictly greater than the gradient towards every other neighbor. -/
-theorem dantzigStep_strictly_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) - 1)
-    {r s : Fin ((n + 1) + (n + 1))}
-    (hstep : (vertexDictionary (K := K) (n + 1) N).dantzigStep = .pivot r s) :
-    0 < liftDictionary (vertex (K := K) (n + 1) (N + 1)) s ∧
-      0 < nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) s
-        (vertex (K := K) (n + 1) (N + 1)) ∧
-      ∀ ⦃y⦄, Adjacent (1 / 10) (vertex (K := K) (n + 1) N) y →
-        y ≠ vertex (K := K) (n + 1) (N + 1) →
-        ∀ u ∉ (vertexDictionary (K := K) (n + 1) N).basis, 0 < liftDictionary y u →
-          nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y <
-            nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) s
-              (vertex (K := K) (n + 1) (N + 1)) := by
-  obtain ⟨r', s', hstep', _, hadj⟩ := dantzigStep_edge (K := K) hN
-  obtain ⟨rfl, rfl⟩ := Step.pivot.inj (hstep.symm.trans hstep')
-  have he := ((vertexDictionary _ N).dantzigStep_eq_pivot_iff.mp hstep).1
-  obtain ⟨hs, hcost, _, _⟩ := (vertexDictionary _ N).dantzigEntering_eq_some_iff.mp he
-  obtain ⟨hpos, hmax⟩ := dantzigStep_maximizes_nonbasic_gradient hN hstep
-  have hN' : N < 2 ^ (n + 1) := by omega
-  refine ⟨hpos, ?_, ?_⟩
-  · rw [nonbasicGradient_eq_scaled_objCoeff hN' hadj hs hpos]
-    exact div_pos hcost (scale_pos n)
-  intro y hy hne u hu hypos
-  apply lt_of_le_of_ne (hmax hy u hu hypos)
-  intro h
-  rw [nonbasicGradient_eq_scaled_objCoeff hN' hy hu hypos,
-    nonbasicGradient_eq_scaled_objCoeff hN' hadj hs hpos] at h
-  have hc := (div_left_inj₀ (scale_pos n).ne').mp h
-  have heq := objCoeff_abs_injective_on_nonbasic hN' hu hs (congrArg abs hc)
-  subst u
-  obtain ⟨z, _, hunique⟩ := nonbasic_pos_at_unique_neighbor hN' hs
-  have hyz : y = z := hunique y ⟨hy, hypos⟩
-  have hnext : vertex (K := K) (n + 1) (N + 1) = z := hunique _ ⟨hadj, hpos⟩
-  exact hne (hyz.trans hnext.symm)
-
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 private theorem reflectedFacetWeight_tenth (n : ℕ) :
     reflectedFacetWeight (1 / 10 : K) = fun i : Fin n => scale i := by
@@ -557,6 +523,42 @@ theorem dantzigStep_isStrictSimplexStep {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable
       (vertex (K := K) (n + 1) N) (vertex (K := K) (n + 1) (N + 1)) :=
   (vertex_symmetric_simplex_step hN).1
+
+/-- The entering variable is positive at the next vertex. Its normalized gradient is
+positive and strictly greater than the gradient towards every other neighbor. -/
+theorem dantzigStep_strictly_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) - 1)
+    {r s : Fin ((n + 1) + (n + 1))}
+    (hstep : (vertexDictionary (K := K) (n + 1) N).dantzigStep = .pivot r s) :
+    0 < liftDictionary (vertex (K := K) (n + 1) (N + 1)) s ∧
+      0 < nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) s
+        (vertex (K := K) (n + 1) (N + 1)) ∧
+      ∀ ⦃y⦄, Adjacent (1 / 10) (vertex (K := K) (n + 1) N) y →
+        y ≠ vertex (K := K) (n + 1) (N + 1) →
+        ∀ u ∉ (vertexDictionary (K := K) (n + 1) N).basis, 0 < liftDictionary y u →
+          nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y <
+            nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) s
+              (vertex (K := K) (n + 1) (N + 1)) := by
+  have he := ((vertexDictionary _ N).dantzigStep_eq_pivot_iff.mp hstep).1
+  have hs := ((vertexDictionary _ N).dantzigEntering_eq_some_iff.mp he).1
+  have hspos := (dantzigStep_maximizes_nonbasic_gradient hN hstep).1
+  have hN' : N < 2 ^ (n + 1) := by omega
+  have hs0 : dictionaryFacetVariable (K := K) s (vertex (K := K) (n + 1) N) = 0 := by
+    rw [dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN']
+    exact hs
+  obtain ⟨hunique, t, ht0, hadj, htpos, hgradient, hmax⟩ :=
+    dantzigStep_isStrictSimplexStep (K := K) hN
+  have hst : s = t := (hunique _ hadj).unique
+    ⟨hs0, by simpa only [dictionaryFacetVariable_apply] using hspos⟩ ⟨ht0, htpos⟩
+  subst t
+  refine ⟨hspos, ?_, ?_⟩
+  · simpa only [dictionaryFacetVariable_apply, nonbasicGradient, vertex,
+      LinearMap.coe_toAffineMap, LinearMap.proj_apply] using hgradient
+  · intro y hy hne u hu hpos
+    simpa only [dictionaryFacetVariable_apply, nonbasicGradient, vertex,
+      LinearMap.coe_toAffineMap, LinearMap.proj_apply] using
+      hmax y hy hne u ⟨by
+        rw [dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN']
+        exact hu, by simpa only [dictionaryFacetVariable_apply] using hpos⟩
 
 /-- The terminal dictionary projects to the unique maximizer over the whole normalized cube. -/
 theorem vertex_terminal_eq_lastUnit (n : ℕ) :

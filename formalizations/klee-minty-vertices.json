@@ -2,7 +2,7 @@
   "scope": "theorem",
   "papers": [
     {
-      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. Earlier version: UW Mathematics Technical Report 22 (1970). Locators are printed pages of the proceedings scan. The scope is the combinatorial cube construction of §4 and the Dantzig lower bound for the class (d, 2d) of §§7–8, with ordered-field and dictionary refinements.",
+      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. The earlier version is UW Mathematics Technical Report 22 (1970). The section, printed page, and equation locators follow the existing proceedings citation in this formalization. The scope is the combinatorial cube construction of §4 and the Dantzig lower bound for the class (d, 2d) of §§7–8, with ordered-field and dictionary refinements.",
       "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf#page=1",
       "results": [
         {
@@ -131,12 +131,12 @@
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§4, p. 163, the four vertices of the printed increasing path for d = 2, in the printed order. The theorem computes the entire path at an arbitrary value of ε.",
+          "reference": "§4, pp. 162–164, the reflected construction specialized to d = 2. The theorem computes all four normalized vertices in reflected order at an arbitrary value of ε.",
           "declaration": "UWCommons.KleeMinty.reflectedVertex_two",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§4, p. 163, the eight vertices of the printed increasing path for d = 3, in the printed order. The theorem computes the entire path at an arbitrary value of ε.",
+          "reference": "§4, pp. 162–164, the reflected construction specialized to d = 3. The theorem computes all eight normalized vertices in reflected order at an arbitrary value of ε.",
           "declaration": "UWCommons.KleeMinty.reflectedVertex_three",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
@@ -171,7 +171,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, p. 173, inequality (33) and scalings (34)–(35), specialized to δ = 1/10 and τ = 100^n for the extension from dimension n to n+1. The absolute gradient of an edge changing only the appended bound is strictly smaller than one tenth of the absolute gradient of every oriented edge in the lower-dimensional prefix cube, measured there before the extension.",
+          "reference": "§7, p. 173, inequality (33) and scalings (34)–(35), for extension from prefix dimension d ≥ 1 to d+1 at ε = 1/10. In each dimension the objective is the last normalized coordinate, and the entering facet variable is its slack weighted by 100^i at zero-based index i. An appended-coordinate edge has absolute gradient 1/100^d. That is less than one tenth of the absolute gradient of any prefix edge, whose gradient has magnitude at least 1/100^(d−1) in the prefix's own units.",
           "declaration": "UWCommons.KleeMinty.Chvatal.appendFacet_gradient_lt_scaled_prefix_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -241,7 +241,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), the existential lower bound Ξ(d, 2d) ≥ 2^d − 1. For every positive d the normalized Chvátal cube is a full-dimensional simple real d-polytope with 2d facets and a strict Hamiltonian simplex path of that length. Its two affine facet variables at zero-based index i are 100^i times the lower and upper slacks, as in the scaling construction of §7, p. 173, equations (34)–(35). The real field comes from Mathlib’s Cauchy completion at pin fc4f59e577feb1a4956671bc04ac18aaaf8cd842, https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean.",
+          "reference": "§8, p. 174, equation (36), the existential lower bound Ξ(d, 2d) ≥ 2^d − 1. For every positive d the normalized Chvátal cube is a full-dimensional simple real d-polytope with 2d facets and a strict Hamiltonian simplex path of that length. Its two affine facet variables at zero-based index i are 100^i times the lower and upper slacks, as in the scaling construction of §7, p. 173, equations (34)–(35). At Mathlib pin fc4f59e577feb1a4956671bc04ac18aaaf8cd842 the real numbers are defined as a Cauchy completion in Mathlib/Basic/Real/Basic.lean, lines 33–38. Mathlib/Data/Real/Basic.lean re-exports that module. https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean#L33-L38",
           "declaration": "UWCommons.KleeMinty.real_simplex_path_lower_bound",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },

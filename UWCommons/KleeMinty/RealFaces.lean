@@ -52,11 +52,9 @@ noncomputable def paperLib_unitCubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 
     {F : Set (Fin n → ℝ) // Convex.IsFace (Icc 0 1) F} ≃o
       {F : Set (Fin n → ℝ) // Convex.IsFace (feasibleSet ε n) F} :=
   let ordinary : {F : Set (Fin n → ℝ) // Convex.IsFace (Icc 0 1) F} ≃o
-      ConvexFaceOf ℝ (Icc (0 : Fin n → ℝ) 1) :=
-    { toEquiv := Equiv.subtypeEquivRight fun F => by
-        rw [← feasibleSet_zero_eq_Icc]
-        exact paperLib_isFace_iff (ε := 0) le_rfl (by norm_num)
-      map_rel_iff' := Iff.rfl }
+      ConvexFaceOf ℝ (Icc (0 : Fin n → ℝ) 1) := by
+    rw [← feasibleSet_zero_eq_Icc]
+    exact (paperLib_faceOrderIso (ε := 0) le_rfl (by norm_num)).symm
   ordinary.trans ((unitCubeFaceOrderIso hε₀ hε).trans (paperLib_faceOrderIso hε₀ hε))
 
 /-- The segment-face graph over the reals is PaperLib's polytope 1-skeleton. -/

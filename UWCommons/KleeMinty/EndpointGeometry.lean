@@ -1,7 +1,8 @@
 module
 
+public import UWCommons.KleeMinty.Bounds
 public import UWCommons.KleeMinty.EndpointChoices
-public import UWCommons.KleeMinty.Vertices
+import UWCommons.KleeMinty.Vertices
 import Mathlib.Tactic.Ring
 
 /-! # Coordinate changes under a flip of one endpoint choice -/

@@ -44,11 +44,6 @@ units. Its lower and upper cases are the corresponding scaled slacks. -/
 @[expose] def dictionaryFacetVariable (u : Fin (n + n)) : (Fin n → K) →ᵃ[K] K :=
   scaledFacetVariable (1 / 10 : K) (fun i => scale i) u
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-theorem facetIndex_eq_endpointBasicVariable (i : Fin n) (b : Bool) :
-    facetIndex n (i, b) = endpointBasicVariable i (!b) := by
-  cases b <;> simp
-
 @[simp] theorem dictionaryFacetVariable_apply (u : Fin (n + n)) (y : Fin n → K) :
     dictionaryFacetVariable (K := K) u y = liftDictionary y u := by
   obtain ⟨⟨i, b⟩, rfl⟩ := (facetIndex n).surjective u

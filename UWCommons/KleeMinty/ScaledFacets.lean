@@ -1,8 +1,7 @@
 module
 
 public import UWCommons.KleeMinty.Faces
-public import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Logic.Equiv.Prod
+public import UWCommons.KleeMinty.FacetIndex
 import Mathlib.Tactic.Ring
 
 /-!
@@ -21,14 +20,6 @@ namespace UWCommons.KleeMinty.DeformedCube
 
 variable {K : Type*} [Field K]
 variable {n : ℕ} {ε : K} {w : Fin n → K}
-
-/-- Index the lower bounds first, then the upper bounds. -/
-def facetIndex (n : ℕ) : (Fin n × Bool) ≃ Fin (n + n) :=
-  (Equiv.prodComm (Fin n) Bool).trans ((Equiv.boolProdEquivSum (Fin n)).trans finSumFinEquiv)
-
-@[simp] theorem facetIndex_false (i : Fin n) : facetIndex n (i, false) = Fin.castAdd n i := by unfold facetIndex; rfl
-
-@[simp] theorem facetIndex_true (i : Fin n) : facetIndex n (i, true) = Fin.natAdd n i := by unfold facetIndex; rfl
 
 /-- The affine facet slack in the units specified by the weight of its coordinate. -/
 def scaledFacetVariable (ε : K) (w : Fin n → K) (u : Fin (n + n)) : (Fin n → K) →ᵃ[K] K :=
