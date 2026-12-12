@@ -2022,3 +2022,7 @@ The Oberwolfach abstract, UW seminar abstract, and FPSAC slides and recording do
 ## Juliana Curtis’s paper on smooth products of simplices
 
 The September 2026 preprint by Juliana Curtis, Tuong Le, and Chayim Lowen identifies Curtis’s UW affiliation on page 17. Theorems 1.1 and 1.2 give the Oda conjecture result for smooth combinatorial products of simplices and the integral Cayley tower construction. The catalog links the paper to Curtis’s related work on combinatorial cubes and smooth three-dimensional polytopes. [arXiv record](https://arxiv.org/abs/2609.25181) · [Theorem statements](https://arxiv.org/pdf/2609.25181v1#page=2) · [Author affiliations](https://arxiv.org/pdf/2609.25181v1#page=17)
+
+## Matthew Kahle in Geombinatorics
+
+The journal’s issue contents and Kahle’s CV and annotated bibliography give seven contributions on coloring, tilings, extremal geometry, and UW geometer Branko Grünbaum. Kahle’s January 2006 paper on lattice scatters prints his UW mathematics affiliation. For work outside that appointment, the catalog gives the UW doctorate as contributor context and retains other affiliations where printed. The volume tables resolve discrepancies in the journal’s author index, including the years for the Grünbaum essay and square-grid paper. [Author CV](https://www.matthewkahle.org/sites/default/files/cv_0.pdf) · [January 2006 issue](https://geombina.uccs.edu/past-issues/volume-xv) · [Grünbaum issue](https://geombina.uccs.edu/past-issues/volume-xix) · [Volume 29](https://geombina.uccs.edu/past-issues/volume-xxix)
