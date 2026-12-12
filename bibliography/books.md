@@ -773,6 +773,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Christian Hennig, Marina Meila, Fionn Murtagh, Roberto Rocci (2015). [Handbook of Cluster Analysis](<https://www.routledge.com/Handbook-of-Cluster-Analysis/Hennig-Meila-Murtagh-Rocci/p/book/9780367570408>). Chapman & Hall/CRC.
 - Stephen A. Mitchell (2015). [Injectives and Ext](<https://sites.math.washington.edu/~mitchell/Algh/ext.pdf>). University of Washington.
 - Richard S. Pierce (2015). [Introduction to the Theory of Abstract Algebras](<https://store.doverpublications.com/products/9780486789989>). Dover Publications.
+- Diane Maclagan, Bernd Sturmfels (2015). [Introduction to Tropical Geometry](<https://doi.org/10.1090/gsm/161>). Graduate Studies in Mathematics.
 - Stephen A. Mitchell (2015). [Lecture on CW-complexes](<https://sites.math.washington.edu/~mitchell/Atop/cw.pdf>). University of Washington.
 - Hart Smith (2015). [Math 526/556 Spring 2015](<https://sites.math.washington.edu/~hart/m556/>). University of Washington, Department of Mathematics.
 - Angus Chung (2015). [Notes on Homological Algebra](<https://sites.math.washington.edu/~mitchell/Algh/chung.pdf>). University of Washington.
@@ -807,6 +808,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Shigeyuki Matsui, John Crowley (2017). [Frontiers of Biostatistical Methods and Applications in Clinical Oncology](<https://doi.org/10.1007/978-981-10-0126-0>). Springer.
 - Anna R. Karlin, Yuval Peres (2017). [Game Theory, Alive](<https://doi.org/10.1090/mbk/101>). American Mathematical Society eBooks.
 - José Manuel Magallanes Reyes (2017). [Introduction to Data Science for Social and Policy Research: Collecting and Organizing Data with R and Python](<https://doi.org/10.1017/9781316338599>). Cambridge University Press eBooks.
+- Diane Maclagan, Bernd Sturmfels (2017). [Introduction to Tropical Geometry](<https://www.universitiespress.com/details?id=9781470437312>). Universities Press (India) Pvt. Ltd.
 - John E. Schaufelberger, Len Holm (2017). [Management of Construction Projects: A Constructor’s Perspective](<https://doi.org/10.4324/9781315529097>). Routledge eBooks.
 - Hong Qian (2017). [Mathematical Kinetic Models: Applications in Biophysics and Biochemistry](<https://amath.washington.edu/research/publications/mathematical-kinetic-models-applications-biophysics-and-biochemistry>). Peking University Press.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2017). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2016.pdf>). University of Washington.
@@ -1040,6 +1042,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Illustrative Mathematics (2021). [IM K–5 Math](<https://im.kendallhunt.com/k5/curriculum.html>). Illustrative Mathematics.
 - Eric Zivot (2021). [Introduction to Computational Finance and Financial Econometrics with R](<https://bookdown.org/compfinezbook/introcompfinr/>). Bookdown.
 - Timothy E. Essington (2021). [Introduction to Quantitative Ecology: Mathematical and Statistical Modelling for Beginners](<https://doi.org/10.1093/oso/9780192843470.001.0001>).
+- Diane Maclagan, Bernd Sturmfels (2021). [Introduction to Tropical Geometry](<https://web.archive.org/web/20220908111631id_/https://bookstore.ams.org/gsm-161>). American Mathematical Society.
 - Andrew D. Loveless (2021). [MATH 126 Calculus III — Spring 2021 Lecture Materials](<https://sites.math.washington.edu/~aloveles/Math126Spring2021/lecture.html>). University of Washington MATH 126.
 - Ruth Etzioni, Micha Mandel, Roman Gulati (2021). [Statistics for Health Data Science: An Organic Approach](<https://doi.org/10.1007/978-3-030-59889-1>). Springer Texts in Statistics.
 - Alison Borthwick, Sue Gifford, Helen Thouless (2021). [The Power of Pattern: Patterning in the Early Years](<https://www.atm.org.uk/shop/All-Books/The-Power-of-Pattern---Patterning-in-the-Early-Years/ACT133>). Association of Teachers of Mathematics.
@@ -1092,6 +1095,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - J. L. Nazareth (2023). [Concise Guide to Numerical Algorithmics: The Foundations and Spirit of Scientific Computing](<https://doi.org/10.1007/978-3-031-21762-3>). SpringerBriefs in computer science.
 - Gabriel P. Paternain, Mikko Salo, Gunther Uhlmann (2023). [Geometric Inverse Problems: With Emphasis on Two Dimensions](<https://doi.org/10.1017/9781009039901>). Cambridge University Press.
 - Jake VanderPlas (2023). [Handbuch Data Science mit Python: Grundlegende Tools für die Arbeit mit Daten](<https://www.oreilly.com/library/view/handbuch-data-science/9783960092254/>). O’Reilly (dpunkt.verlag).
+- Diane Maclagan, Bernd Sturmfels (2023). [Introduction to Tropical Geometry](<https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=6322f157938b7cc2960ef17b>). Higher Education Press.
 - Armeen Taeb, Daniel Sanz-Alonso, Andrew Stuart (2023). [Inverse Problems and Data Assimilation](<https://www.cambridge.org/core/books/inverse-problems-and-data-assimilation/CD12492AFB6C17FA0440813C8FD445A3>). Cambridge University Press eBooks.
 - Zhen-Qing Chen, Takashi Kumagai, Laurent Saloff‐Coste, Jian Wang, Tianyi Zheng (2023). [Limit Theorems for Some Long Range Random Walks on Torsion Free Nilpotent Groups](<https://doi.org/10.1007/978-3-031-43332-0>). SpringerBriefs in mathematics.
 - Raymond Guo, Haoming Ning, Bashir Abdel-Fattah, Justin Bloom, William Dudarov, Soham Ghosh, Leo Mayer, Jackson Morris, Ranjan Pradeep, Nelson Niu, Eric Zhang, Goutham Seshadri (2023). [Math 508 – Lie Algebras](<https://sites.math.washington.edu/~julia/notes/Lie_Algebras_UW2023.pdf>). University of Washington.
