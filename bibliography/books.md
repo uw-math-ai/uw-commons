@@ -654,6 +654,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew F. Siegel (2008). [Практическая бизнес-статистика](<https://search.rsl.ru/ru/record/01003444088>). Вильямс.
 - Peter D. Hoff (2009). [A First Course in Bayesian Statistical Methods](<https://link.springer.com/book/10.1007/978-0-387-92407-6>). Springer texts in statistics.
 - Gerald B. Folland (2009). [A Guide to Advanced Real Analysis](<https://doi.org/10.5948/upo9780883859155>). Mathematical Association of America.
+- Rolfe Schmidt (2009). [An Alternative Development of the X-Ray Transform](<https://rrschmidt.wordpress.com/2009/11/19/inverse-problems-course-notes-an-alternative-development-of-the-x-ray-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - Thomas Lumley (2009). [An Introduction to R](<https://faculty.washington.edu/tlumley/old-survey/aapoR.pdf>). American Association for Public Opinion Research annual conference.
 - Caren Marzban, Sue Ellen Haupt, Antonello Pasini (2009). [Artificial Intelligence Methods in the Environmental Sciences](<https://link.springer.com/book/10.1007/978-1-4020-9119-3>).
 - Stephen J. Turnovsky (2009). [Capital Accumulation and Economic Growth in a Small Open Economy](<https://doi.org/10.1017/cbo9780511641978>). Cambridge University Press.
@@ -664,18 +665,36 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Galen R. Shorack, Jon A. Wellner (2009). [Empirical Processes with Applications to Statistics](<https://my.siam.org/Store/Product/viewproduct/?ProductId=798>). Society for Industrial and Applied Mathematics.
 - Bryan R. Kestenbaum (2009). [Epidemiology and Biostatistics](<https://doi.org/10.1007/978-0-387-88433-2>). Springer eBooks.
 - Richard Startz (2009). [EViews Illustrated for Version 7](<https://openlibrary.org/books/OL25541540M/EViews_illustrated_for_version_7>). Quantitative Micro Software.
+- Rolfe Schmidt (2009). [Extending the Domain of R to Distributions](<https://rrschmidt.wordpress.com/2009/10/18/inverse-problems-course-notes-extending-the-domain-of-r-to-distributions/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - John Sylvester (2009). [Fixed Frequency Inverse Source Problems](<https://sites.math.washington.edu/~sylvest/papers/delaware-summer-notes.pdf>). Delaware Summer School on Inverse Scattering.
 - Asen L. Dontchev, Ralph Tyrrell Rockafellar (2009). [Implicit Functions and Solution Mappings: A View from Variational Analysis](<https://doi.org/10.1007/978-0-387-87821-8>). Springer monographs in mathematics.
 - Theo S. Eicher, Thomas Strobel (2009). [Information Technology and Productivity Growth: German Trends and OECD Comparisons](<https://www.e-elgar.com/shop/usd/information-technology-and-productivity-growth-9781848440913.html>). Edward Elgar Publishing.
 - Theo S. Eicher, John H. Mutti, Michelle H. Turnovsky (2009). [International Economics](<https://www.routledge.com/International-Economics/Eicher-Mutti-Turnovsky/p/book/9780415772860>). Routledge.
+- Rolfe Schmidt (2009). [Introduction and Overview](<https://rrschmidt.wordpress.com/2009/10/07/inverse-problems-course-notes-introduction-and-overview/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [Inverse Problems Course Notes](<https://rrschmidt.wordpress.com/inverse-problems-course-notes/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - Warner, Garth (2009). [Lagrangian Mechanics](<https://hdl.handle.net/1773/4606>).
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2009). [Macroeconomía](<https://catalogosiidca.csuca.org/Record/UES.16148/Details>). McGraw-Hill Interamericana.
 - Pedro Domingos, Daniel Lowd (2009). [Markov Logic: An Interface Layer for Artificial Intelligence](<https://link.springer.com/book/10.1007/978-3-031-01549-6>). Synthesis Lectures on Artificial Intelligence and Machine Learning.
+- Rolfe Schmidt (2009). [More About Stability](<https://rrschmidt.wordpress.com/2009/10/23/inverse-problems-course-notes-more-about-stability/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [Motivating the Range Characterization for the Radon Transform](<https://rrschmidt.wordpress.com/2009/11/12/inverse-problems-course-notes-motivating-the-range-characterization-for-the-radon-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [Numerical Methods for X-Ray Transform Reconstruction](<https://rrschmidt.wordpress.com/2009/12/30/inverse-problems-course-notes-numerical-methods-for-x-ray-transform-reconstruction/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - Warner, Garth (2009). [Positivity](<https://hdl.handle.net/1773/15549>).
 - David H. Collingwood, K. David Prince (2009). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2009-10.pdf>). University of Washington.
+- Rolfe Schmidt (2009). [Proof of Helgason-Ludwig’s Range Characterization](<https://rrschmidt.wordpress.com/2009/10/30/inverse-problems-course-notes-proof-of-helgason-ludwigs-range-characterization/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [Radon Inversion](<https://rrschmidt.wordpress.com/2009/10/15/inverse-problems-course-notes-radon-inversion/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - Brian Hopkins (2009). [Resources for Teaching Discrete Mathematics: Classroom Projects, History Modules, and Articles](<https://doi.org/10.5948/upo9780883859742>). Mathematical Association of America.
+- Rolfe Schmidt (2009). [Sobolev Spaces](<https://rrschmidt.wordpress.com/2009/10/20/inverse-problems-course-notes-sobolev-spaces/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [Stability Estimates for the X-Ray Transform](<https://rrschmidt.wordpress.com/2009/11/30/inverse-problems-coruse-notes-stability-estimates-for-the-x-ray-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [Stability of Radon Inversion](<https://rrschmidt.wordpress.com/2009/10/21/inverse-problems-course-notes-stability-of-radon-inversion/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - Thomas Lumley (2009). [Survey Analysis in R](<https://faculty.washington.edu/tlumley/tutorials/survey-user.pdf>). useR! 2009.
+- Rolfe Schmidt (2009). [The Paley-Wiener Theorem](<https://rrschmidt.wordpress.com/2009/11/13/inverse-problems-course-notes-the-paley-wiener-theorem/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [The Radon Transform and its Inversion Formula](<https://rrschmidt.wordpress.com/2009/10/08/inverse-problems-course-notes-the-radon-transform-and-its-inversion-formula/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [The Range of the Radon Transform](<https://rrschmidt.wordpress.com/2009/10/25/inverse-problems-course-notes-the-range-of-the-radon-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [The Range of the X-Ray Transform](<https://rrschmidt.wordpress.com/2009/12/04/inverse-problems-course-notes-the-range-of-the-x-ray-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - Krzysztof Burdzy (2009). [The Search for Certainty: On the Clash of Science and Philosophy of Probability](<https://doi.org/10.1142/7312>). WORLD SCIENTIFIC eBooks.
+- Rolfe Schmidt (2009). [The Support Theorem for the Radon Transform](<https://rrschmidt.wordpress.com/2009/11/03/inverse-problems-course-notes-the-support-theorem-for-the-radon-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [The X-Ray Transform](<https://rrschmidt.wordpress.com/2009/11/16/inverse-problems-course-notes-the-x-ray-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [The X-Ray Transform for Distributions](<https://rrschmidt.wordpress.com/2009/11/23/inverse-problems-course-notes-the-x-ray-transform-for-distributions/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - James D. Murray (2009). [Математическая биология. Том I. Введение](<https://www.mathnet.ru/links/b2dd17e694ceb61e6af4ec6c1a0d05ca/nd104.pdf#page=2>). НИЦ «Регулярная и хаотическая динамика» / Институт компьютерных исследований.
 
 ## 2010s
@@ -796,7 +815,6 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mark W. Denny (2014). [Biology and the Mechanics of the Wave-Swept Environment](<https://doi.org/10.1515/9781400852888>). Princeton University Press.
 - Krzysztof Burdzy (2014). [Brownian Motion and its Applications to Mathematical Analysis](<https://doi.org/10.1007/978-3-319-04394-4>). Lecture notes in mathematics.
 - Laurie D. Edwards, Francesca Ferrara, Deborah Moore-Russo, Editors (2014). [Emerging Perspectives on Gesture and Embodiment in Mathematics](<https://doi.org/10.1108/978-1-62396-555-6>). Information Age Publishing.
-- Zhen-Qing Chen, Niels Jacob, Masayoshi Takeda, Toshihiro Uemura (2014). [Festschrift Masatoshi Fukushima](<https://doi.org/10.1142/9129>). Interdisciplinary mathematical sciences.
 - Mikko Salo (2014). [Geodesic ray transforms and tensor tomography](<https://web.archive.org/web/20140422015202id_/http://www.math.washington.edu:80/~fmonard/talksIHP2014/Salo_IHP2014.pdf>). Inverse Problems and Imaging Conference, Institut Henri Poincaré.
 - Josh Swanson (2014). [Group Cohomology Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Group_Cohomology_UW2014.pdf>). University of Washington.
 - Elena A. Erosheva, Edoardo M. Airoldi, David Blei, Stephen E. Fienberg (2014). [Handbook of Mixed Membership Models and Their Applications](<https://www.routledge.com/Handbook-of-Mixed-Membership-Models-and-Their-Applications/Airoldi-Blei-Erosheva-Fienberg/p/book/9780367330842>).
@@ -999,6 +1017,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - David I. Ketcheson, Randall J. LeVeque, Mauricio J. del Razo (2020). [Riemann Problems and Jupyter Solutions: Theory and Approximate Solvers for Hyperbolic PDEs](<https://doi.org/10.1137/1.9781611976212>). Society for Industrial and Applied Mathematics.
 - Narayanarao Samba Kumar, Kota Ullas Karanth, James David Nichols, Srinivas Vaidyanathan, Beth Gardner, Jagdish Krishnaswamy (2020). [Spatial Dynamics and Ecology of Large Ungulate Populations in Tropical Forests of India](<https://doi.org/10.1007/978-981-15-6934-0>). Springer eBooks.
 - Donald B Percival, Andrew T. Walden (2020). [Spectral Analysis for Univariate Time Series](<https://www.cambridge.org/us/universitypress/subjects/statistics-probability/statistics-physical-sciences-and-engineering/spectral-analysis-univariate-time-series>). Cambridge University Press eBooks.
+- Zhen-Qing Chen (2020). [Stochastic Komatu–Loewner Evolutions](<https://www.math.kyoto-u.ac.jp/sites/default/files/2023-04/Zhen-Qing%20Chen_Lecturenote.pdf>). KTGU Special Lectures, Kyoto University.
 - Pablo A. Parrilo, Rekha R. Thomas (2020). [Sum of Squares: Theory and Applications](<https://doi.org/10.1090/psapm/077>). Proceedings of Symposia in Applied Mathematics.
 - Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani (2021). [An Introduction to Statistical Learning with Applications in R](<https://link.springer.com/book/10.1007/978-1-0716-1418-1>). Springer texts in statistics.
 - Douglas Lind, Brian Marcus (2021). [An Introduction to Symbolic Dynamics and Coding, Second Edition](<https://doi.org/10.1017/9781108899727>). Cambridge University Press.
@@ -1136,7 +1155,6 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - William Dudarov (2022). [Bi-colored Lattice Models, Charge, and the Combinatorics of Weyl Group Multiple Dirichlet Series](<https://naprienko.com/files/05-31-2022-will.pdf>). Solvable Lattice Models Seminar.
 - José Manuel Magallanes Reyes (2022). [Data Visualization for Social and Policy Research: A Step-by-Step Approach Using R and Python](<https://doi.org/10.1017/9781108625425>). Cambridge University Press eBooks.
 - Steven L. Brunton, J. Nathan Kutz (2022). [Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control](<https://www.cambridge.org/highereducation/books/data-driven-science-and-engineering/6F9A730B7A9A9F43F68CF21A24BEC339>). Cambridge University Press.
-- Zhen-Qing Chen, Masayoshi Takeda, Toshihiro Uemura (2022). [Dirichlet Forms and Related Topics: In Honor of Masatoshi Fukushima’s Beiju, IWDFRT 2022, Osaka, Japan, August 22–26](<https://doi.org/10.1007/978-981-19-4672-1>). Springer proceedings in mathematics & statistics.
 - Yan Ping Xin, Ron Tzur, Helen Thouless, Editors (2022). [Enabling Mathematics Learning of Struggling Students](<https://doi.org/10.1007/978-3-030-95216-7>). Springer.
 - Eric Zivot (2022). [Introduction to Computational Finance and Financial Econometrics with R](<https://bookdown.org/compfinezbook/introFinRbook/>). Bookdown.
 - Cynthia Vinzant (2022). [MATH 582 G Lecture 10: Applications to combinatorial optimization II (Stable sets and theta bodies)](<https://sites.math.washington.edu/~vinzant/teaching/582G/Math582G_Lect10.pdf>). University of Washington Department of Mathematics, MATH 582 G.
@@ -1172,7 +1190,6 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2022). [Python Data Science Handbook: Essential Tools for Working with Data](<https://www.oreilly.com/library/view/python-data-science/9781098121211/>). O’Reilly Media.
 - Jake VanderPlas (2022). [Python pour la data science](<https://www.oreilly.com/library/view/python-pour-la/9782412070048/>). Éditions First.
 - Margo Bergman (2022). [Quantitative Analysis for Business](<https://uw.pressbooks.pub/quantbusiness/>). University of Washington.
-- Zhen-Qing Chen, Masatoshi Fukushima, Takuya Murayama (2022). [Stochastic Komatu–Loewner Evolutions](<https://doi.org/10.1142/13038>). WORLD SCIENTIFIC eBooks.
 - Peter D. Hoff (2022). [標準ベイズ統計学](<https://www.asakura.co.jp/detail.php?book_code=12267>). Asakura Publishing Co., Ltd.
 - Daniela M Witten, Gareth James, Trevor Hastie, Robert Tibshirani, Jonathan Taylor (2023). [An Introduction to Statistical Learning with Applications in Python](<https://link.springer.com/book/10.1007/978-3-031-38747-0>). Springer texts in statistics.
 - Ruth Vanderpool (2023). [Applied Topology: Topological Data Analysis Worksheets](<https://faculty.washington.edu/rvanderp/Teaching/Archives/342Spring_23/SetsGraphs.pdf>). University of Washington Tacoma.
@@ -1181,7 +1198,6 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2023). [Handbuch Data Science mit Python: Grundlegende Tools für die Arbeit mit Daten](<https://www.oreilly.com/library/view/handbuch-data-science/9783960092254/>). O’Reilly (dpunkt.verlag).
 - Diane Maclagan, Bernd Sturmfels (2023). [Introduction to Tropical Geometry](<https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=6322f157938b7cc2960ef17b>). Higher Education Press.
 - Armeen Taeb, Daniel Sanz-Alonso, Andrew Stuart (2023). [Inverse Problems and Data Assimilation](<https://www.cambridge.org/core/books/inverse-problems-and-data-assimilation/CD12492AFB6C17FA0440813C8FD445A3>). Cambridge University Press eBooks.
-- Zhen-Qing Chen, Takashi Kumagai, Laurent Saloff‐Coste, Jian Wang, Tianyi Zheng (2023). [Limit Theorems for Some Long Range Random Walks on Torsion Free Nilpotent Groups](<https://doi.org/10.1007/978-3-031-43332-0>). SpringerBriefs in mathematics.
 - Raymond Guo, Haoming Ning, Bashir Abdel-Fattah, Justin Bloom, William Dudarov, Soham Ghosh, Leo Mayer, Jackson Morris, Ranjan Pradeep, Nelson Niu, Eric Zhang, Goutham Seshadri (2023). [Math 508 – Lie Algebras](<https://sites.math.washington.edu/~julia/notes/Lie_Algebras_UW2023.pdf>). University of Washington.
 - Haoming Ning, Bashir Abdel-Fattah, Eric Zhang, Soham Ghosh, Ansel Goh, Ting Gong, Raymond Guo, Nathan Louie, Jackson Morris, Nelson Niu, Gavin Pettigrew, Joseph Rogge, William Dudarov (2023). [Math 509 – Homological Algebra](<https://sites.math.washington.edu/~julia/notes/Homological_Algebra_UW2023.pdf>). University of Washington.
 - Michael Hinze, J. Nathan Kutz, Olga Mula, Karsten Urban (2023). [Model Order Reduction and Applications: Cetraro, Italy 2021](<https://doi.org/10.1007/978-3-031-29563-8>). Lecture notes in mathematics.
