@@ -2018,3 +2018,7 @@ Five UW programs establish 19 presentations by campus speakers and researchers w
 ## Gaku Liu’s lectures on regular unimodular triangulations of matroid base polytopes
 
 The Oberwolfach abstract, UW seminar abstract, and FPSAC slides and recording document three presentations of the joint construction by Spencer Backman and Gaku Liu. The catalog preserves the presentation date and recording upload date, the title printed in the slide deck, and the final Duke journal citation. [Oberwolfach abstract](https://ems.press/content/serial-article-files/48169?nt=1#page=30) · [UW seminar](https://math.washington.edu/events/2024-01-10/regular-unimodular-triangulation-matroid-base-polytope) · [FPSAC program](https://fpsac2024.rub.de/program/) · [Duke paper](https://doi.org/10.1215/00127094-2025-0015)
+
+## Juliana Curtis’s paper on smooth products of simplices
+
+The September 2026 preprint by Juliana Curtis, Tuong Le, and Chayim Lowen identifies Curtis’s UW affiliation on page 17. Theorems 1.1 and 1.2 give the Oda conjecture result for smooth combinatorial products of simplices and the integral Cayley tower construction. The catalog links the paper to Curtis’s related work on combinatorial cubes and smooth three-dimensional polytopes. [arXiv record](https://arxiv.org/abs/2609.25181) · [Theorem statements](https://arxiv.org/pdf/2609.25181v1#page=2) · [Author affiliations](https://arxiv.org/pdf/2609.25181v1#page=17)
