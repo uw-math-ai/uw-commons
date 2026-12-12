@@ -85,7 +85,7 @@ test gives exactly the feasible step lengths on the normalized line. -/
 theorem feasible_dictionaryRayPoint_iff (hD : (initialDictionary n).Equivalent D)
     (hfeas : D.Feasible) (hs : s ∉ D.basis) (hr : r ∈ D.basis) (hc : D.coeff r s < 0)
     (hmin : ∀ i ∈ D.basis, D.coeff i s < 0 → D.ratio s r ≤ D.ratio s i) {t : K} :
-    Feasible (1 / 10) (dictionaryRayPoint D s t) ↔ t ∈ Icc 0 (D.ratio s r) := by
+    FeasibleOver (1 / 10) (dictionaryRayPoint D s t) ↔ t ∈ Icc 0 (D.ratio s r) := by
   constructor
   · intro ht
     have hmem := (liftDictionary_mem_feasibleSet_iff hD _).mpr ht
@@ -110,7 +110,7 @@ theorem feasible_dictionaryRayPoint_iff (hD : (initialDictionary n).Equivalent D
 /-- The ratio test for a Dantzig pivot bounds exactly the feasible step lengths. -/
 theorem feasible_dictionaryRayPoint_dantzig_iff (hD : (initialDictionary n).Equivalent D)
     (hfeas : D.Feasible) (hstep : D.dantzigStep = .pivot r s) {t : K} :
-    Feasible (1 / 10) (dictionaryRayPoint D s t) ↔ t ∈ Icc 0 (D.ratio s r) := by
+    FeasibleOver (1 / 10) (dictionaryRayPoint D s t) ↔ t ∈ Icc 0 (D.ratio s r) := by
   obtain ⟨he, hl⟩ := D.dantzigStep_eq_pivot_iff.mp hstep
   have hs := (D.dantzigEntering_eq_some_iff.mp he).1
   obtain ⟨hr, hc, hmin, _⟩ := D.blandLeaving_eq_some_iff.mp hl

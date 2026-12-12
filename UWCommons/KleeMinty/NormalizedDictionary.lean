@@ -67,6 +67,13 @@ theorem initialDictionary_feasible (n : ℕ) : (initialDictionary (K := K) n).Fe
   apply (feasible_slackDictionary_iff _ _ _).mpr
   exact fun i => (scale_pos i).le
 
+/-- Frontier's feasible slack solutions correspond to feasible points of the
+matrix program under its original-variable embedding. -/
+theorem withSlack_mem_initialDictionary_feasibleSet_iff (x : Fin n → K) :
+    withSlack (kleeMintyMatrix n) (kleeMintyRhs n) x ∈
+      (initialDictionary n).feasibleSet ↔ x ∈ chvatalFeasibleSet n :=
+  withSlack_mem_feasibleSet_iff _ _ _ x
+
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The lifted point satisfies the dictionary equations even if it lies outside the cube. -/
 theorem isSolution_liftDictionary {D : Dictionary (Fin (n + n)) K}
@@ -85,19 +92,15 @@ theorem liftDictionary_projectDictionary {D : Dictionary (Fin (n + n)) K}
 in the normalized intervals. -/
 theorem liftDictionary_mem_feasibleSet_iff {D : Dictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) (y : Fin n → K) :
-    liftDictionary y ∈ D.feasibleSet ↔ Feasible (1 / 10) y := by
-  rw [← (initialDictionary n).feasibleSet_eq hD]
-  change withSlack (kleeMintyMatrix n) (kleeMintyRhs n) (denormalize y) ∈
-    (slackDictionary _ _ (kleeMintyObj n)).feasibleSet ↔ _
-  rw [withSlack_mem_feasibleSet_iff]
-  have h := chvatalFeasible_iff (denormalize y)
-  rwa [normalize_denormalize] at h
+    liftDictionary y ∈ D.feasibleSet ↔ FeasibleOver (1 / 10) y := by
+  rw [← (initialDictionary n).feasibleSet_eq hD, liftDictionary,
+    withSlack_mem_initialDictionary_feasibleSet_iff, chvatalFeasible_iff, normalize_denormalize]
 
 /-- Projection preserves feasibility for every equivalent dictionary. -/
 theorem feasible_projectDictionary {D : Dictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) {z : Fin (n + n) → K}
     (hz : z ∈ D.feasibleSet) :
-    Feasible (1 / 10) (projectDictionary n z) := by
+    FeasibleOver (1 / 10) (projectDictionary n z) := by
   apply (liftDictionary_mem_feasibleSet_iff hD _).mp
   rw [liftDictionary_projectDictionary hD ((D.mem_feasibleSet).mp hz).1]
   exact hz
@@ -138,7 +141,7 @@ theorem value_eq_scale_mul_projectDictionary_last {D : Dictionary (Fin ((n + 1) 
 
 theorem feasible_dictionaryPoint {D : Dictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) (hfeas : D.Feasible) :
-    Feasible (1 / 10) (dictionaryPoint D) :=
+    FeasibleOver (1 / 10) (dictionaryPoint D) :=
   feasible_projectDictionary hD (D.mem_feasibleSet.mpr ⟨D.isSolution_basicSolution,
     D.feasible_iff_nonneg_basicSolution.mp hfeas⟩)
 

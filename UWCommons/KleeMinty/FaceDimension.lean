@@ -73,7 +73,7 @@ private theorem exists_recursivePoint (f : Fin n → K → K) :
   cases n with
   | zero => exact ⟨Fin.elim0, fun i => i.elim0⟩
   | succ n =>
-    let v : Fin (n + 1) → K := Fin.induction (f 0 0) (fun i z => f i.succ (lowerEndpoint ε z))
+    let v : Fin (n + 1) → K := Fin.induction (f 0 0) (fun i z => f i.succ (lowerEndpointOver ε z))
     refine ⟨v, fun i => ?_⟩
     cases i using Fin.cases with
     | zero => simp only [v, Fin.induction_zero, lowerBound_zero]

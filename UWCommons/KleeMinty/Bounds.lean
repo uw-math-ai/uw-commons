@@ -36,19 +36,19 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The lower endpoint at a successor depends on its predecessor. -/
 @[simp] theorem lowerBound_succ (x : Fin (n + 1) → K) (i : Fin n) :
-    lowerBound ε i.succ x = lowerEndpoint ε (x i.castSucc) := by
+    lowerBound ε i.succ x = lowerEndpointOver ε (x i.castSucc) := by
   simp only [lowerBound, Fin.cases_succ, LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul,
-    lowerEndpoint]
+    lowerEndpointOver]
 
 omit [IsStrictOrderedRing K] in
 /-- The interval characterization, with the same form for every coordinate. -/
 theorem feasible_iff_bounds {x : Fin n → K} :
-    Feasible ε x ↔ ∀ i, x i ∈ Icc (lowerBound ε i x) (1 - lowerBound ε i x) := by
+    FeasibleOver ε x ↔ ∀ i, x i ∈ Icc (lowerBound ε i x) (1 - lowerBound ε i x) := by
   cases n with
-  | zero => exact ⟨fun _ i => i.elim0, fun _ => feasible_zero ε x⟩
+  | zero => exact ⟨fun _ i => i.elim0, fun _ => feasibleOver_zero ε x⟩
   | succ n =>
-    simp only [Fin.forall_fin_succ, feasible_succ_iff, lowerBound_zero, lowerBound_succ,
-      sub_zero, upperEndpoint]
+    simp only [Fin.forall_fin_succ, feasibleOver_succ_iff, lowerBound_zero, lowerBound_succ,
+      sub_zero, upperEndpointOver]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The bounds on coordinates in the prefix agree with those in the larger cube. -/
@@ -63,14 +63,14 @@ theorem lowerBound_castSucc (x : Fin (n + 1) → K) (i : Fin n) :
 
 omit [IsStrictOrderedRing K] in
 /-- Removing the final coordinate preserves feasibility. -/
-theorem Feasible.init {x : Fin (n + 1) → K} (hx : Feasible ε x) : Feasible ε (Fin.init x) := by
+theorem FeasibleOver.init {x : Fin (n + 1) → K} (hx : FeasibleOver ε x) : FeasibleOver ε (Fin.init x) := by
   rw [feasible_iff_bounds] at hx ⊢
   intro i
   simpa only [← lowerBound_castSucc, Fin.init] using hx i.castSucc
 
 /-- Each feasible coordinate has distinct lower and upper bounds. -/
 theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {x : Fin n → K} (hx : Feasible ε x) (i : Fin n) :
+    {x : Fin n → K} (hx : FeasibleOver ε x) (i : Fin n) :
     lowerBound ε i x < 1 - lowerBound ε i x := by
   cases n with
   | zero => exact i.elim0
@@ -79,7 +79,7 @@ theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     | zero =>
       simp only [lowerBound_zero, sub_zero, zero_lt_one]
     | succ j =>
-      simpa only [lowerBound_succ, upperEndpoint] using
+      simpa only [lowerBound_succ, upperEndpointOver] using
         lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε
           (hx.mem_unitInterval_of_nonneg hε₀ j.castSucc)
 
@@ -95,6 +95,6 @@ theorem endpointPoint_eq_bound (choices : Fin n → Bool) (i : Fin n) :
     cases i using Fin.cases with
     | zero =>
       simp only [endpointPointOver_zero, lowerBound_zero, sub_zero]
-    | succ i => simp only [endpointPointOver_succ, lowerBound_succ, upperEndpoint]
+    | succ i => simp only [endpointPointOver_succ, lowerBound_succ, upperEndpointOver]
 
 end UWCommons.KleeMinty.DeformedCube

@@ -5,6 +5,7 @@ import Mathlib.Analysis.Convex.Segment
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Ring
 import TauCeti.Analysis.Convex.Extreme
+import UWCommons.KleeMinty.PathLength
 import UWCommons.KleeMinty.Polyhedron
 
 /-!
@@ -71,7 +72,7 @@ private theorem lowerBound_eq_of_tight_before {x y : Fin n → K} (i : Fin n)
     | zero => simp only [lowerBound_zero]
     | succ i =>
       rw [lowerBound_succ, lowerBound_succ]
-      exact congrArg (lowerEndpoint ε) (coord_eq_of_eq_or_activeBounds i.castSucc
+      exact congrArg (lowerEndpointOver ε) (coord_eq_of_eq_or_activeBounds i.castSucc
         (fun j hj => Or.inr (h j (hj.trans_lt Fin.castSucc_lt_succ))))
 
 /-- For endpoint points whose choices differ only at `k`, their segment consists of
@@ -313,15 +314,15 @@ path has at most one edge fewer than the cube has vertices. -/
 theorem IncreasingEdgePath.length_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {objective : (Fin n → K) →ₗ[K] K} {k : ℕ} {p : Fin (k + 1) → Fin n → K}
     (hp : IncreasingEdgePath ε objective p) : k ≤ 2 ^ n - 1 := by
-  let q (i : Fin (k + 1)) := (endpointVertexEquiv hε₀ hε).symm ⟨p i, hp.1 i⟩
-  have hq : Function.Injective q := by
-    intro i j h
-    apply hp.2.1.injective
-    exact congrArg (fun x : (feasibleSet ε n).extremePoints K => objective x.val)
-      ((endpointVertexEquiv hε₀ hε).symm.injective h)
-  have hcard := Fintype.card_le_of_injective q hq
-  simp only [Fintype.card_fin, Fintype.card_fun, Fintype.card_bool] at hcard
-  omega
+  let vertexEquiv := endpointVertexEquiv hε₀ hε (n := n)
+  let : Finite ((feasibleSet ε n).extremePoints K) := Finite.of_equiv _ vertexEquiv
+  let visit (i : Fin (k + 1)) : (feasibleSet ε n).extremePoints K := ⟨p i, hp.1 i⟩
+  have hmono : StrictMono ((fun x : (feasibleSet ε n).extremePoints K => objective x.val) ∘ visit) :=
+    hp.2.1
+  have hcard := path_length_lt_card hmono
+  rw [← Nat.card_congr vertexEquiv, Nat.card_eq_fintype_card,
+    Fintype.card_fun, Fintype.card_bool, Fintype.card_fin] at hcard
+  exact Nat.le_sub_one_of_lt hcard
 
 end UWCommons.KleeMinty
 

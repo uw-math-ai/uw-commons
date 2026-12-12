@@ -57,6 +57,15 @@ private theorem endpointLift_last_init (b : Bool) (x : Fin (n + 1) → K) :
   cases b <;> simp [endpointLift, appendLower_init]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- Evaluate the appended coordinate of the lift at any prefix. The lower
+bound ignores the placeholder `0` at the new coordinate. -/
+theorem endpointLift_last (b : Bool) (x : Fin n → K) :
+    endpointLift ε b x (Fin.last n) =
+      if b then 1 - lowerBound ε (Fin.last n) (Fin.snoc x 0)
+      else lowerBound ε (Fin.last n) (Fin.snoc x 0) := by
+  simpa only [Fin.init_snoc] using endpointLift_last_init (ε := ε) b (Fin.snoc x 0)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Lifting a prefix vertex appends its endpoint choice. -/
 theorem endpointLift_endpointPoint (b : Bool) (a : Fin n → Bool) :
     endpointLift ε b (endpointPointOver ε a) = endpointPointOver ε (Fin.snoc a b) := by
@@ -74,7 +83,7 @@ theorem endpointLift_endpointPoint (b : Bool) (a : Fin n → Bool) :
     simpa only [x, Fin.snoc_last] using (endpointPoint_eq_bound (ε := ε) (Fin.snoc a b) (Fin.last n)).symm
   | cast i => rw [endpointLift_castSucc, Fin.init]
 
-private theorem mem_segment_endpointLift {x : Fin (n + 1) → K} (hx : Feasible ε x) :
+private theorem mem_segment_endpointLift {x : Fin (n + 1) → K} (hx : FeasibleOver ε x) :
     x ∈ segment K (endpointLift ε false (Fin.init x)) (endpointLift ε true (Fin.init x)) := by
   have hb := feasible_iff_bounds.mp hx (Fin.last n)
   obtain ⟨r, s, hr, hs, hrs, hlast⟩ := (Icc_subset_segment (𝕜 := K)) hb
@@ -97,7 +106,7 @@ theorem feasibleSet_eq_convexHull_endpointPoints (hε₀ : 0 ≤ ε) (hε : ε <
       exact subset_convexHull K _ ⟨Fin.elim0, Subsingleton.elim _ _⟩
     | succ n ih =>
       intro x hx
-      have hprefix := ih (Feasible.init hx)
+      have hprefix := ih (FeasibleOver.init hx)
       have hlift (b : Bool) :
           endpointLift ε b (Fin.init x) ∈ convexHull K (range (endpointPointOver ε)) := by
         refine convexHull_mono (s := endpointLift ε b '' range (endpointPointOver ε)) ?_ ?_

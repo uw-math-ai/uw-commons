@@ -2,8 +2,8 @@
   "scope": "theorem",
   "papers": [
     {
-      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. Earlier version: UW Mathematics Technical Report 22 (1970). References use the printed proceedings pagination.",
-      "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf",
+      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. The linked scan reproduces the proceedings chapter. The earlier version is UW Mathematics Technical Report 22 (1970). Locators use the printed proceedings pagination.",
+      "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf#page=1",
       "results": [
         {
           "reference": "§2, p. 160, zero-dimensional faces, and §4, pp. 162–163, the two lifts (φ(p), p) and (σ − φ(p), p) and the successive interval inequalities. The ordered-field extreme-point classification uses Tau Ceti's active-normal criterion. The local tight_endpointPoint_iff identifies the active bounds by the chosen endpoints and the strict separation of the bounds.",
@@ -36,8 +36,8 @@
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–163, combinatorial equivalence of the deformed cube and the ordinary cube. The theorem gives the face map of subcubeFaceOrderIso, an order isomorphism from PaperLib’s Boolean Hamming subcubes onto the nonempty convex faces of the deformed feasible region.",
-          "declaration": "UWCommons.KleeMinty.DeformedCube.subcubeFaceOrderIso_apply",
+          "reference": "§4, pp. 162–163, combinatorial equivalence of the deformed cube and the ordinary cube. The full geometric face orders, including the empty faces, are isomorphic. The proof first identifies the nonempty faces in both regions with PaperLib’s Boolean Hamming subcubes, then adjoins the empty face.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.unitCube_faceOrderIso",
           "file": "UWCommons/KleeMinty/SubcubeFaces.lean"
         },
         {
@@ -141,7 +141,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, p. 173, inequality (33) with the facet-variable scaling in (34)–(35). With δ = 1/10 and τ = 100^d for the lift from dimension d to d + 1, the scaled interval's absolute gradient 1/τ is strictly below δ times every absolute edge gradient in the preceding cube. Frontier's reduced-cost formula gives the preceding gradients in the lifted facet-variable units. The coordinatewise magnitude propagation along edges is isolated in DeformedCube.abs_sub_endpointPoint_flipChoice.",
+          "reference": "§7, p. 173, inequality (33) with the facet-variable scaling in (34)–(35). For δ = 1/10 and τ = 100^d in the lift from dimension d to d + 1, the theorem compares actual nonbasic gradients of oriented edges. An edge changing the appended bound has absolute gradient 1/τ by abs_nonbasicGradient_eq_inv_scale_of_last. This is strictly below δ times the absolute gradient of every oriented edge in the preceding cube.",
           "declaration": "UWCommons.KleeMinty.Chvatal.appendFacet_gradient_lt_scaled_prefix_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -156,12 +156,12 @@
           "file": "UWCommons/KleeMinty/Pivot.lean"
         },
         {
-          "reference": "§7, pp. 170–172, the simplex algorithm with Dantzig’s entering rule, and §8, p. 174, equation (36), for the concrete normalized witness. Each projected run output is the normalized basic point of Frontier’s actual KleeMinty.dict at min(fuel, 2^d − 1). The starting dictionary is Frontier’s slackDictionary for the pinned Chvátal program.",
+          "reference": "§7, pp. 170–172, the simplex algorithm with Dantzig’s entering rule, and §8, p. 174, equation (36), for the concrete normalized witness. Each projected run output is the normalized basic point of Frontier’s KleeMinty.dict at min(fuel, 2^d − 1). The starting dictionary is defined as Frontier’s slackDictionary for the pinned Chvátal program. The lemmas withSlack_mem_initialDictionary_feasibleSet_iff and projectDictionary_image_feasibleSet in NormalizedDictionary.lean identify its feasible solutions and those of equivalent dictionaries with the matrix and normalized feasible regions.",
           "declaration": "UWCommons.KleeMinty.normalizedVisit_eq_frontier_dictionary",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§4, pp. 162–164, the reflected increasing path, and §7, pp. 171–172, the Dantzig simplex path. At each index the Frontier basic variable specifies the exclusive-or of consecutive index bits. PaperLib’s testBit_grayCode identifies these bits with the endpoint choices of the reflected path.",
+          "reference": "§4, pp. 162–164, the reflected increasing path, and §7, pp. 171–172, the Dantzig simplex path. The public Frontier pivot laws preserve the dictionary basis size and feasibility correspondence. Bound separation gives one basic variable per coordinate pair. The projected basic points are therefore endpoint vertices. The normalized strict objective order pins down their indices in PaperLib’s reflected enumeration. The resulting basis bits appear in endpointBasicVariable_mem_basis_iff.",
           "declaration": "UWCommons.KleeMinty.reflectedVertex_eq_dantzig_vertex",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -173,6 +173,11 @@
         {
           "reference": "§8, p. 174, equation (36), Ξ(d, 2d) ≥ 2^d − 1. Section 7, p. 172, defines Ξ(d, m) as the maximum simplex path length over simple d-polytopes with m facets, allowing the objective and facet variables to vary. Lean proves the concrete normalized witness at ε = 1/10 over any linearly ordered field, including ℚ and ℝ. The normalized cube is full dimensional, simple, and the convex hull of the visited vertices, with exactly 2d facets. Frontier’s dantzigRun_kleeMinty identifies the actual dictionaries and exact 2^d − 1 pivot count, and its isGreatest_kleeMinty gives the unnormalized optimum. The run starts at the origin, maximizes the nonbasic gradient along geometric edges, visits each vertex once, and reaches the unique last-coordinate maximum for d > 0.",
           "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
+          "reference": "§8, p. 174, equation (36), the concrete class (d, 2d) witness. The normalized feasible set is full dimensional, simple, and the convex hull of the vertices visited by the normalized Frontier run. The last coordinate is the objective, the lifted slack and original variables give its exact affine inequality presentation, and each of the 2^d − 1 steps strictly maximizes the positive nonbasic gradient of §7.",
+          "declaration": "UWCommons.KleeMinty.normalized_hamiltonian_simplex_path",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
@@ -198,16 +203,16 @@
       ]
     },
     {
-      "citation": "Vašek Chvátal, Linear Programming, W. H. Freeman, 1983",
+      "citation": "Vašek Chvátal, Linear Programming, W. H. Freeman, 1983. Chapter 4, the triangular Klee–Minty example used by Cslib Frontier.",
       "source": "https://books.google.com/books?vid=ISBN9780716715870",
       "results": [
         {
-          "reference": "Chapter 4, Klee–Minty example, the triangular constraints xᵢ + 2∑_{j<i} 10^(i−j) xⱼ ≤ 100^(i−1) and nonnegativity in one-based indices, as implemented in Frontier's pinned kleeMintyMatrix and kleeMintyRhs. The triangular linear map takes these constraints to the normalized interval bounds at ε = 1/10. Printed page locator unverified.",
+          "reference": "Chapter 4, Klee–Minty example, the triangular constraints xᵢ + 2∑_{j<i} 10^(i−j) xⱼ ≤ 100^(i−1) and nonnegativity in one-based indices, as implemented in Frontier's pinned kleeMintyMatrix and kleeMintyRhs. The triangular linear map takes these constraints to the normalized interval bounds at ε = 1/10.",
           "declaration": "UWCommons.KleeMinty.Chvatal.chvatalFeasible_iff",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
         {
-          "reference": "Chapter 4, Klee–Minty example, the objective with coefficient 10^(d−j) on the one-based variable xⱼ, as implemented in Frontier's pinned kleeMintyObj. The theorem identifies this objective in positive dimension d as 100^(d − 1) times the last normalized coordinate. Printed page locator unverified.",
+          "reference": "Chapter 4, Klee–Minty example, the objective with coefficient 10^(d−j) on the one-based variable xⱼ, as implemented in Frontier's pinned kleeMintyObj. The theorem identifies this objective in positive dimension d as 100^(d − 1) times the last normalized coordinate.",
           "declaration": "UWCommons.KleeMinty.Chvatal.kleeMintyObj_eq_scale_mul_last",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         }

@@ -28,27 +28,27 @@ namespace UWCommons.KleeMinty.DeformedCube
 variable {K : Type*} [Field K]
 
 /-- The lower endpoint of the interval following coordinate `x`. -/
-@[expose] def lowerEndpoint (ε x : K) : K := ε * x
+@[expose] def lowerEndpointOver (ε x : K) : K := ε * x
 
 /-- The upper endpoint of the interval following coordinate `x`. -/
-@[expose] def upperEndpoint (ε x : K) : K := 1 - lowerEndpoint ε x
+@[expose] def upperEndpointOver (ε x : K) : K := 1 - lowerEndpointOver ε x
 
 variable [LinearOrder K]
 
 /-- The initial coordinate lies in `[0, 1]` and each subsequent coordinate lies in
 `[ε * x, 1 - ε * x]`, where `x` is its predecessor. The empty tuple is feasible. -/
-@[expose] def Feasible (ε : K) : {n : ℕ} → (Fin n → K) → Prop
+@[expose] def FeasibleOver (ε : K) : {n : ℕ} → (Fin n → K) → Prop
   | 0, _ => True
   | n + 1, x =>
     x 0 ∈ Set.Icc 0 1 ∧
       ∀ i : Fin n, x i.succ ∈
-        Set.Icc (lowerEndpoint ε (x i.castSucc)) (upperEndpoint ε (x i.castSucc))
+        Set.Icc (lowerEndpointOver ε (x i.castSucc)) (upperEndpointOver ε (x i.castSucc))
 
 /-- The set of feasible points of the normalized deformed cube. -/
-@[expose] def feasibleSet (ε : K) (n : ℕ) : Set (Fin n → K) := {x | Feasible ε x}
+@[expose] def feasibleSet (ε : K) (n : ℕ) : Set (Fin n → K) := {x | FeasibleOver ε x}
 
 @[simp] theorem mem_feasibleSet {ε : K} {n : ℕ} {x : Fin n → K} :
-    x ∈ feasibleSet ε n ↔ Feasible ε x :=
+    x ∈ feasibleSet ε n ↔ FeasibleOver ε x :=
   Iff.rfl
 
 /-- Follow the chosen endpoints from the first coordinate onward. A choice of `false`
@@ -57,17 +57,17 @@ selects the lower endpoint and `true` selects the upper endpoint. -/
   | 0, _ => Fin.elim0
   | _ + 1, choices =>
     Fin.induction (if choices 0 then 1 else 0) fun i x =>
-      if choices i.succ then upperEndpoint ε x else lowerEndpoint ε x
+      if choices i.succ then upperEndpointOver ε x else lowerEndpointOver ε x
 
 /-- In dimension zero there are no interval constraints. -/
-theorem feasible_zero (ε : K) (x : Fin 0 → K) : Feasible ε x := trivial
+theorem feasibleOver_zero (ε : K) (x : Fin 0 → K) : FeasibleOver ε x := trivial
 
 /-- In positive dimension feasibility consists of the initial and successive interval bounds. -/
-theorem feasible_succ_iff (ε : K) {n : ℕ} {x : Fin (n + 1) → K} :
-    Feasible ε x ↔
+theorem feasibleOver_succ_iff (ε : K) {n : ℕ} {x : Fin (n + 1) → K} :
+    FeasibleOver ε x ↔
       x 0 ∈ Set.Icc 0 1 ∧
         ∀ i : Fin n, x i.succ ∈
-          Set.Icc (lowerEndpoint ε (x i.castSucc)) (upperEndpoint ε (x i.castSucc)) :=
+          Set.Icc (lowerEndpointOver ε (x i.castSucc)) (upperEndpointOver ε (x i.castSucc)) :=
   Iff.rfl
 
 omit [LinearOrder K] in
@@ -80,8 +80,8 @@ omit [LinearOrder K] in
 /-- Each subsequent coordinate selects an endpoint of the interval given by its predecessor. -/
 @[simp] theorem endpointPointOver_succ (ε : K) {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n) :
     endpointPointOver ε choices i.succ =
-      if choices i.succ then upperEndpoint ε (endpointPointOver ε choices i.castSucc)
-      else lowerEndpoint ε (endpointPointOver ε choices i.castSucc) :=
+      if choices i.succ then upperEndpointOver ε (endpointPointOver ε choices i.castSucc)
+      else lowerEndpointOver ε (endpointPointOver ε choices i.castSucc) :=
   rfl
 
 omit [LinearOrder K] in
@@ -103,9 +103,9 @@ variable [IsStrictOrderedRing K]
 
 /-- The successive interval has distinct endpoints for a predecessor in the unit interval. -/
 theorem lowerEndpoint_lt_upperEndpoint_of_lt_half {ε x : K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (hx : x ∈ Set.Icc 0 1) : lowerEndpoint ε x < upperEndpoint ε x := by
-  have hle : lowerEndpoint ε x ≤ ε := by
-    simpa only [lowerEndpoint, mul_one] using mul_le_mul_of_nonneg_left hx.2 hε₀
+    (hx : x ∈ Set.Icc 0 1) : lowerEndpointOver ε x < upperEndpointOver ε x := by
+  have hle : lowerEndpointOver ε x ≤ ε := by
+    simpa only [lowerEndpointOver, mul_one] using mul_le_mul_of_nonneg_left hx.2 hε₀
   have hhalf : ε < 1 - ε := by
     apply lt_sub_iff_add_lt.mpr
     simpa only [mul_two] using (lt_div_iff₀ (zero_lt_two : (0 : K) < 2)).mp hε
@@ -116,31 +116,31 @@ has only been proved for predecessors in the unit interval. -/
 theorem mem_unitInterval_of_succ_bounds {ε : K} (hε₀ : 0 ≤ ε)
     {n : ℕ} {x : Fin (n + 1) → K} (hzero : x 0 ∈ Set.Icc 0 1)
     (hsucc : ∀ i : Fin n, x i.castSucc ∈ Set.Icc 0 1 → x i.succ ∈
-      Set.Icc (lowerEndpoint ε (x i.castSucc)) (upperEndpoint ε (x i.castSucc)))
+      Set.Icc (lowerEndpointOver ε (x i.castSucc)) (upperEndpointOver ε (x i.castSucc)))
     (i : Fin (n + 1)) : x i ∈ Set.Icc 0 1 := by
   induction i using Fin.induction with
   | zero => exact hzero
   | succ i ih =>
-    have hlower : 0 ≤ lowerEndpoint ε (x i.castSucc) := mul_nonneg hε₀ ih.1
+    have hlower : 0 ≤ lowerEndpointOver ε (x i.castSucc) := mul_nonneg hε₀ ih.1
     obtain ⟨hlo, hhi⟩ := hsucc i ih
     exact ⟨hlower.trans hlo, hhi.trans (sub_le_self 1 hlower)⟩
 
 /-- Every feasible coordinate lies in the unit interval when the deformation parameter is
 nonnegative. -/
-theorem Feasible.mem_unitInterval_of_nonneg {ε : K} (hε₀ : 0 ≤ ε)
-    {n : ℕ} {x : Fin n → K} (hx : Feasible ε x) (i : Fin n) : x i ∈ Set.Icc 0 1 := by
+theorem FeasibleOver.mem_unitInterval_of_nonneg {ε : K} (hε₀ : 0 ≤ ε)
+    {n : ℕ} {x : Fin n → K} (hx : FeasibleOver ε x) (i : Fin n) : x i ∈ Set.Icc 0 1 := by
   cases n with
   | zero => exact i.elim0
   | succ n =>
-    obtain ⟨hzero, hsucc⟩ := (feasible_succ_iff ε).mp hx
+    obtain ⟨hzero, hsucc⟩ := (feasibleOver_succ_iff ε).mp hx
     exact mem_unitInterval_of_succ_bounds hε₀ hzero (fun j _ => hsucc j) i
 
 private theorem endpointPoint_mem_succ_interval {ε : K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n)
     (h : endpointPointOver ε choices i.castSucc ∈ Set.Icc 0 1) :
     endpointPointOver ε choices i.succ ∈
-      Set.Icc (lowerEndpoint ε (endpointPointOver ε choices i.castSucc))
-        (upperEndpoint ε (endpointPointOver ε choices i.castSucc)) := by
+      Set.Icc (lowerEndpointOver ε (endpointPointOver ε choices i.castSucc))
+        (upperEndpointOver ε (endpointPointOver ε choices i.castSucc)) := by
   have hle := (lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε h).le
   rw [endpointPointOver_succ]
   cases choices i.succ with
@@ -162,11 +162,11 @@ theorem endpointPoint_mem_unitInterval_of_lt_half {ε : K} (hε₀ : 0 ≤ ε) (
 /-- Every endpoint-choice sequence is feasible for a nonnegative deformation parameter below
 one half. -/
 theorem endpointPoint_feasible_of_lt_half {ε : K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {n : ℕ} (choices : Fin n → Bool) : Feasible ε (endpointPointOver ε choices) := by
+    {n : ℕ} (choices : Fin n → Bool) : FeasibleOver ε (endpointPointOver ε choices) := by
   cases n with
-  | zero => exact feasible_zero ε _
+  | zero => exact feasibleOver_zero ε _
   | succ n =>
-    exact (feasible_succ_iff ε).mpr
+    exact (feasibleOver_succ_iff ε).mpr
       ⟨endpointPoint_mem_unitInterval_of_lt_half hε₀ hε choices 0,
         fun i => endpointPoint_mem_succ_interval hε₀ hε choices i
           (endpointPoint_mem_unitInterval_of_lt_half hε₀ hε choices i.castSucc)⟩
@@ -201,6 +201,26 @@ theorem endpointPoint_injective_of_lt_half {ε : K} (hε₀ : 0 ≤ ε) (hε : �
       have hx := endpointPoint_mem_unitInterval_of_lt_half hε₀ hε a i.castSucc
       exact endpoint_choice_injective (lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε hx) hnext
 
+/-- The rational lower endpoint of the interval following coordinate `x`. -/
+@[expose] def lowerEndpoint (ε x : ℚ) : ℚ := lowerEndpointOver ε x
+
+/-- The rational upper endpoint of the interval following coordinate `x`. -/
+@[expose] def upperEndpoint (ε x : ℚ) : ℚ := 1 - lowerEndpoint ε x
+
+/-- Feasibility for rational coordinates. -/
+@[expose] def Feasible (ε : ℚ) : {n : ℕ} → (Fin n → ℚ) → Prop := FeasibleOver ε
+
+/-- The empty rational tuple is feasible. -/
+theorem feasible_zero (ε : ℚ) (x : Fin 0 → ℚ) : Feasible ε x := feasibleOver_zero ε x
+
+/-- The initial and successive interval bounds for a rational point. -/
+theorem feasible_succ_iff (ε : ℚ) {n : ℕ} {x : Fin (n + 1) → ℚ} :
+    Feasible ε x ↔
+      x 0 ∈ Set.Icc 0 1 ∧
+        ∀ i : Fin n, x i.succ ∈
+          Set.Icc (lowerEndpoint ε (x i.castSucc)) (upperEndpoint ε (x i.castSucc)) :=
+  feasibleOver_succ_iff ε
+
 /-- The rational endpoint constructor. Numeric literals for the parameter and
 the coordinates are inferred as rational numbers. -/
 abbrev endpointPoint (ε : ℚ) : {n : ℕ} → (Fin n → Bool) → (Fin n → ℚ) :=
@@ -227,7 +247,7 @@ theorem lowerEndpoint_lt_upperEndpoint {x : ℚ} (hx : x ∈ Set.Icc 0 1) :
 /-- Every coordinate of a feasible point at `ε = 1 / 4` lies in the unit interval. -/
 theorem Feasible.mem_unitInterval {n : ℕ} {x : Fin n → ℚ} (hx : Feasible (1 / 4) x) (i : Fin n) :
     x i ∈ Set.Icc 0 1 :=
-  hx.mem_unitInterval_of_nonneg (by decide +kernel) i
+  FeasibleOver.mem_unitInterval_of_nonneg (x := x) (by decide +kernel) hx i
 
 /-- Every coordinate of an endpoint point at `ε = 1 / 4` lies in the unit interval. -/
 theorem endpointPoint_mem_unitInterval {n : ℕ} (choices : Fin n → Bool) (i : Fin n) :

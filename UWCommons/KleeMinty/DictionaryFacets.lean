@@ -60,7 +60,7 @@ def dictionaryFacetVariable (u : Fin (n + n)) : (Fin n → K) →ᵃ[K] K :=
 
 /-- All facet variables are nonnegative exactly on the normalized feasible region. -/
 theorem forall_dictionaryFacetVariable_nonneg_iff (y : Fin n → K) :
-    (∀ u, 0 ≤ dictionaryFacetVariable (K := K) u y) ↔ Feasible (1 / 10) y := by
+    (∀ u, 0 ≤ dictionaryFacetVariable (K := K) u y) ↔ FeasibleOver (1 / 10) y := by
   simp only [dictionaryFacetVariable_apply]
   have hD := Dictionary.Equivalent.refl (initialDictionary (K := K) n)
   exact ((initialDictionary (K := K) n).mem_feasibleSet.trans

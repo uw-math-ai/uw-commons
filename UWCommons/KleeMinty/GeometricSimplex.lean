@@ -1,8 +1,10 @@
 module
 
+public import Mathlib.Data.Set.Card
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
-import Mathlib.SetTheory.Cardinal.Finite
-public import UWCommons.KleeMinty.Faces
+public import Mathlib.SetTheory.Cardinal.Finite
+public import UWCommons.KleeMinty.ConvexFace
+import UWCommons.KleeMinty.PathLength
 
 /-!
 # Geometric simplex paths
@@ -66,11 +68,8 @@ theorem GeometricSimplexPath.length_lt_ncard (h : GeometricSimplexPath P objecti
     length < (P.extremePoints K).ncard := by
   let : Finite (P.extremePoints K) := hfinite
   let visit (i : Fin (length + 1)) : P.extremePoints K := ⟨path i, h.vertices i⟩
-  have hinj : Function.Injective visit := fun _ _ heq =>
-    h.increasing.injective (congrArg (fun q : P.extremePoints K => objective q.val) heq)
-  have hcard := Nat.card_le_card_of_injective visit hinj
-  rw [Nat.card_fin, Nat.card_coe_set_eq] at hcard
-  exact hcard
+  have hmono : StrictMono ((fun q : P.extremePoints K => objective q.val) ∘ visit) := h.increasing
+  simpa only [Nat.card_coe_set_eq] using path_length_lt_card hmono
 
 /-- A path covering the vertices of a full-dimensional simple polytope, with
 one affine variable for each facet of its inequality presentation. -/
@@ -80,11 +79,11 @@ structure HamiltonianSimplexPath {d m length : ℕ} (P : Set (Fin d → K))
     GeometricSimplexPath P objective facetVar path where
   full_dimensional : affineSpan K P = ⊤
   polytope : P = convexHull K (range path)
-  facets : Nat.card {F : Set (Fin d → K) // DeformedCube.IsFacetOf P F} = m
+  facets : Nat.card {F : Set (Fin d → K) // IsFacetOf (K := K) P F} = m
   simple : ∀ x ∈ P.extremePoints K,
-    Nat.card {F : Set (Fin d → K) // DeformedCube.IsFacetOf P F ∧ x ∈ F} = d
+    Nat.card {F : Set (Fin d → K) // IsFacetOf (K := K) P F ∧ x ∈ F} = d
   presentation : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x
-  facet_variables : ∀ F, DeformedCube.IsFacetOf P F ↔ ∃! u, F = {x ∈ P | facetVar u x = 0}
+  facet_variables : ∀ F, IsFacetOf (K := K) P F ↔ ∃! u, F = {x ∈ P | facetVar u x = 0}
   visits : range path = P.extremePoints K
 
 end UWCommons.KleeMinty

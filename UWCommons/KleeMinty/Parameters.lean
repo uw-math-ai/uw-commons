@@ -42,7 +42,7 @@ private theorem intervalInterpolation_mem_iff {l t : K} (hl : l < 1 - l) :
 @[expose] def parameterPoint (ε : K) : {n : ℕ} → (Fin n → K) → Fin n → K
   | 0, _ => Fin.elim0
   | _ + 1, t => Fin.induction (t 0) fun i x =>
-    lineMap (lowerEndpoint ε x) (upperEndpoint ε x) (t i.succ)
+    lineMap (lowerEndpointOver ε x) (upperEndpointOver ε x) (t i.succ)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 @[simp] theorem parameterPoint_zero (t : Fin (n + 1) → K) : parameterPoint ε t 0 = t 0 := rfl
@@ -50,8 +50,8 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem parameterPoint_succ (t : Fin (n + 1) → K) (i : Fin n) :
     parameterPoint ε t i.succ =
-      lineMap (lowerEndpoint ε (parameterPoint ε t i.castSucc))
-        (upperEndpoint ε (parameterPoint ε t i.castSucc)) (t i.succ) := rfl
+      lineMap (lowerEndpointOver ε (parameterPoint ε t i.castSucc))
+        (upperEndpointOver ε (parameterPoint ε t i.castSucc)) (t i.succ) := rfl
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The interpolation recurrence in the uniform coordinate API. -/
@@ -62,7 +62,7 @@ theorem parameterPoint_eq_interpolation (t : Fin n → K) (i : Fin n) :
   | succ n =>
     induction i using Fin.cases with
     | zero => simp [lineMap_apply_ring']
-    | succ i => rw [lowerBound_succ, parameterPoint_succ, upperEndpoint]
+    | succ i => rw [lowerBound_succ, parameterPoint_succ, upperEndpointOver]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 private theorem eq_parameterPoint_of_eq_interpolation {x t : Fin n → K}
@@ -77,16 +77,16 @@ private theorem eq_parameterPoint_of_eq_interpolation {x t : Fin n → K}
     | succ i ih =>
       calc
         x i.succ = lineMap (lowerBound ε i.succ x) (1 - lowerBound ε i.succ x) (t i.succ) := h _
-        _ = parameterPoint ε t i.succ := by rw [lowerBound_succ, ih, parameterPoint_succ, upperEndpoint]
+        _ = parameterPoint ε t i.succ := by rw [lowerBound_succ, ih, parameterPoint_succ, upperEndpointOver]
 
 private theorem parameterPoint_mem_succ_interval (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {t : Fin (n + 1) → K} (i : Fin n) (hi : t i.succ ∈ Icc 0 1)
     (hprev : parameterPoint ε t i.castSucc ∈ Icc 0 1) :
     parameterPoint ε t i.succ ∈
-      Icc (lowerEndpoint ε (parameterPoint ε t i.castSucc))
-        (upperEndpoint ε (parameterPoint ε t i.castSucc)) := by
+      Icc (lowerEndpointOver ε (parameterPoint ε t i.castSucc))
+        (upperEndpointOver ε (parameterPoint ε t i.castSucc)) := by
   rw [parameterPoint_succ]
-  unfold upperEndpoint
+  unfold upperEndpointOver
   exact (intervalInterpolation_mem_iff
     (lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε hprev)).mpr hi
 
@@ -98,11 +98,11 @@ private theorem parameterPoint_mem_unitInterval (hε₀ : 0 ≤ ε) (hε : ε < 
 
 /-- Every parameter point in the ordinary unit cube produces a feasible deformed point. -/
 theorem feasible_parameterPoint (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {t : Fin n → K} (ht : ∀ i, t i ∈ Icc 0 1) : Feasible ε (parameterPoint ε t) := by
+    {t : Fin n → K} (ht : ∀ i, t i ∈ Icc 0 1) : FeasibleOver ε (parameterPoint ε t) := by
   cases n with
-  | zero => exact feasible_zero _ _
+  | zero => exact feasibleOver_zero _ _
   | succ n =>
-    apply (feasible_succ_iff ε).mpr
+    apply (feasibleOver_succ_iff ε).mpr
     exact ⟨by simpa only [parameterPoint_zero] using ht 0, fun i =>
       parameterPoint_mem_succ_interval hε₀ hε i (ht i.succ)
         (parameterPoint_mem_unitInterval hε₀ hε ht i.castSucc)⟩
@@ -112,13 +112,13 @@ theorem feasible_parameterPoint (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
   (x i - lowerBound ε i x) / ((1 - lowerBound ε i x) - lowerBound ε i x)
 
 private theorem interpolation_intervalParameter (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {x : Fin n → K} (hx : Feasible ε x) (i : Fin n) :
+    {x : Fin n → K} (hx : FeasibleOver ε x) (i : Fin n) :
     lineMap (lowerBound ε i x) (1 - lowerBound ε i x) (intervalParameter ε x i) = x i := by
   have hw := sub_pos.mpr (lowerBound_lt_upperBound hε₀ hε hx i)
   rw [lineMap_apply_ring', intervalParameter, div_mul_cancel₀ _ hw.ne', sub_add_cancel]
 
 theorem intervalParameter_mem_Icc (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {x : Fin n → K} (hx : Feasible ε x) (i : Fin n) :
+    {x : Fin n → K} (hx : FeasibleOver ε x) (i : Fin n) :
     intervalParameter ε x i ∈ Icc 0 1 := by
   apply (intervalInterpolation_mem_iff (lowerBound_lt_upperBound hε₀ hε hx i)).mp
   rw [interpolation_intervalParameter hε₀ hε hx]
@@ -126,13 +126,13 @@ theorem intervalParameter_mem_Icc (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
 
 /-- The recovered fractions reconstruct every feasible point. -/
 theorem parameterPoint_intervalParameter (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {x : Fin n → K} (hx : Feasible ε x) :
+    {x : Fin n → K} (hx : FeasibleOver ε x) :
     parameterPoint ε (intervalParameter ε x) = x :=
   (eq_parameterPoint_of_eq_interpolation fun i => (interpolation_intervalParameter hε₀ hε hx i).symm).symm
 
 /-- The fraction of the width recovers the supplied parameter of a feasible point. -/
 theorem intervalParameter_parameterPoint (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {t : Fin n → K}
-    (hx : Feasible ε (parameterPoint ε t)) :
+    (hx : FeasibleOver ε (parameterPoint ε t)) :
     intervalParameter ε (parameterPoint ε t) = t := by
   funext i
   have hw := sub_pos.mpr (lowerBound_lt_upperBound hε₀ hε hx i)
@@ -163,7 +163,7 @@ theorem abs_parameterPoint_sub_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
       cases i using Fin.cases with
       | zero => simpa only [lowerBound_zero] using (show (0 : K) ∈ Icc 0 ε from ⟨le_rfl, hε₀⟩)
       | succ j =>
-        rw [lowerBound_succ, lowerEndpoint]
+        rw [lowerBound_succ, lowerEndpointOver]
         have hprev := hfeas.mem_unitInterval_of_nonneg hε₀ j.castSucc
         exact ⟨mul_nonneg hε₀ hprev.1,
           (mul_le_mul_of_nonneg_left hprev.2 hε₀).trans_eq (mul_one ε)⟩
@@ -179,7 +179,7 @@ of Klee and Minty's §4 intervals (p. 163). -/
 
 /-- The active bounds of a feasible point are precisely its endpoint parameters. -/
 theorem mem_activeSet_iff_intervalParameter (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {x : Fin n → K} (hx : Feasible ε x) (i : Fin n) (b : Bool) :
+    {x : Fin n → K} (hx : FeasibleOver ε x) (i : Fin n) (b : Bool) :
     (i, b) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x ↔
       intervalParameter ε x i = endpointParameter b := by
   have hw := sub_pos.mpr (lowerBound_lt_upperBound hε₀ hε hx i)

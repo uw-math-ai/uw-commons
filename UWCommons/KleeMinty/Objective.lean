@@ -24,10 +24,10 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {n : ℕ} {ε : K}
 
 private theorem eq_zero_at_predecessor (hε : 0 < ε)
-    {x : Fin (n + 1) → K} (hx : Feasible ε x) (i : Fin n)
+    {x : Fin (n + 1) → K} (hx : FeasibleOver ε x) (i : Fin n)
     (hi : x i.succ = 0 ∨ x i.succ = 1) : x i.castSucc = 0 := by
   have hnonneg := (hx.mem_unitInterval_of_nonneg hε.le i.castSucc).1
-  obtain ⟨hlo, hhi⟩ := ((feasible_succ_iff ε).mp hx).2 i
+  obtain ⟨hlo, hhi⟩ := ((feasibleOver_succ_iff ε).mp hx).2 i
   have hmul : ε * x i.castSucc ≤ 0 := by
     rcases hi with hzero | hone
     · exact hzero ▸ hlo
@@ -38,7 +38,7 @@ private theorem eq_zero_at_predecessor (hε : 0 < ε)
 
 /-- A zero coordinate forces that coordinate and all preceding coordinates to vanish. -/
 theorem eq_zero_of_le_of_coordinate_eq_zero (hε : 0 < ε)
-    {x : Fin (n + 1) → K} (hx : Feasible ε x) {i : Fin (n + 1)}
+    {x : Fin (n + 1) → K} (hx : FeasibleOver ε x) {i : Fin (n + 1)}
     (hi : x i = 0) : ∀ j ≤ i, x j = 0 := by
   induction i using Fin.induction with
   | zero =>
@@ -52,13 +52,13 @@ theorem eq_zero_of_le_of_coordinate_eq_zero (hε : 0 < ε)
       exact Fin.le_castSucc_iff.mpr hji
 
 /-- The origin is feasible in any dimension. -/
-theorem feasible_origin (ε : K) (n : ℕ) : Feasible ε (0 : Fin n → K) := by
+theorem feasible_origin (ε : K) (n : ℕ) : FeasibleOver ε (0 : Fin n → K) := by
   cases n with
-  | zero => exact feasible_zero _ _
-  | succ n => simp [feasible_succ_iff, lowerEndpoint, upperEndpoint]
+  | zero => exact feasibleOver_zero _ _
+  | succ n => simp [feasibleOver_succ_iff, lowerEndpointOver, upperEndpointOver]
 
 /-- A point at the minimum of the last coordinate is the origin. -/
-theorem last_eq_zero_iff (hε : 0 < ε) {x : Fin (n + 1) → K} (hx : Feasible ε x) :
+theorem last_eq_zero_iff (hε : 0 < ε) {x : Fin (n + 1) → K} (hx : FeasibleOver ε x) :
     x (Fin.last n) = 0 ↔ x = 0 := by
   refine ⟨fun h => funext fun j => ?_, fun h => h ▸ rfl⟩
   exact eq_zero_of_le_of_coordinate_eq_zero hε hx h j (Fin.le_last j)
@@ -76,17 +76,17 @@ theorem lastUnit_eq_zero_of_ne_last {i : Fin (n + 1)} (hi : i ≠ Fin.last n) :
   simp [lastUnit, Pi.single_eq_of_ne hi]
 
 /-- The last unit vector is feasible, since all predecessor coordinates vanish. -/
-theorem feasible_lastUnit (ε : K) (n : ℕ) : Feasible ε (lastUnit n) := by
+theorem feasible_lastUnit (ε : K) (n : ℕ) : FeasibleOver ε (lastUnit n) := by
   have h (i : Fin (n + 1)) : lastUnit (K := K) n i ∈ Icc 0 1 := by
     obtain rfl | hi := eq_or_ne i (Fin.last n)
     · simp
     · simp [lastUnit_eq_zero_of_ne_last hi]
-  refine (feasible_succ_iff ε).mpr ⟨h 0, fun i => ?_⟩
+  refine (feasibleOver_succ_iff ε).mpr ⟨h 0, fun i => ?_⟩
   simpa only [lastUnit_eq_zero_of_ne_last i.castSucc_ne_last,
-    lowerEndpoint, mul_zero, upperEndpoint, sub_zero] using h i.succ
+    lowerEndpointOver, mul_zero, upperEndpointOver, sub_zero] using h i.succ
 
 /-- A feasible point attains the maximal last coordinate precisely at the last unit vector. -/
-theorem last_eq_one_iff (hε : 0 < ε) {x : Fin (n + 1) → K} (hx : Feasible ε x) :
+theorem last_eq_one_iff (hε : 0 < ε) {x : Fin (n + 1) → K} (hx : FeasibleOver ε x) :
     x (Fin.last n) = 1 ↔ x = lastUnit n := by
   constructor
   · intro hlast
@@ -111,7 +111,7 @@ theorem last_eq_one_iff (hε : 0 < ε) {x : Fin (n + 1) → K} (hx : Feasible ε
 
 /-- Over the entire feasible region, unit last coordinate is attained at a unique point. -/
 theorem existsUnique_feasible_last_eq_one (hε : 0 < ε) (n : ℕ) :
-    ∃! x : Fin (n + 1) → K, Feasible ε x ∧ x (Fin.last n) = 1 :=
+    ∃! x : Fin (n + 1) → K, FeasibleOver ε x ∧ x (Fin.last n) = 1 :=
   ⟨lastUnit n, ⟨feasible_lastUnit ε n, lastUnit_last n⟩,
     fun _ hx => (last_eq_one_iff hε hx.1).mp hx.2⟩
 

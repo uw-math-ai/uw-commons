@@ -3,9 +3,9 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.Data.Set.Card
 public import Mathlib.SetTheory.Cardinal.Finite
+public import UWCommons.KleeMinty.ConvexFace
 public import UWCommons.KleeMinty.Parameters
 public import UWCommons.KleeMinty.Vertices
-import Mathlib.Order.Minimal
 import Mathlib.Tactic.NormNum
 import UWCommons.KleeMinty.Polyhedron
 import UWCommons.KleeMinty.PolyhedronAffineSpan
@@ -84,7 +84,7 @@ theorem isExtreme_coordinateFace (ε : K) (a : Fin n → Option Bool) :
   else if x i = 1 - lowerBound ε i x then some true else none
 
 theorem specifiedBounds_boundSpecification (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {x : Fin n → K} (hx : Feasible ε x) :
+    {x : Fin n → K} (hx : FeasibleOver ε x) :
     specifiedBounds (boundSpecification ε x) =
       TauCeti.activeSet (constraintNormal ε) constraintThreshold x := by
   ext ⟨i, b⟩
@@ -207,7 +207,7 @@ theorem mem_extremePoints_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 /
 
 /-- The nonempty faces of the cube with the order inherited from set inclusion. -/
 abbrev NonemptyFace (ε : K) (n : ℕ) :=
-  {F : Set (Fin n → K) // F.Nonempty ∧ Convex K F ∧ IsExtreme K (feasibleSet ε n) F}
+  NonemptyConvexFaceOf K (feasibleSet ε n)
 
 private theorem specifiedBounds_none :
     specifiedBounds (fun _ : Fin n => none) = ∅ := by
@@ -220,18 +220,11 @@ omit [IsStrictOrderedRing K] in
   ext x
   simp [coordinateFace, specifiedBounds_none, faceByBounds]
 
-/-- A nonempty convex extreme subset is proper if it differs from the ambient set. -/
-@[expose] def IsProperFaceOf (P F : Set (Fin n → K)) : Prop :=
-  F.Nonempty ∧ Convex K F ∧ IsExtreme K P F ∧ F ≠ P
-
-/-- A facet is a maximal proper face. -/
-@[expose] def IsFacetOf (P F : Set (Fin n → K)) : Prop := Maximal (IsProperFaceOf P) F
-
 /-- The proper faces of the deformed cube. -/
-abbrev IsProperFace (ε : K) (F : Set (Fin n → K)) : Prop := IsProperFaceOf (feasibleSet ε n) F
+abbrev IsProperFace (ε : K) (F : Set (Fin n → K)) : Prop := IsProperFaceOf (K := K) (feasibleSet ε n) F
 
 /-- The facets of the deformed cube. -/
-abbrev IsFacet (ε : K) (F : Set (Fin n → K)) : Prop := IsFacetOf (feasibleSet ε n) F
+abbrev IsFacet (ε : K) (F : Set (Fin n → K)) : Prop := IsFacetOf (K := K) (feasibleSet ε n) F
 
 theorem isProperFace_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {a : Fin n → Option Bool} :

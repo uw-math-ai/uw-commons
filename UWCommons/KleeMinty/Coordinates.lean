@@ -111,7 +111,7 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- At positive indices the inverse is the two-term difference of rescaled coordinates. -/
 theorem denormalize_succ (y : Fin (n + 1) → K) (i : Fin n) :
     denormalize y i.succ = scale i.succ * y i.succ - 10 * scale i * y i.castSucc := by
-  simp only [denormalize, lowerBound_succ, lowerEndpoint, Fin.val_succ, scale_succ]
+  simp only [denormalize, lowerBound_succ, lowerEndpointOver, Fin.val_succ, scale_succ]
   ring
 
 @[simp] theorem denormalize_normalize (x : Fin n → K) : denormalize (normalize x) = x := by
@@ -122,7 +122,7 @@ theorem denormalize_succ (y : Fin (n + 1) → K) (i : Fin n) :
     induction i using Fin.cases with
     | zero => simp
     | succ i =>
-      rw [denormalize, lowerBound_succ, lowerEndpoint, normalize_succ, add_sub_cancel_right,
+      rw [denormalize, lowerBound_succ, lowerEndpointOver, normalize_succ, add_sub_cancel_right,
         mul_div_cancel₀ _ (scale_pos i.succ).ne']
 
 @[simp] theorem normalize_denormalize (y : Fin n → K) : normalize (denormalize y) = y := by
@@ -134,7 +134,7 @@ theorem denormalize_succ (y : Fin (n + 1) → K) (i : Fin n) :
     | zero => simp
     | succ i ih =>
       rw [normalize_succ, ih, denormalize, mul_div_cancel_left₀ _ (scale_pos i.succ).ne',
-        lowerBound_succ, lowerEndpoint, sub_add_cancel]
+        lowerBound_succ, lowerEndpointOver, sub_add_cancel]
 
 /-- The normalization acts by a linear equivalence on the entire ambient space. -/
 @[expose] def normalization (n : ℕ) : (Fin n → K) ≃ₗ[K] (Fin n → K) where
@@ -197,7 +197,7 @@ theorem kleeMintyMatrix_mulVec_normalize (x : Fin n → K) (i : Fin n) :
     | succ i =>
       have hp := weightedPrefix_succ x i
       rw [weightedPrefix, Iic_eq_cons_Iio, sum_cons, Nat.sub_self, pow_zero, one_mul] at hp
-      rw [add_left_cancel hp, lowerBound_succ, lowerEndpoint,
+      rw [add_left_cancel hp, lowerBound_succ, lowerEndpointOver,
         ← scale_mul_normalize x i.castSucc, Fin.val_succ, scale_succ]
       simp only [Fin.val_castSucc]
       ring
@@ -216,7 +216,7 @@ theorem rowSlack_eq_scale_mul_upperSlack (x : Fin n → K) (i : Fin n) :
 
 /-- Feasibility in the matrix program is equivalent to the normalized interval constraints. -/
 theorem chvatalFeasible_iff (x : Fin n → K) :
-    x ∈ chvatalFeasibleSet n ↔ Feasible (1 / 10) (normalize x) := by
+    x ∈ chvatalFeasibleSet n ↔ FeasibleOver (1 / 10) (normalize x) := by
   rw [feasible_iff_bounds]
   constructor
   · rintro ⟨hx, hAx⟩ i

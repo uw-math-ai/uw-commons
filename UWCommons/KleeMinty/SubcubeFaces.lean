@@ -2,6 +2,7 @@ module
 
 public import PaperLib.Combinatorics.SimpleGraph.HammingSubcube
 public import UWCommons.KleeMinty.Faces
+import Mathlib.Order.Hom.WithTopBot
 
 /-!
 # Hamming subcubes and geometric faces
@@ -44,6 +45,40 @@ noncomputable def subcubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     (a : SimpleGraph.HammingSubcube (Fin n) Bool) :
     ((subcubeFaceOrderIso hε₀ hε a : NonemptyFace ε n) : Set (Fin n → K)) =
       coordinateFace ε a := by unfold subcubeFaceOrderIso; rfl
+
+/-- The ordinary and deformed cubes have isomorphic nonempty face orders.
+The isomorphism preserves the partial assignment of endpoint bounds. -/
+theorem exists_faceOrderIso_undeformed (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    ∃ e : NonemptyFace (0 : K) n ≃o NonemptyFace ε n,
+      ∀ a : SimpleGraph.HammingSubcube (Fin n) Bool,
+        e (subcubeFaceOrderIso le_rfl (by simp) a) = subcubeFaceOrderIso hε₀ hε a := by
+  let undeformed := subcubeFaceOrderIso (K := K) (n := n) (ε := 0) le_rfl (by simp)
+  let deformed := subcubeFaceOrderIso (n := n) hε₀ hε
+  exact ⟨undeformed.symm.trans deformed, fun a =>
+    congrArg deformed (undeformed.symm_apply_apply a)⟩
+
+omit [IsStrictOrderedRing K] in
+/-- At zero deformation, the feasible region is the ordinary unit cube. -/
+theorem feasibleSet_zero_eq_Icc (n : ℕ) :
+    feasibleSet (0 : K) n = Icc 0 1 := by
+  ext x
+  rw [mem_feasibleSet, feasible_iff_bounds]
+  have hlo (i : Fin n) : lowerBound (0 : K) i x = 0 := by
+    cases n with
+    | zero => exact i.elim0
+    | succ n =>
+      cases i using Fin.cases with
+      | zero => rw [lowerBound_zero]
+      | succ i => rw [lowerBound_succ, lowerEndpointOver, zero_mul]
+  simp only [hlo, sub_zero, mem_Icc, Pi.le_def, Pi.zero_apply, Pi.one_apply, forall_and]
+
+/-- The full geometric face order, including the empty face, is the face
+order of the ordinary unit cube. -/
+theorem unitCube_faceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    Nonempty (ConvexFaceOf K (Icc (0 : Fin n → K) 1) ≃o ConvexFaceOf K (feasibleSet ε n)) := by
+  rw [← feasibleSet_zero_eq_Icc]
+  obtain ⟨e, _⟩ := exists_faceOrderIso_undeformed (n := n) hε₀ hε
+  exact ⟨(withBotFaceOrderIso _).symm.trans (e.withBotCongr.trans (withBotFaceOrderIso _))⟩
 
 /-- The geometric vertices of a face are the endpoint images of the vertices
 of its Hamming subcube. -/

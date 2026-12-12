@@ -39,7 +39,7 @@ variable {ε : K} {n : ℕ}
 
 private theorem lowerEndpoint_lt_upperEndpoint_of_two (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {a b : K} (ha : a ∈ Icc 0 1) (hb : b ∈ Icc 0 1) :
-    lowerEndpoint ε a < upperEndpoint ε b := by
+    lowerEndpointOver ε a < upperEndpointOver ε b := by
   have ha' : ε * a ≤ ε := by simpa only [mul_one] using mul_le_mul_of_nonneg_left ha.2 hε₀
   have hb' : ε * b ≤ ε := by simpa only [mul_one] using mul_le_mul_of_nonneg_left hb.2 hε₀
   change ε * a < 1 - ε * b
@@ -163,7 +163,7 @@ theorem reflectedVertex_lower_half_last {N : ℕ} (hN : N < 2 ^ (n + 1)) :
     reflectedVertex ε (n + 2) N (Fin.last (n + 1)) =
       ε * reflectedVertex ε (n + 1) N (Fin.last n) := by
   rw [reflectedVertex, ← Fin.succ_last, endpointPointOver_succ, Fin.succ_last,
-    choices_last_lower_half hN, ite_eq_right Bool.false_ne_true, lowerEndpoint, ← reflectedVertex,
+    choices_last_lower_half hN, ite_eq_right Bool.false_ne_true, lowerEndpointOver, ← reflectedVertex,
     reflectedVertex_lower_half_castSucc]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
@@ -173,7 +173,7 @@ theorem reflectedVertex_upper_half_last {N : ℕ} (hlo : 2 ^ (n + 1) ≤ N) (hhi
     reflectedVertex ε (n + 2) N (Fin.last (n + 1)) =
       1 - ε * reflectedVertex ε (n + 1) (2 ^ (n + 2) - (N + 1)) (Fin.last n) := by
   rw [reflectedVertex, ← Fin.succ_last, endpointPointOver_succ, Fin.succ_last,
-    choices_last_upper_half hlo hhi, ite_eq_left rfl, upperEndpoint, lowerEndpoint, ← reflectedVertex,
+    choices_last_upper_half hlo hhi, ite_eq_left rfl, upperEndpointOver, lowerEndpointOver, ← reflectedVertex,
     reflectedVertex_upper_half_castSucc hhi]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
@@ -300,6 +300,11 @@ theorem reflected_hamiltonian_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ
 noncomputable def reflectedVertexEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
     Fin (2 ^ n) ≃ (feasibleSet ε n).extremePoints K :=
   (Equiv.ofBijective _ (reflectedChoices_bijective n)).trans (endpointVertexEquiv hε₀ hε)
+
+@[simp] theorem reflectedVertexEquiv_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (i : Fin (2 ^ n)) :
+    (reflectedVertexEquiv hε₀ hε n i).val = reflectedVertex ε n i := by
+  simp [reflectedVertexEquiv, reflectedVertex]
 
 /-- Klee and Minty, §4, pp. 162–164. The maximum length of an increasing edge
 path on this deformed cube, allowing any linear objective, is `2 ^ d - 1`. -/

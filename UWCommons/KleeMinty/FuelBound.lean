@@ -15,12 +15,13 @@ import Mathlib.Tactic.Ring
 /-!
 # Polynomial pivot budgets for the Klee–Minty cube
 
-The cube witness from Klee and Minty, §8, equation (36), has one original
-variable and one row per coordinate. With slacks included it has twice as many
-variables as rows. The exponential run therefore exceeds every polynomial
-budget in the dimension, hence every polynomial budget in these row and
-variable counts along this family. The proof combines Mathlib's bound of a
-power by an exponential with Cslib Frontier's `dantzigRun_kleeMinty`.
+Klee and Minty state the absence of a polynomial pivot bound in §1, p. 159.
+Their cube witness in §8, p. 174, equation (36), has one inequality row per
+coordinate and twice as many variables as rows in standard form. In Chvátal's
+presentation the variables are the original coordinates and one slack per
+row. Mathlib's exponential growth bound and Cslib Frontier's
+`dantzigRun_kleeMinty` give eventual exhaustion of any polynomial pivot budget
+in these two counts along the cube family.
 -/
 
 public section
