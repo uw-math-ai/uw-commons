@@ -623,6 +623,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Pedro Domingos, Daniel Lowd (2009). [Markov Logic: An Interface Layer for Artificial Intelligence](<https://link.springer.com/book/10.1007/978-3-031-01549-6>). Synthesis Lectures on Artificial Intelligence and Machine Learning.
 - Warner, Garth (2009). [Positivity](<https://hdl.handle.net/1773/15549>).
 - David H. Collingwood, K. David Prince (2009). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2009-10.pdf>). University of Washington.
+- Brian Hopkins (2009). [Resources for Teaching Discrete Mathematics: Classroom Projects, History Modules, and Articles](<https://doi.org/10.5948/upo9780883859742>). Mathematical Association of America.
 - Thomas Lumley (2009). [Survey Analysis in R](<https://faculty.washington.edu/tlumley/tutorials/survey-user.pdf>). useR! 2009.
 - Krzysztof Burdzy (2009). [The Search for Certainty: On the Clash of Science and Philosophy of Probability](<https://doi.org/10.1142/7312>). WORLD SCIENTIFIC eBooks.
 - James D. Murray (2009). [Математическая биология. Том I. Введение](<https://www.mathnet.ru/links/b2dd17e694ceb61e6af4ec6c1a0d05ca/nd104.pdf#page=2>). НИЦ «Регулярная и хаотическая динамика» / Институт компьютерных исследований.
