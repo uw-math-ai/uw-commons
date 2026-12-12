@@ -812,6 +812,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Steven Vogel (2018). [La vida secreta de una hoja](<https://www.fondodeculturaeconomica.com/Ficha/9786071654878/F>). Fondo de Cultura Económica and Instituto Politécnico Nacional.
 - Plamen Stefanov, Gunther Uhlmann (2018). [Microlocal Analysis and Integral Geometry](<https://web.archive.org/web/20220120113100id_/https://www.math.purdue.edu/~stefanop/publications/book.pdf>). Authors’ working draft.
 - Michael D. Perlman (2018). [Multivariate Statistical Analysis. Class Notes for STAT 542](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20TabCont2018.pdf>). University of Washington STAT 542.
+- Keiko Yasukawa, Alan Rogers, Kara Jackson, Brian V. Street (2018). [Numeracy as Social Practice: Global and Local Perspectives](<https://doi.org/10.4324/9781315269474>). Routledge.
 - Theodor S. Jacobsen (2018). [Planetary Systems from the Ancient Greeks to Kepler. Electronic Edition](<https://muse.jhu.edu/book/126758>). University of Washington Press.
 - Abel Rodriguez, Bruno Mendes (2018). [Probability, Decisions and Games: A Gentle Introduction using R](<https://www.wiley.com/en-ie/Probability,+Decisions+and+Games:+A+Gentle+Introduction+using+R-p-9781119302643>).
 - Jake VanderPlas (2018). [Python для сложных задач: наука о данных и машинное обучение](<https://www.piter.com/product/python-dlya-slozhnyh-zadach-nauka-o-dannyh-i-mashinnoe-obuchenie>). Питер.
