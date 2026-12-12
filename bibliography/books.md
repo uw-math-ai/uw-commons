@@ -342,6 +342,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Yuriko Y. Renardy, Adrian V. Coward, Demetrios T. Papageorgiou, Shu-Ming Sun (1996). [Advances in Multi-Fluid Flows](<https://www.loc.gov/item/96069427/>). Society for Industrial and Applied Mathematics.
 - Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
 - David Bao, Shiing-Shen Chern, Zhongmin Shen (1996). [Finsler Geometry](<https://doi.org/10.1090/conm/196>). American Mathematical Society.
+- James R. King (1996). [Geometry Through the Circle with The Geometer's Sketchpad](<https://dynamicmathematicslearning.com/Chs%204-6_k1.pdf>). Key Curriculum Press.
 - Bernd Sturmfels (1996). [Gröbner Bases and Convex Polytopes](<https://doi.org/10.1090/ulect/008>). University Lecture Series.
 - Donald G. Saari, Zhihong Xia (1996). [Hamiltonian Dynamics and Celestial Mechanics](<https://doi.org/10.1090/conm/198>). American Mathematical Society.
 - Peter Guttorp (1996). [Lecture Notes Summaries for Spring 1996](<https://sites.stat.washington.edu/peter/581/notes3.html>). University of Washington.
@@ -357,6 +358,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephanie Green, Jacqueline Benedetti, John Crowley (1997). [Clinical Trials in Oncology](<https://openlibrary.org/books/OL9451485M>). Chapman & Hall.
 - Stephen A. Mitchell (1997). [CW-complexes](<https://sites.math.washington.edu/~mitchell/Morse/cw.pdf>). University of Washington.
 - Elizabeth Thompson, Ivar-Harry Pawlowtzki, J. G. Edwards (1997). [Genetic Mapping of Disease Genes](<https://shop.elsevier.com/books/genetic-mapping-of-disease-genes/pawlowtzki/978-0-08-057270-3>).
+- James R. King, Doris Schattschneider, editors (1997). [Geometry Turned On: Dynamic Software in Learning, Teaching, and Research](<https://archive.org/details/geometryturnedon0000unse>). Mathematical Association of America.
 - Stephen J. Turnovsky (1997). [International Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262201117/international-macroeconomic-dynamics/>). The MIT Press.
 - Anne Greenbaum (1997). [Iterative Methods for Solving Linear Systems](<https://doi.org/10.1137/1.9781611970937>). SIAM.
 - Werner Krabs (1997). [Mathematische Modellierung](<https://doi.org/10.1007/978-3-322-91135-3>). Vieweg+Teubner eBooks.
@@ -974,6 +976,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Tim Leung (2021). [Employee Stock Options](<https://doi.org/10.1142/10437>). Modern Trends in Financial Engineering.
 - Tim Leung (2021). [Employee Stock Options, Exercise Timing, Hedging, and Valuation](<https://amath.washington.edu/research/publications/employee-stock-options-exercise-timing-hedging-and-valuation>). World Scientific.
 - Yunbao Ge (2021). [From Geocentric to Heliocentric: How Discoveries Are Made](<https://doi.org/10.1007/978-981-16-7779-3>). Springer eBooks.
+- James R. King (2021). [Geometry Transformed: Euclidean Plane Geometry Based on Rigid Motions](<https://bookstore.ams.org/amstext-51>). American Mathematical Society.
 - Illustrative Mathematics (2021). [Illustrative Mathematics: Grade 1 Spanish Student Edition Set](<https://k12.kendallhunt.com/product/illustrative-mathematics-grade-1-spanish-student-edition-set>). Kendall Hunt Publishing Company.
 - Illustrative Mathematics (2021). [Illustrative Mathematics: Grade 1 Spanish Teacher Guide Set](<https://k12.kendallhunt.com/product/illustrative-mathematics-grade-1-spanish-teacher-guide-set>). Kendall Hunt Publishing Company.
 - Illustrative Mathematics (2021). [Illustrative Mathematics: Grade 1 Spanish Teacher Resource Copy Master Set](<https://k12.kendallhunt.com/product/illustrative-mathematics-grade-1-spanish-teacher-resource-copy-master-set>). Kendall Hunt Publishing Company.
@@ -1257,6 +1260,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - J. Nathan Kutz (2026). [Data-Driven Modeling & Scientific Computation: Methods for Complex Systems & Big Data](<https://doi.org/10.1093/oso/9780198929093.001.0001>). Oxford University Press.
 - Katherine E. Lewis, Amy B. Anderson, Dylan M. Lynn (2026). [Exploring Dyscalculia: Learning From and Supporting Students](<https://www.corwin.com/books/exploring-dyscalculia-298277>). Corwin.
 - Ruth Vanderpool (2026). [Folding Surface Area](<https://faculty.washington.edu/rvanderp/Personal/Surface%20Area.pdf>). University of Washington Tacoma Creative Educational Experiences.
+- James R. King (2026). [Geometry Transformed: Euclidean Plane Geometry Based on Rigid Motions](<https://orientblackswan.com/Geometry-Transformed-Euclidean-Plane-Geometry-Based-on-Rigid-Motions/details?format=paperback&obsin=4304>). Universities Press.
 - Antje Hoering, Megan Othus, John Crowley (2026). [Handbook of Statistics in Clinical Oncology](<https://www.routledge.com/Handbook-of-Statistics-in-Clinical-Oncology/Hoering-Othus-Crowley/p/book/9781032596952>). Chapman & Hall/CRC.
 - Patricia A. Areán, Michael D. Pullmann (2026). [High-Quality Psychosocial Interventions Research: From Conception to Piloting to Population Based Trials](<https://doi.org/10.1093/oso/9780197681923.001.0001>).
 - Krzysztof Burdzy (2026). [Hypocrisy++: On Philosophy of Probability and Sociology of Ideologies](<https://doi.org/10.1142/14105>). World Scientific.
