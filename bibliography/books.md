@@ -239,6 +239,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Joseph P. Romano, Andrew F. Siegel (1986). [Counterexamples in Probability and Statistics](<https://katalog.bibliothek.kit.edu/bib/6351>). Wadsworth & Brooks/Cole Advanced Books & Software.
 - Galen R. Shorack, Jon A. Wellner (1986). [Empirical Processes with Applications to Statistics](<https://lccn.loc.gov/85012428>). John Wiley & Sons.
 - Gunther Uhlmann (1986). [Microlocal Analysis and Scattering Theory](<https://hdl.handle.net/1783.1/63294>). VIII Escuela Latinoamericana de Matemáticas.
+- Branko Grünbaum (1986). **Notes on configurations**. Combinatorics and Geometry Seminar, University of Washington, Seattle.
 - Carl E. Pearson (1986). [Numerical Methods in Engineering and Science](<https://lccn.loc.gov/85022516>). Van Nostrand Reinhold Co.
 - Elizabeth Alison Thompson (1986). [Pedigree Analysis in Human Genetics](<https://lccn.loc.gov/85009821>). Johns Hopkins University Press.
 - Branko Grünbaum, G. C. Shephard (1986). [Tilings and Patterns](<https://ci.nii.ac.jp/ncid/BA00245362>). W. H. Freeman.
@@ -596,6 +597,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Hong Qian, Daniel Beard (2008). [Chemical Biophysics: Quantitative Analysis of Cellular Systems](<https://amath.washington.edu/research/publications/chemical-biophysics-quantitative-analysis-cellular-systems>). Cambridge University Press.
 - Dmitry Kozlov (2008). [Combinatorial Algebraic Topology](<https://doi.org/10.1007/978-3-540-71962-5>). Springer Berlin, Heidelberg.
 - Thomas Lumley (2008). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-wnar.pdf>). WNAR 2008.
+- Branko Grünbaum (2008). [Configurations of Points and Lines (author manuscript)](<https://faculty.washington.edu/moishe/branko/CfsPts%26LinesFinal%20pdf%20files/>). University of Washington author manuscript of Configurations of Points and Lines.
 - William A. Stein (2008). [Elementary Number Theory: Primes, Congruences, and Secrets](<https://doi.org/10.1007/b13279>). Undergraduate Texts in Mathematics.
 - Diane Maclagan (2008). [Lecture 1](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=1>). AARMS Tropical Geometry.
 - Diane Maclagan (2008). [Lecture 10](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=40>). AARMS Tropical Geometry.
@@ -627,8 +629,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Caren Marzban, Sue Ellen Haupt, Antonello Pasini (2009). [Artificial Intelligence Methods in the Environmental Sciences](<https://link.springer.com/book/10.1007/978-1-4020-9119-3>).
 - Stephen J. Turnovsky (2009). [Capital Accumulation and Economic Growth in a Small Open Economy](<https://doi.org/10.1017/cbo9780511641978>). Cambridge University Press.
 - Thomas Lumley (2009). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-census.pdf>). U.S. Census Bureau.
-- Branko Grünbaum (2009). [Configurations of Points and Lines](<https://www.ams.org/books/gsm/103/>). American Mathematical Society.
-- Branko Grünbaum (2009). [Configurations of Points and Lines](<https://doi.org/10.1090/gsm/103>). Graduate studies in mathematics.
+- Branko Grünbaum (2009). [Configurations of Points and Lines](<https://doi.org/10.1090/gsm/103>). Graduate Studies in Mathematics.
 - Giovanni Parmigiani, Lurdes Y. T. Inoue (2009). [Decision Theory: Principles and Approaches](<https://doi.org/10.1002/9780470746684>). Wiley series in probability and statistics.
 - M. Elizabeth Halloran, Ira M. Longini, Claudio José Struchiner (2009). [Design and Analysis of Vaccine Studies](<https://doi.org/10.1007/978-0-387-68636-3>). Statistics for biology and health.
 - Galen R. Shorack, Jon A. Wellner (2009). [Empirical Processes with Applications to Statistics](<https://my.siam.org/Store/Product/viewproduct/?ProductId=798>). Society for Industrial and Applied Mathematics.
