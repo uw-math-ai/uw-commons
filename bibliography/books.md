@@ -353,23 +353,47 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Christopher V. Jones (1996). [Visualization and Optimization](<https://doi.org/10.1007/978-1-4615-4121-9>). Operations research, computer science. Interface series.
 - Aad van der Vaart, Jon A. Wellner (1996). [Weak Convergence and Empirical Processes: With Applications to Statistics](<https://doi.org/10.1007/978-1-4757-2545-2>). Springer series in statistics.
 - Victor L. Klee, Stan Wagon (1997). [Alte und neue ungelöste Probleme in der Zahlentheorie und Geometrie der Ebene](<https://doi.org/10.1007/978-3-0348-6073-4>). Birkhäuser Basel eBooks.
+- Dihua Jiang (1997). [An approach to a conjecture of Jacquet](<https://www.math.umd.edu/~jda/seattle_proceedings/jiang.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Stephen A. Mitchell (1997). [An Outline of Homology Theory](<https://sites.math.washington.edu/~mitchell/Morse/hom.pdf>). University of Washington.
+- William M. McGovern (1997). [Cells of Harish-Chandra modules for real classical groups](<https://www.math.umd.edu/~jda/seattle_proceedings/mcgovern.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - R. Blümel, William P. Reinhardt (1997). [Chaos in Atomic Physics](<https://doi.org/10.1017/cbo9780511524509>). Cambridge University Press eBooks.
+- Kari Vilonen (1997). [Characters, characteristic cycles and nilpotent orbits](<https://www.math.umd.edu/~jda/seattle_proceedings/vilonen.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Stephanie Green, Jacqueline Benedetti, John Crowley (1997). [Clinical Trials in Oncology](<https://openlibrary.org/books/OL9451485M>). Chapman & Hall.
 - Stephen A. Mitchell (1997). [CW-complexes](<https://sites.math.washington.edu/~mitchell/Morse/cw.pdf>). University of Washington.
+- Robert E. Kottwitz (1997). [Endoscopy for Hecke algebras](<https://www.math.umd.edu/~jda/seattle_proceedings/kottwitz.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Wee Teck Gan (1997). [Exceptional theta correspondence over finite fields](<https://www.math.umd.edu/~jda/seattle_proceedings/gan.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Elizabeth Thompson, Ivar-Harry Pawlowtzki, J. G. Edwards (1997). [Genetic Mapping of Disease Genes](<https://shop.elsevier.com/books/genetic-mapping-of-disease-genes/pawlowtzki/978-0-08-057270-3>).
 - James R. King, Doris Schattschneider, editors (1997). [Geometry Turned On: Dynamic Software in Learning, Teaching, and Research](<https://archive.org/details/geometryturnedon0000unse>). Mathematical Association of America.
+- Fiona Murnaghan (1997). [Germs of characters](<https://www.math.umd.edu/~jda/seattle_proceedings/murnaghan.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Julee Kim (1997). [Hecke Algebras of Classical Groups over p-adic Field and Supercuspidal Representations](<https://www.math.umd.edu/~jda/seattle_proceedings/kim.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Stephen J. Turnovsky (1997). [International Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262201117/international-macroeconomic-dynamics/>). The MIT Press.
 - Anne Greenbaum (1997). [Iterative Methods for Solving Linear Systems](<https://doi.org/10.1137/1.9781611970937>). SIAM.
+- Marko Tadić (1997). [Jacquet modules and induced representations](<https://www.math.umd.edu/~jda/seattle_proceedings/tadic.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Gordan Savin (1997). [Lifting automorphic forms from G₂ to PGSp(6) using the minimal representation of E₇](<https://www.math.umd.edu/~jda/seattle_proceedings/savin1.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Shu-Yen Pan (1997). [Local Theta Correspondence and Unrefined Minimal K-Types](<https://www.math.umd.edu/~jda/seattle_proceedings/pan.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Werner Krabs (1997). [Mathematische Modellierung](<https://doi.org/10.1007/978-3-322-91135-3>). Vieweg+Teubner eBooks.
+- Gordan Savin (1997). [Minimal Representations: Definition and Properties over Finite and Local Fields](<https://www.math.umd.edu/~jda/seattle_proceedings/savin2.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Stephen DeBacker (1997). [Moy-Prasad filtrations and harmonic analysis: an example](<https://www.math.umd.edu/~jda/seattle_proceedings/debacker.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Brooks Roberts (1997). [Nonvanishing of global theta lifts](<https://www.math.umd.edu/~jda/seattle_proceedings/roberts.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Diana Shelstad (1997). [On Transfer Factors](<https://www.math.umd.edu/~jda/seattle_proceedings/shelstad.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Andrew F. Siegel (1997). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BB10082727>). Irwin/McGraw-Hill.
 - Danyu Y. Lin, Thomas R. Fleming, editors (1997). [Proceedings of the First Seattle Symposium in Biostatistics: Survival Analysis](<https://doi.org/10.1007/978-1-4684-6316-3>). Springer.
 - Paul W. Beame, Samuel R. Buss (1997). [Proof Complexity and Feasible Arithmetics](<https://doi.org/10.1090/dimacs/039>). DIMACS series in discrete mathematics and theoretical computer science.
+- Mark Reeder (1997). [Properties of unipotent discrete series L-packets for p-adic groups](<https://www.math.umd.edu/~jda/seattle_proceedings/reeder.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - John M. Lee (1997). [Riemannian Manifolds: An Introduction to Curvature](<https://doi.org/10.1007/b98852>). Springer.
 - David Tilman, Peter Kareiva, editors (1997). [Spatial Ecology: The Role of Space in Population Dynamics and Interspecific Interactions](<https://doi.org/10.1515/9780691188362>). Princeton University Press.
+- Leticia Barchini (1997). [Square Integrable Harmonic Forms and Unitary Representations](<https://www.math.umd.edu/~jda/seattle_proceedings/barchini.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- William Graham (1997). [Star-products and the eigenvalue of the Casimir](<https://www.math.umd.edu/~jda/seattle_proceedings/graham.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Bertram Kostant (1997). [Structure of ∧𝔤 and Discrete Series Representations](<https://www.math.umd.edu/~jda/seattle_proceedings/kostant.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Ray Hilborn, Marc Mangel (1997). [The Ecological Detective: Confronting Models with Data](<https://www.jstor.org/stable/j.ctt24hqnx>). Princeton University Press.
+- David Vogan (1997). [The Langlands Classification for Unitary Representations](<https://www.math.umd.edu/~jda/seattle_proceedings/vogan.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Benedict H. Gross (1997). [The motive of a reductive group](<https://www.math.umd.edu/~jda/seattle_proceedings/gross.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Patrick Delorme (1997). [The Plancherel formula for real reductive symmetric spaces](<https://www.math.umd.edu/~jda/seattle_proceedings/delorme.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Guy Brousseau (1997). [Theory of Didactical Situations in Mathematics: Didactique des Mathématiques, 1970–1990](<https://doi.org/10.1007/0-306-47211-2>). Kluwer Academic Publishers.
 - Robert E. O’Malley (1997). [Thinking about Ordinary Differential Equations](<https://doi.org/10.1017/cbo9781139172936>). Cambridge University Press eBooks.
+- Jian-Shu Li (1997). [Unipotent Representations Attached to Small Nilpotent Orbits](<https://www.math.umd.edu/~jda/seattle_proceedings/li.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Peter E. Trapa (1997). [Unitary Representations of U(p,q)](<https://www.math.umd.edu/~jda/seattle_proceedings/trapa.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Susana A. Salamanca-Riba (1997). [Unitary representations with strongly regular infinitesimal character](<https://www.math.umd.edu/~jda/seattle_proceedings/salamanca.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Akira Ishimaru (1997). [Wave Propagation and Scattering in Random Media](<https://doi.org/10.1109/9780470547045>). IEEE Press and Oxford University Press.
 - Neal Koblitz (1998). [Algebraic Aspects of Cryptography](<https://doi.org/10.1007/978-3-662-03642-6>). Springer.
 - Randall LeVeque, D. Mihalas, E. Dorfi, E. Mueller (1998). [Computational Methods for Astrophysical Fluid Flow](<https://amath.washington.edu/research/publications/computational-methods-astrophysical-fluid-flow>). Springer-Verlag.
@@ -579,6 +603,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079/01>). American Mathematical Society.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
 - Author unrecorded (2007). [On “Flags, Schubert Polynomials, Degeneracy Loci, and Determinantal Formulas” by William Fulton](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=40>). Lectures on Schubert Varieties.
+- William A. Stein (2007). [Parity in Iwasawa Theory for CM Curves](<https://www.wstein.org/2007-pnwnts/arnold/Trevor_Arnold.pdf>). Eleventh Annual Pacific Northwest Number Theory Conference.
 - Ross Williams (2007). [Partial Flags, Intersecting and Chow cohomology](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=23>). Lectures on Schubert Varieties.
 - Edgar Lee Stout (2007). [Polynomial Convexity](<https://doi.org/10.1007/978-0-8176-4538-0>). Birkhäuser Boston eBooks.
 - David H. Collingwood, K. David Prince (2007). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2007-8.pdf>). University of Washington.
@@ -617,7 +642,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Diane Maclagan (2008). [Lectures 17 and 18](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=66>). AARMS Tropical Geometry.
 - Diane Maclagan (2008). [Lectures 6 and 7](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=24>). AARMS Tropical Geometry.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2008). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA84029960>). McGraw-Hill.
-- David Levin, Yuval Peres, Elizabeth L. Wilmer (2008). [Markov Chains and Mixing Times](<https://doi.org/10.1090/mbk/058>). American Mathematical Society eBooks.
+- David A. Levin, Yuval Peres, Elizabeth L. Wilmer (2008). [Markov Chains and Mixing Times](<https://doi.org/10.1090/mbk/058>). American Mathematical Society eBooks.
 - Noriko Yui, Helena A. Verrill, Doran, Charles (2008). [Modular Forms and String Duality](<https://doi.org/10.1090/fic/054>). American Mathematical Society eBooks.
 - Thomas Lumley (2008). [Post-stratification and Calibration](<https://faculty.washington.edu/tlumley/old-survey/wnar-calibrate.pdf>). WNAR 2008.
 - David H. Collingwood, K. David Prince (2008). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2008-9.pdf>). University of Washington.
@@ -662,6 +687,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Thomas Lumley (2010). [Complex Surveys: A Guide to Analysis Using R](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470580066>). John Wiley & Sons.
 - Diane Maclagan, Rekha R. Thomas (2010). [Computational Algebra and Combinatorics of Toric Ideals](<https://archive.intlpress.com/site/pub/files/preview/bookpubs/00000299.pdf#page=13>). Commutative Algebra and Combinatorics.
 - Sara Billey, James Burke, Tim Chartier, Anne Greenbaum, Randy LeVeque (2010). [Discrete Mathematical Modeling: Math 381 Course Notes](<https://sites.math.washington.edu/~billey/classes/math.381.spring.2022/course.notes/381notes.pdf>). University of Washington.
+- Jean Bertoin (2010). [Exchangeable Coalescents](<https://www.stat.berkeley.edu/~aldous/206-Exch/Papers/Lectures_Bertoin.pdf>). ETH Zürich Nachdiplom Lectures.
 - Alan E. Gelfand, Peter John Diggle, Peter M. Guttorp, Montserrat Fuentes (2010). [Handbook of Spatial Statistics](<https://doi.org/10.1201/9781420072884>). CRC Press eBooks.
 - Grünbaum, Branko (2010). [Lectures on Lost Mathematics](<https://hdl.handle.net/1773/15700>).
 - Julia Pevtsova (2010). [Lectures on π-points and Applications to Cohomology and Representation Theory](<https://sites.math.washington.edu/~julia/Lectures_UGA/UGA_Spring2010_Lec1.pdf>). University of Georgia VIGRE Summer School on Homological Methods in Representation Theory.
@@ -671,6 +697,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mark Hubenthal (2010). [Matlab Exercises: IP Summer School at UW](<https://www.scribd.com/document/47582066/matlabtutorial>). University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - David H. Collingwood, K. David Prince (2010). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2010-11.pdf>). University of Washington.
 - Thomas Lumley (2010). [R and the Survey Package: Day 1, Analysis and Programming in R](<https://faculty.washington.edu/tlumley/old-survey/R-wss.pdf>). Washington Statistical Society.
+- Gregory F. Lawler (2010). [Scaling Limits and SLE](<https://math.uchicago.edu/~lawler/pims2010.pdf>). 2010 PIMS Summer School in Probability.
 - Peter Kuchment, Gunther Uhlmann (2010). **The Radon and X-Ray Transforms**. University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Thomas Lumley (2010). [The Survey Package in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss-2010.pdf>). Washington Statistical Society.
 - Victor Klee (2010). [Unsolved Problems in Intuitive Geometry, annotated reproduction](<https://sites.math.washington.edu/~reu/papers/2010/mark/Unsolved_Problems_In_Intuitive_Geometry.pdf>). University of Washington Mathematics REU Paper Archive.
