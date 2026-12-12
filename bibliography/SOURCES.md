@@ -2110,3 +2110,7 @@ The University of Minnesota serves the full December 1987 scan of IMA preprint 3
 ## Victor Klee’s 2009 memorial issue
 
 Springer’s [September 2009 issue](https://link.springer.com/journal/454/volumes-and-issues/42-2) of *Discrete & Computational Geometry* contains 12 research articles and the [foreword](https://link.springer.com/content/pdf/10.1007/s00454-009-9191-1.pdf#page=1) by Peter Gritzmann, Bernd Sturmfels, and Günter M. Ziegler. The catalog includes all 13 contributions with their DOIs and full publisher bylines. The individual article pages identify Moshe Rosenfeld at UW Tacoma and Isabella Novik at UW Seattle. The foreword documents Klee’s UW career and cites the [2008 collection of remembrances](https://faculty.washington.edu/moishe/branko/BG268.Klee.NoticesAMS.pdf#page=1), which is recorded separately.
+
+## Branko Grünbaum’s 2020 memorial issue
+
+Springer’s [September 2020 issue](https://link.springer.com/journal/454/volumes-and-issues/64-2) lists 18 contributions. The catalog includes the full issue with DOI links and online publication dates where the publisher deposited them. In the [guest editors’ foreword](https://link.springer.com/content/pdf/10.1007/s00454-020-00214-y.pdf#page=1), Gil Kalai, Bojan Mohar, and UW mathematician Isabella Novik discuss Grünbaum’s influence and the sources of both editions of *Convex Polytopes*. The [2021 notice for *The Schläfli Fan*](https://doi.org/10.1007/s00454-021-00322-3) records the later open access license.
