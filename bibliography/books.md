@@ -43,9 +43,11 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1950s
 
 - Author unrecorded (1952). [Eight Studies in Mathematics](<https://books.google.com/books?id=jNtiTq8UV2wC>). University of Washington Press.
+- Roy Dubisch (1952). [The Nature of Number: An Approach to Basic Ideas of Modern Mathematics](<https://archive.org/details/natureofnumberap0000dubi>). The Ronald Press Company.
 - Carl B. Allendoerfer, Cletus O. Oakley (1953). [Principles of Mathematics](<https://castroesilva.com/store/sku/1810JC031/principles-of-mathematics>). McGraw-Hill.
 - Ross A. Beaumont, Richard W. Ball (1954). [Introduction to Modern Algebra and Matrix Theory](<https://archive.org/details/introductiontomo0000beau>). Rinehart.
 - Carl B. Allendoerfer, Cletus O. Oakley (1955). [Principles of Mathematics](<https://lccn.loc.gov/54012244>). McGraw-Hill.
+- Roy Dubisch (1955). [Trigonometry](<https://openlibrary.org/books/OL6174960M>). The Ronald Press Company.
 - Allen Louis Edwards (1957). [Techniques of attitude scale construction.](<https://doi.org/10.1037/14423-000>). Appleton-Century-Crofts eBooks.
 - Mahlon M. Day (1958). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-25249-9>). Springer-Verlag.
 - Robert Edouard Moritz, compiler (1958). [On Mathematics and Mathematicians](<https://ci.nii.ac.jp/ncid/BA25435197.amp?l=en>). Dover Publications.
@@ -56,9 +58,12 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 1960s
 
 - Ivan Niven, Herbert S. Zuckerman (1960). [An Introduction to the Theory of Numbers. First Edition](<https://lccn.loc.gov/60010322>). John Wiley & Sons.
+- Roy Dubisch, Vernon E. Howes, Steven J. Bryant (1960). [Intermediate Algebra](<https://openlibrary.org/books/OL5797797M>). John Wiley & Sons.
+- Roy Dubisch (1960). [Teacher’s Guide to Accompany Introduction to Modern Algebra by John L. Kelley](<https://openlibrary.org/books/OL22787170M>). D. Van Nostrand Company.
 - Edwin Hewitt (1960). **Theory of Functions of a Real Variable**. Holt, Rinehart and Winston.
 - R. A. Beaumont, R. S. Pierce (1961). [Torsion Free Groups of Rank Two](<https://doi.org/10.1090/memo/0038>). Memoirs of the American Mathematical Society.
 - Mahlon M. Day (1961). [Нормированные линейные пространства](<https://search.rsl.ru/ru/record/01006150231>). Издательство иностранной литературы.
+- Marie Johanna Weiss (1962). [Higher Algebra for the Undergraduate](<https://iucat.iu.edu/lilly/3878903>). John Wiley & Sons.
 - Z. W. Birnbaum (1962). [Introduction to Probability and Mathematical Statistics](<https://iucat.iu.edu/iub/3892274>). Harper.
 - Mahlon M. Day (1962). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-41637-2>). Springer-Verlag.
 - Edwin Hewitt, Kenneth A. Ross (1963). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-3-662-40409-6>). Springer.
@@ -84,13 +89,19 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Michael F. Atiyah, Raoul Bott (1963). **Periodicity theorem for complex vector bundles**. AMS Summer Topology Institute, University of Washington.
 - Carl B. Allendoerfer, Cletus O. Oakley (1963). [Principles of Mathematics](<https://lccn.loc.gov/63012123>). McGraw-Hill.
 - Edgar H. Brown Jr., Franklin P. Peterson (1963). **Relations between Stiefel–Whitney classes**. AMS Summer Topology Institute, University of Washington.
+- Vernon E. Howes, Roy Dubisch (1963). **Self-Teaching Intermediate Algebra**. John Wiley & Sons.
 - Peter J. Hilton (1963). **Spectral sequence for factoring maps**. AMS Summer Topology Institute, University of Washington.
 - Ross A. Beaumont, Richard S. Pierce (1963). [The Algebraic Foundations of Mathematics](<https://archive.org/details/algebraicfoundat0000beau>). Addison-Wesley Publishing Company.
 - Stuart Carter Dodd (1963). [The Probable Acts of Man](<https://search.worldcat.org/title/2680291>). Department of Sociology and Anthropology, State University of Iowa.
+- Roy Dubisch (1963). [The Teaching of Mathematics: From Intermediate Algebra Through First Year Calculus](<https://archive.org/details/teachingofmathem0000dubi_g6k3>). John Wiley & Sons.
+- School Mathematics Study Group (1964). [Circular Functions](<https://files.eric.ed.gov/fulltext/ED175661.pdf>). School Mathematics Study Group, Stanford University.
 - Hugo Hadwiger, Hans Debrunner (1964). [Combinatorial Geometry in the Plane](<https://archive.org/details/combinatorialgeo0000hadw>). Holt, Rinehart and Winston.
+- School Mathematics Study Group (1964). [Functions](<https://files.eric.ed.gov/fulltext/ED175660.pdf>). School Mathematics Study Group, Stanford University.
 - Martin Arkowitz, C. R. Curjel (1964). [Groups of Homotopy Classes](<https://doi.org/10.1007/978-3-662-15913-2>). Lecture notes in mathematics.
+- Roy Dubisch (1964). [Lattices to Logic](<https://archive.org/details/latticestologic00dubi>). Blaisdell Publishing Company.
 - J. R. Isbell (1964). [Uniform Spaces](<https://doi.org/10.1090/surv/012>). American Mathematical Society.
 - Carl B. Allendoerfer, Cletus O. Oakley (1965). [Fundamentals of Freshman Mathematics](<https://lccn.loc.gov/64007934>). McGraw-Hill.
+- Roy Dubisch (1965). [Introduction to Abstract Algebra](<https://archive.org/details/introductiontoab00dubi>). John Wiley & Sons.
 - Carl B. Allendoerfer (1965). [Mathematics for Parents](<https://lccn.loc.gov/65012006>). Macmillan.
 - Edwin Hewitt, Karl R. Stromberg (1965). [Real and Abstract Analysis](<https://doi.org/10.1007/978-3-642-88044-5>). Springer.
 - Ivan Niven, Herbert S. Zuckerman (1966). [An Introduction to the Theory of Numbers. Second Edition](<https://lccn.loc.gov/66017623>). John Wiley & Sons.
@@ -109,11 +120,15 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Carl B. Allendoerfer, Cletus O. Oakley (1968). [Introducción moderna a la matemática superior](<https://unaf.opac.com.ar/pergamo/documento.php?id=UNAF.1.1378&recno=1378&ui=1>). McGraw-Hill.
 - Richard S. Pierce (1968). [Introduction to the Theory of Abstract Algebras](<https://openlibrary.org/books/OL5608969M>). Holt, Rinehart and Winston.
 - R. M. Blumenthal, R. K. Getoor (1968). [Markov Processes and Potential Theory](<https://lccn.loc.gov/68018659>). Academic Press.
+- Vernon R. Hood (1968). [Mathematics I](<https://openlibrary.org/books/OL5599486M>). John Wiley & Sons.
 - R. R. Phelps (1968). [Лекции о теоремах Шоке](<https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&I21DBN=IBIS_PRINT&P21DBN=IBIS&S21CNR=10&S21FMT=FULLW_print&S21P01=0&S21P02=0&S21P03=T%3D&S21STR=%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D0%B8+%D0%BE+%D1%82%D0%B5%D0%BE%D1%80%D0%B5%D0%BC%D0%B0%D1%85+%D0%A8%D0%BE%D0%BA%D0%B5>). Мир (Mir), Moscow.
+- John E. Yarnelle (1969). [Algebra](<https://openlibrary.org/books/OL10340842M>). John Wiley & Sons.
 - Carl B. Allendoerfer, Cletus O. Oakley (1969). [Fundamentos de álgebra](<https://biblioteca.usco.edu.co/cgi-bin/koha/opac-detail.pl?biblionumber=4904>). McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1969). **Instructor’s Manual to Accompany Principles of Mathematics, Third Edition**. Tom McAnally Collection, University of Central Arkansas Archives.
+- Roy Dubisch, Vernon E. Howes (1969). [Intermediate Algebra](<https://openlibrary.org/books/OL5602509M>). John Wiley & Sons.
 - Ivan Niven, Herbert S. Zuckerman (1969). [Introducción a la teoría de los números](<https://biblioteca.unap.edu.pe/opac_css/index.php?lvl=notice_display&id=32893>). Limusa-Wiley.
 - R. M. Blumenthal, R. K. Getoor (1969). [Markov Processes and Potential Theory. 1969 Printing](<https://opac.ru.ac.bd/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=6863>). Academic Press.
+- Faye A. Strouts (1969). [Mathematics II](<https://openlibrary.org/books/OL21152817M>). John Wiley & Sons.
 - Carl B. Allendoerfer, Cletus O. Oakley (1969). [Principles of Mathematics](<https://lccn.loc.gov/69012258>). McGraw-Hill.
 - Edwin Hewitt, Karl R. Stromberg (1969). [Real and Abstract Analysis. Second Printing, Corrected](<https://doi.org/10.1007/978-3-662-29794-0>). Springer.
 
@@ -141,20 +156,25 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Bruce A. Finlayson (1972). [The Method of Weighted Residuals and Variational Principles: With Application in Fluid Mechanics, Heat and Mass Transfer](<https://doi.org/10.1016/s0076-5392(08)x6031-x>). Mathematics in Science and Engineering.
 - Carl B. Allendoerfer, Cletus O. Oakley (1973). [Fundamentos de matemáticas universitarias](<https://biblioteca.unap.edu.pe/opac_css/index.php?lvl=notice_display&id=119404>). McGraw-Hill Interamericana.
 - Mahlon M. Day (1973). [Normed Linear Spaces](<https://link.springer.com/book/10.1007/978-3-662-09000-8>). Springer-Verlag.
+- Vernon E. Howes, Roy Dubisch (1973). [Álgebra intermedia: libro de trabajo programado](<https://biblioteca.uajms.edu.bo/opac_css/index.php?lvl=notice_display&id=15259>). Limusa Wiley.
 - Carl B. Allendoerfer (1974). [Calculus of Several Variables and Differentiable Manifolds](<https://lccn.loc.gov/73014790>). Macmillan.
 - Ralph Tyrrell Rockafellar (1974). [Conjugate Duality and Optimization](<https://doi.org/10.1137/1.9781611970524>). Society for Industrial and Applied Mathematics eBooks.
 - Carl E. Pearson, editor (1974). [Handbook of Applied Mathematics: Selected Results and Methods](<https://lccn.loc.gov/74006298>). Van Nostrand Reinhold.
+- Roy Dubisch, Vernon E. Howes (1974). [Intermediate Algebra](<https://openlibrary.org/books/OL5422390M>). John Wiley & Sons.
 - Branko Grünbaum (1974). [Lectures on Arrangements](<https://hdl.handle.net/1773/15699>). University of Washington.
 - Elizabeth Thompson (1975). [Human Evolutionary Trees](<https://www.cambridge.org/us/universitypress/subjects/life-sciences/evolutionary-biology/human-evolutionary-trees?format=PB&isbn=9780521099455>).
 - Branko Grünbaum (1975). [Lectures on Lost Mathematics](<https://faculty.washington.edu/moishe/Lost%20math.pdf#page=15>). University of Washington.
 - Werner Krabs (1975). [Optimierung und Approximation](<https://doi.org/10.1007/978-3-322-94887-8>). Vieweg+Teubner eBooks.
 - Edwin Hewitt, Karl R. Stromberg (1975). [Real and Abstract Analysis. Third Printing](<https://doi.org/10.1007/978-1-4684-9888-2>). Springer.
+- Roy Dubisch (1975). [The Teaching of Mathematics: From Intermediate Algebra Through First Year Calculus](<https://archive.org/details/teachingofmathem0000dubi>). Robert E. Krieger Publishing Company.
 - John Rainwater (1976). **A theorem of Ekeland and Lebourg on Fréchet differentiability of convex functions on Banach spaces**. Rainwater Seminar Notes, University of Washington.
 - Allen Louis Edwards (1976). [An Introduction to Linear Regression and Correlation](<http://bvbr.bib-bvb.de:8991/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=000136650&sequence=000002&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA>).
 - Ivan Niven, Herbert S. Zuckerman (1976). **Introducción a la teoría de los números. Primera reimpresión**. Editorial Limusa.
 - Gerald B. Folland (1976). [Introduction to Partial Differential Equations](<https://openlibrary.org/books/OL4876057M/Introduction_to_partial_differential_equations>). Princeton University Press.
 - Robert B. Warfield (1976). [Nilpotent Groups](<https://doi.org/10.1007/bfb0080152>). Lecture notes in mathematics.
 - George F. Carrier, Carl E. Pearson (1976). [Partial Differential Equations: Theory and Technique](<https://www.sciencedirect.com/book/9780121604509/partial-differential-equations>). Academic Press.
+- Roy Dubisch (1977). [Basic Concepts of Mathematics for Elementary Teachers](<https://openlibrary.org/books/OL4874998M>). Addison-Wesley.
+- Roy Dubisch, Vernon R. Hood (1977). [Elementary Algebra](<https://openlibrary.org/books/OL4876706M>). W. A. Benjamin.
 - Carl B. Allendoerfer, Cletus O. Oakley, Donald R. Kerr, Jr. (1977). [Elementary Functions](<https://lccn.loc.gov/76010242>). McGraw-Hill.
 - Mathematical Society of Japan (1977). [Encyclopedic Dictionary of Mathematics](<https://ndlsearch.ndl.go.jp/books/R100000002-I000006286992>). MIT Press.
 - Robert E. Odeh, D. B. Owen, Z. W. Birnbaum, L. Fisher, compilers (1977). [Pocket Book of Statistical Tables](<https://books.google.com/books/about/Pocket_Book_of_Statistical_Tables.html?id=yI64AAAAIAAJ>). Marcel Dekker.
@@ -167,6 +187,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Akira Ishimaru (1978). [Wave Propagation and Scattering in Random Media. Volume 1, Single Scattering and Transport Theory](<https://doi.org/10.1016/b978-0-12-374701-3.x5001-7>). Academic Press.
 - Akira Ishimaru (1978). [Wave Propagation and Scattering in Random Media. Volume 2, Multiple Scattering, Turbulence, Rough Surfaces, and Remote Sensing](<https://doi.org/10.1016/c2013-0-10906-3>). Academic Press.
 - Edwin Hewitt, Kenneth A. Ross (1979). [Abstract Harmonic Analysis. Volume I](<https://doi.org/10.1007/978-1-4419-8638-2>). Springer.
+- Roy Dubisch, Vernon R. Hood (1979). [Basic Mathematics with Hand-Held Calculator: A Work-Text](<https://openlibrary.org/books/OL4743540M>). Benjamin/Cummings Publishing Company.
 - Leo J. Fritschen, Lloyd W. Gay (1979). [Environmental Instrumentation](<https://link.springer.com/book/10.1007/978-1-4612-6205-3>). Springer-Verlag.
 - Carl B. Allendoerfer, Cletus O. Oakley (1979). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - R. Tyrrell Rockafellar (1979). [La Théorie des sous-gradients et ses applications à l’optimisation: fonctions convexes et non convexes](<https://www.ams.org/journals/notices/198210/198210FullIssue.pdf#page=113>). Presses de l’Université de Montréal.
@@ -181,6 +202,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Neal Koblitz (1980). [p-adic Analysis: A Short Course on Recent Work](<https://doi.org/10.1017/CBO9780511526107>). Cambridge University Press.
 - Norman E. Breslow, Nick E. Day (1980). [Statistical Methods in Cancer Research. Volume I: The Analysis of Case-Control Studies](<https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-I-The-Analysis-Of-Case-Control-Studies-1980>). International Agency for Research on Cancer.
 - John D. Kalbfleisch, Ross L. Prentice (1980). [The Statistical Analysis of Failure Time Data](<https://archive.org/details/statisticalanaly0000unse_o1e6>). Wiley.
+- Roy Dubisch (1981). [Basic Concepts of Mathematics for Elementary Teachers](<https://archive.org/details/basicconceptsofm0000dubi>). Addison-Wesley.
 - Elizabeth Thompson, Christopher Cannings (1981). [Genealogical Genetic Structure](<https://www.cambridge.org/us/universitypress/subjects/mathematics/mathematical-biology/genealogical-genetic-structure?format=PB&isbn=9780521283632>).
 - J. Kevorkian, Julian D. Cole (1981). [Perturbation Methods in Applied Mathematics](<https://doi.org/10.1007/978-1-4757-4213-8>). Applied mathematical sciences.
 - Norman J. McCormick (1981). [Reliability and Risk Analysis: Methods and Nuclear Power Applications](<https://library.kaist.ac.kr/search/ctlgSearch/posesn/view.do?bibctrlno=24943&ty=B>). Academic Press.
@@ -194,11 +216,14 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Gerald B. Folland, Elias M. Stein (1982). [Hardy Spaces on Homogeneous Groups](<https://press.princeton.edu/books/ebook/9780691222455/hardy-spaces-on-homogeneous-groups-pdf>). Princeton University Press.
 - Neal Koblitz, editor (1982). [Number Theory Related to Fermat’s Last Theorem: Proceedings of the Conference Sponsored by the Vaughn Foundation](<https://doi.org/10.1007/978-1-4899-6699-5>). Birkhäuser.
 - John Crowley, Richard A. Johnson (1982). [Survival Analysis: Proceedings of the Special Topics Meeting](<https://www.jstor.org/stable/i397288>). Institute of Mathematical Statistics.
+- Marjorie A. Fitting, Roy Dubisch (1983). [Computer Literacy](<https://openlibrary.org/books/OL18617932M>). Midwest Publications.
 - Cliff Lunneborg, Robert D. Abbott (1983). [Elementary Multivariate Analysis for the Behavioral Sciences: Applications of Basic Structure](<https://stat.uw.edu/node/10208>).
 - William R. Mallgren (1983). [Formal Specification of Interactive Graphics Programming Languages](<https://mitpress.mit.edu/9780262131919/formal-specification-of-interactive-graphics-programming-languages/>). The MIT Press.
 - Carl E. Pearson, editor (1983). [Handbook of Applied Mathematics: Selected Results and Methods](<https://lccn.loc.gov/82020223>). Van Nostrand Reinhold.
 - Gerald B. Folland (1983). [Lectures on Partial Differential Equations](<https://doi.org/10.1007/978-3-662-00729-7>). Tata Institute of Fundamental Research.
 - M. Scott Osborne, Garth Warner (1983). [The Selberg trace formula III: Inner product formulae (initial considerations)](<https://doi.org/10.1090/memo/0283>). American Mathematical Society.
+- Marjorie A. Fitting, Roy Dubisch (1984). [Bases and Computation](<https://openlibrary.org/books/OL11305361M>). Midwest Publications.
+- Marjorie A. Fitting, Roy Dubisch (1984). [Bits and Codes](<https://openlibrary.org/books/OL11305359M>). Midwest Publications.
 - Bruce R. Kowalski (1984). [Chemometrics](<https://doi.org/10.1007/978-94-017-1026-8>). Springer eBooks.
 - Neal Koblitz (1984). [Introduction to Elliptic Curves and Modular Forms](<https://doi.org/10.1007/978-1-4684-0255-1>). Springer.
 - R. Tyrrell Rockafellar (1984). [Network Flows and Monotropic Optimization](<https://library.naist.jp/opac/en/volume/602?target=l>). Wiley-Interscience.
