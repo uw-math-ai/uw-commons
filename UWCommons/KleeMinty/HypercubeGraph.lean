@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.SetTheory.Cardinal.Finite
+public import PaperLib.Combinatorics.BooleanFunction.Sensitivity
 public import PaperLib.Combinatorics.SimpleGraph.HammingGraph
 public import UWCommons.KleeMinty.Graph
 
@@ -13,6 +14,8 @@ theorems to the normalized deformed cube.
 -/
 
 public section
+
+open BooleanFunction
 
 open Set
 
@@ -40,7 +43,7 @@ noncomputable def hypercubeGraphIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
 theorem adjacent_endpointPoint_iff_exists_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Bool) (y : Fin n → K) :
     Adjacent ε (endpointPointOver ε a) y ↔
-      ∃ i, endpointPointOver ε (flipChoice a i) = y := by
+      ∃ i, endpointPointOver ε (flipCoord i a) = y := by
   let e := hypercubeGraphIso (n := n) hε₀ hε
   constructor
   · intro hy
@@ -48,15 +51,15 @@ theorem adjacent_endpointPoint_iff_exists_flipChoice (hε₀ : 0 ≤ ε) (hε : 
     have hb : (vertexGraph ε n).Adj (e a) (e b) := by
       simpa only [vertexGraph_adj, e, hypercubeGraphIso_apply_val] using hy
     obtain ⟨i, hi⟩ := SimpleGraph.hypercubeGraph_adj_iff_exists_update_not.mp (e.map_adj_iff.mp hb)
-    exact ⟨i, congrArg (endpointPointOver ε) hi.symm⟩
+    exact ⟨i, congrArg (endpointPointOver ε) ((flipCoord_def i a).trans hi.symm)⟩
   · rintro ⟨i, rfl⟩
-    have hadj : (vertexGraph ε n).Adj (e a) (e (flipChoice a i)) := e.map_adj_iff.mpr
-      (SimpleGraph.hypercubeGraph_adj_iff_exists_update_not.mpr ⟨i, rfl⟩)
+    have hadj : (vertexGraph ε n).Adj (e a) (e (flipCoord i a)) := e.map_adj_iff.mpr
+      (SimpleGraph.hypercubeGraph_adj_iff_exists_update_not.mpr ⟨i, flipCoord_def i a⟩)
     simpa only [vertexGraph_adj, e, hypercubeGraphIso_apply_val] using hadj
 
 /-- Flipping any one choice moves from an endpoint point to an adjacent vertex. -/
 theorem adjacent_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) (i : Fin n) :
-    Adjacent ε (endpointPointOver ε a) (endpointPointOver ε (flipChoice a i)) :=
+    Adjacent ε (endpointPointOver ε a) (endpointPointOver ε (flipCoord i a)) :=
   (adjacent_endpointPoint_iff_exists_flipChoice hε₀ hε a _).mpr ⟨i, rfl⟩
 
 /-- The graph distance is the number of endpoint choices that differ. -/
@@ -103,12 +106,12 @@ noncomputable def hypercubeNeighborEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) 
 noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
     Fin n ≃ {y : Fin n → K // Adjacent ε (endpointPointOver ε a) y} := by
   refine Equiv.ofBijective
-    (fun i => ⟨endpointPointOver ε (flipChoice a i), adjacent_flipChoice hε₀ hε a i⟩) ⟨?_, ?_⟩
+    (fun i => ⟨endpointPointOver ε (flipCoord i a), adjacent_flipChoice hε₀ hε a i⟩) ⟨?_, ?_⟩
   · intro i j h
     have hchoices := endpointPoint_injective_of_lt_half hε₀ hε n (congrArg Subtype.val h)
     by_contra hij
     have hi := congrFun hchoices i
-    rw [flipChoice_same, flipChoice_of_ne a hij] at hi
+    rw [flipCoord_same, flipCoord_of_ne a hij] at hi
     exact Bool.not_ne_self (a i) hi
   · rintro ⟨y, hy⟩
     obtain ⟨i, hi⟩ := (adjacent_endpointPoint_iff_exists_flipChoice hε₀ hε a y).mp hy
@@ -116,7 +119,7 @@ noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : 
 
 @[simp] theorem endpointNeighbors_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Bool) (i : Fin n) :
-    (endpointNeighbors hε₀ hε a i).val = endpointPointOver ε (flipChoice a i) := by
+    (endpointNeighbors hε₀ hε a i).val = endpointPointOver ε (flipCoord i a) := by
   unfold endpointNeighbors
   rfl
 

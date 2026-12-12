@@ -1,6 +1,7 @@
 module
 
 public import PaperLib.Analysis.PolyhedralBanach.Skeleton
+public import UWCommons.KleeMinty.ConvexGeometry.RealFacet
 public import UWCommons.KleeMinty.FaceDimension
 public import UWCommons.KleeMinty.Graph
 import UWCommons.KleeMinty.Hull
@@ -16,17 +17,6 @@ identifies its facets and edges in PaperLib's terminology.
 public section
 
 open Set UWCommons.KleeMinty.ConvexGeometry
-
-namespace UWCommons.KleeMinty.ConvexGeometry
-
-/-- The codimension-one face predicates agree on real polytopes. -/
-theorem isFacetOf_iff_isFacet {d : ℕ} {P F : Set (Fin d → ℝ)} (hP : Convex.IsPolytope P) :
-    IsFacetOf ℝ P F ↔ Convex.IsFacet P F := by
-  rw [IsFacetOf, IsProperFaceOf, Convex.isFacet_iff, hP.isFace_iff_convex_and_isExtreme]
-  simp only [Convex.affineDim_eq_finrank_direction_affineSpan]
-  tauto
-
-end UWCommons.KleeMinty.ConvexGeometry
 
 namespace UWCommons.KleeMinty.DeformedCube
 

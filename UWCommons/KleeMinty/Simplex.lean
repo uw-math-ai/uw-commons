@@ -56,6 +56,8 @@ quantify over the whole normalized feasible set.
 
 public section
 
+open BooleanFunction
+
 open Set Matrix Cslib.Algorithms.Lean.Simplex
 
 namespace UWCommons.KleeMinty
@@ -73,8 +75,9 @@ namespace Chvatal
 
 end Chvatal
 
-/-- The normalized basic point returned by Frontier's slack-start Dantzig run
-with the given pivot budget. After termination it is the terminal point. -/
+/-- The normalized basic point returned by Frontier's `runWith dantzigStep`
+from the slack dictionary with the given pivot budget. After termination it
+is the terminal point. -/
 @[expose] def normalizedVisit (n fuel : ℕ) : Fin n → K :=
   match (initialDictionary (K := K) n).dantzigRun fuel with
   | .optimal D | .unbounded D _ | .outOfFuel D => dictionaryPoint D
@@ -91,9 +94,12 @@ theorem normalizedVisit_eq_frontier_dictionary (n fuel : ℕ) :
   · rw [min_eq_right (Nat.le_of_not_gt h)]
 
 /-- Full normalized worst-case statement for the imported dictionary rule.
-The `run` field identifies each indexed dictionary used in the pivot and
-gradient fields with the corresponding output of the slack-start run.
-The finite visit indices include the initial and terminal vertices. -/
+The `run` field identifies each indexed dictionary with the output of the
+slack-start run. At every budget below termination, `pivot_edge` supplies the
+pivot for `pivot_ratio` and `pivot_gradient`. Each neighbor has exactly one
+positive entering variable by `Chvatal.adjacent_vertex_unique_nonbasic_pos`,
+so the gradient comparison covers every competing edge. The finite visit
+indices include the initial and terminal vertices. -/
 structure NormalizedWorstCase (n : ℕ) : Prop where
   full_dimensional : affineSpan K (feasibleSet (1 / 10 : K) n) = ⊤
   facets : Nat.card {F : Set (Fin n → K) // IsFacet (1 / 10) F} = 2 * n
@@ -253,7 +259,7 @@ theorem dantzigStep_at_first_zero_bit (hN : N < 2 ^ n) {i : Fin n}
     (hi : N.testBit i = false) (hfirst : ∀ j < (i : ℕ), N.testBit j = true) :
     (vertexDictionary (K := K) n N).dantzigStep =
       .pivot (endpointBasicVariable i (reflectedChoices n N i)) (endpointBasicVariable i (!reflectedChoices n N i)) ∧
-      reflectedChoices n (N + 1) = flipChoice (reflectedChoices n N) i := by
+      reflectedChoices n (N + 1) = flipCoord i (reflectedChoices n N) := by
   exact ⟨dantzigStep_dict_eq_pivot_endpointVariables hN hi hfirst,
     reflectedChoices_succ_of_lowest_zero hi hfirst⟩
 
@@ -304,14 +310,14 @@ theorem dantzigStep_strictly_minimizes_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n 
 
 private theorem nonbasic_pos_flipChoice_iff (hN : N < 2 ^ n) (i : Fin n) (u : Fin (n + n)) :
     (u ∉ (vertexDictionary (K := K) n N).basis ∧
-      0 < liftDictionary (endpointPointOver (1 / 10 : K) (flipChoice (reflectedChoices n N) i)) u) ↔
+      0 < liftDictionary (endpointPointOver (1 / 10 : K) (flipCoord i (reflectedChoices n N))) u) ↔
       u = endpointBasicVariable i (!reflectedChoices n N i) := by
   have h := scaledFacetVariable_entering_iff (K := K) tenth_nonneg tenth_lt_half
     (w := fun j => scale j) (fun j => scale_pos j) (reflectedChoices n N) i u
   change (dictionaryFacetVariable (K := K) u
     (endpointPointOver (1 / 10 : K) (reflectedChoices n N)) = 0 ∧
     0 < dictionaryFacetVariable (K := K) u
-      (endpointPointOver (1 / 10 : K) (flipChoice (reflectedChoices n N) i))) ↔ _ at h
+      (endpointPointOver (1 / 10 : K) (flipCoord i (reflectedChoices n N)))) ↔ _ at h
   rw [← vertex_eq_endpointPoint hN] at h
   simpa only [dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN,
     facetIndex_eq_endpointBasicVariable] using h
@@ -321,7 +327,7 @@ unique coordinate to flip at the starting vertex. -/
 theorem adjacent_eq_flip_of_nonbasic_pos (hN : N < 2 ^ n) {y : Fin n → K}
     (hy : Adjacent (1 / 10) (vertex (K := K) n N) y) {s : Fin (n + n)}
     (hs : s ∉ (vertexDictionary (K := K) n N).basis) (hpos : 0 < liftDictionary y s) :
-    y = endpointPointOver (1 / 10 : K) (flipChoice (reflectedChoices n N) (variablePair s)) := by
+    y = endpointPointOver (1 / 10 : K) (flipCoord (variablePair s) (reflectedChoices n N)) := by
   rw [vertex_eq_endpointPoint hN] at hy
   obtain ⟨i, rfl⟩ := (adjacent_endpointPoint_iff_exists_flipChoice tenth_nonneg tenth_lt_half _ _).mp hy
   have hs' := (nonbasic_pos_flipChoice_iff hN i s).mp ⟨hs, hpos⟩
@@ -342,7 +348,7 @@ theorem adjacent_vertex_dictionaryRay (hN : N < 2 ^ n) {y : Fin n → K}
   have hnonneg := (forall_dictionaryFacetVariable_nonneg_iff _).mpr hy.mem_extremePoints.2.1
   have hD := equivalent_vertexDictionary (K := K) hN
   have hzero (u : Fin (n + n)) (hu : u ∉ (vertexDictionary (K := K) n N).basis) (hne : u ≠ s) :
-      liftDictionary (endpointPointOver (1 / 10 : K) (flipChoice (reflectedChoices n N) i)) u = 0 := by
+      liftDictionary (endpointPointOver (1 / 10 : K) (flipCoord i (reflectedChoices n N))) u = 0 := by
     have hle := le_of_not_gt fun hpos => hne ((nonbasic_pos_flipChoice_iff hN i u).mp ⟨hu, hpos⟩)
     exact hle.antisymm (by simpa only [dictionaryFacetVariable_apply] using hnonneg u)
   exact ⟨s, hs, hpos, eq_dictionaryRayPoint_of_other_nonbasic_zero hD hs _ hzero, hzero⟩
@@ -361,7 +367,7 @@ unique geometric neighbor where it becomes positive. -/
 theorem nonbasic_pos_at_unique_neighbor (hN : N < 2 ^ n) {u : Fin (n + n)}
     (hu : u ∉ (vertexDictionary (K := K) n N).basis) :
     ∃! y, Adjacent (1 / 10) (vertex (K := K) n N) y ∧ 0 < liftDictionary y u := by
-  let y := endpointPointOver (1 / 10 : K) (flipChoice (reflectedChoices n N) (variablePair u))
+  let y := endpointPointOver (1 / 10 : K) (flipCoord (variablePair u) (reflectedChoices n N))
   have hy : Adjacent (1 / 10) (vertex (K := K) n N) y := by
     rw [vertex_eq_endpointPoint hN]
     exact adjacent_flipChoice tenth_nonneg tenth_lt_half _ _
@@ -533,7 +539,8 @@ theorem dantzigStep_strictly_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^
         rw [dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN']
         exact hu, by simpa only [dictionaryFacetVariable_apply] using hpos⟩
 
-/-- The terminal dictionary projects to the unique maximizer over the whole normalized cube. -/
+/-- The terminal dictionary projects to `lastUnit n`, the last coordinate vector.
+Its uniqueness as a maximizer is recorded by `NormalizedWorstCase.unique_optimum`. -/
 theorem vertex_terminal_eq_lastUnit (n : ℕ) :
     vertex (K := K) (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
   rw [← reflectedVertex_eq_dantzig_vertex (Nat.sub_lt (Nat.two_pow_pos _) Nat.one_pos)]
@@ -690,6 +697,18 @@ theorem normalized_hamiltonian_simplex_path (n : ℕ) :
   dsimp only at h
   rw [Chvatal.reflectedFacetWeight_tenth] at h
   exact h
+
+/-- The slack-start trajectory also satisfies the reverse strict rule with the
+negated objective and the same facet variables, as in the paper's symmetric
+simplex path definition on p. 172. -/
+theorem normalized_symmetricSimplexPath (n : ℕ) :
+    SymmetricSimplexPath (feasibleSet (1 / 10 : K) (n + 1))
+      ((LinearMap.proj (R := K) (φ := fun _ : Fin (n + 1) => K) (Fin.last n)).toAffineMap)
+      dictionaryFacetVariable
+      (fun i : Fin (2 ^ (n + 1) - 1 + 1) => normalizedVisit (K := K) (n + 1) i) := by
+  refine ⟨(normalized_hamiltonian_simplex_path n).toGeometricSimplexPath, ?_⟩
+  intro i
+  exact ((normalized_symmetric_simplex_path (K := K) n).2.2 i i.isLt).2
 
 /-- The normalized run attains the maximum possible length on its cube, even
 among paths permitting ties. Any simplex path on this cube with an affine

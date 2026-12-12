@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
-public import TauCeti.Analysis.Convex.Polyhedron.Extreme
+public import UWCommons.KleeMinty.Polyhedron
+public import UWCommons.KleeMinty.Polyhedron.AffineSpan
 
 /-!
 # Affine span cut out by active constraints
@@ -22,18 +23,6 @@ namespace UWCommons.KleeMinty.ConvexGeometry
 variable {𝕜 E ι : Type*} [Field 𝕜] [AddCommGroup E] [Module 𝕜 E]
   {f : ι → Module.Dual 𝕜 E} {c : ι → 𝕜}
 
-/-- The directions parallel to the hyperplanes with indices in `A`. -/
-def activeDirection (f : ι → Module.Dual 𝕜 E) (A : Set ι) : Submodule 𝕜 E :=
-  ⨅ j : A, LinearMap.ker (f j.val)
-
-theorem mem_activeDirection {A : Set ι} {v : E} :
-    v ∈ activeDirection f A ↔ ∀ j ∈ A, f j v = 0 := by
-  simp [activeDirection, Submodule.mem_iInf]
-
-@[simp] theorem activeDirection_empty (f : ι → Module.Dual 𝕜 E) : activeDirection f ∅ = ⊤ := by
-  ext v
-  simp [mem_activeDirection]
-
 /-- At a feasible point, the direction space of its smallest face is the
 common kernel of the active normals. The short feasible move supplied by
 Tau Ceti gives every direction in this kernel a nonzero representative in
@@ -41,9 +30,9 @@ the face. -/
 theorem affineSpan_polyhedron_inter_activeSet [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [Finite ι]
     {x : E}
     (hx : x ∈ TauCeti.polyhedron f c) :
-    affineSpan 𝕜 {y ∈ TauCeti.polyhedron f c | TauCeti.activeSet f c x ⊆ TauCeti.activeSet f c y} =
+    affineSpan 𝕜 (tightFace f c (TauCeti.activeSet f c x)) =
       AffineSubspace.mk' x (activeDirection f (TauCeti.activeSet f c x)) := by
-  let F := {y ∈ TauCeti.polyhedron f c | TauCeti.activeSet f c x ⊆ TauCeti.activeSet f c y}
+  let F := tightFace f c (TauCeti.activeSet f c x)
   have hxF : x ∈ F := ⟨hx, Subset.rfl⟩
   refine le_antisymm (affineSpan_le.mpr ?_) ?_
   · intro y hy
@@ -65,5 +54,12 @@ theorem affineSpan_polyhedron_inter_activeSet [LinearOrder 𝕜] [IsStrictOrdere
       (subset_affineSpan 𝕜 _ hz) (subset_affineSpan 𝕜 _ hxF) (subset_affineSpan 𝕜 _ hxF)
     change t⁻¹ • ((x + t • (y - x)) - x) + x ∈ affineSpan 𝕜 F at hspan
     rwa [add_sub_cancel_left, smul_smul, inv_mul_cancel₀ ht.ne', one_smul, sub_add_cancel] at hspan
+
+/-- A feasible point with no tight constraint gives a full-dimensional polyhedron. -/
+theorem affineSpan_polyhedron_eq_top [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [Finite ι] {x : E}
+    (hx : x ∈ TauCeti.polyhedron f c) (hactive : TauCeti.activeSet f c x = ∅) :
+    affineSpan 𝕜 (TauCeti.polyhedron f c) = ⊤ := by
+  simpa only [hactive, tightFace_empty, activeDirection_empty, AffineSubspace.mk'_top] using
+    affineSpan_polyhedron_inter_activeSet hx
 
 end UWCommons.KleeMinty.ConvexGeometry

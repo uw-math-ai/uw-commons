@@ -1,6 +1,5 @@
 module
 
-public import UWCommons.KleeMinty.Bounds
 public import UWCommons.KleeMinty.EndpointChoices
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Ring
@@ -14,33 +13,15 @@ namespace UWCommons.KleeMinty.DeformedCube
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {ε : K} {n : ℕ}
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- Flipping a choice leaves the interval at the flipped coordinate unchanged. -/
-theorem lowerBound_endpointPoint_flipChoice (a : Fin n → Bool) (i : Fin n) :
-    lowerBound ε i (endpointPointOver ε (flipChoice a i)) = lowerBound ε i (endpointPointOver ε a) := by
-  cases n with
-  | zero => exact i.elim0
-  | succ n =>
-    have hprefix (j : Fin (n + 1)) (hj : j < i) :
-        endpointPointOver ε (flipChoice a i) j = endpointPointOver ε a j := by
-      induction j using Fin.induction with
-      | zero => rw [endpointPointOver_zero, endpointPointOver_zero, flipChoice_of_ne a hj.ne]
-      | succ j ih =>
-        rw [endpointPointOver_succ, endpointPointOver_succ, flipChoice_of_ne a hj.ne,
-          ih (Fin.castSucc_lt_succ.trans hj)]
-    cases i using Fin.cases with
-    | zero => simp only [lowerBound_zero]
-    | succ j => rw [lowerBound_succ, lowerBound_succ, hprefix _ Fin.castSucc_lt_succ]
-
 /-- Beyond the flipped coordinate, each successive interval multiplies the
 absolute change by the deformation parameter. -/
 theorem abs_sub_endpointPoint_flipChoice (hε : 0 ≤ ε) (a : Fin (n + 1) → Bool) (i j : Fin (n + 1))
     (hij : i ≤ j) :
-    |endpointPointOver ε (flipChoice a i) j - endpointPointOver ε a j| =
+    |endpointPointOver ε (Function.update a i (!a i)) j - endpointPointOver ε a j| =
       ε ^ ((j : ℕ) - i) *
-        |endpointPointOver ε (flipChoice a i) i - endpointPointOver ε a i| := by
+        |endpointPointOver ε (Function.update a i (!a i)) i - endpointPointOver ε a i| := by
   let x := endpointPointOver ε a
-  let y := endpointPointOver ε (flipChoice a i)
+  let y := endpointPointOver ε (Function.update a i (!a i))
   change |y j - x j| = _ * |y i - x i|
   induction j using Fin.induction with
   | zero =>
@@ -54,8 +35,8 @@ theorem abs_sub_endpointPoint_flipChoice (hε : 0 ≤ ε) (a : Fin (n + 1) → B
         exact show (i : ℕ) ≤ j.castSucc from by simpa using Nat.lt_succ_iff.mp hj
       have hstep : |y j.succ - x j.succ| = ε * |y j.castSucc - x j.castSucc| := by
         have hx := endpointPoint_eq_bound (ε := ε) a j.succ
-        have hy := endpointPoint_eq_bound (ε := ε) (flipChoice a i) j.succ
-        rw [flipChoice_of_ne a hlt.ne', lowerBound_succ] at hy
+        have hy := endpointPoint_eq_bound (ε := ε) (Function.update a i (!a i)) j.succ
+        rw [Function.update_of_ne hlt.ne' _ _, lowerBound_succ] at hy
         rw [lowerBound_succ] at hx
         change x j.succ = if a j.succ then 1 - ε * x j.castSucc
           else ε * x j.castSucc at hx
@@ -109,14 +90,14 @@ theorem reflectLast_involutive (n : ℕ) : Function.Involutive (reflectLast (K :
 
 /-- Reflecting the last coordinate interchanges the last two endpoints. -/
 theorem reflectLast_endpointPoint (a : Fin (n + 1) → Bool) :
-    reflectLast (endpointPointOver ε a) = endpointPointOver ε (flipChoice a (Fin.last n)) := by
+    reflectLast (endpointPointOver ε a) = endpointPointOver ε (Function.update a (Fin.last n) (!a (Fin.last n))) := by
   apply eq_endpointPoint_of_eq_bound
   intro i
   rw [lowerBound_reflectLast]
   have h := endpointPoint_eq_bound (ε := ε) a i
   rcases eq_or_ne i (Fin.last n) with rfl | hi
-  · rw [reflectLast_last, flipChoice_same, h]
+  · rw [reflectLast_last, Function.update_self, h]
     cases a (Fin.last n) <;> simp
-  · rw [reflectLast_apply_of_ne _ hi, flipChoice_of_ne a hi, h]
+  · rw [reflectLast_apply_of_ne _ hi, Function.update_of_ne hi _ _, h]
 
 end UWCommons.KleeMinty

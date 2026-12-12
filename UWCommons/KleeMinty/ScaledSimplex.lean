@@ -21,6 +21,8 @@ associated with Klee and Minty's *How Good Is the Simplex Algorithm?*.
 
 public section
 
+open BooleanFunction
+
 open Set
 
 namespace UWCommons.KleeMinty
@@ -35,7 +37,7 @@ depends only on the flipped coordinate. -/
 theorem abs_scaledFacetGradient_flipChoice {w : Fin (n + 1) → K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (hw : ∀ i, 0 < w i) (a : Fin (n + 1) → Bool) (i : Fin (n + 1)) :
     let x := endpointPointOver ε a
-    let y := endpointPointOver ε (flipChoice a i)
+    let y := endpointPointOver ε (flipCoord i a)
     |(y (Fin.last n) - x (Fin.last n)) / scaledFacetVariable ε w (facetIndex (n + 1) (i, a i)) y| =
       ε ^ (n - i.val) / w i := by
   dsimp only
@@ -43,7 +45,7 @@ theorem abs_scaledFacetGradient_flipChoice {w : Fin (n + 1) → K} (hε₀ : 0 �
   have hp := hpos.ne'
   rw [scaledFacetVariable_flipChoice hε₀ hε] at hp
   have hne := (mul_ne_zero_iff.mp hp).2
-  rw [abs_div, abs_of_pos hpos,
+  rw [flipCoord_def, abs_div, abs_of_pos hpos,
     scaledFacetVariable_flipChoice hε₀ hε, abs_sub_endpointPoint_flipChoice hε₀ a i _ (Fin.le_last i),
     Fin.val_last]
   field_simp [(hw i).ne', hne]
@@ -57,7 +59,7 @@ private theorem reflectedFacetWeight_pos (hε₀ : 0 < ε) (i : Fin n) :
 private theorem abs_reflectedFacetGradient_flipChoice (hε₀ : 0 < ε) (hε : ε < 1 / 2)
     (a : Fin (n + 1) → Bool) (i : Fin (n + 1)) :
     let x := endpointPointOver ε a
-    let y := endpointPointOver ε (flipChoice a i)
+    let y := endpointPointOver ε (flipCoord i a)
     |(y (Fin.last n) - x (Fin.last n)) /
       scaledFacetVariable ε (reflectedFacetWeight ε) (facetIndex (n + 1) (i, a i)) y| =
       ε ^ (n + i.val) := by
@@ -77,10 +79,10 @@ private theorem strictSimplexStep_reflected_first_improving (hε₀ : 0 < ε) (h
     let objective : (Fin (n + 1) → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
     IsStrictSimplexStep (feasibleSet ε (n + 1)) (if reverse then -objective else objective)
       (scaledFacetVariable ε (reflectedFacetWeight ε)) (reflectedVertex ε (n + 1) N)
-      (endpointPointOver ε (flipChoice (reflectedChoices (n + 1) N) i)) := by
+      (endpointPointOver ε (flipCoord i (reflectedChoices (n + 1) N))) := by
   let a := reflectedChoices (n + 1) N
   let x := endpointPointOver ε a
-  let y (j : Fin (n + 1)) := endpointPointOver ε (flipChoice a j)
+  let y (j : Fin (n + 1)) := endpointPointOver ε (flipCoord j a)
   let u (j : Fin (n + 1)) := facetIndex (n + 1) (j, a j)
   let facetVar := scaledFacetVariable (n := n + 1) ε (reflectedFacetWeight ε)
   let φ : (Fin (n + 1) → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
@@ -97,7 +99,7 @@ private theorem strictSimplexStep_reflected_first_improving (hε₀ : 0 < ε) (h
     have hne : N ≠ M := by
       intro h
       rw [← h] at hM
-      exact Bool.not_ne_self (a j) (by simpa only [flipChoice_same] using (congrFun hM j).symm)
+      exact Bool.not_ne_self (a j) (by simpa only [flipCoord_same] using (congrFun hM j).symm)
     dsimp only [gradient]
     rw [div_pos_iff_of_pos_right (hpos j)]
     cases reverse
@@ -156,13 +158,9 @@ theorem reflected_symmetric_simplex_step (hε₀ : 0 < ε) (hε : ε < 1 / 2)
   have hN' : N < 2 ^ (n + 1) := by omega
   have hnext : N + 1 < 2 ^ (n + 1) := by omega
   have hflip := reflectedChoices_succ_of_lowest_zero hi hfirst
-  have hflip' : flipChoice (reflectedChoices (n + 1) (N + 1)) i =
+  have hflip' : flipCoord i (reflectedChoices (n + 1) (N + 1)) =
       reflectedChoices (n + 1) N := by
-    rw [hflip]
-    funext j
-    obtain rfl | hj := eq_or_ne j i
-    · simp
-    · rw [flipChoice_of_ne _ hj, flipChoice_of_ne _ hj]
+    rw [hflip, flipCoord_flipCoord]
   refine ⟨?_, ?_⟩
   · have h := strictSimplexStep_reflected_first_improving hε₀ hε false ⟨N, hN'⟩ i hi
       (fun j hj => (hfirst j hj).trans_ne Bool.false_ne_true.symm)
@@ -201,7 +199,6 @@ theorem reflected_hamiltonian_simplex_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) 
       step := ?_
       full_dimensional := affineSpan_feasibleSet_eq_top hε₀.le hε
       polytope := ?_
-      facets := ?_
       simple := ?_
       presentation := fun x => (forall_scaledFacetVariable_nonneg_iff (reflectedFacetWeight_pos hε₀) x).symm
       variable_isFacet := ?_
@@ -209,8 +206,6 @@ theorem reflected_hamiltonian_simplex_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) 
         (isFacet_iff_existsUnique_scaledFacetVariable hε₀.le hε (fun i => (reflectedFacetWeight_pos hε₀ i).ne')) }
   · intro i
     exact (reflected_symmetric_simplex_step hε₀ hε i.isLt).1
-  · simp_rw [isFacetOf_feasibleSet_iff hε₀.le hε]
-    exact (card_facets hε₀.le hε d).trans (two_mul d)
   · intro x hx
     simp_rw [isFacetOf_feasibleSet_iff hε₀.le hε]
     exact card_facets_containing_vertex hε₀.le hε hx

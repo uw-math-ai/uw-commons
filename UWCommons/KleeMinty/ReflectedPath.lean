@@ -23,6 +23,8 @@ path with strictly increasing final coordinate.
 
 public section
 
+open BooleanFunction
+
 open Set
 open PaperLib.Coding
 open PaperLib.Nat
@@ -52,27 +54,12 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem reflectedVertex_reverse {N : ℕ} (hN : N < 2 ^ (n + 1)) :
     reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1 - N) =
       reflectLast (reflectedVertex ε (n + 1) N) := by
-  rw [reflectedVertex, reflectedChoices_reverse hN, reflectedVertex, reflectLast_endpointPoint]
-
-/-- At a lower-half index, the new endpoint choice is lower. -/
-theorem choices_last_lower_half {N : ℕ} (hN : N < 2 ^ n) :
-    reflectedChoices (n + 1) N (Fin.last n) = false := by
-  have hN' := hN.trans (Nat.pow_lt_pow_right (by decide : 1 < 2) (Nat.lt_succ_self n))
-  apply boolEquivZModTwo.injective
-  rw [reflectedChoices_eq_binaryReflectedGrayCode (⟨N, hN'⟩ : Fin (2 ^ (n + 1))),
-    binaryReflectedGrayCode_succ_lt hN, Fin.rev_last, Fin.cons_zero, boolEquivZModTwo_false]
-
-/-- At an upper-half index, the new endpoint choice is upper. -/
-theorem choices_last_upper_half {N : ℕ} (hlo : 2 ^ n ≤ N) (hhi : N < 2 ^ (n + 1)) :
-    reflectedChoices (n + 1) N (Fin.last n) = true := by
-  apply boolEquivZModTwo.injective
-  rw [reflectedChoices_eq_binaryReflectedGrayCode (⟨N, hhi⟩ : Fin (2 ^ (n + 1))),
-    binaryReflectedGrayCode_succ_ge hlo, Fin.rev_last, Fin.cons_zero, boolEquivZModTwo_true]
+  rw [reflectedVertex, reflectedChoices_reverse hN, reflectedVertex, reflectLast_endpointPoint, flipCoord_def]
 
 private theorem choices_castSucc_upper_half {N : ℕ} (hN : N < 2 ^ (n + 1)) (i : Fin n) :
     reflectedChoices (n + 1) N i.castSucc = reflectedChoices n (2 ^ (n + 1) - (N + 1)) i := by
   have h := congrFun (reflectedChoices_reverse hN) i.castSucc
-  rw [flipChoice_of_ne _ i.castSucc_ne_last] at h
+  rw [flipCoord_of_ne _ i.castSucc_ne_last] at h
   rw [Nat.add_comm N 1, ← Nat.sub_sub, ← h]
   rfl
 

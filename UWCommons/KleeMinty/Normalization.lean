@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Interval.Finset.Fin
 public import UWCommons.KleeMinty.Bounds
 import Mathlib.Algebra.BigOperators.Ring.Finset

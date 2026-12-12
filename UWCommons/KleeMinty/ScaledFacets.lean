@@ -77,18 +77,18 @@ theorem forall_scaledFacetVariable_nonneg_iff (hw : ∀ i, 0 < w i) (x : Fin n �
 to the interval width times the weight of that coordinate. -/
 theorem scaledFacetVariable_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Bool) (i : Fin n) :
-    scaledFacetVariable ε w (facetIndex n (i, a i)) (endpointPointOver ε (flipChoice a i)) =
-      w i * |endpointPointOver ε (flipChoice a i) i - endpointPointOver ε a i| := by
+    scaledFacetVariable ε w (facetIndex n (i, a i)) (endpointPointOver ε (Function.update a i (!a i))) =
+      w i * |endpointPointOver ε (Function.update a i (!a i)) i - endpointPointOver ε a i| := by
   let x := endpointPointOver ε a
-  let y := endpointPointOver ε (flipChoice a i)
-  have hbound : lowerBound ε i y = lowerBound ε i x := lowerBound_endpointPoint_flipChoice a i
+  let y := endpointPointOver ε (Function.update a i (!a i))
+  have hbound : lowerBound ε i y = lowerBound ε i x := lowerBound_endpointPoint_update a i (!a i)
   have hx : x i = if a i then 1 - lowerBound ε i x else lowerBound ε i x :=
     endpointPoint_eq_bound a i
-  have hy : y i = if flipChoice a i i then 1 - lowerBound ε i y else lowerBound ε i y :=
-    endpointPoint_eq_bound (flipChoice a i) i
+  have hy : y i = if Function.update a i (!a i) i then 1 - lowerBound ε i y else lowerBound ε i y :=
+    endpointPoint_eq_bound (Function.update a i (!a i)) i
   have hwidth := lowerBound_lt_upperBound hε₀ hε (endpointPoint_feasible_of_lt_half hε₀ hε a) i
   change scaledFacetVariable ε w (facetIndex n (i, a i)) y = w i * |y i - x i|
-  rw [flipChoice_same, hbound] at hy
+  rw [Function.update_self, hbound] at hy
   cases h : a i
   · simp only [h, Bool.not_false, Bool.false_eq_true, ite_false, ite_true] at hx hy
     rw [scaledFacetVariable_lower, hbound, ← hx, abs_of_pos (sub_pos.mpr (by
@@ -108,20 +108,20 @@ theorem scaledFacetVariable_endpointPoint_eq_zero_iff (hε₀ : 0 ≤ ε) (hε :
 
 private theorem scaledFacetVariable_flipChoice_pos (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (hw : ∀ i, 0 < w i) (a : Fin n → Bool) (i : Fin n) :
-    0 < scaledFacetVariable ε w (facetIndex n (i, a i)) (endpointPointOver ε (flipChoice a i)) := by
-  let y := endpointPointOver ε (flipChoice a i)
+    0 < scaledFacetVariable ε w (facetIndex n (i, a i)) (endpointPointOver ε (Function.update a i (!a i))) := by
+  let y := endpointPointOver ε (Function.update a i (!a i))
   have hnonneg := (forall_scaledFacetVariable_nonneg_iff hw y).mpr
-    (endpointPoint_feasible_of_lt_half hε₀ hε (flipChoice a i)) (facetIndex n (i, a i))
+    (endpointPoint_feasible_of_lt_half hε₀ hε (Function.update a i (!a i))) (facetIndex n (i, a i))
   refine hnonneg.lt_of_ne fun h => ?_
-  have := (scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε (flipChoice a i) i (a i) (hw i).ne').mp h.symm
-  exact Bool.not_ne_self (a i) (by simpa only [flipChoice_same] using this)
+  have := (scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε (Function.update a i (!a i)) i (a i) (hw i).ne').mp h.symm
+  exact Bool.not_ne_self (a i) (by simpa only [Function.update_self] using this)
 
 /-- Flipping choice `i` makes just one previously zero facet variable positive,
 the one belonging to the bound selected at `i` before the flip. -/
 theorem scaledFacetVariable_entering_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (hw : ∀ i, 0 < w i) (a : Fin n → Bool) (i : Fin n) (u : Fin (n + n)) :
     (scaledFacetVariable ε w u (endpointPointOver ε a) = 0 ∧
-      0 < scaledFacetVariable ε w u (endpointPointOver ε (flipChoice a i))) ↔
+      0 < scaledFacetVariable ε w u (endpointPointOver ε (Function.update a i (!a i)))) ↔
       u = facetIndex n (i, a i) := by
   constructor
   · obtain ⟨⟨j, b⟩, rfl⟩ := (facetIndex n).surjective u
@@ -131,7 +131,7 @@ theorem scaledFacetVariable_entering_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
       by_contra hne
       apply hpos.ne'
       exact (scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε _ j (a j) (hw j).ne').mpr
-        (flipChoice_of_ne a hne)
+        (Function.update_of_ne hne _ _)
     subst j
     rfl
   · rintro rfl

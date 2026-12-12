@@ -22,8 +22,8 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 variable {n : ℕ} {ε : K}
 
-/-- The geometric face order is the order of
-Hamming subcubes of the Boolean cube. -/
+/-- Identify Hamming subcubes with the nonempty convex faces of the deformed cube.
+For the full face order including the empty face, see `unitCubeFaceOrderIso`. -/
 noncomputable def subcubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     SimpleGraph.HammingSubcube (Fin n) Bool ≃o NonemptyFace ε n where
   toEquiv := Equiv.ofBijective

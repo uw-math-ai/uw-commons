@@ -5,7 +5,6 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Filter.AtTopBot.Defs
 public import UWCommons.KleeMinty.ChvatalDictionary
-public import UWCommons.KleeMinty.RealSimplex
 import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Data.Fin.VecNotation
@@ -25,9 +24,7 @@ bound and Cslib Frontier’s
 `dantzigRun_kleeMinty` give eventual exhaustion of any polynomial pivot budget
 in these two counts along the cube family. This gives the polynomial-budget
 consequence of (36) in Klee and Minty's *How Good Is the Simplex Algorithm?*,
-§8, pp. 174–175 ([source scan][KleeMinty]). The class-height result below
-uses the diagonal `n = 2 * m` in the paper's proposed bound
-`Ξ(n - m, n) ≤ γ(m) * n`.
+§1, p. 159, and §8, pp. 174–175 ([source scan][KleeMinty]).
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
@@ -133,33 +130,5 @@ theorem bivariate_polynomial_fuel_exhausted (p : MvPolynomial (Fin 2) ℝ) :
           (initialDictionary (K := K) n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp (eventually_bivariate_polynomial_fuel_exhausted (K := K) p)
   exact ⟨N + 1, Nat.succ_pos _, hN _ (Nat.le_succ _)⟩
-
-/-- The diagonal case of the coefficient bound discussed in §8, p. 175.
-If `Ξ(n - m, n) ≤ γ m * n`, equation (36) forces
-`γ m ≥ (2 ^ m - 1) / (2 * m)` for every `m ≥ 2`. -/
-theorem simplexHeight_factor_lower_bound (γ : ℕ → ℝ)
-    (hγ : ∀ m n : ℕ, 0 < m → m + 1 < n → (realSimplexHeight (n - m) n : ℝ) ≤ γ m * n)
-    {m : ℕ} (hm : 2 ≤ m) : ((2 ^ m - 1 : ℕ) : ℝ) / (2 * (m : ℝ)) ≤ γ m := by
-  have hheight : ((2 ^ m - 1 : ℕ) : ℝ) ≤ realSimplexHeight m (2 * m) := by
-    exact_mod_cast two_pow_sub_one_le_realSimplexHeight m (by omega)
-  have hbound := hγ m (2 * m) (by omega) (by omega)
-  rw [show 2 * m - m = m by omega, Nat.cast_mul, Nat.cast_ofNat] at hbound
-  have hmpos : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)
-  exact (div_le_iff₀ (mul_pos (by norm_num) hmpos)).mpr (hheight.trans hbound)
-
-/-- The polynomial consequence of the diagonal bound. A coefficient `γ` in a
-bound linear in the standard-form variable count at fixed row count eventually
-exceeds every real polynomial in the row count. -/
-theorem eventually_polynomial_lt_simplexHeight_factor (γ : ℕ → ℝ)
-    (hγ : ∀ m n : ℕ, 0 < m → m + 1 < n → (realSimplexHeight (n - m) n : ℝ) ≤ γ m * n)
-    (p : Polynomial ℝ) : ∀ᶠ m : ℕ in atTop, p.eval (m : ℝ) < γ m := by
-  filter_upwards [eventually_polynomial_lt_pivot_count (p * (2 * Polynomial.X)),
-    eventually_ge_atTop 2] with m hp hm
-  apply lt_of_lt_of_le _ (simplexHeight_factor_lower_bound γ hγ hm)
-  have hmpos : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)
-  apply (lt_div_iff₀ (mul_pos (by norm_num) hmpos)).mpr
-  exact (show p.eval (m : ℝ) * (2 * (m : ℝ)) < ((2 ^ m - 1 : ℕ) : ℝ) from by
-    simpa only [Polynomial.eval_mul, Polynomial.eval_ofNat, Polynomial.eval_X] using
-      hp)
 
 end UWCommons.KleeMinty

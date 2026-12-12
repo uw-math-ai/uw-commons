@@ -1,5 +1,27 @@
 module
 
-public import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
+public import Mathlib.LinearAlgebra.Dimension.Basic
+public import Mathlib.LinearAlgebra.Dual.Defs
 
-/-! # Import entry point for affine spans of active-constraint faces -/
+/-! # The common kernel of a family of active normals -/
+
+public section
+
+namespace UWCommons.KleeMinty.ConvexGeometry
+
+variable {𝕜 E ι : Type*} [Field 𝕜] [AddCommGroup E] [Module 𝕜 E]
+  {f : ι → Module.Dual 𝕜 E}
+
+/-- The directions parallel to the hyperplanes with indices in `A`. -/
+def activeDirection (f : ι → Module.Dual 𝕜 E) (A : Set ι) : Submodule 𝕜 E :=
+  ⨅ j : A, LinearMap.ker (f j.val)
+
+theorem mem_activeDirection {A : Set ι} {v : E} :
+    v ∈ activeDirection f A ↔ ∀ j ∈ A, f j v = 0 := by
+  simp [activeDirection, Submodule.mem_iInf]
+
+@[simp] theorem activeDirection_empty (f : ι → Module.Dual 𝕜 E) : activeDirection f ∅ = ⊤ := by
+  ext v
+  simp [mem_activeDirection]
+
+end UWCommons.KleeMinty.ConvexGeometry

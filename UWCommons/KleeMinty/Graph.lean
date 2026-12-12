@@ -195,11 +195,11 @@ theorem DeformedCube.Adjacent.reflectLast (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (h : Adjacent ε x y) : Adjacent ε (reflectLast x) (reflectLast y) := by
   obtain ⟨a, b, rfl, rfl, i, hi, hsame⟩ := (adjacent_iff_exists_choices hε₀ hε).mp h
   rw [reflectLast_endpointPoint, reflectLast_endpointPoint, adjacent_endpointPoint_iff hε₀ hε]
-  have heq (j : Fin (n + 1)) : flipChoice a (Fin.last n) j = flipChoice b (Fin.last n) j ↔
+  have heq (j : Fin (n + 1)) : Function.update a (Fin.last n) (!a (Fin.last n)) j = Function.update b (Fin.last n) (!b (Fin.last n)) j ↔
       a j = b j := by
     rcases eq_or_ne j (Fin.last n) with rfl | hj
     · simp
-    · simp only [flipChoice_of_ne _ hj]
+    · simp only [Function.update_of_ne hj]
   exact ⟨i, hi ∘ (heq i).mp, fun j hj => (heq j).mpr (hsame j hj)⟩
 
 end UWCommons.KleeMinty

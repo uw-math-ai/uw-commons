@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.Order.Hom.WithTopBot
+public import Mathlib.Order.Minimal
 
 /-! # The order of convex faces -/
 
@@ -9,7 +10,19 @@ public section
 
 namespace UWCommons.KleeMinty.ConvexGeometry
 
-variable {K E : Type*} [Semiring K] [PartialOrder K] [AddCommMonoid E] [SMul K E]
+variable {E : Type*}
+
+/-- A nonempty convex extreme subset distinct from its ambient set. -/
+@[expose] def IsProperFaceOf (K : Type*) [Semiring K] [PartialOrder K] [AddCommMonoid E] [SMul K E]
+    (P F : Set E) : Prop :=
+  F.Nonempty ∧ Convex K F ∧ IsExtreme K P F ∧ F ≠ P
+
+/-- A proper face maximal under inclusion among proper faces. -/
+@[expose] def IsMaximalProperFaceOf (K : Type*) [Semiring K] [PartialOrder K] [AddCommMonoid E]
+    [SMul K E]
+    (P F : Set E) : Prop := Maximal (IsProperFaceOf K P) F
+
+variable {K : Type*} [Semiring K] [PartialOrder K] [AddCommMonoid E] [SMul K E]
 
 /-- The convex faces of a set, ordered by inclusion. -/
 abbrev ConvexFaceOf (K : Type*) [Semiring K] [PartialOrder K] {E : Type*}

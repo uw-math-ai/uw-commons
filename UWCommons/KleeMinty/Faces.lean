@@ -5,10 +5,10 @@ public import Mathlib.Data.Set.Card
 public import UWCommons.KleeMinty.ConvexGeometry.Facet
 public import UWCommons.KleeMinty.ConvexGeometry.Face
 public import UWCommons.KleeMinty.Vertices
+public import UWCommons.KleeMinty.PolyhedronAffineSpan
 import Mathlib.Tactic.NormNum
-import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
-import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
 import UWCommons.KleeMinty.Parameters
+import UWCommons.KleeMinty.Polyhedron.Face
 
 /-!
 # Face lattice of the Klee–Minty cube
@@ -40,17 +40,12 @@ theorem isExtreme_faceByBounds (ε : K) (s : Set (Fin n × Bool)) :
     IsExtreme K (feasibleSet ε n) (faceByBounds ε s) := by
   unfold faceByBounds
   rw [feasibleSet_eq_polyhedron]
-  exact TauCeti.isExtreme_polyhedron_inter_setOf_subset_activeSet s
+  exact isExtreme_tightFace _ _ s
 
 theorem convex_faceByBounds (ε : K) (s : Set (Fin n × Bool)) : Convex K (faceByBounds ε s) := by
-  have h : faceByBounds ε s =
-      feasibleSet ε n ∩ ⋂ j ∈ s, {x | constraintNormal ε j x = constraintThreshold j} := by
-    ext x
-    simp only [faceByBounds, mem_ofPred_eq, mem_inter_iff, mem_iInter, subset_def,
-      TauCeti.mem_activeSet]
-  rw [h]
-  exact (convex_feasibleSet ε n).inter
-    (convex_iInter₂ fun j _ => convex_hyperplane (constraintNormal ε j).isLinear _)
+  unfold faceByBounds
+  rw [feasibleSet_eq_polyhedron]
+  exact convex_tightFace _ _ s
 
 /-- Each nonempty convex extreme subset is cut out by the constraints active
 at a single point of that subset. -/
@@ -58,7 +53,7 @@ theorem exists_faceByBounds_eq {F : Set (Fin n → K)} (hF : F.Nonempty)
     (hc : Convex K F) (he : IsExtreme K (feasibleSet ε n) F) :
     ∃ x ∈ F, F = faceByBounds ε (TauCeti.activeSet (constraintNormal ε) constraintThreshold x) := by
   rw [feasibleSet_eq_polyhedron] at he
-  simpa only [faceByBounds, feasibleSet_eq_polyhedron] using
+  simpa only [faceByBounds, feasibleSet_eq_polyhedron, tightFace] using
     UWCommons.KleeMinty.ConvexGeometry.exists_eq_polyhedron_inter_activeSet hF hc he
 
 /-- The bounds specified by a partial endpoint assignment. The value `none` leaves the
@@ -360,24 +355,5 @@ theorem coordinateFace_subset_iff_undeformed (hε₀ : 0 ≤ ε) (hε : ε < 1 /
     {a b : Fin n → Option Bool} :
     coordinateFace ε a ⊆ coordinateFace ε b ↔ coordinateFace (0 : K) a ⊆ coordinateFace 0 b := by
   rw [coordinateFace_subset_iff hε₀ hε, coordinateFace_subset_iff (ε := (0 : K)) le_rfl (by norm_num)]
-
-/-- The feasible region is full dimensional. Starting at the point with all interval
-parameters equal to one half, a sufficiently short move in any direction is feasible. -/
-theorem affineSpan_feasibleSet_eq_top (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
-    affineSpan K (feasibleSet ε n) = ⊤ := by
-  let x := facePoint ε (fun _ : Fin n => none)
-  have hx : x ∈ feasibleSet ε n := (facePoint_mem_coordinateFace hε₀ hε _).1
-  have hactive : TauCeti.activeSet (constraintNormal ε) constraintThreshold x = ∅ :=
-    (activeSet_facePoint hε₀ hε _).trans specifiedBounds_none
-  have hx' : x ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold :=
-    (feasibleSet_eq_polyhedron (ε := ε) (n := n)) ▸ hx
-  have hface : {y : Fin n → K | y ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold ∧
-      TauCeti.activeSet (constraintNormal ε) constraintThreshold x ⊆
-      TauCeti.activeSet (constraintNormal ε) constraintThreshold y} =
-      TauCeti.polyhedron (constraintNormal ε) constraintThreshold := by
-    ext y
-    exact ⟨fun h => h.1, fun h => ⟨h, by rw [hactive]; exact empty_subset _⟩⟩
-  rw [feasibleSet_eq_polyhedron, ← hface, UWCommons.KleeMinty.ConvexGeometry.affineSpan_polyhedron_inter_activeSet hx',
-    hactive, UWCommons.KleeMinty.ConvexGeometry.activeDirection_empty, AffineSubspace.mk'_top]
 
 end UWCommons.KleeMinty.DeformedCube
