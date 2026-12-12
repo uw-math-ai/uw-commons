@@ -589,6 +589,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Florian Hahne, Wolfgang Huber, Robert Gentleman, Seth Falcon (2008). [Bioconductor Case Studies](<https://doi.org/10.1007/978-0-387-77240-0>). Springer.
 - Warner, Garth (2008). [Bosonic Quantum Field Theory](<https://hdl.handle.net/1773/3710>).
 - Hong Qian, Daniel Beard (2008). [Chemical Biophysics: Quantitative Analysis of Cellular Systems](<https://amath.washington.edu/research/publications/chemical-biophysics-quantitative-analysis-cellular-systems>). Cambridge University Press.
+- Dmitry Kozlov (2008). [Combinatorial Algebraic Topology](<https://doi.org/10.1007/978-3-540-71962-5>). Springer Berlin, Heidelberg.
 - Thomas Lumley (2008). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-wnar.pdf>). WNAR 2008.
 - William A. Stein (2008). [Elementary Number Theory: Primes, Congruences, and Secrets](<https://doi.org/10.1007/b13279>). Undergraduate Texts in Mathematics.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2008). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA84029960>). McGraw-Hill.
