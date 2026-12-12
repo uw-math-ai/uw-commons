@@ -353,23 +353,47 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Christopher V. Jones (1996). [Visualization and Optimization](<https://doi.org/10.1007/978-1-4615-4121-9>). Operations research, computer science. Interface series.
 - Aad van der Vaart, Jon A. Wellner (1996). [Weak Convergence and Empirical Processes: With Applications to Statistics](<https://doi.org/10.1007/978-1-4757-2545-2>). Springer series in statistics.
 - Victor L. Klee, Stan Wagon (1997). [Alte und neue ungelöste Probleme in der Zahlentheorie und Geometrie der Ebene](<https://doi.org/10.1007/978-3-0348-6073-4>). Birkhäuser Basel eBooks.
+- Dihua Jiang (1997). [An approach to a conjecture of Jacquet](<https://www.math.umd.edu/~jda/seattle_proceedings/jiang.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Stephen A. Mitchell (1997). [An Outline of Homology Theory](<https://sites.math.washington.edu/~mitchell/Morse/hom.pdf>). University of Washington.
+- William M. McGovern (1997). [Cells of Harish-Chandra modules for real classical groups](<https://www.math.umd.edu/~jda/seattle_proceedings/mcgovern.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - R. Blümel, William P. Reinhardt (1997). [Chaos in Atomic Physics](<https://doi.org/10.1017/cbo9780511524509>). Cambridge University Press eBooks.
+- Kari Vilonen (1997). [Characters, characteristic cycles and nilpotent orbits](<https://www.math.umd.edu/~jda/seattle_proceedings/vilonen.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Stephanie Green, Jacqueline Benedetti, John Crowley (1997). [Clinical Trials in Oncology](<https://openlibrary.org/books/OL9451485M>). Chapman & Hall.
 - Stephen A. Mitchell (1997). [CW-complexes](<https://sites.math.washington.edu/~mitchell/Morse/cw.pdf>). University of Washington.
+- Robert E. Kottwitz (1997). [Endoscopy for Hecke algebras](<https://www.math.umd.edu/~jda/seattle_proceedings/kottwitz.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Wee Teck Gan (1997). [Exceptional theta correspondence over finite fields](<https://www.math.umd.edu/~jda/seattle_proceedings/gan.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Elizabeth Thompson, Ivar-Harry Pawlowtzki, J. G. Edwards (1997). [Genetic Mapping of Disease Genes](<https://shop.elsevier.com/books/genetic-mapping-of-disease-genes/pawlowtzki/978-0-08-057270-3>).
 - James R. King, Doris Schattschneider, editors (1997). [Geometry Turned On: Dynamic Software in Learning, Teaching, and Research](<https://archive.org/details/geometryturnedon0000unse>). Mathematical Association of America.
+- Fiona Murnaghan (1997). [Germs of characters](<https://www.math.umd.edu/~jda/seattle_proceedings/murnaghan.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Julee Kim (1997). [Hecke Algebras of Classical Groups over p-adic Field and Supercuspidal Representations](<https://www.math.umd.edu/~jda/seattle_proceedings/kim.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Stephen J. Turnovsky (1997). [International Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262201117/international-macroeconomic-dynamics/>). The MIT Press.
 - Anne Greenbaum (1997). [Iterative Methods for Solving Linear Systems](<https://doi.org/10.1137/1.9781611970937>). SIAM.
+- Marko Tadić (1997). [Jacquet modules and induced representations](<https://www.math.umd.edu/~jda/seattle_proceedings/tadic.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Gordan Savin (1997). [Lifting automorphic forms from G₂ to PGSp(6) using the minimal representation of E₇](<https://www.math.umd.edu/~jda/seattle_proceedings/savin1.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Shu-Yen Pan (1997). [Local Theta Correspondence and Unrefined Minimal K-Types](<https://www.math.umd.edu/~jda/seattle_proceedings/pan.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Werner Krabs (1997). [Mathematische Modellierung](<https://doi.org/10.1007/978-3-322-91135-3>). Vieweg+Teubner eBooks.
+- Gordan Savin (1997). [Minimal Representations: Definition and Properties over Finite and Local Fields](<https://www.math.umd.edu/~jda/seattle_proceedings/savin2.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Stephen DeBacker (1997). [Moy-Prasad filtrations and harmonic analysis: an example](<https://www.math.umd.edu/~jda/seattle_proceedings/debacker.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Brooks Roberts (1997). [Nonvanishing of global theta lifts](<https://www.math.umd.edu/~jda/seattle_proceedings/roberts.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Diana Shelstad (1997). [On Transfer Factors](<https://www.math.umd.edu/~jda/seattle_proceedings/shelstad.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Andrew F. Siegel (1997). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BB10082727>). Irwin/McGraw-Hill.
 - Danyu Y. Lin, Thomas R. Fleming, editors (1997). [Proceedings of the First Seattle Symposium in Biostatistics: Survival Analysis](<https://doi.org/10.1007/978-1-4684-6316-3>). Springer.
 - Paul W. Beame, Samuel R. Buss (1997). [Proof Complexity and Feasible Arithmetics](<https://doi.org/10.1090/dimacs/039>). DIMACS series in discrete mathematics and theoretical computer science.
+- Mark Reeder (1997). [Properties of unipotent discrete series L-packets for p-adic groups](<https://www.math.umd.edu/~jda/seattle_proceedings/reeder.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - John M. Lee (1997). [Riemannian Manifolds: An Introduction to Curvature](<https://doi.org/10.1007/b98852>). Springer.
 - David Tilman, Peter Kareiva, editors (1997). [Spatial Ecology: The Role of Space in Population Dynamics and Interspecific Interactions](<https://doi.org/10.1515/9780691188362>). Princeton University Press.
+- Leticia Barchini (1997). [Square Integrable Harmonic Forms and Unitary Representations](<https://www.math.umd.edu/~jda/seattle_proceedings/barchini.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- William Graham (1997). [Star-products and the eigenvalue of the Casimir](<https://www.math.umd.edu/~jda/seattle_proceedings/graham.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Bertram Kostant (1997). [Structure of ∧𝔤 and Discrete Series Representations](<https://www.math.umd.edu/~jda/seattle_proceedings/kostant.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Ray Hilborn, Marc Mangel (1997). [The Ecological Detective: Confronting Models with Data](<https://www.jstor.org/stable/j.ctt24hqnx>). Princeton University Press.
+- David Vogan (1997). [The Langlands Classification for Unitary Representations](<https://www.math.umd.edu/~jda/seattle_proceedings/vogan.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Benedict H. Gross (1997). [The motive of a reductive group](<https://www.math.umd.edu/~jda/seattle_proceedings/gross.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Patrick Delorme (1997). [The Plancherel formula for real reductive symmetric spaces](<https://www.math.umd.edu/~jda/seattle_proceedings/delorme.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Guy Brousseau (1997). [Theory of Didactical Situations in Mathematics: Didactique des Mathématiques, 1970–1990](<https://doi.org/10.1007/0-306-47211-2>). Kluwer Academic Publishers.
 - Robert E. O’Malley (1997). [Thinking about Ordinary Differential Equations](<https://doi.org/10.1017/cbo9781139172936>). Cambridge University Press eBooks.
+- Jian-Shu Li (1997). [Unipotent Representations Attached to Small Nilpotent Orbits](<https://www.math.umd.edu/~jda/seattle_proceedings/li.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Peter E. Trapa (1997). [Unitary Representations of U(p,q)](<https://www.math.umd.edu/~jda/seattle_proceedings/trapa.ps>). Representation Theory of Real and p-adic Reductive Groups.
+- Susana A. Salamanca-Riba (1997). [Unitary representations with strongly regular infinitesimal character](<https://www.math.umd.edu/~jda/seattle_proceedings/salamanca.ps>). Representation Theory of Real and p-adic Reductive Groups.
 - Akira Ishimaru (1997). [Wave Propagation and Scattering in Random Media](<https://doi.org/10.1109/9780470547045>). IEEE Press and Oxford University Press.
 - Neal Koblitz (1998). [Algebraic Aspects of Cryptography](<https://doi.org/10.1007/978-3-662-03642-6>). Springer.
 - Randall LeVeque, D. Mihalas, E. Dorfi, E. Mueller (1998). [Computational Methods for Astrophysical Fluid Flow](<https://amath.washington.edu/research/publications/computational-methods-astrophysical-fluid-flow>). Springer-Verlag.
