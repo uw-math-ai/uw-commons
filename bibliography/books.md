@@ -275,10 +275,12 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Lloyd D. Fisher, Gerald van Belle (1993). [Biostatistics: A Methodology for the Health Sciences](<https://ci.nii.ac.jp/ncid/BA40931718>). John Wiley & Sons.
 - Richard A. Brualdi, Shmuel Friedland, Victor L. Klee (1993). [Combinatorial and Graph-Theoretical Problems in Linear Algebra](<https://doi.org/10.1007/978-1-4613-8354-3>). The IMA volumes in mathematics and its applications.
 - R. R. Phelps (1993). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-540-46077-0>). Lecture notes in mathematics.
+- Virginia McShane Warfield, Partee, Halsey, Michael Mancer (1993). **Discovery Method Algebra**. Ginn Press.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1993). [Efficient and Adaptive Estimation for Semiparametric Models](<https://lccn.loc.gov/92033799>). Johns Hopkins University Press.
 - Mathematical Society of Japan (1993). [Encyclopedic Dictionary of Mathematics](<https://books.google.com/books?id=WHjO9K6xEm4C>). MIT Press.
 - Hans G. Othmer, Philip K. Maini, James D. Murray, editor (1993). [Experimental and Theoretical Advances in Biological Pattern Formation](<https://doi.org/10.1007/978-1-4615-2433-5>). Plenum Press.
 - Elias M. Stein (1993). [Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals](<https://doi.org/10.1515/9781400883929>). Princeton Mathematical Series.
+- Virginia McShane Warfield (1993). **Instructor’s Manual for Discovery Method Algebra**. Ginn Press.
 - Neal Koblitz (1993). [Introduction to Elliptic Curves and Modular Forms, Second Edition](<https://doi.org/10.1007/978-1-4612-0909-6>). Springer.
 - James D. Murray (1993). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08542-4>). Springer Berlin Heidelberg.
 - Erhan Çınlar, Kai Lai Chung, Michael J. Sharpe, Richard F. Bass, Krzysztof Burdzy (1993). [Seminar on Stochastic Processes, 1992](<https://lccn.loc.gov/93022016>). Birkhäuser Boston.
@@ -334,6 +336,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John M. Lee (1997). [Riemannian Manifolds: An Introduction to Curvature](<https://doi.org/10.1007/b98852>). Springer.
 - David Tilman, Peter Kareiva, editors (1997). [Spatial Ecology: The Role of Space in Population Dynamics and Interspecific Interactions](<https://doi.org/10.1515/9780691188362>). Princeton University Press.
 - Ray Hilborn, Marc Mangel (1997). [The Ecological Detective: Confronting Models with Data](<https://www.jstor.org/stable/j.ctt24hqnx>). Princeton University Press.
+- Guy Brousseau (1997). [Theory of Didactical Situations in Mathematics: Didactique des Mathématiques, 1970–1990](<https://doi.org/10.1007/0-306-47211-2>). Kluwer Academic Publishers.
 - Robert E. O’Malley (1997). [Thinking about Ordinary Differential Equations](<https://doi.org/10.1017/cbo9781139172936>). Cambridge University Press eBooks.
 - Akira Ishimaru (1997). [Wave Propagation and Scattering in Random Media](<https://doi.org/10.1109/9780470547045>). IEEE Press and Oxford University Press.
 - Neal Koblitz (1998). [Algebraic Aspects of Cryptography](<https://doi.org/10.1007/978-3-662-03642-6>). Springer.
@@ -347,6 +350,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - James D. Murray (1998). [Mathematical Biology](<https://www.abebooks.co.uk/9787506237376/Mathematical-Biology-Second-Corrected-Edition-7506237377/plp>). 世界图书出版公司.
 - R. Tyrrell Rockafellar (1998). [Network Flows and Monotropic Optimization](<https://sites.math.washington.edu/~rtr/papers/rtr102-NetworkFlows.pdf>). Athena Scientific.
 - Stephen P. Kaluzny, Silvia C. Vega, Tamre P. Cardoso, Alice A. Shelly (1998). [S+SpatialStats: User’s Manual for Windows® and UNIX®](<https://doi.org/10.1007/978-1-4615-7826-0>). Springer New York.
+- Guy Brousseau (1998). [Théorie des Situations Didactiques: Didactique des Mathématiques, 1970–1990](<https://publimath.fr/aar98003/>). La Pensée Sauvage éditions.
 - R. Tyrrell Rockafellar, Roger J.-B. Wets (1998). [Variational Analysis](<https://doi.org/10.1007/978-3-642-02431-3>). Springer.
 - William Morris, Daniel Doak, Martha Groom, Peter Kareiva, John Fieberg, Leah Gerber, Peter Murphy, Diane Thomson (1999). [A Practical Handbook for Population Viability Analysis](<https://www.cbd.int/doc/pa/tools/A%20Practical%20Handbook%20for%20Population%20Viability%20Analysis.pdf>). The Nature Conservancy.
 - Francis E. Greulich, Donald P. Hanley, Joseph F. McNeel, David Baumgartner (1999). [A Primer for Timber Harvesting](<https://rex.libraries.wsu.edu/esploro/outputs/report/A-primer-for-timber-harvesting/99900502854001842>). Washington State University Cooperative Extension.
@@ -504,8 +508,10 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Crowley, Donna Pauler Ankerst (2006). [Handbook of Statistics in Clinical Oncology](<https://ci.nii.ac.jp/ncid/BA75048272>). Chapman & Hall/CRC.
 - Theo S. Eicher, Cecilia García-Peñalosa (2006). [Institutions, Development, and Economic Growth](<https://doi.org/10.7551/mitpress/3811.001.0001>). The MIT Press.
 - Bruce A. Finlayson (2006). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/0471776688>). Wiley eBooks.
+- Virginia M. Warfield (2006). [Invitation to Didactique](<https://sites.math.washington.edu/~warfield/Inv%20to%20Did66%207-22-06.pdf#page=1>). University of Washington.
 - Rekha R. Thomas (2006). [Lectures in Geometric Combinatorics](<https://doi.org/10.1090/stml/033>). Student mathematical library.
 - Warner, Garth (2006). [Mathematical Aspects of General Relativity](<https://hdl.handle.net/1773/2637>).
+- Guy Brousseau (2006). [Mathematics, Didactical Engineering and Observation](<https://sites.math.washington.edu/~warfield/PME-30%20Plenary%20Address.pdf#page=1>). 30th Conference of the International Group for the Psychology of Mathematics Education.
 - Eric Zivot, Jiahui Wang (2006). [Modeling Financial Time Series with S-PLUS®](<https://link.springer.com/book/10.1007/978-0-387-32348-0>). Springer New York.
 - David H. Collingwood, K. David Prince (2006). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2006-7.pdf>). University of Washington.
 - Ricardo A. Maronna, R. Douglas Martin, Víctor J. Yohai (2006). [Robust Statistics: Theory and Methods](<https://doi.org/10.1002/0470010940>). John Wiley & Sons.
@@ -526,6 +532,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Leslie Hogben, Richard Brualdi, Anne Greenbaum, Roy Mathias, editor and associate editors (2007). [Handbook of Linear Algebra](<https://doi.org/10.1201/9781420010572>). Chapman and Hall/CRC.
 - Darrell R. Jackson, Michael D. Richardson (2007). [High-Frequency Seafloor Acoustics](<https://doi.org/10.1007/978-0-387-36945-7>). Springer.
 - Soojin Cho (2007). [Introduction](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=1>). Lectures on Schubert Varieties.
+- Virginia McShane Warfield (2007). **Invitation to Didactique**. Xlibris Press.
 - Sara Billey (2007). [Izzet Coskun’s Lecture](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=30>). Lectures on Schubert Varieties.
 - Sara Billey’s Spring 2007 Course (2007). [Lectures on Schubert Varieties](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf>). University of Washington.
 - Stephen Monk (2007). [Making Sense of Calculus, Volume I: The Mathematics of Change and Variation](<https://courses.washington.edu/gsmonk/m421/FirstRdg.pdf>). University of Washington.
@@ -677,11 +684,13 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Randall J. LeVeque (2013). [High Performance Scientific Computing: AMath 483/583 Class Notes](<https://faculty.washington.edu/rjl/uwhpsc-coursera/>). University of Washington.
 - Ursula Hamenstädt, Alan W. Reid, Rubi RodrÃ­guez, Steffen Rohde, Michael Wolf (2013). [In the Tradition of Ahlfors-Bers, VI](<https://doi.org/10.1090/conm/590>). Contemporary mathematics - American Mathematical Society.
 - John M. Lee (2013). [Introduction to Smooth Manifolds, Second Edition](<https://doi.org/10.1007/978-1-4419-9982-5>). Springer.
+- Virginia McShane Warfield (2013). [Invitation to Didactique](<https://doi.org/10.1007/978-1-4614-8199-7>). Springer.
 - M. Scott Osborne (2013). [Locally Convex Spaces](<https://doi.org/10.1007/978-3-319-02045-7>). Graduate texts in mathematics.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2013). [Macroeconomia](<https://loja.grupoa.com.br/macroeconomia-p990555>). AMGH.
 - Hart Smith (2013). [Math 526 Spring 2013](<https://sites.math.washington.edu/~hart/m526/>). University of Washington, Department of Mathematics.
 - Abel Rodriguez, Peter Müller (2013). [Nonparametric Bayesian Inference](<https://projecteuclid.org/eBooks/nsf-cbms-regional-conference-series-in-probability-and-statistics/Nonparametric-Bayesian-Inference/toc/10.1214/cbms/1362163742>).
 - Janós Kollár, Sándor J. Kovács (2013). [Singularities of the Minimal Model Program](<https://doi.org/10.1017/cbo9781139547895>). Cambridge University Press eBooks.
+- Guy Brousseau, Nadine Brousseau, Virginia Warfield (2013). [Teaching Fractions through Situations: A Fundamental Experiment](<https://doi.org/10.1007/978-94-007-2715-1>). Springer.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2013). [The Impact of Identity in K–8 Mathematics Learning and Teaching: Rethinking Equity-Based Practices](<https://discover.library.unt.edu/catalog/b7387997>). National Council of Teachers of Mathematics.
 - Steven Vogel (2013). [The Life of a Leaf](<https://ci.nii.ac.jp/ncid/BB17395414>). University of Chicago Press.
 - Bruce A. Finlayson (2013). [The Method of Weighted Residuals and Variational Principles](<https://doi.org/10.1137/1.9781611973242>). Classics in Applied Mathematics.
@@ -1075,6 +1084,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Sylvester (undated). [Fourier Coefficients of Far Fields and the Convex Scattering Support](<https://sites.math.washington.edu/~sylvest/papers/sylvester.pdf>). University of Washington, Department of Mathematics.
 - Garth Warner (undated). [Functions of a Single Variable](<https://sites.math.washington.edu/~warner/functions_of_a_single_variable.pdf>). University of Washington.
 - Garth Warner (undated). [Functions of Several Variables](<https://sites.math.washington.edu/~warner/functions_of_several_variables.pdf>). University of Washington.
+- Virginia McShane Warfield (undated). **Geometry for Elementary School Teachers**. University of Washington, Math 171.
 - Steen Arne Andersson, Michael D. Perlman (undated). [Group Symmetry Covariance Models](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20GroupSymm.2.pdf>). University of Washington STAT 542.
 - Garth Warner (undated). [Homotopical Topos Theory](<https://sites.math.washington.edu/~warner/HTT_Warner.pdf>). University of Washington.
 - Michael D. Perlman (undated). [Introduction to Stochastic Processes. Class Notes for MATH/STAT 396](<https://sites.stat.washington.edu/people/mdperlma/MathStat%20396%20Notes.pdf>). University of Washington MATH/STAT 396.
