@@ -14,7 +14,7 @@ identifies the vertices of each face.
 
 public section
 
-open Set
+open Set UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty.DeformedCube
 
@@ -57,12 +57,6 @@ noncomputable def faceOrderIso_undeformed (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     faceOrderIso_undeformed hε₀ hε (subcubeFaceOrderIso le_rfl (by simp) a) =
       subcubeFaceOrderIso hε₀ hε a := by
   simp [faceOrderIso_undeformed]
-
-theorem exists_faceOrderIso_undeformed (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
-    ∃ e : NonemptyFace (0 : K) n ≃o NonemptyFace ε n,
-      ∀ a : SimpleGraph.HammingSubcube (Fin n) Bool,
-        e (subcubeFaceOrderIso le_rfl (by simp) a) = subcubeFaceOrderIso hε₀ hε a :=
-  ⟨faceOrderIso_undeformed hε₀ hε, faceOrderIso_undeformed_apply hε₀ hε⟩
 
 omit [IsStrictOrderedRing K] in
 private def unitCubeFaceTypeIso (n : ℕ) :

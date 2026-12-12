@@ -4,6 +4,8 @@ public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.Objective
 public import PaperLib.Analysis.Holder.HilbertCurve.GrayCode
 public import PaperLib.Combinatorics.Words.GrayCode
+import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
+import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.Fin.Rev
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -46,6 +48,72 @@ private theorem lowerEndpoint_lt_upperEndpoint_of_two (hε₀ : 0 ≤ ε) (hε :
 /-- The binary-reflected Gray code as a sequence of endpoint choices. -/
 @[expose] def reflectedChoices (n N : ℕ) (i : Fin n) : Bool :=
   (grayCode N).testBit i
+
+private theorem reflectedChoices_xor_mask (N : ℕ) (i : Fin n) :
+    reflectedChoices n (N ^^^ (2 ^ (i.val + 1) - 1)) = flipChoice (reflectedChoices n N) i := by
+  funext j
+  have hmask := grayCode_two_pow_sub_one (d := i.val + 1) (by omega)
+  simp only [Nat.add_sub_cancel] at hmask
+  change (grayCode (N ^^^ (2 ^ (i.val + 1) - 1))).testBit j = _
+  rw [grayCode_xor, hmask, Nat.testBit_xor]
+  obtain rfl | hji := eq_or_ne j i
+  · simp [reflectedChoices]
+  · rw [Nat.testBit_two_pow_of_ne (Fin.val_ne_of_ne hji).symm,
+      Bool.xor_false, flipChoice_of_ne _ hji]
+    rfl
+
+/-- The reflected index of the neighbor that flips coordinate `i` is obtained by
+complementing all binary index bits through `i`. It is later in the order
+exactly when bit `i` of the starting index is zero. -/
+theorem exists_reflectedChoices_flipChoice (N : Fin (2 ^ n)) (i : Fin n) :
+    ∃ M : Fin (2 ^ n), reflectedChoices n M = flipChoice (reflectedChoices n N) i ∧
+      (N < M ↔ N.val.testBit i = false) := by
+  have hmask : 2 ^ (i.val + 1) - 1 < 2 ^ n := by
+    have hle : (2 : ℕ) ^ (i.val + 1) ≤ 2 ^ n := Nat.pow_le_pow_right (by decide) i.isLt
+    have hpos := Nat.two_pow_pos (i.val + 1)
+    omega
+  let M : Fin (2 ^ n) := ⟨N.val ^^^ (2 ^ (i.val + 1) - 1), Nat.xor_lt_two_pow N.isLt hmask⟩
+  refine ⟨M, reflectedChoices_xor_mask N i, ?_⟩
+  have hbit : M.val.testBit i = !N.val.testBit i := by
+    simp [M, Nat.testBit_xor, Nat.testBit_two_pow_sub_one]
+  have hagree (j : ℕ) (hj : i.val < j) : N.val.testBit j = M.val.testBit j := by
+    simp [M, Nat.testBit_xor, Nat.testBit_two_pow_sub_one, show ¬j < i.val + 1 by omega]
+  cases h : N.val.testBit i
+  · rw [h, Bool.not_false] at hbit
+    exact iff_of_true (Nat.lt_of_testBit i h hbit hagree) rfl
+  · rw [h, Bool.not_true] at hbit
+    exact iff_of_false (not_lt_of_gt (Nat.lt_of_testBit i hbit h fun j hj => (hagree j hj).symm))
+      Bool.false_ne_true.symm
+
+/-- Incrementing the index flips the endpoint at its lowest zero bit. -/
+theorem reflectedChoices_succ_of_lowest_zero {N : ℕ} {i : Fin n} (hi : N.testBit i = false)
+    (hfirst : ∀ j < (i : ℕ), N.testBit j = true) :
+    reflectedChoices n (N + 1) = flipChoice (reflectedChoices n N) i := by
+  rw [← reflectedChoices_xor_mask]
+  congr 1
+  apply Nat.eq_of_testBit_eq
+  intro j
+  rw [Nat.testBit_add_one_of_lowest hi hfirst, Nat.testBit_xor, Nat.testBit_two_pow_sub_one]
+  by_cases hj : j ≤ i.val <;> simp [hj, show j < i.val + 1 ↔ j ≤ i.val from Nat.lt_succ_iff]
+
+/-- Each index other than the last has a lowest zero bit in the dimension. -/
+theorem exists_lowest_zero {N : ℕ} (hN : N < 2 ^ n - 1) :
+    ∃ i : Fin n, N.testBit i = false ∧ ∀ j < (i : ℕ), N.testBit j = true := by
+  have hzero : ∃ j, j < n ∧ N.testBit j = false := by
+    by_contra! h
+    have heq : N = 2 ^ n - 1 := by
+      apply Nat.eq_of_testBit_eq
+      intro j
+      rw [Nat.testBit_two_pow_sub_one]
+      by_cases hj : j < n
+      · simp [hj, Bool.eq_true_of_not_eq_false (h j hj)]
+      · have hlt : N < 2 ^ j :=
+          (hN.trans_le (Nat.sub_le _ _)).trans_le (Nat.pow_le_pow_right (by decide) (Nat.le_of_not_gt hj))
+        simp [hj, Nat.testBit_lt_two_pow hlt]
+    omega
+  have hj := Nat.find_spec hzero
+  refine ⟨⟨Nat.find hzero, hj.1⟩, hj.2, fun j hj' => ?_⟩
+  exact Bool.eq_true_of_not_eq_false fun h => Nat.find_min hzero hj' ⟨hj'.trans hj.1, h⟩
 
 /-- The vertex in the reflected order at index `N`, with arbitrary deformation parameter. -/
 @[expose] def reflectedVertex (ε : K) (n N : ℕ) : Fin n → K :=

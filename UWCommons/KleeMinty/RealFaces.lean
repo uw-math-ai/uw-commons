@@ -15,7 +15,7 @@ identifies its facets and edges in PaperLib's terminology.
 
 public section
 
-open Set
+open Set UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty.DeformedCube
 
@@ -89,15 +89,13 @@ theorem paperLib_isFacet_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
 /-- The exposed one-dimensional faces of the real cube are precisely its edge segments. -/
 theorem paperLib_isEdge_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     Convex.IsEdge (feasibleSet ε n) F ↔ ∃ x y, Adjacent ε x y ∧ F = segment ℝ x y := by
-  rw [Convex.isEdge_def, Convex.isKFace_iff, paperLib_isFace_iff hε₀ hε,
-    Convex.affineDim_eq_finrank_direction_affineSpan]
-  refine ⟨fun ⟨hF, hne, hdim⟩ => ?_, ?_⟩
-  · exact (exists_adjacent_segment_iff_finrank_eq_one hε₀ hε ⟨F, hne, hF⟩).mpr hdim
+  constructor
+  · intro h
+    obtain ⟨x, y, hxy, _, _, rfl, _⟩ :=
+      h.extremePoints_eq_pair (isPolytope_feasibleSet hε₀ hε)
+    exact ⟨x, y, ⟨hxy, ((paperLib_isFace_iff hε₀ hε).mp h.1).2⟩, rfl⟩
   · rintro ⟨x, y, hxy, rfl⟩
-    have hne : (segment ℝ x y).Nonempty := ⟨x, left_mem_segment ℝ x y⟩
-    have hconv := convex_segment (𝕜 := ℝ) x y
-    exact ⟨⟨hconv, hxy.2⟩, hne,
-      (exists_adjacent_segment_iff_finrank_eq_one hε₀ hε ⟨_, hne, hconv, hxy.2⟩).mp
-        ⟨x, y, hxy, rfl⟩⟩
+    exact Convex.isEdge_segment_iff.mpr
+      ⟨hxy.1, (paperLib_isFace_iff hε₀ hε).mpr ⟨convex_segment x y, hxy.2⟩⟩
 
 end UWCommons.KleeMinty.DeformedCube

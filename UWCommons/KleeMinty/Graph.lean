@@ -1,8 +1,7 @@
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import UWCommons.KleeMinty.Vertices
-public import UWCommons.KleeMinty.ConvexFace
+public import UWCommons.KleeMinty.Faces
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Ring
@@ -24,7 +23,7 @@ Simplex Algorithm?* ([proceedings scan][KleeMinty]).
 
 public section
 
-open Set
+open Set UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty.DeformedCube
 
@@ -62,18 +61,6 @@ theorem exists_mem_openSegment_of_activeBounds_subset {x y : Fin n → K}
   rw [feasibleSet_eq_polyhedron] at hx ⊢
   exact UWCommons.Polyhedron.exists_mem_openSegment_of_activeSet_subset hx hy
 
-private theorem tight_of_mem_openSegment {x y z : Fin n → K}
-    (hx : x ∈ feasibleSet ε n) (hy : y ∈ feasibleSet ε n) (hz : z ∈ openSegment K x y)
-    {i : Fin n} {c : Bool} (h : Tight ε z i c) : Tight ε x i c ∧ Tight ε y i c := by
-  rw [feasibleSet_eq_polyhedron] at hx hy
-  exact TauCeti.mem_activeSet_of_mem_openSegment hx hy hz h
-
-private theorem exists_mem_openSegment_of_tight {x y : Fin n → K}
-    (hx : x ∈ feasibleSet ε n)
-    (htight : ∀ i c, Tight ε x i c → Tight ε y i c) :
-    ∃ z ∈ feasibleSet ε n, x ∈ openSegment K y z := by
-  exact exists_mem_openSegment_of_activeBounds_subset hx fun j hj => htight j.1 j.2 hj
-
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 private theorem lowerBound_eq_of_tight_before {x y : Fin n → K} (i : Fin n)
     (h : ∀ j < i, ∃ c, Tight ε x j c ∧ Tight ε y j c) :
@@ -88,6 +75,22 @@ private theorem lowerBound_eq_of_tight_before {x y : Fin n → K} (i : Fin n)
       exact congrArg (lowerEndpointOver ε) (coord_eq_of_eq_or_activeBounds i.castSucc
         (fun j hj => Or.inr (h j (hj.trans_lt Fin.castSucc_lt_succ))))
 
+omit [IsStrictOrderedRing K] in
+private theorem mem_coordinateFace_except_iff {a : Fin n → Bool} {k : Fin n} {z : Fin n → K} :
+    z ∈ coordinateFace ε (fun i => if i = k then none else some (a i)) ↔
+      z ∈ feasibleSet ε n ∧ ∀ i ≠ k, Tight ε z i (a i) := by
+  constructor
+  · rintro ⟨hz, h⟩
+    exact ⟨hz, fun i hi => h (mem_specifiedBounds.mpr (ite_eq_right hi))⟩
+  · rintro ⟨hz, h⟩
+    refine ⟨hz, ?_⟩
+    rintro ⟨i, c⟩ hc
+    have hi : i ≠ k := by
+      intro hi
+      simpa [hi] using mem_specifiedBounds.mp hc
+    have he : a i = c := by simpa [hi] using mem_specifiedBounds.mp hc
+    exact he ▸ h i hi
+
 /-- For endpoint points whose choices differ only at `k`, their segment consists of
 the feasible points at which each shared endpoint constraint is active. -/
 theorem segment_eq_of_one_choice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
@@ -100,17 +103,14 @@ theorem segment_eq_of_one_choice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
   let y := endpointPointOver ε b
   have hx := endpointPoint_feasible_of_lt_half hε₀ hε a
   have hy := endpointPoint_feasible_of_lt_half hε₀ hε b
+  let f : Fin n → Option Bool := fun i => if i = k then none else some (a i)
+  have hxf : x ∈ coordinateFace ε f := mem_coordinateFace_except_iff.mpr
+    ⟨hx, fun i _ => endpointPoint_bound_active a i⟩
+  have hyf : y ∈ coordinateFace ε f := mem_coordinateFace_except_iff.mpr
+    ⟨hy, fun i hi => (hsame i hi).symm ▸ endpointPoint_bound_active b i⟩
   have hleft {z : Fin n → K} (hz : z ∈ segment K x y) :
-      z ∈ feasibleSet ε n ∧ ∀ i ≠ k, Tight ε z i (a i) := by
-    refine ⟨(convex_feasibleSet ε n).segment_subset hx hy hz, ?_⟩
-    intro i hi
-    have hxt := TauCeti.mem_activeSet.mp (endpointPoint_bound_active (ε := ε) a i)
-    have hyt : Tight ε y i (a i) := (hsame i hi).symm ▸ endpointPoint_bound_active b i
-    obtain ⟨r, s, _, _, hrs, rfl⟩ := hz
-    apply TauCeti.mem_activeSet.mpr
-    change constraintNormal ε (i, a i) (r • x + s • y) = _
-    rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul, hxt,
-      TauCeti.mem_activeSet.mp hyt, ← add_mul, hrs, one_mul]
+      z ∈ feasibleSet ε n ∧ ∀ i ≠ k, Tight ε z i (a i) :=
+    mem_coordinateFace_except_iff.mp ((convex_coordinateFace ε f).segment_subset hxf hyf hz)
   refine Subset.antisymm (fun _ => hleft) ?_
   rintro z ⟨hz, htight⟩
   change z ∈ segment K x y
@@ -170,37 +170,27 @@ theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b :
     let w := endpointPointOver ε c
     have hwx : w ≠ x := hinj.ne fun h => hk (by simpa [c] using (congrFun h k).symm)
     have hwy : w ≠ y := hinj.ne fun h => hne (by simpa [c, hi] using congrFun h i)
-    let : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
-    let m := midpoint K x y
-    have hm₀ : m ∈ openSegment K x y := midpoint_mem_openSegment x y
-    have hm := openSegment_subset_segment K x y hm₀
-    have hw := endpointPoint_feasible_of_lt_half hε₀ hε c
-    have htight (j : Fin n) (d : Bool) (hd : Tight ε m j d) : Tight ε w j d := by
-      obtain ⟨hxd, hyd⟩ := tight_of_mem_openSegment hx hy hm₀ hd
-      apply (tight_endpointPoint_iff hε₀ hε c j d).mpr
-      obtain rfl | hj := eq_or_ne j k
-      · simpa [c] using (tight_endpointPoint_iff hε₀ hε b j d).mp hyd
-      · simpa [c, hj] using (tight_endpointPoint_iff hε₀ hε a j d).mp hxd
-    obtain ⟨z, hz, hseg⟩ := exists_mem_openSegment_of_tight (hadj.2.subset hm) htight
-    have hwmem := hadj.2.left_mem_of_mem_openSegment hw hz hm hseg
+    obtain ⟨f, hf, -⟩ := (nonempty_convex_face_iff_existsUnique hε₀ hε (segment K x y)).mp
+      ⟨⟨x, left_mem_segment K x y⟩, convex_segment x y, hadj.2⟩
+    have ha := (endpointPoint_mem_coordinateFace_iff hε₀ hε f a).mp
+      (hf ▸ left_mem_segment K x y)
+    have hb := (endpointPoint_mem_coordinateFace_iff hε₀ hε f b).mp
+      (hf ▸ right_mem_segment K x y)
+    have hwmem : w ∈ segment K x y := by
+      rw [hf]
+      apply (endpointPoint_mem_coordinateFace_iff hε₀ hε f c).mpr
+      intro j d hd
+      by_cases hj : j = k
+      · simpa [c, hj] using hb j d hd
+      · simpa [c, hj] using ha j d hd
     have hext := (mem_extremePoints_iff hε₀ hε).mpr ⟨c, rfl⟩
     exact hwx (hext.2 hx hy (mem_openSegment_of_ne_left_right hwx.symm hwy.symm hwmem)).symm
   · rintro ⟨k, hk, hsame⟩
     refine ⟨hinj.ne (fun h => hk (congrFun h k)), ?_⟩
-    change IsExtreme K (feasibleSet ε n) (segment K (endpointPointOver ε a) (endpointPointOver ε b))
-    rw [segment_eq_of_one_choice hε₀ hε hk hsame, feasibleSet_eq_polyhedron]
-    let s : Set (Fin n × Bool) := {j | j.1 ≠ k ∧ j.2 = a j.1}
-    convert TauCeti.isExtreme_polyhedron_inter_setOf_subset_activeSet
-      (f := constraintNormal ε) (c := constraintThreshold) s using 2
-    ext z
-    constructor
-    · rintro ⟨hz, h⟩
-      refine ⟨hz, ?_⟩
-      rintro ⟨i, c⟩ ⟨hi, hc⟩
-      change c = a i at hc
-      exact hc.symm ▸ h i hi
-    · rintro ⟨hz, h⟩
-      exact ⟨hz, fun i hi => h (show (i, a i) ∈ s from ⟨hi, rfl⟩)⟩
+    change IsExtreme K (feasibleSet ε n) (segment K x y)
+    convert isExtreme_coordinateFace ε (fun i => if i = k then none else some (a i)) using 1
+    rw [segment_eq_of_one_choice hε₀ hε hk hsame]
+    exact Set.ext fun _ => mem_coordinateFace_except_iff.symm
 
 omit [IsStrictOrderedRing K] in
 theorem Adjacent.symm {x y : Fin n → K} (h : Adjacent ε x y) : Adjacent ε y x := by
@@ -243,6 +233,24 @@ theorem adjacent_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n �
   (adjacent_endpointPoint_iff hε₀ hε _ _).mpr
     ⟨i, by simpa only [flipChoice_same] using (Bool.not_ne_self (a i)).symm,
       fun _ hj => (flipChoice_of_ne a hj).symm⟩
+
+/-- The neighbors of an endpoint vertex are exactly its one-choice flips. -/
+theorem adjacent_endpointPoint_iff_exists_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : Fin n → Bool) (y : Fin n → K) :
+    Adjacent ε (endpointPointOver ε a) y ↔
+      ∃ i, endpointPointOver ε (flipChoice a i) = y := by
+  constructor
+  · intro h
+    obtain ⟨b, c, hb, rfl, i, hi, hoff⟩ := (adjacent_iff_exists_choices hε₀ hε).mp h
+    obtain rfl : b = a := endpointPoint_injective_of_lt_half hε₀ hε n hb
+    refine ⟨i, congrArg (endpointPointOver ε) ?_⟩
+    funext j
+    obtain rfl | hj := eq_or_ne j i
+    · rw [flipChoice_same]
+      exact (Bool.eq_not_iff.mpr hi.symm).symm
+    · rw [flipChoice_of_ne _ hj, hoff j hj]
+  · rintro ⟨i, rfl⟩
+    exact adjacent_flipChoice hε₀ hε a i
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Flipping a choice leaves the interval at the flipped coordinate unchanged. -/

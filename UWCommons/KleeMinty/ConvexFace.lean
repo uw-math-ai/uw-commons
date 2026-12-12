@@ -5,11 +5,11 @@ public import Mathlib.Order.Hom.WithTopBot
 public import Mathlib.Order.Minimal
 import TauCeti.Analysis.Convex.Extreme
 
-/-! # Proper convex faces and facets -/
+/-! # Convex faces, facets and segment adjacency -/
 
 public section
 
-namespace UWCommons.KleeMinty
+namespace UWCommons.ConvexGeometry
 
 variable {K E : Type*} [Field K] [LinearOrder K] [AddCommGroup E] [Module K E]
 
@@ -88,4 +88,4 @@ noncomputable def withBotFaceOrderIso (P : Set E) :
 /-- A facet is a maximal proper face. -/
 @[expose] def IsFacetOf (P F : Set E) : Prop := Maximal (IsProperFaceOf (K := K) P) F
 
-end UWCommons.KleeMinty
+end UWCommons.ConvexGeometry

@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Data.Set.Card
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
-public import Mathlib.SetTheory.Cardinal.Finite
 public import UWCommons.KleeMinty.ConvexFace
 import UWCommons.KleeMinty.PathLength
 
@@ -23,7 +22,7 @@ The `visits` field says the trajectory covers the full vertex set.
 
 public section
 
-open Set
+open Set UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty
 

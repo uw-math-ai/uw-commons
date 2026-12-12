@@ -2,7 +2,6 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.Data.Set.Card
-public import Mathlib.SetTheory.Cardinal.Finite
 public import UWCommons.KleeMinty.ConvexFace
 public import UWCommons.KleeMinty.Parameters
 public import UWCommons.KleeMinty.Vertices
@@ -24,7 +23,7 @@ normalized deformed cube.
 
 public section
 
-open Set
+open Set UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty.DeformedCube
 
