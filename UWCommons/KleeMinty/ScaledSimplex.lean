@@ -16,12 +16,16 @@ Gray code. Scaling each pair of facet variables at zero-based coordinate `i`
 by `(ε ^ (2 * i))⁻¹` makes the smallest improving coordinate the unique
 largest-gradient choice. The same scales work in reverse for the negated
 objective. This gives the symmetric simplex path of the normalized cube family
-associated with Klee and Minty's *How Good Is the Simplex Algorithm?*.
+from Klee and Minty's *How Good Is the Simplex Algorithm?*, §4, pp. 162–164.
+The path specializes the construction for (29) in §7 to the cube family.
+The lower and upper slacks of an appended coordinate follow the two lifts
+immediately before (31), p. 173. In particular the upper slack with weight
+`τ` is `τ * (1 - ε * previous - current)`, which vanishes at the upper lift.
+The printed `τ - τ * α#` after (34), if read with the common `α#` in (35),
+would put the opposite sign on the deformation term in this upper slack.
 -/
 
 public section
-
-open BooleanFunction
 
 open Set UWCommons.ConvexGeometry
 
@@ -37,7 +41,7 @@ depends only on the flipped coordinate. -/
 theorem abs_scaledFacetGradient_flipChoice {w : Fin (n + 1) → K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (hw : ∀ i, 0 < w i) (a : Fin (n + 1) → Bool) (i : Fin (n + 1)) :
     let x := endpointPointOver ε a
-    let y := endpointPointOver ε (flipCoord i a)
+    let y := endpointPointOver ε (Function.update a i (!a i))
     |(y (Fin.last n) - x (Fin.last n)) / scaledFacetVariable ε w (facetIndex (n + 1) (i, a i)) y| =
       ε ^ (n - i.val) / w i := by
   dsimp only
@@ -45,7 +49,7 @@ theorem abs_scaledFacetGradient_flipChoice {w : Fin (n + 1) → K} (hε₀ : 0 �
   have hp := hpos.ne'
   rw [scaledFacetVariable_flipChoice hε₀ hε] at hp
   have hne := (mul_ne_zero_iff.mp hp).2
-  rw [flipCoord_def, abs_div, abs_of_pos hpos,
+  rw [abs_div, abs_of_pos hpos,
     scaledFacetVariable_flipChoice hε₀ hε, abs_sub_endpointPoint_flipChoice hε₀ a i _ (Fin.le_last i),
     Fin.val_last]
   field_simp [(hw i).ne', hne]
@@ -61,7 +65,7 @@ dimension `n + 1` with the reflected facet weights. -/
 theorem abs_reflectedFacetGradient_flipChoice (hε₀ : 0 < ε) (hε : ε < 1 / 2)
     (a : Fin (n + 1) → Bool) (i : Fin (n + 1)) :
     let x := endpointPointOver ε a
-    let y := endpointPointOver ε (flipCoord i a)
+    let y := endpointPointOver ε (Function.update a i (!a i))
     |(y (Fin.last n) - x (Fin.last n)) /
       scaledFacetVariable ε (reflectedFacetWeight ε) (facetIndex (n + 1) (i, a i)) y| =
       ε ^ (n + i.val) := by
@@ -80,9 +84,9 @@ theorem abs_reflectedFacetGradient_last_lt_scaled_prefix (hε₀ : 0 < ε) (hε 
     (a : Fin (n + 2) → Bool) (b : Fin (n + 1) → Bool) (i : Fin (n + 1)) :
     let j := Fin.last (n + 1)
     let x := endpointPointOver ε a
-    let y := endpointPointOver ε (flipCoord j a)
+    let y := endpointPointOver ε (Function.update a j (!a j))
     let z := endpointPointOver ε b
-    let t := endpointPointOver ε (flipCoord i b)
+    let t := endpointPointOver ε (Function.update b i (!b i))
     |(y j - x j) /
       scaledFacetVariable ε (reflectedFacetWeight ε) (facetIndex (n + 2) (j, a j)) y| <
       ε * |(t (Fin.last n) - z (Fin.last n)) /
@@ -103,10 +107,11 @@ private theorem strictSimplexStep_reflected_first_improving (hε₀ : 0 < ε) (h
     let objective : (Fin (n + 1) → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
     IsStrictSimplexStep (feasibleSet ε (n + 1)) (if reverse then -objective else objective)
       (scaledFacetVariable ε (reflectedFacetWeight ε)) (reflectedVertex ε (n + 1) N)
-      (endpointPointOver ε (flipCoord i (reflectedChoices (n + 1) N))) := by
+      (endpointPointOver ε
+        (Function.update (reflectedChoices (n + 1) N) i (!reflectedChoices (n + 1) N i))) := by
   let a := reflectedChoices (n + 1) N
   let x := endpointPointOver ε a
-  let y (j : Fin (n + 1)) := endpointPointOver ε (flipCoord j a)
+  let y (j : Fin (n + 1)) := endpointPointOver ε (Function.update a j (!a j))
   let u (j : Fin (n + 1)) := facetIndex (n + 1) (j, a j)
   let facetVar := scaledFacetVariable (n := n + 1) ε (reflectedFacetWeight ε)
   let φ : (Fin (n + 1) → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
@@ -123,7 +128,7 @@ private theorem strictSimplexStep_reflected_first_improving (hε₀ : 0 < ε) (h
     have hne : N ≠ M := by
       intro h
       rw [← h] at hM
-      exact Bool.not_ne_self (a j) (by simpa only [flipCoord_same] using (congrFun hM j).symm)
+      exact Bool.not_ne_self (a j) (by simpa only [Function.update_self] using (congrFun hM j).symm)
     dsimp only [gradient]
     rw [div_pos_iff_of_pos_right (hpos j)]
     cases reverse
@@ -179,9 +184,10 @@ theorem reflected_symmetric_simplex_step (hε₀ : 0 < ε) (hε : ε < 1 / 2)
   have hN' : N < 2 ^ (n + 1) := by omega
   have hnext : N + 1 < 2 ^ (n + 1) := by omega
   have hflip := reflectedChoices_succ_of_lowest_zero hi hfirst
-  have hflip' : flipCoord i (reflectedChoices (n + 1) (N + 1)) =
+  have hflip' : Function.update (reflectedChoices (n + 1) (N + 1)) i
+      (!reflectedChoices (n + 1) (N + 1) i) =
       reflectedChoices (n + 1) N := by
-    rw [hflip, flipCoord_flipCoord]
+    rw [hflip, Function.update_self, Bool.not_not, Function.update_idem, Function.update_eq_self]
   refine ⟨?_, ?_⟩
   · have h := strictSimplexStep_reflected_first_improving hε₀ hε false ⟨N, hN'⟩ i hi
       (fun j hj => (hfirst j hj).trans_ne Bool.false_ne_true.symm)
@@ -222,5 +228,16 @@ theorem reflected_hamiltonian_simplex_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) 
       polytope := ?_ }
   rw [hvisit, hverts]
   exact feasibleSet_eq_convexHull_endpointPoints hε₀.le hε
+
+/-- The reflected trajectory on the explicit cube of §4 is symmetric with
+one system of positive facet weights, in the sense of §7, p. 172. -/
+theorem reflected_symmetricSimplexPath (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ) :
+    let d := n + 1
+    let objective : (Fin d → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
+    let path : Fin (2 ^ d - 1 + 1) → Fin d → K := fun i => reflectedVertex ε d i
+    SymmetricSimplexPath (feasibleSet ε d) objective
+      (scaledFacetVariable ε (reflectedFacetWeight ε)) path :=
+  ⟨(reflected_hamiltonian_simplex_path hε₀ hε n).toGeometricSimplexPath,
+    fun i => (reflected_symmetric_simplex_step hε₀ hε i.isLt).2⟩
 
 end UWCommons.KleeMinty

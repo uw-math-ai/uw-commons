@@ -49,6 +49,11 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
   unfold constraintSlack constraintThreshold
   rfl
 
+/-- An oriented slack is nonnegative exactly on its defining half-space. -/
+theorem constraintSlack_nonneg_iff (j : Fin n × Bool) (x : Fin n → K) :
+    0 ≤ constraintSlack ε j x ↔ constraintThreshold j ≤ constraintNormal ε j x := by
+  rw [constraintSlack_apply, constraintThreshold, sub_nonneg]
+
 /-- The interval constraints are the intersection of two half-spaces per coordinate. -/
 theorem feasibleSet_eq_polyhedron :
     feasibleSet ε n = TauCeti.polyhedron (constraintNormal ε) constraintThreshold := by

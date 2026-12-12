@@ -5,6 +5,7 @@ public import UWCommons.KleeMinty.SubcubeFaces
 public import UWCommons.KleeMinty.ConvexGeometry.SegmentAdjacent
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
+import UWCommons.KleeMinty.PolyhedronAffineSpan
 import UWCommons.KleeMinty.Polytope
 
 /-!

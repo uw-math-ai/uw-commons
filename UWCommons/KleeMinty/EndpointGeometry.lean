@@ -10,7 +10,7 @@ public section
 
 namespace UWCommons.KleeMinty.DeformedCube
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {ε : K} {n : ℕ}
 
 /-- Beyond the flipped coordinate, each successive interval multiplies the
@@ -34,19 +34,13 @@ theorem abs_sub_endpointPoint_flipChoice (hε : 0 ≤ ε) (a : Fin (n + 1) → B
         have hj : (i : ℕ) < j.succ := hlt
         exact show (i : ℕ) ≤ j.castSucc from by simpa using Nat.lt_succ_iff.mp hj
       have hstep : |y j.succ - x j.succ| = ε * |y j.castSucc - x j.castSucc| := by
-        have hx := endpointPoint_eq_bound (ε := ε) a j.succ
-        have hy := endpointPoint_eq_bound (ε := ε) (Function.update a i (!a i)) j.succ
-        rw [Function.update_of_ne hlt.ne' _ _, lowerBound_succ] at hy
-        rw [lowerBound_succ] at hx
-        change x j.succ = if a j.succ then 1 - ε * x j.castSucc
-          else ε * x j.castSucc at hx
-        change y j.succ = if a j.succ then 1 - ε * y j.castSucc
-          else ε * y j.castSucc at hy
-        rw [hx, hy]
+        dsimp only [x, y]
+        rw [endpointPointOver_succ, endpointPointOver_succ, Function.update_of_ne hlt.ne']
         cases a j.succ
-        · simp only [Bool.false_eq_true, ite_false, ← mul_sub, abs_mul]
+        · simp only [Bool.false_eq_true, ite_false, lowerEndpointOver, ← mul_sub, abs_mul]
           rw [abs_of_nonneg hε]
-        · simp only [ite_true]
+        · simp only [ite_true, upperEndpointOver, lowerEndpointOver]
+          change |1 - ε * y j.castSucc - (1 - ε * x j.castSucc)| = _
           rw [show 1 - ε * y j.castSucc - (1 - ε * x j.castSucc) =
             ε * (x j.castSucc - y j.castSucc) by ring, abs_mul, abs_sub_comm,
             abs_of_nonneg hε]

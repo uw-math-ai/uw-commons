@@ -15,6 +15,11 @@ encoding definitions whose bodies are unexposed. This module uses a local
 `import all` to unfold only those public definitions (`flipped`, `var`,
 `pair`, `cost`, and `bitSign`). Its exported results use the public
 dictionary API, so downstream modules can import them normally.
+
+`Chvatal.vertexDictionary` and `Chvatal.initialDictionary` are UW Commons
+names defined in `ChvatalDictionary` with normal public imports. The former
+abbreviates Frontier's `KleeMinty.dict`. The latter applies Frontier's
+`slackDictionary` to its public Klee–Minty matrix, bounds, and objective.
 -/
 
 public section

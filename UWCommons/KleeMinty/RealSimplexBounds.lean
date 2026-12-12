@@ -63,15 +63,16 @@ theorem two_pow_sub_one_mem_realSymmetricSimplexPathLengths (d : ℕ) (hd : 0 < 
   rw [two_mul]
   exact ⟨P, objective, facetVar, path, hpoly, h.toSimplexPresentation, hobj, hsymm⟩
 
-/-- The symmetric simplex height already has the exponential lower bound in
-class `(d, 2d)`, by the reflected construction (31)–(35), p. 173. -/
+/-- The symmetric simplex height has the exponential lower bound in class
+`(d, 2d)`. This is witnessed by iterating the reflected construction (31)
+for the explicit cube family with the gradient comparison (33), p. 173. -/
 theorem two_pow_sub_one_le_realSymmetricSimplexHeight (d : ℕ) (hd : 0 < d) :
     2 ^ d - 1 ≤ realSymmetricSimplexHeight d (2 * d) := by
   have h := two_pow_sub_one_mem_realSymmetricSimplexPathLengths d hd
   exact (isGreatest_realSymmetricSimplexHeight ⟨_, h⟩).2 h
 
-/-- Equation (36), p. 174. For every positive dimension `d`, the normalized
-Chvátal cube supplies the attained length `2 ^ d - 1` in class `(d, 2d)`. -/
+/-- The witness for equation (36), p. 174. For every positive dimension `d`,
+the normalized Chvátal cube attains length `2 ^ d - 1` in class `(d, 2d)`. -/
 theorem two_pow_sub_one_mem_realSimplexPathLengths (d : ℕ) (hd : 0 < d) :
     2 ^ d - 1 ∈ realSimplexPathLengths d (2 * d) :=
   realSymmetricSimplexPathLengths_subset d (2 * d)

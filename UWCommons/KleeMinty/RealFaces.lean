@@ -5,6 +5,7 @@ public import UWCommons.KleeMinty.ConvexGeometry.RealFacet
 public import UWCommons.KleeMinty.FaceDimension
 public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.RealPolytope
+import UWCommons.KleeMinty.PolyhedronAffineSpan
 
 /-!
 # Faces of the deformed cube over the reals

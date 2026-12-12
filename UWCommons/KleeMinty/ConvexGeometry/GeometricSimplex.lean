@@ -2,14 +2,12 @@ module
 
 public import UWCommons.KleeMinty.ConvexGeometry.SimplexPresentation
 public import UWCommons.KleeMinty.ConvexGeometry.SimplexPath
-import Mathlib.Data.Fintype.Powerset
-import UWCommons.KleeMinty.ConvexGeometry.AffineInequalities
 
 /-!
 # Simplex paths with affine facet presentations
 
-Active facet coordinates bound the number of visits. A strict simplex path
-is Hamiltonian when it visits the vertices of a convex hull presentation.
+A strict simplex path is Hamiltonian when it visits the vertices of a
+convex hull presentation.
 -/
 
 public section
@@ -22,24 +20,6 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {E ι : Type*} [AddCommGroup E] [Module K E]
 variable {length : ℕ} {P : Set E} {objective : E →ᵃ[K] K}
 variable {facetVar : ι → E →ᵃ[K] K} {path : Fin (length + 1) → E}
-
-/-- A simplex path cannot repeat the same set of vanishing variables. -/
-theorem SimplexPath.injective_vanishingSets [Finite ι]
-    (h : SimplexPath P objective facetVar path) (hP : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x) :
-    Function.Injective (fun i : Fin (length + 1) => {u | facetVar u (path i) = 0}) := by
-  intro i j hij
-  exact Function.Injective.of_comp h.increasing.injective
-    (injOn_vanishingSets hP (h.vertices i) (h.vertices j) hij)
-
-/-- A simplex path in a region with `m` affine inequalities visits at most
-`2 ^ m` vertices, since their vanishing-inequality sets are distinct. -/
-theorem SimplexPath.length_succ_le_two_pow
-    {m : ℕ} {facetVar : Fin m → E →ᵃ[K] K}
-    (h : SimplexPath P objective facetVar path) (hP : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x) :
-    length + 1 ≤ 2 ^ m := by
-  classical
-  simpa only [Fintype.card_fin, Fintype.card_set] using
-    Fintype.card_le_of_injective _ (h.injective_vanishingSets hP)
 
 section PresentedPaths
 

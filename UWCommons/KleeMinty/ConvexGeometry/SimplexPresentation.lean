@@ -12,6 +12,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Powerset
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
 import UWCommons.KleeMinty.ConvexGeometry.AffineInequalities
+import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
 
 /-!
 # Affine facet variables of a simple polytope
@@ -174,7 +175,7 @@ theorem SimplexPresentation.existsUnique_enteringVariable (hP : SimplexPresentat
   have hb := hab.mem_extremePoints.2.1
   obtain ⟨i, hiₐ, hiᵦ⟩ : ∃ i, facetVar i a = 0 ∧ 0 < facetVar i b := by
     by_contra! hnone
-    exact hab.1.symm (eq_of_extreme_of_vanishing_subset hP.presentation ha hb fun u hu =>
+    exact hab.1.symm (eq_of_extreme_of_vanishing_subset hP.presentation ha fun u hu =>
       le_antisymm (hnone u hu) (hP.presentation b |>.mp hb u))
   refine ⟨i, ⟨hiₐ, hiᵦ⟩, fun j ⟨hjₐ, hjᵦ⟩ => ?_⟩
   by_contra hji

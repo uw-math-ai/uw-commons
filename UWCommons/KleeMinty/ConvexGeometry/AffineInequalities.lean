@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
-public import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
+public import TauCeti.Analysis.Convex.Polyhedron.Extreme
 
 /-! # Regions defined by affine inequalities -/
 
@@ -37,26 +37,27 @@ theorem mem_affine_activeSet_iff {z : E} {u : ι} :
     simpa only [vsub_eq_sub, sub_zero] using (facetVar u).linear_apply_vsub z 0,
     sub_eq_iff_eq_add, neg_add_cancel]
 
-/-- The vanishing inequalities at a vertex determine that vertex. If another
-feasible point satisfies the same equalities, a short extrapolation would put
-the vertex strictly between two feasible points. -/
+/-- The vanishing inequalities at a vertex determine that vertex in the
+whole ambient space. Their linear parts have trivial common kernel. -/
 theorem eq_of_extreme_of_vanishing_subset [Finite ι]
     (hP : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x)
-    {x y : E} (hx : x ∈ P.extremePoints K) (hy : y ∈ P)
+    {x y : E} (hx : x ∈ P.extremePoints K)
     (hxy : ∀ u, facetVar u x = 0 → facetVar u y = 0) : y = x := by
-  have hregion := eq_affine_polyhedron hP
-  obtain ⟨z, hz, hseg⟩ := exists_mem_openSegment_of_activeSet_subset
-    (hregion ▸ hx.1) (fun u hu => mem_affine_activeSet_iff.mpr (hxy u (mem_affine_activeSet_iff.mp hu)))
-  exact hx.2 hy (hregion.symm ▸ hz) hseg
+  rw [eq_affine_polyhedron hP, TauCeti.mem_extremePoints_polyhedron_iff] at hx
+  apply sub_eq_zero.mp (hx.2 (y - x) ?_)
+  intro u hu
+  have hzero := mem_affine_activeSet_iff.mp hu
+  simpa only [vsub_eq_sub, hzero, hxy u hzero, sub_zero] using
+    (facetVar u).linear_apply_vsub y x
 
 /-- The set of vanishing affine inequalities identifies a vertex of a finitely
 presented region. -/
 theorem injOn_vanishingSets [Finite ι]
     (hP : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x) :
     Set.InjOn (fun x => {u | facetVar u x = 0}) (P.extremePoints K) := by
-  intro x hx y hy hxy
+  intro x hx y _ hxy
   symm
-  apply eq_of_extreme_of_vanishing_subset hP hx hy.1
+  apply eq_of_extreme_of_vanishing_subset hP hx
   intro u hu
   change {v | facetVar v x = 0} = {v | facetVar v y = 0} at hxy
   change u ∈ {v | facetVar v y = 0}

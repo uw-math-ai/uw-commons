@@ -3,6 +3,7 @@ module
 public import UWCommons.KleeMinty.HypercubeGraph
 public import UWCommons.KleeMinty.Objective
 public import UWCommons.KleeMinty.GrayCode
+import UWCommons.KleeMinty.Bitwise
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -22,8 +23,6 @@ path with strictly increasing final coordinate.
 -/
 
 public section
-
-open BooleanFunction
 
 open Set
 open PaperLib.Coding
@@ -54,12 +53,12 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem reflectedVertex_reverse {N : ℕ} (hN : N < 2 ^ (n + 1)) :
     reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1 - N) =
       reflectLast (reflectedVertex ε (n + 1) N) := by
-  rw [reflectedVertex, reflectedChoices_reverse hN, reflectedVertex, reflectLast_endpointPoint, flipCoord_def]
+  rw [reflectedVertex, reflectedChoices_reverse hN, reflectedVertex, reflectLast_endpointPoint]
 
 private theorem choices_castSucc_upper_half {N : ℕ} (hN : N < 2 ^ (n + 1)) (i : Fin n) :
     reflectedChoices (n + 1) N i.castSucc = reflectedChoices n (2 ^ (n + 1) - (N + 1)) i := by
   have h := congrFun (reflectedChoices_reverse hN) i.castSucc
-  rw [flipCoord_of_ne _ i.castSucc_ne_last] at h
+  rw [Function.update_of_ne i.castSucc_ne_last] at h
   rw [Nat.add_comm N 1, ← Nat.sub_sub, ← h]
   rfl
 
@@ -184,28 +183,13 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The last point of the reflected enumeration is the final unit vector for every deformation. -/
 theorem reflectedVertex_terminal (ε : K) (n : ℕ) :
     reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
+  have h := reflectedVertex_reverse (ε := ε) (n := n) (N := 0) (Nat.two_pow_pos _)
+  rw [Nat.sub_zero, reflectedVertex_zero] at h
+  rw [h]
   funext i
-  cases n with
-  | zero =>
-    have hi : i = 0 := Fin.fin_one_eq_zero i
-    have hchoice : reflectedChoices 1 1 0 = true := by
-      exact choices_last_upper_half (n := 0) (by decide) (by decide)
-    rw [hi, ← show Fin.last 0 = 0 from rfl, lastUnit_last]
-    simp only [reflectedVertex, show Fin.last 0 = 0 from rfl, endpointPointOver_zero,
-      show (2 : ℕ) ^ (0 + 1) - 1 = 1 from rfl, hchoice, ↓reduceIte]
-  | succ n =>
-    have hpow : 2 ^ (n + 2) = 2 * 2 ^ (n + 1) := pow_succ' _ _
-    have hp := Nat.two_pow_pos (n + 1)
-    have hlo : 2 ^ (n + 1) ≤ 2 ^ (n + 2) - 1 := by omega
-    have hhi : 2 ^ (n + 2) - 1 < 2 ^ (n + 2) := by omega
-    have hreflect : 2 ^ (n + 2) - (2 ^ (n + 2) - 1 + 1) = 0 := by omega
-    induction i using Fin.lastCases with
-    | last =>
-      rw [reflectedVertex_upper_half_last hlo hhi, hreflect, reflectedVertex_zero, lastUnit_last]
-      simp
-    | cast i =>
-      rw [reflectedVertex_upper_half_castSucc hhi, hreflect, reflectedVertex_zero,
-        lastUnit_eq_zero_of_ne_last i.castSucc_ne_last, Pi.zero_apply]
+  induction i using Fin.lastCases with
+  | last => simp
+  | cast j => simp [lastUnit_eq_zero_of_ne_last j.castSucc_ne_last]
 
 /-- **Reflected path on the deformed cube.** In each positive dimension and for every
 `0 < ε < 1/2`, the listed points form an increasing edge path from the origin to

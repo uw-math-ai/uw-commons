@@ -5,7 +5,6 @@ public import Mathlib.Data.Set.Card
 public import UWCommons.KleeMinty.ConvexGeometry.Facet
 public import UWCommons.KleeMinty.ConvexGeometry.Face
 public import UWCommons.KleeMinty.Vertices
-public import UWCommons.KleeMinty.PolyhedronAffineSpan
 import Mathlib.Tactic.NormNum
 import UWCommons.KleeMinty.Parameters
 import UWCommons.KleeMinty.ConvexGeometry.Polyhedron.Face

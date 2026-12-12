@@ -1,7 +1,7 @@
 module
 
 public import UWCommons.KleeMinty.ConvexGeometry.RealFacet
-public import UWCommons.KleeMinty.SimplexPresentation
+public import UWCommons.KleeMinty.ConvexGeometry.SimplexPresentation
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import PaperLib.Optimization.LatticeFree.Polyhedron

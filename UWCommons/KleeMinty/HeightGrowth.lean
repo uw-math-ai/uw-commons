@@ -49,9 +49,9 @@ theorem eventually_polynomial_fails_diagonal_simplexHeight_bound (p : Polynomial
   exact (by simpa only [Polynomial.eval_mul, Polynomial.eval_ofNat, Polynomial.eval_X] using
     hp : p.eval (m : ℝ) * (2 * (m : ℝ)) < ((2 ^ m - 1 : ℕ) : ℝ)).trans_le hheight
 
-/-- The polynomial consequence of the diagonal bound. A coefficient `γ` in a
-bound linear in the standard-form variable count at fixed row count eventually
-exceeds every real polynomial in the row count. -/
+/-- If a coefficient `γ` gives the proposed bound linear in the standard-form
+variable count at fixed row count, it eventually exceeds every real
+polynomial in the row count. -/
 theorem eventually_polynomial_lt_simplexHeight_factor (γ : ℕ → ℝ)
     (hγ : ∀ m n : ℕ, 2 ≤ m → m + 1 < n → (realSimplexHeight (n - m) n : ℝ) ≤ γ m * n)
     (p : Polynomial ℝ) : ∀ᶠ m : ℕ in atTop, p.eval (m : ℝ) < γ m := by

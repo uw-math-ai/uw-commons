@@ -2,21 +2,17 @@ module
 
 public import PaperLib.Analysis.Holder.HilbertCurve.GrayCode
 public import PaperLib.Combinatorics.Words.GrayCode
-public import PaperLib.Combinatorics.BooleanFunction.Sensitivity
 import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
 import Mathlib.Data.Fin.Rev
-public import UWCommons.KleeMinty.Bitwise
+import UWCommons.KleeMinty.Bitwise
 
 /-! # Binary-reflected Gray choices -/
 
 public section
 
-open BooleanFunction
-
 open PaperLib.Coding PaperLib.Nat
 
 namespace UWCommons.KleeMinty
-
 
 variable {n : ℕ}
 
@@ -25,7 +21,8 @@ variable {n : ℕ}
   (grayCode N).testBit i
 
 private theorem reflectedChoices_xor_mask (N : ℕ) (i : Fin n) :
-    reflectedChoices n (N ^^^ (2 ^ (i.val + 1) - 1)) = flipCoord i (reflectedChoices n N) := by
+    reflectedChoices n (N ^^^ (2 ^ (i.val + 1) - 1)) =
+      Function.update (reflectedChoices n N) i (!reflectedChoices n N i) := by
   funext j
   have hmask := grayCode_two_pow_sub_one (d := i.val + 1) (by omega)
   simp only [Nat.add_sub_cancel] at hmask
@@ -34,14 +31,15 @@ private theorem reflectedChoices_xor_mask (N : ℕ) (i : Fin n) :
   obtain rfl | hji := eq_or_ne j i
   · simp [reflectedChoices]
   · rw [Nat.testBit_two_pow_of_ne (Fin.val_ne_of_ne hji).symm,
-      Bool.xor_false, flipCoord_of_ne _ hji]
+      Bool.xor_false, Function.update_of_ne hji]
     rfl
 
 /-- The reflected index of the neighbor that flips coordinate `i` is obtained by
 complementing all binary index bits through `i`. It is later in the order
 exactly when bit `i` of the starting index is zero. -/
 theorem exists_reflectedChoices_flipChoice (N : Fin (2 ^ n)) (i : Fin n) :
-    ∃ M : Fin (2 ^ n), reflectedChoices n M = flipCoord i (reflectedChoices n N) ∧
+    ∃ M : Fin (2 ^ n), reflectedChoices n M =
+      Function.update (reflectedChoices n N) i (!reflectedChoices n N i) ∧
       (N < M ↔ N.val.testBit i = false) := by
   have hmask : 2 ^ (i.val + 1) - 1 < 2 ^ n := by
     have hle : (2 : ℕ) ^ (i.val + 1) ≤ 2 ^ n := Nat.pow_le_pow_right (by decide) i.isLt
@@ -63,20 +61,21 @@ theorem exists_reflectedChoices_flipChoice (N : Fin (2 ^ n)) (i : Fin n) :
 /-- Incrementing the index flips the endpoint at its lowest zero bit. -/
 theorem reflectedChoices_succ_of_lowest_zero {N : ℕ} {i : Fin n} (hi : N.testBit i = false)
     (hfirst : ∀ j < (i : ℕ), N.testBit j = true) :
-    reflectedChoices n (N + 1) = flipCoord i (reflectedChoices n N) := by
+    reflectedChoices n (N + 1) = Function.update (reflectedChoices n N) i (!reflectedChoices n N i) := by
   rw [add_one_eq_xor_mask_of_lowest_zero hi hfirst, reflectedChoices_xor_mask]
 
 /-- Reversal flips the last choice of the reflected Gray code. -/
 theorem reflectedChoices_reverse {N : ℕ} (hN : N < 2 ^ (n + 1)) :
     reflectedChoices (n + 1) (2 ^ (n + 1) - 1 - N) =
-      flipCoord (Fin.last n) (reflectedChoices (n + 1) N) := by
+      Function.update (reflectedChoices (n + 1) N) (Fin.last n)
+        (!reflectedChoices (n + 1) N (Fin.last n)) := by
   funext i
   rw [reflectedChoices, grayCode_two_pow_sub_one_sub (Nat.succ_pos n) hN,
     Nat.succ_sub_one, Nat.testBit_xor]
   induction i using Fin.lastCases with
   | last => simp [reflectedChoices]
   | cast i =>
-    rw [flipCoord_of_ne _ i.castSucc_ne_last, reflectedChoices, Fin.val_castSucc,
+    rw [Function.update_of_ne i.castSucc_ne_last, reflectedChoices, Fin.val_castSucc,
       Nat.testBit_two_pow_of_ne i.isLt.ne', Bool.xor_false]
 
 /-- The dictionary bits read from low to high are PaperLib's reflected words in
@@ -105,7 +104,7 @@ theorem reflectedChoices_eq_binaryReflectedGrayCode (i : Fin (2 ^ n)) (j : Fin n
       | cast j =>
         rw [Fin.rev_castSucc, Fin.cons_succ]
         have h := congrFun (reflectedChoices_reverse i.isLt) j.castSucc
-        rw [flipCoord_of_ne _ j.castSucc_ne_last] at h
+        rw [Function.update_of_ne j.castSucc_ne_last] at h
         rw [← h]
         have hlt : 2 ^ (n + 1) - 1 - (i : ℕ) < 2 ^ n := by
           have := Nat.two_pow_pos n

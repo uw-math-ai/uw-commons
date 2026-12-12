@@ -3,6 +3,7 @@ module
 public import UWCommons.KleeMinty.EndpointGeometry
 public import UWCommons.KleeMinty.Faces
 public import UWCommons.KleeMinty.FacetIndex
+import UWCommons.KleeMinty.Convex
 import Mathlib.Tactic.Ring
 
 /-!
@@ -58,20 +59,9 @@ variable [LinearOrder K] [IsStrictOrderedRing K]
 /-- The bounds present the cube by nonnegativity in the scaled facet coordinates. -/
 theorem forall_scaledFacetVariable_nonneg_iff (hw : ∀ i, 0 < w i) (x : Fin n → K) :
     (∀ u, 0 ≤ scaledFacetVariable ε w u x) ↔ x ∈ feasibleSet ε n := by
-  rw [mem_feasibleSet, feasible_iff_bounds]
-  refine ⟨fun h i => ⟨?_, ?_⟩, fun h u => ?_⟩
-  · have hlo := h (facetIndex n (i, false))
-    rw [scaledFacetVariable_lower] at hlo
-    exact sub_nonneg.mp (nonneg_of_mul_nonneg_right hlo (hw i))
-  · have hhi := h (facetIndex n (i, true))
-    rw [scaledFacetVariable_upper] at hhi
-    exact sub_nonneg.mp (nonneg_of_mul_nonneg_right hhi (hw i))
-  · obtain ⟨⟨i, b⟩, rfl⟩ := (facetIndex n).surjective u
-    cases b
-    · rw [scaledFacetVariable_lower]
-      exact mul_nonneg (hw i).le (sub_nonneg.mpr (h i).1)
-    · rw [scaledFacetVariable_upper]
-      exact mul_nonneg (hw i).le (sub_nonneg.mpr (h i).2)
+  rw [feasibleSet_eq_polyhedron, TauCeti.mem_polyhedron, (facetIndex n).surjective.forall]
+  refine forall_congr' fun j => ?_
+  rw [scaledFacetVariable_apply, mul_nonneg_iff_of_pos_left (hw j.1), constraintSlack_nonneg_iff]
 
 /-- The facet variable released by a choice flip evaluates at the new vertex
 to the interval width times the weight of that coordinate. -/
