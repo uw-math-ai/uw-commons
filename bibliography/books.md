@@ -1273,6 +1273,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## Undated
 
 - Garth Warner (undated). [Abelian Theory](<https://sites.math.washington.edu/~warner/Abelian_Theory.pdf>). University of Washington.
+- Caspar R. Curjel (undated). **Advanced Multivariable Calculus I — Lecture Notes on Vector Calculus**. University of Washington Department of Mathematics.
 - Garth Warner (undated). [Bosonic Quantum Field Theory](<https://sites.math.washington.edu/~warner/BQFT_Warner.pdf>). University of Washington.
 - Garth Warner (undated). [C*-Algebras](<https://sites.math.washington.edu/~warner/C-star.pdf>). University of Washington.
 - Garth Warner (undated). [Categorical Homotopy Theory](<https://sites.math.washington.edu/~warner/CHT_Warner.pdf>). University of Washington.
