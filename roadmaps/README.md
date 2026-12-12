@@ -1,5 +1,10 @@
 # UW Commons roadmaps
 
+The [formalization progress tracker](https://github.com/uw-math-ai/uw-commons/issues/656)
+shows PRs, Lean CI, review results, and submission size. GitHub Actions refreshes
+the issue daily at 16:23 UTC. Update `progress.toml` when assigning a new public
+roadmap scope.
+
 Each roadmap names a UW-linked source, the result to formalize, the milestones
 that lead to it, and the evidence that completes each milestone. Maintainers
 set the scope and approve changes to roadmaps and the review rubric. Automated contributors use intermediate milestones as

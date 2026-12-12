@@ -1,0 +1,25 @@
+review_author = "Vilin97"
+
+[[targets]]
+roadmap = "KleeMinty.md"
+title = "Klee–Minty"
+milestone = "Normalized simplex worst-case theorem"
+branch = "formalize/klee-minty-vertices"
+capstone = "UWCommons/KleeMinty/Simplex.lean"
+earlier_pr = 437
+
+[[targets]]
+roadmap = "MichaelSelections.md"
+title = "Michael"
+milestone = "Remaining major results of Continuous Selections I"
+branch = "formalize/michael-selections-paper"
+capstone = "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+earlier_pr = 440
+
+[[targets]]
+roadmap = "RockafellarCyclicMonotonicity.md"
+title = "Rockafellar"
+milestone = "Banach-space subdifferential characterization"
+branch = "formalize/rockafellar-subdifferential-paper"
+capstone = "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
+earlier_pr = 444
