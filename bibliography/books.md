@@ -146,7 +146,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Carl B. Allendoerfer (1971). [Principles of Arithmetic and Geometry for Elementary School Teachers](<https://lccn.loc.gov/71112280>). Macmillan.
 - John Rainwater (1972). **A non-reflexive Banach space has non-smooth third conjugate space**. Rainwater Seminar Notes, University of Washington.
 - Ivan Niven, Herbert S. Zuckerman (1972). [An Introduction to the Theory of Numbers. Third Edition](<https://lccn.loc.gov/73178149>). John Wiley & Sons.
-- B. Grünbaum (1972). [Arrangements and Spreads](<https://doi.org/10.1090/cbms/010>). CBMS Regional Conference Series in Mathematics.
+- Branko Grünbaum (1972). [Arrangements and Spreads](<https://doi.org/10.1090/cbms/010>). CBMS Regional Conference Series in Mathematics.
 - Victor L. Klee, editor (1972). [Convexity. Reprinted with Corrections](<https://ci.nii.ac.jp/ncid/BA22574233>). American Mathematical Society.
 - Carl B. Allendoerfer, Cletus O. Oakley (1972). [Fundamentals of Freshman Mathematics](<https://lccn.loc.gov/74037087>). McGraw-Hill.
 - Garth Warner (1972). [Harmonic Analysis on Semi-Simple Lie Groups I](<https://doi.org/10.1007/978-3-642-50275-0>). Springer eBooks.
