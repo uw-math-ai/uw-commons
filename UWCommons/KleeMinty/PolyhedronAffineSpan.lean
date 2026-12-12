@@ -7,7 +7,10 @@ public import TauCeti.Analysis.Convex.Polyhedron.Extreme
 # Affine span cut out by active constraints
 
 The affine span of the smallest face containing a point has direction given by
-the common kernel of the constraints active at that point.
+the common kernel of the constraints active at that point. The ordered-field
+proof uses Tau Ceti's local feasible-move estimate. For a real affine half-space
+presentation, see Tau Ceti's `direction_affineSpan_setOf_forall_le` in
+`TauCeti.Analysis.Convex.Polyhedron.Direction`.
 -/
 
 public section

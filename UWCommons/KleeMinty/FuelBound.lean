@@ -11,6 +11,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Topology.Order.Bornology
 
 /-!
 # Polynomial pivot budgets for the Klee–Minty cube
@@ -98,15 +99,9 @@ theorem eventually_bivariate_polynomial_fuel_exhausted (p : MvPolynomial (Fin 2)
         ∀ f : ℕ, (f : ℝ) ≤ budget →
           (initialDictionary (K := K) n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
   let q := MvPolynomial.eval₂Hom Polynomial.C ![Polynomial.X, 2 * Polynomial.X] p
-  have hdegree : q.degree ≤ ((Polynomial.X : Polynomial ℝ) ^ q.natDegree).degree := by
-    rw [Polynomial.degree_X_pow]
-    exact Polynomial.degree_le_natDegree
   have hpoly : (fun n : ℕ => q.eval (n : ℝ)) =O[atTop] fun n => (n : ℝ) ^ q.natDegree := by
-    have hb := (Polynomial.isBigO_atTop_of_degree_le _ _ hdegree).comp_tendsto
+    exact (q.isBigO_cobounded_pow_natDegree.mono IsOrderBornology.atTop_le_cobounded).comp_tendsto
       (tendsto_natCast_atTop_atTop (R := ℝ))
-    change (fun n : ℕ => q.eval (n : ℝ)) =O[atTop]
-      (fun n : ℕ => ((Polynomial.X : Polynomial ℝ) ^ q.natDegree).eval (n : ℝ)) at hb
-    simpa only [Polynomial.eval_pow, Polynomial.eval_X] using hb
   have h := hpoly.trans_isLittleO (isLittleO_pow_const_const_pow_of_one_lt (R := ℝ) q.natDegree
     (show (1 : ℝ) < 2 by norm_num))
   filter_upwards [eventually_lt_pivot_count_of_isLittleO h] with n hn

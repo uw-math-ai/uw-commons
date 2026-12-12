@@ -1,6 +1,7 @@
 module
 
 public import TauCeti.Analysis.Convex.Polyhedron.Extreme
+public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import UWCommons.KleeMinty.Bounds
 
 /-!
@@ -37,6 +38,16 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 
 /-- The right-hand side when the normal is oriented so that feasible values lie above it. -/
 def constraintThreshold (j : Fin n × Bool) : K := if j.2 then -1 else 0
+
+/-- The signed slack of an interval inequality, oriented to be nonnegative on the cube. -/
+def constraintSlack (ε : K) (j : Fin n × Bool) : (Fin n → K) →ᵃ[K] K :=
+  (constraintNormal ε j).toAffineMap - AffineMap.const K (Fin n → K) (constraintThreshold j)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+@[simp] theorem constraintSlack_apply (j : Fin n × Bool) (x : Fin n → K) :
+    constraintSlack ε j x = constraintNormal ε j x - (if j.2 then -1 else 0) := by
+  unfold constraintSlack constraintThreshold
+  rfl
 
 /-- The interval constraints are the intersection of two half-spaces per coordinate. -/
 theorem feasibleSet_eq_polyhedron :

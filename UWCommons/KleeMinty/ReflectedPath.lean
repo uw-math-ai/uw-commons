@@ -255,17 +255,17 @@ theorem reflectedVertex_last_strictMono (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n 
         have hij : i < j := by change (i : ℕ) < (j : ℕ); dsimp [i, j]; omega
         exact sub_lt_sub_left (mul_lt_mul_of_pos_left (ih hij) hε₀) 1
 
-/-- The last point of the reflected path is the final unit vector. -/
-theorem reflectedVertex_terminal (hε : 0 < ε) (hε' : ε < 1 / 2) (n : ℕ) :
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- The last point of the reflected enumeration is the final unit vector for every deformation. -/
+theorem reflectedVertex_terminal (ε : K) (n : ℕ) :
     reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
-  have hx := endpointPoint_feasible_of_lt_half hε.le hε'
-    (reflectedChoices (n + 1) (2 ^ (n + 1) - 1))
-  apply (last_eq_one_iff hε hx).mp
-  change reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1) (Fin.last n) = 1
+  funext i
   cases n with
   | zero =>
+    have hi : i = 0 := Fin.fin_one_eq_zero i
     have hchoice : reflectedChoices 1 1 0 = true := by
       exact choices_last_upper_half (n := 0) (by decide) (by decide)
+    rw [hi, ← show Fin.last 0 = 0 from rfl, lastUnit_last]
     simp only [reflectedVertex, show Fin.last 0 = 0 from rfl, endpointPointOver_zero,
       show (2 : ℕ) ^ (0 + 1) - 1 = 1 from rfl, hchoice, ↓reduceIte]
   | succ n =>
@@ -273,9 +273,14 @@ theorem reflectedVertex_terminal (hε : 0 < ε) (hε' : ε < 1 / 2) (n : ℕ) :
     have hp := Nat.two_pow_pos (n + 1)
     have hlo : 2 ^ (n + 1) ≤ 2 ^ (n + 2) - 1 := by omega
     have hhi : 2 ^ (n + 2) - 1 < 2 ^ (n + 2) := by omega
-    rw [reflectedVertex_upper_half_last hlo hhi,
-      show 2 ^ (n + 2) - (2 ^ (n + 2) - 1 + 1) = 0 by omega, reflectedVertex_zero]
-    simp
+    have hreflect : 2 ^ (n + 2) - (2 ^ (n + 2) - 1 + 1) = 0 := by omega
+    induction i using Fin.lastCases with
+    | last =>
+      rw [reflectedVertex_upper_half_last hlo hhi, hreflect, reflectedVertex_zero, lastUnit_last]
+      simp
+    | cast i =>
+      rw [reflectedVertex_upper_half_castSucc hhi, hreflect, reflectedVertex_zero,
+        lastUnit_eq_zero_of_ne_last i.castSucc_ne_last, Pi.zero_apply]
 
 /-- **Klee–Minty, §4, cube case.** In each positive dimension and for every
 `0 < ε < 1/2`, the listed points form an increasing edge path from the origin to
@@ -290,7 +295,7 @@ theorem reflected_hamiltonian_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ
     reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
   refine ⟨?_, fun _ hk => adjacent_reflectedVertex_succ hε₀.le hε hk,
     reflectedVertex_last_strictMono hε₀ hε n, reflectedVertex_zero ε (n + 1),
-    reflectedVertex_terminal hε₀ hε n⟩
+    reflectedVertex_terminal ε n⟩
   intro x
   rw [mem_extremePoints_iff_reflectedVertex hε₀.le hε]
   exact ⟨fun ⟨i, hi⟩ => ⟨i, hi, fun j hj => reflectedVertex_injective hε₀.le hε _ (hj.trans hi.symm)⟩,

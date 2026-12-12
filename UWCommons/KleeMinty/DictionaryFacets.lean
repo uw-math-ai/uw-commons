@@ -4,6 +4,7 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import UWCommons.KleeMinty.Faces
 public import UWCommons.KleeMinty.NormalizedDictionary
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Facet variables of the normalized Chvátal program
@@ -43,9 +44,8 @@ theorem liftDictionary_var_endpointPoint_eq_zero_iff (a : Fin n → Bool) (i : F
 units. Its lower and upper cases are the corresponding scaled slacks. -/
 def dictionaryFacetVariable (u : Fin (n + n)) : (Fin n → K) →ᵃ[K] K :=
   Fin.addCases
-    (fun i => (scale i : K) • (LinearMap.proj i - lowerBound (1 / 10 : K) i).toAffineMap)
-    (fun i => (scale i : K) • (AffineMap.const K (Fin n → K) 1 -
-      (lowerBound (1 / 10 : K) i + LinearMap.proj i).toAffineMap))
+    (fun i => (scale i : K) • constraintSlack (1 / 10 : K) (i, false))
+    (fun i => (scale i : K) • constraintSlack (1 / 10 : K) (i, true))
     u
 
 @[simp] theorem dictionaryFacetVariable_apply (u : Fin (n + n)) (y : Fin n → K) :
@@ -56,7 +56,57 @@ def dictionaryFacetVariable (u : Fin (n + n)) : (Fin n → K) →ᵃ[K] K :=
     simp [dictionaryFacetVariable]
   | right i =>
     rw [liftDictionary_natAdd, dictionaryFacetVariable, Fin.addCases_right]
-    simp [sub_sub]
+    change (scale i : K) * constraintSlack (1 / 10 : K) (i, true) y = _
+    simp only [constraintSlack_apply, constraintNormal_true_apply, ite_true]
+    ring
+
+/-- The affine map whose coordinate restrictions are the lifted facet variables. -/
+def dictionaryFacetMap (n : ℕ) : (Fin n → K) →ᵃ[K] (Fin (n + n) → K) :=
+  AffineMap.pi dictionaryFacetVariable
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+@[simp] theorem dictionaryFacetMap_apply (y : Fin n → K) (u : Fin (n + n)) :
+    dictionaryFacetMap (K := K) n y u = dictionaryFacetVariable (K := K) u y := by
+  rw [dictionaryFacetMap, AffineMap.pi_apply]
+
+theorem dictionaryFacetMap_eq_liftDictionary (y : Fin n → K) :
+    dictionaryFacetMap (K := K) n y = liftDictionary y := by
+  funext u
+  rw [dictionaryFacetMap_apply, dictionaryFacetVariable_apply]
+
+/-- The map into the standard-form variables is injective on the whole normalized space. -/
+theorem dictionaryFacetMap_injective (n : ℕ) :
+    Function.Injective (dictionaryFacetMap (K := K) n) := by
+  apply Function.LeftInverse.injective (g := projectDictionary n)
+  intro y
+  rw [dictionaryFacetMap_eq_liftDictionary, projectDictionary_liftDictionary]
+
+/-- The affine space in the lifted variables cut out by the dictionary equations. -/
+def dictionaryAffineSpace (n : ℕ) : AffineSubspace K (Fin (n + n) → K) :=
+  (⊤ : AffineSubspace K (Fin n → K)).map (dictionaryFacetMap n)
+
+/-- Every equivalent dictionary gives the same affine space in standard form. -/
+theorem mem_dictionaryAffineSpace_iff {D : Dictionary (Fin (n + n)) K}
+    (hD : (initialDictionary n).Equivalent D) (z : Fin (n + n) → K) :
+    z ∈ dictionaryAffineSpace (K := K) n ↔ D.IsSolution z := by
+  rw [dictionaryAffineSpace, AffineSubspace.mem_map]
+  simp only [AffineSubspace.mem_top, true_and, dictionaryFacetMap_eq_liftDictionary]
+  exact ⟨fun ⟨y, hy⟩ => hy ▸ isSolution_liftDictionary hD y,
+    fun hz => ⟨projectDictionary n z, liftDictionary_projectDictionary hD hz⟩⟩
+
+/-- In the affine space of dictionary solutions the normalized cube is exactly the
+intersection with the nonnegative orthant. Each facet variable is a coordinate of
+this embedding. -/
+theorem image_dictionaryFacetMap_feasibleSet {D : Dictionary (Fin (n + n)) K}
+    (hD : (initialDictionary n).Equivalent D) :
+    dictionaryFacetMap (K := K) n '' feasibleSet (1 / 10 : K) n =
+      (dictionaryAffineSpace (K := K) n : Set (Fin (n + n) → K)) ∩ {z | 0 ≤ z} := by
+  ext z
+  simp only [mem_image, mem_inter_iff, SetLike.mem_coe, mem_dictionaryAffineSpace_iff hD,
+    mem_ofPred_eq, ← D.mem_feasibleSet, dictionaryFacetMap_eq_liftDictionary]
+  exact ⟨fun ⟨y, hy, h⟩ => h ▸ (liftDictionary_mem_feasibleSet_iff hD y).mpr hy,
+    fun hz => ⟨projectDictionary n z, feasible_projectDictionary hD hz,
+      liftDictionary_projectDictionary hD (D.mem_feasibleSet.mp hz).1⟩⟩
 
 /-- All facet variables are nonnegative exactly on the normalized feasible region. -/
 theorem forall_dictionaryFacetVariable_nonneg_iff (y : Fin n → K) :

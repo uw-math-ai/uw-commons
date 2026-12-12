@@ -48,37 +48,67 @@ noncomputable def subcubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
 
 /-- The ordinary and deformed cubes have isomorphic nonempty face orders.
 The isomorphism preserves the partial assignment of endpoint bounds. -/
+noncomputable def faceOrderIso_undeformed (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    NonemptyFace (0 : K) n ≃o NonemptyFace ε n :=
+  (subcubeFaceOrderIso le_rfl (by simp)).symm.trans (subcubeFaceOrderIso hε₀ hε)
+
+@[simp] theorem faceOrderIso_undeformed_apply (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : SimpleGraph.HammingSubcube (Fin n) Bool) :
+    faceOrderIso_undeformed hε₀ hε (subcubeFaceOrderIso le_rfl (by simp) a) =
+      subcubeFaceOrderIso hε₀ hε a := by
+  simp [faceOrderIso_undeformed]
+
 theorem exists_faceOrderIso_undeformed (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     ∃ e : NonemptyFace (0 : K) n ≃o NonemptyFace ε n,
       ∀ a : SimpleGraph.HammingSubcube (Fin n) Bool,
-        e (subcubeFaceOrderIso le_rfl (by simp) a) = subcubeFaceOrderIso hε₀ hε a := by
-  let undeformed := subcubeFaceOrderIso (K := K) (n := n) (ε := 0) le_rfl (by simp)
-  let deformed := subcubeFaceOrderIso (n := n) hε₀ hε
-  exact ⟨undeformed.symm.trans deformed, fun a =>
-    congrArg deformed (undeformed.symm_apply_apply a)⟩
+        e (subcubeFaceOrderIso le_rfl (by simp) a) = subcubeFaceOrderIso hε₀ hε a :=
+  ⟨faceOrderIso_undeformed hε₀ hε, faceOrderIso_undeformed_apply hε₀ hε⟩
 
 omit [IsStrictOrderedRing K] in
-/-- At zero deformation, the feasible region is the ordinary unit cube. -/
-theorem feasibleSet_zero_eq_Icc (n : ℕ) :
-    feasibleSet (0 : K) n = Icc 0 1 := by
-  ext x
-  rw [mem_feasibleSet, feasible_iff_bounds]
-  have hlo (i : Fin n) : lowerBound (0 : K) i x = 0 := by
-    cases n with
-    | zero => exact i.elim0
-    | succ n =>
-      cases i using Fin.cases with
-      | zero => rw [lowerBound_zero]
-      | succ i => rw [lowerBound_succ, lowerEndpointOver, zero_mul]
-  simp only [hlo, sub_zero, mem_Icc, Pi.le_def, Pi.zero_apply, Pi.one_apply, forall_and]
+private def unitCubeFaceTypeIso (n : ℕ) :
+    ConvexFaceOf K (Icc (0 : Fin n → K) 1) ≃o ConvexFaceOf K (feasibleSet (0 : K) n) where
+  toEquiv := Equiv.subtypeEquivRight fun _ => by rw [feasibleSet_zero_eq_Icc]
+  map_rel_iff' := Iff.rfl
+
+omit [IsStrictOrderedRing K] in
+private theorem unitCubeFaceTypeIso_apply {F : ConvexFaceOf K (Icc (0 : Fin n → K) 1)} :
+    (unitCubeFaceTypeIso n F).val = F.val := rfl
 
 /-- The full geometric face order, including the empty face, is the face
 order of the ordinary unit cube. -/
+noncomputable def unitCubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    ConvexFaceOf K (Icc (0 : Fin n → K) 1) ≃o ConvexFaceOf K (feasibleSet ε n) :=
+  (unitCubeFaceTypeIso n).trans
+    ((withBotFaceOrderIso _).symm.trans
+      ((faceOrderIso_undeformed hε₀ hε).withBotCongr.trans (withBotFaceOrderIso _)))
+
+/-- The full face correspondence sends the empty face to the empty face. -/
+theorem unitCubeFaceOrderIso_apply_empty (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (F : ConvexFaceOf K (Icc (0 : Fin n → K) 1)) (hF : F.val = ∅) :
+    (unitCubeFaceOrderIso hε₀ hε F).val = ∅ := by
+  have h : unitCubeFaceTypeIso n F = withBotFaceOrderIso (K := K) (feasibleSet (0 : K) n) ⊥ :=
+    Subtype.ext (by rw [unitCubeFaceTypeIso_apply, withBotFaceOrderIso_bot, hF])
+  simp only [unitCubeFaceOrderIso, OrderIso.trans_apply, h, OrderIso.symm_apply_apply]
+  exact withBotFaceOrderIso_bot _
+
+/-- Corresponding nonempty faces have the same prescribed endpoint choices. -/
+theorem unitCubeFaceOrderIso_apply_coordinateFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : SimpleGraph.HammingSubcube (Fin n) Bool)
+    (F : ConvexFaceOf K (Icc (0 : Fin n → K) 1)) (hF : F.val = coordinateFace 0 a) :
+    (unitCubeFaceOrderIso hε₀ hε F).val = coordinateFace ε a := by
+  let face := subcubeFaceOrderIso (ε := (0 : K)) le_rfl (by simp) a
+  have h : unitCubeFaceTypeIso n F = withBotFaceOrderIso (K := K) (feasibleSet (0 : K) n) (↑face) := by
+    apply Subtype.ext
+    rw [unitCubeFaceTypeIso_apply, withBotFaceOrderIso_coe, hF]
+    exact (subcubeFaceOrderIso_apply le_rfl (by simp) a).symm
+  simp only [unitCubeFaceOrderIso, OrderIso.trans_apply, h, OrderIso.symm_apply_apply]
+  have hcoe : (faceOrderIso_undeformed hε₀ hε).withBotCongr (↑face) =
+      (↑(faceOrderIso_undeformed hε₀ hε face) : WithBot (NonemptyFace ε n)) := rfl
+  simp only [hcoe, withBotFaceOrderIso_coe, face, faceOrderIso_undeformed_apply, subcubeFaceOrderIso_apply]
+
 theorem unitCube_faceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
-    Nonempty (ConvexFaceOf K (Icc (0 : Fin n → K) 1) ≃o ConvexFaceOf K (feasibleSet ε n)) := by
-  rw [← feasibleSet_zero_eq_Icc]
-  obtain ⟨e, _⟩ := exists_faceOrderIso_undeformed (n := n) hε₀ hε
-  exact ⟨(withBotFaceOrderIso _).symm.trans (e.withBotCongr.trans (withBotFaceOrderIso _))⟩
+    Nonempty (ConvexFaceOf K (Icc (0 : Fin n → K) 1) ≃o ConvexFaceOf K (feasibleSet ε n)) :=
+  ⟨unitCubeFaceOrderIso hε₀ hε⟩
 
 /-- The geometric vertices of a face are the endpoint images of the vertices
 of its Hamming subcube. -/

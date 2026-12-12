@@ -2,7 +2,7 @@
   "scope": "theorem",
   "papers": [
     {
-      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. The linked scan reproduces the proceedings chapter. The earlier version is UW Mathematics Technical Report 22 (1970). Locators use the printed proceedings pagination.",
+      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. The linked scan reproduces the proceedings chapter. The earlier version is UW Mathematics Technical Report 22 (1970). The section, printed-page, and equation locators in this record are inherited and remain unverified against the scan.",
       "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf#page=1",
       "results": [
         {
@@ -21,7 +21,7 @@
           "file": "UWCommons/KleeMinty/HypercubeGraph.lean"
         },
         {
-          "reference": "§4, pp. 162–163, combinatorial equivalence to a cube. As a consequence, the shortest edge distance equals the number of unequal endpoint choices, by transport of PaperLib’s hypercube distance formula.",
+          "reference": "§4, pp. 162–163, combinatorial equivalence to a cube. As a consequence, the shortest edge distance equals the number of unequal endpoint choices, by transport of PaperLib’s hypercube distance formula. The pinned Lean Pool development supplies a related short Gray walk between two bit strings in AxQM.Concrete.grayCode.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.dist_vertexGraph",
           "file": "UWCommons/KleeMinty/HypercubeGraph.lean"
         },
@@ -36,7 +36,7 @@
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–163, combinatorial equivalence of the deformed cube and the ordinary cube. The full geometric face orders, including the empty faces, are isomorphic. The proof first identifies the nonempty faces in both regions with PaperLib’s Boolean Hamming subcubes, then adjoins the empty face.",
+          "reference": "§4, pp. 162–163, combinatorial equivalence of the deformed cube and the ordinary cube. The full geometric face orders, including the empty faces, are isomorphic. The named map unitCubeFaceOrderIso preserves the empty face and the partial assignment of every nonempty face by transport through PaperLib’s Boolean Hamming subcubes. The real version paperLib_unitCubeFaceOrderIso identifies the corresponding exposed-face orders.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.unitCube_faceOrderIso",
           "file": "UWCommons/KleeMinty/SubcubeFaces.lean"
         },
@@ -81,6 +81,11 @@
           "file": "UWCommons/KleeMinty/RealFaces.lean"
         },
         {
+          "reference": "§2, p. 160, the cube’s vertex and edge incidences. The ordered-field geometric adjacency graph over ℝ agrees with PaperLib’s polytope 1-skeleton.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.vertexGraph_eq_polytopeGraph",
+          "file": "UWCommons/KleeMinty/RealFaces.lean"
+        },
+        {
           "reference": "§4, pp. 162–163, the two affine lifts (φ(p), p) and (σ − φ(p), p) that generate the next polytope. The lifts give the convex hull of the full cube. Tau Ceti’s IsExtreme.convexHull_inter_subset restricts that hull to the endpoint vertices satisfying a face’s assigned bounds.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.convexHull_extremePoints_nonemptyFace",
           "file": "UWCommons/KleeMinty/Polytope.lean"
@@ -111,7 +116,7 @@
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–164, class (d, 2d) increasing path. Page 164 describes ‘writing down the table for d = k − 1 and then repeating it in reverse order’. For every 0 < ε < 1/2 the Lean theorem proves unique occurrence of each vertex, adjacency at consecutive indices, and StrictMono of the last coordinate from 0 at the origin to 1 at the final unit vector. The finite enumeration and reflected halves are transported from PaperLib's binary-reflected Gray code.",
+          "reference": "§4, pp. 162–164, class (d, 2d) increasing path formed by reflecting the lower-dimensional order. For every 0 < ε < 1/2 the Lean theorem proves unique occurrence of each vertex, adjacency at consecutive indices, and StrictMono of the last coordinate from 0 at the origin to 1 at the final unit vector. The finite enumeration and reflected halves are transported from PaperLib's binary-reflected Gray code.",
           "declaration": "UWCommons.KleeMinty.reflected_hamiltonian_path",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
@@ -121,12 +126,17 @@
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§7, p. 171, the system (P, Φ, φ₀) with ‘the set of restrictions to X of those coordinate functionals whose vanishing determines a facet of P’. In the class (d, 2d) normalized instance, every facet is the zero set on the cube of exactly one lifted original variable or slack.",
+          "reference": "§7, p. 171, facet variables given by restrictions of coordinates in standard form. In the class (d, 2d) normalized instance, every facet is the zero set on the cube of exactly one lifted original variable or slack.",
           "declaration": "UWCommons.KleeMinty.Chvatal.isFacet_iff_existsUnique_dictionaryFacet",
           "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
         },
         {
-          "reference": "§7, p. 171, adjacent vertices have ‘exactly one variable’ in Φₚ ∖ Φₚ′. In the normalized Chvátal program, each neighbor lies on the ray of that variable, which is positive at the neighbor while the other nonbasic variables stay zero. The local liftDictionary composes the inverse coordinate map with Frontier's withSlack and gives the units of these facet variables.",
+          "reference": "§7, p. 171, affine solution space intersected with the nonnegative orthant. The affine embedding into the lifted original and slack coordinates identifies the whole normalized feasible region with that intersection for every equivalent dictionary.",
+          "declaration": "UWCommons.KleeMinty.Chvatal.image_dictionaryFacetMap_feasibleSet",
+          "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
+        },
+        {
+          "reference": "§7, p. 171, the change of one nonbasic variable along an edge. In the normalized Chvátal program, each neighbor lies on the ray of that variable, which is positive at the neighbor while the other nonbasic variables stay zero. The local liftDictionary composes the inverse coordinate map with Frontier's withSlack and gives the units of these facet variables.",
           "declaration": "UWCommons.KleeMinty.Chvatal.adjacent_vertex_dictionaryRay",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -136,7 +146,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, pp. 171–172, ‘a simplex path is one which at each stage maximizes the nonbasic gradient.’ Page 171 defines the gradient as the objective gain divided by the value at the neighbor of the unique variable in Φₚ ∖ Φₚ′. The theorem proves this maximization in Chvátal's dictionary units for the dictionaries reached by Frontier's dantzigRun_kleeMinty.",
+          "reference": "§7, pp. 171–172, maximizing the nonbasic gradient along a simplex path. The gradient is expressed as objective gain divided by the increase in the entering variable. The theorem proves this maximization in Chvátal's dictionary units for the dictionaries reached by Frontier's dantzigRun_kleeMinty.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_maximizes_nonbasic_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -176,8 +186,13 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), the concrete class (d, 2d) witness. The normalized feasible set is full dimensional, simple, and the convex hull of the vertices visited by the normalized Frontier run. The last coordinate is the objective, the lifted slack and original variables give its exact affine inequality presentation, and each of the 2^d − 1 steps strictly maximizes the positive nonbasic gradient of §7.",
+          "reference": "§8, p. 174, equation (36), the concrete class (d, 2d) witness. HamiltonianSimplexPath requires full affine dimension, the convex hull of the visited vertices, 2d facets with d incident to every vertex, and a bijection between facets and affine variables vanishing on them. Its step condition requires geometric edge adjacency, exactly one vanishing facet variable becoming positive at each neighbor, and a chosen positive gradient strictly larger than those of the other neighbors. The gradient divides the objective difference by the increase of that variable. The proof uses the last coordinate and the lifted slack and original variables on the normalized Frontier trajectory.",
           "declaration": "UWCommons.KleeMinty.normalized_hamiltonian_simplex_path",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
+          "reference": "§7, pp. 171–172, maximum simplex path length, and §8, p. 174, equation (36), the class (d, 2d) witness. On the particular normalized cube, 2^d − 1 is also an upper bound for any strict geometric simplex path, since such paths visit distinct vertices. The normalized run attains this bound.",
+          "declaration": "UWCommons.KleeMinty.isGreatest_normalized_simplex_path_length",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
@@ -203,7 +218,7 @@
       ]
     },
     {
-      "citation": "Vašek Chvátal, Linear Programming, W. H. Freeman, 1983. Chapter 4, the triangular Klee–Minty example used by Cslib Frontier.",
+      "citation": "Vašek Chvátal, Linear Programming, W. H. Freeman, 1983. Chapter 4, the triangular Klee–Minty example identified and implemented in Samuel Schlesinger's pinned Cslib Frontier development.",
       "source": "https://books.google.com/books?vid=ISBN9780716715870",
       "results": [
         {

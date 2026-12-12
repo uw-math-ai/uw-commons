@@ -50,6 +50,21 @@ theorem feasible_iff_bounds {x : Fin n → K} :
     simp only [Fin.forall_fin_succ, feasibleOver_succ_iff, lowerBound_zero, lowerBound_succ,
       sub_zero, upperEndpointOver]
 
+omit [IsStrictOrderedRing K] in
+/-- At zero deformation, the feasible region is the ordinary unit cube. -/
+theorem feasibleSet_zero_eq_Icc (n : ℕ) :
+    feasibleSet (0 : K) n = Icc 0 1 := by
+  ext x
+  rw [mem_feasibleSet, feasible_iff_bounds]
+  have hlo (i : Fin n) : lowerBound (0 : K) i x = 0 := by
+    cases n with
+    | zero => exact i.elim0
+    | succ n =>
+      cases i using Fin.cases with
+      | zero => rw [lowerBound_zero]
+      | succ i => rw [lowerBound_succ, lowerEndpointOver, zero_mul]
+  simp only [hlo, sub_zero, mem_Icc, Pi.le_def, Pi.zero_apply, Pi.one_apply, forall_and]
+
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The bounds on coordinates in the prefix agree with those in the larger cube. -/
 theorem lowerBound_castSucc (x : Fin (n + 1) → K) (i : Fin n) :

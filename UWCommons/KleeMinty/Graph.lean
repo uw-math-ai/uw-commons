@@ -1,10 +1,10 @@
 module
 
 public import UWCommons.KleeMinty.Vertices
+public import UWCommons.KleeMinty.ConvexFace
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Ring
-import TauCeti.Analysis.Convex.Extreme
 import UWCommons.KleeMinty.PathLength
 import UWCommons.KleeMinty.Polyhedron
 
@@ -33,8 +33,8 @@ variable {n : ℕ} {ε : K}
 
 /-- The vertices `x` and `y` are adjacent if their segment is a nondegenerate face of the cube.
 A segment is convex, so Mathlib's open-segment face condition suffices. -/
-@[expose] def Adjacent (ε : K) (x y : Fin n → K) : Prop :=
-  x ≠ y ∧ IsExtreme K (feasibleSet ε n) (segment K x y)
+abbrev Adjacent (ε : K) (x y : Fin n → K) : Prop :=
+  SegmentAdjacent K (feasibleSet ε n) x y
 
 private abbrev Tight (ε : K) (x : Fin n → K) (i : Fin n) (c : Bool) : Prop :=
   (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x
@@ -191,20 +191,12 @@ theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b :
 
 omit [IsStrictOrderedRing K] in
 theorem Adjacent.symm {x y : Fin n → K} (h : Adjacent ε x y) : Adjacent ε y x := by
-  exact ⟨h.1.symm, segment_symm K x y ▸ h.2⟩
-
-private theorem left_mem_extremePoints_segment {x y : Fin n → K} (hxy : x ≠ y) :
-    x ∈ (segment K x y).extremePoints K := by
-  have h := (affineIndependent_of_ne K hxy).isExtreme_convexHull ({0} : Set (Fin 2))
-  rw [Matrix.range_cons_cons_empty, convexHull_pair, image_singleton, Matrix.cons_val_zero,
-    convexHull_singleton] at h
-  exact isExtreme_singleton.mp h
+  exact SegmentAdjacent.symm h
 
 /-- Both endpoints of a geometric edge are vertices. -/
 theorem Adjacent.mem_extremePoints {x y : Fin n → K} (h : Adjacent ε x y) :
     x ∈ (feasibleSet ε n).extremePoints K ∧ y ∈ (feasibleSet ε n).extremePoints K :=
-  ⟨h.2.extremePoints_subset_extremePoints (left_mem_extremePoints_segment h.1),
-    h.symm.2.extremePoints_subset_extremePoints (left_mem_extremePoints_segment h.1.symm)⟩
+  SegmentAdjacent.mem_extremePoints h
 
 /-- The entire adjacency relation is the graph on Boolean choices with edges given by
 a change in exactly one coordinate. -/

@@ -725,7 +725,7 @@ theorem reverse_strictGradientStep {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
 theorem vertex_terminal_eq_lastUnit (n : ℕ) :
     vertex (K := K) (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
   rw [← reflectedVertex_eq_dantzig_vertex (Nat.sub_lt (Nat.two_pow_pos _) Nat.one_pos)]
-  exact reflectedVertex_terminal (by norm_num) tenth_lt_half n
+  exact reflectedVertex_terminal (1 / 10) n
 
 /-- The normalized objective attains one at the final dictionary. -/
 theorem vertex_terminal_last (n : ℕ) : vertex (K := K) (n + 1) (2 ^ (n + 1) - 1) (Fin.last n) = 1 := by
@@ -907,6 +907,29 @@ theorem normalized_hamiltonian_simplex_path (n : ℕ) :
   · intro F
     simpa only [facetVar, dictionaryFacetVariable_apply, dictionaryFacet, P] using
       (isFacet_iff_existsUnique_dictionaryFacet (F := F))
+
+/-- The normalized run attains the maximum possible length on its cube.
+Any strict geometric simplex path on this cube, with any affine objective and
+facet variables, is bounded by the same number of vertices minus one. -/
+theorem isGreatest_normalized_simplex_path_length (n : ℕ) :
+    let d := n + 1
+    let P := feasibleSet (1 / 10 : K) d
+    IsGreatest {k : ℕ | ∃ (objective : (Fin d → K) →ᵃ[K] K)
+        (facetVar : Fin (d + d) → (Fin d → K) →ᵃ[K] K)
+        (path : Fin (k + 1) → Fin d → K), GeometricSimplexPath P objective facetVar path}
+      (2 ^ d - 1) := by
+  dsimp only
+  have hw := normalized_dantzig_worst_case (K := K) (n + 1)
+  have hrange : (feasibleSet (1 / 10 : K) (n + 1)).extremePoints K =
+      range (fun i : Fin (2 ^ (n + 1)) => normalizedVisit (K := K) (n + 1) i) :=
+    Set.ext hw.extreme_iff
+  have hfinite : ((feasibleSet (1 / 10 : K) (n + 1)).extremePoints K).Finite :=
+    hrange.symm ▸ finite_range _
+  refine ⟨⟨_, _, _, (normalized_hamiltonian_simplex_path (K := K) n).toGeometricSimplexPath⟩, ?_⟩
+  rintro k ⟨_, _, _, hpath⟩
+  have hlt := hpath.length_lt_ncard hfinite
+  rw [hrange, ncard_range_of_injective hw.distinct, Nat.card_fin] at hlt
+  omega
 
 /-- The real witness for Klee and Minty's §8, equation (36). For each positive
 dimension `d`, a simple real `d`-polytope with `d + d` facets has a simplex path of

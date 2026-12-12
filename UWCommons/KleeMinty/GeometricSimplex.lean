@@ -13,6 +13,13 @@ Klee and Minty, *How Good Is the Simplex Algorithm?*, §7, pp. 171–172,
 measure the gradient of an edge by dividing its objective gain by the
 change in the unique facet variable that becomes positive. A strict
 simplex step takes the unique positive maximum of these gradients.
+
+`HamiltonianSimplexPath` records the dimensional and simplicity hypotheses
+and the affine facet presentation. Its `step` field compares neighbors whose
+segments are faces. For an edge from `x` to `y` the index `u` has value zero
+at `x` and positive value at `y`, so the denominator is the change
+`facetVar u y`. The strict comparison certifies a unique Dantzig choice.
+The `visits` field says the trajectory covers the full vertex set.
 -/
 
 public section
@@ -33,12 +40,12 @@ gain is measured per unit of this variable at the neighbor. -/
 @[expose] def IsStrictSimplexStep {d m : ℕ} (P : Set (Fin d → K))
     (objective : (Fin d → K) →ᵃ[K] K) (facetVar : Fin m → (Fin d → K) →ᵃ[K] K)
     (x z : Fin d → K) : Prop :=
-  let neighbor y := x ≠ y ∧ IsExtreme K P (segment K x y)
-  let leaving u y := facetVar u x = 0 ∧ 0 < facetVar u y
+  let neighbor := SegmentAdjacent K P x
+  let entering u y := facetVar u x = 0 ∧ 0 < facetVar u y
   let gradient u y := (objective y - objective x) / facetVar u y
-  (∀ y, neighbor y → ∃! u, leaving u y) ∧
+  (∀ y, neighbor y → ∃! u, entering u y) ∧
     ∃ s, facetVar s x = 0 ∧ neighbor z ∧ 0 < facetVar s z ∧ 0 < gradient s z ∧
-      ∀ y, neighbor y → y ≠ z → ∀ u, leaving u y → gradient u y < gradient s z
+      ∀ y, neighbor y → y ≠ z → ∀ u, entering u y → gradient u y < gradient s z
 
 /-- The objective strictly increases on a strict simplex step. -/
 theorem IsStrictSimplexStep.objective_lt (h : IsStrictSimplexStep P objective facetVar x z) :

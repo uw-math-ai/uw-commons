@@ -1,7 +1,8 @@
 module
 
-public import PaperLib.Analysis.PolyhedralBanach.Polytope
+public import PaperLib.Analysis.PolyhedralBanach.Skeleton
 public import UWCommons.KleeMinty.FaceDimension
+public import UWCommons.KleeMinty.HypercubeGraph
 import UWCommons.KleeMinty.Hull
 
 /-!
@@ -32,6 +33,39 @@ theorem isPolytope_feasibleSet (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
 theorem paperLib_isFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     Convex.IsFace (feasibleSet ε n) F ↔ Convex ℝ F ∧ IsExtreme ℝ (feasibleSet ε n) F :=
   (isPolytope_feasibleSet hε₀ hε).isFace_iff_convex_and_isExtreme
+
+/-- Identify the full real face order with PaperLib's exposed-face subtype,
+as used in `PaperLib.Combinatorics.OrientedMatroid.ConeFacePoset`. -/
+def paperLib_faceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    ConvexFaceOf ℝ (feasibleSet ε n) ≃o {F : Set (Fin n → ℝ) // Convex.IsFace (feasibleSet ε n) F} where
+  toEquiv := Equiv.subtypeEquivRight fun _ => (paperLib_isFace_iff hε₀ hε).symm
+  map_rel_iff' := Iff.rfl
+
+@[simp] theorem paperLib_faceOrderIso_apply (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (F : ConvexFaceOf ℝ (feasibleSet ε n)) :
+    (paperLib_faceOrderIso hε₀ hε F).val = F.val := by
+  unfold paperLib_faceOrderIso
+  rfl
+
+/-- The real cube and its deformation have isomorphic exposed-face orders. -/
+noncomputable def paperLib_unitCubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    {F : Set (Fin n → ℝ) // Convex.IsFace (Icc 0 1) F} ≃o
+      {F : Set (Fin n → ℝ) // Convex.IsFace (feasibleSet ε n) F} :=
+  let ordinary : {F : Set (Fin n → ℝ) // Convex.IsFace (Icc 0 1) F} ≃o
+      ConvexFaceOf ℝ (Icc (0 : Fin n → ℝ) 1) :=
+    { toEquiv := Equiv.subtypeEquivRight fun F => by
+        rw [← feasibleSet_zero_eq_Icc]
+        exact paperLib_isFace_iff (ε := 0) le_rfl (by norm_num)
+      map_rel_iff' := Iff.rfl }
+  ordinary.trans ((unitCubeFaceOrderIso hε₀ hε).trans (paperLib_faceOrderIso hε₀ hε))
+
+/-- The segment-face graph over the reals is PaperLib's polytope 1-skeleton. -/
+theorem vertexGraph_eq_polytopeGraph (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    vertexGraph ε n = Convex.polytopeGraph (feasibleSet ε n) := by
+  ext x y
+  rw [vertexGraph_adj, Convex.polytopeGraph_adj, paperLib_isFace_iff hε₀ hε]
+  change (x.val ≠ y.val ∧ IsExtreme ℝ (feasibleSet ε n) (segment ℝ x.val y.val)) ↔ _
+  simp only [convex_segment (𝕜 := ℝ) x.val y.val, true_and]
 
 /-- The affine dimension of the feasible region is exactly its ambient dimension. -/
 theorem affineDim_feasibleSet (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
