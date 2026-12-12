@@ -16,7 +16,7 @@ Combining this fact with the active-bound characterization identifies the
 whole geometric graph with the usual cube graph. The bridge to PaperLib's
 graph API is in `UWCommons.KleeMinty.HypercubeGraph`.
 For the motivating construction, see Klee and Minty, *How Good Is the
-Simplex Algorithm?* ([proceedings scan][KleeMinty]).
+Simplex Algorithm?* ([source scan][KleeMinty]).
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
@@ -27,7 +27,7 @@ open Set UWCommons.KleeMinty.ConvexGeometry
 
 namespace UWCommons.KleeMinty.DeformedCube
 
-variable {K : Type*} [Field K] [LinearOrder K]
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 variable {n : ℕ} {ε : K}
 
@@ -45,8 +45,6 @@ abbrev Adjacent (ε : K) (x y : Fin n → K) : Prop :=
 
 @[simp] theorem vertexGraph_adj (x y : (feasibleSet ε n).extremePoints K) :
     (vertexGraph ε n).Adj x y ↔ Adjacent ε x.val y.val := Iff.rfl
-
-variable [IsStrictOrderedRing K]
 
 private abbrev Tight (ε : K) (x : Fin n → K) (i : Fin n) (c : Bool) : Prop :=
   (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x
@@ -174,7 +172,6 @@ theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b :
     rw [segment_eq_of_one_choice hε₀ hε hk hsame]
     exact isExtreme_coordinateFace ε _
 
-omit [IsStrictOrderedRing K] in
 theorem Adjacent.symm {x y : Fin n → K} (h : Adjacent ε x y) : Adjacent ε y x := by
   exact SegmentAdjacent.symm h
 

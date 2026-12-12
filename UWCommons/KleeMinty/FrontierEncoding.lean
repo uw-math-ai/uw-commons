@@ -1,20 +1,23 @@
 module
 
 public import CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
+public import UWCommons.KleeMinty.FacetIndex
 import all CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
+import Mathlib.Tactic.NormNum
 
 /-!
 # Encoding equations for the pinned Frontier simplex module
 
 Samuel Schlesinger's Cslib Frontier development is licensed under Apache 2.0.
-At revision `3edaa3e`, the definitions `flipped` and `var` are public,
-and their bodies are unexposed. These two equations provide the interface
-that the normalized dictionary proofs need from those bodies.
+At revision `3edaa3e`, the definitions `flipped`, `var`, `pair`, `cost` and
+`bitSign` are public with unexposed bodies. This module provides the encoding
+equations and the reduced-cost magnitude needed by the normalized dictionary
+proofs.
 -/
 
 public section
 
-open Cslib.Algorithms.Lean.Simplex.KleeMinty
+open Cslib.Algorithms.Lean.Simplex Cslib.Algorithms.Lean.Simplex.KleeMinty
 
 namespace UWCommons.KleeMinty.Chvatal
 
@@ -25,5 +28,22 @@ theorem frontier_flipped_eq (N k : ℕ) :
 theorem frontier_var_eq {n : ℕ} (i : Fin n) (b : Bool) :
     var i b = (if b then Fin.castAdd n i else Fin.natAdd n i) := by
   rw [var]
+
+private theorem frontier_pair_eq {n : ℕ} (u : Fin (n + n)) : pair u = variablePair u := by
+  cases u using Fin.addCases with
+  | left i => exact (pair_castAdd i).trans (variablePair_castAdd i).symm
+  | right i => exact (pair_natAdd i).trans (variablePair_natAdd i).symm
+
+/-- Frontier's explicit reduced cost differs from the indicated power of ten
+by two signs. Its variable pair is the corresponding normalized coordinate. -/
+theorem abs_objCoeff_eq_pow {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {n N : ℕ} {u : Fin (n + n)} (hu : u ∉ (dict n N : Dictionary (Fin (n + n)) K).basis) :
+    |(dict n N : Dictionary (Fin (n + n)) K).objCoeff u| = 10 ^ (n - 1 - (variablePair u : ℕ)) := by
+  have hu' := fun h => hu (mem_dict_basis.mpr h)
+  have hsign (k : ℕ) : |(bitSign N k : K)| = 1 := by
+    rw [bitSign]
+    split <;> simp
+  rw [dict_objCoeff hu', frontier_pair_eq, cost, abs_mul, abs_mul, hsign, hsign,
+    mul_one, mul_one, abs_of_nonneg (pow_nonneg (by norm_num : (0 : K) ≤ 10) _)]
 
 end UWCommons.KleeMinty.Chvatal

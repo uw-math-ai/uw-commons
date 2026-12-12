@@ -22,8 +22,9 @@ are the original coordinates and one slack per row. Mathlib’s exponential grow
 bound and Cslib Frontier’s
 `dantzigRun_kleeMinty` give eventual exhaustion of any polynomial pivot budget
 in these two counts along the cube family. This gives the polynomial-budget
-consequence announced on p. 159 of Klee and Minty's *How Good Is the Simplex
-Algorithm?* from the cube bound on p. 174, equation (36) ([proceedings scan][KleeMinty]).
+consequence of the exponential cube example in Klee and Minty's *How Good Is
+the Simplex Algorithm?* ([source scan][KleeMinty]). The inherited locators are
+§1, p. 159, and §8, p. 174, equation (36), unverified against the scan.
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/

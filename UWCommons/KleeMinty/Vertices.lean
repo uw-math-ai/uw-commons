@@ -10,8 +10,9 @@ public import UWCommons.KleeMinty.Convex
 
 Victor Klee and George J. Minty, *How Good Is the Simplex Algorithm?*,
 UW Mathematics Technical Report 22 (1970). The proceedings version appeared in
-*Inequalities III* (1972), pp. 159–175. The inherited locators are §2, p. 160, for vertices, and §4, pp. 162–164, for the deformed cube.
-[Proceedings scan][KleeMinty].
+*Inequalities III* (1972), pp. 159–175 ([source scan][KleeMinty]). The inherited
+locators, unverified against the scan, are §2, p. 160, for vertices and
+§4, pp. 162–164, for the deformed cube.
 
 The first coordinate varies over `[0, 1]` and each subsequent coordinate over
 `[ε * x, 1 - ε * x]`, where `x` is its predecessor. Every extreme point is

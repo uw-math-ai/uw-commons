@@ -79,30 +79,23 @@ noncomputable def hypercubeNeighborEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) 
 /-- Flipping the choice at each coordinate enumerates the geometric neighbors. -/
 noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
     Fin n ≃ {y : Fin n → K // Adjacent ε (endpointPointOver ε a) y} := by
-  have adj_iff (b : Fin n → Bool) :
-      (SimpleGraph.hypercubeGraph n).Adj a b ↔ ∃ i, b = flipChoice a i := by
-    simpa only [flipChoice] using
-      (SimpleGraph.hypercubeGraph_adj_iff_exists_update_not (x := a) (y := b))
-  refine (Equiv.ofBijective
-    (fun i => (⟨flipChoice a i, (adj_iff _).mpr ⟨i, rfl⟩⟩ :
-      (SimpleGraph.hypercubeGraph n).neighborSet a)) ⟨?_, ?_⟩).trans
-    (hypercubeNeighborEquiv hε₀ hε a)
+  refine Equiv.ofBijective
+    (fun i => ⟨endpointPointOver ε (flipChoice a i), adjacent_flipChoice hε₀ hε a i⟩) ⟨?_, ?_⟩
   · intro i j h
-    have hchoices : flipChoice a i = flipChoice a j := congrArg Subtype.val h
-    have hflip : Function.update a i (!a i) = Function.update a j (!a j) := by
-      simpa only [flipChoice] using hchoices
-    rcases Function.update_eq_update_iff.mp hflip with ⟨hij, _⟩ | ⟨hi, _⟩
-    · exact hij
-    · exact (Bool.not_ne_self (a i) hi).elim
-  · rintro ⟨b, hb⟩
-    obtain ⟨i, rfl⟩ := (adj_iff b).mp hb
-    exact ⟨i, rfl⟩
+    have hchoices := endpointPoint_injective_of_lt_half hε₀ hε n (congrArg Subtype.val h)
+    by_contra hij
+    have hi := congrFun hchoices i
+    rw [flipChoice_same, flipChoice_of_ne a hij] at hi
+    exact Bool.not_ne_self (a i) hi
+  · rintro ⟨y, hy⟩
+    obtain ⟨i, hi⟩ := (adjacent_endpointPoint_iff_exists_flipChoice hε₀ hε a y).mp hy
+    exact ⟨i, Subtype.ext hi⟩
 
 @[simp] theorem endpointNeighbors_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Bool) (i : Fin n) :
     (endpointNeighbors hε₀ hε a i).val = endpointPointOver ε (flipChoice a i) := by
   unfold endpointNeighbors
-  exact hypercubeNeighborEquiv_apply_val hε₀ hε a _
+  rfl
 
 /-- Every geometric vertex has degree `n`. -/
 theorem card_neighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → K}

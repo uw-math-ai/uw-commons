@@ -6,9 +6,12 @@ public import UWCommons.KleeMinty.Simplex
 /-!
 # The real simplex lower bound
 
-Klee and Minty's *How Good Is the Simplex Algorithm?*, §8, p. 174, equation (36),
-gives `Ξ(d, 2d) ≥ 2 ^ d - 1`. The normalized simplex trajectory supplies
-the witness over Mathlib's real field.
+The Klee–Minty simplex-path lower bound `Ξ(d, 2d) ≥ 2 ^ d - 1` asks for
+a full-dimensional simple real polytope with `2 * d` facets supporting
+a simplex path of at least `2 ^ d - 1` steps in each positive dimension `d`.
+The normalized simplex trajectory supplies a witness of exactly that length.
+The inherited locator in Klee and Minty's *How Good Is the Simplex Algorithm?*
+is §8, p. 174, equation (36), unverified against the source scan.
 -/
 
 public section

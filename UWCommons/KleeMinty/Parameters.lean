@@ -143,11 +143,13 @@ theorem intervalParameter_parameterPoint (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) 
 
 /-- Successive interpolation is a bijection between the two feasible regions. -/
 def parameterEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
-    {t : Fin n → K // ∀ i, t i ∈ Icc 0 1} ≃ feasibleSet ε n where
-  toFun t := ⟨parameterPoint ε t.1, feasible_parameterPoint hε₀ hε t.2⟩
-  invFun x := ⟨intervalParameter ε x.1, intervalParameter_mem_Icc hε₀ hε x.2⟩
+    Icc (0 : Fin n → K) 1 ≃ feasibleSet ε n where
+  toFun t := ⟨parameterPoint ε t.1, feasible_parameterPoint hε₀ hε (fun i => ⟨t.2.1 i, t.2.2 i⟩)⟩
+  invFun x := ⟨intervalParameter ε x.1,
+    ⟨fun i => (intervalParameter_mem_Icc hε₀ hε x.2 i).1,
+      fun i => (intervalParameter_mem_Icc hε₀ hε x.2 i).2⟩⟩
   left_inv t := Subtype.ext (intervalParameter_parameterPoint hε₀ hε
-    (feasible_parameterPoint hε₀ hε t.2))
+    (feasible_parameterPoint hε₀ hε (fun i => ⟨t.2.1 i, t.2.2 i⟩)))
   right_inv x := Subtype.ext (parameterPoint_intervalParameter hε₀ hε x.2)
 
 /-- The bijection from the ordinary cube changes each coordinate by at most

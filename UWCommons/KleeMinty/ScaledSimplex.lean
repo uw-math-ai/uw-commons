@@ -3,8 +3,8 @@ module
 public import UWCommons.KleeMinty.GeometricSimplex
 public import UWCommons.KleeMinty.ReflectedPath
 public import UWCommons.KleeMinty.ScaledFacets
+import UWCommons.KleeMinty.FaceDimension
 import UWCommons.KleeMinty.Hull
-import UWCommons.KleeMinty.HypercubeGraph
 import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
 import Mathlib.Tactic.FieldSimp
 
@@ -17,7 +17,8 @@ Scaling each pair of facet variables at zero-based coordinate `i` by
 `(ε ^ (2 * i))⁻¹` makes the smallest improving coordinate the unique
 largest-gradient choice. The same scales work in reverse for the negated
 objective, as in the symmetric simplex construction in §7, pp. 172–173,
-equations (31) and (33)–(35).
+equations (31) and (33)–(35). These locators are inherited and unverified
+against the source scan.
 -/
 
 public section
@@ -228,15 +229,19 @@ theorem reflected_hamiltonian_simplex_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) 
       step := ?_
       full_dimensional := affineSpan_feasibleSet_eq_top hε₀.le hε
       polytope := ?_
-      facets := (card_facets hε₀.le hε d).trans (two_mul d)
-      simple := fun _ hx => card_facets_containing_vertex hε₀.le hε hx
+      facets := ?_
+      simple := ?_
       presentation := fun x => (forall_scaledFacetVariable_nonneg_iff (reflectedFacetWeight_pos hε₀) x).symm
-      facet_variables := fun _ => isFacet_iff_existsUnique_scaledFacetVariable hε₀.le hε
-        (reflectedFacetWeight_pos hε₀)
-      visits := hvisit }
+      facet_variables := fun _ => (isFacetOf_feasibleSet_iff hε₀.le hε).trans
+        (isFacet_iff_existsUnique_scaledFacetVariable hε₀.le hε (reflectedFacetWeight_pos hε₀)) }
   · intro i
     exact (reflected_symmetric_simplex_step hε₀ hε i.isLt).1
   · rw [hvisit, hverts]
     exact feasibleSet_eq_convexHull_endpointPoints hε₀.le hε
+  · simp_rw [isFacetOf_feasibleSet_iff hε₀.le hε]
+    exact (card_facets hε₀.le hε d).trans (two_mul d)
+  · intro x hx
+    simp_rw [isFacetOf_feasibleSet_iff hε₀.le hε]
+    exact card_facets_containing_vertex hε₀.le hε hx
 
 end UWCommons.KleeMinty

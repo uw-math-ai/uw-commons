@@ -2,7 +2,7 @@
   "scope": "theorem",
   "papers": [
     {
-      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. The earlier version is UW Mathematics Technical Report 22 (1970). The locators use the printed proceedings pagination. The scope is the combinatorial cube construction of §4 and the Dantzig lower bound for the class (d, 2d) of §§7–8, with ordered-field and dictionary refinements.",
+      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. The earlier version is UW Mathematics Technical Report 22 (1970). The section, printed-page and equation locators are inherited and unverified against the linked scan, including equations (31) and (33)–(36). The scope is the combinatorial cube construction of §4 and the Dantzig lower bound for the class (d, 2d) of §§7–8, with ordered-field and dictionary refinements.",
       "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf#page=1",
       "results": [
         {
@@ -72,7 +72,7 @@
         },
         {
           "reference": "§2, p. 160, a facet is a face of codimension one. The theorem identifies the maximal proper faces of the deformed cube with its faces of affine dimension d − 1, with no facets in dimension zero.",
-          "declaration": "UWCommons.KleeMinty.DeformedCube.isFacet_iff_finrank_direction_add_one",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.isFacetOf_feasibleSet_iff",
           "file": "UWCommons/KleeMinty/FaceDimension.lean"
         },
         {
@@ -226,7 +226,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), with the rule from §7, pp. 171–172, and normalized region from §4, p. 163. Over every linearly ordered field, Frontier’s slack-start trajectory takes exactly 2^d − 1 edge pivots and visits all 2^d vertices of the ε = 1/10 cube once. Dantzig entering selects a nonbasic variable with largest positive reduced cost, and the leaving rule minimizes rhs i / −coeff i s among basic rows with coeff i s < 0. Both rules break ties by smallest variable index. The pivot_gradient field requires a strictly positive entering-variable value in the next dictionary and compares only neighbors with a strictly positive entering-variable value. Gradient and leaving-ratio comparisons are strict along the entire run. In positive dimension the last coordinate strictly increases from zero at the origin to the unique maximum of one. Dimension zero has one vertex and no pivots. Frontier supplies the run and unnormalized optimum.",
+          "reference": "§8, p. 174, equation (36), with the rule from §7, pp. 171–172, and normalized region from §4, p. 163. Over every linearly ordered field, Frontier’s slack-start trajectory takes exactly 2^d − 1 edge pivots and visits all 2^d vertices of the ε = 1/10 cube once. Dantzig entering selects a nonbasic variable with largest positive reduced cost, and the leaving rule minimizes rhs i / −coeff i s among basic rows with coeff i s < 0. Both rules break ties by smallest variable index. The pivot_gradient field requires a strictly positive entering-variable value in the next dictionary and compares only neighbors with a strictly positive entering-variable value. Gradient and leaving-ratio comparisons are strict along the entire run. In positive dimension improving gives strict increase, optimal gives the greatest last-coordinate value over the full feasible set, and unique_optimum identifies its only maximizer. The last coordinate starts at zero and ends at one. Dimension zero has one vertex and no pivots. Frontier supplies the run and unnormalized optimum.",
           "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },

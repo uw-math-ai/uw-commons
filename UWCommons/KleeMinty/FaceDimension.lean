@@ -152,6 +152,18 @@ theorem isFacet_iff_finrank_direction_add_one (hε₀ : 0 ≤ ε) (hε : ε < 1 
   have h := ncard_specifiedBounds_add_dim a
   omega
 
+/-- For the deformed cube, maximal proper faces agree with geometric facets. -/
+theorem isFacetOf_feasibleSet_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {F : Set (Fin n → K)} :
+    ConvexGeometry.IsFacetOf K (feasibleSet ε n) F ↔ IsFacet ε F := by
+  rw [ConvexGeometry.IsFacetOf, affineSpan_feasibleSet_eq_top hε₀ hε,
+    AffineSubspace.direction_top, finrank_top, Module.finrank_fin_fun]
+  constructor
+  · rintro ⟨hF, hdim⟩
+    exact (isFacet_iff_finrank_direction_add_one hε₀ hε ⟨F, hF.1, hF.2.1, hF.2.2.1⟩).mpr hdim
+  · intro h
+    exact ⟨h.1, (isFacet_iff_finrank_direction_add_one hε₀ hε
+      ⟨F, h.1.1, h.1.2.1, h.1.2.2.1⟩).mp h⟩
+
 /-- The nondegenerate segment faces used to define adjacency are exactly the
 one-dimensional faces. -/
 theorem exists_adjacent_segment_iff_finrank_eq_one (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)

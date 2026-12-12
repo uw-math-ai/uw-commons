@@ -43,6 +43,16 @@ theorem scaledFacetVariable_apply (w : Fin n → K) (j : Fin n × Bool) (x : Fin
   simp only [constraintSlack_apply, constraintNormal_true_apply, ite_true]
   ring
 
+theorem scaledFacetVariable_eq_zero_iff (x : Fin n → K) (i : Fin n) (b : Bool) (hw : w i ≠ 0) :
+    scaledFacetVariable ε w (facetIndex n (i, b)) x = 0 ↔
+      x i = if b then 1 - lowerBound ε i x else lowerBound ε i x := by
+  cases b
+  · rw [scaledFacetVariable_lower]
+    simp [hw, sub_eq_zero]
+  · rw [scaledFacetVariable_upper]
+    simp only [mul_eq_zero, hw, false_or, sub_eq_zero, ite_true]
+    exact eq_comm
+
 variable [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The bounds present the cube by nonnegativity in the scaled facet coordinates. -/
@@ -63,21 +73,11 @@ theorem forall_scaledFacetVariable_nonneg_iff (hw : ∀ i, 0 < w i) (x : Fin n �
     · rw [scaledFacetVariable_upper]
       exact mul_nonneg (hw i).le (sub_nonneg.mpr (h i).2)
 
-theorem scaledFacetVariable_eq_zero_iff (hw : ∀ i, 0 < w i) (x : Fin n → K) (i : Fin n) (b : Bool) :
-    scaledFacetVariable ε w (facetIndex n (i, b)) x = 0 ↔
-      x i = if b then 1 - lowerBound ε i x else lowerBound ε i x := by
-  cases b
-  · rw [scaledFacetVariable_lower]
-    simp [(hw i).ne', sub_eq_zero]
-  · rw [scaledFacetVariable_upper]
-    simp only [mul_eq_zero, (hw i).ne', false_or, sub_eq_zero, ite_true]
-    exact eq_comm
-
 /-- The scaled variable vanishes at an endpoint vertex precisely on its chosen bound. -/
 theorem scaledFacetVariable_endpointPoint_eq_zero_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (hw : ∀ i, 0 < w i) (a : Fin n → Bool) (i : Fin n) (b : Bool) :
     scaledFacetVariable ε w (facetIndex n (i, b)) (endpointPointOver ε a) = 0 ↔ a i = b := by
-  rw [scaledFacetVariable_eq_zero_iff hw, ← mem_activeSet_iff_bound]
+  rw [scaledFacetVariable_eq_zero_iff _ _ _ (hw i).ne', ← mem_activeSet_iff_bound]
   exact tight_endpointPoint_iff hε₀ hε a i b
 
 private theorem scaledFacetVariable_flipChoice_pos (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
@@ -112,12 +112,13 @@ theorem scaledFacetVariable_entering_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     exact ⟨(scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε hw a i (a i)).mpr rfl,
       scaledFacetVariable_flipChoice_pos hε₀ hε hw a i⟩
 
+omit [IsStrictOrderedRing K] in
 /-- Intersecting the zero set of a scaled variable with the cube gives its bound face. -/
 theorem scaledFacetVariable_zero_face (hw : ∀ i, 0 < w i) (j : Fin n × Bool) :
     {x ∈ feasibleSet ε n | scaledFacetVariable ε w (facetIndex n j) x = 0} = singleBoundFace ε j := by
   rcases j with ⟨i, b⟩
   ext x
-  rw [mem_ofPred_eq, mem_singleBoundFace_iff, scaledFacetVariable_eq_zero_iff hw]
+  rw [mem_ofPred_eq, mem_singleBoundFace_iff, scaledFacetVariable_eq_zero_iff _ _ _ (hw i).ne']
 
 /-- Every geometric facet is the zero set on the cube of exactly one scaled variable. -/
 theorem isFacet_iff_existsUnique_scaledFacetVariable (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)

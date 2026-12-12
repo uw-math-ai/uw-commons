@@ -119,18 +119,32 @@ theorem reflectedVertex_zero (ε : K) (n : ℕ) : reflectedVertex ε n 0 = 0 := 
   intro i
   simp [reflectedChoices]
 
+/-- The Gray-code indices parametrize the geometric vertices of the cube. -/
+noncomputable def reflectedVertexEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
+    Fin (2 ^ n) ≃ (feasibleSet ε n).extremePoints K :=
+  (Equiv.ofBijective _ (reflectedChoices_bijective n)).trans (endpointVertexEquiv hε₀ hε)
+
+@[simp] theorem reflectedVertexEquiv_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (i : Fin (2 ^ n)) :
+    (reflectedVertexEquiv hε₀ hε n i).val = reflectedVertex ε n i := by
+  simp [reflectedVertexEquiv, reflectedVertex]
+
 /-- Every geometric vertex is covered by the reflected sequence. -/
 theorem mem_extremePoints_iff_reflectedVertex (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → K} :
     x ∈ (feasibleSet ε n).extremePoints K ↔ ∃ i : Fin (2 ^ n), reflectedVertex ε n i = x := by
-  rw [mem_extremePoints_iff hε₀ hε]
-  refine ⟨fun ⟨a, ha⟩ => ?_, fun ⟨i, hi⟩ => ⟨reflectedChoices n i, hi⟩⟩
-  obtain ⟨i, hi⟩ := (reflectedChoices_bijective n).2 a
-  exact ⟨i, (congrArg (endpointPointOver ε) hi).trans ha⟩
+  constructor
+  · intro hx
+    obtain ⟨i, hi⟩ := (reflectedVertexEquiv hε₀ hε n).surjective ⟨x, hx⟩
+    exact ⟨i, (reflectedVertexEquiv_apply_val hε₀ hε i).symm.trans (congrArg Subtype.val hi)⟩
+  · rintro ⟨i, rfl⟩
+    rw [← reflectedVertexEquiv_apply_val hε₀ hε i]
+    exact (reflectedVertexEquiv hε₀ hε n i).property
 
 theorem reflectedVertex_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
     Function.Injective (fun i : Fin (2 ^ n) => reflectedVertex ε n i) := by
   intro a b h
-  exact (reflectedChoices_bijective n).1 (endpointPoint_injective_of_lt_half hε₀ hε n h)
+  apply (reflectedVertexEquiv hε₀ hε n).injective
+  exact Subtype.ext (by simpa only [reflectedVertexEquiv_apply_val] using h)
 
 /-- Consecutive reflected vertices are joined by a geometric edge for every allowed deformation. -/
 theorem adjacent_reflectedVertex_succ (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {N : ℕ}
@@ -224,16 +238,6 @@ theorem reflected_hamiltonian_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ
   rw [mem_extremePoints_iff_reflectedVertex hε₀.le hε]
   exact ⟨fun ⟨i, hi⟩ => ⟨i, hi, fun j hj => reflectedVertex_injective hε₀.le hε _ (hj.trans hi.symm)⟩,
     ExistsUnique.exists⟩
-
-/-- The Gray-code indices parametrize the geometric vertices of the cube. -/
-noncomputable def reflectedVertexEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
-    Fin (2 ^ n) ≃ (feasibleSet ε n).extremePoints K :=
-  (Equiv.ofBijective _ (reflectedChoices_bijective n)).trans (endpointVertexEquiv hε₀ hε)
-
-@[simp] theorem reflectedVertexEquiv_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (i : Fin (2 ^ n)) :
-    (reflectedVertexEquiv hε₀ hε n i).val = reflectedVertex ε n i := by
-  simp [reflectedVertexEquiv, reflectedVertex]
 
 /-- The maximum length of an increasing edge
 path on this deformed cube, allowing any linear objective, is `2 ^ d - 1`. -/

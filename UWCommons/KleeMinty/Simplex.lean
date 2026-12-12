@@ -6,7 +6,8 @@ public import UWCommons.KleeMinty.GeometricSimplex
 public import UWCommons.KleeMinty.Pivot
 public import UWCommons.KleeMinty.Polytope
 public import UWCommons.KleeMinty.ScaledSimplex
-import Mathlib.Tactic.FieldSimp
+import UWCommons.KleeMinty.FrontierEncoding
+import UWCommons.KleeMinty.Hull
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
@@ -15,10 +16,11 @@ import Mathlib.Tactic.Ring
 
 The normalized instance gives the exponential pivot count of Klee and Minty,
 *How Good Is the Simplex Algorithm?*, *Inequalities III* (1972), pp. 159–175
-([proceedings scan][KleeMinty]), using the program attributed to Chvátal's
+([source scan][KleeMinty]), using the program attributed to Chvátal's
 *Linear Programming*, Chapter 4, in Samuel Schlesinger's Cslib Frontier
-development. See §4, pp. 162–164, for the reflected cube path, §7,
-pp. 171–174, for the pivot rule, and §8, p. 174, equation (36), for the bound.
+development. The inherited locators are §4, pp. 162–164, for the reflected
+cube path, §7, pp. 171–174, for the pivot rule, and §8, p. 174, equation (36),
+for the bound. These locators are unverified against the scan.
 
 In every dimension the all-slack start takes exactly `2 ^ n - 1` pivots.
 The path traverses edges of the normalized cube at `ε = 1/10` and visits
@@ -33,9 +35,12 @@ nonbasic variables. Its `Dictionary.blandLeaving` minimizes
 `rhs i / -coeff i s` among basic rows with `coeff i s < 0` for entrant `s`.
 Both rules select the smallest variable index among tied candidates.
 Frontier supplies the exact run length, the indexed dictionaries and the
-unnormalized optimum. The linear equivalence and lifting lemmas transfer their
-solutions and objective to the concrete normalized feasible region over an
-ordered field.
+unnormalized optimum. `Chvatal.initialDictionary` is Frontier's slack
+dictionary for the triangular program, and `Chvatal.vertexDictionary` is
+Frontier's indexed dictionary. `liftDictionary` applies the inverse
+triangular coordinate map and adds the original upper-row slacks. The
+`NormalizedWorstCase.optimal` and `NormalizedWorstCase.unique_optimum` fields
+quantify over the whole normalized feasible set.
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
@@ -370,49 +375,15 @@ theorem abs_nonbasicGradient_eq_pow_div_scale {N : ℕ} (hN : N < 2 ^ (n + 1))
     (hpos : 0 < liftDictionary y u) :
     |nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y| =
       10 ^ (n - (variablePair u : ℕ)) / scale n := by
-  let i := variablePair u
-  let a := reflectedChoices (n + 1) N
-  have hsource := vertex_eq_endpointPoint (K := K) hN
-  have htarget := adjacent_eq_flip_of_nonbasic_pos hN hy hu hpos
-  have hu' : facetIndex (n + 1) (i, a i) = u :=
-    (facetIndex_eq_endpointBasicVariable i (a i)).trans
-      (eq_nonbasic_endpointBasicVariable_of_notMem hu).symm
-  have h := abs_scaledFacetGradient_flipChoice (ε := (1 / 10 : K)) tenth_nonneg tenth_lt_half
-    (w := fun j => scale j) (fun j => scale_pos j) a i
-  let x := endpointPointOver (1 / 10 : K) a
-  let z := endpointPointOver (1 / 10 : K) (flipChoice a i)
-  change |(z (Fin.last n) - x (Fin.last n)) /
-    dictionaryFacetVariable (K := K) (facetIndex (n + 1) (i, a i)) z| = _ at h
-  dsimp only [x, z] at h
-  rw [hu', dictionaryFacetVariable_apply, ← htarget, ← hsource] at h
-  change |(y (Fin.last n) - vertex (K := K) (n + 1) N (Fin.last n)) / liftDictionary y u| = _
-  rw [h]
-  have hscale : scale n = scale i * ((10 : K) ^ (n - (i : ℕ))) ^ 2 := by
-    calc
-      (scale n : K) = scale i * 100 ^ (n - (i : ℕ)) := by
-        rw [scale, scale, ← pow_add, Nat.add_sub_of_le (Nat.le_of_lt_succ i.isLt)]
-      _ = _ := by rw [← pow_mul, Nat.mul_comm, pow_mul]; norm_num
-  change (1 / 10 : K) ^ (n - i.val) / scale i = 10 ^ (n - i.val) / scale n
-  rw [hscale, div_pow, one_pow]
-  field_simp [(scale_pos (K := K) i).ne', pow_ne_zero _ (by norm_num : (10 : K) ≠ 0)]
-
-/-- Reduced-cost magnitudes follow from the geometric slopes in dictionary units. -/
-theorem abs_objCoeff_eq_pow (hN : N < 2 ^ n) {u : Fin (n + n)}
-    (hu : u ∉ (vertexDictionary (K := K) n N).basis) :
-    |(vertexDictionary (K := K) n N).objCoeff u| = 10 ^ (n - 1 - (variablePair u : ℕ)) := by
-  cases n with
-  | zero => exact u.elim0
-  | succ n =>
-    obtain ⟨y, ⟨hy, hpos⟩, _⟩ := nonbasic_pos_at_unique_neighbor hN hu
-    have h := abs_nonbasicGradient_eq_pow_div_scale hN hy hu hpos
-    rw [nonbasicGradient_eq_scaled_objCoeff hN hy hu hpos, abs_div, abs_of_pos (scale_pos (K := K) n)] at h
-    exact (div_left_inj₀ (scale_pos n).ne').mp h
+  rw [nonbasicGradient_eq_scaled_objCoeff hN hy hu hpos, abs_div, abs_objCoeff_eq_pow hu,
+    abs_of_pos (scale_pos (K := K) n)]
+  rfl
 
 /-- Distinct nonbasic variables have distinct absolute reduced costs. -/
-theorem objCoeff_abs_injective_on_nonbasic (hN : N < 2 ^ n) {u v : Fin (n + n)}
+theorem objCoeff_abs_injective_on_nonbasic {u v : Fin (n + n)}
     (hu : u ∉ (vertexDictionary (K := K) n N).basis) (hv : v ∉ (vertexDictionary (K := K) n N).basis)
     (h : |(vertexDictionary (K := K) n N).objCoeff u| = |(vertexDictionary (K := K) n N).objCoeff v|) : u = v := by
-  rw [abs_objCoeff_eq_pow hN hu, abs_objCoeff_eq_pow hN hv] at h
+  rw [abs_objCoeff_eq_pow hu, abs_objCoeff_eq_pow hv] at h
   have he := (pow_right_inj₀ (by norm_num : (0 : K) < 10) (by norm_num)).mp h
   have hp : variablePair u = variablePair v := by
     apply Fin.ext
@@ -706,7 +677,10 @@ theorem normalized_hamiltonian_simplex_path (n : ℕ) :
 
 /-- The normalized run attains the maximum possible length on its cube.
 Any strict geometric simplex path on this cube, with any affine objective and
-facet variables, is bounded by the same number of vertices minus one. -/
+facet variables indexed by `Fin (d + d)`, is bounded by the same number of
+vertices minus one. This indexing matches the two facet variables per
+coordinate of the attaining Chvátal path. The upper bound itself follows
+from `GeometricSimplexPath.length_lt_ncard` for any variable index type. -/
 theorem isGreatest_normalized_simplex_path_length (n : ℕ) :
     let d := n + 1
     let P := feasibleSet (1 / 10 : K) d

@@ -225,8 +225,10 @@ omit [IsStrictOrderedRing K] in
 /-- The proper faces of the deformed cube. -/
 abbrev IsProperFace (ε : K) (F : Set (Fin n → K)) : Prop := IsProperFaceOf K (feasibleSet ε n) F
 
-/-- The facets of the deformed cube. -/
-abbrev IsFacet (ε : K) (F : Set (Fin n → K)) : Prop := IsFacetOf K (feasibleSet ε n) F
+/-- The maximal proper faces of the deformed cube. For `0 ≤ ε < 1 / 2`,
+`isFacetOf_feasibleSet_iff` identifies these with the codimension-one faces. -/
+abbrev IsFacet (ε : K) (F : Set (Fin n → K)) : Prop :=
+  IsMaximalProperFaceOf K (feasibleSet ε n) F
 
 theorem isProperFace_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {a : Fin n → Option Bool} :

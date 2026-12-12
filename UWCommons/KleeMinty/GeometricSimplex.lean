@@ -18,7 +18,8 @@ and the affine facet presentation. Its `step` field compares neighbors whose
 segments are faces. For an edge from `x` to `y` the index `u` has value zero
 at `x` and positive value at `y`, so the denominator is the change
 `facetVar u y`. The strict comparison certifies a unique Dantzig choice.
-The `visits` field says the trajectory covers the full vertex set.
+The `visits` theorem derives coverage of the full vertex set from the convex
+hull presentation and vertex membership.
 -/
 
 public section
@@ -49,7 +50,6 @@ theorem IsStrictSimplexStep.objective_lt (h : IsStrictSimplexStep P objective fa
   obtain ⟨_, s, _, _, hpositive, hgradient, _⟩ := h
   exact sub_pos.mp ((div_pos_iff_of_pos_right hpositive).mp hgradient)
 
-omit [IsStrictOrderedRing K] in
 /-- A strict simplex step determines the next vertex for the given objective
 and facet variables. Both gradient comparisons use positive denominators. -/
 theorem IsStrictSimplexStep.next_eq {y : E}
@@ -95,6 +95,15 @@ structure HamiltonianSimplexPath {d m length : ℕ} (P : Set (Fin d → K))
     Nat.card {F : Set (Fin d → K) // IsFacetOf K P F ∧ x ∈ F} = d
   presentation : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x
   facet_variables : ∀ F, IsFacetOf K P F ↔ ∃! u, F = {x ∈ P | facetVar u x = 0}
-  visits : range path = P.extremePoints K
+
+/-- Every extreme point belongs to the trajectory, since the visited points
+generate the polytope and are themselves extreme. -/
+theorem HamiltonianSimplexPath.visits {d m length : ℕ} {P : Set (Fin d → K)}
+    {objective : (Fin d → K) →ᵃ[K] K} {facetVar : Fin m → (Fin d → K) →ᵃ[K] K}
+    {path : Fin (length + 1) → Fin d → K} (h : HamiltonianSimplexPath P objective facetVar path) :
+    range path = P.extremePoints K := by
+  refine Subset.antisymm (range_subset_iff.mpr h.vertices) ?_
+  rw [h.polytope]
+  exact extremePoints_convexHull_subset
 
 end UWCommons.KleeMinty
