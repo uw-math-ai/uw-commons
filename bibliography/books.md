@@ -276,6 +276,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (1990). **Quillen's work on the Atiyah-Swan Conjecture**. University of Washington.
 - Richard Startz (1990). [Study Guide to Accompany Dornbusch and Fischer Macroeconomics](<https://books.google.com/books?id=cZm7AAAAIAAJ>). McGraw-Hill.
 - Ivan Niven, Herbert S. Zuckerman, Hugh L. Montgomery (1991). [An Introduction to the Theory of Numbers. Fifth Edition](<https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/mathematics-16ma/number-theory-16mac/an-introduction-to-the-theory-of-numbers-978-0-471-62546-9>). John Wiley & Sons.
+- Peter Gritzmann, Bernd Sturmfels (1991). [Applied Geometry and Discrete Mathematics: The Victor Klee Festschrift](<https://doi.org/10.1090/dimacs/004>). DIMACS Series in Discrete Mathematics and Theoretical Computer Science.
 - Thomas R. Fleming, David P. Harrington (1991). [Counting Processes and Survival Analysis](<https://archive.org/details/countingprocesse0000flem>). Wiley.
 - Akira Ishimaru (1991). [Electromagnetic Wave Propagation, Radiation, and Scattering](<https://opsv-fit.lib.fit.ac.jp/en/recordID/catalog.bib/BA12257959>). Prentice Hall.
 - Robert J. Marks (1991). [Introduction to Shannon Sampling and Interpolation Theory](<https://doi.org/10.1007/978-1-4613-9708-3>). Springer texts in electrical engineering.
