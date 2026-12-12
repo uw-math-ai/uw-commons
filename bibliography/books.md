@@ -1050,6 +1050,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Illustrative Mathematics (2024). [IM v.360: Kindergarten Teacher Resource Copy Master Set](<https://k12.kendallhunt.com/product/im-v360-kindergarten-teacher-resource-copy-master-set>). Kendall Hunt Publishing Company.
 - John M. Lee (2024). [Introduction to Complex Manifolds](<https://sites.math.washington.edu/~lee/Books/ICM/>). American Mathematical Society.
 - Daniel Hanson (2024). [Learning Modern C++ for Finance: Foundations for Quantitative Programming](<https://www.oreilly.com/library/view/learning-modern-c/9781098100797/>). O’Reilly Media.
+- Elham Kazemi, Jessica Calabrese, Teresa Lind, Becca Lewis, Alison Fox Resnick, Lynsey K. Gibbons (2024). [Learning Together: Organizing Schools for Teacher and Student Learning](<https://hep.gse.harvard.edu/9781682539194/learning-together/>). Harvard Education Press.
 - John E. Schaufelberger, Len Holm (2024). [Management of Construction Projects: A Constructor's Perspective](<https://doi.org/10.1201/9781003394570>). Routledge eBooks.
 - Eric Todd Quinto, Plamen D. Stefanov, Gunther Uhlmann, editors (2024). [Microlocal Analysis and Inverse Problems in Tomography and Geometry](<https://doi.org/10.1515/9783111337487>). De Gruyter.
 - Tim Leung, Theodore Zhao (2024). [Multiscale Financial Data Analytics and Machine Learning](<https://doi.org/10.1142/13923>). WORLD SCIENTIFIC eBooks.
