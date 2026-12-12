@@ -44,15 +44,33 @@ noncomputable def hypercubeGraphIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
       adjacent_endpointPoint_iff hε₀ hε, SimpleGraph.hypercubeGraph_adj]
 
 @[simp] theorem hypercubeGraphIso_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
-    (hypercubeGraphIso hε₀ hε a).val = endpointPoint ε a := by
+    (hypercubeGraphIso hε₀ hε a).val = endpointPointOver ε a := by
   unfold hypercubeGraphIso
   exact endpointVertexEquiv_apply_val hε₀ hε a
 
-/-- `endpointPoint` identifies the neighbors of a Boolean vertex with the
+/-- The graph distance is the number of endpoint choices that differ. -/
+theorem dist_vertexGraph (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b : Fin n → Bool) :
+    (vertexGraph ε n).dist (endpointVertexEquiv hε₀ hε a) (endpointVertexEquiv hε₀ hε b) =
+      hammingDist a b :=
+  ((hypercubeGraphIso hε₀ hε).dist_eq a b).trans (SimpleGraph.dist_hypercubeGraph a b)
+
+/-- Any two vertices can be joined by a shortest walk of at most `n` edges. -/
+theorem exists_shortest_walk_length_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (x y : (feasibleSet ε n).extremePoints K) :
+    ∃ p : (vertexGraph ε n).Walk x y, p.length = (vertexGraph ε n).dist x y ∧ p.length ≤ n := by
+  have hconnected := (hypercubeGraphIso hε₀ hε).connected_iff.mp (SimpleGraph.connected_hypercubeGraph n)
+  obtain ⟨p, hp⟩ := hconnected.exists_walk_length_eq_dist x y
+  refine ⟨p, hp, ?_⟩
+  obtain ⟨a, rfl⟩ := (endpointVertexEquiv hε₀ hε).surjective x
+  obtain ⟨b, rfl⟩ := (endpointVertexEquiv hε₀ hε).surjective y
+  rw [hp, dist_vertexGraph hε₀ hε]
+  exact hammingDist_le_card_fintype.trans_eq (Fintype.card_fin n)
+
+/-- `endpointPointOver` identifies the neighbors of a Boolean vertex with the
 geometric neighbors of its endpoint point. -/
 noncomputable def hypercubeNeighborEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
     (SimpleGraph.hypercubeGraph n).neighborSet a ≃
-      {y : Fin n → K // Adjacent ε (endpointPoint ε a) y} :=
+      {y : Fin n → K // Adjacent ε (endpointPointOver ε a) y} :=
   ((hypercubeGraphIso hε₀ hε).mapNeighborSet a).trans
     { toFun := fun y => ⟨y.val.val, by
         have h := y.property
@@ -66,13 +84,13 @@ noncomputable def hypercubeNeighborEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) 
 
 @[simp] theorem hypercubeNeighborEquiv_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Bool) (b : (SimpleGraph.hypercubeGraph n).neighborSet a) :
-    (hypercubeNeighborEquiv hε₀ hε a b).val = endpointPoint ε b := by
+    (hypercubeNeighborEquiv hε₀ hε a b).val = endpointPointOver ε b := by
   unfold hypercubeNeighborEquiv
   exact hypercubeGraphIso_apply_val hε₀ hε b.val
 
 /-- Flipping the choice at each coordinate enumerates the geometric neighbors. -/
 noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
-    Fin n ≃ {y : Fin n → K // Adjacent ε (endpointPoint ε a) y} := by
+    Fin n ≃ {y : Fin n → K // Adjacent ε (endpointPointOver ε a) y} := by
   have adj_iff (b : Fin n → Bool) :
       (SimpleGraph.hypercubeGraph n).Adj a b ↔ ∃ i, b = flipChoice a i := by
     simpa only [flipChoice] using
@@ -94,7 +112,7 @@ noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : 
 
 @[simp] theorem endpointNeighbors_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Bool) (i : Fin n) :
-    (endpointNeighbors hε₀ hε a i).val = endpointPoint ε (flipChoice a i) := by
+    (endpointNeighbors hε₀ hε a i).val = endpointPointOver ε (flipChoice a i) := by
   unfold endpointNeighbors
   exact hypercubeNeighborEquiv_apply_val hε₀ hε a _
 

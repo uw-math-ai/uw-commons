@@ -86,15 +86,15 @@ theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Each endpoint point satisfies the bound selected at each coordinate. -/
 theorem endpointPoint_eq_bound (choices : Fin n → Bool) (i : Fin n) :
-    endpointPoint ε choices i =
-      if choices i then 1 - lowerBound ε i (endpointPoint ε choices)
-      else lowerBound ε i (endpointPoint ε choices) := by
+    endpointPointOver ε choices i =
+      if choices i then 1 - lowerBound ε i (endpointPointOver ε choices)
+      else lowerBound ε i (endpointPointOver ε choices) := by
   cases n with
   | zero => exact i.elim0
   | succ n =>
     cases i using Fin.cases with
     | zero =>
-      simp only [endpointPoint_zero, lowerBound_zero, sub_zero]
-    | succ i => simp only [endpointPoint_succ, lowerBound_succ, upperEndpoint]
+      simp only [endpointPointOver_zero, lowerBound_zero, sub_zero]
+    | succ i => simp only [endpointPointOver_succ, lowerBound_succ, upperEndpoint]
 
 end UWCommons.KleeMinty.DeformedCube

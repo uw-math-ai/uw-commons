@@ -37,7 +37,7 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The selected constraint is active at an endpoint point. -/
 theorem endpointPoint_bound_active (choices : Fin n → Bool) (i : Fin n) :
     (i, choices i) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold
-      (endpointPoint ε choices) :=
+      (endpointPointOver ε choices) :=
   mem_activeSet_iff_bound.mpr (endpointPoint_eq_bound choices i)
 
 omit [IsStrictOrderedRing K] in
@@ -79,22 +79,22 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Tightness at all the selected bounds determines the endpoint point. -/
 theorem eq_endpointPoint_of_eq_bound {x : Fin n → K} (choices : Fin n → Bool)
     (h : ∀ i, x i = if choices i then 1 - lowerBound ε i x else lowerBound ε i x) :
-    x = endpointPoint ε choices := by
+    x = endpointPointOver ε choices := by
   funext i
   exact coord_eq_of_eq_or_activeBounds i fun j _ =>
     Or.inr ⟨choices j, mem_activeSet_iff_bound.mpr (h j), endpointPoint_bound_active choices j⟩
 
 /-- The extreme points of the deformed cube are exactly the endpoint points. -/
 theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → K} :
-    x ∈ (feasibleSet ε n).extremePoints K ↔ ∃ choices, endpointPoint ε choices = x := by
+    x ∈ (feasibleSet ε n).extremePoints K ↔ ∃ choices, endpointPointOver ε choices = x := by
   rw [feasibleSet_eq_polyhedron, TauCeti.mem_extremePoints_polyhedron_iff,
     ← feasibleSet_eq_polyhedron]
   constructor
   · rintro ⟨hx, hkernel⟩
     let choices (i : Fin n) : Bool := decide (x i ≠ lowerBound ε i x)
-    refine ⟨choices, sub_eq_zero.mp (hkernel (endpointPoint ε choices - x) ?_)⟩
+    refine ⟨choices, sub_eq_zero.mp (hkernel (endpointPointOver ε choices - x) ?_)⟩
     rintro ⟨i, c⟩ hc
-    have htight : Tight ε (endpointPoint ε choices) i c := by
+    have htight : Tight ε (endpointPointOver ε choices) i c := by
       have hchoice : choices i = c := by
         cases c with
         | false =>
@@ -110,7 +110,7 @@ theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n 
   · rintro ⟨choices, rfl⟩
     refine ⟨endpointPoint_feasible_of_lt_half hε₀ hε choices, fun w hw => ?_⟩
     -- A displacement in the common kernel preserves all the selected bounds.
-    have h : endpointPoint ε choices + w = endpointPoint ε choices := by
+    have h : endpointPointOver ε choices + w = endpointPointOver ε choices := by
       apply eq_endpointPoint_of_eq_bound choices
       intro i
       have hi := endpointPoint_bound_active (ε := ε) choices i
@@ -122,14 +122,14 @@ theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n 
 noncomputable def endpointVertexEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     (Fin n → Bool) ≃ (feasibleSet ε n).extremePoints K :=
   Equiv.ofBijective
-    (fun a => ⟨endpointPoint ε a, (mem_extremePoints_iff hε₀ hε).mpr ⟨a, rfl⟩⟩)
+    (fun a => ⟨endpointPointOver ε a, (mem_extremePoints_iff hε₀ hε).mpr ⟨a, rfl⟩⟩)
     ⟨fun _ _ h => endpointPoint_injective_of_lt_half hε₀ hε n (congrArg Subtype.val h),
       fun ⟨x, hx⟩ => by
         obtain ⟨a, ha⟩ := (mem_extremePoints_iff hε₀ hε).mp hx
         exact ⟨a, Subtype.ext ha⟩⟩
 
 @[simp] theorem endpointVertexEquiv_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
-    (endpointVertexEquiv hε₀ hε a).val = endpointPoint ε a := by
+    (endpointVertexEquiv hε₀ hε a).val = endpointPointOver ε a := by
   unfold endpointVertexEquiv
   rfl
 
@@ -138,7 +138,7 @@ chosen bound is active in Tau Ceti's sense, and positive interval width
 excludes the opposite bound. -/
 theorem tight_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Bool) (i : Fin n) (c : Bool) :
-    (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold (endpointPoint ε a) ↔
+    (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold (endpointPointOver ε a) ↔
       a i = c := by
   have hx := endpointPoint_feasible_of_lt_half hε₀ hε a
   exact ⟨choice_eq_of_tight (lowerBound_lt_upperBound hε₀ hε hx i)

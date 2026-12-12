@@ -24,20 +24,18 @@ variable {n : ℕ} {ε : K}
 
 private theorem range_endpointPoint_inter_coordinateFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Option Bool) :
-    range (endpointPoint ε) ∩ coordinateFace ε a =
-      endpointPoint ε '' {b | ∀ i c, a i = some c → b i = c} := by
-  ext x
-  constructor
-  · rintro ⟨⟨b, rfl⟩, hb⟩
-    exact ⟨b, (endpointPoint_mem_coordinateFace_iff hε₀ hε a b).mp hb, rfl⟩
-  · rintro ⟨b, hb, rfl⟩
-    exact ⟨⟨b, rfl⟩, (endpointPoint_mem_coordinateFace_iff hε₀ hε a b).mpr hb⟩
+    range (endpointPointOver ε) ∩ coordinateFace ε a =
+      endpointPointOver ε '' {b | ∀ i c, a i = some c → b i = c} := by
+  rw [← image_preimage_eq_range_inter]
+  congr 1
+  ext b
+  exact endpointPoint_mem_coordinateFace_iff hε₀ hε a b
 
 /-- A coordinate face is the convex hull of the endpoint points satisfying its
 assigned bounds. -/
 theorem coordinateFace_eq_convexHull (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Option Bool) :
-    coordinateFace ε a = convexHull K (endpointPoint ε '' {b | ∀ i c, a i = some c → b i = c}) := by
+    coordinateFace ε a = convexHull K (endpointPointOver ε '' {b | ∀ i c, a i = some c → b i = c}) := by
   rw [← range_endpointPoint_inter_coordinateFace hε₀ hε a]
   have hface := isExtreme_coordinateFace ε a
   have hhull := feasibleSet_eq_convexHull_endpointPoints (n := n) hε₀ hε

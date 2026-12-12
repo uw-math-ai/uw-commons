@@ -80,14 +80,12 @@ theorem liftDictionary_dictionaryRayPoint (hD : (initialDictionary n).Equivalent
   rw [← project_along_dictionaryRay]
   exact liftDictionary_projectDictionary hD (D.isSolution_add_smul_ray hs D.isSolution_basicSolution t)
 
-/-- For the selected pivot the ratio test gives exactly the feasible step lengths
-of the normalized line through the current basic point. -/
+/-- For any nonbasic entrant and any feasible minimum-ratio row, the ratio
+test gives exactly the feasible step lengths on the normalized line. -/
 theorem feasible_dictionaryRayPoint_iff (hD : (initialDictionary n).Equivalent D)
-    (hfeas : D.Feasible) (hstep : D.dantzigStep = .pivot r s) {t : K} :
+    (hfeas : D.Feasible) (hs : s ∉ D.basis) (hr : r ∈ D.basis) (hc : D.coeff r s < 0)
+    (hmin : ∀ i ∈ D.basis, D.coeff i s < 0 → D.ratio s r ≤ D.ratio s i) {t : K} :
     Feasible (1 / 10) (dictionaryRayPoint D s t) ↔ t ∈ Icc 0 (D.ratio s r) := by
-  obtain ⟨he, hl⟩ := D.dantzigStep_eq_pivot_iff.mp hstep
-  obtain ⟨hs, _, _, _⟩ := D.dantzigEntering_eq_some_iff.mp he
-  obtain ⟨hr, hc, _, _⟩ := D.blandLeaving_eq_some_iff.mp hl
   constructor
   · intro ht
     have hmem := (liftDictionary_mem_feasibleSet_iff hD _).mpr ht
@@ -102,12 +100,21 @@ theorem feasible_dictionaryRayPoint_iff (hD : (initialDictionary n).Equivalent D
     refine ⟨hnₛ, (le_div_iff₀ (neg_pos.mpr hc)).mpr ?_⟩
     linarith
   · intro ht
-    have hspec := D.dantzigStep_eq_pivot_spec hfeas hstep
     have hx := feasible_dictionaryPoint hD hfeas
-    have hy := feasible_dictionaryPoint (hD.trans hspec.1) hspec.2.1
+    have hy := feasible_dictionaryPoint (hD.trans (D.equivalent_pivot hr hs hc.ne))
+      (D.feasible_pivot hfeas hr hs hc hmin)
     apply (convex_feasibleSet (1 / 10) n).segment_subset hx hy
-    rw [segment_dictionaryPoint_dantzigPivot hfeas hstep]
+    rw [segment_dictionaryPoint_pivot hfeas hr hs hc]
     exact mem_image_of_mem _ ht
+
+/-- The ratio test for a Dantzig pivot bounds exactly the feasible step lengths. -/
+theorem feasible_dictionaryRayPoint_dantzig_iff (hD : (initialDictionary n).Equivalent D)
+    (hfeas : D.Feasible) (hstep : D.dantzigStep = .pivot r s) {t : K} :
+    Feasible (1 / 10) (dictionaryRayPoint D s t) ↔ t ∈ Icc 0 (D.ratio s r) := by
+  obtain ⟨he, hl⟩ := D.dantzigStep_eq_pivot_iff.mp hstep
+  have hs := (D.dantzigEntering_eq_some_iff.mp he).1
+  obtain ⟨hr, hc, hmin, _⟩ := D.blandLeaving_eq_some_iff.mp hl
+  exact feasible_dictionaryRayPoint_iff hD hfeas hs hr hc hmin
 
 /-- When all nonbasic variables except `s` vanish, the point is on the line of `s`.
 The value of `s` is the line parameter. -/

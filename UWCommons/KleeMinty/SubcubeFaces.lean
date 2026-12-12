@@ -50,7 +50,7 @@ of its Hamming subcube. -/
 theorem extremePoints_subcubeFace_eq (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : SimpleGraph.HammingSubcube (Fin n) Bool) :
     ((subcubeFaceOrderIso hε₀ hε a : NonemptyFace ε n) : Set (Fin n → K)).extremePoints K =
-      endpointPoint ε '' a.verts := by
+      endpointPointOver ε '' a.verts := by
   ext x
   rw [subcubeFaceOrderIso_apply, mem_extremePoints_coordinateFace_iff hε₀ hε]
   simp only [Set.mem_image, SimpleGraph.HammingSubcube.mem_verts_iff, and_comm]

@@ -30,7 +30,7 @@ private theorem tenth_lt_half : (1 / 10 : K) < 1 / 2 := by norm_num
 
 /-- At an endpoint point, the variable opposite to the coordinate's choice is zero. -/
 theorem liftDictionary_var_endpointPoint_eq_zero_iff (a : Fin n → Bool) (i : Fin n) (c : Bool) :
-    liftDictionary (endpointPoint (1 / 10 : K) a) (endpointBasicVariable i c) = 0 ↔ a i ≠ c := by
+    liftDictionary (endpointPointOver (1 / 10 : K) a) (endpointBasicVariable i c) = 0 ↔ a i ≠ c := by
   have h := tight_endpointPoint_iff (tenth_nonneg (K := K)) tenth_lt_half a i (!c)
   rw [mem_activeSet_iff_bound] at h
   cases c

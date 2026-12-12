@@ -7,8 +7,8 @@ public import Mathlib.Order.Interval.Set.Defs
 # Feasible endpoint points of the Klee–Minty deformed cube
 
 Victor Klee and George J. Minty, *How Good Is the Simplex Algorithm?*,
-UW Mathematics Technical Report 22 (1970). [Original technical report scan][KleeMinty].
-The proceedings version appeared in *Inequalities III* (1972), pp. 159–175.
+UW Mathematics Technical Report 22 (1970), published in *Inequalities III*
+(1972), pp. 159–175. See §4, pp. 162–163, in the [proceedings scan][KleeMinty].
 
 This formalizes UW Commons milestone **1. Feasible endpoint points** in
 `roadmaps/KleeMinty.md`. In the normalized rational model, feasibility is
@@ -53,7 +53,7 @@ variable [LinearOrder K]
 
 /-- Follow the chosen endpoints from the first coordinate onward. A choice of `false`
 selects the lower endpoint and `true` selects the upper endpoint. -/
-@[expose] def endpointPoint (ε : K) : {n : ℕ} → (Fin n → Bool) → (Fin n → K)
+@[expose] def endpointPointOver (ε : K) : {n : ℕ} → (Fin n → Bool) → (Fin n → K)
   | 0, _ => Fin.elim0
   | _ + 1, choices =>
     Fin.induction (if choices 0 then 1 else 0) fun i x =>
@@ -72,31 +72,31 @@ theorem feasible_succ_iff (ε : K) {n : ℕ} {x : Fin (n + 1) → K} :
 
 omit [LinearOrder K] in
 /-- At the first coordinate the choices give zero and one. -/
-@[simp] theorem endpointPoint_zero (ε : K) {n : ℕ} (choices : Fin (n + 1) → Bool) :
-    endpointPoint ε choices 0 = if choices 0 then 1 else 0 :=
+@[simp] theorem endpointPointOver_zero (ε : K) {n : ℕ} (choices : Fin (n + 1) → Bool) :
+    endpointPointOver ε choices 0 = if choices 0 then 1 else 0 :=
   rfl
 
 omit [LinearOrder K] in
 /-- Each subsequent coordinate selects an endpoint of the interval given by its predecessor. -/
-@[simp] theorem endpointPoint_succ (ε : K) {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n) :
-    endpointPoint ε choices i.succ =
-      if choices i.succ then upperEndpoint ε (endpointPoint ε choices i.castSucc)
-      else lowerEndpoint ε (endpointPoint ε choices i.castSucc) :=
+@[simp] theorem endpointPointOver_succ (ε : K) {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n) :
+    endpointPointOver ε choices i.succ =
+      if choices i.succ then upperEndpoint ε (endpointPointOver ε choices i.castSucc)
+      else lowerEndpoint ε (endpointPointOver ε choices i.castSucc) :=
   rfl
 
 omit [LinearOrder K] in
 /-- The endpoint construction on a prefix depends only on the prefix choices. -/
 theorem endpointPoint_castSucc {ε : K} {n : ℕ} (a : Fin (n + 1) → Bool) (i : Fin n) :
-    endpointPoint ε a i.castSucc = endpointPoint ε (a ∘ Fin.castSucc) i := by
+    endpointPointOver ε a i.castSucc = endpointPointOver ε (a ∘ Fin.castSucc) i := by
   cases n with
   | zero => exact i.elim0
   | succ n =>
     induction i using Fin.induction with
     | zero =>
-      rw [show (0 : Fin (n + 1)).castSucc = 0 from rfl, endpointPoint_zero, endpointPoint_zero]
+      rw [show (0 : Fin (n + 1)).castSucc = 0 from rfl, endpointPointOver_zero, endpointPointOver_zero]
       rfl
     | succ i ih =>
-      rw [Fin.castSucc_succ, endpointPoint_succ, endpointPoint_succ]
+      rw [Fin.castSucc_succ, endpointPointOver_succ, endpointPointOver_succ]
       simp only [Function.comp_apply, Fin.castSucc_succ, ih]
 
 variable [IsStrictOrderedRing K]
@@ -137,12 +137,12 @@ theorem Feasible.mem_unitInterval_of_nonneg {ε : K} (hε₀ : 0 ≤ ε)
 
 private theorem endpointPoint_mem_succ_interval {ε : K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n)
-    (h : endpointPoint ε choices i.castSucc ∈ Set.Icc 0 1) :
-    endpointPoint ε choices i.succ ∈
-      Set.Icc (lowerEndpoint ε (endpointPoint ε choices i.castSucc))
-        (upperEndpoint ε (endpointPoint ε choices i.castSucc)) := by
+    (h : endpointPointOver ε choices i.castSucc ∈ Set.Icc 0 1) :
+    endpointPointOver ε choices i.succ ∈
+      Set.Icc (lowerEndpoint ε (endpointPointOver ε choices i.castSucc))
+        (upperEndpoint ε (endpointPointOver ε choices i.castSucc)) := by
   have hle := (lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε h).le
-  rw [endpointPoint_succ]
+  rw [endpointPointOver_succ]
   cases choices i.succ with
   | false => exact ⟨le_rfl, hle⟩
   | true => exact ⟨hle, le_rfl⟩
@@ -150,19 +150,19 @@ private theorem endpointPoint_mem_succ_interval {ε : K} (hε₀ : 0 ≤ ε) (h�
 /-- Every endpoint coordinate lies in the unit interval for a nonnegative deformation parameter
 below one half. -/
 theorem endpointPoint_mem_unitInterval_of_lt_half {ε : K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {n : ℕ} (choices : Fin n → Bool) (i : Fin n) : endpointPoint ε choices i ∈ Set.Icc 0 1 := by
+    {n : ℕ} (choices : Fin n → Bool) (i : Fin n) : endpointPointOver ε choices i ∈ Set.Icc 0 1 := by
   cases n with
   | zero => exact i.elim0
   | succ n =>
     refine mem_unitInterval_of_succ_bounds hε₀ ?_
       (endpointPoint_mem_succ_interval hε₀ hε choices) i
-    rw [endpointPoint_zero]
+    rw [endpointPointOver_zero]
     cases choices 0 <;> simp
 
 /-- Every endpoint-choice sequence is feasible for a nonnegative deformation parameter below
 one half. -/
 theorem endpointPoint_feasible_of_lt_half {ε : K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {n : ℕ} (choices : Fin n → Bool) : Feasible ε (endpointPoint ε choices) := by
+    {n : ℕ} (choices : Fin n → Bool) : Feasible ε (endpointPointOver ε choices) := by
   cases n with
   | zero => exact feasible_zero ε _
   | succ n =>
@@ -184,7 +184,7 @@ private theorem endpoint_choice_injective {lower upper : K} (h : lower < upper) 
 /-- Each endpoint point determines its choices when the deformation parameter is nonnegative
 and below one half. -/
 theorem endpointPoint_injective_of_lt_half {ε : K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
-    Function.Injective (endpointPoint ε (n := n)) := by
+    Function.Injective (endpointPointOver ε (n := n)) := by
   intro a b h
   funext i
   cases n with
@@ -193,13 +193,31 @@ theorem endpointPoint_injective_of_lt_half {ε : K} (hε₀ : 0 ≤ ε) (hε : �
     cases i using Fin.cases with
     | zero =>
       apply endpoint_choice_injective (zero_lt_one : (0 : K) < 1)
-      simpa only [endpointPoint_zero] using congrFun h 0
+      simpa only [endpointPointOver_zero] using congrFun h 0
     | succ i =>
       have hprev := congrFun h i.castSucc
       have hnext := congrFun h i.succ
-      rw [endpointPoint_succ, endpointPoint_succ, ← hprev] at hnext
+      rw [endpointPointOver_succ, endpointPointOver_succ, ← hprev] at hnext
       have hx := endpointPoint_mem_unitInterval_of_lt_half hε₀ hε a i.castSucc
       exact endpoint_choice_injective (lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε hx) hnext
+
+/-- The rational endpoint constructor. Numeric literals for the parameter and
+the coordinates are inferred as rational numbers. -/
+abbrev endpointPoint (ε : ℚ) : {n : ℕ} → (Fin n → Bool) → (Fin n → ℚ) :=
+  endpointPointOver ε
+
+/-- At the first coordinate the rational endpoint choices give zero and one. -/
+@[simp] theorem endpointPoint_zero (ε : ℚ) {n : ℕ} (choices : Fin (n + 1) → Bool) :
+    endpointPoint ε choices 0 = if choices 0 then 1 else 0 :=
+  endpointPointOver_zero ε choices
+
+/-- Each subsequent rational coordinate selects an endpoint of the interval given by its
+predecessor. -/
+@[simp] theorem endpointPoint_succ (ε : ℚ) {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n) :
+    endpointPoint ε choices i.succ =
+      if choices i.succ then upperEndpoint ε (endpointPoint ε choices i.castSucc)
+      else lowerEndpoint ε (endpointPoint ε choices i.castSucc) :=
+  endpointPointOver_succ ε choices i
 
 /-- At `ε = 1 / 4`, the successive interval has distinct endpoints. -/
 theorem lowerEndpoint_lt_upperEndpoint {x : ℚ} (hx : x ∈ Set.Icc 0 1) :
@@ -213,21 +231,21 @@ theorem Feasible.mem_unitInterval {n : ℕ} {x : Fin n → ℚ} (hx : Feasible (
 
 /-- Every coordinate of an endpoint point at `ε = 1 / 4` lies in the unit interval. -/
 theorem endpointPoint_mem_unitInterval {n : ℕ} (choices : Fin n → Bool) (i : Fin n) :
-    endpointPoint (1 / 4 : ℚ) choices i ∈ Set.Icc 0 1 :=
+    endpointPoint (1 / 4) choices i ∈ Set.Icc 0 1 :=
   endpointPoint_mem_unitInterval_of_lt_half (by decide +kernel) (by decide +kernel) choices i
 
 /-- Every endpoint-choice sequence gives a feasible point at `ε = 1 / 4`. -/
 theorem endpointPoint_feasible {n : ℕ} (choices : Fin n → Bool) :
-    Feasible (1 / 4) (endpointPoint (1 / 4 : ℚ) choices) :=
+    Feasible (1 / 4) (endpointPoint (1 / 4) choices) :=
   endpointPoint_feasible_of_lt_half (by decide +kernel) (by decide +kernel) choices
 
 /-- At `ε = 1 / 4`, equal endpoint points determine equal choices. -/
-theorem endpointPoint_injective (n : ℕ) : Function.Injective (endpointPoint (1 / 4 : ℚ) (n := n)) :=
+theorem endpointPoint_injective (n : ℕ) : Function.Injective (endpointPoint (1 / 4) (n := n)) :=
   endpointPoint_injective_of_lt_half (by decide +kernel) (by decide +kernel) n
 
 /-- Upper, lower, upper choices in dimension three give `(1, 1/4, 15/16)`. -/
 example :
-    let x := endpointPoint (1 / 4 : ℚ) (fun i : Fin 3 => i != 1)
+    let x := endpointPoint (1 / 4) (fun i : Fin 3 => i != 1)
     Feasible (1 / 4) x ∧ x 0 = 1 ∧ x 1 = 1 / 4 ∧ x 2 = 15 / 16 :=
   ⟨endpointPoint_feasible _, by decide, by decide +kernel, by decide +kernel⟩
 

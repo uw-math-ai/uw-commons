@@ -182,7 +182,7 @@ theorem nonempty_convex_face_iff_existsUnique (hε₀ : 0 ≤ ε) (hε : ε < 1 
 extending its partial endpoint assignment. -/
 theorem endpointPoint_mem_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Option Bool) (b : Fin n → Bool) :
-    endpointPoint ε b ∈ coordinateFace ε a ↔ ∀ i c, a i = some c → b i = c := by
+    endpointPointOver ε b ∈ coordinateFace ε a ↔ ∀ i c, a i = some c → b i = c := by
   constructor
   · intro h i c hi
     exact (tight_endpointPoint_iff hε₀ hε b i c).mp (h.2 (mem_specifiedBounds.mpr hi))
@@ -195,7 +195,7 @@ theorem endpointPoint_mem_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 /
 theorem mem_extremePoints_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {a : Fin n → Option Bool} {x : Fin n → K} :
     x ∈ (coordinateFace ε a).extremePoints K ↔
-      ∃ b, endpointPoint ε b = x ∧ ∀ i c, a i = some c → b i = c := by
+      ∃ b, endpointPointOver ε b = x ∧ ∀ i c, a i = some c → b i = c := by
   rw [(isExtreme_coordinateFace ε a).extremePoints_eq]
   constructor
   · intro hx
@@ -341,10 +341,10 @@ theorem card_facets_containing_vertex (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     Nat.card {F : Set (Fin n → K) // IsFacet ε F ∧ x ∈ F} = n := by
   obtain ⟨a, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hx
   have hmem (i : Fin n) (c : Bool) :
-      endpointPoint ε a ∈ singleBoundFace ε (i, c) ↔ a i = c := by
+      endpointPointOver ε a ∈ singleBoundFace ε (i, c) ↔ a i = c := by
     rw [mem_singleBoundFace_iff, ← mem_activeSet_iff_bound,
       tight_endpointPoint_iff hε₀ hε, and_iff_right hx.1]
-  let f (i : Fin n) : {F : Set (Fin n → K) // IsFacet ε F ∧ endpointPoint ε a ∈ F} :=
+  let f (i : Fin n) : {F : Set (Fin n → K) // IsFacet ε F ∧ endpointPointOver ε a ∈ F} :=
     ⟨singleBoundFace ε (i, a i), (isFacet_iff_singleBoundFace hε₀ hε).mpr ⟨_, rfl⟩,
       (hmem i (a i)).mpr rfl⟩
   have hf : Function.Bijective f := by

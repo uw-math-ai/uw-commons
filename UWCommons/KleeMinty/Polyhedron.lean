@@ -31,14 +31,13 @@ theorem exists_mem_openSegment_of_activeSet_subset
   have hz := hstep t (abs_of_pos ht).le fun j hj => by
     rw [map_sub, TauCeti.mem_activeSet.mp hj, TauCeti.mem_activeSet.mp (hactive hj),
       sub_self, mul_zero]
-  have hden : 0 < 1 + t := add_pos zero_lt_one ht
-  have hsum : t / (1 + t) + 1 / (1 + t) = 1 := by
-    rw [← add_div, add_comm t 1, div_self hden.ne']
-  refine ⟨x + t • (x - y), hz, t / (1 + t), 1 / (1 + t), div_pos ht hden,
-    div_pos zero_lt_one hden, hsum, ?_⟩
-  rw [smul_add, smul_smul, mul_comm (1 / (1 + t)) t, mul_one_div, smul_sub]
-  rw [← add_sub_assoc, add_comm ((t / (1 + t)) • y), sub_add_cancel,
-    ← add_smul, add_comm (1 / (1 + t)), hsum, one_smul]
+  have hden : 0 < t + 1 := add_pos ht zero_lt_one
+  have hsum : t / (t + 1) + 1 / (t + 1) = 1 := by
+    rw [← add_div, div_self hden.ne']
+  refine ⟨x + t • (x - y), hz, mem_openSegment_iff_div.mpr ⟨t, 1, ht, zero_lt_one, ?_⟩⟩
+  rw [smul_add, smul_smul, mul_comm (1 / (t + 1)) t, mul_one_div, smul_sub,
+    ← add_sub_assoc, add_comm ((t / (t + 1)) • y), sub_add_cancel,
+    ← add_smul, add_comm (1 / (t + 1)), hsum, one_smul]
 
 /-- A nonempty convex face of a finite polyhedron is defined by the constraints
 active at one of its points. This ordered-field version uses Tau Ceti's

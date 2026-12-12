@@ -79,11 +79,11 @@ the feasible points at which each shared endpoint constraint is active. -/
 theorem segment_eq_of_one_choice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {a b : Fin n → Bool} {k : Fin n} (hk : a k ≠ b k)
     (hsame : ∀ i ≠ k, a i = b i) :
-    segment K (endpointPoint ε a) (endpointPoint ε b) =
+    segment K (endpointPointOver ε a) (endpointPointOver ε b) =
       {z ∈ feasibleSet ε n | ∀ i ≠ k,
         (i, a i) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold z} := by
-  let x := endpointPoint ε a
-  let y := endpointPoint ε b
+  let x := endpointPointOver ε a
+  let y := endpointPointOver ε b
   have hx := endpointPoint_feasible_of_lt_half hε₀ hε a
   have hy := endpointPoint_feasible_of_lt_half hε₀ hε b
   have hleft {z : Fin n → K} (hz : z ∈ segment K x y) :
@@ -137,10 +137,10 @@ theorem segment_eq_of_one_choice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
 
 /-- Endpoint vertices are adjacent exactly when their endpoint choices differ at one index. -/
 theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b : Fin n → Bool) :
-    Adjacent ε (endpointPoint ε a) (endpointPoint ε b) ↔
+    Adjacent ε (endpointPointOver ε a) (endpointPointOver ε b) ↔
       ∃ k, a k ≠ b k ∧ ∀ i ≠ k, a i = b i := by
-  let x := endpointPoint ε a
-  let y := endpointPoint ε b
+  let x := endpointPointOver ε a
+  let y := endpointPointOver ε b
   have hx := endpointPoint_feasible_of_lt_half hε₀ hε a
   have hy := endpointPoint_feasible_of_lt_half hε₀ hε b
   have hinj := endpointPoint_injective_of_lt_half hε₀ hε n
@@ -149,11 +149,11 @@ theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b :
   · intro hadj
     obtain ⟨k, hk⟩ : ∃ k, a k ≠ b k := by
       by_contra! h
-      exact hadj.1 (congrArg (endpointPoint ε) (funext h))
+      exact hadj.1 (congrArg (endpointPointOver ε) (funext h))
     refine ⟨k, hk, fun i hi => ?_⟩
     by_contra hne
     let c := Function.update a k (b k)
-    let w := endpointPoint ε c
+    let w := endpointPointOver ε c
     have hwx : w ≠ x := hinj.ne fun h => hk (by simpa [c] using (congrFun h k).symm)
     have hwy : w ≠ y := hinj.ne fun h => hne (by simpa [c, hi] using congrFun h i)
     let : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
@@ -173,7 +173,7 @@ theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b :
     exact hwx (hext.2 hx hy (mem_openSegment_of_ne_left_right hwx.symm hwy.symm hwmem)).symm
   · rintro ⟨k, hk, hsame⟩
     refine ⟨hinj.ne (fun h => hk (congrFun h k)), ?_⟩
-    change IsExtreme K (feasibleSet ε n) (segment K (endpointPoint ε a) (endpointPoint ε b))
+    change IsExtreme K (feasibleSet ε n) (segment K (endpointPointOver ε a) (endpointPointOver ε b))
     rw [segment_eq_of_one_choice hε₀ hε hk hsame, feasibleSet_eq_polyhedron]
     let s : Set (Fin n × Bool) := {j | j.1 ≠ k ∧ j.2 = a j.1}
     convert TauCeti.isExtreme_polyhedron_inter_setOf_subset_activeSet
@@ -209,7 +209,7 @@ theorem Adjacent.mem_extremePoints {x y : Fin n → K} (h : Adjacent ε x y) :
 a change in exactly one coordinate. -/
 theorem adjacent_iff_exists_choices (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {x y : Fin n → K} :
-    Adjacent ε x y ↔ ∃ a b : Fin n → Bool, endpointPoint ε a = x ∧ endpointPoint ε b = y ∧
+    Adjacent ε x y ↔ ∃ a b : Fin n → Bool, endpointPointOver ε a = x ∧ endpointPointOver ε b = y ∧
       ∃ i, a i ≠ b i ∧ ∀ j ≠ i, a j = b j := by
   constructor
   · intro h
@@ -233,7 +233,7 @@ theorem adjacent_iff_exists_choices (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
 
 /-- Flipping any one choice moves from an endpoint point to an adjacent vertex. -/
 theorem adjacent_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) (i : Fin n) :
-    Adjacent ε (endpointPoint ε a) (endpointPoint ε (flipChoice a i)) :=
+    Adjacent ε (endpointPointOver ε a) (endpointPointOver ε (flipChoice a i)) :=
   (adjacent_endpointPoint_iff hε₀ hε _ _).mpr
     ⟨i, by simpa only [flipChoice_same] using (Bool.not_ne_self (a i)).symm,
       fun _ hj => (flipChoice_of_ne a hj).symm⟩
@@ -241,7 +241,7 @@ theorem adjacent_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n �
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Flipping a choice leaves the interval at the flipped coordinate unchanged. -/
 theorem lowerBound_endpointPoint_flipChoice (a : Fin n → Bool) (i : Fin n) :
-    lowerBound ε i (endpointPoint ε (flipChoice a i)) = lowerBound ε i (endpointPoint ε a) := by
+    lowerBound ε i (endpointPointOver ε (flipChoice a i)) = lowerBound ε i (endpointPointOver ε a) := by
   apply lowerBound_eq_of_tight_before i
   intro j hj
   refine ⟨a j, ?_, endpointPoint_bound_active a j⟩
@@ -252,11 +252,11 @@ theorem lowerBound_endpointPoint_flipChoice (a : Fin n → Bool) (i : Fin n) :
 absolute change by the deformation parameter. -/
 theorem abs_sub_endpointPoint_flipChoice (hε : 0 ≤ ε) (a : Fin (n + 1) → Bool) (i j : Fin (n + 1))
     (hij : i ≤ j) :
-    |endpointPoint ε (flipChoice a i) j - endpointPoint ε a j| =
+    |endpointPointOver ε (flipChoice a i) j - endpointPointOver ε a j| =
       ε ^ ((j : ℕ) - i) *
-        |endpointPoint ε (flipChoice a i) i - endpointPoint ε a i| := by
-  let x := endpointPoint ε a
-  let y := endpointPoint ε (flipChoice a i)
+        |endpointPointOver ε (flipChoice a i) i - endpointPointOver ε a i| := by
+  let x := endpointPointOver ε a
+  let y := endpointPointOver ε (flipChoice a i)
   change |y j - x j| = _ * |y i - x i|
   induction j using Fin.induction with
   | zero =>
@@ -322,5 +322,69 @@ theorem IncreasingEdgePath.length_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
   have hcard := Fintype.card_le_of_injective q hq
   simp only [Fintype.card_fin, Fintype.card_fun, Fintype.card_bool] at hcard
   omega
+
+end UWCommons.KleeMinty
+
+namespace UWCommons.KleeMinty
+
+open DeformedCube
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {ε : K} {n : ℕ}
+
+/-- Reflect the last coordinate in its interval's midpoint, leaving the prefix fixed. -/
+@[expose] def reflectLast (x : Fin (n + 1) → K) : Fin (n + 1) → K :=
+  Fin.lastCases (1 - x (Fin.last n)) (x ∘ Fin.castSucc)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+@[simp] theorem reflectLast_last (x : Fin (n + 1) → K) :
+    reflectLast x (Fin.last n) = 1 - x (Fin.last n) := Fin.lastCases_last ..
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+@[simp] theorem reflectLast_castSucc (x : Fin (n + 1) → K) (i : Fin n) :
+    reflectLast x i.castSucc = x i.castSucc := Fin.lastCases_castSucc ..
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem reflectLast_apply_of_ne (x : Fin (n + 1) → K) {i : Fin (n + 1)}
+    (hi : i ≠ Fin.last n) : reflectLast x i = x i := by
+  induction i using Fin.lastCases with
+  | last => exact (hi rfl).elim
+  | cast j => exact reflectLast_castSucc x j
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem reflectLast_involutive (n : ℕ) : Function.Involutive (reflectLast (K := K) (n := n)) := by
+  intro x
+  funext i
+  induction i using Fin.lastCases <;> simp
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+@[simp] theorem lowerBound_reflectLast (x : Fin (n + 1) → K) (i : Fin (n + 1)) :
+    lowerBound ε i (reflectLast x) = lowerBound ε i x := by
+  induction i using Fin.cases <;> simp
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- Reflecting the last coordinate interchanges the last two endpoints. -/
+theorem reflectLast_endpointPoint (a : Fin (n + 1) → Bool) :
+    reflectLast (endpointPointOver ε a) = endpointPointOver ε (flipChoice a (Fin.last n)) := by
+  apply eq_endpointPoint_of_eq_bound
+  intro i
+  rw [lowerBound_reflectLast]
+  have h := endpointPoint_eq_bound (ε := ε) a i
+  rcases eq_or_ne i (Fin.last n) with rfl | hi
+  · rw [reflectLast_last, flipChoice_same, h]
+    cases a (Fin.last n) <;> simp
+  · rw [reflectLast_apply_of_ne _ hi, flipChoice_of_ne a hi, h]
+
+/-- The last-coordinate reflection preserves the geometric edges of the cube. -/
+theorem DeformedCube.Adjacent.reflectLast (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x y : Fin (n + 1) → K}
+    (h : Adjacent ε x y) : Adjacent ε (reflectLast x) (reflectLast y) := by
+  obtain ⟨a, b, rfl, rfl, i, hi, hsame⟩ := (adjacent_iff_exists_choices hε₀ hε).mp h
+  rw [reflectLast_endpointPoint, reflectLast_endpointPoint, adjacent_endpointPoint_iff hε₀ hε]
+  have heq (j : Fin (n + 1)) : flipChoice a (Fin.last n) j = flipChoice b (Fin.last n) j ↔
+      a j = b j := by
+    rcases eq_or_ne j (Fin.last n) with rfl | hj
+    · simp
+    · simp only [flipChoice_of_ne _ hj]
+  exact ⟨i, hi ∘ (heq i).mp, fun j hj => (heq j).mpr (hsame j hj)⟩
 
 end UWCommons.KleeMinty

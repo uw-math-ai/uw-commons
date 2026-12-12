@@ -21,6 +21,11 @@
           "file": "UWCommons/KleeMinty/HypercubeGraph.lean"
         },
         {
+          "reference": "§4, pp. 162–163, combinatorial equivalence to a cube. As a consequence, the shortest edge distance equals the number of unequal endpoint choices, by transport of PaperLib’s hypercube distance formula.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.dist_vertexGraph",
+          "file": "UWCommons/KleeMinty/HypercubeGraph.lean"
+        },
+        {
           "reference": "§4, pp. 162–163, cube case of the combinatorial equivalence with [0,1] × P. Every nonempty convex face is specified by a unique partial assignment of endpoint bounds. The local endpointParameter encodes these bounds by 0 and 1 in the successive interval interpolation. UWCommons.Polyhedron.exists_eq_polyhedron_inter_activeSet proves the ordered-field face characterization using Tau Ceti's local slack estimate.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.nonempty_convex_face_iff_existsUnique",
           "file": "UWCommons/KleeMinty/Faces.lean"
@@ -61,9 +66,19 @@
           "file": "UWCommons/KleeMinty/FaceDimension.lean"
         },
         {
+          "reference": "§2, p. 160, facets as codimension-one faces. For the real deformed cube, the maximal proper faces are exactly PaperLib’s exposed codimension-one faces. The proof uses PaperLib’s exposed-face characterization of convex extreme subsets of a real polytope.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.paperLib_isFacet_iff",
+          "file": "UWCommons/KleeMinty/RealFaces.lean"
+        },
+        {
           "reference": "§2, p. 160, edges are one-dimensional faces. A nonempty geometric face has affine dimension one exactly when it is the segment of an adjacent pair.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.exists_adjacent_segment_iff_finrank_eq_one",
           "file": "UWCommons/KleeMinty/FaceDimension.lean"
+        },
+        {
+          "reference": "§2, p. 160, edges as one-dimensional faces. For the real cube, PaperLib’s exposed edges are exactly the segments joining geometrically adjacent vertices.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.paperLib_isEdge_iff",
+          "file": "UWCommons/KleeMinty/RealFaces.lean"
         },
         {
           "reference": "§4, pp. 162–163, the two affine lifts (φ(p), p) and (σ − φ(p), p) that generate the next polytope. The lifts give the convex hull of the full cube. Tau Ceti’s IsExtreme.convexHull_inter_subset restricts that hull to the endpoint vertices satisfying a face’s assigned bounds.",
@@ -136,12 +151,17 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
+          "reference": "§7, p. 171, movement along an edge measured in the entering variable. For any feasible dictionary equivalent to the initial Chvátal program, a nonbasic entrant and a minimum-ratio leaving row determine exactly the feasible interval on the normalized ray. The proof uses Frontier’s feasible_pivot and equivalent_pivot.",
+          "declaration": "UWCommons.KleeMinty.feasible_dictionaryRayPoint_iff",
+          "file": "UWCommons/KleeMinty/Pivot.lean"
+        },
+        {
           "reference": "§7, pp. 170–172, the simplex algorithm with Dantzig’s entering rule, and §8, p. 174, equation (36), for the concrete normalized witness. Each projected run output is the normalized basic point of Frontier’s actual KleeMinty.dict at min(fuel, 2^d − 1). The starting dictionary is Frontier’s slackDictionary for the pinned Chvátal program.",
           "declaration": "UWCommons.KleeMinty.normalizedVisit_eq_frontier_dictionary",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§4, pp. 162–164, the reflected increasing path of the successive interval cube, and §7, pp. 171–172, the simplex path for Dantzig’s entering rule. In the normalized witness at ε = 1/10, Frontier's normalized trajectory equals the reflected path at each visit. Both enumerate the vertices in strictly increasing order of their last coordinate.",
+          "reference": "§4, pp. 162–164, the reflected increasing path, and §7, pp. 171–172, the Dantzig simplex path. At each index the Frontier basic variable specifies the exclusive-or of consecutive index bits. PaperLib’s testBit_grayCode identifies these bits with the endpoint choices of the reflected path.",
           "declaration": "UWCommons.KleeMinty.reflectedVertex_eq_dantzig_vertex",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -156,17 +176,17 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), Ξ(d, 2d) ≥ 2^d − 1 in its real witness form. For every positive d, the theorem gives a full-dimensional simple real polytope with 2d facets and a simplex path of length exactly 2^d − 1. The objective is the last coordinate. The affine facet variables are nonnegative on the polytope, each vanishes on its facet, and the path strictly maximizes the geometric nonbasic gradient of §7, pp. 171–172 at each step. The witness uses the normalized Frontier trajectory and attains the stated lower bound exactly.",
+          "reference": "§8, p. 174, equation (36), Ξ(d, 2d) ≥ 2^d − 1 in its real witness form. For every positive d, the theorem gives a full-dimensional simple real polytope with 2d facets and a simplex path of length exactly 2^d − 1. The objective is the last coordinate. The affine facet variables are nonnegative on the polytope, each vanishes on its facet, and the path strictly maximizes the geometric nonbasic gradient of §7, pp. 171–172 at each step. The witness uses the normalized Frontier trajectory and attains the stated lower bound exactly. The Hamiltonian witness records that the path visits all vertices and that their convex hull is the polytope.",
           "declaration": "UWCommons.KleeMinty.real_simplex_path_lower_bound",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§1, p. 159, pivot counts need not be bounded by a polynomial in the two size parameters. Along the class (d, 2d) family of §8, p. 174, equation (36), for every natural coefficient C and exponent k there exists a positive dimension d such that every budget up to C(d + 1)^k is exhausted. The proof combines Mathlib's exponential domination estimate with Frontier's dantzigRun_kleeMinty.",
+          "reference": "§1, p. 159, pivot counts need not be bounded by a polynomial in the two size parameters. Along the class (d, 2d) family of §8, p. 174, equation (36), for every natural coefficient C and exponent k there exists a positive dimension d such that every budget up to C(d + 1)^k is exhausted. The proof combines Mathlib's exponential domination estimate with Frontier's dantzigRun_kleeMinty. The exhaustion statement holds for a dictionary over any linearly ordered field.",
           "declaration": "UWCommons.KleeMinty.polynomial_fuel_exhausted",
           "file": "UWCommons/KleeMinty/FuelBound.lean"
         },
         {
-          "reference": "§1, p. 159, and §8, pp. 174–175, equation (36) and the standard-form row and variable counts. For every real polynomial in those two counts, some positive-dimensional instance has a larger exact pivot count and exhausts every budget allowed by the polynomial. The proof specializes the eventual result obtained by substituting (X, 2X) and comparing its univariate growth with the exact pivot count from Frontier's dantzigRun_kleeMinty.",
+          "reference": "§1, p. 159, and §8, pp. 174–175, equation (36) and the standard-form row and variable counts. For every real polynomial in those two counts, some positive-dimensional instance has a larger exact pivot count and exhausts every budget allowed by the polynomial. The proof specializes the eventual result obtained by substituting (X, 2X) and comparing its univariate growth with the exact pivot count from Frontier's dantzigRun_kleeMinty. The exhaustion statement holds for a dictionary over any linearly ordered field.",
           "declaration": "UWCommons.KleeMinty.bivariate_polynomial_fuel_exhausted",
           "file": "UWCommons/KleeMinty/FuelBound.lean"
         },

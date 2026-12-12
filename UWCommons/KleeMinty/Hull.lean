@@ -59,12 +59,12 @@ private theorem endpointLift_last_init (b : Bool) (x : Fin (n + 1) → K) :
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Lifting a prefix vertex appends its endpoint choice. -/
 theorem endpointLift_endpointPoint (b : Bool) (a : Fin n → Bool) :
-    endpointLift ε b (endpointPoint ε a) = endpointPoint ε (Fin.snoc a b) := by
-  let x := endpointPoint ε (Fin.snoc a b)
-  have hprefix : Fin.init x = endpointPoint ε a := by
+    endpointLift ε b (endpointPointOver ε a) = endpointPointOver ε (Fin.snoc a b) := by
+  let x := endpointPointOver ε (Fin.snoc a b)
+  have hprefix : Fin.init x = endpointPointOver ε a := by
     funext i
     have hchoices : Fin.snoc a b ∘ Fin.castSucc = a := Fin.init_snoc _ _
-    change endpointPoint ε (Fin.snoc a b) i.castSucc = _
+    change endpointPointOver ε (Fin.snoc a b) i.castSucc = _
     rw [endpointPoint_castSucc, hchoices]
   rw [← hprefix]
   funext i
@@ -89,7 +89,7 @@ private theorem mem_segment_endpointLift {x : Fin (n + 1) → K} (hx : Feasible 
 /-- The two affine lifts in §4 generate the feasible region from the endpoint
 points of the preceding cube. -/
 theorem feasibleSet_eq_convexHull_endpointPoints (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
-    feasibleSet ε n = convexHull K (range (endpointPoint ε (n := n))) := by
+    feasibleSet ε n = convexHull K (range (endpointPointOver ε (n := n))) := by
   refine Subset.antisymm ?_ (convexHull_min ?_ (convex_feasibleSet ε n))
   · induction n with
     | zero =>
@@ -99,8 +99,8 @@ theorem feasibleSet_eq_convexHull_endpointPoints (hε₀ : 0 ≤ ε) (hε : ε <
       intro x hx
       have hprefix := ih (Feasible.init hx)
       have hlift (b : Bool) :
-          endpointLift ε b (Fin.init x) ∈ convexHull K (range (endpointPoint ε)) := by
-        refine convexHull_mono (s := endpointLift ε b '' range (endpointPoint ε)) ?_ ?_
+          endpointLift ε b (Fin.init x) ∈ convexHull K (range (endpointPointOver ε)) := by
+        refine convexHull_mono (s := endpointLift ε b '' range (endpointPointOver ε)) ?_ ?_
         · rintro _ ⟨_, ⟨a, rfl⟩, rfl⟩
           exact ⟨Fin.snoc a b, (endpointLift_endpointPoint b a).symm⟩
         · rw [← (endpointLift ε b).image_convexHull]
