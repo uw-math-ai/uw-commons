@@ -339,6 +339,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Yuriko Y. Renardy, Adrian V. Coward, Demetrios T. Papageorgiou, Shu-Ming Sun (1996). [Advances in Multi-Fluid Flows](<https://www.loc.gov/item/96069427/>). Society for Industrial and Applied Mathematics.
 - Chris C. Heyde, Yu. V. Prohorov, Ronald Pyke, Svetlozar T. Rachev, P Robinson, M. Rosenblatt (1996). [Athens Conference on Applied Probability and Time Series Analysis](<https://doi.org/10.1007/978-1-4612-0749-8>). Lecture notes in statistics.
 - David Bao, Shiing-Shen Chern, Zhongmin Shen (1996). [Finsler Geometry](<https://doi.org/10.1090/conm/196>). American Mathematical Society.
+- Bernd Sturmfels (1996). [Gröbner Bases and Convex Polytopes](<https://doi.org/10.1090/ulect/008>). University Lecture Series.
 - Donald G. Saari, Zhihong Xia (1996). [Hamiltonian Dynamics and Celestial Mechanics](<https://doi.org/10.1090/conm/198>). American Mathematical Society.
 - Peter Guttorp (1996). [Lecture Notes Summaries for Spring 1996](<https://sites.stat.washington.edu/peter/581/notes3.html>). University of Washington.
 - Loyce M. Adams, John Lawrence Nazareth (1996). [Linear and Nonlinear Conjugate Gradient-Related Methods](<https://ci.nii.ac.jp/ncid/BA29081336>). Society for Industrial and Applied Mathematics.
