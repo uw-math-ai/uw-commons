@@ -95,11 +95,7 @@ theorem last_eq_one_iff (hε : 0 < ε) {x : Fin (n + 1) → K} (hx : FeasibleOve
     · rw [lastUnit_last, hlast]
     · rw [lastUnit_eq_zero_of_ne_last hj]
       cases n with
-      | zero =>
-        refine (hj (Fin.ext ?_)).elim
-        have hlt := j.isLt
-        rw [Fin.val_last]
-        omega
+      | zero => exact (hj (Fin.fin_one_eq_zero j)).elim
       | succ n =>
         have hprev := eq_zero_at_predecessor hε hx (Fin.last n)
           (Or.inr (by simpa only [Fin.succ_last] using hlast))

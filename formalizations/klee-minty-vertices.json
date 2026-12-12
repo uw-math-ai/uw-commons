@@ -2,7 +2,7 @@
   "scope": "theorem",
   "papers": [
     {
-      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. The earlier version is UW Mathematics Technical Report 22 (1970). The section, printed page, and equation locators follow the existing proceedings citation in this formalization. The scope is the combinatorial cube construction of §4 and the Dantzig lower bound for the class (d, 2d) of §§7–8, with ordered-field and dictionary refinements.",
+      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. The earlier version is UW Mathematics Technical Report 22 (1970). The locators use the printed proceedings pagination. The scope is the combinatorial cube construction of §4 and the Dantzig lower bound for the class (d, 2d) of §§7–8, with ordered-field and dictionary refinements.",
       "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf#page=1",
       "results": [
         {
@@ -31,7 +31,7 @@
           "file": "UWCommons/KleeMinty/HypercubeGraph.lean"
         },
         {
-          "reference": "§4, pp. 162–163, cube case of the combinatorial equivalence with [0,1] × P. Every nonempty convex face is specified by a unique partial assignment of endpoint bounds. The local endpointParameter encodes these bounds by 0 and 1 in the successive interval interpolation. UWCommons.KleeMinty.Polyhedron.exists_eq_polyhedron_inter_activeSet proves the ordered-field face characterization using Tau Ceti's local slack estimate.",
+          "reference": "§4, pp. 162–163, cube case of the combinatorial equivalence with [0,1] × P. Every nonempty convex face is specified by a unique partial assignment of endpoint bounds. The local endpointParameter encodes these bounds by 0 and 1 in the successive interval interpolation. UWCommons.KleeMinty.ConvexGeometry.exists_eq_polyhedron_inter_activeSet proves the ordered-field face characterization using Tau Ceti's local slack estimate.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.nonempty_convex_face_iff_existsUnique",
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
@@ -126,7 +126,7 @@
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–164, class (d, 2d) increasing path formed by reflecting the lower-dimensional order. For every 0 < ε < 1/2 the Lean theorem proves unique occurrence of each vertex, adjacency at consecutive indices, and StrictMono of the last coordinate from 0 at the origin to 1 at the final unit vector. The finite enumeration and reflected halves are transported from PaperLib's binary-reflected Gray code.",
+          "reference": "§4, pp. 162–164, class (d, 2d) increasing path formed by reflecting the lower-dimensional order. For every d > 0 and 0 < ε < 1/2 the Lean theorem proves unique occurrence of each vertex, adjacency at consecutive indices, and StrictMono of the last coordinate from 0 at the origin to 1 at the final unit vector. The finite enumeration and reflected halves are transported from PaperLib's binary-reflected Gray code.",
           "declaration": "UWCommons.KleeMinty.reflected_hamiltonian_path",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
@@ -241,9 +241,9 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), the existential lower bound Ξ(d, 2d) ≥ 2^d − 1. For every positive d the normalized Chvátal cube is a full-dimensional simple real d-polytope with 2d facets and a strict Hamiltonian simplex path of that length. Its two affine facet variables at zero-based index i are 100^i times the lower and upper slacks, as in the scaling construction of §7, p. 173, equations (34)–(35). At Mathlib pin fc4f59e577feb1a4956671bc04ac18aaaf8cd842 the real numbers are defined as a Cauchy completion in Mathlib/Basic/Real/Basic.lean, lines 33–38. Mathlib/Data/Real/Basic.lean re-exports that module. https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean#L33-L38",
+          "reference": "§8, p. 174, equation (36), the existential lower bound Ξ(d, 2d) ≥ 2^d − 1. For every positive d the normalized Chvátal cube is a full-dimensional simple real d-polytope with 2d facets and a strict Hamiltonian simplex path of that length. Its two affine facet variables at zero-based index i are 100^i times the lower and upper slacks, as in the scaling construction of §7, p. 173, equations (34)–(35).",
           "declaration": "UWCommons.KleeMinty.real_simplex_path_lower_bound",
-          "file": "UWCommons/KleeMinty/Simplex.lean"
+          "file": "UWCommons/KleeMinty/RealSimplex.lean"
         },
         {
           "reference": "§1, p. 159, absence of a polynomial pivot bound. For every natural C and k, some positive-dimensional Chvátal instance exhausts every budget up to C(d+1)^k. The proof combines Mathlib’s exponential growth estimate with Frontier’s dantzigRun_kleeMinty.",

@@ -79,11 +79,8 @@ theorem GeometricSimplexPath.increasing (h : GeometricSimplexPath P objective fa
 uses at most one fewer edge than there are vertices. -/
 theorem GeometricSimplexPath.length_lt_ncard (h : GeometricSimplexPath P objective facetVar path)
     (hfinite : (P.extremePoints K).Finite) :
-    length < (P.extremePoints K).ncard := by
-  let : Finite (P.extremePoints K) := hfinite
-  let visit (i : Fin (length + 1)) : P.extremePoints K := ⟨path i, h.vertices i⟩
-  have hmono : StrictMono ((fun q : P.extremePoints K => objective q.val) ∘ visit) := h.increasing
-  simpa only [Nat.card_coe_set_eq] using path_length_lt_card hmono
+    length < (P.extremePoints K).ncard :=
+  path_length_lt_ncard hfinite h.vertices h.increasing
 
 /-- A path covering the vertices of a full-dimensional simple polytope, with
 one affine variable for each facet of its inequality presentation. -/

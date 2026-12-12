@@ -6,7 +6,7 @@ public import UWCommons.KleeMinty.EndpointGeometry
 public import UWCommons.KleeMinty.Faces
 import Mathlib.Analysis.Convex.Segment
 import UWCommons.KleeMinty.PathLength
-import UWCommons.KleeMinty.Polyhedron.Face
+import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
 
 /-!
 # The graph of the deformed cube
@@ -59,7 +59,7 @@ theorem exists_mem_openSegment_of_activeBounds_subset {x y : Fin n → K}
       TauCeti.activeSet (constraintNormal ε) constraintThreshold y) :
     ∃ z ∈ feasibleSet ε n, x ∈ openSegment K y z := by
   rw [feasibleSet_eq_polyhedron] at hx ⊢
-  exact UWCommons.KleeMinty.Polyhedron.exists_mem_openSegment_of_activeSet_subset hx hy
+  exact UWCommons.KleeMinty.ConvexGeometry.exists_mem_openSegment_of_activeSet_subset hx hy
 
 omit [IsStrictOrderedRing K] in
 private theorem mem_coordinateFace_except_iff {a : Fin n → Bool} {k : Fin n} {z : Fin n → K} :
@@ -171,7 +171,6 @@ theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b :
     exact hwx (hext.2 hx hy (mem_openSegment_of_ne_left_right hwx.symm hwy.symm hwmem)).symm
   · rintro ⟨k, hk, hsame⟩
     refine ⟨hinj.ne (fun h => hk (congrFun h k)), ?_⟩
-    change IsExtreme K (feasibleSet ε n) (segment K x y)
     rw [segment_eq_of_one_choice hε₀ hε hk hsame]
     exact isExtreme_coordinateFace ε _
 
@@ -246,12 +245,8 @@ path has at most one edge fewer than the cube has vertices. -/
 theorem IncreasingEdgePath.length_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {objective : (Fin n → K) →ₗ[K] K} {k : ℕ} {p : Fin (k + 1) → Fin n → K}
     (hp : IncreasingEdgePath ε objective p) : k ≤ 2 ^ n - 1 := by
-  let : Finite ((feasibleSet ε n).extremePoints K) := finite_extremePoints hε₀ hε
-  let visit (i : Fin (k + 1)) : (feasibleSet ε n).extremePoints K := ⟨p i, hp.1 i⟩
-  have hmono : StrictMono ((fun x : (feasibleSet ε n).extremePoints K => objective x.val) ∘ visit) :=
-    hp.2.1
-  have hcard := path_length_lt_card hmono
-  rw [Nat.card_coe_set_eq, ncard_extremePoints hε₀ hε] at hcard
+  have hcard := path_length_lt_ncard (finite_extremePoints hε₀ hε) hp.1 hp.2.1
+  rw [ncard_extremePoints hε₀ hε] at hcard
   exact Nat.le_sub_one_of_lt hcard
 
 end UWCommons.KleeMinty

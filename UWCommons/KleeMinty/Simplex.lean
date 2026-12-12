@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Basic.Real.Basic
 public import UWCommons.KleeMinty.DictionaryBasis
 public import UWCommons.KleeMinty.DictionaryFacets
 public import UWCommons.KleeMinty.GeometricSimplex
@@ -37,9 +36,6 @@ Frontier supplies the exact run length, the indexed dictionaries and the
 unnormalized optimum. The linear equivalence and lifting lemmas transfer their
 solutions and objective to the concrete normalized feasible region over an
 ordered field.
-
-The real-polytope witness uses Mathlib's Cauchy-completion construction of
-`ℝ` in `Mathlib.Basic.Real.Basic` at the repository's Mathlib pin `fc4f59e`.
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
@@ -152,11 +148,11 @@ theorem _root_.UWCommons.KleeMinty.normalizedVisit_eq_vertex {k : ℕ} (hk : k <
 
 /-- The actual basic solution satisfies the endpoint bound encoded by each Gray bit. -/
 theorem vertex_eq_endpointPoint (hN : N < 2 ^ n) :
-    vertex (K := K) n N = endpointPointOver (1 / 10 : K) (choices n N) := by
+    vertex (K := K) n N = endpointPointOver (1 / 10 : K) (reflectedChoices n N) := by
   have hD := equivalent_vertexDictionary (K := K) hN
   apply eq_endpointPoint_of_eq_bound
   intro i
-  cases h : choices n N i
+  cases h : reflectedChoices n N i
   · rw [ite_eq_right Bool.false_ne_true]
     apply dictionaryPoint_eq_lowerBound_of_notMem_basis hD
     rw [← endpointBasicVariable_true i, endpointBasicVariable_mem_basis_iff, h]
@@ -171,20 +167,18 @@ theorem vertex_mem_extremePoints (hN : N < 2 ^ n) :
   rw [vertex_eq_endpointPoint hN]
   exact (mem_extremePoints_iff tenth_nonneg tenth_lt_half).mpr ⟨_, rfl⟩
 
-/-- The preceding objective values strictly increase in the normalized units. -/
-theorem vertex_last_lt_of_lt {a b : ℕ} (hab : a < b) (hb : b < 2 ^ (n + 1)) :
-    vertex (K := K) (n + 1) a (Fin.last n) < vertex (K := K) (n + 1) b (Fin.last n) := by
-  have ha := hab.trans hb
-  have h := objConst_dict_lt_of_lt (K := K) hab (by omega : b ≤ 2 ^ (n + 1) - 1)
-  change (vertexDictionary (K := K) (n + 1) a).objConst < (vertexDictionary (K := K) (n + 1) b).objConst at h
-  rw [objConst_eq_scale_mul_dictionaryPoint_last (equivalent_vertexDictionary ha),
-    objConst_eq_scale_mul_dictionaryPoint_last (equivalent_vertexDictionary hb)] at h
-  exact (mul_lt_mul_iff_of_pos_left (scale_pos n)).mp h
-
 /-- The projected dictionary vertices are the Gray-code vertices in the same order. -/
 theorem _root_.UWCommons.KleeMinty.reflectedVertex_eq_dantzig_vertex (hN : N < 2 ^ n) :
     reflectedVertex (1 / 10) n N = vertex (K := K) n N :=
   (vertex_eq_endpointPoint hN).symm
+
+/-- The last coordinate of the projected dictionary vertices strictly increases. -/
+theorem vertex_last_lt_of_lt {a b : ℕ} (hab : a < b) (hb : b < 2 ^ (n + 1)) :
+    vertex (K := K) (n + 1) a (Fin.last n) < vertex (K := K) (n + 1) b (Fin.last n) := by
+  have ha := hab.trans hb
+  have hmono := reflectedVertex_last_strictMono (show (0 : K) < 1 / 10 by norm_num) tenth_lt_half n
+  simpa only [reflectedVertex_eq_dantzig_vertex ha, reflectedVertex_eq_dantzig_vertex hb] using
+    hmono (a := ⟨a, ha⟩) (b := ⟨b, hb⟩) hab
 
 /-- At each indexed vertex, exactly the nonbasic dictionary variables vanish. -/
 theorem liftDictionary_vertex_eq_zero_iff {u : Fin (n + n)} (hN : N < 2 ^ n) :
@@ -228,8 +222,8 @@ In the normalized geometry this is precisely the endpoint choice that flips. -/
 theorem dantzigStep_at_first_zero_bit (hN : N < 2 ^ n) {i : Fin n}
     (hi : N.testBit i = false) (hfirst : ∀ j < (i : ℕ), N.testBit j = true) :
     (vertexDictionary (K := K) n N).dantzigStep =
-      .pivot (endpointBasicVariable i (choices n N i)) (endpointBasicVariable i (!choices n N i)) ∧
-      choices n (N + 1) = flipChoice (choices n N) i := by
+      .pivot (endpointBasicVariable i (reflectedChoices n N i)) (endpointBasicVariable i (!reflectedChoices n N i)) ∧
+      reflectedChoices n (N + 1) = flipChoice (reflectedChoices n N) i := by
   exact ⟨dantzigStep_dict_eq_pivot_endpointVariables hN hi hfirst,
     reflectedChoices_succ_of_lowest_zero hi hfirst⟩
 
@@ -284,21 +278,30 @@ theorem dantzigStep_strictly_minimizes_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n 
   rw [D.basicSolution_of_mem hu, D.ray_of_mem hu hs] at hpos
   exact (lt_div_iff₀ (neg_pos.mpr hneg)).mpr (by linarith)
 
+private theorem nonbasic_pos_flipChoice_iff (hN : N < 2 ^ n) (i : Fin n) (u : Fin (n + n)) :
+    (u ∉ (vertexDictionary (K := K) n N).basis ∧
+      0 < liftDictionary (endpointPointOver (1 / 10 : K) (flipChoice (reflectedChoices n N) i)) u) ↔
+      u = endpointBasicVariable i (!reflectedChoices n N i) := by
+  have h := scaledFacetVariable_entering_iff (K := K) tenth_nonneg tenth_lt_half
+    (w := fun j => scale j) (fun j => scale_pos j) (reflectedChoices n N) i u
+  change (dictionaryFacetVariable (K := K) u
+    (endpointPointOver (1 / 10 : K) (reflectedChoices n N)) = 0 ∧
+    0 < dictionaryFacetVariable (K := K) u
+      (endpointPointOver (1 / 10 : K) (flipChoice (reflectedChoices n N) i))) ↔ _ at h
+  rw [← vertex_eq_endpointPoint hN] at h
+  simpa only [dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN,
+    facetIndex_eq_endpointBasicVariable] using h
+
 /-- The nonbasic variable that becomes positive on an edge specifies the
 unique coordinate to flip at the starting vertex. -/
 theorem adjacent_eq_flip_of_nonbasic_pos (hN : N < 2 ^ n) {y : Fin n → K}
     (hy : Adjacent (1 / 10) (vertex (K := K) n N) y) {s : Fin (n + n)}
     (hs : s ∉ (vertexDictionary (K := K) n N).basis) (hpos : 0 < liftDictionary y s) :
-    y = endpointPointOver (1 / 10 : K) (flipChoice (choices n N) (variablePair s)) := by
+    y = endpointPointOver (1 / 10 : K) (flipChoice (reflectedChoices n N) (variablePair s)) := by
   rw [vertex_eq_endpointPoint hN] at hy
   obtain ⟨i, rfl⟩ := (adjacent_endpointPoint_iff_exists_flipChoice tenth_nonneg tenth_lt_half _ _).mp hy
-  have hi : variablePair s = i := by
-    by_contra hne
-    apply hpos.ne'
-    rw [eq_nonbasic_endpointBasicVariable_of_notMem hs, liftDictionary_var_endpointPoint_eq_zero_iff,
-      flipChoice_of_ne _ hne]
-    exact (Bool.not_ne_self _).symm
-  rw [hi]
+  have hs' := (nonbasic_pos_flipChoice_iff hN i s).mp ⟨hs, hpos⟩
+  rw [hs', variablePair_endpointBasicVariable]
 
 /-- Each geometric neighbor lies on the line of its unique changed nonbasic variable, which is
 positive at that neighbor. The other nonbasic variables stay at zero. -/
@@ -307,28 +310,18 @@ theorem adjacent_vertex_dictionaryRay (hN : N < 2 ^ n) {y : Fin n → K}
     ∃ s, s ∉ (vertexDictionary (K := K) n N).basis ∧ 0 < liftDictionary y s ∧
       y = dictionaryRayPoint (vertexDictionary (K := K) n N) s (liftDictionary y s) ∧
       ∀ u ∉ (vertexDictionary (K := K) n N).basis, u ≠ s → liftDictionary y u = 0 := by
-  have hy' : Adjacent (1 / 10 : K) (endpointPointOver (1 / 10) (choices n N)) y :=
+  have hy' : Adjacent (1 / 10 : K) (endpointPointOver (1 / 10) (reflectedChoices n N)) y :=
     by simpa only [vertex_eq_endpointPoint (K := K) hN] using hy
   obtain ⟨i, rfl⟩ := (adjacent_endpointPoint_iff_exists_flipChoice tenth_nonneg tenth_lt_half _ _).mp hy'
-  let s := endpointBasicVariable i (!choices n N i)
-  have hs : s ∉ (vertexDictionary (K := K) n N).basis := fun h =>
-    Bool.not_ne_self _ ((endpointBasicVariable_mem_basis_iff _ _).mp h).symm
+  let s := endpointBasicVariable i (!reflectedChoices n N i)
+  obtain ⟨hs, hpos⟩ := (nonbasic_pos_flipChoice_iff (K := K) hN i s).mpr rfl
+  have hnonneg := (forall_dictionaryFacetVariable_nonneg_iff _).mpr hy.mem_extremePoints.2.1
   have hD := equivalent_vertexDictionary (K := K) hN
   have hzero (u : Fin (n + n)) (hu : u ∉ (vertexDictionary (K := K) n N).basis) (hne : u ≠ s) :
-      liftDictionary (endpointPointOver (1 / 10 : K) (flipChoice (choices n N) i)) u = 0 := by
-    have hji : variablePair u ≠ i := fun h =>
-      hne ((eq_nonbasic_endpointBasicVariable_of_notMem hu).trans (by rw [h]))
-    rw [eq_nonbasic_endpointBasicVariable_of_notMem hu, liftDictionary_var_endpointPoint_eq_zero_iff,
-      flipChoice_of_ne _ hji]
-    exact (Bool.not_ne_self _).symm
-  have hyLine := eq_dictionaryRayPoint_of_other_nonbasic_zero hD hs _ hzero
-  have hyFeas := (liftDictionary_mem_feasibleSet_iff hD _).mpr hy.mem_extremePoints.2.1
-  have hnonneg := ((vertexDictionary (K := K) n N).mem_feasibleSet.mp hyFeas).2 s
-  refine ⟨s, hs, lt_of_le_of_ne hnonneg ?_, hyLine, hzero⟩
-  intro hz
-  apply hy.1
-  rw [hyLine, ← hz, dictionaryRayPoint_zero]
-  rfl
+      liftDictionary (endpointPointOver (1 / 10 : K) (flipChoice (reflectedChoices n N) i)) u = 0 := by
+    have hle := le_of_not_gt fun hpos => hne ((nonbasic_pos_flipChoice_iff hN i u).mp ⟨hu, hpos⟩)
+    exact hle.antisymm (by simpa only [dictionaryFacetVariable_apply] using hnonneg u)
+  exact ⟨s, hs, hpos, eq_dictionaryRayPoint_of_other_nonbasic_zero hD hs _ hzero, hzero⟩
 
 /-- Every neighbor makes exactly one nonbasic variable positive. -/
 theorem adjacent_vertex_unique_nonbasic_pos (hN : N < 2 ^ n) {y : Fin n → K}
@@ -344,20 +337,13 @@ unique geometric neighbor where it becomes positive. -/
 theorem nonbasic_pos_at_unique_neighbor (hN : N < 2 ^ n) {u : Fin (n + n)}
     (hu : u ∉ (vertexDictionary (K := K) n N).basis) :
     ∃! y, Adjacent (1 / 10) (vertex (K := K) n N) y ∧ 0 < liftDictionary y u := by
-  let y := endpointPointOver (1 / 10 : K) (flipChoice (choices n N) (variablePair u))
+  let y := endpointPointOver (1 / 10 : K) (flipChoice (reflectedChoices n N) (variablePair u))
   have hy : Adjacent (1 / 10) (vertex (K := K) n N) y := by
     rw [vertex_eq_endpointPoint hN]
     exact adjacent_flipChoice tenth_nonneg tenth_lt_half _ _
-  have hfeas := (liftDictionary_mem_feasibleSet_iff (equivalent_vertexDictionary (K := K) hN) y).mpr
-    hy.mem_extremePoints.2.1
-  have hnonneg := ((vertexDictionary (K := K) n N).mem_feasibleSet.mp hfeas).2 u
-  have hne : liftDictionary y u ≠ 0 := by
-    intro hz
-    have hz' : liftDictionary y (endpointBasicVariable (variablePair u) (!choices n N (variablePair u))) = 0 := by
-      rw [← eq_nonbasic_endpointBasicVariable_of_notMem hu]
-      exact hz
-    exact (liftDictionary_var_endpointPoint_eq_zero_iff _ _ _).mp hz' (flipChoice_same _ _)
-  exact ⟨y, ⟨hy, lt_of_le_of_ne hnonneg hne.symm⟩, fun _ hy' =>
+  have hpos := ((nonbasic_pos_flipChoice_iff (K := K) hN (variablePair u) u).mpr
+    (eq_nonbasic_endpointBasicVariable_of_notMem hu)).2
+  exact ⟨y, ⟨hy, hpos⟩, fun _ hy' =>
     adjacent_eq_flip_of_nonbasic_pos hN hy'.1 hu hy'.2⟩
 
 /-- Each geometric gradient in dictionary units is the reduced cost, divided
@@ -385,7 +371,7 @@ theorem abs_nonbasicGradient_eq_pow_div_scale {N : ℕ} (hN : N < 2 ^ (n + 1))
     |nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y| =
       10 ^ (n - (variablePair u : ℕ)) / scale n := by
   let i := variablePair u
-  let a := choices (n + 1) N
+  let a := reflectedChoices (n + 1) N
   have hsource := vertex_eq_endpointPoint (K := K) hN
   have htarget := adjacent_eq_flip_of_nonbasic_pos hN hy hu hpos
   have hu' : facetIndex (n + 1) (i, a i) = u :=
@@ -734,19 +720,5 @@ theorem isGreatest_normalized_simplex_path_length (n : ℕ) :
   have hlt := hpath.length_lt_ncard (finite_extremePoints Chvatal.tenth_nonneg Chvatal.tenth_lt_half)
   rw [ncard_extremePoints Chvatal.tenth_nonneg Chvatal.tenth_lt_half] at hlt
   omega
-
-/-- For each positive dimension `d`, a simple real `d`-polytope with `d + d` facets
-has a strict Hamiltonian simplex path of length `2 ^ d - 1`. The witness is the
-normalized Chvátal cube with its lifted dictionary variables. -/
-theorem real_simplex_path_lower_bound (d : ℕ) (hd : 0 < d) :
-    ∃ (P : Set (Fin d → ℝ)) (objective : (Fin d → ℝ) →ᵃ[ℝ] ℝ)
-      (facetVar : Fin (d + d) → (Fin d → ℝ) →ᵃ[ℝ] ℝ) (length : ℕ)
-      (path : Fin (length + 1) → Fin d → ℝ),
-      length = 2 ^ d - 1 ∧ HamiltonianSimplexPath P objective facetVar path := by
-  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hd.ne'
-  exact ⟨feasibleSet (1 / 10 : ℝ) (n + 1),
-    (LinearMap.proj (R := ℝ) (φ := fun _ : Fin (n + 1) => ℝ) (Fin.last n)).toAffineMap,
-    dictionaryFacetVariable, 2 ^ (n + 1) - 1, fun i => normalizedVisit (K := ℝ) (n + 1) i,
-    rfl, normalized_hamiltonian_simplex_path n⟩
 
 end UWCommons.KleeMinty

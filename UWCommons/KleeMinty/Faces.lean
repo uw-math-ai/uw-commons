@@ -7,8 +7,8 @@ public import UWCommons.KleeMinty.ConvexGeometry.Face
 public import UWCommons.KleeMinty.Parameters
 public import UWCommons.KleeMinty.Vertices
 import Mathlib.Tactic.NormNum
-import UWCommons.KleeMinty.Polyhedron.Face
-import UWCommons.KleeMinty.Polyhedron.AffineSpan
+import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
+import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
 
 /-!
 # Face lattice of the Klee–Minty cube
@@ -59,7 +59,7 @@ theorem exists_faceByBounds_eq {F : Set (Fin n → K)} (hF : F.Nonempty)
     ∃ x ∈ F, F = faceByBounds ε (TauCeti.activeSet (constraintNormal ε) constraintThreshold x) := by
   rw [feasibleSet_eq_polyhedron] at he
   simpa only [faceByBounds, feasibleSet_eq_polyhedron] using
-    UWCommons.KleeMinty.Polyhedron.exists_eq_polyhedron_inter_activeSet hF hc he
+    UWCommons.KleeMinty.ConvexGeometry.exists_eq_polyhedron_inter_activeSet hF hc he
 
 /-- The bounds specified by a partial endpoint assignment. The value `none` leaves the
 coordinate free. -/
@@ -374,7 +374,7 @@ theorem affineSpan_feasibleSet_eq_top (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
       TauCeti.polyhedron (constraintNormal ε) constraintThreshold := by
     ext y
     exact ⟨fun h => h.1, fun h => ⟨h, by rw [hactive]; exact empty_subset _⟩⟩
-  rw [feasibleSet_eq_polyhedron, ← hface, UWCommons.KleeMinty.Polyhedron.affineSpan_polyhedron_inter_activeSet hx',
-    hactive, UWCommons.KleeMinty.Polyhedron.activeDirection_empty, AffineSubspace.mk'_top]
+  rw [feasibleSet_eq_polyhedron, ← hface, UWCommons.KleeMinty.ConvexGeometry.affineSpan_polyhedron_inter_activeSet hx',
+    hactive, UWCommons.KleeMinty.ConvexGeometry.activeDirection_empty, AffineSubspace.mk'_top]
 
 end UWCommons.KleeMinty.DeformedCube

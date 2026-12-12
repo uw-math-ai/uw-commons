@@ -76,7 +76,8 @@ theorem weightedPrefix_succ (x : Fin (n + 1) → K) (i : Fin n) :
 @[expose] def normalize (x : Fin n → K) (i : Fin n) : K :=
   weightedPrefix x i / scale i
 
-/-- The inverse triangular formula, subtracting the previous accumulated coordinate. -/
+/-- The triangular formula subtracting the previous accumulated coordinate.
+It inverts `normalize` under `[CharZero K]`, which makes every scale `100 ^ i` nonzero. -/
 @[expose] def denormalize (y : Fin n → K) (i : Fin n) : K :=
   scale i * (y i - lowerBound (1 / 10) i y)
 

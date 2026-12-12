@@ -1,5 +1,6 @@
 module
 
+public import UWCommons.KleeMinty.EndpointChoices
 public import UWCommons.KleeMinty.Faces
 public import UWCommons.KleeMinty.FacetIndex
 import Mathlib.Tactic.Ring
@@ -78,6 +79,38 @@ theorem scaledFacetVariable_endpointPoint_eq_zero_iff (hε₀ : 0 ≤ ε) (hε :
     scaledFacetVariable ε w (facetIndex n (i, b)) (endpointPointOver ε a) = 0 ↔ a i = b := by
   rw [scaledFacetVariable_eq_zero_iff hw, ← mem_activeSet_iff_bound]
   exact tight_endpointPoint_iff hε₀ hε a i b
+
+private theorem scaledFacetVariable_flipChoice_pos (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (hw : ∀ i, 0 < w i) (a : Fin n → Bool) (i : Fin n) :
+    0 < scaledFacetVariable ε w (facetIndex n (i, a i)) (endpointPointOver ε (flipChoice a i)) := by
+  let y := endpointPointOver ε (flipChoice a i)
+  have hnonneg := (forall_scaledFacetVariable_nonneg_iff hw y).mpr
+    (endpointPoint_feasible_of_lt_half hε₀ hε (flipChoice a i)) (facetIndex n (i, a i))
+  refine hnonneg.lt_of_ne fun h => ?_
+  have := (scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε hw (flipChoice a i) i (a i)).mp h.symm
+  exact Bool.not_ne_self (a i) (by simpa only [flipChoice_same] using this)
+
+/-- Flipping choice `i` makes just one previously zero facet variable positive,
+the one belonging to the bound selected at `i` before the flip. -/
+theorem scaledFacetVariable_entering_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (hw : ∀ i, 0 < w i) (a : Fin n → Bool) (i : Fin n) (u : Fin (n + n)) :
+    (scaledFacetVariable ε w u (endpointPointOver ε a) = 0 ∧
+      0 < scaledFacetVariable ε w u (endpointPointOver ε (flipChoice a i))) ↔
+      u = facetIndex n (i, a i) := by
+  constructor
+  · obtain ⟨⟨j, b⟩, rfl⟩ := (facetIndex n).surjective u
+    rintro ⟨hzero, hpos⟩
+    obtain rfl : a j = b := (scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε hw a j b).mp hzero
+    have hji : j = i := by
+      by_contra hne
+      apply hpos.ne'
+      exact (scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε hw _ j (a j)).mpr
+        (flipChoice_of_ne a hne)
+    subst j
+    rfl
+  · rintro rfl
+    exact ⟨(scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε hw a i (a i)).mpr rfl,
+      scaledFacetVariable_flipChoice_pos hε₀ hε hw a i⟩
 
 /-- Intersecting the zero set of a scaled variable with the cube gives its bound face. -/
 theorem scaledFacetVariable_zero_face (hw : ∀ i, 0 < w i) (j : Fin n × Bool) :

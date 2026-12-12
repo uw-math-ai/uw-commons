@@ -3,10 +3,10 @@ module
 public import PaperLib.Analysis.Holder.HilbertCurve.GrayCode
 public import PaperLib.Combinatorics.Words.GrayCode
 public import UWCommons.KleeMinty.EndpointChoices
-import UWCommons.KleeMinty.Bitwise
 import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
-import Mathlib.Data.Nat.Bitwise
+import Mathlib.Data.Nat.Find
 import Mathlib.Data.Fin.Rev
+import UWCommons.KleeMinty.Bitwise
 
 /-! # Binary-reflected Gray choices and the lowest zero bit -/
 
@@ -64,12 +64,23 @@ theorem exists_reflectedChoices_flipChoice (N : Fin (2 ^ n)) (i : Fin n) :
 theorem reflectedChoices_succ_of_lowest_zero {N : ℕ} {i : Fin n} (hi : N.testBit i = false)
     (hfirst : ∀ j < (i : ℕ), N.testBit j = true) :
     reflectedChoices n (N + 1) = flipChoice (reflectedChoices n N) i := by
-  rw [← reflectedChoices_xor_mask]
-  congr 1
-  apply Nat.eq_of_testBit_eq
-  intro j
-  rw [Nat.testBit_add_one_of_lowest hi hfirst, Nat.testBit_xor, Nat.testBit_two_pow_sub_one]
-  by_cases hj : j ≤ i.val <;> simp [hj, show j < i.val + 1 ↔ j ≤ i.val from Nat.lt_succ_iff]
+  rw [add_one_eq_xor_mask_of_lowest_zero hi hfirst, reflectedChoices_xor_mask]
+
+/-- If incrementing `N` stays within `n` bits, there is a least zero bit below `n`.
+The least-witness argument follows Samuel Schlesinger's private `exists_lowest_zero`
+in Cslib Frontier's `Algorithms.Lean.Simplex.KleeMinty` (Apache 2.0).
+Here the existence argument uses Frontier's carry lemma. -/
+private theorem exists_lowest_zero_bit {N n : ℕ} (hN : N + 1 < 2 ^ n) :
+    ∃ i < n, N.testBit i = false ∧ ∀ j < i, N.testBit j = true := by
+  have hex : ∃ i, i < n ∧ N.testBit i = false := by
+    by_contra! hall
+    have hcarry := Nat.testBit_add_one_eq_ite_forall N n
+    rw [ite_eq_left (fun i hi => Bool.eq_true_of_not_eq_false (hall i hi)),
+      Nat.testBit_lt_two_pow hN, Nat.testBit_lt_two_pow (Nat.lt_of_succ_lt hN)] at hcarry
+    contradiction
+  have hi := Nat.find_spec hex
+  refine ⟨Nat.find hex, hi.1, hi.2, fun j hj => ?_⟩
+  exact Bool.eq_true_of_not_eq_false fun h => Nat.find_min hex hj ⟨hj.trans hi.1, h⟩
 
 /-- Each index other than the last has a lowest zero bit in the dimension. -/
 theorem exists_lowest_zero {N : ℕ} (hN : N < 2 ^ n - 1) :

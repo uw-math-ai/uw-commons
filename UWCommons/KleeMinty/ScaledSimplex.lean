@@ -57,36 +57,6 @@ theorem DeformedCube.scaledFacetVariable_flipChoice (hε₀ : 0 ≤ ε) (hε : �
       rw [hx, hy]
       exact hwidth))]
 
-private theorem scaledFacetVariable_flipChoice_pos (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (hw : ∀ i, 0 < w i) (a : Fin n → Bool) (i : Fin n) :
-    0 < scaledFacetVariable ε w (facetIndex n (i, a i)) (endpointPointOver ε (flipChoice a i)) := by
-  let y := endpointPointOver ε (flipChoice a i)
-  have hnonneg := (forall_scaledFacetVariable_nonneg_iff hw y).mpr
-    (endpointPoint_feasible_of_lt_half hε₀ hε (flipChoice a i)) (facetIndex n (i, a i))
-  refine hnonneg.lt_of_ne fun h => ?_
-  have := (scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε hw (flipChoice a i) i (a i)).mp h.symm
-  exact Bool.not_ne_self (a i) (by simpa only [flipChoice_same] using this)
-
-private theorem scaledFacetVariable_entering_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (hw : ∀ i, 0 < w i) (a : Fin n → Bool) (i : Fin n) (u : Fin (n + n)) :
-    (scaledFacetVariable ε w u (endpointPointOver ε a) = 0 ∧
-      0 < scaledFacetVariable ε w u (endpointPointOver ε (flipChoice a i))) ↔
-      u = facetIndex n (i, a i) := by
-  constructor
-  · obtain ⟨⟨j, b⟩, rfl⟩ := (facetIndex n).surjective u
-    rintro ⟨hzero, hpos⟩
-    obtain rfl : a j = b := (scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε hw a j b).mp hzero
-    have hji : j = i := by
-      by_contra hne
-      apply hpos.ne'
-      exact (scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε hw _ j (a j)).mpr
-        (flipChoice_of_ne a hne)
-    subst j
-    rfl
-  · rintro rfl
-    exact ⟨(scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε hw a i (a i)).mpr rfl,
-      scaledFacetVariable_flipChoice_pos hε₀ hε hw a i⟩
-
 /-- In scaled facet units the absolute gradient toward a one-choice neighbor
 depends only on the flipped coordinate. -/
 theorem abs_scaledFacetGradient_flipChoice {w : Fin (n + 1) → K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
@@ -96,10 +66,11 @@ theorem abs_scaledFacetGradient_flipChoice {w : Fin (n + 1) → K} (hε₀ : 0 �
     |(y (Fin.last n) - x (Fin.last n)) / scaledFacetVariable ε w (facetIndex (n + 1) (i, a i)) y| =
       ε ^ (n - i.val) / w i := by
   dsimp only
-  have hp := scaledFacetVariable_flipChoice_pos hε₀ hε hw a i
+  have hpos := ((scaledFacetVariable_entering_iff hε₀ hε hw a i (facetIndex (n + 1) (i, a i))).mpr rfl).2
+  have hp := hpos.ne'
   rw [scaledFacetVariable_flipChoice hε₀ hε] at hp
-  have hne := (mul_ne_zero_iff.mp hp.ne').2
-  rw [abs_div, abs_of_pos (scaledFacetVariable_flipChoice_pos hε₀ hε hw a i),
+  have hne := (mul_ne_zero_iff.mp hp).2
+  rw [abs_div, abs_of_pos hpos,
     scaledFacetVariable_flipChoice hε₀ hε, abs_sub_endpointPoint_flipChoice hε₀ a i _ (Fin.le_last i),
     Fin.val_last]
   field_simp [(hw i).ne', hne]

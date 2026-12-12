@@ -21,14 +21,11 @@ namespace UWCommons.KleeMinty.Chvatal
 
 variable {K : Type*} [Field K] {n N : ℕ}
 
-/-- At index `N`, the normalized path uses the Gray-code choices for `N`. -/
-abbrev choices (n N : ℕ) : Fin n → Bool := reflectedChoices n N
+private theorem choices_eq_testBit_xor (i : Fin n) :
+    reflectedChoices n N i = (N.testBit i ^^ N.testBit ((i : ℕ) + 1)) := by
+  rw [reflectedChoices, PaperLib.Nat.testBit_grayCode]
 
-theorem choices_eq_testBit_xor (i : Fin n) :
-    choices n N i = (N.testBit i ^^ N.testBit ((i : ℕ) + 1)) := by
-  rw [choices, reflectedChoices, PaperLib.Nat.testBit_grayCode]
-
-private theorem choices_eq_flipped (i : Fin n) : choices n N i = flipped N i := by
+private theorem choices_eq_flipped (i : Fin n) : reflectedChoices n N i = flipped N i := by
   rw [choices_eq_testBit_xor, frontier_flipped_eq]
 
 private theorem endpointBasicVariable_eq_var (i : Fin n) (c : Bool) :
@@ -40,7 +37,7 @@ private theorem endpointBasicVariable_eq_var (i : Fin n) (c : Bool) :
 
 /-- The Gray bit of a coordinate specifies which variable in its pair is basic. -/
 theorem endpointBasicVariable_mem_basis_iff (i : Fin n) (c : Bool) :
-    endpointBasicVariable i c ∈ (vertexDictionary (K := K) n N).basis ↔ choices n N i = c := by
+    endpointBasicVariable i c ∈ (vertexDictionary (K := K) n N).basis ↔ reflectedChoices n N i = c := by
   rw [endpointBasicVariable_eq_var, mem_dict_basis, choices_eq_flipped]
   refine ⟨fun hb => ?_, fun hc => ?_⟩
   · by_contra hne
@@ -52,11 +49,11 @@ theorem endpointBasicVariable_mem_basis_iff (i : Fin n) (c : Bool) :
 /-- The nonbasic member of a pair uses the complement of its Gray bit. -/
 theorem eq_nonbasic_endpointBasicVariable_of_notMem {u : Fin (n + n)}
     (hu : u ∉ (vertexDictionary (K := K) n N).basis) :
-    u = endpointBasicVariable (variablePair u) (!choices n N (variablePair u)) := by
+    u = endpointBasicVariable (variablePair u) (!reflectedChoices n N (variablePair u)) := by
   obtain ⟨⟨i, c⟩, rfl⟩ := (endpointBasicVariableEquiv n).surjective u
   change endpointBasicVariable i c ∉ (vertexDictionary (K := K) n N).basis at hu
   change endpointBasicVariable i c = endpointBasicVariable (variablePair (endpointBasicVariable i c))
-    (!choices n N (variablePair (endpointBasicVariable i c)))
+    (!reflectedChoices n N (variablePair (endpointBasicVariable i c)))
   rw [variablePair_endpointBasicVariable]
   congr 1
   exact Bool.eq_not_iff.mpr (Ne.symm (mt (endpointBasicVariable_mem_basis_iff i c).mpr hu))
@@ -65,8 +62,8 @@ theorem eq_nonbasic_endpointBasicVariable_of_notMem {u : Fin (n + n)}
 in the coordinate of the leaving variable. -/
 theorem choices_eq_off_leaving_pair {M : ℕ}
     {r s : Fin (n + n)} (hp : (vertexDictionary (K := K) n N).pivot r s = vertexDictionary (K := K) n M)
-    {i : Fin n} (hi : i ≠ variablePair r) : choices n N i = choices n M i := by
-  let v := endpointBasicVariable i (choices n N i)
+    {i : Fin n} (hi : i ≠ variablePair r) : reflectedChoices n N i = reflectedChoices n M i := by
+  let v := endpointBasicVariable i (reflectedChoices n N i)
   have hv : v ∈ (vertexDictionary (K := K) n N).basis := (endpointBasicVariable_mem_basis_iff _ _).mpr rfl
   have hvr : v ≠ r := fun he =>
     hi ((variablePair_endpointBasicVariable _ _).symm.trans (congrArg variablePair he))
@@ -80,7 +77,7 @@ variable [LinearOrder K] [IsStrictOrderedRing K]
 theorem dantzigStep_dict_eq_pivot_endpointVariables (hN : N < 2 ^ n) {i : Fin n}
     (hi : N.testBit i = false) (hfirst : ∀ j < (i : ℕ), N.testBit j = true) :
     (vertexDictionary (K := K) n N).dantzigStep =
-      .pivot (endpointBasicVariable i (choices n N i)) (endpointBasicVariable i (!choices n N i)) := by
+      .pivot (endpointBasicVariable i (reflectedChoices n N i)) (endpointBasicVariable i (!reflectedChoices n N i)) := by
   rw [endpointBasicVariable_eq_var, endpointBasicVariable_eq_var, choices_eq_flipped,
     Dictionary.dantzigStep_eq_pivot_iff]
   exact ⟨dantzigEntering_dict hN hi hfirst, blandLeaving_dict hi⟩

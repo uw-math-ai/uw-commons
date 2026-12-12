@@ -9,19 +9,25 @@ public section
 
 namespace UWCommons.KleeMinty.ConvexGeometry
 
-variable {K E : Type*} [Field K] [LinearOrder K] [AddCommGroup E] [Module K E]
+section
+
+variable {K E : Type*} [Semiring K] [PartialOrder K] [AddCommMonoid E] [SMul K E]
 
 /-- Two points are joined by an edge of `P` when their segment is a
 nondegenerate face. Convexity of the segment is automatic. -/
-@[expose] def SegmentAdjacent (K : Type*) [Field K] [LinearOrder K]
-    [Module K E] (P : Set E) (x y : E) : Prop :=
+@[expose] def SegmentAdjacent (K : Type*) [Semiring K] [PartialOrder K]
+    [SMul K E] (P : Set E) (x y : E) : Prop :=
   x ≠ y ∧ IsExtreme K P (segment K x y)
 
 theorem SegmentAdjacent.symm {P : Set E} {x y : E} (h : SegmentAdjacent K P x y) :
     SegmentAdjacent K P y x :=
   ⟨h.1.symm, segment_symm K x y ▸ h.2⟩
 
-variable [IsStrictOrderedRing K] in
+end
+
+variable {K E : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+  [AddCommGroup E] [Module K E]
+
 private theorem left_mem_extremePoints_segment {x y : E} (hxy : x ≠ y) :
     x ∈ (segment K x y).extremePoints K := by
   have h := (affineIndependent_of_ne K hxy).isExtreme_convexHull ({0} : Set (Fin 2))
@@ -29,7 +35,6 @@ private theorem left_mem_extremePoints_segment {x y : E} (hxy : x ≠ y) :
     convexHull_singleton] at h
   exact isExtreme_singleton.mp h
 
-variable [IsStrictOrderedRing K] in
 /-- Both endpoints of a segment face are extreme points of the ambient set. -/
 theorem SegmentAdjacent.mem_extremePoints {P : Set E} {x y : E} (h : SegmentAdjacent K P x y) :
     x ∈ P.extremePoints K ∧ y ∈ P.extremePoints K :=

@@ -50,7 +50,7 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem card_vertexDictionary_basis (n N : ℕ) :
     (vertexDictionary (K := K) n N).basis.card = n := by
   let basic : Fin n ↪ Fin (n + n) :=
-    ⟨fun i => endpointBasicVariable i (choices n N i), fun i j h => by
+    ⟨fun i => endpointBasicVariable i (reflectedChoices n N i), fun i j h => by
       simpa only [variablePair_endpointBasicVariable] using congrArg variablePair h⟩
   have hbasis : (vertexDictionary (K := K) n N).basis = Finset.univ.map basic := by
     ext u
@@ -60,10 +60,10 @@ theorem card_vertexDictionary_basis (n N : ℕ) :
     constructor
     · intro h
       refine ⟨i, Finset.mem_univ _, ?_⟩
-      change endpointBasicVariable i (choices n N i) = endpointBasicVariable i b
+      change endpointBasicVariable i (reflectedChoices n N i) = endpointBasicVariable i b
       rw [h]
     · rintro ⟨j, _, h⟩
-      change endpointBasicVariable j (choices n N j) = endpointBasicVariable i b at h
+      change endpointBasicVariable j (reflectedChoices n N j) = endpointBasicVariable i b at h
       obtain ⟨rfl, hb⟩ := Prod.mk.inj ((endpointBasicVariableEquiv n).injective h)
       exact hb
   rw [hbasis, Finset.card_map, Finset.card_univ, Fintype.card_fin]
