@@ -242,7 +242,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Branko Grünbaum (1986). **Notes on configurations**. Combinatorics and Geometry Seminar, University of Washington, Seattle.
 - Carl E. Pearson (1986). [Numerical Methods in Engineering and Science](<https://lccn.loc.gov/85022516>). Van Nostrand Reinhold Co.
 - Elizabeth Alison Thompson (1986). [Pedigree Analysis in Human Genetics](<https://lccn.loc.gov/85009821>). Johns Hopkins University Press.
-- Branko Grünbaum, G. C. Shephard (1986). [Tilings and Patterns](<https://ci.nii.ac.jp/ncid/BA00245362>). W. H. Freeman.
+- Branko Grünbaum, Geoffrey C. Shephard (1986). [Tilings and Patterns](<https://ci.nii.ac.jp/ncid/BA00245362>). W. H. Freeman.
 - Akira Ishimaru (1986). [随机介质中波的传播和散射](<https://www.lib.tongji.edu.cn/themes/357/userfiles/download/2024/4/25/3m2c8zkzaapcvla.pdf#page=403>). 科学出版社.
 - Neal Koblitz (1987). [A Course in Number Theory and Cryptography](<https://doi.org/10.1007/978-1-4684-0310-7>). Springer.
 - Haynes R. Miller, Douglas C. Ravenel, editors (1987). [Algebraic Topology. Seattle 1985](<https://link.springer.com/content/pdf/bfm:978-3-540-47986-4/1#page=1>). Springer-Verlag.
@@ -262,7 +262,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - R. R. Phelps (1989). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-662-21569-2>). Lecture notes in mathematics.
 - Gerald B. Folland (1989). [Harmonic Analysis in Phase Space](<https://press.princeton.edu/books/paperback/9780691085289/harmonic-analysis-in-phase-space>). Princeton University Press.
 - James D. Murray (1989). [Mathematical Biology](<https://doi.org/10.1007/978-3-662-08539-4>). Springer Berlin Heidelberg.
-- Branko Grünbaum, G. C. Shephard (1989). [Tilings and Patterns: An Introduction](<https://obnb.uk/p8094519-tilings-and-patterns-an-introduction>). W. H. Freeman.
+- Branko Grünbaum, Geoffrey C. Shephard (1989). [Tilings and Patterns: An Introduction](<https://obnb.uk/p8094519-tilings-and-patterns-an-introduction>). W. H. Freeman.
 - Peter Schiess, Carol A. Whitaker, technical contributors credited in the FAO foreword (1989). [Watershed Management Field Manual: Road Design and Construction in Sensitive Watersheds](<https://www.fao.org/4/t0099e/t0099e00.htm>). Food and Agriculture Organization of the United Nations.
 
 ## 1990s
@@ -820,6 +820,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2016). [Python Data Science Handbook: Essential Tools for Working with Data](<https://www.oreilly.com/library/view/python-data-science/9781491912126/>). O’Reilly Media.
 - Krzysztof Burdzy (2016). [Resonance: From Probability to Epistemology and Back](<https://doi.org/10.1142/p1073>). Imperial College Press.
 - Peter D. Hoff (2016). [The Metropolis-Hastings algorithm](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/mhalgorithm.pdf>). University of Washington CSSS/STAT 564.
+- Branko Grünbaum, Geoffrey C. Shephard (2016). [Tilings and Patterns](<https://store.doverpublications.com/products/9780486469812>). Dover Publications.
 - James D. Murray (2016). [マレー数理生物学 応用編: パターン形成の数理とバイオメディカルへの応用](<https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1152929456>). 丸善出版.
 - John M. Lee (2017). [Axiomatic Geometry](<https://orientblackswan.com/details?obsin=304>). Universities Press.
 - Asher Auel, Brendan Hassett, Anthony Várilly‐Alvarado, Bianca Viray (2017). [Brauer Groups and Obstruction Problems: Moduli Spaces and Arithmetic](<https://doi.org/10.1007/978-3-319-46852-5>). Progress in mathematics.
