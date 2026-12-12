@@ -107,7 +107,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ivan Niven, Herbert S. Zuckerman (1966). [An Introduction to the Theory of Numbers. Second Edition](<https://lccn.loc.gov/66017623>). John Wiley & Sons.
 - Carl B. Allendoerfer, Cletus O. Oakley (1966). [Fundamentos de matemáticas universitarias](<https://biblioteca.uhemisferios.edu.ec/cgi-bin/koha/opac-detail.pl?biblionumber=29784>). McGraw-Hill.
 - R. R. Phelps (1966). [Lectures on Choquet’s Theorem](<https://lccn.loc.gov/66008845>). D. Van Nostrand Company.
-- Branko Grünbaum (1967). [Convex Polytopes](<https://ci.nii.ac.jp/ncid/BA27599082>). John Wiley–Interscience.
+- Branko Grünbaum (1967). [Convex Polytopes](<https://archive.org/details/convexpolytopes0000grun>). John Wiley–Interscience.
 - Carl B. Allendoerfer, Cletus O. Oakley (1967). [Fundamentals of College Algebra](<https://lccn.loc.gov/66022291>). McGraw-Hill.
 - Carl B. Allendoerfer, Cletus O. Oakley (1967). **Fundamentos de matemáticas universitarias**. McGraw-Hill.
 - Branko Grünbaum (1967). **Graphs and complexes**. University of Washington.
@@ -1274,6 +1274,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Garth Warner (undated). [C*-Algebras](<https://sites.math.washington.edu/~warner/C-star.pdf>). University of Washington.
 - Garth Warner (undated). [Categorical Homotopy Theory](<https://sites.math.washington.edu/~warner/CHT_Warner.pdf>). University of Washington.
 - John Rainwater (undated). **Collected Works of John Rainwater**. Department of Mathematics, University of Washington.
+- Branko Grünbaum (undated). [Convex Polytopes (UMI facsimile)](<https://ci.nii.ac.jp/ncid/BA23619202>). University Microfilms International.
 - Garth Warner (undated). [Curves and Length](<https://sites.math.washington.edu/~warner/curves_and_length.pdf>). University of Washington.
 - Joram Lindenstrauss, R. R. Phelps, J. V. Ryff (undated). **Extreme nonmultiplicative operators**. University of Washington.
 - Garth Warner (undated). **Fibrations and Sheaves**. University of Washington.
