@@ -603,6 +603,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079/01>). American Mathematical Society.
 - William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
 - Author unrecorded (2007). [On “Flags, Schubert Polynomials, Degeneracy Loci, and Determinantal Formulas” by William Fulton](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=40>). Lectures on Schubert Varieties.
+- William A. Stein (2007). [Parity in Iwasawa Theory for CM Curves](<https://www.wstein.org/2007-pnwnts/arnold/Trevor_Arnold.pdf>). Eleventh Annual Pacific Northwest Number Theory Conference.
 - Ross Williams (2007). [Partial Flags, Intersecting and Chow cohomology](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=23>). Lectures on Schubert Varieties.
 - Edgar Lee Stout (2007). [Polynomial Convexity](<https://doi.org/10.1007/978-0-8176-4538-0>). Birkhäuser Boston eBooks.
 - David H. Collingwood, K. David Prince (2007). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2007-8.pdf>). University of Washington.
