@@ -9,14 +9,12 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
 /-!
-# The reflected path in the original cube construction
+# The reflected path on the normalized cube
 
-Klee and Minty, *How Good Is the Simplex Algorithm?*, §4, pp. 162–164,
-describe the path in dimension `n + 1` by writing the old path in forward order
-on the lower face, then in reverse order on the upper face. The appended
-coordinate is `ε` times the preceding one in the first half, and one minus
-that quantity in the second half. The paper gives the two- and three-dimensional
-tables on p. 163.
+The path in dimension `n + 1` follows the old path in forward order on the
+lower face, then in reverse order on the upper face. The appended coordinate
+is `ε` times the preceding one in the first half and one minus that quantity
+in the second half.
 
 The endpoint choices are the bits of PaperLib's binary-reflected Gray code.
 For every `0 < ε < 1/2` the resulting vertices form a Hamiltonian
@@ -282,7 +280,7 @@ theorem reflectedVertex_terminal (ε : K) (n : ℕ) :
       rw [reflectedVertex_upper_half_castSucc hhi, hreflect, reflectedVertex_zero,
         lastUnit_eq_zero_of_ne_last i.castSucc_ne_last, Pi.zero_apply]
 
-/-- **Klee–Minty, §4, cube case.** In each positive dimension and for every
+/-- **Reflected path on the deformed cube.** In each positive dimension and for every
 `0 < ε < 1/2`, the listed points form an increasing edge path from the origin to
 the last unit vector and visit every vertex once. -/
 theorem reflected_hamiltonian_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ) :
@@ -311,7 +309,7 @@ noncomputable def reflectedVertexEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n
     (reflectedVertexEquiv hε₀ hε n i).val = reflectedVertex ε n i := by
   simp [reflectedVertexEquiv, reflectedVertex]
 
-/-- Klee and Minty, §4, pp. 162–164. The maximum length of an increasing edge
+/-- The maximum length of an increasing edge
 path on this deformed cube, allowing any linear objective, is `2 ^ d - 1`. -/
 theorem isGreatest_increasingEdgePath_length (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ) :
     IsGreatest {k : ℕ | ∃ (objective : (Fin (n + 1) → K) →ₗ[K] K)

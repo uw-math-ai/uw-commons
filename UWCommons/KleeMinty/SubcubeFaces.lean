@@ -8,8 +8,8 @@ import Mathlib.Order.Hom.WithTopBot
 # Hamming subcubes and geometric faces
 
 The Boolean cube's Hamming subcubes have the same inclusion order as the
-nonempty convex faces of the deformed cube from Klee and Minty's §4,
-pp. 162–163. The correspondence identifies the vertices of each face.
+nonempty convex faces of the normalized deformed cube. The correspondence
+identifies the vertices of each face.
 -/
 
 public section
@@ -22,7 +22,7 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 variable {n : ℕ} {ε : K}
 
-/-- Klee and Minty, §4, pp. 162–163. The geometric face order is the order of
+/-- The geometric face order is the order of
 Hamming subcubes of the Boolean cube. -/
 noncomputable def subcubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     SimpleGraph.HammingSubcube (Fin n) Bool ≃o NonemptyFace ε n where
@@ -105,10 +105,6 @@ theorem unitCubeFaceOrderIso_apply_coordinateFace (hε₀ : 0 ≤ ε) (hε : ε 
   have hcoe : (faceOrderIso_undeformed hε₀ hε).withBotCongr (↑face) =
       (↑(faceOrderIso_undeformed hε₀ hε face) : WithBot (NonemptyFace ε n)) := rfl
   simp only [hcoe, withBotFaceOrderIso_coe, face, faceOrderIso_undeformed_apply, subcubeFaceOrderIso_apply]
-
-theorem unitCube_faceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
-    Nonempty (ConvexFaceOf K (Icc (0 : Fin n → K) 1) ≃o ConvexFaceOf K (feasibleSet ε n)) :=
-  ⟨unitCubeFaceOrderIso hε₀ hε⟩
 
 /-- The geometric vertices of a face are the endpoint images of the vertices
 of its Hamming subcube. -/

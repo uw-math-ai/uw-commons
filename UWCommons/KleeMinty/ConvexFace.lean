@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Convex.Extreme
-public import Mathlib.Order.WithBot
+public import Mathlib.Order.Hom.WithTopBot
 public import Mathlib.Order.Minimal
 import TauCeti.Analysis.Convex.Extreme
 
@@ -43,39 +43,33 @@ abbrev ConvexFaceOf (K : Type*) [Field K] [LinearOrder K] {E : Type*}
     [AddCommGroup E] [Module K E] (P : Set E) :=
   {F : Set E // Convex K F ∧ IsExtreme K P F}
 
+instance (P : Set E) : OrderBot (ConvexFaceOf K P) where
+  bot := ⟨∅, convex_empty, Set.empty_subset _, fun _ _ _ _ _ h _ => h.elim⟩
+  bot_le _ := Set.empty_subset _
+
+@[simp] theorem convexFaceOf_bot_val (P : Set E) : (⊥ : ConvexFaceOf K P).val = ∅ := rfl
+
 /-- The nonempty convex faces of a set, ordered by inclusion. -/
 abbrev NonemptyConvexFaceOf (K : Type*) [Field K] [LinearOrder K] {E : Type*}
     [AddCommGroup E] [Module K E] (P : Set E) :=
   {F : Set E // F.Nonempty ∧ Convex K F ∧ IsExtreme K P F}
 
-open Set in
+private theorem convexFace_ne_bot_iff {P : Set E} (F : ConvexFaceOf K P) :
+    F ≠ ⊥ ↔ F.val.Nonempty := by
+  rw [Set.nonempty_iff_ne_empty]
+  exact not_congr Subtype.ext_iff
+
 /-- Adjoin the empty face to recover the full face order. -/
 noncomputable def withBotFaceOrderIso (P : Set E) :
     WithBot (NonemptyConvexFaceOf K P) ≃o ConvexFaceOf K P := by
-  let empty : ConvexFaceOf K P := ⟨∅, convex_empty, ⟨empty_subset _, fun _ _ _ _ _ h _ => h.elim⟩⟩
-  let face : WithBot (NonemptyConvexFaceOf K P) → ConvexFaceOf K P :=
-    WithBot.recBotCoe empty (fun F => ⟨F.val, F.property.2⟩)
-  have hrel (a b : WithBot (NonemptyConvexFaceOf K P)) : face a ≤ face b ↔ a ≤ b := by
-    induction a using WithBot.recBotCoe with
-    | bot =>
-      exact iff_of_true (empty_subset _) bot_le
-    | coe a =>
-      induction b using WithBot.recBotCoe with
-      | bot =>
-        exact iff_of_false (fun h => a.property.1.ne_empty (subset_empty_iff.mp h))
-          (fun h => WithBot.coe_ne_bot (WithBot.le_bot_iff.mp h))
-      | coe b =>
-        simp only [face, WithBot.recBotCoe_coe, WithBot.coe_le_coe]
-        rfl
-  refine { toEquiv := Equiv.ofBijective face ⟨?_, ?_⟩, map_rel_iff' := hrel _ _ }
-  · intro a b hab
-    exact le_antisymm ((hrel a b).mp hab.le) ((hrel b a).mp hab.ge)
-  · intro F
-    by_cases hF : F.val.Nonempty
-    · refine ⟨(↑(⟨F.val, hF, F.property⟩ : NonemptyConvexFaceOf K P)), ?_⟩
-      simp [face]
-    · have h : F.val = ∅ := Set.not_nonempty_iff_eq_empty.mp hF
-      exact ⟨⊥, Subtype.ext h.symm⟩
+  classical
+  let toNonbot : NonemptyConvexFaceOf K P ≃o {F : ConvexFaceOf K P // F ≠ ⊥} :=
+    { toFun := fun F => ⟨⟨F.val, F.property.2⟩, (convexFace_ne_bot_iff _).mpr F.property.1⟩
+      invFun := fun F => ⟨F.val.val, (convexFace_ne_bot_iff _).mp F.property, F.val.property⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl
+      map_rel_iff' := Iff.rfl }
+  exact toNonbot.withBotCongr.trans WithBot.subtypeOrderIso
 
 @[simp] theorem withBotFaceOrderIso_bot (P : Set E) :
     (withBotFaceOrderIso (K := K) P ⊥).val = ∅ := by

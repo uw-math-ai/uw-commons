@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import UWCommons.KleeMinty.Vertices
 public import UWCommons.KleeMinty.ConvexFace
 import Mathlib.Analysis.Convex.Segment
@@ -15,8 +16,8 @@ The independently defined segment faces have extreme points at their ends.
 Combining this fact with the active-bound characterization identifies the
 whole geometric graph with the usual cube graph. The bridge to PaperLib's
 graph API is in `UWCommons.KleeMinty.HypercubeGraph`.
-See Klee and Minty, *How Good Is the Simplex Algorithm?*, §2, p. 160,
-§4, pp. 162–163, and §7, p. 171 ([proceedings scan][KleeMinty]).
+For the motivating construction, see Klee and Minty, *How Good Is the
+Simplex Algorithm?* ([proceedings scan][KleeMinty]).
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
@@ -27,7 +28,7 @@ open Set
 
 namespace UWCommons.KleeMinty.DeformedCube
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [Field K] [LinearOrder K]
 
 variable {n : ℕ} {ε : K}
 
@@ -35,6 +36,18 @@ variable {n : ℕ} {ε : K}
 A segment is convex, so Mathlib's open-segment face condition suffices. -/
 abbrev Adjacent (ε : K) (x y : Fin n → K) : Prop :=
   SegmentAdjacent K (feasibleSet ε n) x y
+
+/-- The geometric graph, with extreme points as vertices and segment faces as edges. -/
+@[expose] def vertexGraph (ε : K) (n : ℕ) :
+    SimpleGraph ((feasibleSet ε n).extremePoints K) where
+  Adj x y := Adjacent ε x.val y.val
+  symm := ⟨fun _ _ h => SegmentAdjacent.symm h⟩
+  loopless := ⟨fun _ h => And.left h rfl⟩
+
+@[simp] theorem vertexGraph_adj (x y : (feasibleSet ε n).extremePoints K) :
+    (vertexGraph ε n).Adj x y ↔ Adjacent ε x.val y.val := Iff.rfl
+
+variable [IsStrictOrderedRing K]
 
 private abbrev Tight (ε : K) (x : Fin n → K) (i : Fin n) (c : Bool) : Prop :=
   (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x
@@ -293,7 +306,7 @@ open DeformedCube
 
 variable {n : ℕ} {ε : K}
 
-/-- A path as in Klee and Minty, §2, whose vertices strictly increase the
+/-- A path whose vertices strictly increase the
 objective. The length counts edges, so a vertex alone has length zero. -/
 @[expose] def IncreasingEdgePath (ε : K) (objective : (Fin n → K) →ₗ[K] K) {k : ℕ}
     (p : Fin (k + 1) → Fin n → K) : Prop :=

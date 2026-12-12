@@ -9,8 +9,7 @@ import UWCommons.KleeMinty.PathLength
 /-!
 # Geometric simplex paths
 
-Klee and Minty, *How Good Is the Simplex Algorithm?*, §7, pp. 171–172,
-measure the gradient of an edge by dividing its objective gain by the
+The gradient of a directed edge is its objective gain divided by the
 change in the unique facet variable that becomes positive. A strict
 simplex step takes the unique positive maximum of these gradients.
 
@@ -29,17 +28,14 @@ open Set
 namespace UWCommons.KleeMinty
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-variable {d m length : ℕ} {P : Set (Fin d → K)}
-variable {objective : (Fin d → K) →ᵃ[K] K}
-variable {facetVar : Fin m → (Fin d → K) →ᵃ[K] K}
-variable {path : Fin (length + 1) → Fin d → K} {x z : Fin d → K}
+variable {E ι : Type*} [AddCommGroup E] [Module K E]
+variable {length : ℕ} {P : Set E} {objective : E →ᵃ[K] K}
+variable {facetVar : ι → E →ᵃ[K] K} {path : Fin (length + 1) → E} {x z : E}
 
-/-- The strictly maximizing version of the geometric rule in §7. A move to a
-neighbor exposes exactly one previously vanishing facet variable. The objective
-gain is measured per unit of this variable at the neighbor. -/
-@[expose] def IsStrictSimplexStep {d m : ℕ} (P : Set (Fin d → K))
-    (objective : (Fin d → K) →ᵃ[K] K) (facetVar : Fin m → (Fin d → K) →ᵃ[K] K)
-    (x z : Fin d → K) : Prop :=
+/-- A move to a neighbor exposes exactly one previously vanishing facet variable.
+The objective gain is measured per unit of this variable at the neighbor. -/
+@[expose] def IsStrictSimplexStep (P : Set E)
+    (objective : E →ᵃ[K] K) (facetVar : ι → E →ᵃ[K] K) (x z : E) : Prop :=
   let neighbor := SegmentAdjacent K P x
   let entering u y := facetVar u x = 0 ∧ 0 < facetVar u y
   let gradient u y := (objective y - objective x) / facetVar u y
@@ -55,9 +51,9 @@ theorem IsStrictSimplexStep.objective_lt (h : IsStrictSimplexStep P objective fa
 
 /-- A sequence of geometric pivots. The length counts edges, so there are
 `length + 1` visits. -/
-structure GeometricSimplexPath {d m length : ℕ} (P : Set (Fin d → K))
-    (objective : (Fin d → K) →ᵃ[K] K) (facetVar : Fin m → (Fin d → K) →ᵃ[K] K)
-    (path : Fin (length + 1) → Fin d → K) : Prop where
+structure GeometricSimplexPath {length : ℕ} (P : Set E)
+    (objective : E →ᵃ[K] K) (facetVar : ι → E →ᵃ[K] K)
+    (path : Fin (length + 1) → E) : Prop where
   vertices : ∀ i, path i ∈ P.extremePoints K
   step : ∀ i : Fin length, IsStrictSimplexStep P objective facetVar (path i.castSucc) (path i.succ)
 

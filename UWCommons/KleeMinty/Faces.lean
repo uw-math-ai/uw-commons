@@ -19,7 +19,7 @@ deformation. A face is defined geometrically by convexity and the open-segment
 face condition, then classified using the bound equations active throughout
 it. The classification includes the entire cube, all facets, all edges and
 all vertices. This gives the combinatorial equivalence of the cube and the
-normalized deformed cube in Klee and Minty's §4, pp. 162–164.
+normalized deformed cube.
 -/
 
 public section
@@ -328,7 +328,7 @@ theorem card_facets (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
     Nat.card_eq_fintype_card, Fintype.card_bool, mul_comm]
 
 /-- A vertex is in exactly one facet for each coordinate. In particular the
-deformed cube is simple, in the sense of Klee and Minty's §2. -/
+deformed cube is simple. -/
 theorem card_facets_containing_vertex (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {x : Fin n → K} (hx : x ∈ (feasibleSet ε n).extremePoints K) :
     Nat.card {F : Set (Fin n → K) // IsFacet ε F ∧ x ∈ F} = n := by

@@ -9,9 +9,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Facet variables of the normalized Chvátal program
 
-In Klee and Minty, §7, p. 171, a standard-form program associates facets to
-the coordinate functionals that vanish on them. For the normalized cube,
-the original coordinates and the upper-row slacks give this correspondence.
+The lifted standard-form variables are affine functionals of the normalized
+coordinates. Each geometric facet is the zero set of one such functional,
+given by an original coordinate or an upper-row slack.
 -/
 
 public section
@@ -100,10 +100,9 @@ this embedding. -/
 theorem image_dictionaryFacetMap_feasibleSet {D : Dictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) :
     dictionaryFacetMap (K := K) n '' feasibleSet (1 / 10 : K) n =
-      (dictionaryAffineSpace (K := K) n : Set (Fin (n + n) → K)) ∩ {z | 0 ≤ z} := by
+      {z | D.IsSolution z ∧ 0 ≤ z} := by
   ext z
-  simp only [mem_image, mem_inter_iff, SetLike.mem_coe, mem_dictionaryAffineSpace_iff hD,
-    mem_ofPred_eq, ← D.mem_feasibleSet, dictionaryFacetMap_eq_liftDictionary]
+  simp only [mem_image, mem_ofPred_eq, ← D.mem_feasibleSet, dictionaryFacetMap_eq_liftDictionary]
   exact ⟨fun ⟨y, hy, h⟩ => h ▸ (liftDictionary_mem_feasibleSet_iff hD y).mpr hy,
     fun hz => ⟨projectDictionary n z, feasible_projectDictionary hD hz,
       liftDictionary_projectDictionary hD (D.mem_feasibleSet.mp hz).1⟩⟩
@@ -145,8 +144,7 @@ In particular, the variable labeled `true` vanishes on the lower facet. -/
   · exact dictionaryFacet_natAdd i
   · exact dictionaryFacet_castAdd i
 
-/-- The facet variables of Klee and Minty's §7 are exactly the lifted dictionary
-variables. Each facet is the zero set of a unique such variable on the cube. -/
+/-- Each facet is the zero set of a unique lifted dictionary variable on the cube. -/
 theorem isFacet_iff_existsUnique_dictionaryFacet {F : Set (Fin n → K)} :
     IsFacet (1 / 10) F ↔ ∃! u, F = dictionaryFacet u := by
   rw [isFacet_iff_singleBoundFace tenth_nonneg tenth_lt_half]

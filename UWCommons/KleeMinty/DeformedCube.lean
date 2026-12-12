@@ -8,7 +8,8 @@ public import Mathlib.Order.Interval.Set.Defs
 
 Victor Klee and George J. Minty, *How Good Is the Simplex Algorithm?*,
 UW Mathematics Technical Report 22 (1970), published in *Inequalities III*
-(1972), pp. 159–175. See §4, pp. 162–163, in the [proceedings scan][KleeMinty].
+(1972), pp. 159–175. The project’s inherited locator for the successive-interval construction is §4,
+pp. 162–163 ([proceedings scan][KleeMinty]).
 
 This formalizes UW Commons milestone **1. Feasible endpoint points** in
 `roadmaps/KleeMinty.md`. In the normalized rational model, feasibility is

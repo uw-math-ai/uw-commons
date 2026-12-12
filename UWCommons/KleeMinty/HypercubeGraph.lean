@@ -9,8 +9,7 @@ public import UWCommons.KleeMinty.Graph
 
 The endpoint map identifies geometric neighbors with neighbors in PaperLib's
 Boolean hypercube graph. This transports the single-coordinate update and degree
-theorems to Klee and Minty's deformed cube construction (§4,
-pp. 162–163).
+theorems to the normalized deformed cube.
 -/
 
 public section
@@ -22,17 +21,6 @@ namespace UWCommons.KleeMinty.DeformedCube
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 variable {n : ℕ} {ε : K}
-
-/-- The geometric graph, with extreme points as vertices and segment faces as edges. -/
-@[expose] def vertexGraph (ε : K) (n : ℕ) :
-    SimpleGraph ((feasibleSet ε n).extremePoints K) where
-  Adj x y := Adjacent ε x.val y.val
-  symm := ⟨fun _ _ h => Adjacent.symm h⟩
-  loopless := ⟨fun _ h => And.left h rfl⟩
-
-omit [IsStrictOrderedRing K] in
-@[simp] theorem vertexGraph_adj (x y : (feasibleSet ε n).extremePoints K) :
-    (vertexGraph ε n).Adj x y ↔ Adjacent ε x.val y.val := Iff.rfl
 
 /-- The endpoint map identifies the Boolean hypercube with the geometric graph. -/
 noncomputable def hypercubeGraphIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :

@@ -2,7 +2,7 @@ module
 
 public import PaperLib.Analysis.PolyhedralBanach.Skeleton
 public import UWCommons.KleeMinty.FaceDimension
-public import UWCommons.KleeMinty.HypercubeGraph
+public import UWCommons.KleeMinty.Graph
 import UWCommons.KleeMinty.Hull
 
 /-!

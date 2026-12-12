@@ -8,7 +8,7 @@ public import UWCommons.KleeMinty.Convex
 
 Victor Klee and George J. Minty, *How Good Is the Simplex Algorithm?*,
 UW Mathematics Technical Report 22 (1970). The proceedings version appeared in
-*Inequalities III* (1972), pp. 159–175. The definition of a vertex is in §2, p. 160. The deformed cube appears in §4, pp. 162–164.
+*Inequalities III* (1972), pp. 159–175. The inherited locators are §2, p. 160, for vertices, and §4, pp. 162–164, for the deformed cube.
 [Proceedings scan][KleeMinty].
 
 The first coordinate varies over `[0, 1]` and each subsequent coordinate over
@@ -133,7 +133,7 @@ noncomputable def endpointVertexEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
   unfold endpointVertexEquiv
   rfl
 
-/-- For the endpoint construction from Klee and Minty's §4 intervals, the
+/-- For the normalized successive-interval construction, the
 chosen bound is active in Tau Ceti's sense, and positive interval width
 excludes the opposite bound. -/
 theorem tight_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)

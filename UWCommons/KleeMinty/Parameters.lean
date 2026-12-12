@@ -151,7 +151,7 @@ def parameterEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
   right_inv x := Subtype.ext (parameterPoint_intervalParameter hε₀ hε x.2)
 
 /-- The bijection from the ordinary cube changes each coordinate by at most
-`ε`, uniformly in dimension. This quantifies the approximation in §4, p. 163. -/
+`ε`, uniformly in dimension. -/
 theorem abs_parameterPoint_sub_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {t : Fin n → K} (ht : ∀ i, t i ∈ Icc 0 1) (i : Fin n) :
     |parameterPoint ε t i - t i| ≤ ε := by
@@ -174,7 +174,7 @@ theorem abs_parameterPoint_sub_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
 
 /-- The fraction of the interval width used by this development's successive
 interpolation. Fractions zero and one select the lower and upper endpoints
-of Klee and Minty's §4 intervals (p. 163). -/
+of the normalized successive intervals. -/
 @[expose] def endpointParameter (b : Bool) : K := if b then 1 else 0
 
 /-- The active bounds of a feasible point are precisely its endpoint parameters. -/

@@ -16,11 +16,10 @@ import Mathlib.Topology.Order.Bornology
 /-!
 # Polynomial pivot budgets for the Klee–Minty cube
 
-Klee and Minty state the absence of a polynomial pivot bound in §1, p. 159.
-Their cube witness in §8, p. 174, equation (36), has one inequality row per
-coordinate and twice as many variables as rows in standard form. In Chvátal's
-presentation the variables are the original coordinates and one slack per
-row. Mathlib's exponential growth bound and Cslib Frontier's
+Chvátal’s presentation of the Klee–Minty example has one inequality row per
+coordinate and twice as many variables as rows in standard form. The variables
+are the original coordinates and one slack per row. Mathlib’s exponential growth
+bound and Cslib Frontier’s
 `dantzigRun_kleeMinty` give eventual exhaustion of any polynomial pivot budget
 in these two counts along the cube family.
 -/

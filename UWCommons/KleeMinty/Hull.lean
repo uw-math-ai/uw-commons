@@ -7,10 +7,10 @@ import Mathlib.Data.Fin.Tuple.Basic
 /-!
 # Convex hull of the Klee–Minty endpoint points
 
-In §4, pp. 162–163 of *How Good Is the Simplex Algorithm?*, Klee and Minty
-construct the next polytope by taking the convex hull of two lifts of each
-vertex of the previous polytope. The lifts are affine in the old point, and the hull of the lifted vertices
-is the full feasible region of the successive interval model.
+Each dimension is obtained by taking the convex hull of two lifts of each
+vertex of the preceding polytope. The lifts are affine in the original point.
+The convex hull of the lifted vertices is the full feasible region of the
+successive interval model.
 -/
 
 public section
@@ -37,7 +37,7 @@ private theorem appendLower_init (x : Fin (n + 1) → K) :
     rw [← Fin.succ_last, lowerBound_succ]
     rfl
 
-/-- The two affine lifts of Klee and Minty's §4 construction append the lower
+/-- The two affine lifts append the lower
 or upper end of the last interval to a prefix. -/
 def endpointLift (ε : K) (b : Bool) : (Fin n → K) →ᵃ[K] (Fin (n + 1) → K) :=
   AffineMap.pi (Fin.lastCases
@@ -95,7 +95,7 @@ private theorem mem_segment_endpointLift {x : Fin (n + 1) → K} (hx : FeasibleO
       smul_eq_mul] using hlast
   | cast i => rw [endpointLift_castSucc, endpointLift_castSucc, ← add_mul, hrs, one_mul, Fin.init]
 
-/-- The two affine lifts in §4 generate the feasible region from the endpoint
+/-- The two affine lifts generate the feasible region from the endpoint
 points of the preceding cube. -/
 theorem feasibleSet_eq_convexHull_endpointPoints (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     feasibleSet ε n = convexHull K (range (endpointPointOver ε (n := n))) := by

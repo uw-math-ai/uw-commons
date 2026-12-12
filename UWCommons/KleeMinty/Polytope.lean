@@ -7,9 +7,8 @@ import TauCeti.Analysis.Convex.Extreme
 /-!
 # Convex hulls of the Klee–Minty faces
 
-The face classification and the convex hull presentation from §4 of
-*How Good Is the Simplex Algorithm?* identify each nonempty face as the
-convex hull of its compatible endpoint points.
+The face classification and the convex hull presentation identify each nonempty
+face of the normalized cube as the convex hull of its compatible endpoint points.
 -/
 
 public section

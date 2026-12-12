@@ -139,8 +139,8 @@ theorem eq_dictionaryRayPoint_of_other_nonbasic_zero
       rw [← project_along_dictionaryRay]
       exact congrArg (projectDictionary n) hline
 
-/-- Klee and Minty's nonbasic gradient (p. 171), for normalized objective
-coordinate `i`, measured in the original dictionary's nonbasic variable `s`. -/
+/-- The gradient of normalized objective coordinate `i` per unit increase in
+the original dictionary’s nonbasic variable `s`. -/
 @[expose] def nonbasicGradient (D : Dictionary (Fin (n + n)) K)
     (i : Fin n) (s : Fin (n + n)) (y : Fin n → K) : K :=
   (y i - dictionaryPoint D i) / liftDictionary y s

@@ -2,7 +2,7 @@
   "scope": "theorem",
   "papers": [
     {
-      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. The linked scan reproduces the proceedings chapter. The earlier version is UW Mathematics Technical Report 22 (1970). The section, printed-page, and equation locators in this record are inherited and remain unverified against the scan.",
+      "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press (1972), pp. 159–175. Earlier version: UW Mathematics Technical Report 22 (1970). Proceedings section, page, and equation locators below are inherited and unverified against the scan. The mappings concern the normalized cube specialization.",
       "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf#page=1",
       "results": [
         {
@@ -36,8 +36,13 @@
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–163, combinatorial equivalence of the deformed cube and the ordinary cube. The full geometric face orders, including the empty faces, are isomorphic. The named map unitCubeFaceOrderIso preserves the empty face and the partial assignment of every nonempty face by transport through PaperLib’s Boolean Hamming subcubes. The real version paperLib_unitCubeFaceOrderIso identifies the corresponding exposed-face orders.",
-          "declaration": "UWCommons.KleeMinty.DeformedCube.unitCube_faceOrderIso",
+          "reference": "§4, pp. 162–163, combinatorial equivalence of the deformed cube and the ordinary cube. The named order isomorphism unitCubeFaceOrderIso maps each nonempty ordinary face to the normalized face with the same partial endpoint assignment. It is built by transport through the undeformed feasible region and its partial assignments.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.unitCubeFaceOrderIso_apply_coordinateFace",
+          "file": "UWCommons/KleeMinty/SubcubeFaces.lean"
+        },
+        {
+          "reference": "§4, pp. 162–163, combinatorial equivalence of the deformed cube and the ordinary cube. The named order isomorphism unitCubeFaceOrderIso sends the empty face to the empty face.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.unitCubeFaceOrderIso_apply_empty",
           "file": "UWCommons/KleeMinty/SubcubeFaces.lean"
         },
         {
@@ -131,7 +136,7 @@
           "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
         },
         {
-          "reference": "§7, p. 171, affine solution space intersected with the nonnegative orthant. The affine embedding into the lifted original and slack coordinates identifies the whole normalized feasible region with that intersection for every equivalent dictionary.",
+          "reference": "§7, p. 171, the standard-form solution space and the nonnegative orthant. For every dictionary D equivalent to the Chvátal slack start, the normalized cube maps onto the set of z with D.IsSolution z and 0 ≤ z under the affine embedding in original and slack variables.",
           "declaration": "UWCommons.KleeMinty.Chvatal.image_dictionaryFacetMap_feasibleSet",
           "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
         },
@@ -151,7 +156,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, p. 173, inequality (33) with the facet-variable scaling in (34)–(35). For δ = 1/10 and τ = 100^d in the lift from dimension d to d + 1, the theorem compares actual nonbasic gradients of oriented edges. An edge changing the appended bound has absolute gradient 1/τ by abs_nonbasicGradient_eq_inv_scale_of_last. This is strictly below δ times the absolute gradient of every oriented edge in the preceding cube.",
+          "reference": "Related inherited locator: §7, p. 173, inequality (33) and scalings (34)–(35). In the normalized Chvátal family, the absolute gradient of an edge that changes only the appended bound is strictly smaller than one tenth of that of every oriented edge in the prefix cube. The comparison uses the lifted variables as units.",
           "declaration": "UWCommons.KleeMinty.Chvatal.appendFacet_gradient_lt_scaled_prefix_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -166,52 +171,57 @@
           "file": "UWCommons/KleeMinty/Pivot.lean"
         },
         {
-          "reference": "§7, pp. 170–172, the simplex algorithm with Dantzig’s entering rule, and §8, p. 174, equation (36), for the concrete normalized witness. Each projected run output is the normalized basic point of Frontier’s KleeMinty.dict at min(fuel, 2^d − 1). The starting dictionary is defined as Frontier’s slackDictionary for the pinned Chvátal program. The lemmas withSlack_mem_initialDictionary_feasibleSet_iff and projectDictionary_image_feasibleSet in NormalizedDictionary.lean identify its feasible solutions and those of equivalent dictionaries with the matrix and normalized feasible regions.",
+          "reference": "Related inherited locator: §7, pp. 170–172, the simplex algorithm with Dantzig’s entering rule. For any fuel, the normalized output is the projected basic point of Frontier’s KleeMinty.dict at min(fuel, 2^d − 1). The run starts at Frontier’s slackDictionary for the triangular program. NormalizedDictionary.lean identifies the feasible solutions of every equivalent dictionary with the normalized region.",
           "declaration": "UWCommons.KleeMinty.normalizedVisit_eq_frontier_dictionary",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§4, pp. 162–164, the reflected increasing path, and §7, pp. 171–172, the Dantzig simplex path. The public Frontier pivot laws preserve the dictionary basis size and feasibility correspondence. Bound separation gives one basic variable per coordinate pair. The projected basic points are therefore endpoint vertices. The normalized strict objective order pins down their indices in PaperLib’s reflected enumeration. The resulting basis bits appear in endpointBasicVariable_mem_basis_iff.",
+          "reference": "§4, pp. 162–164, the reflected increasing path. The projected points of the indexed Chvátal dictionaries are the reflected vertices at the same indices. Frontier’s mem_dict_basis identifies each basis with the Gray bits of the index. At the projected basic solution the corresponding normalized bounds are tight.",
           "declaration": "UWCommons.KleeMinty.reflectedVertex_eq_dantzig_vertex",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, p. 172, definition of symmetric simplex path, and p. 173, equation (31) in the proof of (29), specialized to the normalized cube at ε = 1/10. The path visits all vertices once. At every compared neighbor exactly one nonbasic variable is positive. The chosen gradient is positive and strictly maximal forward for the last coordinate and backward for its negation, using the same lifted facet variables. Frontier’s public dictionary laws identify the gradient with the reduced cost in normalized units. The magnitudes follow from propagation along the successive intervals. The reverse direction uses PaperLib’s Gray-code reflection identity.",
+          "reference": "Related inherited locator: §7, pp. 172–173, the symmetric simplex path and equation (31). On the normalized Chvátal cube the path visits all vertices once. The chosen gradient is positive and strictly maximal forward for the last coordinate and backward for its negation, using the same lifted facet variables. Frontier’s dictionary laws relate the gradient to reduced costs. PaperLib supplies the Gray-code reflection identity for the reverse direction.",
           "declaration": "UWCommons.KleeMinty.normalized_symmetric_simplex_path",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), Ξ(d, 2d) ≥ 2^d − 1. Section 7, p. 172, defines Ξ(d, m) as the maximum simplex path length over simple d-polytopes with m facets, allowing the objective and facet variables to vary. Lean proves the concrete normalized witness at ε = 1/10 over any linearly ordered field, including ℚ and ℝ. The normalized cube is full dimensional, simple, and the convex hull of the visited vertices, with exactly 2d facets. Frontier’s dantzigRun_kleeMinty identifies the actual dictionaries and exact 2^d − 1 pivot count, and its isGreatest_kleeMinty gives the unnormalized optimum. The run starts at the origin, maximizes the nonbasic gradient along geometric edges, visits each vertex once, and reaches the unique last-coordinate maximum for d > 0.",
+          "reference": "Related inherited locator: §7, pp. 171–172, the simplex pivot rule. On each normalized Chvátal pivot the leaving row’s ratio is strictly smaller than that of every other basic row that limits the entrant. At the next vertex every other limiting basic variable remains positive.",
+          "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_strictly_minimizes_ratio",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
+          "reference": "Exponential pivot lower bound for Dantzig’s rule in the normalized Chvátal specialization. Related inherited locator: §8, p. 174, equation (36). Over every linearly ordered field, Frontier’s slack-start trajectory takes exactly 2^d − 1 edge pivots and visits all 2^d vertices of the ε = 1/10 cube once. Dantzig entering selects a nonbasic variable of largest positive reduced cost. Frontier’s blandLeaving minimizes rhs i / −coeff i s over basic rows with coeff i s < 0. Both rules break ties by smallest variable index. Along this run the forward edge has strictly greatest positive gradient in lifted-variable units and the leaving ratio is a strict positive minimum. In positive dimension the last coordinate rises from zero at the origin to its unique maximum of one. Dimension zero has one vertex and no pivots. Frontier provides dantzigRun_kleeMinty and isGreatest_kleeMinty in the original coordinates.",
           "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), the concrete class (d, 2d) witness. HamiltonianSimplexPath requires full affine dimension, the convex hull of the visited vertices, 2d facets with d incident to every vertex, and a bijection between facets and affine variables vanishing on them. Its step condition requires geometric edge adjacency, exactly one vanishing facet variable becoming positive at each neighbor, and a chosen positive gradient strictly larger than those of the other neighbors. The gradient divides the objective difference by the increase of that variable. The proof uses the last coordinate and the lifted slack and original variables on the normalized Frontier trajectory.",
+          "reference": "Related inherited locator: §8, p. 174, equation (36). The normalized Chvátal run is a strict HamiltonianSimplexPath as defined in GeometricSimplex.lean. The polytope is full dimensional and simple, with 2d facets and d incident to each vertex. For each neighbor exactly one vanishing facet variable becomes positive. The next edge has the unique positive maximum of objective gain divided by increase in that variable.",
           "declaration": "UWCommons.KleeMinty.normalized_hamiltonian_simplex_path",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, pp. 171–172, maximum simplex path length, and §8, p. 174, equation (36), the class (d, 2d) witness. On the particular normalized cube, 2^d − 1 is also an upper bound for any strict geometric simplex path, since such paths visit distinct vertices. The normalized run attains this bound.",
+          "reference": "Comparison on the particular normalized Chvátal cube. The normalized run attains length 2^d − 1. Every strict geometric simplex path on this cube has at most this many edges because the objective strictly increases and the cube has 2^d vertices.",
           "declaration": "UWCommons.KleeMinty.isGreatest_normalized_simplex_path_length",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), Ξ(d, 2d) ≥ 2^d − 1 in its real witness form. For every positive d, the theorem gives a full-dimensional simple real polytope with 2d facets and a simplex path of length exactly 2^d − 1. The objective is the last coordinate. The affine facet variables are nonnegative on the polytope, each vanishes on its facet, and the path strictly maximizes the geometric nonbasic gradient of §7, pp. 171–172 at each step. The witness uses the normalized Frontier trajectory and attains the stated lower bound exactly. The Hamiltonian witness records that the path visits all vertices and that their convex hull is the polytope.",
+          "reference": "Related inherited locator: §8, p. 174, equation (36). For each positive d the theorem gives a full-dimensional simple real d-polytope with 2d facets and a strict HamiltonianSimplexPath of length exactly 2^d − 1 under the local geometric rule and facet presentation in GeometricSimplex.lean. The witness is the normalized Chvátal cube.",
           "declaration": "UWCommons.KleeMinty.real_simplex_path_lower_bound",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§1, p. 159, pivot counts need not be bounded by a polynomial in the two size parameters. Along the class (d, 2d) family of §8, p. 174, equation (36), for every natural coefficient C and exponent k there exists a positive dimension d such that every budget up to C(d + 1)^k is exhausted. The proof combines Mathlib's exponential domination estimate with Frontier's dantzigRun_kleeMinty. The exhaustion statement holds for a dictionary over any linearly ordered field.",
+          "reference": "Related inherited locator: §1, p. 159, absence of a polynomial pivot bound. For every natural C and k, some positive-dimensional Chvátal instance exhausts every budget up to C(d+1)^k. The proof combines Mathlib’s exponential growth estimate with Frontier’s dantzigRun_kleeMinty.",
           "declaration": "UWCommons.KleeMinty.polynomial_fuel_exhausted",
           "file": "UWCommons/KleeMinty/FuelBound.lean"
         },
         {
-          "reference": "§1, p. 159, and §8, pp. 174–175, equation (36) and the standard-form row and variable counts. For every real polynomial in those two counts, some positive-dimensional instance has a larger exact pivot count and exhausts every budget allowed by the polynomial. The proof specializes the eventual result obtained by substituting (X, 2X) and comparing its univariate growth with the exact pivot count from Frontier's dantzigRun_kleeMinty. The exhaustion statement holds for a dictionary over any linearly ordered field.",
+          "reference": "Related inherited locators: §1, p. 159, and §8, pp. 174–175, polynomial pivot bounds. For every real polynomial in the numbers of rows and variables in standard form, some positive-dimensional Chvátal instance has a larger exact pivot count and exhausts every permitted natural budget.",
           "declaration": "UWCommons.KleeMinty.bivariate_polynomial_fuel_exhausted",
           "file": "UWCommons/KleeMinty/FuelBound.lean"
         },
         {
-          "reference": "§1, p. 159, and §8, pp. 174–175, the absence of a polynomial worst-case pivot bound. On the (d, 2d) row and variable counts, every real bivariate polynomial is eventually smaller than the exact pivot count. Substitution at (X, 2X) reduces the claim to Mathlib’s polynomial growth estimate and exponential domination.",
+          "reference": "Related inherited locators: §1, p. 159, and §8, pp. 174–175, polynomial pivot bounds. On the Chvátal family, every real bivariate polynomial evaluated at the row and variable counts (d, 2d) is eventually smaller than the exact pivot count. The proof substitutes (X, 2X) and uses Mathlib’s polynomial growth estimate and exponential domination.",
           "declaration": "UWCommons.KleeMinty.eventually_bivariate_polynomial_fuel_exhausted",
           "file": "UWCommons/KleeMinty/FuelBound.lean"
         }

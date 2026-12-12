@@ -2,7 +2,7 @@ module
 
 public import UWCommons.KleeMinty.NormalizedDictionary
 import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fin.Embedding
+import Mathlib.Order.Interval.Set.Fin
 import CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 import Mathlib.Tactic.NormNum
 
@@ -34,20 +34,12 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The slack start has one basic slack per coordinate. -/
 theorem card_initialDictionary_basis (n : ℕ) : (initialDictionary (K := K) n).basis.card = n := by
-  let slacks : Fin n ↪ Fin (n + n) := Fin.natAddEmb n
-  have hbasis : (initialDictionary (K := K) n).basis = Finset.univ.map slacks := by
+  have hbasis : (initialDictionary (K := K) n).basis = Finset.univ.map (Fin.natAddEmb n) := by
     ext u
-    induction u using Fin.addCases with
-    | left i =>
-      rw [initialDictionary, Finset.mem_map]
-      exact iff_of_false (castAdd_notMem_slackDictionary_basis _ _ _ i) (by
-        rintro ⟨j, _, hj⟩
-        have hval : n + (j : ℕ) = i := congrArg Fin.val hj
-        omega)
-    | right i =>
-      rw [initialDictionary]
-      exact iff_of_true (natAdd_mem_slackDictionary_basis _ _ _ i)
-        (Finset.mem_map.mpr ⟨i, Finset.mem_univ _, rfl⟩)
+    rw [initialDictionary, mem_slackDictionary_basis, Finset.mem_map]
+    change n ≤ u.val ↔ ∃ i, i ∈ (Finset.univ : Finset (Fin n)) ∧ Fin.natAdd n i = u
+    simp only [Finset.mem_univ, true_and]
+    exact (Set.ext_iff.mp (Fin.range_natAdd n n) u).symm
   rw [hbasis, Finset.card_map, Finset.card_univ, Fintype.card_fin]
 
 private theorem vertexDictionary_invariants (hN : N < 2 ^ n) :

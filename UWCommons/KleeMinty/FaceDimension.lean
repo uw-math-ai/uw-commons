@@ -10,7 +10,7 @@ import UWCommons.KleeMinty.Polytope
 /-!
 # Affine dimensions of the Klee–Minty faces
 
-The correspondence in Klee and Minty, §4, pp. 162–163, assigns the faces of
+The face correspondence assigns the faces of
 the cube to faces of the same dimension in the deformed polytope. At the
 point with all free interval parameters equal to one half, the solutions to
 the homogeneous active equations are precisely the directions of the affine
@@ -141,7 +141,7 @@ private theorem ncard_specifiedBounds_add_dim (a : HammingSubcube (Fin n) Bool) 
       | some b => exact ⟨(i, b), mem_specifiedBounds.mpr h, rfl⟩
   rw [← hinj.ncard_image, himage, HammingSubcube.dim_def, ncard_compl_add_ncard, Nat.card_fin]
 
-/-- Klee and Minty's facets (§2, p. 160) are exactly the codimension-one faces.
+/-- The facets of the normalized cube are exactly its codimension-one faces.
 This includes dimension zero, where there are no facets. -/
 theorem isFacet_iff_finrank_direction_add_one (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (F : NonemptyFace ε n) :
@@ -153,7 +153,7 @@ theorem isFacet_iff_finrank_direction_add_one (hε₀ : 0 ≤ ε) (hε : ε < 1 
   omega
 
 /-- The nondegenerate segment faces used to define adjacency are exactly the
-one-dimensional faces in the sense of Klee and Minty, §2, p. 160. -/
+one-dimensional faces. -/
 theorem exists_adjacent_segment_iff_finrank_eq_one (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (F : NonemptyFace ε n) :
     (∃ x y, Adjacent ε x y ∧ F.val = segment K x y) ↔
