@@ -654,6 +654,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew F. Siegel (2008). [Практическая бизнес-статистика](<https://search.rsl.ru/ru/record/01003444088>). Вильямс.
 - Peter D. Hoff (2009). [A First Course in Bayesian Statistical Methods](<https://link.springer.com/book/10.1007/978-0-387-92407-6>). Springer texts in statistics.
 - Gerald B. Folland (2009). [A Guide to Advanced Real Analysis](<https://doi.org/10.5948/upo9780883859155>). Mathematical Association of America.
+- Rolfe Schmidt (2009). [An Alternative Development of the X-Ray Transform](<https://rrschmidt.wordpress.com/2009/11/19/inverse-problems-course-notes-an-alternative-development-of-the-x-ray-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - Thomas Lumley (2009). [An Introduction to R](<https://faculty.washington.edu/tlumley/old-survey/aapoR.pdf>). American Association for Public Opinion Research annual conference.
 - Caren Marzban, Sue Ellen Haupt, Antonello Pasini (2009). [Artificial Intelligence Methods in the Environmental Sciences](<https://link.springer.com/book/10.1007/978-1-4020-9119-3>).
 - Stephen J. Turnovsky (2009). [Capital Accumulation and Economic Growth in a Small Open Economy](<https://doi.org/10.1017/cbo9780511641978>). Cambridge University Press.
@@ -664,18 +665,36 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Galen R. Shorack, Jon A. Wellner (2009). [Empirical Processes with Applications to Statistics](<https://my.siam.org/Store/Product/viewproduct/?ProductId=798>). Society for Industrial and Applied Mathematics.
 - Bryan R. Kestenbaum (2009). [Epidemiology and Biostatistics](<https://doi.org/10.1007/978-0-387-88433-2>). Springer eBooks.
 - Richard Startz (2009). [EViews Illustrated for Version 7](<https://openlibrary.org/books/OL25541540M/EViews_illustrated_for_version_7>). Quantitative Micro Software.
+- Rolfe Schmidt (2009). [Extending the Domain of R to Distributions](<https://rrschmidt.wordpress.com/2009/10/18/inverse-problems-course-notes-extending-the-domain-of-r-to-distributions/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - John Sylvester (2009). [Fixed Frequency Inverse Source Problems](<https://sites.math.washington.edu/~sylvest/papers/delaware-summer-notes.pdf>). Delaware Summer School on Inverse Scattering.
 - Asen L. Dontchev, Ralph Tyrrell Rockafellar (2009). [Implicit Functions and Solution Mappings: A View from Variational Analysis](<https://doi.org/10.1007/978-0-387-87821-8>). Springer monographs in mathematics.
 - Theo S. Eicher, Thomas Strobel (2009). [Information Technology and Productivity Growth: German Trends and OECD Comparisons](<https://www.e-elgar.com/shop/usd/information-technology-and-productivity-growth-9781848440913.html>). Edward Elgar Publishing.
 - Theo S. Eicher, John H. Mutti, Michelle H. Turnovsky (2009). [International Economics](<https://www.routledge.com/International-Economics/Eicher-Mutti-Turnovsky/p/book/9780415772860>). Routledge.
+- Rolfe Schmidt (2009). [Introduction and Overview](<https://rrschmidt.wordpress.com/2009/10/07/inverse-problems-course-notes-introduction-and-overview/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [Inverse Problems Course Notes](<https://rrschmidt.wordpress.com/inverse-problems-course-notes/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - Warner, Garth (2009). [Lagrangian Mechanics](<https://hdl.handle.net/1773/4606>).
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2009). [Macroeconomía](<https://catalogosiidca.csuca.org/Record/UES.16148/Details>). McGraw-Hill Interamericana.
 - Pedro Domingos, Daniel Lowd (2009). [Markov Logic: An Interface Layer for Artificial Intelligence](<https://link.springer.com/book/10.1007/978-3-031-01549-6>). Synthesis Lectures on Artificial Intelligence and Machine Learning.
+- Rolfe Schmidt (2009). [More About Stability](<https://rrschmidt.wordpress.com/2009/10/23/inverse-problems-course-notes-more-about-stability/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [Motivating the Range Characterization for the Radon Transform](<https://rrschmidt.wordpress.com/2009/11/12/inverse-problems-course-notes-motivating-the-range-characterization-for-the-radon-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [Numerical Methods for X-Ray Transform Reconstruction](<https://rrschmidt.wordpress.com/2009/12/30/inverse-problems-course-notes-numerical-methods-for-x-ray-transform-reconstruction/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - Warner, Garth (2009). [Positivity](<https://hdl.handle.net/1773/15549>).
 - David H. Collingwood, K. David Prince (2009). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2009-10.pdf>). University of Washington.
+- Rolfe Schmidt (2009). [Proof of Helgason-Ludwig’s Range Characterization](<https://rrschmidt.wordpress.com/2009/10/30/inverse-problems-course-notes-proof-of-helgason-ludwigs-range-characterization/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [Radon Inversion](<https://rrschmidt.wordpress.com/2009/10/15/inverse-problems-course-notes-radon-inversion/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - Brian Hopkins (2009). [Resources for Teaching Discrete Mathematics: Classroom Projects, History Modules, and Articles](<https://doi.org/10.5948/upo9780883859742>). Mathematical Association of America.
+- Rolfe Schmidt (2009). [Sobolev Spaces](<https://rrschmidt.wordpress.com/2009/10/20/inverse-problems-course-notes-sobolev-spaces/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [Stability Estimates for the X-Ray Transform](<https://rrschmidt.wordpress.com/2009/11/30/inverse-problems-coruse-notes-stability-estimates-for-the-x-ray-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [Stability of Radon Inversion](<https://rrschmidt.wordpress.com/2009/10/21/inverse-problems-course-notes-stability-of-radon-inversion/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - Thomas Lumley (2009). [Survey Analysis in R](<https://faculty.washington.edu/tlumley/tutorials/survey-user.pdf>). useR! 2009.
+- Rolfe Schmidt (2009). [The Paley-Wiener Theorem](<https://rrschmidt.wordpress.com/2009/11/13/inverse-problems-course-notes-the-paley-wiener-theorem/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [The Radon Transform and its Inversion Formula](<https://rrschmidt.wordpress.com/2009/10/08/inverse-problems-course-notes-the-radon-transform-and-its-inversion-formula/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [The Range of the Radon Transform](<https://rrschmidt.wordpress.com/2009/10/25/inverse-problems-course-notes-the-range-of-the-radon-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [The Range of the X-Ray Transform](<https://rrschmidt.wordpress.com/2009/12/04/inverse-problems-course-notes-the-range-of-the-x-ray-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - Krzysztof Burdzy (2009). [The Search for Certainty: On the Clash of Science and Philosophy of Probability](<https://doi.org/10.1142/7312>). WORLD SCIENTIFIC eBooks.
+- Rolfe Schmidt (2009). [The Support Theorem for the Radon Transform](<https://rrschmidt.wordpress.com/2009/11/03/inverse-problems-course-notes-the-support-theorem-for-the-radon-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [The X-Ray Transform](<https://rrschmidt.wordpress.com/2009/11/16/inverse-problems-course-notes-the-x-ray-transform/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
+- Rolfe Schmidt (2009). [The X-Ray Transform for Distributions](<https://rrschmidt.wordpress.com/2009/11/23/inverse-problems-course-notes-the-x-ray-transform-for-distributions/>). University of Washington Department of Mathematics, MATH 581F, Autumn 2009.
 - James D. Murray (2009). [Математическая биология. Том I. Введение](<https://www.mathnet.ru/links/b2dd17e694ceb61e6af4ec6c1a0d05ca/nd104.pdf#page=2>). НИЦ «Регулярная и хаотическая динамика» / Институт компьютерных исследований.
 
 ## 2010s
