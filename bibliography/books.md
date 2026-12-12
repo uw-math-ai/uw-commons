@@ -369,6 +369,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Randall LeVeque, D. Mihalas, E. Dorfi, E. Mueller (1998). [Computational Methods for Astrophysical Fluid Flow](<https://amath.washington.edu/research/publications/computational-methods-astrophysical-fluid-flow>). Springer-Verlag.
 - Richard F. Bass (1998). [Diffusions and Elliptic Operators](<https://doi.org/10.1007/b97611>). Springer New York.
 - Peter J. Bickel, Chris A. J. Klaassen, Ya’acov Ritov, Jon A. Wellner (1998). [Efficient and Adaptive Estimation for Semiparametric Models](<https://link.springer.com/book/9780387984735>). Springer.
+- Carl Swenson, Brian Hopkins (1998). [Getting Started with the TI-92/92 Plus Graphing Calculator](<https://openlibrary.org/books/OL31449425M>). John Wiley & Sons.
 - Alejandro Adem, Jon Carlson, Stewart Priddy, Peter Webb, editors (1998). [Group Representations: Cohomology, Group Actions and Topology](<https://lccn.loc.gov/97039874>). American Mathematical Society.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (1998). [Macroeconomia](<https://opac.braidense.it/opac_braidense/opaclib?db=solr_braidense&do_cmd=search_show_cmd&fname=none&from=16&item%3A5%3ACollezione%3A%3A%40and%40=Collana+di+istruzione+scientifica&nentries=1&resultForward=opac%2Fbraidense%2Ffull.jsp&saveparams=false&searchForm=opac%2Fbraidense%2Ferror.jsp>). McGraw-Hill Libri Italia.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (1998). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA35737680>). Irwin/McGraw-Hill.
@@ -1128,6 +1129,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ruth Vanderpool (2025). [Foundations of Geometry: The Hyperbolic Half-Plane Worksheets](<https://faculty.washington.edu/rvanderp/Teaching/344Worksheets/2Dhalfplane.pdf>). University of Washington Tacoma.
 - Yong-Woo Kim (2025). [Fundamentals of Construction Project Delivery Systems](<https://doi.org/10.1201/9781003628842>). Routledge eBooks.
 - Jake VanderPlas (2025). [Guia do Python para Data Science: Ferramentas Essenciais para o Trabalho com Dados](<https://altabooks.com.br/produto/guia-do-python-para-data-science-traducao-da-segunda-edicao/>). Alta Books.
+- Brian Hopkins (2025). [Hands-On Combinatorics: Building Colorful Trains to Manifest Pascal’s Triangle, Fibonacci Numbers, and Much More](<https://doi.org/10.1090/clrm/074>). MAA Press, an imprint of the American Mathematical Society.
 - Steven Vogel (2025). [Life's Devices: The Physical World of Animals and Plants](<https://press.princeton.edu/books/paperback/9780691270586/lifes-devices>). Princeton University Press.
 - Miguel Alfonso Mendez, Alessandro Parente (2025). [Machine Learning for Fluid Dynamics](<http://hdl.handle.net/2013/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/417519>). Dépôt institutionnel de l'Université libre de Bruxelles (Université Libre de Bruxelles).
 - Daniel Hanson (2025). [Modernes C++ für die Finanzwelt lernen](<https://www.oreilly.com/library/view/modernes-c-fur/9798341628304/>). O’Reilly Media.
