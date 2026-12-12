@@ -564,6 +564,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - G. Lumer (2006). [Algèbres de fonctions et espaces de Hardy. Édition électronique](<https://doi.org/10.1007/BFb0096045>). Springer Berlin Heidelberg.
 - Steven Vogel (2006). **Comparative Biomechanics: Life's Physical World**. New Age International.
 - James R. Morrow, K. Kodaira (2006). [Complex Manifolds](<https://doi.org/10.1090/chel/355>). American Mathematical Society eBooks.
+- Lassina Dembélé (2006). [Computing Hilbert Modular Forms over Real Quadratic Fields](<https://wstein.org/msri06/lassina/MSRI_Notes.pdf>). MSRI Summer Graduate Workshop in Computational Number Theory.
 - John M. Lee (2006). [Fredholm operators and Einstein metrics on conformally compact manifolds](<https://doi.org/10.1090/memo/0864>). Memoirs of the American Mathematical Society.
 - Author unrecorded (2006). [Geometric Proof of Associativity](<https://wstein.org/simuw06/handouts/geomgroup/index.html>). Summer Institute for Mathematics at the University of Washington.
 - John Crowley, Donna Pauler Ankerst (2006). [Handbook of Statistics in Clinical Oncology](<https://ci.nii.ac.jp/ncid/BA75048272>). Chapman & Hall/CRC.
@@ -573,6 +574,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Rekha R. Thomas (2006). [Lectures in Geometric Combinatorics](<https://doi.org/10.1090/stml/033>). Student Mathematical Library.
 - Warner, Garth (2006). [Mathematical Aspects of General Relativity](<https://hdl.handle.net/1773/2637>).
 - Guy Brousseau (2006). [Mathematics, Didactical Engineering and Observation](<https://sites.math.washington.edu/~warfield/PME-30%20Plenary%20Address.pdf#page=1>). 30th Conference of the International Group for the Psychology of Mathematics Education.
+- Gabor Wiese (2006). [Mod p Modular Forms](<https://wstein.org/msri06/wiese/ModF.pdf>). MSRI Summer Graduate Workshop in Computational Number Theory.
 - Eric Zivot, Jiahui Wang (2006). [Modeling Financial Time Series with S-PLUS®](<https://link.springer.com/book/10.1007/978-0-387-32348-0>). Springer New York.
 - David H. Collingwood, K. David Prince (2006). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2006-7.pdf>). University of Washington.
 - Ricardo A. Maronna, R. Douglas Martin, Víctor J. Yohai (2006). [Robust Statistics: Theory and Methods](<https://doi.org/10.1002/0470010940>). John Wiley & Sons.
