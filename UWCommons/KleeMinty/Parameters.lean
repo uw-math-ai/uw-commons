@@ -152,6 +152,18 @@ def parameterEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
     (feasible_parameterPoint hε₀ hε (fun i => ⟨t.2.1 i, t.2.2 i⟩)))
   right_inv x := Subtype.ext (parameterPoint_intervalParameter hε₀ hε x.2)
 
+@[simp] theorem parameterEquiv_apply (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (t : Icc (0 : Fin n → K) 1) :
+    ((parameterEquiv hε₀ hε n t) : Fin n → K) = parameterPoint ε t := by
+  unfold parameterEquiv
+  rfl
+
+@[simp] theorem parameterEquiv_symm_apply (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (x : feasibleSet ε n) :
+    (((parameterEquiv hε₀ hε n).symm x) : Fin n → K) = intervalParameter ε x := by
+  unfold parameterEquiv
+  rfl
+
 /-- The bijection from the ordinary cube changes each coordinate by at most
 `ε`, uniformly in dimension. -/
 theorem abs_parameterPoint_sub_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)

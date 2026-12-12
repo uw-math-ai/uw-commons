@@ -670,37 +670,6 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
       (fun _ => Chvatal.vertex_last_lt_of_lt hab) i hi
     exact h hb
 
-/-- The normalized Chvátal trajectory visits every vertex once, strictly increasing
-the last coordinate. At each vertex the next vertex uniquely maximizes its
-nonbasic gradient, and the previous vertex uniquely maximizes the gradient
-of the negated objective, with the same lifted facet variables. -/
-theorem normalized_symmetric_simplex_path (n : ℕ) :
-    let d := n + 1
-    let P := feasibleSet (1 / 10 : K) d
-    let objective : (Fin d → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
-    let path := fun k : Fin (2 ^ d) => normalizedVisit (K := K) d k
-    (∀ y, y ∈ P.extremePoints K ↔ ∃! k, path k = y) ∧
-      StrictMono (fun k => path k (Fin.last n)) ∧
-      ∀ k < 2 ^ d - 1,
-        IsStrictSimplexStep P objective dictionaryFacetVariable
-          (normalizedVisit (K := K) d k) (normalizedVisit (K := K) d (k + 1)) ∧
-        IsStrictSimplexStep P (-objective) dictionaryFacetVariable
-          (normalizedVisit (K := K) d (k + 1)) (normalizedVisit (K := K) d k) := by
-  have hpath (k : Fin (2 ^ (n + 1))) :
-      normalizedVisit (K := K) (n + 1) k = reflectedVertex (1 / 10 : K) (n + 1) k :=
-    normalizedVisit_eq_reflectedVertex k.isLt
-  obtain ⟨hvisits, _, hmono, _, _⟩ := reflected_hamiltonian_path
-    (ε := (1 / 10 : K)) (by norm_num) (by norm_num) n
-  refine ⟨?_, ?_, ?_⟩
-  · simp_rw [hpath]
-    exact hvisits
-  · simp_rw [hpath]
-    exact hmono
-  · intro k hk
-    rw [normalizedVisit_eq_vertex (by omega : k + 1 < 2 ^ (n + 1)),
-      normalizedVisit_eq_vertex (by omega : k < 2 ^ (n + 1))]
-    exact Chvatal.vertex_symmetric_simplex_step hk
-
 /-- The projection of Frontier's Dantzig run is a strict Hamiltonian simplex path.
 The feasible region, affine objective and facet variables are those of the
 normalized Chvátal cube. -/
@@ -722,6 +691,16 @@ theorem normalized_hamiltonian_simplex_path (n : ℕ) :
   rw [Chvatal.reflectedFacetWeight_tenth] at h
   exact h
 
+/-- A reverse step of the normalized trajectory uniquely maximizes the
+gradient of the negated last coordinate with the lifted facet variables. -/
+theorem normalizedVisit_reverse_isStrictSimplexStep {n k : ℕ} (hk : k < 2 ^ (n + 1) - 1) :
+    IsStrictSimplexStep (feasibleSet (1 / 10 : K) (n + 1))
+      (-(LinearMap.proj (Fin.last n)).toAffineMap) dictionaryFacetVariable
+      (normalizedVisit (K := K) (n + 1) (k + 1)) (normalizedVisit (K := K) (n + 1) k) := by
+  rw [normalizedVisit_eq_vertex (by omega : k + 1 < 2 ^ (n + 1)),
+    normalizedVisit_eq_vertex (by omega : k < 2 ^ (n + 1))]
+  exact (Chvatal.vertex_symmetric_simplex_step hk).2
+
 /-- The slack-start trajectory also satisfies the reverse strict rule with the
 negated objective and the same facet variables, as in the paper's symmetric
 simplex path definition on p. 172. -/
@@ -732,7 +711,7 @@ theorem normalized_symmetricSimplexPath (n : ℕ) :
       (fun i : Fin (2 ^ (n + 1) - 1 + 1) => normalizedVisit (K := K) (n + 1) i) := by
   refine ⟨(normalized_hamiltonian_simplex_path n).toGeometricSimplexPath, ?_⟩
   intro i
-  exact ((normalized_symmetric_simplex_path (K := K) n).2.2 i i.isLt).2
+  exact normalizedVisit_reverse_isStrictSimplexStep i.isLt
 
 /-- The normalized run attains the maximum possible length on its cube, even
 among paths permitting ties. Any simplex path on this cube with an affine

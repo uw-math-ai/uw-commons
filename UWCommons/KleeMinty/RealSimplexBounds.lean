@@ -84,6 +84,6 @@ dimension. The projected simplex run also witnesses this increasing-path bound. 
 theorem two_pow_sub_one_le_realIncreasingHeight (d : ℕ) (hd : 0 < d) :
     2 ^ d - 1 ≤ realIncreasingHeight d (2 * d) :=
   (two_pow_sub_one_le_realSimplexHeight d hd).trans
-    (realSimplexHeight_le_realIncreasingHeight ⟨_, two_pow_sub_one_mem_realSimplexPathLengths d hd⟩)
+    realSimplexHeight_le_realIncreasingHeight
 
 end UWCommons.KleeMinty

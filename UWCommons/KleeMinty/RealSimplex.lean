@@ -26,7 +26,9 @@ open Set ConvexGeometry
 in §§2 and 7, pp. 160 and 171–172. A finite convex hull is compact by
 `Convex.IsPolytope.isCompact`. The geometric class gives full dimension and
 simplicity. The presentation provides one affine variable per facet. The
-objective is nonconstant on the polytope, and the path can start at any vertex. -/
+objective is nonconstant on the polytope, as required for a variable on
+p. 171. The path can start at any vertex. Distinct objective values at every
+vertex are an optional hypothesis in the construction on pp. 172–173. -/
 @[expose] def realSimplexPathLengths (d m : ℕ) : Set ℕ :=
   {length | ∃ (P : Set (Fin d → ℝ))
       (objective : (Fin d → ℝ) →ᵃ[ℝ] ℝ) (facetVar : Fin m → (Fin d → ℝ) →ᵃ[ℝ] ℝ)
@@ -86,13 +88,12 @@ theorem isGreatest_realSymmetricSimplexHeight {d m : ℕ}
     IsGreatest (realSymmetricSimplexPathLengths d m) (realSymmetricSimplexHeight d m) :=
   h.isGreatest_csSup ((finite_realSimplexPathLengths d m).subset (realSymmetricSimplexPathLengths_subset d m))
 
-/-- Klee and Minty, p. 172, `Ξₛ(d, m) ≤ Ξ(d, m)` in every class admitting a
-symmetric simplex path. -/
-theorem realSymmetricSimplexHeight_le_realSimplexHeight {d m : ℕ}
-    (h : (realSymmetricSimplexPathLengths d m).Nonempty) :
+/-- Klee and Minty, pp. 161 and 172, `Ξₛ(d, m) ≤ Ξ(d, m)`.
+An empty length set contributes height zero. -/
+theorem realSymmetricSimplexHeight_le_realSimplexHeight {d m : ℕ} :
     realSymmetricSimplexHeight d m ≤ realSimplexHeight d m :=
-  (isGreatest_realSimplexHeight (h.mono (realSymmetricSimplexPathLengths_subset d m))).2
-    (realSymmetricSimplexPathLengths_subset d m (isGreatest_realSymmetricSimplexHeight h).1)
+  csSup_le_csSup' (finite_realSimplexPathLengths d m).bddAbove
+    (realSymmetricSimplexPathLengths_subset d m)
 
 /-- Lengths of the increasing edge paths used in the definition of `H(d, m)`
 in §2, pp. 160–161. The objective is a linear functional; the vertices may
@@ -135,12 +136,11 @@ theorem realSimplexPathLengths_subset_realIncreasingPathLengths (d m : ℕ) :
     obtain ⟨_, _, _, hedge, _⟩ := hpath.step i
     exact hedge
 
-/-- Klee and Minty, §§2 and 7, pp. 160–161 and 171–172, `Ξ(d, m) ≤ H(d, m)` in every class admitting
-a simplex path. -/
-theorem realSimplexHeight_le_realIncreasingHeight {d m : ℕ}
-    (h : (realSimplexPathLengths d m).Nonempty) :
+/-- Klee and Minty, p. 161, `Ξ(d, m) ≤ H(d, m)`.
+An empty length set contributes height zero. -/
+theorem realSimplexHeight_le_realIncreasingHeight {d m : ℕ} :
     realSimplexHeight d m ≤ realIncreasingHeight d m :=
-  (isGreatest_realIncreasingHeight (h.mono (realSimplexPathLengths_subset_realIncreasingPathLengths d m))).2
-    (realSimplexPathLengths_subset_realIncreasingPathLengths d m (isGreatest_realSimplexHeight h).1)
+  csSup_le_csSup' (finite_realIncreasingPathLengths d m).bddAbove
+    (realSimplexPathLengths_subset_realIncreasingPathLengths d m)
 
 end UWCommons.KleeMinty

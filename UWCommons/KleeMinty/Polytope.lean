@@ -21,6 +21,13 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 variable {n : ℕ} {ε : K}
 
+private theorem face_eq_convexHull_inter {F P s : Set (Fin n → K)}
+    (hF : IsExtreme K P F) (hconvex : Convex K F) (hP : P = convexHull K s) :
+    F = convexHull K (s ∩ F) := by
+  refine Subset.antisymm ?_ (convexHull_min inter_subset_right hconvex)
+  intro x hx
+  exact hF.convexHull_inter_subset hP.symm.subset ⟨hP.subset (hF.subset hx), hx⟩
+
 private theorem range_endpointPoint_inter_coordinateFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Option Bool) :
     range (endpointPointOver ε) ∩ coordinateFace ε a =
@@ -36,11 +43,8 @@ theorem coordinateFace_eq_convexHull (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Option Bool) :
     coordinateFace ε a = convexHull K (endpointPointOver ε '' {b | ∀ i c, a i = some c → b i = c}) := by
   rw [← range_endpointPoint_inter_coordinateFace hε₀ hε a]
-  have hface := isExtreme_coordinateFace ε a
-  have hhull := feasibleSet_eq_convexHull_endpointPoints (n := n) hε₀ hε
-  refine Subset.antisymm ?_ (convexHull_min inter_subset_right (convex_coordinateFace ε a))
-  intro x hx
-  exact hface.convexHull_inter_subset hhull.symm.subset ⟨hhull.subset (hface.subset hx), hx⟩
+  exact face_eq_convexHull_inter (isExtreme_coordinateFace ε a) (convex_coordinateFace ε a)
+    (feasibleSet_eq_convexHull_endpointPoints hε₀ hε)
 
 /-- A nonempty geometric face is the convex hull of its extreme points. -/
 theorem convexHull_extremePoints_nonemptyFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
@@ -52,8 +56,6 @@ theorem convexHull_extremePoints_nonemptyFace (hε₀ : 0 ≤ ε) (hε : ε < 1 
     rw [heq, feasibleSet_eq_convexHull_endpointPoints hε₀ hε]
   have hext := F.property.2.2
   rw [hext.extremePoints_eq, inter_comm]
-  refine Subset.antisymm (convexHull_min inter_subset_right F.property.2.1) ?_
-  intro x hx
-  exact hext.convexHull_inter_subset hhull.subset ⟨hhull.symm.subset (hext.subset hx), hx⟩
+  exact (face_eq_convexHull_inter hext F.property.2.1 hhull.symm).symm
 
 end UWCommons.KleeMinty.DeformedCube

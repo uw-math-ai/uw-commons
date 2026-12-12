@@ -2,8 +2,7 @@ module
 
 public import UWCommons.KleeMinty.GeometricSimplex
 public import UWCommons.KleeMinty.ReflectedPath
-public import UWCommons.KleeMinty.ScaledFacets
-import UWCommons.KleeMinty.FaceDimension
+public import UWCommons.KleeMinty.ScaledFacetPresentation
 import UWCommons.KleeMinty.Hull
 import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
 import Mathlib.Tactic.FieldSimp
@@ -56,7 +55,9 @@ theorem abs_scaledFacetGradient_flipChoice {w : Fin (n + 1) → K} (hε₀ : 0 �
 private theorem reflectedFacetWeight_pos (hε₀ : 0 < ε) (i : Fin n) :
     0 < reflectedFacetWeight ε i := inv_pos.mpr (pow_pos hε₀ _)
 
-private theorem abs_reflectedFacetGradient_flipChoice (hε₀ : 0 < ε) (hε : ε < 1 / 2)
+/-- The absolute gradient of a flip at index `i` is `ε ^ (n + i)` in
+dimension `n + 1` with the reflected facet weights. -/
+theorem abs_reflectedFacetGradient_flipChoice (hε₀ : 0 < ε) (hε : ε < 1 / 2)
     (a : Fin (n + 1) → Bool) (i : Fin (n + 1)) :
     let x := endpointPointOver ε a
     let y := endpointPointOver ε (flipCoord i a)
@@ -67,6 +68,28 @@ private theorem abs_reflectedFacetGradient_flipChoice (hε₀ : 0 < ε) (hε : �
   rw [abs_scaledFacetGradient_flipChoice hε₀.le hε (reflectedFacetWeight_pos hε₀),
     reflectedFacetWeight, div_inv_eq_mul, ← pow_add]
   congr 1
+  have := i.isLt
+  omega
+
+/-- The gradient comparison in Klee and Minty (33), p. 173, for the
+successive-interval cubes. In dimension `n + 2`, a flip at the added
+coordinate has smaller absolute gradient than `ε` times any edge gradient
+in dimension `n + 1`, measured in the reflected facet units. -/
+theorem abs_reflectedFacetGradient_last_lt_scaled_prefix (hε₀ : 0 < ε) (hε : ε < 1 / 2)
+    (a : Fin (n + 2) → Bool) (b : Fin (n + 1) → Bool) (i : Fin (n + 1)) :
+    let j := Fin.last (n + 1)
+    let x := endpointPointOver ε a
+    let y := endpointPointOver ε (flipCoord j a)
+    let z := endpointPointOver ε b
+    let t := endpointPointOver ε (flipCoord i b)
+    |(y j - x j) /
+      scaledFacetVariable ε (reflectedFacetWeight ε) (facetIndex (n + 2) (j, a j)) y| <
+      ε * |(t (Fin.last n) - z (Fin.last n)) /
+        scaledFacetVariable ε (reflectedFacetWeight ε) (facetIndex (n + 1) (i, b i)) t| := by
+  dsimp only
+  rw [abs_reflectedFacetGradient_flipChoice hε₀ hε a (Fin.last (n + 1)),
+    abs_reflectedFacetGradient_flipChoice hε₀ hε b i, Fin.val_last, ← pow_succ']
+  apply pow_lt_pow_right_of_lt_one₀ hε₀ (hε.trans (by norm_num : (1 / 2 : K) < 1))
   have := i.isLt
   omega
 
@@ -173,25 +196,6 @@ theorem reflected_symmetric_simplex_step (hε₀ : 0 < ε) (hε : ε < 1 / 2)
       exact Bool.false_ne_true
     have h := strictSimplexStep_reflected_first_improving hε₀ hε true ⟨N + 1, hnext⟩ i hbit hlow
     rwa [hflip'] at h
-
-/-- The deformed cube has a simplex presentation for any positive facet
-weights. The weights set the variable units used by the pivot rule. -/
-theorem DeformedCube.simplexPresentation_scaledFacetVariable
-    (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (hw : ∀ i, 0 < w i) :
-    SimplexPresentation (feasibleSet ε n) (scaledFacetVariable ε w) where
-  full_dimensional := affineSpan_feasibleSet_eq_top hε₀ hε
-  simple x hx := by
-    rw [Module.finrank_fin_fun]
-    simp_rw [isFacetOf_feasibleSet_iff hε₀ hε]
-    exact card_facets_containing_vertex hε₀ hε hx
-  presentation x := (forall_scaledFacetVariable_nonneg_iff hw x).symm
-  variable_isFacet u := by
-    obtain ⟨⟨i, b⟩, rfl⟩ := (facetIndex n).surjective u
-    rw [scaledFacetVariable_zero_face (i, b) (hw i).ne',
-      isFacetOf_feasibleSet_iff hε₀ hε, isFacet_iff_singleBoundFace hε₀ hε]
-    exact ⟨(i, b), rfl⟩
-  facet_variables _ := (isFacetOf_feasibleSet_iff hε₀ hε).trans
-    (isFacet_iff_existsUnique_scaledFacetVariable hε₀ hε fun i => (hw i).ne')
 
 /-- For every positive dimension and deformation in `(0, 1/2)`, the reflected
 path is a strict Hamiltonian simplex path on the scaled facet presentation.

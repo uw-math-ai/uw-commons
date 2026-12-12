@@ -150,12 +150,17 @@ theorem eq_dictionaryRayPoint_of_other_nonbasic_zero
       exact congrArg (projectDictionary n) hline
 
 /-- The gradient of normalized objective coordinate `i` per unit increase in
-the original dictionary's nonbasic variable `s`. For an edge from the basic
-point, `liftDictionary y s > 0` expresses that `s` becomes positive at `y`
-and makes the denominator strictly positive. -/
+the original dictionary's nonbasic variable `s`. The geometric interpretation
+applies when `s` is nonbasic and `liftDictionary y s > 0`. At a zero denominator
+the totalized quotient is zero. -/
 @[expose] def nonbasicGradient (D : Dictionary (Fin (n + n)) K)
     (i : Fin n) (s : Fin (n + n)) (y : Fin n → K) : K :=
   (y i - dictionaryPoint D i) / liftDictionary y s
+
+theorem nonbasicGradient_eq_zero_of_lift_eq_zero (D : Dictionary (Fin (n + n)) K)
+    (i : Fin n) (s : Fin (n + n)) {y : Fin n → K} (hy : liftDictionary y s = 0) :
+    nonbasicGradient D i s y = 0 := by
+  rw [nonbasicGradient, hy, div_zero]
 
 /-- The normalized last-coordinate objective changes at the dictionary's reduced
 cost divided by the final coordinate's scale. -/

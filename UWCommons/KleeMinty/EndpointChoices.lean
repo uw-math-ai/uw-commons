@@ -9,10 +9,10 @@ public section
 
 namespace UWCommons.KleeMinty.DeformedCube
 
-variable {K : Type*} [Field K] {ε : K} {n : ℕ}
+variable {K : Type*} {ε : K} {n : ℕ}
 
 /-- The value at a coordinate depends only on the choices through that coordinate. -/
-theorem endpointPoint_eq_of_choices_agree {a b : Fin n → Bool} {i : Fin n}
+theorem endpointPoint_eq_of_choices_agree [Ring K] {a b : Fin n → Bool} {i : Fin n}
     (h : ∀ j ≤ i, a j = b j) : endpointPointOver ε a i = endpointPointOver ε b i := by
   cases n with
   | zero => exact i.elim0
@@ -24,7 +24,7 @@ theorem endpointPoint_eq_of_choices_agree {a b : Fin n → Bool} {i : Fin n}
         ih (fun k hk => h k (hk.trans Fin.castSucc_lt_succ.le))]
 
 /-- Changing an endpoint choice preserves the interval at that coordinate. -/
-theorem lowerBound_endpointPoint_update (a : Fin n → Bool) (i : Fin n) (b : Bool) :
+theorem lowerBound_endpointPoint_update [Field K] (a : Fin n → Bool) (i : Fin n) (b : Bool) :
     lowerBound ε i (endpointPointOver ε (Function.update a i b)) =
       lowerBound ε i (endpointPointOver ε a) := by
   cases n with

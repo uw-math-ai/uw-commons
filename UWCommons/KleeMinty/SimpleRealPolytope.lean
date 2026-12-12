@@ -31,7 +31,7 @@ structure SimpleRealPolytope {d : ℕ} (P : Set (Fin d → ℝ)) (m : ℕ) : Pro
 
 /-- A finite convex hull with a simplex presentation belongs to the indicated
 geometric class. -/
-theorem SimplexPresentation.simpleRealPolytope {d m : ℕ} {P : Set (Fin d → ℝ)}
+theorem _root_.UWCommons.ConvexGeometry.SimplexPresentation.simpleRealPolytope {d m : ℕ} {P : Set (Fin d → ℝ)}
     {v : Fin m → (Fin d → ℝ) →ᵃ[ℝ] ℝ} (h : SimplexPresentation P v)
     (hP : Convex.IsPolytope P) : SimpleRealPolytope P m where
   polytope := hP
