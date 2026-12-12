@@ -1,6 +1,7 @@
 module
 
-public import Mathlib.LinearAlgebra.Dimension.Basic
+public import Mathlib.Algebra.Module.Submodule.Ker
+public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.LinearAlgebra.Dual.Defs
 
 /-! # The common kernel of a family of active normals -/

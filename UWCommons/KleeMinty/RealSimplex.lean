@@ -1,7 +1,7 @@
 module
 
 public import UWCommons.KleeMinty.SimpleRealPolytope
-public import UWCommons.KleeMinty.GeometricSimplex
+public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Order.Lattice.Nat
 import UWCommons.KleeMinty.PathLength
@@ -11,9 +11,14 @@ import UWCommons.KleeMinty.PathLength
 
 The simplex and symmetric simplex heights in Klee and Minty,
 *How Good Is the Simplex Algorithm?*, §7, pp. 171–172, range over the
-simple real polytopes of class `(d, m)`. The simplex rule allows ties
-between maximum-gradient improving edges. Section 2, pp. 160–161,
-defines the corresponding height over all increasing edge paths.
+simple real polytopes of class `(d, m)`. On pp. 171–172 a simplex path
+is an increasing objective path whose entering coefficient is maximal
+among all neighboring vertices. The gradient quotient in `SimplexPath`
+gives that coefficient by `SimplexPresentation.isSimplexStepWith_iff_coefficients`.
+A symmetric path has a strict coefficient maximum in both directions,
+using the same facet variables with the objective negated on reversal.
+Section 2, pp. 160–161, defines the corresponding height over all
+increasing edge paths.
 -/
 
 public section
@@ -25,15 +30,17 @@ open Set ConvexGeometry
 /-- The lengths of simplex paths on simple real polytopes of class `(d, m)`
 in §§2 and 7, pp. 160 and 171–172. A finite convex hull is compact by
 `Convex.IsPolytope.isCompact`. The geometric class gives full dimension and
-simplicity. The presentation provides one affine variable per facet. The
-objective is nonconstant on the polytope, as required for a variable on
-p. 171. The path can start at any vertex. Distinct objective values at every
-vertex are an optional hypothesis in the construction on pp. 172–173. -/
+simplicity. The presentation provides one nonconstant affine variable per
+facet by `SimplexPresentation.facetVariable_image_nontrivial`. The condition
+`(objective '' P).Nontrivial` is the requirement on p. 171 that the affine
+objective be nonconstant on the whole polytope. The path can start at any
+vertex. Distinct objective values at every vertex are an optional hypothesis
+in the construction on pp. 172–173. -/
 @[expose] def realSimplexPathLengths (d m : ℕ) : Set ℕ :=
   {length | ∃ (P : Set (Fin d → ℝ))
       (objective : (Fin d → ℝ) →ᵃ[ℝ] ℝ) (facetVar : Fin m → (Fin d → ℝ) →ᵃ[ℝ] ℝ)
       (path : Fin (length + 1) → Fin d → ℝ),
-      SimpleRealPolytope P m ∧ SimplexPresentation P facetVar ∧
+      Convex.IsPolytope P ∧ SimplexPresentation P facetVar ∧
         (objective '' P).Nontrivial ∧ SimplexPath P objective facetVar path}
 
 /-- Klee and Minty's class simplex height `Ξ(d, m)` on classes admitting
@@ -46,7 +53,7 @@ directions, as in the definition of `Ξₛ(d, m)` on p. 172. -/
   {length | ∃ (P : Set (Fin d → ℝ))
       (objective : (Fin d → ℝ) →ᵃ[ℝ] ℝ) (facetVar : Fin m → (Fin d → ℝ) →ᵃ[ℝ] ℝ)
       (path : Fin (length + 1) → Fin d → ℝ),
-      SimpleRealPolytope P m ∧ SimplexPresentation P facetVar ∧
+      Convex.IsPolytope P ∧ SimplexPresentation P facetVar ∧
         (objective '' P).Nontrivial ∧ SymmetricSimplexPath P objective facetVar path}
 
 /-- Klee and Minty's symmetric simplex height `Ξₛ(d, m)`. -/
@@ -124,8 +131,8 @@ theorem isGreatest_realIncreasingHeight {d m : ℕ} (h : (realIncreasingPathLeng
 Removing the constant of the affine objective preserves its strict order. -/
 theorem realSimplexPathLengths_subset_realIncreasingPathLengths (d m : ℕ) :
     realSimplexPathLengths d m ⊆ realIncreasingPathLengths d m := by
-  rintro length ⟨P, objective, vars, path, hclass, _, _, hpath⟩
-  refine ⟨P, objective.linear, path, hclass, hpath.vertices, ?_, ?_⟩
+  rintro length ⟨P, objective, vars, path, hpolytope, hpres, _, hpath⟩
+  refine ⟨P, objective.linear, path, hpres.simpleRealPolytope hpolytope, hpath.vertices, ?_, ?_⟩
   · intro i j hij
     have heval (x : Fin d → ℝ) : objective.linear x = objective x - objective 0 := by
       simpa only [vsub_eq_sub, sub_zero] using objective.linear_apply_vsub x 0

@@ -4,7 +4,7 @@ public import PaperLib.Analysis.PolyhedralBanach.Skeleton
 public import UWCommons.KleeMinty.ConvexGeometry.RealFacet
 public import UWCommons.KleeMinty.FaceDimension
 public import UWCommons.KleeMinty.Graph
-import UWCommons.KleeMinty.Hull
+public import UWCommons.KleeMinty.RealPolytope
 
 /-!
 # Faces of the deformed cube over the reals
@@ -22,31 +22,10 @@ namespace UWCommons.KleeMinty.DeformedCube
 
 variable {n : ℕ} {ε : ℝ} {F : Set (Fin n → ℝ)}
 
-/-- The real feasible region is a convex polytope in PaperLib's sense. -/
-theorem isPolytope_feasibleSet (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
-    Convex.IsPolytope (feasibleSet ε n) := by
-  classical
-  let h := finite_range (endpointPointOver ε (n := n))
-  refine ⟨h.toFinset, ?_⟩
-  rw [Finite.coe_toFinset, feasibleSet_eq_convexHull_endpointPoints hε₀ hε]
-
 /-- The convex extreme subsets of the real feasible region are its exposed faces. -/
 theorem paperLib_isFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     Convex.IsFace (feasibleSet ε n) F ↔ Convex ℝ F ∧ IsExtreme ℝ (feasibleSet ε n) F :=
   (isPolytope_feasibleSet hε₀ hε).isFace_iff_convex_and_isExtreme
-
-/-- Identify the full real face order with PaperLib's exposed-face subtype,
-as used in `PaperLib.Combinatorics.OrientedMatroid.ConeFacePoset`. -/
-def paperLib_faceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
-    ConvexFaceOf ℝ (feasibleSet ε n) ≃o {F : Set (Fin n → ℝ) // Convex.IsFace (feasibleSet ε n) F} where
-  toEquiv := Equiv.subtypeEquivRight fun _ => (paperLib_isFace_iff hε₀ hε).symm
-  map_rel_iff' := Iff.rfl
-
-@[simp] theorem paperLib_faceOrderIso_apply (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (F : ConvexFaceOf ℝ (feasibleSet ε n)) :
-    (paperLib_faceOrderIso hε₀ hε F).val = F.val := by
-  unfold paperLib_faceOrderIso
-  rfl
 
 /-- The real cube and its deformation have isomorphic exposed-face orders. -/
 noncomputable def paperLib_unitCubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
@@ -55,8 +34,8 @@ noncomputable def paperLib_unitCubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 
   let ordinary : {F : Set (Fin n → ℝ) // Convex.IsFace (Icc 0 1) F} ≃o
       ConvexFaceOf ℝ (Icc (0 : Fin n → ℝ) 1) := by
     rw [← feasibleSet_zero_eq_Icc]
-    exact (paperLib_faceOrderIso (ε := 0) le_rfl (by norm_num)).symm
-  ordinary.trans ((unitCubeFaceOrderIso hε₀ hε).trans (paperLib_faceOrderIso hε₀ hε))
+    exact (paperLib_faceOrderIso (isPolytope_feasibleSet (ε := 0) le_rfl (by norm_num))).symm
+  ordinary.trans ((unitCubeFaceOrderIso hε₀ hε).trans (paperLib_faceOrderIso (isPolytope_feasibleSet hε₀ hε)))
 
 /-- The segment-face graph over the reals is PaperLib's polytope 1-skeleton. -/
 theorem vertexGraph_eq_polytopeGraph (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :

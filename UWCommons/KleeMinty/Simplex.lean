@@ -2,7 +2,7 @@ module
 
 public import UWCommons.KleeMinty.DictionaryBasis
 public import UWCommons.KleeMinty.DictionaryFacets
-public import UWCommons.KleeMinty.GeometricSimplex
+public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 public import UWCommons.KleeMinty.Pivot
 public import UWCommons.KleeMinty.Polytope
 public import UWCommons.KleeMinty.ReflectedPath
@@ -58,7 +58,7 @@ public section
 
 open BooleanFunction
 
-open Set Matrix Cslib.Algorithms.Lean.Simplex
+open Set Matrix Cslib.Algorithms.Lean.Simplex UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty
 
@@ -96,10 +96,10 @@ theorem normalizedVisit_eq_frontier_dictionary (n fuel : ℕ) :
 /-- Full normalized worst-case statement for the imported dictionary rule.
 The `run` field identifies each indexed dictionary with the output of the
 slack-start run. At every budget below termination, `pivot_edge` supplies the
-pivot for `pivot_ratio` and `pivot_gradient`. Each neighbor has exactly one
-positive entering variable by `Chvatal.adjacent_vertex_unique_nonbasic_pos`,
-so the gradient comparison covers every competing edge. The finite visit
-indices include the initial and terminal vertices. -/
+pivot for `pivot_ratio` and `pivot_gradient`. Each nonbasic ray runs along an
+edge up to a unique endpoint by `nonbasic_ray`, and each neighbor has exactly
+one positive entering variable by `Chvatal.adjacent_vertex_unique_nonbasic_pos`.
+The finite visit indices include the initial and terminal vertices. -/
 structure NormalizedWorstCase (n : ℕ) : Prop where
   full_dimensional : affineSpan K (feasibleSet (1 / 10 : K) n) = ⊤
   facets : Nat.card {F : Set (Fin n → K) // IsFacet (1 / 10) F} = 2 * n
@@ -119,6 +119,13 @@ structure NormalizedWorstCase (n : ℕ) : Prop where
   distinct : Function.Injective (fun i : Fin (2 ^ n) => normalizedVisit (K := K) n i)
   polytope : feasibleSet (1 / 10 : K) n =
     convexHull K (range (fun i : Fin (2 ^ n) => normalizedVisit (K := K) n i))
+  nonbasic_ray (k : Fin (2 ^ n)) {u : Fin (n + n)}
+      (hu : u ∉ (Chvatal.vertexDictionary (K := K) n k).basis) :
+    let D := Chvatal.vertexDictionary (K := K) n k
+    ∃! y, Adjacent (1 / 10) (normalizedVisit (K := K) n k) y ∧ 0 < liftDictionary y u ∧
+      y = dictionaryRayPoint D u (liftDictionary y u) ∧
+      ∀ t, dictionaryRayPoint D u t ∈ feasibleSet (1 / 10 : K) n ↔
+        t ∈ Icc 0 (liftDictionary y u)
   pivot_edge {k : ℕ} (hk : k < 2 ^ n - 1) :
     ∃ r s, (Chvatal.vertexDictionary (K := K) n k).dantzigStep = .pivot r s ∧
       (Chvatal.vertexDictionary (K := K) n k).pivot r s = Chvatal.vertexDictionary (K := K) n (k + 1) ∧
@@ -149,6 +156,15 @@ structure NormalizedWorstCase (n : ℕ) : Prop where
   improving {a b : ℕ} (hab : a < b) (hb : b < 2 ^ n)
       (i : Fin n) (hi : i.val + 1 = n) :
     normalizedVisit (K := K) n a i < normalizedVisit (K := K) n b i
+
+/-- Every feasible point has last coordinate at most the terminal objective
+value, which is one. -/
+theorem NormalizedWorstCase.last_le_terminal {n : ℕ}
+    (h : NormalizedWorstCase (K := K) n) (i : Fin n) (hi : i.val + 1 = n)
+    {y : Fin n → K} (hy : y ∈ feasibleSet (1 / 10 : K) n) :
+    y i ≤ normalizedVisit (K := K) n (2 ^ n - 1) i := by
+  rw [h.terminal i hi]
+  exact (h.optimal i hi).2 (mem_image_of_mem _ hy)
 
 /-- Before termination, the dictionary returned at budget `k` performs a
 strict minimum-ratio pivot to the next normalized vertex. In positive
@@ -306,14 +322,14 @@ theorem dantzigStep_sweeps_edge (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
     rw [hp] at hsegment
     exact hsegment
 
-/-- The ratio of the selected leaving row is strictly smaller than that of
-every other limiting basic row. -/
+/-- The selected ratio is positive and strictly smaller than that of every
+other limiting basic row. -/
 theorem dantzigStep_strictly_minimizes_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
     (hstep : (vertexDictionary (K := K) n N).dantzigStep = .pivot r s) :
     let D := vertexDictionary (K := K) n N
-    ∀ u ∈ D.basis, u ≠ r → D.coeff u s < 0 → D.ratio s r < D.ratio s u := by
+    0 < D.ratio s r ∧ ∀ u ∈ D.basis, u ≠ r → D.coeff u s < 0 → D.ratio s r < D.ratio s u := by
   let D := vertexDictionary (K := K) n N
-  change ∀ u ∈ D.basis, u ≠ r → D.coeff u s < 0 → D.ratio s r < D.ratio s u
+  refine ⟨(dantzigStep_sweeps_edge hN hstep).1, ?_⟩
   obtain ⟨hp, hadj⟩ := pivot_eq_next_and_adjacent hN hstep
   obtain ⟨hs, _, _, hr, hc, _⟩ := dantzigStep_pivot_facts hstep
   have hD := equivalent_vertexDictionary (K := K) (show N < 2 ^ n by omega)
@@ -400,6 +416,23 @@ theorem nonbasic_pos_at_unique_neighbor (hN : N < 2 ^ n) {u : Fin (n + n)}
   exact ⟨y, ⟨hy, hpos⟩, fun _ hy' =>
     adjacent_eq_flip_of_nonbasic_pos hN hy'.1 hu hy'.2⟩
 
+/-- Every nonbasic variable defines an actual incident edge. The positive
+coordinate of its far endpoint gives the entire feasible ray interval. -/
+theorem nonbasic_ray_ends_at_unique_neighbor (hN : N < 2 ^ n) {u : Fin (n + n)}
+    (hu : u ∉ (vertexDictionary (K := K) n N).basis) :
+    let D := vertexDictionary (K := K) n N
+    ∃! y, Adjacent (1 / 10) (vertex (K := K) n N) y ∧ 0 < liftDictionary y u ∧
+      y = dictionaryRayPoint D u (liftDictionary y u) ∧
+      ∀ t, dictionaryRayPoint D u t ∈ feasibleSet (1 / 10 : K) n ↔
+        t ∈ Icc 0 (liftDictionary y u) := by
+  obtain ⟨y, ⟨hy, hpos⟩, huniq⟩ := nonbasic_pos_at_unique_neighbor hN hu
+  obtain ⟨s, hs, hspos, hline, _⟩ := adjacent_vertex_dictionaryRay hN hy
+  obtain rfl : u = s := (adjacent_vertex_unique_nonbasic_pos hN hy).unique ⟨hu, hpos⟩ ⟨hs, hspos⟩
+  refine ⟨y, ⟨hy, hpos, hline, fun t => ?_⟩, fun z hz => huniq z ⟨hz.1, hz.2.1⟩⟩
+  have ⟨hx, hy⟩ := hy.mem_extremePoints
+  exact feasible_dictionaryRayPoint_iff_of_extreme (equivalent_vertexDictionary hN) hx.1 hs
+    hpos (hline ▸ hy)
+
 /-- Each geometric gradient in dictionary units is the reduced cost, divided
 by the positive scale used to normalize the last coordinate. -/
 theorem nonbasicGradient_eq_scaled_objCoeff {N : ℕ} (hN : N < 2 ^ (n + 1))
@@ -471,34 +504,26 @@ theorem appendFacet_gradient_lt_scaled_prefix_gradient {N M : ℕ}
   exact (by norm_num : (1 / 100 : K) < (1 / 10) * 1).trans_le
     (mul_le_mul_of_nonneg_left hpow (by norm_num))
 
-/-- The actual pivot maximizes Klee and Minty's nonbasic gradient among all
-geometric neighbors, using the original dictionary variables as units. -/
-theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) - 1)
-    {r s : Fin ((n + 1) + (n + 1))}
-    (hstep : (vertexDictionary (K := K) (n + 1) N).dantzigStep = .pivot r s) :
-    0 < liftDictionary (vertex (K := K) (n + 1) (N + 1)) s ∧
-      ∀ ⦃y⦄, Adjacent (1 / 10) (vertex (K := K) (n + 1) N) y →
-        ∀ u ∉ (vertexDictionary (K := K) (n + 1) N).basis, 0 < liftDictionary y u →
-          nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y ≤
-            nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) s (vertex (K := K) (n + 1) (N + 1)) := by
-  obtain ⟨hp, hadj⟩ := pivot_eq_next_and_adjacent hN hstep
-  obtain ⟨hs, _, hmax, hr, hc, _⟩ := dantzigStep_pivot_facts hstep
-  have hD : (initialDictionary (K := K) (n + 1)).Equivalent (vertexDictionary (K := K) (n + 1) N) :=
+/-- The entering variable's value at the next vertex is the positive pivot ratio. -/
+theorem dantzigStep_entering_eq_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
+    (hstep : (vertexDictionary (K := K) n N).dantzigStep = .pivot r s) :
+    liftDictionary (vertex (K := K) n (N + 1)) s =
+      (vertexDictionary (K := K) n N).ratio s r := by
+  obtain ⟨hp, _⟩ := pivot_eq_next_and_adjacent hN hstep
+  obtain ⟨hs, _, _, hr, hc, _⟩ := dantzigStep_pivot_facts hstep
+  have hD : (initialDictionary (K := K) n).Equivalent (vertexDictionary (K := K) n N) :=
     equivalent_vertexDictionary (by omega)
   have heq := dictionaryPoint_pivot hr hs hc.ne
   rw [hp] at heq
-  have ht := (dantzigStep_sweeps_edge hN hstep).1
-  have hpos : 0 < liftDictionary (vertex (K := K) (n + 1) (N + 1)) s := by
-    change 0 < liftDictionary (dictionaryPoint (vertexDictionary (K := K) (n + 1) (N + 1))) s
-    rw [heq, liftDictionary_dictionaryRayPoint hD hs]
-    simpa only [Pi.add_apply, Pi.smul_apply, smul_eq_mul,
-      (vertexDictionary (K := K) (n + 1) N).basicSolution_of_notMem hs,
-      (vertexDictionary (K := K) (n + 1) N).ray_self, mul_one, zero_add] using ht
-  refine ⟨hpos, ?_⟩
-  intro y hy v hv hvpos
-  rw [nonbasicGradient_eq_scaled_objCoeff (by omega) hy hv hvpos,
-    nonbasicGradient_eq_scaled_objCoeff (by omega) hadj hs hpos]
-  exact (div_le_div_iff_of_pos_right (scale_pos n)).mpr (hmax v hv)
+  change liftDictionary (dictionaryPoint (vertexDictionary (K := K) n (N + 1))) s = _
+  rw [heq, liftDictionary_dictionaryRayPoint_self hD hs]
+
+/-- Each actual pivot makes its entering variable strictly positive. -/
+theorem dantzigStep_entering_pos (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
+    (hstep : (vertexDictionary (K := K) n N).dantzigStep = .pivot r s) :
+    0 < liftDictionary (vertex (K := K) n (N + 1)) s := by
+  rw [dantzigStep_entering_eq_ratio hN hstep]
+  exact (dantzigStep_strictly_minimizes_ratio hN hstep).1
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 private theorem reflectedFacetWeight_tenth (n : ℕ) :
@@ -541,9 +566,8 @@ theorem dantzigStep_strictly_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^
           nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y <
             nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) s
               (vertex (K := K) (n + 1) (N + 1)) := by
-  have he := ((vertexDictionary _ N).dantzigStep_eq_pivot_iff.mp hstep).1
-  have hs := ((vertexDictionary _ N).dantzigEntering_eq_some_iff.mp he).1
-  have hspos := (dantzigStep_maximizes_nonbasic_gradient hN hstep).1
+  have hs := (dantzigStep_pivot_facts hstep).1
+  have hspos := dantzigStep_entering_pos hN hstep
   have hN' : N < 2 ^ (n + 1) := by omega
   have hs0 : dictionaryFacetVariable (K := K) s (vertex (K := K) (n + 1) N) = 0 := by
     rw [dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN']
@@ -562,6 +586,24 @@ theorem dantzigStep_strictly_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^
       hmax y hy hne u ⟨by
         rw [dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN']
         exact hu, by simpa only [dictionaryFacetVariable_apply] using hpos⟩
+
+/-- The selected gradient weakly bounds all neighbor gradients, including its own. -/
+theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) - 1)
+    {r s : Fin ((n + 1) + (n + 1))}
+    (hstep : (vertexDictionary (K := K) (n + 1) N).dantzigStep = .pivot r s) :
+    0 < liftDictionary (vertex (K := K) (n + 1) (N + 1)) s ∧
+      ∀ ⦃y⦄, Adjacent (1 / 10) (vertex (K := K) (n + 1) N) y →
+        ∀ u ∉ (vertexDictionary (K := K) (n + 1) N).basis, 0 < liftDictionary y u →
+          nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y ≤
+            nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) s
+              (vertex (K := K) (n + 1) (N + 1)) := by
+  obtain ⟨hspos, _, hmax⟩ := dantzigStep_strictly_maximizes_nonbasic_gradient hN hstep
+  refine ⟨hspos, fun y hy u hu hup => ?_⟩
+  obtain rfl | hne := eq_or_ne y (vertex (K := K) (n + 1) (N + 1))
+  · have hs := (dantzigStep_pivot_facts hstep).1
+    obtain rfl : u = s := (adjacent_vertex_unique_nonbasic_pos (by omega) hy).unique ⟨hu, hup⟩ ⟨hs, hspos⟩
+    exact le_rfl
+  · exact (hmax hy hne u hu hup).le
 
 /-- The terminal dictionary projects to `lastUnit n`, the last coordinate vector.
 Its uniqueness as a maximizer is recorded by `NormalizedWorstCase.unique_optimum`. -/
@@ -634,13 +676,14 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
     rw [← mem_extremePoints_iff Chvatal.tenth_nonneg Chvatal.tenth_lt_half]
     simpa only [normalizedVisit_eq_vertex (Fin.isLt _)] using
       (Chvatal.mem_extremePoints_iff_visit (n := n) (y := y))
+  nonbasic_ray k {u} hu := by
+    rw [normalizedVisit_eq_vertex k.isLt]
+    exact Chvatal.nonbasic_ray_ends_at_unique_neighbor k.isLt hu
   pivot_edge {k} hk := by
     rw [normalizedVisit_eq_vertex (by omega : k < 2 ^ n),
       normalizedVisit_eq_vertex (by omega : k + 1 < 2 ^ n)]
     exact Chvatal.dantzigStep_edge hk
-  pivot_ratio {k} hk {r s} hs :=
-    ⟨(Chvatal.dantzigStep_sweeps_edge hk hs).1,
-      Chvatal.dantzigStep_strictly_minimizes_ratio hk hs⟩
+  pivot_ratio {k} hk {r s} hs := Chvatal.dantzigStep_strictly_minimizes_ratio hk hs
   pivot_gradient {k} hk {r s} hs i hi := by
     rw [normalizedVisit_eq_vertex (by omega : k < 2 ^ n),
       normalizedVisit_eq_vertex (by omega : k + 1 < 2 ^ n)]
@@ -669,6 +712,52 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
       (P := fun {n} i => b < 2 ^ n → Chvatal.vertex (K := K) n a i < Chvatal.vertex (K := K) n b i)
       (fun _ => Chvatal.vertex_last_lt_of_lt hab) i hi
     exact h hb
+
+/-- The strict maximum in the capstone covers every nonbasic ray of the
+actual dictionary. Any positive parameter on a ray measures the same slope
+as that ray's feasible edge endpoint. -/
+theorem NormalizedWorstCase.pivot_strictly_maximizes_ray_gradient {n : ℕ}
+    (h : NormalizedWorstCase (K := K) n) {k : ℕ} (hk : k < 2 ^ n - 1)
+    {r s : Fin (n + n)} (hstep : (Chvatal.vertexDictionary (K := K) n k).dantzigStep = .pivot r s)
+    (i : Fin n) (hi : i.val + 1 = n) {a : K} (ha : 0 < a) :
+    let D := Chvatal.vertexDictionary (K := K) n k
+    0 < nonbasicGradient D i s (dictionaryRayPoint D s a) ∧
+      ∀ u ∉ D.basis, u ≠ s → ∀ b > 0,
+        nonbasicGradient D i u (dictionaryRayPoint D u b) <
+          nonbasicGradient D i s (dictionaryRayPoint D s a) := by
+  let D := Chvatal.vertexDictionary (K := K) n k
+  let z := normalizedVisit (K := K) n (k + 1)
+  have hk' : k < 2 ^ n := by omega
+  have hD := equivalent_vertexDictionary (K := K) hk'
+  have hz' : z = Chvatal.vertex (K := K) n (k + 1) := normalizedVisit_eq_vertex (by omega)
+  obtain ⟨hnext, hadj⟩ := Chvatal.pivot_eq_next_and_adjacent hk hstep
+  obtain ⟨hs, _, _, hr, hc, _⟩ := dantzigStep_pivot_facts hstep
+  obtain ⟨hspos, hpositive, hmax⟩ := h.pivot_gradient hk hstep i hi
+  have hline : z = dictionaryRayPoint D s (liftDictionary z s) := by
+    rw [hz', Chvatal.dantzigStep_entering_eq_ratio hk hstep]
+    unfold Chvatal.vertex
+    rw [← hnext]
+    exact dictionaryPoint_pivot hr hs hc.ne
+  have hslope {u : Fin (n + n)} (hu : u ∉ D.basis) {y : Fin n → K}
+      (hy : y = dictionaryRayPoint D u (liftDictionary y u)) (hpos : 0 < liftDictionary y u)
+      {b : K} (hb : 0 < b) :
+      nonbasicGradient D i u (dictionaryRayPoint D u b) = nonbasicGradient D i u y :=
+    (nonbasicGradient_eq_projected_ray hD hu i hb.ne').trans
+      ((congrArg (nonbasicGradient D i u) hy).trans
+        (nonbasicGradient_eq_projected_ray hD hu i hpos.ne')).symm
+  change 0 < nonbasicGradient D i s (dictionaryRayPoint D s a) ∧
+    ∀ u ∉ D.basis, u ≠ s → ∀ b > 0,
+      nonbasicGradient D i u (dictionaryRayPoint D u b) <
+        nonbasicGradient D i s (dictionaryRayPoint D s a)
+  rw [hslope hs hline hspos ha]
+  refine ⟨hpositive, fun u hu hne b hb => ?_⟩
+  obtain ⟨y, ⟨hy, hupos, hyline, _⟩, _⟩ := h.nonbasic_ray ⟨k, hk'⟩ hu
+  have hyz : y ≠ z := by
+    rintro rfl
+    exact hne ((adjacent_vertex_unique_nonbasic_pos hk' hadj).unique
+      ⟨hu, by rwa [← hz']⟩ ⟨hs, by rwa [← hz']⟩)
+  rw [hslope hu hyline hupos hb]
+  exact hmax hy hyz u hu hupos
 
 /-- The projection of Frontier's Dantzig run is a strict Hamiltonian simplex path.
 The feasible region, affine objective and facet variables are those of the

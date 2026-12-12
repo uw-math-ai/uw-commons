@@ -1,10 +1,11 @@
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
-public import UWCommons.KleeMinty.FaceDimension
+public import UWCommons.KleeMinty.Faces
 public import UWCommons.KleeMinty.ScaledFacets
 public import UWCommons.KleeMinty.NormalizedDictionary
 import Mathlib.Tactic.NormNum
+import UWCommons.KleeMinty.FaceDimension
 
 /-!
 # Facet variables of the normalized Chvátal program

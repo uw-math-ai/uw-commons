@@ -47,9 +47,6 @@ abbrev Adjacent (ε : K) (x y : Fin n → K) : Prop :=
 @[simp] theorem vertexGraph_adj (x y : (feasibleSet ε n).extremePoints K) :
     (vertexGraph ε n).Adj x y ↔ Adjacent ε x.val y.val := Iff.rfl
 
-private abbrev Tight (ε : K) (x : Fin n → K) (i : Fin n) (c : Bool) : Prop :=
-  (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x
-
 /-- A feasible point can be extended away from any point satisfying its active bounds.
 This places it in the open segment from that point to a feasible point. -/
 theorem exists_mem_openSegment_of_activeBounds_subset {x y : Fin n → K}

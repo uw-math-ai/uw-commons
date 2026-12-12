@@ -1,6 +1,7 @@
 module
 
 public import UWCommons.KleeMinty.RealSimplex
+import UWCommons.KleeMinty.RealPolytope
 import UWCommons.KleeMinty.Simplex
 
 /-!
@@ -17,7 +18,7 @@ public section
 
 namespace UWCommons.KleeMinty
 
-open Set DeformedCube Chvatal
+open Set DeformedCube Chvatal ConvexGeometry
 
 /-- For each positive dimension `d`, a simple real `d`-polytope with `d + d` facets
 has a strict Hamiltonian simplex path of length `2 ^ d - 1`. The witness is the
@@ -51,12 +52,8 @@ theorem two_pow_sub_one_mem_realSymmetricSimplexPathLengths (d : ℕ) (hd : 0 < 
       _, mem_image_of_mem _ (h.vertices i.succ).1, hlt.ne⟩
   change 2 ^ d - 1 ∈ realSymmetricSimplexPathLengths d (2 * d)
   rw [two_mul]
-  classical
-  have hpolytope : Convex.IsPolytope P := by
-    refine ⟨(finite_range path).toFinset, ?_⟩
-    rw [Finite.coe_toFinset, ← h.polytope]
-  exact ⟨P, objective, dictionaryFacetVariable, path, h.toSimplexPresentation.simpleRealPolytope hpolytope, h.toSimplexPresentation, hobj,
-    normalized_symmetricSimplexPath n⟩
+  exact ⟨P, objective, dictionaryFacetVariable, path, isPolytope_feasibleSet (by norm_num) (by norm_num),
+    h.toSimplexPresentation, hobj, normalized_symmetricSimplexPath n⟩
 
 /-- The symmetric simplex height already has the exponential lower bound in
 class `(d, 2d)`, by the reflected construction (31)–(35), p. 173. -/

@@ -11,7 +11,7 @@ import Mathlib.LinearAlgebra.Pi
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Powerset
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
-public import UWCommons.KleeMinty.ConvexGeometry.AffineInequalities
+import UWCommons.KleeMinty.ConvexGeometry.AffineInequalities
 
 /-!
 # Affine facet variables of a simple polytope
@@ -97,6 +97,17 @@ theorem SimplexPresentation.ncard_vanishing (hP : SimplexPresentation P facetVar
       (Equiv.subtypeSubtypeEquivSubtypeInter (IsFacetOf K P) (fun F => a ∈ F))
   change Nat.card {u : ι // facetVar u a = 0} = Module.finrank K E
   exact (Nat.card_congr e').trans (hP.simple a ha)
+
+/-- A facet variable is nonconstant on the region, as required of a variable
+in Klee and Minty's terminology. Its zero set is a nonempty proper face. -/
+theorem SimplexPresentation.facetVariable_image_nontrivial (hP : SimplexPresentation P facetVar)
+    (u : ι) : (facetVar u '' P).Nontrivial := by
+  obtain ⟨⟨x, hx, hxzero⟩, _, hF, hne⟩ := (hP.variable_isFacet u).1
+  have hnsub : ¬ P ⊆ {p ∈ P | facetVar u p = 0} := fun h => hne (hF.subset.antisymm h)
+  obtain ⟨y, hy, hyout⟩ := not_subset.mp hnsub
+  refine ⟨facetVar u x, mem_image_of_mem _ hx, facetVar u y, mem_image_of_mem _ hy, ?_⟩
+  intro hxy
+  exact hyout ⟨hy, hxy.symm.trans hxzero⟩
 
 /-- The active facet sets inject the vertices into the `d`-element subsets
 of the facet index type. This bound applies to the whole vertex set. -/
@@ -286,44 +297,31 @@ theorem SimplexPresentation.existsUnique_nonbasicObjective
     ∃! γ : A → K, ∀ x, objective x = objective a + ∑ u : A, γ u * facetVar u.val x := by
   classical
   let A := {u : ι // facetVar u a = 0}
-  let e : (E) ≃ₗ[K] (A → K) :=
+  let e : E ≃ₗ[K] (A → K) :=
     LinearEquiv.ofBijective (LinearMap.pi fun u : A => (facetVar u.val).linear) (hP.activeLinear_bijective ha)
   let g := objective.linear.comp e.symm.toLinearMap
-  let γ (u : A) := g (Pi.single u 1)
+  let coefficients := LinearEquiv.piRing K K A K
   have heval (x : E) (u : A) : e (x - a) u = facetVar u.val x := by
     change (facetVar u.val).linear (x - a) = _
     rw [← vsub_eq_sub, (facetVar u.val).linear_apply_vsub, vsub_eq_sub, u.property, sub_zero]
-  have hsum (z : A → K) : g z = ∑ u : A, γ u * z u := by
-    conv_lhs => rw [← Finset.univ_sum_single z, map_sum]
-    apply Finset.sum_congr rfl
-    intro u _
-    have hs : Pi.single u (z u) = z u • Pi.single u (1 : K) := by
-      ext j
-      by_cases h : j = u <;> simp [h, Pi.single_eq_of_ne, Pi.smul_apply]
-    rw [hs, map_smul, smul_eq_mul, mul_comm]
-  have hγ (x : E) : objective x = objective a + ∑ u : A, γ u * facetVar u.val x := by
-    have hexpand := hsum (e (x - a))
-    simp only [g, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
-      heval] at hexpand
-    rw [← vsub_eq_sub, objective.linear_apply_vsub, vsub_eq_sub, sub_eq_iff_eq_add,
-      add_comm] at hexpand
-    exact hexpand
-  refine ⟨γ, hγ, fun γ' hγ' => funext fun u => ?_⟩
-  let z : A → K := Pi.single u 1
-  let x := e.symm z + a
-  have hx (j : A) : facetVar j.val x = z j := by
-    rw [← heval, show x - a = e.symm z by simp [x], LinearEquiv.apply_symm_apply]
-  have hcoeff (c : A → K) : (∑ j : A, c j * z j) = c u := by
-    dsimp only [z]
-    rw [Finset.sum_eq_single u]
-    · rw [Pi.single_eq_same, mul_one]
-    · intro j _ hj
-      rw [Pi.single_eq_of_ne hj, mul_zero]
-    · simp
-  have h := add_left_cancel ((hγ' x).symm.trans (hγ x))
-  change (∑ j : A, γ' j * facetVar j.val x) = ∑ j : A, γ j * facetVar j.val x at h
-  simp_rw [hx] at h
-  exact (hcoeff γ').symm.trans (h.trans (hcoeff γ))
+  have hg (x : E) : g (e (x - a)) = objective x - objective a := by
+    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+      ← vsub_eq_sub, objective.linear_apply_vsub, vsub_eq_sub]
+  have hsum (γ : A → K) (x : E) :
+      coefficients.symm γ (e (x - a)) = ∑ u : A, γ u * facetVar u.val x := by
+    simp only [coefficients, LinearEquiv.piRing_symm_apply, heval, smul_eq_mul, mul_comm]
+  have hexpand (γ : A → K) (x : E) :
+      (objective x = objective a + ∑ u : A, γ u * facetVar u.val x) ↔
+        coefficients.symm γ (e (x - a)) = g (e (x - a)) := by
+    rw [hsum, hg, eq_sub_iff_add_eq, add_comm, eq_comm]
+  refine ⟨coefficients g, fun x => (hexpand _ x).mpr (by rw [coefficients.symm_apply_apply]), ?_⟩
+  intro γ hγ
+  apply coefficients.symm.injective
+  rw [coefficients.symm_apply_apply]
+  apply LinearMap.ext
+  intro z
+  have h := (hexpand γ (e.symm z + a)).mp (hγ _)
+  simpa only [add_sub_cancel_right, LinearEquiv.apply_symm_apply] using h
 
 /-- The coefficient of the unique entering variable is the objective gain
 per unit increase along the edge. Its denominator is strictly positive. -/

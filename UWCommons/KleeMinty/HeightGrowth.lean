@@ -10,9 +10,11 @@ import Mathlib.Tactic.NormNum
 # Growth of a simplex-height bound linear in the number of facets
 
 Klee and Minty's consequence of (36), p. 175, for a bound
-`Ξ(n - m, n) ≤ γ m * n`. The paper leaves the existence of such a
-bound open. The polynomial lower bound follows unconditionally by testing
-the diagonal class with `n = 2 * m`.
+`Ξ(n - m, n) ≤ γ m * n` for all `n > m + 1`. In their discussion
+`m` counts standard-form equality rows and `n` counts nonnegative variables.
+At `n = 2 * m` and `m ≥ 2`, (36) forces the coefficient of any such bound
+to be at least `(2 ^ m - 1) / (2 * m)`. Every polynomial coefficient
+therefore fails on the diagonal for all sufficiently large `m`.
 -/
 
 public section
