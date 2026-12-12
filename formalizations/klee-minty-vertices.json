@@ -11,7 +11,7 @@
           "file": "UWCommons/KleeMinty/Hull.lean"
         },
         {
-          "reference": "§§2 and 4, pp. 160 and 162–163. The vertices of the explicit successive-interval cube are precisely the feasible points with one tight bound per coordinate. This uses Tau Ceti's active-normal characterization.",
+          "reference": "§§2 and 4, pp. 160 and 162–163. The vertices of the explicit successive-interval cube are precisely the feasible points with one tight bound per coordinate. The forward direction uses Mathlib's extreme-point inclusion for convex hulls, and the converse uses Tau Ceti's active-normal characterization.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.mem_extremePoints_iff",
           "file": "UWCommons/KleeMinty/Vertices.lean"
         },
@@ -156,6 +156,11 @@
           "file": "UWCommons/KleeMinty/RealSimplex.lean"
         },
         {
+          "reference": "§7, pp. 172–173, the explicit cube instance of (29) using (31)–(35), and §8, p. 174, (36). For every positive d a simple real d-polytope with 2d facets has a Hamiltonian simplex path of length 2^d − 1 that is strict in both directions, for opposite objectives in the same facet-variable units.",
+          "declaration": "UWCommons.KleeMinty.real_symmetric_simplex_path_lower_bound",
+          "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
+        },
+        {
           "reference": "§7, pp. 172–173, the explicit cube instance of (29) using the reflected order (31) and gradient separation (33). The symmetric height Ξₛ(d, 2d) is at least 2^d − 1 for every positive d.",
           "declaration": "UWCommons.KleeMinty.two_pow_sub_one_le_realSymmetricSimplexHeight",
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
@@ -219,7 +224,7 @@
         {
           "reference": "Chapter 4, Klee–Minty example. The normalized visit projects the output of Frontier’s runWith dantzigStep from the slack dictionary, formalized by Samuel Schlesinger at 3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c. It reaches the indexed dictionary up to the terminal index and stays there with additional fuel.",
           "declaration": "UWCommons.KleeMinty.normalizedVisit_eq_frontier_dictionary",
-          "file": "UWCommons/KleeMinty/Simplex.lean"
+          "file": "UWCommons/KleeMinty/NormalizedDictionary.lean"
         },
         {
           "reference": "Chapter 4, Klee–Minty example, and Klee–Minty (31), p. 173. The projected basic solution of each indexed dictionary is the corresponding reflected vertex.",
@@ -247,7 +252,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "Chapter 4, Klee–Minty example, with the unambiguous rule of Klee–Minty §7, pp. 171–172. The actual entering variable has strictly positive slope, larger than the slope of every other nonbasic ray at every preterminal dictionary, measured using only positive parameters.",
+          "reference": "Chapter 4, Klee–Minty example, with the unambiguous rule of Klee–Minty §7, pp. 171–172. At every preterminal dictionary the slope of the normalized objective per unit of the actual entering variable is positive and strictly larger than the slope per unit of any other nonbasic variable. These slopes are evaluated at positive ray parameters in the original dictionary variable units.",
           "declaration": "UWCommons.KleeMinty.NormalizedWorstCase.pivot_strictly_maximizes_ray_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         }

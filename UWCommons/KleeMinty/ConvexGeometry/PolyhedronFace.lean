@@ -1,6 +1,6 @@
 module
 
-public import UWCommons.KleeMinty.Polyhedron
+public import UWCommons.KleeMinty.ConvexGeometry.Polyhedron
 
 /-!
 # Extrapolating in the active hyperplanes

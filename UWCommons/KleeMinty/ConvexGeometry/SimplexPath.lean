@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Set.Card
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import UWCommons.KleeMinty.ConvexGeometry.SegmentAdjacent
-import UWCommons.KleeMinty.PathLength
+import UWCommons.KleeMinty.ConvexGeometry.PathLength
 
 /-!
 # Simplex edge steps and paths
@@ -98,7 +98,7 @@ theorem SimplexPath.increasing (h : SimplexPath P objective facetVar path) :
 theorem SimplexPath.length_lt_ncard (h : SimplexPath P objective facetVar path)
     (hfinite : (P.extremePoints K).Finite) :
     length < (P.extremePoints K).ncard :=
-  KleeMinty.PathLength.path_length_lt_ncard hfinite h.vertices h.increasing
+  PathLength.path_length_lt_ncard hfinite h.vertices h.increasing
 
 /-- A sequence of geometric pivots. The length counts edges, so there are
 `length + 1` visits. -/

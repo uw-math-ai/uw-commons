@@ -28,14 +28,8 @@ theorem SimplexPath.injective_vanishingSets [Finite ι]
     (h : SimplexPath P objective facetVar path) (hP : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x) :
     Function.Injective (fun i : Fin (length + 1) => {u | facetVar u (path i) = 0}) := by
   intro i j hij
-  apply Function.Injective.of_comp h.increasing.injective
-  symm
-  apply eq_of_extreme_of_vanishing_subset hP (h.vertices i) (h.vertices j).1
-  intro u hu
-  change {u | facetVar u (path i) = 0} = {u | facetVar u (path j) = 0} at hij
-  change u ∈ {u | facetVar u (path i) = 0} at hu
-  change u ∈ {u | facetVar u (path j) = 0}
-  rwa [← hij]
+  exact Function.Injective.of_comp h.increasing.injective
+    (injOn_vanishingSets hP (h.vertices i) (h.vertices j) hij)
 
 /-- A simplex path in a region with `m` affine inequalities visits at most
 `2 ^ m` vertices, since their vanishing-inequality sets are distinct. -/

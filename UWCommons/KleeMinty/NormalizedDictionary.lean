@@ -145,6 +145,24 @@ theorem value_eq_scale_mul_projectDictionary_last {D : Dictionary (Fin ((n + 1) 
 @[expose] def dictionaryPoint (D : Dictionary (Fin (n + n)) K) : Fin n → K :=
   projectDictionary n D.basicSolution
 
+/-- The normalized basic point returned by Frontier's `runWith dantzigStep`
+from the slack dictionary with the given pivot budget. After termination it
+is the terminal point. -/
+@[expose] def normalizedVisit (n fuel : ℕ) : Fin n → K :=
+  match (initialDictionary (K := K) n).dantzigRun fuel with
+  | .optimal D | .unbounded D _ | .outOfFuel D => dictionaryPoint D
+
+/-- The entire normalized trajectory is the projection of Frontier's actual
+run. Budgets past termination still project to the terminal dictionary. -/
+theorem normalizedVisit_eq_frontier_dictionary (n fuel : ℕ) :
+    normalizedVisit (K := K) n fuel =
+      dictionaryPoint (Cslib.Algorithms.Lean.Simplex.KleeMinty.dict n (min fuel (2 ^ n - 1))) := by
+  unfold normalizedVisit
+  rw [show (initialDictionary (K := K) n).dantzigRun fuel = _ from dantzigRun_kleeMinty n fuel]
+  split_ifs with h
+  · rw [min_eq_left h.le]
+  · rw [min_eq_right (Nat.le_of_not_gt h)]
+
 theorem feasible_dictionaryPoint {D : Dictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) (hfeas : D.Feasible) :
     FeasibleOver (1 / 10) (dictionaryPoint D) :=

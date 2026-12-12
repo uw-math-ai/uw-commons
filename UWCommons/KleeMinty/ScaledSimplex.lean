@@ -4,6 +4,7 @@ public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 public import UWCommons.KleeMinty.ReflectedPath
 public import UWCommons.KleeMinty.ScaledFacetPresentation
 import UWCommons.KleeMinty.Hull
+import UWCommons.KleeMinty.Bitwise
 import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
 import Mathlib.Tactic.FieldSimp
 
@@ -147,25 +148,22 @@ private theorem strictSimplexStep_reflected_first_improving (hε₀ : 0 < ε) (h
       rw [neg_sub_neg, ← neg_sub, neg_div, abs_neg]
       exact h
   have hiPos := (hsign i).mpr hi
-  change (∀ z, Adjacent ε x z → ∃! v, facetVar v x = 0 ∧ 0 < facetVar v z) ∧ _
-  refine ⟨?_, u i, ((hvar i (u i)).mpr rfl).1,
+  have hP := simplexPresentation_scaledFacetVariable hε₀.le hε hw
+  refine ⟨fun _ hz => hP.existsUnique_enteringVariable hz, u i, ((hvar i (u i)).mpr rfl).1,
     adjacent_flipChoice hε₀.le hε a i, hpos i, hiPos, ?_⟩
-  · intro z hz
-    obtain ⟨j, rfl⟩ := (adjacent_endpointPoint_iff_exists_flipChoice hε₀.le hε a z).mp hz
-    exact ⟨u j, (hvar j _).mpr rfl, fun v hv => (hvar j v).mp hv⟩
-  · intro z hz hne v hv
-    obtain ⟨j, rfl⟩ := (adjacent_endpointPoint_iff_exists_flipChoice hε₀.le hε a z).mp hz
-    obtain rfl : v = u j := (hvar j v).mp hv
-    change gradient j < gradient i
-    by_cases hj : 0 < gradient j
-    · have hji : i < j := by
-        refine lt_of_le_of_ne (le_of_not_gt fun hj' => hfirst j hj' ((hsign j).mp hj)) ?_
-        intro h
-        exact hne (congrArg y h.symm)
-      have hε₁ : ε < 1 := hε.trans (by norm_num)
-      rw [← abs_of_pos hj, ← abs_of_pos hiPos, habs, habs]
-      exact pow_lt_pow_right_of_lt_one₀ hε₀ hε₁ (Nat.add_lt_add_left hji n)
-    · exact (le_of_not_gt hj).trans_lt hiPos
+  intro z hz hne v hv
+  obtain ⟨j, rfl⟩ := (adjacent_endpointPoint_iff_exists_flipChoice hε₀.le hε a z).mp hz
+  obtain rfl : v = u j := (hvar j v).mp hv
+  change gradient j < gradient i
+  by_cases hj : 0 < gradient j
+  · have hji : i < j := by
+      refine lt_of_le_of_ne (le_of_not_gt fun hj' => hfirst j hj' ((hsign j).mp hj)) ?_
+      intro h
+      exact hne (congrArg y h.symm)
+    have hε₁ : ε < 1 := hε.trans (by norm_num)
+    rw [← abs_of_pos hj, ← abs_of_pos hiPos, habs, habs]
+    exact pow_lt_pow_right_of_lt_one₀ hε₀ hε₁ (Nat.add_lt_add_left hji n)
+  · exact (le_of_not_gt hj).trans_lt hiPos
 
 /-- Consecutive reflected vertices are joined by an unambiguous simplex step
 in both directions, for the last coordinate and its negative respectively. -/

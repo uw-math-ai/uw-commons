@@ -61,7 +61,11 @@ namespace UWCommons.KleeMinty
 
 open DeformedCube
 
-variable {K : Type*} [Field K] {ε : K} {n : ℕ}
+variable {K : Type*} {n : ℕ}
+
+section CoordinateReflection
+
+variable [One K] [Sub K]
 
 /-- Reflect the last coordinate in its interval's midpoint, leaving the prefix fixed. -/
 @[expose] def reflectLast (x : Fin (n + 1) → K) : Fin (n + 1) → K :=
@@ -79,10 +83,15 @@ theorem reflectLast_apply_of_ne (x : Fin (n + 1) → K) {i : Fin (n + 1)}
   | last => exact (hi rfl).elim
   | cast j => exact reflectLast_castSucc x j
 
-theorem reflectLast_involutive (n : ℕ) : Function.Involutive (reflectLast (K := K) (n := n)) := by
+end CoordinateReflection
+
+theorem reflectLast_involutive [AddCommGroup K] [One K] (n : ℕ) :
+    Function.Involutive (reflectLast (K := K) (n := n)) := by
   intro x
   funext i
   induction i using Fin.lastCases <;> simp
+
+variable [Field K] {ε : K}
 
 @[simp] theorem lowerBound_reflectLast (x : Fin (n + 1) → K) (i : Fin (n + 1)) :
     lowerBound ε i (reflectLast x) = lowerBound ε i x := by

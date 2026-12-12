@@ -8,7 +8,7 @@ public import UWCommons.KleeMinty.Vertices
 public import UWCommons.KleeMinty.PolyhedronAffineSpan
 import Mathlib.Tactic.NormNum
 import UWCommons.KleeMinty.Parameters
-import UWCommons.KleeMinty.Polyhedron.Face
+import UWCommons.KleeMinty.ConvexGeometry.Polyhedron.Face
 
 /-!
 # Face lattice of the Klee–Minty cube

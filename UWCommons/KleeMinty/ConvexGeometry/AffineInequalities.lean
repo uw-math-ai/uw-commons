@@ -49,4 +49,18 @@ theorem eq_of_extreme_of_vanishing_subset [Finite ι]
     (hregion ▸ hx.1) (fun u hu => mem_affine_activeSet_iff.mpr (hxy u (mem_affine_activeSet_iff.mp hu)))
   exact hx.2 hy (hregion.symm ▸ hz) hseg
 
+/-- The set of vanishing affine inequalities identifies a vertex of a finitely
+presented region. -/
+theorem injOn_vanishingSets [Finite ι]
+    (hP : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x) :
+    Set.InjOn (fun x => {u | facetVar u x = 0}) (P.extremePoints K) := by
+  intro x hx y hy hxy
+  symm
+  apply eq_of_extreme_of_vanishing_subset hP hx hy.1
+  intro u hu
+  change {v | facetVar v x = 0} = {v | facetVar v y = 0} at hxy
+  change u ∈ {v | facetVar v y = 0}
+  rw [← hxy]
+  exact hu
+
 end UWCommons.ConvexGeometry

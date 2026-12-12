@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.Data.Set.Card
 import Mathlib.Data.Fintype.BigOperators
 public import UWCommons.KleeMinty.Convex
+import UWCommons.KleeMinty.Hull
 
 /-!
 # Vertices of the Klee–Minty deformed cube
@@ -15,8 +16,9 @@ UW Mathematics Technical Report 22 (1970). The proceedings version appeared in
 The first coordinate varies over `[0, 1]` and each subsequent coordinate over
 `[ε * x, 1 - ε * x]`, where `x` is its predecessor. Every extreme point is
 obtained by choosing one endpoint per coordinate (`mem_extremePoints_iff`).
-The proof uses Tau Ceti's finite half-space presentation and active-normal
-criterion. The segment face characterization is in `UWCommons.KleeMinty.Graph`.
+The convex hull description shows that every extreme point is an endpoint
+point. Tau Ceti's active-normal criterion proves the converse. The segment
+face characterization is in `UWCommons.KleeMinty.Graph`.
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
@@ -55,27 +57,14 @@ private theorem choice_eq_of_tight {x : Fin n → K} {i : Fin n}
 /-- The extreme points of the deformed cube are exactly the endpoint points. -/
 theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → K} :
     x ∈ (feasibleSet ε n).extremePoints K ↔ ∃ choices, endpointPointOver ε choices = x := by
-  rw [feasibleSet_eq_polyhedron, TauCeti.mem_extremePoints_polyhedron_iff,
-    ← feasibleSet_eq_polyhedron]
   constructor
-  · rintro ⟨hx, hkernel⟩
-    let choices (i : Fin n) : Bool := decide (x i ≠ lowerBound ε i x)
-    refine ⟨choices, sub_eq_zero.mp (hkernel (endpointPointOver ε choices - x) ?_)⟩
-    rintro ⟨i, c⟩ hc
-    have htight : Tight ε (endpointPointOver ε choices) i c := by
-      have hchoice : choices i = c := by
-        cases c with
-        | false =>
-          have h := mem_activeSet_iff_bound.mp hc
-          simp [choices, h]
-        | true =>
-          have hwidth := lowerBound_lt_upperBound hε₀ hε hx i
-          have h := mem_activeSet_iff_bound.mp hc
-          change x i = 1 - lowerBound ε i x at h
-          exact decide_eq_true (h.trans_ne hwidth.ne')
-      simpa only [hchoice] using endpointPoint_bound_active (ε := ε) choices i
-    rw [map_sub, TauCeti.mem_activeSet.mp htight, TauCeti.mem_activeSet.mp hc, sub_self]
+  · intro hx
+    rw [feasibleSet_eq_convexHull_endpointPoints hε₀ hε] at hx
+    exact extremePoints_convexHull_subset (𝕜 := K)
+      (A := range (endpointPointOver ε (n := n))) hx
   · rintro ⟨choices, rfl⟩
+    rw [feasibleSet_eq_polyhedron, TauCeti.mem_extremePoints_polyhedron_iff,
+      ← feasibleSet_eq_polyhedron]
     refine ⟨endpointPoint_feasible_of_lt_half hε₀ hε choices, fun w hw => ?_⟩
     -- A displacement in the common kernel preserves all the selected bounds.
     have h : endpointPointOver ε choices + w = endpointPointOver ε choices := by

@@ -98,7 +98,9 @@ theorem liftDictionary_dictionaryRayPoint (hD : (initialDictionary n).Equivalent
   rw [← project_along_dictionaryRay]
   exact liftDictionary_projectDictionary hD (D.isSolution_add_smul_ray hs D.isSolution_basicSolution t)
 
-/-- The entering variable itself measures distance along its projected dictionary ray. -/
+/-- The signed parameter `t` is the value of the entering variable in the
+original dictionary units, including on the extension of the line outside the
+feasible region. -/
 theorem liftDictionary_dictionaryRayPoint_self (hD : (initialDictionary n).Equivalent D)
     (hs : s ∉ D.basis) (t : K) : liftDictionary (dictionaryRayPoint D s t) s = t := by
   rw [liftDictionary_dictionaryRayPoint hD hs]

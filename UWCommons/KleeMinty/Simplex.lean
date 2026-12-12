@@ -3,6 +3,7 @@ module
 public import UWCommons.KleeMinty.DictionaryBasis
 public import UWCommons.KleeMinty.DictionaryFacets
 public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
+public import UWCommons.KleeMinty.NormalizedDictionary
 public import UWCommons.KleeMinty.Pivot
 public import UWCommons.KleeMinty.Polytope
 public import UWCommons.KleeMinty.ReflectedPath
@@ -74,24 +75,6 @@ namespace Chvatal
 @[expose] def vertex (n N : ℕ) : Fin n → K := dictionaryPoint (vertexDictionary (K := K) n N)
 
 end Chvatal
-
-/-- The normalized basic point returned by Frontier's `runWith dantzigStep`
-from the slack dictionary with the given pivot budget. After termination it
-is the terminal point. -/
-@[expose] def normalizedVisit (n fuel : ℕ) : Fin n → K :=
-  match (initialDictionary (K := K) n).dantzigRun fuel with
-  | .optimal D | .unbounded D _ | .outOfFuel D => dictionaryPoint D
-
-/-- The entire normalized trajectory is the projection of Frontier's actual
-run. Budgets past termination still project to the terminal dictionary. -/
-theorem normalizedVisit_eq_frontier_dictionary (n fuel : ℕ) :
-    normalizedVisit (K := K) n fuel =
-      dictionaryPoint (Cslib.Algorithms.Lean.Simplex.KleeMinty.dict n (min fuel (2 ^ n - 1))) := by
-  unfold normalizedVisit
-  rw [show (initialDictionary (K := K) n).dantzigRun fuel = _ from dantzigRun_kleeMinty n fuel]
-  split_ifs with h
-  · rw [min_eq_left h.le]
-  · rw [min_eq_right (Nat.le_of_not_gt h)]
 
 /-- Full normalized worst-case statement for the imported dictionary rule.
 The `run` field identifies each indexed dictionary with the output of the
@@ -474,6 +457,15 @@ theorem objCoeff_abs_injective_on_nonbasic {u v : Fin (n + n)}
     omega
   rw [eq_nonbasic_endpointBasicVariable_of_notMem hu, eq_nonbasic_endpointBasicVariable_of_notMem hv, hp]
 
+private theorem dantzigStep_strictly_maximizes_objCoeff {r s : Fin (n + n)}
+    (hstep : (vertexDictionary (K := K) n N).dantzigStep = .pivot r s) :
+    let D := vertexDictionary (K := K) n N
+    s ∉ D.basis ∧ 0 < D.objCoeff s ∧
+      ∀ u ∉ D.basis, u ≠ s → D.objCoeff u < D.objCoeff s := by
+  obtain ⟨hs, hpos, hmax, _⟩ := dantzigStep_pivot_facts hstep
+  refine ⟨hs, hpos, fun u hu hne => (hmax u hu).lt_of_ne fun heq => hne ?_⟩
+  exact objCoeff_abs_injective_on_nonbasic hu hs (congrArg abs heq)
+
 /-- Across an edge of the appended interval, the last-coordinate gradient
 has magnitude one divided by the scale of its facet variable. -/
 theorem abs_nonbasicGradient_eq_inv_scale_of_last {N : ℕ} (hN : N < 2 ^ (n + 1))
@@ -566,26 +558,18 @@ theorem dantzigStep_strictly_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^
           nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y <
             nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) s
               (vertex (K := K) (n + 1) (N + 1)) := by
-  have hs := (dantzigStep_pivot_facts hstep).1
+  obtain ⟨hs, hpositive, hmax⟩ := dantzigStep_strictly_maximizes_objCoeff hstep
   have hspos := dantzigStep_entering_pos hN hstep
   have hN' : N < 2 ^ (n + 1) := by omega
-  have hs0 : dictionaryFacetVariable (K := K) s (vertex (K := K) (n + 1) N) = 0 := by
-    rw [dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN']
-    exact hs
-  obtain ⟨hunique, t, ht0, hadj, htpos, hgradient, hmax⟩ :=
-    dantzigStep_isStrictSimplexStep (K := K) hN
-  have hst : s = t := (hunique _ hadj).unique
-    ⟨hs0, by simpa only [dictionaryFacetVariable_apply] using hspos⟩ ⟨ht0, htpos⟩
-  subst t
-  refine ⟨hspos, ?_, ?_⟩
-  · simpa only [dictionaryFacetVariable_apply, nonbasicGradient, vertex,
-      LinearMap.coe_toAffineMap, LinearMap.proj_apply] using hgradient
-  · intro y hy hne u hu hpos
-    simpa only [dictionaryFacetVariable_apply, nonbasicGradient, vertex,
-      LinearMap.coe_toAffineMap, LinearMap.proj_apply] using
-      hmax y hy hne u ⟨by
-        rw [dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN']
-        exact hu, by simpa only [dictionaryFacetVariable_apply] using hpos⟩
+  have hadj := (pivot_eq_next_and_adjacent hN hstep).2
+  rw [nonbasicGradient_eq_scaled_objCoeff hN' hadj hs hspos]
+  refine ⟨hspos, div_pos hpositive (scale_pos n), ?_⟩
+  intro y hy hne u hu hpos
+  have hus : u ≠ s := by
+    rintro rfl
+    exact hne ((nonbasic_pos_at_unique_neighbor hN' hs).unique ⟨hy, hpos⟩ ⟨hadj, hspos⟩)
+  rw [nonbasicGradient_eq_scaled_objCoeff hN' hy hu hpos]
+  exact div_lt_div_of_pos_right (hmax u hu hus) (scale_pos n)
 
 /-- The selected gradient weakly bounds all neighbor gradients, including its own. -/
 theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) - 1)
@@ -714,10 +698,10 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
     exact h hb
 
 /-- The strict maximum in the capstone covers every nonbasic ray of the
-actual dictionary. Any positive parameter on a ray measures the same slope
-as that ray's feasible edge endpoint. -/
+actual dictionary. The normalized objective slope per unit of a nonbasic
+variable is its reduced cost divided by the positive objective scale. -/
 theorem NormalizedWorstCase.pivot_strictly_maximizes_ray_gradient {n : ℕ}
-    (h : NormalizedWorstCase (K := K) n) {k : ℕ} (hk : k < 2 ^ n - 1)
+    (_h : NormalizedWorstCase (K := K) n) {k : ℕ} (hk : k < 2 ^ n - 1)
     {r s : Fin (n + n)} (hstep : (Chvatal.vertexDictionary (K := K) n k).dantzigStep = .pivot r s)
     (i : Fin n) (hi : i.val + 1 = n) {a : K} (ha : 0 < a) :
     let D := Chvatal.vertexDictionary (K := K) n k
@@ -725,39 +709,17 @@ theorem NormalizedWorstCase.pivot_strictly_maximizes_ray_gradient {n : ℕ}
       ∀ u ∉ D.basis, u ≠ s → ∀ b > 0,
         nonbasicGradient D i u (dictionaryRayPoint D u b) <
           nonbasicGradient D i s (dictionaryRayPoint D s a) := by
-  let D := Chvatal.vertexDictionary (K := K) n k
-  let z := normalizedVisit (K := K) n (k + 1)
-  have hk' : k < 2 ^ n := by omega
-  have hD := equivalent_vertexDictionary (K := K) hk'
-  have hz' : z = Chvatal.vertex (K := K) n (k + 1) := normalizedVisit_eq_vertex (by omega)
-  obtain ⟨hnext, hadj⟩ := Chvatal.pivot_eq_next_and_adjacent hk hstep
-  obtain ⟨hs, _, _, hr, hc, _⟩ := dantzigStep_pivot_facts hstep
-  obtain ⟨hspos, hpositive, hmax⟩ := h.pivot_gradient hk hstep i hi
-  have hline : z = dictionaryRayPoint D s (liftDictionary z s) := by
-    rw [hz', Chvatal.dantzigStep_entering_eq_ratio hk hstep]
-    unfold Chvatal.vertex
-    rw [← hnext]
-    exact dictionaryPoint_pivot hr hs hc.ne
-  have hslope {u : Fin (n + n)} (hu : u ∉ D.basis) {y : Fin n → K}
-      (hy : y = dictionaryRayPoint D u (liftDictionary y u)) (hpos : 0 < liftDictionary y u)
-      {b : K} (hb : 0 < b) :
-      nonbasicGradient D i u (dictionaryRayPoint D u b) = nonbasicGradient D i u y :=
-    (nonbasicGradient_eq_projected_ray hD hu i hb.ne').trans
-      ((congrArg (nonbasicGradient D i u) hy).trans
-        (nonbasicGradient_eq_projected_ray hD hu i hpos.ne')).symm
-  change 0 < nonbasicGradient D i s (dictionaryRayPoint D s a) ∧
-    ∀ u ∉ D.basis, u ≠ s → ∀ b > 0,
-      nonbasicGradient D i u (dictionaryRayPoint D u b) <
-        nonbasicGradient D i s (dictionaryRayPoint D s a)
-  rw [hslope hs hline hspos ha]
-  refine ⟨hpositive, fun u hu hne b hb => ?_⟩
-  obtain ⟨y, ⟨hy, hupos, hyline, _⟩, _⟩ := h.nonbasic_ray ⟨k, hk'⟩ hu
-  have hyz : y ≠ z := by
-    rintro rfl
-    exact hne ((adjacent_vertex_unique_nonbasic_pos hk' hadj).unique
-      ⟨hu, by rwa [← hz']⟩ ⟨hs, by rwa [← hz']⟩)
-  rw [hslope hu hyline hupos hb]
-  exact hmax hy hyz u hu hupos
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    obtain rfl : i = Fin.last n := Fin.ext (by simpa using hi)
+    dsimp only
+    have hD := equivalent_vertexDictionary (K := K) (show k < 2 ^ (n + 1) by omega)
+    obtain ⟨hs, hpositive, hmax⟩ := Chvatal.dantzigStep_strictly_maximizes_objCoeff hstep
+    rw [nonbasicGradient_dictionaryRayPoint hD hs ha.ne']
+    refine ⟨div_pos hpositive (scale_pos n), fun u hu hne b hb => ?_⟩
+    rw [nonbasicGradient_dictionaryRayPoint hD hu hb.ne']
+    exact div_lt_div_of_pos_right (hmax u hu hne) (scale_pos n)
 
 /-- The projection of Frontier's Dantzig run is a strict Hamiltonian simplex path.
 The feasible region, affine objective and facet variables are those of the

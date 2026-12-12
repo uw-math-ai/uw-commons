@@ -2,7 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import UWCommons.KleeMinty.SubcubeFaces
-public import UWCommons.KleeMinty.Graph
+public import UWCommons.KleeMinty.ConvexGeometry.SegmentAdjacent
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
 import UWCommons.KleeMinty.Polytope
@@ -172,7 +172,7 @@ theorem isFacetOf_feasibleSet_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {F : Se
 one-dimensional faces. -/
 theorem exists_adjacent_segment_iff_finrank_eq_one (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (F : NonemptyFace ε n) :
-    (∃ x y, Adjacent ε x y ∧ F.val = segment K x y) ↔
+    (∃ x y, ConvexGeometry.SegmentAdjacent K (feasibleSet ε n) x y ∧ F.val = segment K x y) ↔
       Module.finrank K (affineSpan K F.val).direction = 1 := by
   constructor
   · rintro ⟨x, y, hxy, hF⟩

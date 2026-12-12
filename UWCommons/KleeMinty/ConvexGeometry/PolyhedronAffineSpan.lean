@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
-public import UWCommons.KleeMinty.Polyhedron
-public import UWCommons.KleeMinty.Polyhedron.AffineSpan
+public import UWCommons.KleeMinty.ConvexGeometry.Polyhedron
+public import UWCommons.KleeMinty.ConvexGeometry.Polyhedron.AffineSpan
 
 /-!
 # Affine span cut out by active constraints

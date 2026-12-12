@@ -6,7 +6,7 @@ public import UWCommons.KleeMinty.EndpointGeometry
 public import UWCommons.KleeMinty.Faces
 import Mathlib.Analysis.Convex.Hull
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
-import UWCommons.KleeMinty.PathLength
+import UWCommons.KleeMinty.ConvexGeometry.PathLength
 import UWCommons.KleeMinty.Polytope
 
 /-!
@@ -174,7 +174,7 @@ path has at most one edge fewer than the cube has vertices. -/
 theorem IncreasingEdgePath.length_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {objective : (Fin n → K) →ₗ[K] K} {k : ℕ} {p : Fin (k + 1) → Fin n → K}
     (hp : IncreasingEdgePath ε objective p) : k ≤ 2 ^ n - 1 := by
-  have hcard := PathLength.path_length_lt_ncard (finite_extremePoints hε₀ hε) hp.1 hp.2.1
+  have hcard := ConvexGeometry.PathLength.path_length_lt_ncard (finite_extremePoints hε₀ hε) hp.1 hp.2.1
   rw [ncard_extremePoints hε₀ hε] at hcard
   exact Nat.le_sub_one_of_lt hcard
 

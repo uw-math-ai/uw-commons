@@ -115,12 +115,8 @@ theorem SimplexPresentation.finite_extremePoints_and_ncard_le_choose (hP : Simpl
     (P.extremePoints K).Finite ∧ (P.extremePoints K).ncard ≤ (Nat.card ι).choose (Module.finrank K E) := by
   classical
   let active (x : E) := {u : ι | facetVar u x = 0}
-  have hinj : Set.InjOn active (P.extremePoints K) := by
-    intro x hx y hy hxy
-    symm
-    apply eq_of_extreme_of_vanishing_subset hP.presentation hx hy.1
-    intro u hu
-    exact (hxy ▸ (show u ∈ active x from hu) : u ∈ active y)
+  have hinj : Set.InjOn active (P.extremePoints K) :=
+    injOn_vanishingSets hP.presentation
   let candidates := {s ⊆ (univ : Set (ι)) | s.ncard = Module.finrank K E}
   have hmaps : Set.MapsTo active (P.extremePoints K) candidates :=
     fun _ hx => ⟨subset_univ _, hP.ncard_vanishing hx⟩

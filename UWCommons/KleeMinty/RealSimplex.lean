@@ -4,7 +4,7 @@ public import UWCommons.KleeMinty.SimpleRealPolytope
 public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Order.Lattice.Nat
-import UWCommons.KleeMinty.PathLength
+import UWCommons.KleeMinty.ConvexGeometry.PathLength
 
 /-!
 # Class heights of real polytopes
@@ -121,7 +121,7 @@ theorem finite_realIncreasingPathLengths (d m : ℕ) : (realIncreasingPathLength
   obtain ⟨_, hpres⟩ := hP.exists_simplexPresentation
   obtain ⟨hfinite, hcard⟩ := hpres.finite_extremePoints_and_ncard_le_choose
   rw [Nat.card_fin, Module.finrank_fin_fun] at hcard
-  exact (PathLength.path_length_lt_ncard hfinite hv hmono).trans_le hcard
+  exact (ConvexGeometry.PathLength.path_length_lt_ncard hfinite hv hmono).trans_le hcard
 
 theorem isGreatest_realIncreasingHeight {d m : ℕ} (h : (realIncreasingPathLengths d m).Nonempty) :
     IsGreatest (realIncreasingPathLengths d m) (realIncreasingHeight d m) :=

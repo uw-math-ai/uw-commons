@@ -20,30 +20,39 @@ namespace UWCommons.KleeMinty
 
 open Set DeformedCube Chvatal ConvexGeometry
 
-/-- For each positive dimension `d`, a simple real `d`-polytope with `d + d` facets
-has a strict Hamiltonian simplex path of length `2 ^ d - 1`. The witness is the
-normalized Chvátal cube with its lifted dictionary variables. -/
-theorem real_simplex_path_lower_bound (d : ℕ) (hd : 0 < d) :
+/-- For each positive dimension `d`, the normalized Chvátal cube is a simple
+real `d`-polytope with `d + d` facets. Its Hamiltonian simplex path has length
+`2 ^ d - 1` and is strict in both directions with the same facet variables. -/
+theorem real_symmetric_simplex_path_lower_bound (d : ℕ) (hd : 0 < d) :
     ∃ (P : Set (Fin d → ℝ)) (objective : (Fin d → ℝ) →ᵃ[ℝ] ℝ)
       (facetVar : Fin (d + d) → (Fin d → ℝ) →ᵃ[ℝ] ℝ)
-      (path : Fin (2 ^ d - 1 + 1) → Fin d → ℝ), HamiltonianSimplexPath P objective facetVar path := by
+      (path : Fin (2 ^ d - 1 + 1) → Fin d → ℝ),
+      Convex.IsPolytope P ∧ HamiltonianSimplexPath P objective facetVar path ∧
+        SymmetricSimplexPath P objective facetVar path := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hd.ne'
   exact ⟨feasibleSet (1 / 10 : ℝ) (n + 1),
     (LinearMap.proj (R := ℝ) (φ := fun _ : Fin (n + 1) => ℝ) (Fin.last n)).toAffineMap,
     dictionaryFacetVariable, fun i => normalizedVisit (K := ℝ) (n + 1) i,
-    normalized_hamiltonian_simplex_path n⟩
+    isPolytope_feasibleSet (by norm_num) (by norm_num),
+    normalized_hamiltonian_simplex_path n, normalized_symmetricSimplexPath n⟩
+
+/-- For each positive dimension `d`, a simple real `d`-polytope with `d + d`
+facets has a strict Hamiltonian simplex path of length `2 ^ d - 1`. -/
+theorem real_simplex_path_lower_bound (d : ℕ) (hd : 0 < d) :
+    ∃ (P : Set (Fin d → ℝ)) (objective : (Fin d → ℝ) →ᵃ[ℝ] ℝ)
+      (facetVar : Fin (d + d) → (Fin d → ℝ) →ᵃ[ℝ] ℝ)
+      (path : Fin (2 ^ d - 1 + 1) → Fin d → ℝ),
+      Convex.IsPolytope P ∧ HamiltonianSimplexPath P objective facetVar path := by
+  obtain ⟨P, objective, facetVar, path, hpoly, hpath, _⟩ :=
+    real_symmetric_simplex_path_lower_bound d hd
+  exact ⟨P, objective, facetVar, path, hpoly, hpath⟩
 
 /-- The normalized Chvátal cube attains the length `2 ^ d - 1` even with the
 symmetric rule of p. 172, using the same positive scaling in both directions. -/
 theorem two_pow_sub_one_mem_realSymmetricSimplexPathLengths (d : ℕ) (hd : 0 < d) :
     2 ^ d - 1 ∈ realSymmetricSimplexPathLengths d (2 * d) := by
-  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hd.ne'
-  let d := n + 1
-  let P := feasibleSet (1 / 10 : ℝ) d
-  let objective : (Fin d → ℝ) →ᵃ[ℝ] ℝ := (LinearMap.proj (Fin.last n)).toAffineMap
-  let path : Fin (2 ^ d - 1 + 1) → Fin d → ℝ := fun i => normalizedVisit d i
-  have h : HamiltonianSimplexPath P objective dictionaryFacetVariable path :=
-    normalized_hamiltonian_simplex_path n
+  obtain ⟨P, objective, facetVar, path, hpoly, h, hsymm⟩ :=
+    real_symmetric_simplex_path_lower_bound d hd
   have hlength : 0 < 2 ^ d - 1 := Nat.sub_pos_of_lt (Nat.one_lt_two_pow hd.ne')
   let i : Fin (2 ^ d - 1) := ⟨0, hlength⟩
   have hlt := (h.step i).objective_lt
@@ -52,8 +61,7 @@ theorem two_pow_sub_one_mem_realSymmetricSimplexPathLengths (d : ℕ) (hd : 0 < 
       _, mem_image_of_mem _ (h.vertices i.succ).1, hlt.ne⟩
   change 2 ^ d - 1 ∈ realSymmetricSimplexPathLengths d (2 * d)
   rw [two_mul]
-  exact ⟨P, objective, dictionaryFacetVariable, path, isPolytope_feasibleSet (by norm_num) (by norm_num),
-    h.toSimplexPresentation, hobj, normalized_symmetricSimplexPath n⟩
+  exact ⟨P, objective, facetVar, path, hpoly, h.toSimplexPresentation, hobj, hsymm⟩
 
 /-- The symmetric simplex height already has the exponential lower bound in
 class `(d, 2d)`, by the reflected construction (31)–(35), p. 173. -/
