@@ -707,6 +707,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Michael D. Perlman (2012). [The James-Stein Estimator of the Mean μ of Nₚ(μ, Σ)](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20James-Stein.pdf>). University of Washington STAT 542.
 - Steven Vogel (2012). [The Life of a Leaf](<https://doi.org/10.7208/chicago/9780226859422.001.0001>). University of Chicago Press.
 - Cody Holdaway, Kevin Zatloukal (2012). [The Stable Category of a Frobenius Category Is Triangulated](<https://sites.math.washington.edu/~julia/teaching/581D_Fall2012/StableFrobIsTriang.pdf>). University of Washington.
+- Kurt Luoto, Stefan Mykytiuk, Stephanie van Willigenburg (2013). [An Introduction to Quasisymmetric Schur Functions: Hopf Algebras, Quasisymmetric Functions, and Young Composition Tableaux](<https://doi.org/10.1007/978-1-4614-7300-8>). Springer.
 - Gareth M. James, Daniela Witten, Trevor J. Hastie, Robert John Tibshirani (2013). [An Introduction to Statistical Learning](<https://doi.org/10.1007/978-1-4614-7138-7>). Springer texts in statistics.
 - John M. Lee (2013). [Axiomatic Geometry](<https://sites.math.washington.edu/~lee/Books/AG/>). American Mathematical Society.
 - Jon Wakefield (2013). [Bayesian and Frequentist Regression Methods](<https://link.springer.com/book/10.1007/978-1-4419-0925-1>). Springer series in statistics.
