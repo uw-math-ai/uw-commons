@@ -707,6 +707,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Michael D. Perlman (2012). [The James-Stein Estimator of the Mean μ of Nₚ(μ, Σ)](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20James-Stein.pdf>). University of Washington STAT 542.
 - Steven Vogel (2012). [The Life of a Leaf](<https://doi.org/10.7208/chicago/9780226859422.001.0001>). University of Chicago Press.
 - Cody Holdaway, Kevin Zatloukal (2012). [The Stable Category of a Frobenius Category Is Triangulated](<https://sites.math.washington.edu/~julia/teaching/581D_Fall2012/StableFrobIsTriang.pdf>). University of Washington.
+- Kurt Luoto, Stefan Mykytiuk, Stephanie van Willigenburg (2013). [An Introduction to Quasisymmetric Schur Functions: Hopf Algebras, Quasisymmetric Functions, and Young Composition Tableaux](<https://doi.org/10.1007/978-1-4614-7300-8>). Springer.
 - Gareth M. James, Daniela Witten, Trevor J. Hastie, Robert John Tibshirani (2013). [An Introduction to Statistical Learning](<https://doi.org/10.1007/978-1-4614-7138-7>). Springer texts in statistics.
 - John M. Lee (2013). [Axiomatic Geometry](<https://sites.math.washington.edu/~lee/Books/AG/>). American Mathematical Society.
 - Jon Wakefield (2013). [Bayesian and Frequentist Regression Methods](<https://link.springer.com/book/10.1007/978-1-4419-0925-1>). Springer series in statistics.
@@ -776,6 +777,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Angus Chung (2015). [Notes on Homological Algebra](<https://sites.math.washington.edu/~mitchell/Algh/chung.pdf>). University of Washington.
 - Barry Mazur, William A. Stein (2015). [Prime Numbers and the Riemann Hypothesis](<https://doi.org/10.1017/cbo9781316182277>). Cambridge University Press eBooks.
 - Narendra Agrawal, Stephen A. Smith (2015). [Retail Supply Chain Management: Quantitative Models and Empirical Studies](<https://doi.org/10.1007/978-1-4899-7562-1>). International series in management science/operations research/International series in operations research & management science.
+- Joshua P. Swanson (2015). [Schubert multiplication rules and Bruhat chains](<https://www.jpswanson.org/talks/2015_generals.pdf>). UW Combinatorics Seminar.
 - François Monard (2015). [Selected topics in Complex Analysis](<https://people.ucsc.edu/~fmonard/Math428Lectures.pdf>). University of Washington, Department of Mathematics.
 - Andrew Clark, Basel Alomair, Linda G. Bushnell, Radha Poovendran (2015). [Submodularity in Dynamics and Control of Networked Systems](<https://doi.org/10.1007/978-3-319-26977-1>). Communications and control engineering/Communications and control engineering series.
 - Stephen A. Mitchell (2015). [The Jacobson radical](<https://sites.math.washington.edu/~mitchell/Algh/jac.pdf>). University of Washington.
@@ -890,6 +892,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew D. Loveless (2019). [MATH 126 — Taylor Notes 2-3 Higher-Order Taylor Polynomials and Taylor’s Inequality — Lecture Outline](<https://sites.math.washington.edu/~aloveles/Math126Spring2021/TN%202-3%20Lecture%20-%20sp19.pdf>). University of Washington MATH 126.
 - Andrew D. Loveless (2019). [MATH 126 — Taylor Notes 4 Taylor Series — Lecture Outline](<https://sites.math.washington.edu/~aloveles/Math126Spring2021/TN%204%20Lecture%20-%20sp19.pdf>). University of Washington MATH 126.
 - Adrian E Raftery, Charles Bouveyron, Gilles Celeux, T. Brendan Murphy (2019). [Model-Based Clustering and Classification for Data Science With Applications in R](<https://www.cambridge.org/core/books/modelbased-clustering-and-classification-for-data-science/E92503A3984DC4F1F2006382D0E3A2D7>). Cambridge University Press eBooks.
+- Ricky Ini Liu (2019). [Polytopes](<https://web.archive.org/web/20190929212943id_/https://riliu.math.ncsu.edu/724/notesse1.html>). North Carolina State University, MA 724, Combinatorics II, Spring 2019.
 - Abdelmonem A. Afifi, Susanne J. May, Robin A. Donatello, Virginia A. Clark (2019). [Practical Multivariate Analysis](<https://doi.org/10.1201/9781315203737>). Chapman & Hall/CRC eBooks.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2019). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2019.pdf>). University of Washington.
 - Ross L. Prentice, Shanshan Zhao (2019). [The Statistical Analysis of Multivariate Failure Time Data: A Marginal Modeling Approach](<https://doi.org/10.1201/9780429162367>). Chapman & Hall/CRC.
@@ -1067,6 +1070,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Michael Hinze, J. Nathan Kutz, Olga Mula, Karsten Urban (2023). [Model Order Reduction and Applications: Cetraro, Italy 2021](<https://doi.org/10.1007/978-3-031-29563-8>). Lecture notes in mathematics.
 - Adrian E Raftery, Luca Scrucca, Chris Fraley, T. Brendan Murphy (2023). [Model-Based Clustering, Classification, and Density Estimation Using mclust in R](<https://www.routledge.com/Model-Based-Clustering-Classification-and-Density-Estimation-Using-mclust/Scrucca-Fraley-Murphy-Adrian-E/p/book/9781032234953>).
 - Archis Ghate (2023). [Optimal Fractionation in Radiotherapy](<https://doi.org/10.1017/9781009341110>). Cambridge University Press eBooks.
+- Gaku Liu (2023). [Polyhedral Combinatorics](<https://drive.google.com/file/d/1TRg7iQ0RpIRteF2IUiKIe3E-YagVnkH0/view?usp=sharing>). Author’s course notes.
 - Jake VanderPlas (2023). [Python Data Science. Niezbędne narzędzia do pracy z danymi. Wydanie II](<https://helion.pl/pobierz-fragment/python-data-science-niezbedne-narzedzia-do-pracy-z-danymi-wydanie-ii-jake-vanderplas%2Cpydasc/pdf#page=2>). Helion.
 - Jake VanderPlas (2023). [Python資料科學學習手冊 第二版](<https://www.gotop.com.tw/book/BookDetails.aspx?Types=v&bn=A727>). 碁峰資訊.
 - A. W. van der Vaart, Jon A. Wellner (2023). [Weak Convergence and Empirical Processes: With Applications to Statistics](<https://link.springer.com/book/10.1007/978-3-031-29040-4>). Springer series in statistics.
