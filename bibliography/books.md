@@ -949,6 +949,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Eric Zivot (2021). [Introduction to Computational Finance and Financial Econometrics with R](<https://bookdown.org/compfinezbook/introcompfinr/>). Bookdown.
 - Timothy E. Essington (2021). [Introduction to Quantitative Ecology: Mathematical and Statistical Modelling for Beginners](<https://doi.org/10.1093/oso/9780192843470.001.0001>).
 - Ruth Etzioni, Micha Mandel, Roman Gulati (2021). [Statistics for Health Data Science: An Organic Approach](<https://doi.org/10.1007/978-3-030-59889-1>). Springer Texts in Statistics.
+- Alison Borthwick, Sue Gifford, Helen Thouless (2021). [The Power of Pattern: Patterning in the Early Years](<https://www.atm.org.uk/shop/All-Books/The-Power-of-Pattern---Patterning-in-the-Early-Years/ACT133>). Association of Teachers of Mathematics.
 - Steven L. Brunton, J. Nathan Kutz (2021). [Анализ данных в науке и технике](<https://www.dmkpress.com/catalog/computer/data/978-5-97060-910-1/>). ДМК Пресс.
 - Steven L. Brunton, J. Nathan Kutz (2021). [数据驱动的科学和工程：机器学习、动力系统与控制详解](<https://www.96192.com/product/detail/874182>). 机械工业出版社.
 - Ruth Vanderpool (2022). [Abstract Algebra: Symmetry, Modular Arithmetic, Cycles, and Cosets](<https://faculty.washington.edu/rvanderp/Teaching/Archives/402Fall_22/Pinwheel.pdf>). University of Washington Tacoma.
@@ -956,6 +957,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - José Manuel Magallanes Reyes (2022). [Data Visualization for Social and Policy Research: A Step-by-Step Approach Using R and Python](<https://doi.org/10.1017/9781108625425>). Cambridge University Press eBooks.
 - Steven L. Brunton, J. Nathan Kutz (2022). [Data-Driven Science and Engineering: Machine Learning, Dynamical Systems, and Control](<https://www.cambridge.org/highereducation/books/data-driven-science-and-engineering/6F9A730B7A9A9F43F68CF21A24BEC339>). Cambridge University Press.
 - Zhen-Qing Chen, Masayoshi Takeda, Toshihiro Uemura (2022). [Dirichlet Forms and Related Topics: In Honor of Masatoshi Fukushima’s Beiju, IWDFRT 2022, Osaka, Japan, August 22–26](<https://doi.org/10.1007/978-981-19-4672-1>). Springer proceedings in mathematics & statistics.
+- Yan Ping Xin, Ron Tzur, Helen Thouless, Editors (2022). [Enabling Mathematics Learning of Struggling Students](<https://doi.org/10.1007/978-3-030-95216-7>). Springer.
 - Eric Zivot (2022). [Introduction to Computational Finance and Financial Econometrics with R](<https://bookdown.org/compfinezbook/introFinRbook/>). Bookdown.
 - Allison Hintz, Antony T. Smith (2022). [Mathematizing Children’s Literature: Sparking Connections, Joy, and Wonder Through Read-Alouds and Discussion](<https://www.routledge.com/Mathematizing-Childrens-Literature-Sparking-Connections-Joy-and-Won/Hintz-Smith/p/book/9781625311580>). Stenhouse Publishers.
 - Andrew F. Siegel, Michael R. Wagner (2022). [Practical Business Statistics](<https://shop.elsevier.com/books/practical-business-statistics/siegel/978-0-12-820025-4>). Academic Press.
