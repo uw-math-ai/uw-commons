@@ -600,8 +600,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen Monk (2007). [Making Sense of Calculus, Volume I: The Mathematics of Change and Variation](<https://courses.washington.edu/gsmonk/m421/FirstRdg.pdf>). University of Washington.
 - Stephen Monk (2007). [Making Sense of Calculus, Volume II: Reasoning about Infinite Processes](<https://courses.washington.edu/gsmonk/m497/TOCpartII.pdf>). University of Washington.
 - R. M. Blumenthal, R. K. Getoor (2007). [Markov Processes and Potential Theory. Dover Reprint](<https://lccn.loc.gov/2007024512>). Dover Publications.
-- William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079/01>). American Mathematical Society.
-- William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate studies in mathematics.
+- William A. Stein (2007). [Modular Forms, a Computational Approach](<https://doi.org/10.1090/gsm/079>). Graduate Studies in Mathematics, volume 79, American Mathematical Society.
 - Author unrecorded (2007). [On “Flags, Schubert Polynomials, Degeneracy Loci, and Determinantal Formulas” by William Fulton](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=40>). Lectures on Schubert Varieties.
 - William A. Stein (2007). [Parity in Iwasawa Theory for CM Curves](<https://www.wstein.org/2007-pnwnts/arnold/Trevor_Arnold.pdf>). Eleventh Annual Pacific Northwest Number Theory Conference.
 - Ross Williams (2007). [Partial Flags, Intersecting and Chow cohomology](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=23>). Lectures on Schubert Varieties.
