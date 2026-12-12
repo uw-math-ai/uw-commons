@@ -852,7 +852,6 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (2015). [Lecture on CW-complexes](<https://sites.math.washington.edu/~mitchell/Atop/cw.pdf>). University of Washington.
 - Hart Smith (2015). [Math 526/556 Spring 2015](<https://sites.math.washington.edu/~hart/m556/>). University of Washington, Department of Mathematics.
 - Angus Chung (2015). [Notes on Homological Algebra](<https://sites.math.washington.edu/~mitchell/Algh/chung.pdf>). University of Washington.
-- Barry Mazur, William A. Stein (2015). [Prime Numbers and the Riemann Hypothesis](<https://doi.org/10.1017/cbo9781316182277>). Cambridge University Press eBooks.
 - Narendra Agrawal, Stephen A. Smith (2015). [Retail Supply Chain Management: Quantitative Models and Empirical Studies](<https://doi.org/10.1007/978-1-4899-7562-1>). International series in management science/operations research/International series in operations research & management science.
 - Joshua P. Swanson (2015). [Schubert multiplication rules and Bruhat chains](<https://www.jpswanson.org/talks/2015_generals.pdf>). UW Combinatorics Seminar.
 - François Monard (2015). [Selected topics in Complex Analysis](<https://people.ucsc.edu/~fmonard/Math428Lectures.pdf>). University of Washington, Department of Mathematics.
@@ -871,6 +870,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Johannes G. Hoogeveen, Andrew Dabalen, Elvis Mushi, Alvin Etang, Youdi Schipper, Johannes von Engelhardt (2016). [Mobile Phone Panel Surveys in Developing Countries: A Practical Guide for Microdata Collection](<https://doi.org/10.1596/978-1-4648-0904-0>). World Bank, Washington, DC eBooks.
 - Peter D. Hoff (2016). [Model selection and model averaging](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/vselection.pdf>). University of Washington CSSS/STAT 564.
 - Andrew F. Siegel (2016). [Practical Business Statistics](<https://shop.elsevier.com/books/practical-business-statistics/siegel/978-0-12-804250-2>). Academic Press.
+- Barry Mazur, William A. Stein (2016). [Prime Numbers and the Riemann Hypothesis](<https://doi.org/10.1017/CBO9781316182277>). Cambridge University Press.
 - Jake VanderPlas (2016). [Python Data Science Handbook: Essential Tools for Working with Data](<https://www.oreilly.com/library/view/python-data-science/9781491912126/>). O’Reilly Media.
 - Krzysztof Burdzy (2016). [Resonance: From Probability to Epistemology and Back](<https://doi.org/10.1142/p1073>). Imperial College Press.
 - Peter D. Hoff (2016). [The Metropolis-Hastings algorithm](<https://www2.stat.duke.edu/~pdh10/Teaching/564/Sup/mhalgorithm.pdf>). University of Washington CSSS/STAT 564.
