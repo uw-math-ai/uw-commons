@@ -586,6 +586,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Sylvester (2007). [Transmission Eigenvalues and Non-Radiating Sources](<https://sites.math.washington.edu/~sylvest/papers/aip07.pdf>). Conference on Applied Inverse Problems.
 - Luke Gutzwiller (2007). [Vakil’s Geometric Littlewood-Richardson Rule](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=26>). Lectures on Schubert Varieties.
 - Barry Mazur, William A. Stein (2007). [What Is Riemann’s Hypothesis?](<https://wstein.org/edu/2007/simuw07/notes/rh.pdf>). Summer Institute for Mathematics at the University of Washington.
+- Diane Maclagan (2008). [AARMS Tropical Geometry](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf>). Atlantic Association for Research in the Mathematical Sciences Summer School.
 - Richard B. Melrose, Gunther Uhlmann (2008). [An Introduction to Microlocal Analysis](<https://math.mit.edu/~rbm/books/imaast.pdf>). Massachusetts Institute of Technology, Department of Mathematics.
 - Brian C. Fabien (2008). [Analytical System Dynamics: Modeling and Simulation](<https://doi.org/10.1007/978-0-387-85605-6>). Springer eBooks.
 - Florian Hahne, Wolfgang Huber, Robert Gentleman, Seth Falcon (2008). [Bioconductor Case Studies](<https://doi.org/10.1007/978-0-387-77240-0>). Springer.
@@ -594,6 +595,19 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Dmitry Kozlov (2008). [Combinatorial Algebraic Topology](<https://doi.org/10.1007/978-3-540-71962-5>). Springer Berlin, Heidelberg.
 - Thomas Lumley (2008). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-wnar.pdf>). WNAR 2008.
 - William A. Stein (2008). [Elementary Number Theory: Primes, Congruences, and Secrets](<https://doi.org/10.1007/b13279>). Undergraduate Texts in Mathematics.
+- Diane Maclagan (2008). [Lecture 1](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=1>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 10](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=40>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 11](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=43>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 12](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=51>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 16](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=63>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 2](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=7>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 4](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=14>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 5](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=18>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 8](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=31>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 9](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=37>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lectures 13, 14, and 15](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=57>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lectures 17 and 18](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=66>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lectures 6 and 7](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=24>). AARMS Tropical Geometry.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2008). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA84029960>). McGraw-Hill.
 - David Levin, Yuval Peres, Elizabeth L. Wilmer (2008). [Markov Chains and Mixing Times](<https://doi.org/10.1090/mbk/058>). American Mathematical Society eBooks.
 - Noriko Yui, Helena A. Verrill, Doran, Charles (2008). [Modular Forms and String Duality](<https://doi.org/10.1090/fic/054>). American Mathematical Society eBooks.
