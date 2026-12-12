@@ -509,6 +509,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen Monk (2004). [Making Sense of Calculus, Part I: Rate of Change and Accumulation: Analyzing Phenomena of Change — Introduction](<https://courses.washington.edu/gsmonk/m421/Introduction%20%2704.pdf>). University of Washington.
 - Julian Besag (2004). [Markov Chain Monte Carlo Methods for Statistical Inference](<https://imsarchives.nus.edu.sg/oldwww/Programs/mcmc/files/besag_tl.pdf>). Institute for Mathematical Sciences, National University of Singapore.
 - Carlos Conca, Raul Manasevich, Gunther Uhlmann, Michael S. Vogelius, editors (2004). [Partial Differential Equations and Inverse Problems](<https://doi.org/10.1090/conm/362>). American Mathematical Society.
+- Adam Nyman (2004). [Points on Quantum Projectivizations](<https://doi.org/10.1090/memo/0795>). Memoirs of the American Mathematical Society.
 - David H. Collingwood, K. David Prince (2004). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/precalTB2004-5.pdf>). University of Washington.
 - Danyu Y. Lin, Patrick J. Heagerty, editors (2004). [Proceedings of the Second Seattle Symposium in Biostatistics: Analysis of Correlated Data](<https://doi.org/10.1007/978-1-4419-9076-1>). Springer.
 - Harvey Checkoway, Neil E. Pearce, David Kriebel (2004). [Research Methods in Occupational Epidemiology](<https://doi.org/10.1093/acprof:oso/9780195092424.001.0001>). Oxford University Press eBooks.
