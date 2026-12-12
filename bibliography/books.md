@@ -701,6 +701,9 @@ The [catalog records](records/) contain additional sources and links. Index clas
 ## 2010s
 
 - William Stein (2010). [Algebraic Number Theory, a Computational Approach](<https://wstein.org/edu/2010/581b/stein-algebraic_number_theory.pdf>). UW Math 581b, Algebraic Number Theory.
+- Ángeles Carmona, Andrés M. Encinas (2010). [An Introduction to Boundary Value Problems on Finite Networks](<https://sites.math.washington.edu/~reu/papers/2010/a%26a/DBVProblems.pdf>). UW Mathematics REU Paper Archive.
+- Ángeles Carmona, Andrés M. Encinas (2010). [An Introduction to Discrete Vector Calculus on Finite Networks](<https://sites.math.washington.edu/~reu/papers/2010/a%26a/DVCalculus.pdf>). UW Mathematics REU Paper Archive.
+- Ángeles Carmona, Andrés M. Encinas (2010). [An Introduction to Resolvent kernels for Dirichlet BVPs on Finite Networks](<https://sites.math.washington.edu/~reu/papers/2010/a%26a/GreenPoisson%5B1%5D.pdf>). UW Mathematics REU Paper Archive.
 - Nick Trefethen (2010). **Approximation Theory in One Hour (lecture handout)**. Milliman Lectures, University of Washington.
 - Warner, Garth (2010). [C*-Algebras](<https://hdl.handle.net/1773/16302>).
 - Christopher D. Hacon, Sándor J. Kovács (2010). [Classification of Higher Dimensional Algebraic Varieties](<https://doi.org/10.1007/978-3-0346-0290-7>). Birkhäuser Basel eBooks.
