@@ -1083,6 +1083,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Chirag Shah (2026). [A Hands-On Introduction to Data Science with R](<https://doi.org/10.1017/9781009589024>). Cambridge University Press eBooks.
 - Jonathan D. Bakker (2026). [Applied Multivariate Statistics in R](<https://uw.pressbooks.pub/appliedmultivariatestatistics/>). University of Washington.
 - J. Nathan Kutz (2026). [Data-Driven Modeling & Scientific Computation: Methods for Complex Systems & Big Data](<https://doi.org/10.1093/oso/9780198929093.001.0001>). Oxford University Press.
+- Katherine E. Lewis, Amy B. Anderson, Dylan M. Lynn (2026). [Exploring Dyscalculia: Learning From and Supporting Students](<https://www.corwin.com/books/exploring-dyscalculia-298277>). Corwin.
 - Ruth Vanderpool (2026). [Folding Surface Area](<https://faculty.washington.edu/rvanderp/Personal/Surface%20Area.pdf>). University of Washington Tacoma Creative Educational Experiences.
 - Antje Hoering, Megan Othus, John Crowley (2026). [Handbook of Statistics in Clinical Oncology](<https://www.routledge.com/Handbook-of-Statistics-in-Clinical-Oncology/Hoering-Othus-Crowley/p/book/9781032596952>). Chapman & Hall/CRC.
 - Patricia A. Areán, Michael D. Pullmann (2026). [High-Quality Psychosocial Interventions Research: From Conception to Piloting to Population Based Trials](<https://doi.org/10.1093/oso/9780197681923.001.0001>).
