@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+public import UWCommons.KleeMinty.FaceDimension
 public import UWCommons.KleeMinty.ScaledFacets
 public import UWCommons.KleeMinty.NormalizedDictionary
 import Mathlib.Tactic.NormNum
@@ -137,9 +138,15 @@ In particular, the variable labeled `true` vanishes on the lower facet. -/
 theorem isFacet_iff_existsUnique_dictionaryFacet {F : Set (Fin n → K)} :
     IsFacet (1 / 10) F ↔ ∃! u, F = dictionaryFacet u := by
   have h := isFacet_iff_existsUnique_scaledFacetVariable tenth_nonneg tenth_lt_half
-    (w := fun i : Fin n => scale i) (fun i => scale_pos i) (F := F)
+    (w := fun i : Fin n => scale i) (fun i => (scale_pos i).ne') (F := F)
   change IsFacet (1 / 10) F ↔
     ∃! u : Fin (n + n), F = {y ∈ feasibleSet (1 / 10 : K) n | dictionaryFacetVariable (K := K) u y = 0} at h
   simpa only [dictionaryFacetVariable_apply, dictionaryFacet] using h
+
+/-- The lifted variables represent exactly the codimension-one facets of the
+normalized cube, each with a unique variable. -/
+theorem isFacetOf_iff_existsUnique_dictionaryFacet {F : Set (Fin n → K)} :
+    ConvexGeometry.IsFacetOf K (feasibleSet (1 / 10) n) F ↔ ∃! u, F = dictionaryFacet u :=
+  (isFacetOf_feasibleSet_iff tenth_nonneg tenth_lt_half).trans isFacet_iff_existsUnique_dictionaryFacet
 
 end UWCommons.KleeMinty.Chvatal

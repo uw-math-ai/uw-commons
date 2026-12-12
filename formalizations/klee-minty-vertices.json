@@ -71,7 +71,7 @@
           "file": "UWCommons/KleeMinty/FaceDimension.lean"
         },
         {
-          "reference": "§2, p. 160, face dimensions, and §4, pp. 162–163, the deformed cube. A facet is a face of codimension one. The theorem identifies the maximal proper faces of the deformed cube with its faces of affine dimension d − 1, with no facets in dimension zero.",
+          "reference": "§2, p. 160, face dimensions, and §4, pp. 162–163, the deformed cube. The independently defined maximal proper faces of the deformed cube are exactly the faces of affine codimension one. The proof derives the classification from the affine dimension of each partial endpoint assignment, including the absence of facets in dimension zero.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.isFacetOf_feasibleSet_iff",
           "file": "UWCommons/KleeMinty/FaceDimension.lean"
         },
@@ -116,7 +116,7 @@
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§2, p. 160, class and simplicity, and §4, pp. 162–163, the cube construction. Class (d, 2d) cube specialization. The normalized feasible region has exactly 2d facets, one for each defining bound.",
+          "reference": "§2, p. 160, class and simplicity, and §4, pp. 162–163, the cube construction. The normalized feasible region has exactly 2d maximal proper faces, one for each defining bound. The theorem isFacetOf_feasibleSet_iff identifies these with the codimension-one geometric facets.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.card_facets",
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
@@ -146,14 +146,29 @@
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§7, pp. 170–171, standard form and one affine variable per facet. Facet variables given by restrictions of coordinates in standard form. In the class (d, 2d) normalized instance, every facet is the zero set on the cube of exactly one lifted original variable or slack.",
-          "declaration": "UWCommons.KleeMinty.Chvatal.isFacet_iff_existsUnique_dictionaryFacet",
+          "reference": "§7, pp. 170–171, standard form and one affine variable per facet. Each codimension-one geometric facet of the normalized cube is the zero set of exactly one lifted original variable or slack. The proof uses the bridge isFacetOf_feasibleSet_iff from maximal proper faces to codimension-one facets.",
+          "declaration": "UWCommons.KleeMinty.Chvatal.isFacetOf_iff_existsUnique_dictionaryFacet",
           "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
+        },
+        {
+          "reference": "§2, p. 160, class (d, n), and §7, pp. 170–171, standard form. The class of full-dimensional simple real polytopes with n geometric facets admits an affine inequality presentation indexed bijectively by its facets. Choose an inward affine slack for each facet and recover the region as the intersection of their halfspaces. SimplexPresentation.simpleRealPolytope supplies the converse. PaperLib finite convex hulls give compactness.",
+          "declaration": "UWCommons.KleeMinty.SimpleRealPolytope.exists_simplexPresentation",
+          "file": "UWCommons/KleeMinty/RealSimplex.lean"
+        },
+        {
+          "reference": "§7, pp. 170–171, standard-form representation. Given a simplex presentation and a vertex, the affine map of all facet variables embeds the region as the intersection of a d-dimensional affine subspace with the nonnegative orthant in the n variables.",
+          "declaration": "UWCommons.KleeMinty.SimplexPresentation.standardForm",
+          "file": "UWCommons/KleeMinty/GeometricSimplex.lean"
         },
         {
           "reference": "§7, pp. 170–171, standard form and one affine variable per facet. For every dictionary D equivalent to Chvátal’s slack start, the normalized cube maps onto D.feasibleSet under the affine embedding in original and slack variables. Frontier's Dictionary.mem_feasibleSet identifies this set with the intersection of the solution space and the nonnegative orthant.",
           "declaration": "UWCommons.KleeMinty.Chvatal.image_dictionaryFacetMap_feasibleSet",
           "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
+        },
+        {
+          "reference": "§7, pp. 171–172, nonbasic variables and the gradient along an edge. In a simple polytope with a facet presentation, exactly one previously vanishing variable becomes positive at the other endpoint of an edge. The active linear forms give coordinates at the first endpoint and the midpoint identifies the direction of the edge.",
+          "declaration": "UWCommons.KleeMinty.SimplexPresentation.existsUnique_enteringVariable",
+          "file": "UWCommons/KleeMinty/GeometricSimplex.lean"
         },
         {
           "reference": "§7, pp. 171–172, nonbasic variables and the gradient along an edge. The change of one nonbasic variable along an edge. In the normalized Chvátal program, each neighbor lies on the ray of that variable, which is positive at the neighbor while the other nonbasic variables stay zero. The local liftDictionary composes the inverse coordinate map with Frontier's withSlack and gives the units of these facet variables.",
@@ -171,7 +186,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, p. 173, gradient scaling in (32)–(35), specialized to the iterated cube. Gradient comparison in the symmetric simplex construction, specialized to the successive-interval cube at ε = 1/10. In extending dimension d to d+1, both objectives are their last normalized coordinate and both presentations weight the coordinate slacks by 100^i. The appended-coordinate edge has absolute gradient 1/100^d, less than one tenth of the absolute gradient of any prefix edge in the prefix’s own units.",
+          "reference": "§7, p. 173, gradient comparison during the symmetric simplex construction. Normalized Chvátal analogue in dimension d+1. With facet slacks weighted by 100^i, the appended-coordinate edge has absolute gradient 1/100^d, strictly less than one tenth of the absolute gradient of any prefix edge in the prefix presentation.",
           "declaration": "UWCommons.KleeMinty.Chvatal.appendFacet_gradient_lt_scaled_prefix_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -236,7 +251,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, p. 172, simplex height, specialized to strict paths on the normalized cube of §4, pp. 162–164. Simplex height, computed for the particular normalized Chvátal cube. The normalized run attains length 2^d − 1. Strict improvement bounds every geometric simplex path on this cube by the vertex count minus one.",
+          "reference": "§7, p. 172, simplex height, specialized to the normalized cube of §4, pp. 162–164. The normalized run attains 2^d − 1 steps. Strict objective improvement bounds every simplex path on this cube by the number of vertices minus one, including paths that permit ties between entering gradients.",
           "declaration": "UWCommons.KleeMinty.isGreatest_normalized_simplex_path_length",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -246,9 +261,14 @@
           "file": "UWCommons/KleeMinty/RealSimplex.lean"
         },
         {
-          "reference": "§8, p. 174, (36), with Ξ defined on pp. 171–172. For each d > 0, the maximum of the attainable simplex-path lengths over simple full-dimensional real polytopes of class (d, 2d) is at least 2^d − 1. The length set permits tied maximum-gradient steps. It is finite because the vanishing facet variables determine each visited vertex. The normalized strict path supplies a length in that set.",
+          "reference": "§8, p. 174, (36), with Ξ defined on pp. 171–172. For each d > 0, the simplex height of class (d, 2d) is at least 2^d − 1. The model ranges over compact full-dimensional real polytopes with 2d geometric facets and d incident facets at each vertex. A step takes a positive maximum of the objective gains per unit increase of the entering facet variable, permitting ties. The normalized strict path supplies an attained length in this class.",
           "declaration": "UWCommons.KleeMinty.two_pow_sub_one_le_realSimplexHeight",
           "file": "UWCommons/KleeMinty/RealSimplex.lean"
+        },
+        {
+          "reference": "§8, pp. 174–175, consequence of (36) for a linear-in-n bound on Ξ(n−m,n). Specializing to n = 2m, any such coefficient γ satisfies γ(m) ≥ (2^m−1)/(2m) for m ≥ 2.",
+          "declaration": "UWCommons.KleeMinty.simplexHeight_factor_lower_bound",
+          "file": "UWCommons/KleeMinty/FuelBound.lean"
         },
         {
           "reference": "§8, pp. 174–175, polynomial-budget consequences of (36) for the slack-start implementation. Absence of a polynomial pivot bound. For every natural C and k, some positive-dimensional Chvátal instance exhausts every budget up to C(d+1)^k. The proof combines Mathlib’s exponential growth estimate with Frontier’s dantzigRun_kleeMinty.",
@@ -266,7 +286,7 @@
           "file": "UWCommons/KleeMinty/FuelBound.lean"
         },
         {
-          "reference": "§8, p. 175, the final consequence of (36). If Ξ(n − m, n) ≤ γ(m)n for all positive m and n > m + 1, then for each real polynomial p one has γ(m) > p(m) at all sufficiently large m. The proof specializes to n = 2m.",
+          "reference": "§8, pp. 174–175, polynomial growth consequence of the diagonal bound from (36). If Ξ(n − m, n) ≤ γ(m)n for all positive m and n > m + 1, then for each real polynomial p one has γ(m) > p(m) at all sufficiently large m.",
           "declaration": "UWCommons.KleeMinty.eventually_polynomial_lt_simplexHeight_factor",
           "file": "UWCommons/KleeMinty/FuelBound.lean"
         }
@@ -282,7 +302,7 @@
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
         {
-          "reference": "Chapter 4, Klee–Minty example. The lower triangular linear equivalence maps the entire imported matrix feasible region onto the normalized cube. Its forward map divides each weighted prefix sum by 100^i, and its inverse subtracts one tenth of the preceding normalized coordinate before multiplying by 100^i. All indices are zero based.",
+          "reference": "Chapter 4, Klee–Minty example. The lower triangular linear equivalence maps the entire imported matrix feasible region onto the normalized cube. Its forward map divides each weighted prefix sum by 100^i, and its inverse subtracts one tenth of the preceding normalized coordinate before multiplying by 100^i. All indices are zero based. Pinned program definition: https://github.com/cslib-community/cslib-frontier/blob/3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c/CslibFrontier/Algorithms/Lean/Simplex/KleeMinty.lean#L94-L104.",
           "declaration": "UWCommons.KleeMinty.Chvatal.normalization_image_feasibleSet",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },

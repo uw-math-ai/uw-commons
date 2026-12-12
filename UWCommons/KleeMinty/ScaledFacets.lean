@@ -148,18 +148,18 @@ theorem scaledFacetVariable_zero_face (j : Fin n × Bool) (hw : w j.1 ≠ 0) :
 
 /-- Every geometric facet is the zero set on the cube of exactly one scaled variable. -/
 theorem isFacet_iff_existsUnique_scaledFacetVariable (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (hw : ∀ i, 0 < w i) {F : Set (Fin n → K)} :
+    (hw : ∀ i, w i ≠ 0) {F : Set (Fin n → K)} :
     IsFacet ε F ↔ ∃! u, F = {x ∈ feasibleSet ε n | scaledFacetVariable ε w u x = 0} := by
   rw [isFacet_iff_singleBoundFace hε₀ hε]
   constructor
   · rintro ⟨j, rfl⟩
-    refine ⟨facetIndex n j, (scaledFacetVariable_zero_face j (hw j.1).ne').symm, ?_⟩
+    refine ⟨facetIndex n j, (scaledFacetVariable_zero_face j (hw j.1)).symm, ?_⟩
     intro u hu
     obtain ⟨k, rfl⟩ := (facetIndex n).surjective u
-    rw [scaledFacetVariable_zero_face k (hw k.1).ne'] at hu
+    rw [scaledFacetVariable_zero_face k (hw k.1)] at hu
     exact congrArg (facetIndex n) (singleBoundFace_injective hε₀ hε hu.symm)
   · rintro ⟨u, hF, _⟩
     obtain ⟨j, rfl⟩ := (facetIndex n).surjective u
-    exact ⟨j, hF.trans (scaledFacetVariable_zero_face j (hw j.1).ne')⟩
+    exact ⟨j, hF.trans (scaledFacetVariable_zero_face j (hw j.1))⟩
 
 end UWCommons.KleeMinty.DeformedCube

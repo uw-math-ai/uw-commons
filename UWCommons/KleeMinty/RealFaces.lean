@@ -17,6 +17,17 @@ public section
 
 open Set UWCommons.KleeMinty.ConvexGeometry
 
+namespace UWCommons.KleeMinty.ConvexGeometry
+
+/-- The codimension-one face predicates agree on real polytopes. -/
+theorem isFacetOf_iff_isFacet {d : ℕ} {P F : Set (Fin d → ℝ)} (hP : Convex.IsPolytope P) :
+    IsFacetOf ℝ P F ↔ Convex.IsFacet P F := by
+  rw [IsFacetOf, IsProperFaceOf, Convex.isFacet_iff, hP.isFace_iff_convex_and_isExtreme]
+  simp only [Convex.affineDim_eq_finrank_direction_affineSpan]
+  tauto
+
+end UWCommons.KleeMinty.ConvexGeometry
+
 namespace UWCommons.KleeMinty.DeformedCube
 
 variable {n : ℕ} {ε : ℝ} {F : Set (Fin n → ℝ)}
@@ -75,14 +86,8 @@ theorem affineDim_feasibleSet (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
 /-- The maximal proper faces used for the ordered-field model are exactly
 the exposed codimension-one faces in PaperLib's real polytope API. -/
 theorem paperLib_isFacet_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
-    Convex.IsFacet (feasibleSet ε n) F ↔ IsFacet ε F := by
-  rw [Convex.isFacet_iff, paperLib_isFace_iff hε₀ hε, affineDim_feasibleSet hε₀ hε,
-    Convex.affineDim_eq_finrank_direction_affineSpan]
-  refine ⟨fun ⟨hF, hne, _, hdim⟩ => ?_, fun h => ?_⟩
-  · exact (isFacet_iff_finrank_direction_add_one hε₀ hε ⟨F, hne, hF⟩).mpr hdim
-  · obtain ⟨hne, hconv, hext, hproper⟩ := h.1
-    exact ⟨⟨hconv, hext⟩, hne, hproper,
-      (isFacet_iff_finrank_direction_add_one hε₀ hε ⟨F, hne, hconv, hext⟩).mp h⟩
+    Convex.IsFacet (feasibleSet ε n) F ↔ IsFacet ε F :=
+  (isFacetOf_iff_isFacet (isPolytope_feasibleSet hε₀ hε)).symm.trans (isFacetOf_feasibleSet_iff hε₀ hε)
 
 /-- The exposed one-dimensional faces of the real cube are precisely its edge segments. -/
 theorem paperLib_isEdge_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :

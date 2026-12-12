@@ -52,46 +52,6 @@ private theorem choice_eq_of_tight {x : Fin n → K} {i : Fin n}
   · exact (hwidth.ne' heq).elim
   · rfl
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- To determine a coordinate, it suffices that each coordinate up to it
-agrees or has a common active bound. -/
-theorem coord_eq_of_eq_or_activeBounds {x y : Fin n → K} (i : Fin n)
-    (h : ∀ j ≤ i, x j = y j ∨ ∃ c,
-      (j, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x ∧
-      (j, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold y) :
-    x i = y i := by
-  have step (j : Fin n) (hb : lowerBound ε j x = lowerBound ε j y)
-      (hj : x j = y j ∨ ∃ c, Tight ε x j c ∧ Tight ε y j c) : x j = y j := by
-    rcases hj with heq | ⟨c, hx, hy⟩
-    · exact heq
-    · have hbound := mem_activeSet_iff_bound.mp hx
-      rw [hb] at hbound
-      exact hbound.trans (mem_activeSet_iff_bound.mp hy).symm
-  cases n with
-  | zero => exact i.elim0
-  | succ n =>
-    induction i using Fin.induction with
-    | zero => exact step 0 (by simp only [lowerBound_zero]) (h 0 le_rfl)
-    | succ i ih =>
-      have hp := ih (fun j hj => h j (hj.trans Fin.castSucc_lt_succ.le))
-      exact step i.succ (by simp only [lowerBound_succ, hp]) (h i.succ le_rfl)
-
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- A common tight bound at every earlier coordinate determines the lower bound here. -/
-theorem lowerBound_eq_of_tight_before {x y : Fin n → K} (i : Fin n)
-    (h : ∀ j < i, ∃ c, (j, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x ∧
-      (j, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold y) :
-    lowerBound ε i x = lowerBound ε i y := by
-  cases n with
-  | zero => exact i.elim0
-  | succ n =>
-    cases i using Fin.cases with
-    | zero => simp only [lowerBound_zero]
-    | succ i =>
-      rw [lowerBound_succ, lowerBound_succ]
-      exact congrArg (lowerEndpointOver ε) (coord_eq_of_eq_or_activeBounds i.castSucc
-        (fun j hj => Or.inr (h j (hj.trans_lt Fin.castSucc_lt_succ))))
-
 /-- The extreme points of the deformed cube are exactly the endpoint points. -/
 theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → K} :
     x ∈ (feasibleSet ε n).extremePoints K ↔ ∃ choices, endpointPointOver ε choices = x := by

@@ -27,7 +27,7 @@ open DeformedCube
 variable {n N : ℕ}
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-@[simp] theorem vertexDictionary_zero (n : ℕ) :
+theorem vertexDictionary_zero (n : ℕ) :
     vertexDictionary (K := K) n 0 = initialDictionary (K := K) n :=
   slackDictionary_kleeMinty.symm
 

@@ -206,7 +206,7 @@ theorem reflected_hamiltonian_simplex_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) 
       presentation := fun x => (forall_scaledFacetVariable_nonneg_iff (reflectedFacetWeight_pos hε₀) x).symm
       variable_isFacet := ?_
       facet_variables := fun _ => (isFacetOf_feasibleSet_iff hε₀.le hε).trans
-        (isFacet_iff_existsUnique_scaledFacetVariable hε₀.le hε (reflectedFacetWeight_pos hε₀)) }
+        (isFacet_iff_existsUnique_scaledFacetVariable hε₀.le hε (fun i => (reflectedFacetWeight_pos hε₀ i).ne')) }
   · intro i
     exact (reflected_symmetric_simplex_step hε₀ hε i.isLt).1
   · simp_rw [isFacetOf_feasibleSet_iff hε₀.le hε]

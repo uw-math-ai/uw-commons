@@ -233,7 +233,7 @@ abbrev endpointPoint (ε : ℚ) : {n : ℕ} → (Fin n → Bool) → (Fin n → 
 
 /-- Each subsequent rational coordinate selects an endpoint of the interval given by its
 predecessor. -/
-@[simp] theorem endpointPoint_succ (ε : ℚ) {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n) :
+theorem endpointPoint_succ (ε : ℚ) {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n) :
     endpointPoint ε choices i.succ =
       if choices i.succ then upperEndpoint ε (endpointPoint ε choices i.castSucc)
       else lowerEndpoint ε (endpointPoint ε choices i.castSucc) :=

@@ -186,6 +186,12 @@ theorem _root_.UWCommons.KleeMinty.reflectedVertex_eq_dantzig_vertex (hN : N < 2
     reflectedVertex (1 / 10) n N = vertex (K := K) n N :=
   (vertex_eq_endpointPoint hN).symm
 
+/-- Each visit of the actual run, through termination, is the corresponding
+vertex of the reflected path. -/
+theorem _root_.UWCommons.KleeMinty.normalizedVisit_eq_reflectedVertex (hN : N < 2 ^ n) :
+    normalizedVisit (K := K) n N = reflectedVertex (1 / 10) n N :=
+  (normalizedVisit_eq_vertex hN).trans (reflectedVertex_eq_dantzig_vertex hN).symm
+
 /-- The last coordinate of the projected dictionary vertices strictly increases. -/
 theorem vertex_last_lt_of_lt {a b : ℕ} (hab : a < b) (hb : b < 2 ^ (n + 1)) :
     vertex (K := K) (n + 1) a (Fin.last n) < vertex (K := K) (n + 1) b (Fin.last n) := by
@@ -649,18 +655,19 @@ theorem normalized_symmetric_simplex_path (n : ℕ) :
           (normalizedVisit (K := K) d k) (normalizedVisit (K := K) d (k + 1)) ∧
         IsStrictSimplexStep P (-objective) dictionaryFacetVariable
           (normalizedVisit (K := K) d (k + 1)) (normalizedVisit (K := K) d k) := by
-  have hw := normalized_dantzig_worst_case (K := K) (n + 1)
+  have hpath (k : Fin (2 ^ (n + 1))) :
+      normalizedVisit (K := K) (n + 1) k = reflectedVertex (1 / 10 : K) (n + 1) k :=
+    normalizedVisit_eq_reflectedVertex k.isLt
+  obtain ⟨hvisits, _, hmono, _, _⟩ := reflected_hamiltonian_path
+    (ε := (1 / 10 : K)) (by norm_num) (by norm_num) n
   refine ⟨?_, ?_, ?_⟩
-  · intro y
-    rw [hw.extreme_iff]
-    exact ⟨fun ⟨k, hk⟩ => ⟨k, hk, fun j hj => hw.distinct (hj.trans hk.symm)⟩,
-      fun ⟨k, hk, _⟩ => ⟨k, hk⟩⟩
-  · intro a b hab
-    exact hw.improving hab b.isLt (Fin.last n) rfl
+  · simp_rw [hpath]
+    exact hvisits
+  · simp_rw [hpath]
+    exact hmono
   · intro k hk
-    have hk' : k < 2 ^ (n + 1) := by omega
-    have hnext : k + 1 < 2 ^ (n + 1) := by omega
-    rw [normalizedVisit_eq_vertex hnext, normalizedVisit_eq_vertex hk']
+    rw [normalizedVisit_eq_vertex (by omega : k + 1 < 2 ^ (n + 1)),
+      normalizedVisit_eq_vertex (by omega : k < 2 ^ (n + 1))]
     exact Chvatal.vertex_symmetric_simplex_step hk
 
 /-- The projection of Frontier's Dantzig run is a strict Hamiltonian simplex path.
@@ -677,29 +684,26 @@ theorem normalized_hamiltonian_simplex_path (n : ℕ) :
     funext i
     have hi := i.isLt
     have hpos := Nat.two_pow_pos (n + 1)
-    have hlt : i.val < 2 ^ (n + 1) := by omega
-    rw [normalizedVisit_eq_vertex hlt, reflectedVertex_eq_dantzig_vertex hlt]
+    exact normalizedVisit_eq_reflectedVertex (by omega)
   rw [hpaths]
   have h := reflected_hamiltonian_simplex_path (ε := (1 / 10 : K)) (by norm_num) (by norm_num) n
   dsimp only at h
   rw [Chvatal.reflectedFacetWeight_tenth] at h
   exact h
 
-/-- The normalized run attains the maximum possible length on its cube.
-Any strict geometric simplex path on this cube, with any affine objective and
-facet variables indexed by `Fin (d + d)`, is bounded by the same number of
-vertices minus one. This indexing matches the two facet variables per
-coordinate of the attaining Chvátal path. The upper bound itself follows
-from `GeometricSimplexPath.length_lt_ncard` for any variable index type. -/
+/-- The normalized run attains the maximum possible length on its cube, even
+among paths permitting ties. Any simplex path on this cube with an affine
+objective and `d + d` facet variables is bounded by the number of vertices
+minus one. -/
 theorem isGreatest_normalized_simplex_path_length (n : ℕ) :
     let d := n + 1
     let P := feasibleSet (1 / 10 : K) d
     IsGreatest {k : ℕ | ∃ (objective : (Fin d → K) →ᵃ[K] K)
         (facetVar : Fin (d + d) → (Fin d → K) →ᵃ[K] K)
-        (path : Fin (k + 1) → Fin d → K), GeometricSimplexPath P objective facetVar path}
+        (path : Fin (k + 1) → Fin d → K), SimplexPath P objective facetVar path}
       (2 ^ d - 1) := by
   dsimp only
-  refine ⟨⟨_, _, _, (normalized_hamiltonian_simplex_path (K := K) n).toGeometricSimplexPath⟩, ?_⟩
+  refine ⟨⟨_, _, _, (normalized_hamiltonian_simplex_path (K := K) n).toGeometricSimplexPath.toSimplexPath⟩, ?_⟩
   rintro k ⟨_, _, _, hpath⟩
   have hlt := hpath.length_lt_ncard (finite_extremePoints Chvatal.tenth_nonneg Chvatal.tenth_lt_half)
   rw [ncard_extremePoints Chvatal.tenth_nonneg Chvatal.tenth_lt_half] at hlt
