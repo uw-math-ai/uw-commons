@@ -9,25 +9,18 @@ public section
 
 namespace UWCommons.KleeMinty.ConvexGeometry
 
-section
-
-variable {K E : Type*} [Semiring K] [PartialOrder K] [IsOrderedRing K]
-  [AddCommMonoid E] [Module K E]
+variable {K E : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+  [AddCommGroup E] [Module K E]
 
 /-- Two points are joined by an edge of `P` when their segment is a
 nondegenerate face. Convexity of the segment is automatic. -/
-@[expose] def SegmentAdjacent (K : Type*) [Semiring K] [PartialOrder K] [IsOrderedRing K]
+@[expose] def SegmentAdjacent (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     [Module K E] (P : Set E) (x y : E) : Prop :=
   x ≠ y ∧ IsExtreme K P (segment K x y)
 
 theorem SegmentAdjacent.symm {P : Set E} {x y : E} (h : SegmentAdjacent K P x y) :
     SegmentAdjacent K P y x :=
   ⟨h.1.symm, segment_symm K x y ▸ h.2⟩
-
-end
-
-variable {K E : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-  [AddCommGroup E] [Module K E]
 
 private theorem left_mem_extremePoints_segment {x y : E} (hxy : x ≠ y) :
     x ∈ (segment K x y).extremePoints K := by

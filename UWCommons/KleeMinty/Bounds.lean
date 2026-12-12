@@ -112,4 +112,17 @@ theorem endpointPoint_eq_bound (choices : Fin n → Bool) (i : Fin n) :
       simp only [endpointPointOver_zero, lowerBound_zero, sub_zero]
     | succ i => simp only [endpointPointOver_succ, lowerBound_succ, upperEndpointOver]
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- Tightness at all the selected bounds determines the endpoint point. -/
+theorem eq_endpointPoint_of_eq_bound {x : Fin n → K} (choices : Fin n → Bool)
+    (h : ∀ i, x i = if choices i then 1 - lowerBound ε i x else lowerBound ε i x) :
+    x = endpointPointOver ε choices := by
+  funext i
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    induction i using Fin.induction with
+    | zero => rw [h 0, endpointPoint_eq_bound, lowerBound_zero, lowerBound_zero]
+    | succ i ih => rw [h i.succ, endpointPoint_eq_bound, lowerBound_succ, lowerBound_succ, ih]
+
 end UWCommons.KleeMinty.DeformedCube

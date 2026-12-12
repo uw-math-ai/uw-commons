@@ -195,30 +195,6 @@ theorem adjacent_iff_exists_choices (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
   · rintro ⟨a, b, rfl, rfl, h⟩
     exact (adjacent_endpointPoint_iff hε₀ hε a b).mpr h
 
-/-- Flipping any one choice moves from an endpoint point to an adjacent vertex. -/
-theorem adjacent_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) (i : Fin n) :
-    Adjacent ε (endpointPointOver ε a) (endpointPointOver ε (flipChoice a i)) :=
-  (adjacent_endpointPoint_iff hε₀ hε _ _).mpr
-    ⟨i, by simpa only [flipChoice_same] using (Bool.not_ne_self (a i)).symm,
-      fun _ hj => (flipChoice_of_ne a hj).symm⟩
-
-/-- The neighbors of an endpoint vertex are precisely its single-choice flips. -/
-theorem adjacent_endpointPoint_iff_exists_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (a : Fin n → Bool) (y : Fin n → K) :
-    Adjacent ε (endpointPointOver ε a) y ↔
-      ∃ i, endpointPointOver ε (flipChoice a i) = y := by
-  constructor
-  · intro hy
-    obtain ⟨b, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hy.mem_extremePoints.2
-    obtain ⟨i, hi, hsame⟩ := (adjacent_endpointPoint_iff hε₀ hε a b).mp hy
-    refine ⟨i, congrArg (endpointPointOver ε) (funext fun j => ?_)⟩
-    rcases eq_or_ne j i with rfl | hj
-    · rw [flipChoice_same]
-      exact (Bool.eq_not_iff.mpr hi.symm).symm
-    · rw [flipChoice_of_ne a hj, hsame j hj]
-  · rintro ⟨i, rfl⟩
-    exact adjacent_flipChoice hε₀ hε a i
-
 end UWCommons.KleeMinty.DeformedCube
 
 namespace UWCommons.KleeMinty
@@ -242,7 +218,7 @@ path has at most one edge fewer than the cube has vertices. -/
 theorem IncreasingEdgePath.length_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {objective : (Fin n → K) →ₗ[K] K} {k : ℕ} {p : Fin (k + 1) → Fin n → K}
     (hp : IncreasingEdgePath ε objective p) : k ≤ 2 ^ n - 1 := by
-  have hcard := path_length_lt_ncard (finite_extremePoints hε₀ hε) hp.1 hp.2.1
+  have hcard := PathLength.path_length_lt_ncard (finite_extremePoints hε₀ hε) hp.1 hp.2.1
   rw [ncard_extremePoints hε₀ hε] at hcard
   exact Nat.le_sub_one_of_lt hcard
 

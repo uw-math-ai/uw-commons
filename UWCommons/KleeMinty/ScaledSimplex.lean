@@ -11,14 +11,12 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # Symmetric simplex paths for arbitrary deformation
 
-In the normalized cube of Klee and Minty, *How Good Is the Simplex Algorithm?*,
-§4, pp. 162–164, the last coordinate orders the vertices by reflected Gray code.
-Scaling each pair of facet variables at zero-based coordinate `i` by
-`(ε ^ (2 * i))⁻¹` makes the smallest improving coordinate the unique
+In the normalized cube the last coordinate orders the vertices by reflected
+Gray code. Scaling each pair of facet variables at zero-based coordinate `i`
+by `(ε ^ (2 * i))⁻¹` makes the smallest improving coordinate the unique
 largest-gradient choice. The same scales work in reverse for the negated
-objective, as in the symmetric simplex construction in §7, pp. 172–173,
-equations (31) and (33)–(35). These locators are inherited and unverified
-against the source scan.
+objective. This gives the symmetric simplex path of the normalized cube family
+associated with Klee and Minty's *How Good Is the Simplex Algorithm?*.
 -/
 
 public section
@@ -31,32 +29,6 @@ open DeformedCube
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {n : ℕ} {ε : K} {w : Fin n → K}
-
-/-- The variable released by a choice flip increases by the interval width
-in the units set by the weight of that coordinate. -/
-theorem DeformedCube.scaledFacetVariable_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (a : Fin n → Bool) (i : Fin n) :
-    scaledFacetVariable ε w (facetIndex n (i, a i)) (endpointPointOver ε (flipChoice a i)) =
-      w i * |endpointPointOver ε (flipChoice a i) i - endpointPointOver ε a i| := by
-  let x := endpointPointOver ε a
-  let y := endpointPointOver ε (flipChoice a i)
-  have hbound : lowerBound ε i y = lowerBound ε i x := lowerBound_endpointPoint_flipChoice a i
-  have hx : x i = if a i then 1 - lowerBound ε i x else lowerBound ε i x :=
-    endpointPoint_eq_bound a i
-  have hy : y i = if flipChoice a i i then 1 - lowerBound ε i y else lowerBound ε i y :=
-    endpointPoint_eq_bound (flipChoice a i) i
-  have hwidth := lowerBound_lt_upperBound hε₀ hε (endpointPoint_feasible_of_lt_half hε₀ hε a) i
-  change scaledFacetVariable ε w (facetIndex n (i, a i)) y = w i * |y i - x i|
-  rw [flipChoice_same, hbound] at hy
-  cases h : a i
-  · simp only [h, Bool.not_false, Bool.false_eq_true, ite_false, ite_true] at hx hy
-    rw [scaledFacetVariable_lower, hbound, ← hx, abs_of_pos (sub_pos.mpr (by
-      rw [hx, hy]
-      exact hwidth))]
-  · simp only [h, Bool.not_true, Bool.false_eq_true, ite_false, ite_true] at hx hy
-    rw [scaledFacetVariable_upper, hbound, ← hx, abs_sub_comm, abs_of_pos (sub_pos.mpr (by
-      rw [hx, hy]
-      exact hwidth))]
 
 /-- In scaled facet units the absolute gradient toward a one-choice neighbor
 depends only on the flipped coordinate. -/

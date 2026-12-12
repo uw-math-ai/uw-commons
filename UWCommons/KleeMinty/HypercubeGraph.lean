@@ -36,6 +36,29 @@ noncomputable def hypercubeGraphIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
   unfold hypercubeGraphIso
   exact endpointVertexEquiv_apply_val hε₀ hε a
 
+/-- The neighbors of an endpoint vertex are precisely its single-choice flips. -/
+theorem adjacent_endpointPoint_iff_exists_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : Fin n → Bool) (y : Fin n → K) :
+    Adjacent ε (endpointPointOver ε a) y ↔
+      ∃ i, endpointPointOver ε (flipChoice a i) = y := by
+  let e := hypercubeGraphIso (n := n) hε₀ hε
+  constructor
+  · intro hy
+    obtain ⟨b, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hy.mem_extremePoints.2
+    have hb : (vertexGraph ε n).Adj (e a) (e b) := by
+      simpa only [vertexGraph_adj, e, hypercubeGraphIso_apply_val] using hy
+    obtain ⟨i, hi⟩ := SimpleGraph.hypercubeGraph_adj_iff_exists_update_not.mp (e.map_adj_iff.mp hb)
+    exact ⟨i, congrArg (endpointPointOver ε) hi.symm⟩
+  · rintro ⟨i, rfl⟩
+    have hadj : (vertexGraph ε n).Adj (e a) (e (flipChoice a i)) := e.map_adj_iff.mpr
+      (SimpleGraph.hypercubeGraph_adj_iff_exists_update_not.mpr ⟨i, rfl⟩)
+    simpa only [vertexGraph_adj, e, hypercubeGraphIso_apply_val] using hadj
+
+/-- Flipping any one choice moves from an endpoint point to an adjacent vertex. -/
+theorem adjacent_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) (i : Fin n) :
+    Adjacent ε (endpointPointOver ε a) (endpointPointOver ε (flipChoice a i)) :=
+  (adjacent_endpointPoint_iff_exists_flipChoice hε₀ hε a _).mpr ⟨i, rfl⟩
+
 /-- The graph distance is the number of endpoint choices that differ. -/
 theorem dist_vertexGraph (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b : Fin n → Bool) :
     (vertexGraph ε n).dist (endpointVertexEquiv hε₀ hε a) (endpointVertexEquiv hε₀ hε b) =

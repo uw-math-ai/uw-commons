@@ -10,9 +10,8 @@ import Mathlib.Tactic.NormNum
 
 Samuel Schlesinger's Cslib Frontier development is licensed under Apache 2.0.
 At revision `3edaa3e`, the definitions `flipped`, `var`, `pair`, `cost` and
-`bitSign` are public with unexposed bodies. This module provides the encoding
-equations and the reduced-cost magnitude needed by the normalized dictionary
-proofs.
+`bitSign` are public with unexposed bodies. The local `import all` gives access to those five bodies.
+The proofs use their defining equations and the public dictionary API.
 -/
 
 public section
@@ -31,8 +30,8 @@ theorem frontier_var_eq {n : ℕ} (i : Fin n) (b : Bool) :
 
 private theorem frontier_pair_eq {n : ℕ} (u : Fin (n + n)) : pair u = variablePair u := by
   cases u using Fin.addCases with
-  | left i => exact (pair_castAdd i).trans (variablePair_castAdd i).symm
-  | right i => exact (pair_natAdd i).trans (variablePair_natAdd i).symm
+  | left i => rw [variablePair_castAdd, pair, Fin.append_left, id]
+  | right i => rw [variablePair_natAdd, pair, Fin.append_right, id]
 
 /-- Frontier's explicit reduced cost differs from the indicated power of ten
 by two signs. Its variable pair is the corresponding normalized coordinate. -/

@@ -1,6 +1,6 @@
 module
 
-public import UWCommons.KleeMinty.Graph
+public import UWCommons.KleeMinty.HypercubeGraph
 public import UWCommons.KleeMinty.Objective
 public import UWCommons.KleeMinty.GrayCode
 import Mathlib.Data.Fin.VecNotation

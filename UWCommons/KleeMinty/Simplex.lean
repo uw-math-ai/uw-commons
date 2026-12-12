@@ -18,9 +18,8 @@ The normalized instance gives the exponential pivot count of Klee and Minty,
 *How Good Is the Simplex Algorithm?*, *Inequalities III* (1972), pp. 159–175
 ([source scan][KleeMinty]), using the program attributed to Chvátal's
 *Linear Programming*, Chapter 4, in Samuel Schlesinger's Cslib Frontier
-development. The inherited locators are §4, pp. 162–164, for the reflected
-cube path, §7, pp. 171–174, for the pivot rule, and §8, p. 174, equation (36),
-for the bound. These locators are unverified against the scan.
+development. The real witness has dimension `n` and `2 * n` facets, giving
+the cube case of the paper's simplex-path lower bound.
 
 In every dimension the all-slack start takes exactly `2 ^ n - 1` pivots.
 The path traverses edges of the normalized cube at `ε = 1/10` and visits
@@ -222,6 +221,16 @@ theorem dantzigStep_edge (hN : N < 2 ^ n - 1) :
     ← reflectedVertex_eq_dantzig_vertex (by omega : N + 1 < 2 ^ n)]
   exact adjacent_reflectedVertex_succ tenth_nonneg tenth_lt_half hN
 
+/-- When the selected step is the supplied pivot, it reaches the next indexed
+dictionary and traverses a geometric edge. -/
+theorem pivot_eq_next_and_adjacent (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
+    (hstep : (vertexDictionary (K := K) n N).dantzigStep = .pivot r s) :
+    (vertexDictionary (K := K) n N).pivot r s = vertexDictionary (K := K) n (N + 1) ∧
+      Adjacent (1 / 10) (vertex (K := K) n N) (vertex (K := K) n (N + 1)) := by
+  obtain ⟨r', s', hstep', hpivot, hadj⟩ := dantzigStep_edge (K := K) hN
+  obtain ⟨rfl, rfl⟩ := Step.pivot.inj (hstep.symm.trans hstep')
+  exact ⟨hpivot, hadj⟩
+
 /-- The leaving and entering variables lie in the pair of the lowest zero bit.
 In the normalized geometry this is precisely the endpoint choice that flips. -/
 theorem dantzigStep_at_first_zero_bit (hN : N < 2 ^ n) {i : Fin n}
@@ -239,8 +248,7 @@ theorem dantzigStep_sweeps_edge (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
     0 < (vertexDictionary (K := K) n N).ratio s r ∧
       segment K (vertex (K := K) n N) (vertex (K := K) n (N + 1)) =
         dictionaryRayPoint (vertexDictionary (K := K) n N) s '' Icc 0 ((vertexDictionary (K := K) n N).ratio s r) := by
-  obtain ⟨r', s', hstep', hp, hadj⟩ := dantzigStep_edge (K := K) hN
-  obtain ⟨rfl, rfl⟩ := Step.pivot.inj (hstep.symm.trans hstep')
+  obtain ⟨hp, hadj⟩ := pivot_eq_next_and_adjacent hN hstep
   obtain ⟨he, hl⟩ := (vertexDictionary (K := K) n N).dantzigStep_eq_pivot_iff.mp hstep
   have hs := ((vertexDictionary (K := K) n N).dantzigEntering_eq_some_iff.mp he).1
   obtain ⟨hr, hc, _, _⟩ := (vertexDictionary (K := K) n N).blandLeaving_eq_some_iff.mp hl
@@ -262,8 +270,7 @@ theorem dantzigStep_strictly_minimizes_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n 
     ∀ u ∈ D.basis, u ≠ r → D.coeff u s < 0 → D.ratio s r < D.ratio s u := by
   let D := vertexDictionary (K := K) n N
   change ∀ u ∈ D.basis, u ≠ r → D.coeff u s < 0 → D.ratio s r < D.ratio s u
-  obtain ⟨r', s', hstep', hp, hadj⟩ := dantzigStep_edge (K := K) hN
-  obtain ⟨rfl, rfl⟩ := Step.pivot.inj (hstep.symm.trans hstep')
+  obtain ⟨hp, hadj⟩ := pivot_eq_next_and_adjacent hN hstep
   obtain ⟨he, hl⟩ := D.dantzigStep_eq_pivot_iff.mp hstep
   have hs := (D.dantzigEntering_eq_some_iff.mp he).1
   obtain ⟨hr, hc, _, _⟩ := D.blandLeaving_eq_some_iff.mp hl
@@ -432,8 +439,7 @@ theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) 
         ∀ u ∉ (vertexDictionary (K := K) (n + 1) N).basis, 0 < liftDictionary y u →
           nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y ≤
             nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) s (vertex (K := K) (n + 1) (N + 1)) := by
-  obtain ⟨r', s', hs', hp, hadj⟩ := dantzigStep_edge (K := K) hN
-  obtain ⟨rfl, rfl⟩ := Step.pivot.inj (hstep.symm.trans hs')
+  obtain ⟨hp, hadj⟩ := pivot_eq_next_and_adjacent hN hstep
   obtain ⟨he, hl⟩ := (vertexDictionary (K := K) (n + 1) N).dantzigStep_eq_pivot_iff.mp hstep
   obtain ⟨hs, _, hmax, _⟩ := (vertexDictionary (K := K) (n + 1) N).dantzigEntering_eq_some_iff.mp he
   obtain ⟨hr, hc, _, _⟩ := (vertexDictionary (K := K) (n + 1) N).blandLeaving_eq_some_iff.mp hl

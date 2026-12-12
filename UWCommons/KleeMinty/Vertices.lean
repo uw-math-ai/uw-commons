@@ -10,9 +10,7 @@ public import UWCommons.KleeMinty.Convex
 
 Victor Klee and George J. Minty, *How Good Is the Simplex Algorithm?*,
 UW Mathematics Technical Report 22 (1970). The proceedings version appeared in
-*Inequalities III* (1972), pp. 159–175 ([source scan][KleeMinty]). The inherited
-locators, unverified against the scan, are §2, p. 160, for vertices and
-§4, pp. 162–164, for the deformed cube.
+*Inequalities III* (1972), pp. 159–175 ([source scan][KleeMinty]).
 
 The first coordinate varies over `[0, 1]` and each subsequent coordinate over
 `[ε * x, 1 - ε * x]`, where `x` is its predecessor. Every extreme point is
@@ -93,15 +91,6 @@ theorem lowerBound_eq_of_tight_before {x y : Fin n → K} (i : Fin n)
       rw [lowerBound_succ, lowerBound_succ]
       exact congrArg (lowerEndpointOver ε) (coord_eq_of_eq_or_activeBounds i.castSucc
         (fun j hj => Or.inr (h j (hj.trans_lt Fin.castSucc_lt_succ))))
-
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- Tightness at all the selected bounds determines the endpoint point. -/
-theorem eq_endpointPoint_of_eq_bound {x : Fin n → K} (choices : Fin n → Bool)
-    (h : ∀ i, x i = if choices i then 1 - lowerBound ε i x else lowerBound ε i x) :
-    x = endpointPointOver ε choices := by
-  funext i
-  exact coord_eq_of_eq_or_activeBounds i fun j _ =>
-    Or.inr ⟨choices j, mem_activeSet_iff_bound.mpr (h j), endpointPoint_bound_active choices j⟩
 
 /-- The extreme points of the deformed cube are exactly the endpoint points. -/
 theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → K} :

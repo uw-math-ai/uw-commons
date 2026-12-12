@@ -6,7 +6,7 @@ public import Mathlib.Data.Set.Card
 
 public section
 
-namespace UWCommons.KleeMinty
+namespace UWCommons.KleeMinty.PathLength
 
 /-- A strictly increasing objective along a path gives distinct visits.
 The number of edges is strictly below the cardinality of the visit space. -/
@@ -27,4 +27,4 @@ theorem path_length_lt_ncard {V A : Type*} [Preorder A] {s : Set V} {length : â„
   have h : StrictMono ((fun v : s => objective v.val) âˆ˜ visitInSet) := hmono
   simpa only [Nat.card_coe_set_eq] using path_length_lt_card h
 
-end UWCommons.KleeMinty
+end UWCommons.KleeMinty.PathLength

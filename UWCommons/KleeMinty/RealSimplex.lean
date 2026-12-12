@@ -10,8 +10,11 @@ The Klee–Minty simplex-path lower bound `Ξ(d, 2d) ≥ 2 ^ d - 1` asks for
 a full-dimensional simple real polytope with `2 * d` facets supporting
 a simplex path of at least `2 ^ d - 1` steps in each positive dimension `d`.
 The normalized simplex trajectory supplies a witness of exactly that length.
-The inherited locator in Klee and Minty's *How Good Is the Simplex Algorithm?*
-is §8, p. 174, equation (36), unverified against the source scan.
+This is the `(d, 2d)` case of the simplex-path lower bound in Victor Klee and
+George J. Minty's *How Good Is the Simplex Algorithm?*, *Inequalities III*
+(1972), pp. 159–175 ([source scan][KleeMinty]).
+
+[KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
 
 public section

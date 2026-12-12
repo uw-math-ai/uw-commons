@@ -2,7 +2,7 @@ module
 
 public import UWCommons.KleeMinty.Bounds
 public import UWCommons.KleeMinty.EndpointChoices
-import UWCommons.KleeMinty.Vertices
+import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Ring
 
 /-! # Coordinate changes under a flip of one endpoint choice -/
@@ -18,11 +18,19 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Flipping a choice leaves the interval at the flipped coordinate unchanged. -/
 theorem lowerBound_endpointPoint_flipChoice (a : Fin n → Bool) (i : Fin n) :
     lowerBound ε i (endpointPointOver ε (flipChoice a i)) = lowerBound ε i (endpointPointOver ε a) := by
-  apply lowerBound_eq_of_tight_before i
-  intro j hj
-  refine ⟨a j, ?_, endpointPoint_bound_active a j⟩
-  simpa only [flipChoice_of_ne a hj.ne] using
-    (endpointPoint_bound_active (ε := ε) (flipChoice a i) j)
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    have hprefix (j : Fin (n + 1)) (hj : j < i) :
+        endpointPointOver ε (flipChoice a i) j = endpointPointOver ε a j := by
+      induction j using Fin.induction with
+      | zero => rw [endpointPointOver_zero, endpointPointOver_zero, flipChoice_of_ne a hj.ne]
+      | succ j ih =>
+        rw [endpointPointOver_succ, endpointPointOver_succ, flipChoice_of_ne a hj.ne,
+          ih (Fin.castSucc_lt_succ.trans hj)]
+    cases i using Fin.cases with
+    | zero => simp only [lowerBound_zero]
+    | succ j => rw [lowerBound_succ, lowerBound_succ, hprefix _ Fin.castSucc_lt_succ]
 
 /-- Beyond the flipped coordinate, each successive interval multiplies the
 absolute change by the deformation parameter. -/

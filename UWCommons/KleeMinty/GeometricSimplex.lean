@@ -80,7 +80,7 @@ uses at most one fewer edge than there are vertices. -/
 theorem GeometricSimplexPath.length_lt_ncard (h : GeometricSimplexPath P objective facetVar path)
     (hfinite : (P.extremePoints K).Finite) :
     length < (P.extremePoints K).ncard :=
-  path_length_lt_ncard hfinite h.vertices h.increasing
+  PathLength.path_length_lt_ncard hfinite h.vertices h.increasing
 
 /-- A path covering the vertices of a full-dimensional simple polytope, with
 one affine variable for each facet of its inequality presentation. -/
