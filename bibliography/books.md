@@ -642,7 +642,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Diane Maclagan (2008). [Lectures 17 and 18](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=66>). AARMS Tropical Geometry.
 - Diane Maclagan (2008). [Lectures 6 and 7](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=24>). AARMS Tropical Geometry.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2008). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA84029960>). McGraw-Hill.
-- David Levin, Yuval Peres, Elizabeth L. Wilmer (2008). [Markov Chains and Mixing Times](<https://doi.org/10.1090/mbk/058>). American Mathematical Society eBooks.
+- David A. Levin, Yuval Peres, Elizabeth L. Wilmer (2008). [Markov Chains and Mixing Times](<https://doi.org/10.1090/mbk/058>). American Mathematical Society eBooks.
 - Noriko Yui, Helena A. Verrill, Doran, Charles (2008). [Modular Forms and String Duality](<https://doi.org/10.1090/fic/054>). American Mathematical Society eBooks.
 - Thomas Lumley (2008). [Post-stratification and Calibration](<https://faculty.washington.edu/tlumley/old-survey/wnar-calibrate.pdf>). WNAR 2008.
 - David H. Collingwood, K. David Prince (2008). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2008-9.pdf>). University of Washington.
@@ -687,6 +687,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Thomas Lumley (2010). [Complex Surveys: A Guide to Analysis Using R](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470580066>). John Wiley & Sons.
 - Diane Maclagan, Rekha R. Thomas (2010). [Computational Algebra and Combinatorics of Toric Ideals](<https://archive.intlpress.com/site/pub/files/preview/bookpubs/00000299.pdf#page=13>). Commutative Algebra and Combinatorics.
 - Sara Billey, James Burke, Tim Chartier, Anne Greenbaum, Randy LeVeque (2010). [Discrete Mathematical Modeling: Math 381 Course Notes](<https://sites.math.washington.edu/~billey/classes/math.381.spring.2022/course.notes/381notes.pdf>). University of Washington.
+- Jean Bertoin (2010). [Exchangeable Coalescents](<https://www.stat.berkeley.edu/~aldous/206-Exch/Papers/Lectures_Bertoin.pdf>). ETH Zürich Nachdiplom Lectures.
 - Alan E. Gelfand, Peter John Diggle, Peter M. Guttorp, Montserrat Fuentes (2010). [Handbook of Spatial Statistics](<https://doi.org/10.1201/9781420072884>). CRC Press eBooks.
 - Grünbaum, Branko (2010). [Lectures on Lost Mathematics](<https://hdl.handle.net/1773/15700>).
 - Julia Pevtsova (2010). [Lectures on π-points and Applications to Cohomology and Representation Theory](<https://sites.math.washington.edu/~julia/Lectures_UGA/UGA_Spring2010_Lec1.pdf>). University of Georgia VIGRE Summer School on Homological Methods in Representation Theory.
@@ -696,6 +697,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mark Hubenthal (2010). [Matlab Exercises: IP Summer School at UW](<https://www.scribd.com/document/47582066/matlabtutorial>). University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - David H. Collingwood, K. David Prince (2010). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2010-11.pdf>). University of Washington.
 - Thomas Lumley (2010). [R and the Survey Package: Day 1, Analysis and Programming in R](<https://faculty.washington.edu/tlumley/old-survey/R-wss.pdf>). Washington Statistical Society.
+- Gregory F. Lawler (2010). [Scaling Limits and SLE](<https://math.uchicago.edu/~lawler/pims2010.pdf>). 2010 PIMS Summer School in Probability.
 - Peter Kuchment, Gunther Uhlmann (2010). **The Radon and X-Ray Transforms**. University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Thomas Lumley (2010). [The Survey Package in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss-2010.pdf>). Washington Statistical Society.
 - Victor Klee (2010). [Unsolved Problems in Intuitive Geometry, annotated reproduction](<https://sites.math.washington.edu/~reu/papers/2010/mark/Unsolved_Problems_In_Intuitive_Geometry.pdf>). University of Washington Mathematics REU Paper Archive.
