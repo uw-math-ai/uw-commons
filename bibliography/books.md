@@ -731,6 +731,8 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Ralph Greenberg (2011). [Iwasawa Theory, projective modules, and modular representations](<https://doi.org/10.1090/s0065-9266-2010-00608-2>). Memoirs of the American Mathematical Society.
 - Guillaume Bal (2011). **Lecture notes on generalized X-ray transforms**. University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Bakhadyr Khoussainov, Nodira Khoussainova (2011). [Lectures on Discrete Mathematics for Computer Science](<https://doi.org/10.1142/8084>). Algebra and discrete mathematics.
+- Kenneth A. Ribet, William A. Stein (2011). [Lectures on Modular Forms and Hecke Operators](<https://www.wstein.org/books/ribet-stein/marked_up/2011-10-06-ch6.pdf>). Ribet and Stein open textbook.
+- Kenneth A. Ribet, William A. Stein (2011). [Lectures on Modular Forms and Hecke Operators](<https://wstein.org/edu/2011/581g/ribet-stein/main.pdf>). Ribet and Stein open textbook.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2011). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BB04396152>). McGraw-Hill/Irwin.
 - Stephen A. Mitchell (2011). [Notes on principal bundles and classifying spaces](<https://sites.math.washington.edu/~mitchell/Notes/prin.pdf>). University of Washington.
 - Ruth Vanderpool, Course-pack compiler and instructor (2011). [Origami Math Course Pack](<https://faculty.washington.edu/rvanderp/Teaching/Archives/122Spring_11/CoursePak.pdf>). University of Washington Tacoma.
@@ -882,6 +884,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Anna R. Karlin, Yuval Peres (2017). [Game Theory, Alive](<https://doi.org/10.1090/mbk/101>). American Mathematical Society eBooks.
 - José Manuel Magallanes Reyes (2017). [Introduction to Data Science for Social and Policy Research: Collecting and Organizing Data with R and Python](<https://doi.org/10.1017/9781316338599>). Cambridge University Press eBooks.
 - Diane Maclagan, Bernd Sturmfels (2017). [Introduction to Tropical Geometry](<https://www.universitiespress.com/details?id=9781470437312>). Universities Press (India) Pvt. Ltd.
+- Kenneth A. Ribet, William A. Stein (2017). [Lectures on Modular Forms and Hecke Operators](<https://www.wstein.org/books/ribet-stein/main.pdf>). Ribet and Stein open textbook.
 - John E. Schaufelberger, Len Holm (2017). [Management of Construction Projects: A Constructor’s Perspective](<https://doi.org/10.4324/9781315529097>). Routledge eBooks.
 - Hong Qian (2017). [Mathematical Kinetic Models: Applications in Biophysics and Biochemistry](<https://amath.washington.edu/research/publications/mathematical-kinetic-models-applications-biophysics-and-biochemistry>). Peking University Press.
 - David H. Collingwood, K. David Prince, Matthew M. Conroy (2017). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2016.pdf>). University of Washington.
