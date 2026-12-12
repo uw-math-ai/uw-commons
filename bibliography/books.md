@@ -386,6 +386,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - E. Anderson, Zhaojun Bai, Christian H Bischof, L. S. Blackford, James Weldon Demmel, Jack J. Dongarra, Jeremy Du Croz, Sven J. Hammarling, Adam B. Greenbaum, A. McKenney, Dan C. Sorensen (1999). [LAPACK Users' guide (third ed.)](<http://dl.acm.org/citation.cfm?id=323215>). Society for Industrial and Applied Mathematics eBooks.
 - Eugene A. Herman, Michael D. Pepe, Robert T. Moore, James R. King (1999). [Linear Algebra: Modules for Interactive Learning Using Maple](<https://openlibrary.org/books/OL10168665M>). Addison-Wesley.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (1999). [Macroeconomia](<https://biblioteca.ipsantarem.pt/Opac/Pages/Search/Results.aspx?Database=105200_GLOBAL&SearchText=AUT%3D%22St.+Aubyn%2C+Maria+de+F%C3%A1tima%22>). McGraw-Hill.
+- Author unrecorded (1999). **NWMI Summer Geometry Institute Activity Notebook (1999)**. Northwest Mathematics Interaction, University of Washington.
 - Theodor S. Jacobsen (1999). [Planetary Systems from the Ancient Greeks to Kepler](<https://uwapress.uw.edu/book/9780295978215/planetary-systems-from-the-ancient-greeks-to-kepler/>). University of Washington Press.
 - Vladimir A. Sharafutdinov (1999). [Ray Transform on Riemannian Manifolds](<https://web.archive.org/web/20060904232605id_/http://www.ima.umn.edu:80/talks/workshops/7-16-27.2001/sharafutdinov/Ray_transform.pdf>). University of Washington, Seattle.
 - Vladimir A. Sharafutdinov (1999). [Ray Transform on Riemannian Manifolds](<https://old.math.nsc.ru/~sharafutdinov/files/Lectures.pdf>). University of Oulu.
@@ -405,6 +406,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Steven Vogel (2000). [Life's Devices: The Physical World of Animals and Plants](<https://books.google.com/books/about/Life_s_Devices_The_Physical_World_Of_Ani.html?id=PTVM-0fCEfQC>). Universities Press (India).
 - Stephen J. Turnovsky (2000). [Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262201230/methods-of-macroeconomic-dynamics/>). The MIT Press.
 - Cliff Lunneborg (2000). [Modeling Experimental and Observational Data](<https://www.iuniverse.com/en/bookstore/bookdetails/130714-Modeling-Experimental-and-Observational-Data>).
+- Author unrecorded (2000). **NWMI Summer Geometry Institute Activity Notebook (2000)**. Northwest Mathematics Interaction, University of Washington.
 - Andrew F. Siegel (2000). [Practical Business Statistics](<https://ci.nii.ac.jp/ncid/BA45290574>). Irwin/McGraw-Hill.
 - Andrew F. Siegel (2000). **Practical Business Statistics (Chinese translation of edition 4)**. Irwin/McGraw-Hill.
 - David H. Collingwood, K. David Prince (2000). **Precalculus: A First Course in Problem Solving**. University of Washington.
