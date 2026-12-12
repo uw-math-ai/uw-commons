@@ -695,9 +695,11 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Andrew D. Loveless (2010). [MATH 126 — Sections 12.1 through 12.4 Review](<https://sites.math.washington.edu/~aloveles/Math126Materials/sp10m126week1review.pdf>). University of Washington MATH 126.
 - Andrew D. Loveless (2010). [MATH 126 — Sections 13.3, 13.4, and 14.1 Review Sheet](<https://sites.math.washington.edu/~aloveles/Math126Materials/sp10m126week4review.pdf>). University of Washington MATH 126.
 - Mark Hubenthal (2010). [Matlab Exercises: IP Summer School at UW](<https://www.scribd.com/document/47582066/matlabtutorial>). University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
+- Christian Wüthrich (2010). [Modular symbols and p-adic L-functions](<https://wiki.sagemath.org/days22/wuthrich?action=AttachFile&do=get&target=modular_symbols_and_padic_lfunctions.pdf>). Sage Days 22: Computing with Elliptic Curves.
 - David H. Collingwood, K. David Prince (2010). [Precalculus](<https://sites.math.washington.edu/~m120/TheBook/TB2010-11.pdf>). University of Washington.
 - Thomas Lumley (2010). [R and the Survey Package: Day 1, Analysis and Programming in R](<https://faculty.washington.edu/tlumley/old-survey/R-wss.pdf>). Washington Statistical Society.
 - Gregory F. Lawler (2010). [Scaling Limits and SLE](<https://math.uchicago.edu/~lawler/pims2010.pdf>). 2010 PIMS Summer School in Probability.
+- Christian Wüthrich (2010). [The p-adic Birch and Swinnerton-Dyer conjecture](<https://wiki.sagemath.org/days22/wuthrich?action=AttachFile&do=get&target=padic_bsd.pdf>). Sage Days 22: Computing with Elliptic Curves.
 - Peter Kuchment, Gunther Uhlmann (2010). **The Radon and X-Ray Transforms**. University of Washington, RTG Summer School on Inverse Problems and Partial Differential Equations.
 - Thomas Lumley (2010). [The Survey Package in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss-2010.pdf>). Washington Statistical Society.
 - Victor Klee (2010). [Unsolved Problems in Intuitive Geometry, annotated reproduction](<https://sites.math.washington.edu/~reu/papers/2010/mark/Unsolved_Problems_In_Intuitive_Geometry.pdf>). University of Washington Mathematics REU Paper Archive.
