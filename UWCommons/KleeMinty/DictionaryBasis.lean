@@ -3,6 +3,7 @@ module
 public import UWCommons.KleeMinty.ReflectedDictionary
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.NormNum
+import UWCommons.KleeMinty.NormalizedDictionary
 
 /-!
 # Bases of the normalized Chvátal dictionaries

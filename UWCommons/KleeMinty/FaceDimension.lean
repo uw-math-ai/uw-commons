@@ -79,6 +79,9 @@ private theorem exists_recursivePoint (f : Fin n → K → K) :
     | zero => simp only [v, Fin.induction_zero, lowerBound_zero]
     | succ i => simp only [v, Fin.induction_succ, lowerBound_succ]
 
+/-- Restriction to the free coordinates is a linear equivalence on the
+homogeneous active equations. Each prescribed coordinate is recovered from
+its predecessor using its prescribed lower or upper bound. -/
 private noncomputable def faceDirectionEquiv (ε : K) (a : HammingSubcube (Fin n) Bool) :
     faceDirection ε a ≃ₗ[K] (a.freeSet → K) := by
   let restrict : faceDirection ε a →ₗ[K] (a.freeSet → K) :=

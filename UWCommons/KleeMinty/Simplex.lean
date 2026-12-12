@@ -5,9 +5,10 @@ public import UWCommons.KleeMinty.DictionaryFacets
 public import UWCommons.KleeMinty.GeometricSimplex
 public import UWCommons.KleeMinty.Pivot
 public import UWCommons.KleeMinty.Polytope
-public import UWCommons.KleeMinty.ScaledSimplex
+public import UWCommons.KleeMinty.ReflectedPath
 import UWCommons.KleeMinty.FrontierEncoding
 import UWCommons.KleeMinty.Hull
+import UWCommons.KleeMinty.ScaledSimplex
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
@@ -15,11 +16,16 @@ import Mathlib.Tactic.Ring
 # The Klee–Minty worst case in normalized coordinates
 
 The normalized instance gives the exponential pivot count of Klee and Minty,
-*How Good Is the Simplex Algorithm?*, *Inequalities III* (1972), pp. 159–175
+*How Good Is the Simplex Algorithm?*, *Inequalities III* (1972), §4,
+pp. 162–164, §7, pp. 171–174, and (36), p. 174
 ([source scan][KleeMinty]), using the program attributed to Chvátal's
 *Linear Programming*, Chapter 4, in Samuel Schlesinger's Cslib Frontier
 development. The real witness has dimension `n` and `2 * n` facets, giving
-the cube case of the paper's simplex-path lower bound.
+the paper's displayed bound for class `(d, 2d)`. For each positive
+dimension `d`, the bound asserts the existence of a full-dimensional
+simple real `d`-polytope with `2 * d` facets and a simplex path of at least
+`2 ^ d - 1` steps. Equation (31) gives the reflected order, and (33)
+compares gradients in the units of the affine facet variables.
 
 In every dimension the all-slack start takes exactly `2 ^ n - 1` pivots.
 The path traverses edges of the normalized cube at `ε = 1/10` and visits
@@ -34,10 +40,14 @@ nonbasic variables. Its `Dictionary.blandLeaving` minimizes
 `rhs i / -coeff i s` among basic rows with `coeff i s < 0` for entrant `s`.
 Both rules select the smallest variable index among tied candidates.
 Frontier supplies the exact run length, the indexed dictionaries and the
-unnormalized optimum. `Chvatal.initialDictionary` is Frontier's slack
-dictionary for the triangular program, and `Chvatal.vertexDictionary` is
-Frontier's indexed dictionary. `liftDictionary` applies the inverse
-triangular coordinate map and adds the original upper-row slacks. The
+unnormalized optimum. `Chvatal.initialDictionary` initializes the triangular
+program with the slacks in the basis. `normalizedVisit` projects the output
+of the dictionary run from that start. The explicit `Chvatal.vertexDictionary`
+has Frontier's bit-indexed basis, and the run theorem proves that the actual
+pivots reach these dictionaries in that order. `dictionaryPoint` projects
+the basic solution of an arbitrary input dictionary. `liftDictionary` applies
+the inverse triangular map to arbitrary normalized points and adds the
+original upper-row slacks. The
 `NormalizedWorstCase.optimal` and `NormalizedWorstCase.unique_optimum` fields
 quantify over the whole normalized feasible set.
 
@@ -249,9 +259,7 @@ theorem dantzigStep_sweeps_edge (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
       segment K (vertex (K := K) n N) (vertex (K := K) n (N + 1)) =
         dictionaryRayPoint (vertexDictionary (K := K) n N) s '' Icc 0 ((vertexDictionary (K := K) n N).ratio s r) := by
   obtain ⟨hp, hadj⟩ := pivot_eq_next_and_adjacent hN hstep
-  obtain ⟨he, hl⟩ := (vertexDictionary (K := K) n N).dantzigStep_eq_pivot_iff.mp hstep
-  have hs := ((vertexDictionary (K := K) n N).dantzigEntering_eq_some_iff.mp he).1
-  obtain ⟨hr, hc, _, _⟩ := (vertexDictionary (K := K) n N).blandLeaving_eq_some_iff.mp hl
+  obtain ⟨hs, _, _, hr, hc, _⟩ := dantzigStep_pivot_facts hstep
   have hfeas := feasible_dict (K := K) (n := n) N
   refine ⟨lt_of_le_of_ne ((vertexDictionary (K := K) n N).ratio_nonneg hfeas hr hc) ?_, ?_⟩
   · intro hzero
@@ -262,8 +270,8 @@ theorem dantzigStep_sweeps_edge (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
     rw [hp] at hsegment
     exact hsegment
 
-/-- The first bound met along the pivot ray is attained in exactly one row.
-Every other limiting basic variable remains positive at the next vertex. -/
+/-- The ratio of the selected leaving row is strictly smaller than that of
+every other limiting basic row. -/
 theorem dantzigStep_strictly_minimizes_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
     (hstep : (vertexDictionary (K := K) n N).dantzigStep = .pivot r s) :
     let D := vertexDictionary (K := K) n N
@@ -271,9 +279,7 @@ theorem dantzigStep_strictly_minimizes_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n 
   let D := vertexDictionary (K := K) n N
   change ∀ u ∈ D.basis, u ≠ r → D.coeff u s < 0 → D.ratio s r < D.ratio s u
   obtain ⟨hp, hadj⟩ := pivot_eq_next_and_adjacent hN hstep
-  obtain ⟨he, hl⟩ := D.dantzigStep_eq_pivot_iff.mp hstep
-  have hs := (D.dantzigEntering_eq_some_iff.mp he).1
-  obtain ⟨hr, hc, _, _⟩ := D.blandLeaving_eq_some_iff.mp hl
+  obtain ⟨hs, _, _, hr, hc, _⟩ := dantzigStep_pivot_facts hstep
   have hD := equivalent_vertexDictionary (K := K) (show N < 2 ^ n by omega)
   have hpoint := dictionaryPoint_pivot hr hs hc.ne
   rw [hp] at hpoint
@@ -440,9 +446,7 @@ theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) 
           nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y ≤
             nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) s (vertex (K := K) (n + 1) (N + 1)) := by
   obtain ⟨hp, hadj⟩ := pivot_eq_next_and_adjacent hN hstep
-  obtain ⟨he, hl⟩ := (vertexDictionary (K := K) (n + 1) N).dantzigStep_eq_pivot_iff.mp hstep
-  obtain ⟨hs, _, hmax, _⟩ := (vertexDictionary (K := K) (n + 1) N).dantzigEntering_eq_some_iff.mp he
-  obtain ⟨hr, hc, _, _⟩ := (vertexDictionary (K := K) (n + 1) N).blandLeaving_eq_some_iff.mp hl
+  obtain ⟨hs, _, hmax, hr, hc, _⟩ := dantzigStep_pivot_facts hstep
   have hD : (initialDictionary (K := K) (n + 1)).Equivalent (vertexDictionary (K := K) (n + 1) N) :=
     equivalent_vertexDictionary (by omega)
   have heq := dictionaryPoint_pivot hr hs hc.ne

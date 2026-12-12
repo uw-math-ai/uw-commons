@@ -90,13 +90,15 @@ intersection with the nonnegative orthant. Each facet variable is a coordinate o
 this embedding. -/
 theorem image_dictionaryFacetMap_feasibleSet {D : Dictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) :
-    dictionaryFacetMap (K := K) n '' feasibleSet (1 / 10 : K) n =
-      {z | D.IsSolution z ∧ 0 ≤ z} := by
+    dictionaryFacetMap (K := K) n '' feasibleSet (1 / 10 : K) n = D.feasibleSet := by
+  rw [← (initialDictionary n).feasibleSet_eq hD]
+  clear hD
   ext z
-  simp only [mem_image, mem_ofPred_eq, ← D.mem_feasibleSet, dictionaryFacetMap_eq_liftDictionary]
-  exact ⟨fun ⟨y, hy, h⟩ => h ▸ (liftDictionary_mem_feasibleSet_iff hD y).mpr hy,
-    fun hz => ⟨projectDictionary n z, feasible_projectDictionary hD hz,
-      liftDictionary_projectDictionary hD (D.mem_feasibleSet.mp hz).1⟩⟩
+  simp only [mem_image, dictionaryFacetMap_eq_liftDictionary]
+  have h := Dictionary.Equivalent.refl (initialDictionary (K := K) n)
+  exact ⟨fun ⟨y, hy, heq⟩ => heq ▸ (liftDictionary_mem_feasibleSet_iff h y).mpr hy,
+    fun hz => ⟨projectDictionary n z, feasible_projectDictionary h hz,
+      liftDictionary_projectDictionary h ((initialDictionary n).mem_feasibleSet.mp hz).1⟩⟩
 
 /-- All facet variables are nonnegative exactly on the normalized feasible region. -/
 theorem forall_dictionaryFacetVariable_nonneg_iff (y : Fin n → K) :

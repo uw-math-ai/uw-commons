@@ -1,6 +1,7 @@
 module
 
-public import UWCommons.KleeMinty.NormalizedDictionary
+public import UWCommons.KleeMinty.ChvatalDictionary
+public import UWCommons.KleeMinty.FacetIndex
 public import UWCommons.KleeMinty.GrayCode
 import UWCommons.KleeMinty.FrontierEncoding
 

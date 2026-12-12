@@ -2,7 +2,6 @@ module
 
 public import UWCommons.KleeMinty.Coordinates
 public import UWCommons.KleeMinty.ChvatalDictionary
-public import UWCommons.KleeMinty.FacetIndex
 
 /-!
 # Dictionary solutions in normalized coordinates

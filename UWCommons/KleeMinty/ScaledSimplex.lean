@@ -204,16 +204,22 @@ theorem reflected_hamiltonian_simplex_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) 
       facets := ?_
       simple := ?_
       presentation := fun x => (forall_scaledFacetVariable_nonneg_iff (reflectedFacetWeight_pos hε₀) x).symm
+      variable_isFacet := ?_
       facet_variables := fun _ => (isFacetOf_feasibleSet_iff hε₀.le hε).trans
         (isFacet_iff_existsUnique_scaledFacetVariable hε₀.le hε (reflectedFacetWeight_pos hε₀)) }
   · intro i
     exact (reflected_symmetric_simplex_step hε₀ hε i.isLt).1
-  · rw [hvisit, hverts]
-    exact feasibleSet_eq_convexHull_endpointPoints hε₀.le hε
   · simp_rw [isFacetOf_feasibleSet_iff hε₀.le hε]
     exact (card_facets hε₀.le hε d).trans (two_mul d)
   · intro x hx
     simp_rw [isFacetOf_feasibleSet_iff hε₀.le hε]
     exact card_facets_containing_vertex hε₀.le hε hx
+  · intro u
+    obtain ⟨⟨i, b⟩, rfl⟩ := (facetIndex d).surjective u
+    rw [scaledFacetVariable_zero_face (i, b) (reflectedFacetWeight_pos hε₀ i).ne',
+      isFacetOf_feasibleSet_iff hε₀.le hε, isFacet_iff_singleBoundFace hε₀.le hε]
+    exact ⟨(i, b), rfl⟩
+  · rw [hvisit, hverts]
+    exact feasibleSet_eq_convexHull_endpointPoints hε₀.le hε
 
 end UWCommons.KleeMinty

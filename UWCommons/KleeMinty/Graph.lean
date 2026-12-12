@@ -4,9 +4,10 @@ public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import UWCommons.KleeMinty.ConvexGeometry.SegmentAdjacent
 public import UWCommons.KleeMinty.EndpointGeometry
 public import UWCommons.KleeMinty.Faces
-import Mathlib.Analysis.Convex.Segment
-import UWCommons.KleeMinty.PathLength
+import Mathlib.Analysis.Convex.Hull
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
+import UWCommons.KleeMinty.PathLength
+import UWCommons.KleeMinty.Polytope
 
 /-!
 # The graph of the deformed cube
@@ -59,21 +60,25 @@ theorem exists_mem_openSegment_of_activeBounds_subset {x y : Fin n → K}
   rw [feasibleSet_eq_polyhedron] at hx ⊢
   exact UWCommons.KleeMinty.ConvexGeometry.exists_mem_openSegment_of_activeSet_subset hx hy
 
-omit [IsStrictOrderedRing K] in
-private theorem mem_coordinateFace_except_iff {a : Fin n → Bool} {k : Fin n} {z : Fin n → K} :
-    z ∈ coordinateFace ε (fun i => if i = k then none else some (a i)) ↔
-      z ∈ feasibleSet ε n ∧ ∀ i ≠ k, Tight ε z i (a i) := by
+omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem choices_agreeing_off_eq_pair {a b : Fin n → Bool} {k : Fin n}
+    (hk : a k ≠ b k) (hsame : ∀ i ≠ k, a i = b i) :
+    {c : Fin n → Bool | ∀ i u, (if i = k then none else some (a i)) = some u → c i = u}
+      = {a, b} := by
+  ext c
+  simp only [mem_ofPred_eq, mem_insert_iff, mem_singleton_iff]
   constructor
-  · rintro ⟨hz, h⟩
-    exact ⟨hz, fun i hi => h (mem_specifiedBounds.mpr (ite_eq_right hi))⟩
-  · rintro ⟨hz, h⟩
-    refine ⟨hz, ?_⟩
-    rintro ⟨i, c⟩ hc
-    have hi : i ≠ k := by
-      intro hi
-      simpa [hi] using mem_specifiedBounds.mp hc
-    have he : a i = c := by simpa [hi] using mem_specifiedBounds.mp hc
-    exact he ▸ h i hi
+  · intro h
+    have hoff (i : Fin n) (hi : i ≠ k) : c i = a i := h i (a i) (ite_eq_right hi)
+    by_cases hc : c k = a k
+    · exact Or.inl (funext fun i => if hi : i = k then hi ▸ hc else hoff i hi)
+    · have hb : c k = b k := (Bool.eq_not_of_ne hc).trans (Bool.eq_not_of_ne hk.symm).symm
+      exact Or.inr (funext fun i => if hi : i = k then hi ▸ hb else (hoff i hi).trans (hsame i hi))
+  · rintro (rfl | rfl) i u h <;> by_cases hi : i = k
+    · simp [hi] at h
+    · exact Option.some.inj ((ite_eq_right hi).symm.trans h)
+    · simp [hi] at h
+    · exact (hsame i hi).symm.trans (Option.some.inj ((ite_eq_right hi).symm.trans h))
 
 /-- For endpoint points whose choices differ only at `k`, their segment consists of
 the feasible points at which each shared endpoint constraint is active. -/
@@ -82,54 +87,8 @@ theorem segment_eq_of_one_choice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (hsame : ∀ i ≠ k, a i = b i) :
     segment K (endpointPointOver ε a) (endpointPointOver ε b) =
       coordinateFace ε (fun i => if i = k then none else some (a i)) := by
-  let x := endpointPointOver ε a
-  let y := endpointPointOver ε b
-  have hx := endpointPoint_feasible_of_lt_half hε₀ hε a
-  have hy := endpointPoint_feasible_of_lt_half hε₀ hε b
-  let f : Fin n → Option Bool := fun i => if i = k then none else some (a i)
-  have hxf : x ∈ coordinateFace ε f := mem_coordinateFace_except_iff.mpr
-    ⟨hx, fun i _ => endpointPoint_bound_active a i⟩
-  have hyf : y ∈ coordinateFace ε f := mem_coordinateFace_except_iff.mpr
-    ⟨hy, fun i hi => (hsame i hi).symm ▸ endpointPoint_bound_active b i⟩
-  have hleft := (convex_coordinateFace ε f).segment_subset hxf hyf
-  refine Subset.antisymm hleft ?_
-  intro z hzmem
-  obtain ⟨hz, htight⟩ := mem_coordinateFace_except_iff.mp hzmem
-  change z ∈ segment K x y
-  have hybound : lowerBound ε k y = lowerBound ε k x :=
-    lowerBound_eq_of_tight_before k fun i hi => ⟨a i,
-      (hsame i hi.ne).symm ▸ endpointPoint_bound_active b i, endpointPoint_bound_active a i⟩
-  have hzbound : lowerBound ε k z = lowerBound ε k x :=
-    lowerBound_eq_of_tight_before k fun i hi =>
-      ⟨a i, htight i hi.ne, endpointPoint_bound_active a i⟩
-  have hwidth : lowerBound ε k x ≤ 1 - lowerBound ε k x :=
-    (lowerBound_lt_upperBound hε₀ hε hx k).le
-  have hzk : z k ∈ segment K (x k) (y k) := by
-    have hz' := feasible_iff_bounds.mp hz k
-    rw [hzbound] at hz'
-    have ha := endpointPoint_eq_bound (ε := ε) a k
-    have hb := endpointPoint_eq_bound (ε := ε) b k
-    change x k = (if a k then 1 - lowerBound ε k x else lowerBound ε k x) at ha
-    change y k = (if b k then 1 - lowerBound ε k y else lowerBound ε k y) at hb
-    rw [segment_eq_Icc', ha, hb, hybound]
-    cases hka : a k <;> cases hkb : b k
-    · exact (hk (hka.trans hkb.symm)).elim
-    · simpa only [Bool.false_eq_true, ite_false, ite_true, min_eq_left hwidth, max_eq_right hwidth]
-        using hz'
-    · simpa only [Bool.false_eq_true, ite_false, ite_true, min_eq_right hwidth, max_eq_left hwidth]
-        using hz'
-    · exact (hk (hka.trans hkb.symm)).elim
-  obtain ⟨r, s, hr, hs, hrs, hcoord⟩ := hzk
-  let w : Fin n → K := r • x + s • y
-  have hw : w ∈ segment K x y := ⟨r, s, hr, hs, hrs, rfl⟩
-  have hzw : w = z := by
-    funext i
-    apply coord_eq_of_eq_or_activeBounds i
-    intro j _
-    obtain rfl | hj := eq_or_ne j k
-    · exact Or.inl hcoord
-    · exact Or.inr ⟨a j, (mem_coordinateFace_except_iff.mp (hleft hw)).2 j hj, htight j hj⟩
-  exact hzw ▸ hw
+  rw [coordinateFace_eq_convexHull hε₀ hε, choices_agreeing_off_eq_pair hk hsame,
+    image_insert_eq, image_singleton, convexHull_pair]
 
 /-- Endpoint vertices are adjacent exactly when their endpoint choices differ at one index. -/
 theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b : Fin n → Bool) :

@@ -1,9 +1,11 @@
 module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Filter.AtTopBot.Defs
 public import UWCommons.KleeMinty.ChvatalDictionary
+public import UWCommons.KleeMinty.RealSimplex
 import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Data.Fin.VecNotation
@@ -22,9 +24,10 @@ are the original coordinates and one slack per row. Mathlib’s exponential grow
 bound and Cslib Frontier’s
 `dantzigRun_kleeMinty` give eventual exhaustion of any polynomial pivot budget
 in these two counts along the cube family. This gives the polynomial-budget
-consequence of the exponential cube example in Klee and Minty's *How Good Is
-the Simplex Algorithm?* for the family with dimension `n` and `2 * n`
-facet variables ([source scan][KleeMinty]).
+consequence of (36) in Klee and Minty's *How Good Is the Simplex Algorithm?*,
+§8, pp. 174–175 ([source scan][KleeMinty]). The class-height result below
+uses the diagonal `n = 2 * m` in the paper's proposed bound
+`Ξ(n - m, n) ≤ γ(m) * n`.
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
@@ -81,6 +84,16 @@ theorem polynomial_fuel_exhausted (C d : ℕ) :
   obtain ⟨N, hN⟩ := eventually_atTop.mp (eventually_polynomial_fuel_exhausted (K := K) C d)
   exact ⟨N + 1, Nat.succ_pos _, hN _ (Nat.le_succ _)⟩
 
+/-- Every real polynomial in the dimension is eventually below the cube's pivot count. -/
+theorem eventually_polynomial_lt_pivot_count (p : Polynomial ℝ) :
+    ∀ᶠ n : ℕ in atTop, p.eval (n : ℝ) < ((2 ^ n - 1 : ℕ) : ℝ) := by
+  have hpoly : (fun n : ℕ => p.eval (n : ℝ)) =O[atTop] fun n => (n : ℝ) ^ p.natDegree :=
+    (p.isBigO_cobounded_pow_natDegree.mono IsOrderBornology.atTop_le_cobounded).comp_tendsto
+      (tendsto_natCast_atTop_atTop (R := ℝ))
+  exact eventually_lt_pivot_count_of_isLittleO
+    (hpoly.trans_isLittleO (isLittleO_pow_const_const_pow_of_one_lt (R := ℝ) p.natDegree
+      (show (1 : ℝ) < 2 by norm_num)))
+
 private theorem eval_sizePolynomial (p : MvPolynomial (Fin 2) ℝ) (x : ℝ) :
     (MvPolynomial.eval₂Hom Polynomial.C ![Polynomial.X, 2 * Polynomial.X] p).eval x =
       p.eval ![x, 2 * x] := by
@@ -103,12 +116,7 @@ theorem eventually_bivariate_polynomial_fuel_exhausted (p : MvPolynomial (Fin 2)
         ∀ f : ℕ, (f : ℝ) ≤ budget →
           (initialDictionary (K := K) n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
   let q := MvPolynomial.eval₂Hom Polynomial.C ![Polynomial.X, 2 * Polynomial.X] p
-  have hpoly : (fun n : ℕ => q.eval (n : ℝ)) =O[atTop] fun n => (n : ℝ) ^ q.natDegree := by
-    exact (q.isBigO_cobounded_pow_natDegree.mono IsOrderBornology.atTop_le_cobounded).comp_tendsto
-      (tendsto_natCast_atTop_atTop (R := ℝ))
-  have h := hpoly.trans_isLittleO (isLittleO_pow_const_const_pow_of_one_lt (R := ℝ) q.natDegree
-    (show (1 : ℝ) < 2 by norm_num))
-  filter_upwards [eventually_lt_pivot_count_of_isLittleO h] with n hn
+  filter_upwards [eventually_polynomial_lt_pivot_count q] with n hn
   rw [eval_sizePolynomial] at hn
   refine ⟨hn, fun f hf => ?_⟩
   have hlt : f < 2 ^ n - 1 := by exact_mod_cast hf.trans_lt hn
@@ -125,5 +133,23 @@ theorem bivariate_polynomial_fuel_exhausted (p : MvPolynomial (Fin 2) ℝ) :
           (initialDictionary (K := K) n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp (eventually_bivariate_polynomial_fuel_exhausted (K := K) p)
   exact ⟨N + 1, Nat.succ_pos _, hN _ (Nat.le_succ _)⟩
+
+/-- The final observation in §8, p. 175. A coefficient `γ` in a bound linear
+in the standard-form variable count at fixed row count eventually exceeds
+every real polynomial in the row count. -/
+theorem eventually_polynomial_lt_simplexHeight_factor (γ : ℕ → ℝ)
+    (hγ : ∀ m n : ℕ, 0 < m → m + 1 < n → (realSimplexHeight (n - m) n : ℝ) ≤ γ m * n)
+    (p : Polynomial ℝ) : ∀ᶠ m : ℕ in atTop, p.eval (m : ℝ) < γ m := by
+  filter_upwards [eventually_polynomial_lt_pivot_count (p * (2 * Polynomial.X)),
+    eventually_ge_atTop 2] with m hp hm
+  have hheight : ((2 ^ m - 1 : ℕ) : ℝ) ≤ realSimplexHeight m (2 * m) := by
+    exact_mod_cast two_pow_sub_one_le_realSimplexHeight m (by omega)
+  have hbound := hγ m (2 * m) (by omega) (by omega)
+  rw [show 2 * m - m = m by omega, Nat.cast_mul, Nat.cast_ofNat] at hbound
+  have hlt : p.eval (m : ℝ) * (2 * (m : ℝ)) < γ m * (2 * (m : ℝ)) := by
+    simpa only [Polynomial.eval_mul, Polynomial.eval_ofNat, Polynomial.eval_X] using
+      hp.trans_le (hheight.trans hbound)
+  have hmpos : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)
+  exact (mul_lt_mul_iff_of_pos_right (mul_pos (by norm_num) hmpos)).mp hlt
 
 end UWCommons.KleeMinty

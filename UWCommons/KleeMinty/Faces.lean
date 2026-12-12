@@ -4,11 +4,11 @@ public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.Data.Set.Card
 public import UWCommons.KleeMinty.ConvexGeometry.Facet
 public import UWCommons.KleeMinty.ConvexGeometry.Face
-public import UWCommons.KleeMinty.Parameters
 public import UWCommons.KleeMinty.Vertices
 import Mathlib.Tactic.NormNum
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
+import UWCommons.KleeMinty.Parameters
 
 /-!
 # Face lattice of the Klee–Minty cube
@@ -100,6 +100,7 @@ theorem specifiedBounds_boundSpecification (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2
     · simp [boundSpecification, hhi]
 
 /-- Use the requested endpoints and use one half of the interval at each free coordinate. -/
+@[nospecialize]
 def faceParameters (a : Fin n → Option Bool) (i : Fin n) : K :=
   (a i).elim (1 / 2) endpointParameter
 
@@ -119,7 +120,7 @@ private theorem faceParameters_eq_endpointParameter_iff (a : Fin n → Option Bo
   | some c => cases b <;> cases c <;> simp [faceParameters, hi, endpointParameter]
 
 /-- A point witnessing that a coordinate face has exactly the specified common active bounds. -/
-def facePoint (ε : K) (a : Fin n → Option Bool) : Fin n → K :=
+@[nospecialize] def facePoint (ε : K) (a : Fin n → Option Bool) : Fin n → K :=
   parameterPoint ε (faceParameters a)
 
 theorem activeSet_facePoint (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Option Bool) :
