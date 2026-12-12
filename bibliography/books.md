@@ -298,6 +298,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Mark S. Handcock, Samprit Chatterjee, Jeffrey S. Simonoff (1995). [A Casebook for a First Course in Statistics and Data Analysis](<https://pages.stern.nyu.edu/~jsimonof/Casebook/Welcome.html>).
 - Gerald B. Folland (1995). [A Course in Abstract Harmonic Analysis](<https://www.finna.fi/Record/oy.997906793906252?lng=en-gb>). CRC Press.
 - Douglas Lind, Brian Marcus (1995). [An Introduction to Symbolic Dynamics and Coding](<https://doi.org/10.1017/cbo9780511626302>). Cambridge University Press.
+- Andrea A. diSessa, Celia Hoyles, Richard Noss, Laurie D. Edwards, Editors (1995). [Computers and Exploratory Learning](<https://doi.org/10.1007/978-3-642-57799-4>). Springer.
 - Kar-yiu Wong (1995). [International Trade in Goods and Factor Mobility](<https://mitpress.mit.edu/9780262519519/international-trade-in-goods-and-factor-mobility/>). The MIT Press.
 - Gerald B. Folland (1995). [Introduction to Partial Differential Equations, Second Edition](<https://doi.org/10.1515/9780691213033>). Princeton University Press.
 - Stephen J. Turnovsky (1995). [Methods of Macroeconomic Dynamics](<https://mitpress.mit.edu/9780262200981/methods-of-macroeconomic-dynamics/>). The MIT Press.
@@ -693,6 +694,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - François Monard (2014). [An excursion through the art, math and applications of origami](<https://people.ucsc.edu/~fmonard/origamiSIMUW.pdf>). Summer Institute in Mathematics at the University of Washington.
 - Mark W. Denny (2014). [Biology and the Mechanics of the Wave-Swept Environment](<https://doi.org/10.1515/9781400852888>). Princeton University Press.
 - Krzysztof Burdzy (2014). [Brownian Motion and its Applications to Mathematical Analysis](<https://doi.org/10.1007/978-3-319-04394-4>). Lecture notes in mathematics.
+- Laurie D. Edwards, Francesca Ferrara, Deborah Moore-Russo, Editors (2014). [Emerging Perspectives on Gesture and Embodiment in Mathematics](<https://doi.org/10.1108/978-1-62396-555-6>). Information Age Publishing.
 - Zhen-Qing Chen, Niels Jacob, Masayoshi Takeda, Toshihiro Uemura (2014). [Festschrift Masatoshi Fukushima](<https://doi.org/10.1142/9129>). Interdisciplinary mathematical sciences.
 - Mikko Salo (2014). [Geodesic ray transforms and tensor tomography](<https://web.archive.org/web/20140422015202id_/http://www.math.washington.edu:80/~fmonard/talksIHP2014/Salo_IHP2014.pdf>). Inverse Problems and Imaging Conference, Institut Henri Poincaré.
 - Josh Swanson (2014). [Group Cohomology Lecture Notes](<https://sites.math.washington.edu/~julia/notes/Group_Cohomology_UW2014.pdf>). University of Washington.
@@ -1018,6 +1020,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2024). [Pythonデータサイエンスハンドブック 第2版 ― Jupyter、NumPy、pandas、Matplotlib、scikit-learnを使ったデータ分析、機械学習](<https://www.oreilly.co.jp/books/9784814400638/>). オライリー・ジャパン.
 - Brown, K., Timothy J. Hodges, Vancliff, M., Zhang, J. (2024). [Recent Advances in Noncommutative Algebra and Geometry](<https://doi.org/10.1090/conm/801>). Contemporary mathematics - American Mathematical Society.
 - Tim Leung, Yang Zhou (2024). [Stochastic Control Approach to Futures Trading](<https://doi.org/10.1142/13579>). Modern Trends in Financial Engineering.
+- Laurie Edwards, Christina M. Krause, Editors (2024). [The Body in Mathematics: Theoretical and Methodological Lenses](<https://doi.org/10.1163/9789004717701>). Brill.
 - Julia Aguirre, Karen Mayfield-Ingram, Danny Bernard Martin (2024). [The Impact of Identity in K–12 Mathematics: Rethinking Equity-Based Practices](<https://eric.ed.gov/?id=ED651280>). National Council of Teachers of Mathematics.
 - Jayadev S. Athreya, Howard Masur (2024). [Translation Surfaces](<https://doi.org/10.1090/gsm/242>). Graduate studies in mathematics.
 - Daniel Hanson (2025). [Apprendre le C++ moderne pour la finance](<https://www.oreilly.com/library/view/apprendre-le-c/9798341630925/>). O’Reilly Media.
