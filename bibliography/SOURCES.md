@@ -1994,3 +1994,7 @@ The preprint archives document original deposits in June and October 2018 and se
 ## Gaku Liu’s work on the Cox category
 
 The December 22, 2025 arXiv deposit gives the four-author byline. The final page prints Liu’s University of Washington mathematics affiliation. Theorem A and Corollary B give the invariant exceptional collection and the Grothendieck-group consequence. Andrew Hanlon’s bibliography lists the paper among his preprints. [Preprint](https://arxiv.org/abs/2512.19112) · [UW byline](https://arxiv.org/pdf/2512.19112#page=16) · [Hanlon’s bibliography](https://sites.google.com/view/ahanlon-math/papers)
+
+## Ricky Ini Liu’s subring enumeration paper
+
+The Atlanta program gives January 7, 2005 and Liu’s Harvard affiliation. The AMS abstract gives an October 2004 receipt date and identifies the decomposition theorem and generating functions. The February 2007 journal issue gives the full article on pages 278–299. Liu’s UW publication list confirms the attribution and publication citation. [Atlanta abstract](https://jointmathematicsmeetings.org/meetings/national/jmm-archive/1003-05-1584.pdf#page=1) · [Atlanta program](https://jointmathematicsmeetings.org/meetings/national/jmm-archive/web-atlanta-prog.pdf#page=49) · [Journal article](https://doi.org/10.1016/j.jcta.2006.05.002) · [UW author page](https://sites.math.washington.edu/~riliu/)
