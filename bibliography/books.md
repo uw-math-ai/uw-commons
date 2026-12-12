@@ -419,6 +419,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen P. Kaluzny, Silvia C. Vega, Tamre P. Cardoso, Alice A. Shelly (2000). [S+SPATIALSTATS ユーザーズマニュアル](<https://www.msi.co.jp/solution/splus/download/pdf/spatial.pdf>). Mathematical Systems Inc. (株式会社 数理システム).
 - Jon Wakefield, Paul Elliott, Nicola Best, David Briggs (2000). [Spatial Epidemiology: Methods and Applications](<https://academic.oup.com/book/8189>).
 - Elizabeth A. Thompson (2000). [Statistical Inference from Genetic Data on Pedigrees](<https://doi.org/10.1214/cbms/1462106037>). Institute of Mathematical Statistics and American Statistical Association.
+- Tomaž Pisanski (2000). **Strong and weak realizations of configurations**. The Klee–Grünbaum Festival of Geometry.
 - Caspar Curjel, Rose L. Pugh (2000). **Teacher's manual for geometric reasoning in 3-space**.
 - Neal Koblitz, editor (2000). [Towards a Quarter-Century of Public Key Cryptography](<https://doi.org/10.1007/978-1-4757-6856-5>). Springer.
 - Donald B Percival, Andrew T. Walden (2000). [Wavelet Methods for Time Series Analysis](<https://www.cambridge.org/core/books/wavelet-methods-for-time-series-analysis/A2018601E6907DE4953EEF7A5D0359E5>). Cambridge University Press eBooks.
