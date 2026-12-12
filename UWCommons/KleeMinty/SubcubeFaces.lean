@@ -14,7 +14,7 @@ identifies the vertices of each face.
 
 public section
 
-open Set UWCommons.KleeMinty.ConvexGeometry
+open Set UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty.DeformedCube
 

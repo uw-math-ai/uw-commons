@@ -25,7 +25,11 @@ public section
 
 namespace UWCommons.KleeMinty.DeformedCube
 
-variable {K : Type*} [Field K]
+variable {K : Type*}
+
+section Endpoints
+
+variable [Ring K]
 
 /-- The lower endpoint of the interval following coordinate `x`. -/
 @[expose] def lowerEndpointOver (ε x : K) : K := ε * x
@@ -33,7 +37,45 @@ variable {K : Type*} [Field K]
 /-- The upper endpoint of the interval following coordinate `x`. -/
 @[expose] def upperEndpointOver (ε x : K) : K := 1 - lowerEndpointOver ε x
 
-variable [LinearOrder K]
+/-- Follow the chosen endpoints from the first coordinate onward. A choice of `false`
+selects the lower endpoint and `true` selects the upper endpoint. -/
+@[expose] def endpointPointOver (ε : K) : {n : ℕ} → (Fin n → Bool) → (Fin n → K)
+  | 0, _ => Fin.elim0
+  | _ + 1, choices =>
+    Fin.induction (if choices 0 then 1 else 0) fun i x =>
+      if choices i.succ then upperEndpointOver ε x else lowerEndpointOver ε x
+
+/-- At the first coordinate the choices give zero and one. -/
+@[simp] theorem endpointPointOver_zero (ε : K) {n : ℕ} (choices : Fin (n + 1) → Bool) :
+    endpointPointOver ε choices 0 = if choices 0 then 1 else 0 :=
+  rfl
+
+/-- Each subsequent coordinate selects an endpoint of the interval given by its predecessor. -/
+@[simp] theorem endpointPointOver_succ (ε : K) {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n) :
+    endpointPointOver ε choices i.succ =
+      if choices i.succ then upperEndpointOver ε (endpointPointOver ε choices i.castSucc)
+      else lowerEndpointOver ε (endpointPointOver ε choices i.castSucc) :=
+  rfl
+
+/-- The endpoint construction on a prefix depends only on the prefix choices. -/
+theorem endpointPoint_castSucc {ε : K} {n : ℕ} (a : Fin (n + 1) → Bool) (i : Fin n) :
+    endpointPointOver ε a i.castSucc = endpointPointOver ε (a ∘ Fin.castSucc) i := by
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    induction i using Fin.induction with
+    | zero =>
+      rw [show (0 : Fin (n + 1)).castSucc = 0 from rfl, endpointPointOver_zero, endpointPointOver_zero]
+      rfl
+    | succ i ih =>
+      rw [Fin.castSucc_succ, endpointPointOver_succ, endpointPointOver_succ]
+      simp only [Function.comp_apply, Fin.castSucc_succ, ih]
+
+end Endpoints
+
+section Feasibility
+
+variable [Ring K] [PartialOrder K]
 
 /-- The initial coordinate lies in `[0, 1]` and each subsequent coordinate lies in
 `[ε * x, 1 - ε * x]`, where `x` is its predecessor. The empty tuple is feasible. -/
@@ -51,14 +93,6 @@ variable [LinearOrder K]
     x ∈ feasibleSet ε n ↔ FeasibleOver ε x :=
   Iff.rfl
 
-/-- Follow the chosen endpoints from the first coordinate onward. A choice of `false`
-selects the lower endpoint and `true` selects the upper endpoint. -/
-@[expose] def endpointPointOver (ε : K) : {n : ℕ} → (Fin n → Bool) → (Fin n → K)
-  | 0, _ => Fin.elim0
-  | _ + 1, choices =>
-    Fin.induction (if choices 0 then 1 else 0) fun i x =>
-      if choices i.succ then upperEndpointOver ε x else lowerEndpointOver ε x
-
 /-- In dimension zero there are no interval constraints. -/
 theorem feasibleOver_zero (ε : K) (x : Fin 0 → K) : FeasibleOver ε x := trivial
 
@@ -70,46 +104,7 @@ theorem feasibleOver_succ_iff (ε : K) {n : ℕ} {x : Fin (n + 1) → K} :
           Set.Icc (lowerEndpointOver ε (x i.castSucc)) (upperEndpointOver ε (x i.castSucc)) :=
   Iff.rfl
 
-omit [LinearOrder K] in
-/-- At the first coordinate the choices give zero and one. -/
-@[simp] theorem endpointPointOver_zero (ε : K) {n : ℕ} (choices : Fin (n + 1) → Bool) :
-    endpointPointOver ε choices 0 = if choices 0 then 1 else 0 :=
-  rfl
-
-omit [LinearOrder K] in
-/-- Each subsequent coordinate selects an endpoint of the interval given by its predecessor. -/
-@[simp] theorem endpointPointOver_succ (ε : K) {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n) :
-    endpointPointOver ε choices i.succ =
-      if choices i.succ then upperEndpointOver ε (endpointPointOver ε choices i.castSucc)
-      else lowerEndpointOver ε (endpointPointOver ε choices i.castSucc) :=
-  rfl
-
-omit [LinearOrder K] in
-/-- The endpoint construction on a prefix depends only on the prefix choices. -/
-theorem endpointPoint_castSucc {ε : K} {n : ℕ} (a : Fin (n + 1) → Bool) (i : Fin n) :
-    endpointPointOver ε a i.castSucc = endpointPointOver ε (a ∘ Fin.castSucc) i := by
-  cases n with
-  | zero => exact i.elim0
-  | succ n =>
-    induction i using Fin.induction with
-    | zero =>
-      rw [show (0 : Fin (n + 1)).castSucc = 0 from rfl, endpointPointOver_zero, endpointPointOver_zero]
-      rfl
-    | succ i ih =>
-      rw [Fin.castSucc_succ, endpointPointOver_succ, endpointPointOver_succ]
-      simp only [Function.comp_apply, Fin.castSucc_succ, ih]
-
-variable [IsStrictOrderedRing K]
-
-/-- The successive interval has distinct endpoints for a predecessor in the unit interval. -/
-theorem lowerEndpoint_lt_upperEndpoint_of_lt_half {ε x : K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (hx : x ∈ Set.Icc 0 1) : lowerEndpointOver ε x < upperEndpointOver ε x := by
-  have hle : lowerEndpointOver ε x ≤ ε := by
-    simpa only [lowerEndpointOver, mul_one] using mul_le_mul_of_nonneg_left hx.2 hε₀
-  have hhalf : ε < 1 - ε := by
-    apply lt_sub_iff_add_lt.mpr
-    simpa only [mul_two] using (lt_div_iff₀ (zero_lt_two : (0 : K) < 2)).mp hε
-  exact (hle.trans_lt hhalf).trans_le (sub_le_sub_left hle 1)
+variable [IsOrderedRing K]
 
 /-- Successive interval bounds keep a point in the unit cube, even when each bound
 has only been proved for predecessors in the unit interval. -/
@@ -134,6 +129,20 @@ theorem FeasibleOver.mem_unitInterval_of_nonneg {ε : K} (hε₀ : 0 ≤ ε)
   | succ n =>
     obtain ⟨hzero, hsucc⟩ := (feasibleOver_succ_iff ε).mp hx
     exact mem_unitInterval_of_succ_bounds hε₀ hzero (fun j _ => hsucc j) i
+
+end Feasibility
+
+variable [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- The successive interval has distinct endpoints for a predecessor in the unit interval. -/
+theorem lowerEndpoint_lt_upperEndpoint_of_lt_half {ε x : K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (hx : x ∈ Set.Icc 0 1) : lowerEndpointOver ε x < upperEndpointOver ε x := by
+  have hle : lowerEndpointOver ε x ≤ ε := by
+    simpa only [lowerEndpointOver, mul_one] using mul_le_mul_of_nonneg_left hx.2 hε₀
+  have hhalf : ε < 1 - ε := by
+    apply lt_sub_iff_add_lt.mpr
+    simpa only [mul_two] using (lt_div_iff₀ (zero_lt_two : (0 : K) < 2)).mp hε
+  exact (hle.trans_lt hhalf).trans_le (sub_le_sub_left hle 1)
 
 private theorem endpointPoint_mem_succ_interval {ε : K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {n : ℕ} (choices : Fin (n + 1) → Bool) (i : Fin n)

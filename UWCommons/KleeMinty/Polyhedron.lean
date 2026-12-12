@@ -8,7 +8,7 @@ public section
 
 open Set
 
-namespace UWCommons.KleeMinty.ConvexGeometry
+namespace UWCommons.ConvexGeometry
 
 variable {K E ι : Type*} [Field K] [LinearOrder K] [AddCommGroup E] [Module K E]
 
@@ -38,4 +38,4 @@ theorem isExtreme_tightFace (f : ι → Module.Dual K E) (c : ι → K) (A : Set
     IsExtreme K (TauCeti.polyhedron f c) (tightFace f c A) :=
   TauCeti.isExtreme_polyhedron_inter_setOf_subset_activeSet A
 
-end UWCommons.KleeMinty.ConvexGeometry
+end UWCommons.ConvexGeometry

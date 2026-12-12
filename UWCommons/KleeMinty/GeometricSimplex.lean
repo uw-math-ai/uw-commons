@@ -23,7 +23,7 @@ hull presentation and vertex membership.
 
 public section
 
-open Set UWCommons.KleeMinty.ConvexGeometry
+open Set UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty
 
@@ -157,31 +157,34 @@ theorem SimplexPath.length_succ_le_two_pow
   simpa only [Fintype.card_fin, Fintype.card_set] using
     Fintype.card_le_of_injective _ (h.injective_vanishingSets hP)
 
-/-- With one variable per facet of a simple region, exactly `d` variables
-vanish at each vertex. A simplex path thus visits at most `m.choose d` points. -/
-theorem SimplexPath.length_succ_le_choose {d m : ℕ} {Q : Set (Fin d → K)}
-    {objective : (Fin d → K) →ᵃ[K] K} {v : Fin m → (Fin d → K) →ᵃ[K] K}
-    {p : Fin (length + 1) → Fin d → K} (h : SimplexPath Q objective v p)
-    (hQ : SimplexPresentation Q v) : length + 1 ≤ m.choose d := by
-  obtain ⟨hfinite, hcard⟩ := hQ.finite_extremePoints_and_ncard_le_choose
+section PresentedPaths
+
+variable [Module.Finite K E] [Finite ι]
+
+/-- A simplex path visits at most as many points as there are subsets of
+facet labels of size equal to the ambient dimension. -/
+theorem SimplexPath.length_succ_le_choose
+    (h : SimplexPath P objective facetVar path) (hP : SimplexPresentation P facetVar) :
+    length + 1 ≤ (Nat.card ι).choose (Module.finrank K E) := by
+  obtain ⟨hfinite, hcard⟩ := hP.finite_extremePoints_and_ncard_le_choose
   exact (h.length_lt_ncard hfinite).trans_le hcard
 
 /-- A path covering the vertices of a full-dimensional simple polytope, with
 one affine variable for each facet of its inequality presentation. -/
-structure HamiltonianSimplexPath {d m length : ℕ} (P : Set (Fin d → K))
-    (objective : (Fin d → K) →ᵃ[K] K) (facetVar : Fin m → (Fin d → K) →ᵃ[K] K)
-    (path : Fin (length + 1) → Fin d → K) : Prop extends
+structure HamiltonianSimplexPath {length : ℕ} (P : Set E)
+    (objective : E →ᵃ[K] K) (facetVar : ι → E →ᵃ[K] K)
+    (path : Fin (length + 1) → E) : Prop extends
     GeometricSimplexPath P objective facetVar path, SimplexPresentation P facetVar where
   polytope : P = convexHull K (range path)
 
 /-- Every extreme point belongs to the trajectory, since the visited points
 generate the polytope and are themselves extreme. -/
-theorem HamiltonianSimplexPath.visits {d m length : ℕ} {P : Set (Fin d → K)}
-    {objective : (Fin d → K) →ᵃ[K] K} {facetVar : Fin m → (Fin d → K) →ᵃ[K] K}
-    {path : Fin (length + 1) → Fin d → K} (h : HamiltonianSimplexPath P objective facetVar path) :
+theorem HamiltonianSimplexPath.visits (h : HamiltonianSimplexPath P objective facetVar path) :
     range path = P.extremePoints K := by
   refine Subset.antisymm (range_subset_iff.mpr h.vertices) ?_
   rw [h.polytope]
   exact extremePoints_convexHull_subset
+
+end PresentedPaths
 
 end UWCommons.KleeMinty

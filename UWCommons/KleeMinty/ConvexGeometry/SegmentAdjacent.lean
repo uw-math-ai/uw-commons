@@ -7,7 +7,7 @@ import TauCeti.Analysis.Convex.Extreme
 
 public section
 
-namespace UWCommons.KleeMinty.ConvexGeometry
+namespace UWCommons.ConvexGeometry
 
 variable {K E : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [AddCommGroup E] [Module K E]
@@ -35,4 +35,4 @@ theorem SegmentAdjacent.mem_extremePoints {P : Set E} {x y : E} (h : SegmentAdja
   ⟨h.2.extremePoints_subset_extremePoints (left_mem_extremePoints_segment h.1),
     h.symm.2.extremePoints_subset_extremePoints (left_mem_extremePoints_segment h.1.symm)⟩
 
-end UWCommons.KleeMinty.ConvexGeometry
+end UWCommons.ConvexGeometry

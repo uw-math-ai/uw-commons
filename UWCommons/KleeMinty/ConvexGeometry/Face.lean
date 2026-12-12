@@ -8,7 +8,7 @@ public import Mathlib.Order.Minimal
 
 public section
 
-namespace UWCommons.KleeMinty.ConvexGeometry
+namespace UWCommons.ConvexGeometry
 
 variable {E : Type*}
 
@@ -67,4 +67,4 @@ noncomputable def withBotFaceOrderIso (P : Set E) :
   unfold withBotFaceOrderIso
   rfl
 
-end UWCommons.KleeMinty.ConvexGeometry
+end UWCommons.ConvexGeometry

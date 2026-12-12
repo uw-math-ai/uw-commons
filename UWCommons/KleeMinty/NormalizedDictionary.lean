@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Module.Equiv.Basic
 public import UWCommons.KleeMinty.Coordinates
 public import UWCommons.KleeMinty.ChvatalDictionary
 
@@ -35,12 +36,12 @@ variable [CharZero K]
 on the whole dictionary variable space, so it can also transport directions. -/
 def projectDictionary (n : ℕ) : (Fin (n + n) → K) →ₗ[K] (Fin n → K) :=
   (normalization n).toLinearMap.comp
-    (LinearMap.pi fun i => LinearMap.proj (Fin.castAdd n i))
+    (LinearMap.funLeft K K (Fin.castAdd n))
 
 @[simp] theorem projectDictionary_apply (z : Fin (n + n) → K) :
     projectDictionary n z = normalize (fun i => z (Fin.castAdd n i)) := by
   simp only [projectDictionary, LinearMap.comp_apply, LinearEquiv.coe_coe, normalization_apply]
-  congr 1
+  exact congrArg normalize (funext (LinearMap.funLeft_apply K K (Fin.castAdd n) z))
 
 end
 

@@ -16,7 +16,7 @@ identifies its facets and edges in PaperLib's terminology.
 
 public section
 
-open Set UWCommons.KleeMinty.ConvexGeometry
+open Set UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty.DeformedCube
 

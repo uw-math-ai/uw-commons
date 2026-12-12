@@ -150,6 +150,30 @@ structure NormalizedWorstCase (n : ℕ) : Prop where
       (i : Fin n) (hi : i.val + 1 = n) :
     normalizedVisit (K := K) n a i < normalizedVisit (K := K) n b i
 
+/-- Before termination, the dictionary returned at budget `k` performs a
+strict minimum-ratio pivot to the next normalized vertex. In positive
+dimension the entering variable also gives the unique largest positive
+gradient among geometric edges, in the original dictionary units. -/
+theorem NormalizedWorstCase.exists_strict_pivot {n : ℕ}
+    (h : NormalizedWorstCase (K := K) n) {k : ℕ} (hk : k < 2 ^ n - 1)
+    (i : Fin n) (hi : i.val + 1 = n) :
+    let D := Chvatal.vertexDictionary (K := K) n k
+    let x := normalizedVisit (K := K) n k
+    let z := normalizedVisit (K := K) n (k + 1)
+    ∃ r s, (Chvatal.initialDictionary (K := K) n).dantzigRun k = .outOfFuel D ∧
+      D.dantzigStep = .pivot r s ∧ D.pivot r s = Chvatal.vertexDictionary (K := K) n (k + 1) ∧
+      Adjacent (1 / 10) x z ∧ 0 < D.ratio s r ∧
+      (∀ u ∈ D.basis, u ≠ r → D.coeff u s < 0 → D.ratio s r < D.ratio s u) ∧
+      0 < liftDictionary z s ∧ 0 < nonbasicGradient D i s z ∧
+      ∀ y, Adjacent (1 / 10) x y → y ≠ z →
+        ∀ u ∉ D.basis, 0 < liftDictionary y u →
+          nonbasicGradient D i u y < nonbasicGradient D i s z := by
+  obtain ⟨r, s, hstep, hnext, hedge⟩ := h.pivot_edge hk
+  obtain ⟨hratio, hratios⟩ := h.pivot_ratio hk hstep
+  obtain ⟨hpos, hgradient, hgradients⟩ := h.pivot_gradient hk hstep i hi
+  exact ⟨r, s, (h.run k).trans (ite_eq_left hk), hstep, hnext, hedge, hratio, hratios,
+    hpos, hgradient, fun y hy => hgradients (y := y) hy⟩
+
 namespace Chvatal
 
 open Cslib.Algorithms.Lean.Simplex.KleeMinty

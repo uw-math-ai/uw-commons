@@ -13,7 +13,7 @@ public section
 
 open Set
 
-namespace UWCommons.KleeMinty.ConvexGeometry
+namespace UWCommons.ConvexGeometry
 
 /-- In a finite intersection of half-spaces, one can extrapolate a short distance from `x`
 away from any point `y` satisfying all the equations active at `x`. -/
@@ -47,4 +47,4 @@ theorem tightFace_subset_of_mem_isExtreme
   obtain ⟨z, hz, hxseg⟩ := exists_mem_openSegment_of_activeSet_subset (hF.subset hx) hy.2
   exact hF.left_mem_of_mem_openSegment hy.1 hz hx hxseg
 
-end UWCommons.KleeMinty.ConvexGeometry
+end UWCommons.ConvexGeometry

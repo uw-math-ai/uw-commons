@@ -24,7 +24,7 @@ normalized deformed cube.
 
 public section
 
-open Set UWCommons.KleeMinty.ConvexGeometry
+open Set UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty.DeformedCube
 
@@ -54,7 +54,7 @@ theorem exists_faceByBounds_eq {F : Set (Fin n → K)} (hF : F.Nonempty)
     ∃ x ∈ F, F = faceByBounds ε (TauCeti.activeSet (constraintNormal ε) constraintThreshold x) := by
   rw [feasibleSet_eq_polyhedron] at he
   simpa only [faceByBounds, feasibleSet_eq_polyhedron, tightFace] using
-    UWCommons.KleeMinty.ConvexGeometry.exists_eq_polyhedron_inter_activeSet hF hc he
+    UWCommons.ConvexGeometry.exists_eq_polyhedron_inter_activeSet hF hc he
 
 /-- The bounds specified by a partial endpoint assignment. The value `none` leaves the
 coordinate free. -/
@@ -311,20 +311,27 @@ theorem singleBoundFace_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
   rw [specifiedBounds_update_none, specifiedBounds_update_none] at hspec
   exact (mem_singleton_iff.mp (hspec (mem_singleton k))).symm
 
+/-- Each defining bound labels one facet of the deformed cube. -/
+noncomputable def singleBoundFaceEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    (Fin n × Bool) ≃ {F : Set (Fin n → K) // IsFacet ε F} := by
+  let f (j : Fin n × Bool) : {F : Set (Fin n → K) // IsFacet ε F} :=
+    ⟨singleBoundFace ε j, (isFacet_iff_singleBoundFace hε₀ hε).mpr ⟨j, rfl⟩⟩
+  refine Equiv.ofBijective f ⟨?_, ?_⟩
+  · intro j k h
+    exact singleBoundFace_injective hε₀ hε (congrArg Subtype.val h)
+  · rintro ⟨F, hF⟩
+    obtain ⟨j, hj⟩ := (isFacet_iff_singleBoundFace hε₀ hε).mp hF
+    exact ⟨j, Subtype.ext hj.symm⟩
+
+@[simp] theorem singleBoundFaceEquiv_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (j : Fin n × Bool) : (singleBoundFaceEquiv hε₀ hε j).val = singleBoundFace ε j := by
+  unfold singleBoundFaceEquiv
+  rfl
+
 /-- The `2 * n` defining inequalities give `2 * n` distinct facets. -/
 theorem card_facets (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
     Nat.card {F : Set (Fin n → K) // IsFacet ε F} = 2 * n := by
-  classical
-  let f (j : Fin n × Bool) : {F : Set (Fin n → K) // IsFacet ε F} :=
-    ⟨singleBoundFace ε j, (isFacet_iff_singleBoundFace hε₀ hε).mpr ⟨j, rfl⟩⟩
-  have hf : Function.Bijective f := by
-    constructor
-    · intro j k h
-      exact singleBoundFace_injective hε₀ hε (congrArg Subtype.val h)
-    · rintro ⟨F, hF⟩
-      obtain ⟨j, hj⟩ := (isFacet_iff_singleBoundFace hε₀ hε).mp hF
-      exact ⟨j, Subtype.ext hj.symm⟩
-  rw [← Nat.card_congr (Equiv.ofBijective f hf), Nat.card_prod, Nat.card_fin,
+  rw [← Nat.card_congr (singleBoundFaceEquiv hε₀ hε), Nat.card_prod, Nat.card_fin,
     Nat.card_eq_fintype_card, Fintype.card_bool, mul_comm]
 
 /-- A vertex is in exactly one facet for each coordinate. In particular the
@@ -333,22 +340,18 @@ theorem card_facets_containing_vertex (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {x : Fin n → K} (hx : x ∈ (feasibleSet ε n).extremePoints K) :
     Nat.card {F : Set (Fin n → K) // IsFacet ε F ∧ x ∈ F} = n := by
   obtain ⟨a, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hx
-  have hmem (i : Fin n) (c : Bool) :
-      endpointPointOver ε a ∈ singleBoundFace ε (i, c) ↔ a i = c := by
-    rw [mem_singleBoundFace_iff, ← mem_activeSet_iff_bound,
+  let e := singleBoundFaceEquiv (n := n) hε₀ hε
+  have hmem (j : Fin n × Bool) : a j.1 = j.2 ↔ endpointPointOver ε a ∈ (e j).val := by
+    rw [singleBoundFaceEquiv_apply_val, mem_singleBoundFace_iff, ← mem_activeSet_iff_bound,
       tight_endpointPoint_iff hε₀ hε, and_iff_right hx.1]
-  let f (i : Fin n) : {F : Set (Fin n → K) // IsFacet ε F ∧ endpointPointOver ε a ∈ F} :=
-    ⟨singleBoundFace ε (i, a i), (isFacet_iff_singleBoundFace hε₀ hε).mpr ⟨_, rfl⟩,
-      (hmem i (a i)).mpr rfl⟩
-  have hf : Function.Bijective f := by
-    constructor
-    · intro i j h
-      exact congrArg Prod.fst (singleBoundFace_injective hε₀ hε (congrArg Subtype.val h))
-    · rintro ⟨F, hF, hxF⟩
-      obtain ⟨⟨i, c⟩, rfl⟩ := (isFacet_iff_singleBoundFace hε₀ hε).mp hF
-      obtain rfl := (hmem i c).mp hxF
-      exact ⟨i, rfl⟩
-  rw [← Nat.card_congr (Equiv.ofBijective f hf), Nat.card_fin]
+  let tight : Fin n ≃ {j : Fin n × Bool // a j.1 = j.2} :=
+    { toFun := fun i => ⟨(i, a i), rfl⟩
+      invFun := fun j => j.val.1
+      left_inv := fun _ => rfl
+      right_inv := fun ⟨⟨_, _⟩, h⟩ => Subtype.ext (Prod.ext rfl h) }
+  let incident := (e.subtypeEquiv hmem).trans
+    (Equiv.subtypeSubtypeEquivSubtypeInter (IsFacet ε) (fun F => endpointPointOver ε a ∈ F))
+  rw [← Nat.card_congr (tight.trans incident), Nat.card_fin]
 
 /-- The ordinary cube and the deformed cube have the same face incidences. -/
 theorem coordinateFace_subset_iff_undeformed (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)

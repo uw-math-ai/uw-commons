@@ -2,8 +2,9 @@ module
 
 public import UWCommons.KleeMinty.ConvexGeometry.RealFacet
 public import UWCommons.KleeMinty.SimplexPresentation
-import Mathlib.Analysis.Convex.Visible
-import TauCeti.Analysis.Convex.Exposed
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import PaperLib.Optimization.LatticeFree.Polyhedron
 
 /-!
 # Simple real polytopes and their facet presentations
@@ -17,7 +18,7 @@ public section
 
 namespace UWCommons.KleeMinty
 
-open Set ConvexGeometry
+open Set ConvexGeometry Matrix Optimization.LatticeFree
 
 /-- The class `(d, m)` of §2 consists of full-dimensional real polytopes
 with `m` facets and exactly `d` incident facets at each vertex. -/
@@ -35,80 +36,49 @@ theorem SimplexPresentation.simpleRealPolytope {d m : ℕ} {P : Set (Fin d → �
     (hP : Convex.IsPolytope P) : SimpleRealPolytope P m where
   polytope := hP
   full_dimensional := h.full_dimensional
-  facets := (Nat.card_congr (Equiv.subtypeEquivRight fun _ => isFacetOf_iff_isFacet hP)).symm.trans h.facets
+  facets := by
+    rw [Nat.card_congr (Equiv.subtypeEquivRight fun _ => (isFacetOf_iff_isFacet hP).symm),
+      h.facets, Nat.card_fin]
   simple x hx :=
     (Nat.card_congr (Equiv.subtypeEquivRight fun _ =>
-      and_congr_left' (isFacetOf_iff_isFacet hP))).symm.trans (h.simple x hx)
+      and_congr_left' (isFacetOf_iff_isFacet hP))).symm.trans
+      ((h.simple x hx).trans (Module.finrank_fin_fun ℝ))
 
-/-- Every polytope in the geometric class admits a presentation with one
-nonnegative affine variable per facet. The supporting halfspaces cut out the
-polytope since a line segment from an exterior point to an interior point
-first meets the polytope on a facet. -/
+/-- An irredundant halfspace representation of a simple real polytope gives
+one affine slack per facet. PaperLib supplies the representation and the
+bijection between its rows and the geometric facets. -/
 theorem SimpleRealPolytope.exists_simplexPresentation {d m : ℕ} {P : Set (Fin d → ℝ)}
     (h : SimpleRealPolytope P m) : ∃ v : Fin m → (Fin d → ℝ) →ᵃ[ℝ] ℝ, SimplexPresentation P v := by
   classical
-  let facets := {F : Set (Fin d → ℝ) | Convex.IsFacet P F}
-  have hfinite : facets.Finite := h.polytope.finite_faces.subset fun _ hF => hF.1
-  let : Fintype facets := hfinite.fintype
-  let e : Fin m ≃ facets := Fintype.equivOfCardEq (by
-    rw [Fintype.card_fin, ← Nat.card_eq_fintype_card]
-    exact h.facets.symm)
-  have hsupport (i : Fin m) :
-      ∃ g : (Fin d → ℝ) →ᵃ[ℝ] ℝ, (∀ x ∈ P, 0 ≤ g x) ∧ (e i).val = {x ∈ P | g x = 0} := by
-    obtain ⟨x, hx⟩ := (e i).2.2.1
-    obtain ⟨l, hl⟩ := (e i).2.1 ⟨x, hx⟩
-    have hx' := hx
-    rw [hl] at hx'
-    refine ⟨AffineMap.const ℝ _ (l x) - l.toLinearMap.toAffineMap, ?_, ?_⟩
-    · intro y hy
-      exact sub_nonneg.mpr (hx'.2 y hy)
-    · rw [hl]
-      ext y
-      constructor
-      · intro hy
-        exact ⟨hy.1, sub_eq_zero.mpr (le_antisymm (hy.2 x hx'.1) (hx'.2 y hy.1))⟩
-      · rintro ⟨hy, hzero⟩
-        change l x - l y = 0 at hzero
-        exact ⟨hy, fun z hz => (sub_eq_zero.mp hzero) ▸ hx'.2 z hz⟩
-  choose v hv he using hsupport
-  have hface (i : Fin m) : IsFacetOf ℝ P {x ∈ P | v i x = 0} :=
-    (isFacetOf_iff_isFacet h.polytope).mpr (he i ▸ (e i).2)
-  refine ⟨v, h.full_dimensional, ?_, ?_, hface, ?_⟩
-  · intro x hx
-    exact (Nat.card_congr (Equiv.subtypeEquivRight fun _ =>
-      and_congr_left' (isFacetOf_iff_isFacet h.polytope))).trans (h.simple x hx)
-  · intro x
-    refine ⟨fun hx i => hv i x hx, fun hnonneg => ?_⟩
-    by_contra hx
-    obtain ⟨p, hp⟩ := h.polytope.convex.interior_nonempty_iff_affineSpan_eq_top.mpr h.full_dimensional
-    have hpP := interior_subset hp
-    have hintrinsic : intrinsicInterior ℝ P = interior P := by
-      ext y
-      rw [TauCeti.mem_intrinsicInterior_iff_eventually, h.full_dimensional, mem_interior_iff_mem_nhds]
-      simp
-    obtain ⟨z, hz, hbetween, hvisible⟩ := h.polytope.isCompact.isClosed.exists_wbtw_isVisible hpP x
-    have hzin : z ∉ interior P := fun hzi => hx (hvisible.eq_of_mem_interior hzi ▸ hz)
-    have hproper : Convex.minimalFace P z ≠ P := by
-      intro heq
-      exact hzin (hintrinsic ▸ heq ▸ Convex.mem_intrinsicInterior_minimalFace h.polytope hz)
-    obtain ⟨F, hF, hzF⟩ := Convex.exists_isFacet_superset h.polytope
-      (Convex.isFace_minimalFace h.polytope hz) (Convex.minimalFace_nonempty P z) hproper
-    obtain ⟨i, hi⟩ := e.surjective ⟨F, hF⟩
-    have heq : F = {y ∈ P | v i y = 0} := (congrArg Subtype.val hi).symm.trans (he i)
-    have hz₀ := (heq ▸ hzF (Convex.mem_minimalFace P z)).2
-    have hp_pos : 0 < v i p := (hv i p hpP).lt_of_ne fun hn =>
-      hF.2.2.1 (hF.1.eq_of_mem_intrinsicInterior (heq.symm ▸ ⟨hpP, hn.symm⟩) (hintrinsic.symm ▸ hp))
-    obtain ⟨t, ht, rfl⟩ := hbetween
-    have htpos : 0 < t := ht.1.lt_of_ne (fun ht₀ => hx (by simpa [← ht₀] using hz))
-    rw [AffineMap.apply_lineMap, AffineMap.lineMap_apply_module, smul_eq_mul, smul_eq_mul] at hz₀
-    exact (add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht.2) (hnonneg i))
-      (mul_pos htpos hp_pos)).ne' hz₀
-  · intro F
-    refine ⟨fun hF => ?_, fun ⟨i, hi, _⟩ => hi.symm ▸ hface i⟩
-    let f : facets := ⟨F, (isFacetOf_iff_isFacet h.polytope).mp hF⟩
-    obtain ⟨i, hi⟩ := e.surjective f
-    have hi' : F = {x ∈ P | v i x = 0} := (congrArg Subtype.val hi).symm.trans (he i)
-    refine ⟨i, hi', fun j hj => e.injective (Subtype.ext ?_)⟩
-    exact (he j).trans (hj.symm.trans (hi'.trans (he i).symm))
+  have hint := h.polytope.convex.interior_nonempty_iff_affineSpan_eq_top.mpr h.full_dimensional
+  have hpoly := (Convex.isCompactPolyhedron_iff_nonempty_and_isPolytope.mpr
+    ⟨hint.mono interior_subset, h.polytope⟩).isConvexPolyhedron
+  obtain ⟨r, a, b, hrep, hP⟩ := exists_isIrredundantHalfspaceRep_of_isConvexPolyhedron hpoly hint
+  let v (i : Fin r) : (Fin d → ℝ) →ᵃ[ℝ] ℝ :=
+    AffineMap.const ℝ _ (b i) - (dotProductBilin ℝ ℝ (a i)).toAffineMap
+  have heval (i : Fin r) (x : Fin d → ℝ) : v i x = b i - a i ⬝ᵥ x := rfl
+  have hface (i : Fin r) : {x ∈ P | v i x = 0} = halfspaceFacet a b i := by
+    rw [hP, halfspaceFacet_def]
+    ext x
+    simp only [mem_ofPred_eq, heval, sub_eq_zero, eq_comm]
+  have hv : SimplexPresentation P v := by
+    refine ⟨h.full_dimensional, ?_, ?_, ?_, ?_⟩
+    · intro x hx
+      rw [Module.finrank_fin_fun]
+      exact (Nat.card_congr (Equiv.subtypeEquivRight fun _ =>
+        and_congr_left' (isFacetOf_iff_isFacet h.polytope))).trans (h.simple x hx)
+    · intro x
+      simp only [hP, mem_halfspaceInter_iff, heval, sub_nonneg]
+    · intro i
+      rw [isFacetOf_iff_isFacet h.polytope, hface, hP]
+      exact halfspaceFacet_isFacet hrep i
+    · intro F
+      rw [isFacetOf_iff_isFacet h.polytope]
+      simp_rw [hface]
+      rw [hP]
+      exact isFacet_halfspaceInter_iff_existsUnique hrep
+  have heq : r = m := (hv.simpleRealPolytope h.polytope).facets.symm.trans h.facets
+  subst r
+  exact ⟨v, hv⟩
 
 end UWCommons.KleeMinty

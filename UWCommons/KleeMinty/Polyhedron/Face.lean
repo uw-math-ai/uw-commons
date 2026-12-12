@@ -15,7 +15,7 @@ public section
 
 open Set
 
-namespace UWCommons.KleeMinty.ConvexGeometry
+namespace UWCommons.ConvexGeometry
 
 /-- A nonempty convex face of a finite polyhedron is defined by the constraints
 active at one of its points. This ordered-field version uses Tau Ceti's
@@ -46,4 +46,4 @@ theorem exists_eq_polyhedron_inter_activeSet
   have hmin := hx.le_of_le hm (show active m ⊆ active x from fun j hj => (hsub j hj).1)
   exact ⟨he.subset hy, fun j hj => hactive.mp (hsub j (hmin (hactive.mpr hj))).2⟩
 
-end UWCommons.KleeMinty.ConvexGeometry
+end UWCommons.ConvexGeometry

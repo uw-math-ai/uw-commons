@@ -18,7 +18,7 @@ public section
 
 open Set
 
-namespace UWCommons.KleeMinty.ConvexGeometry
+namespace UWCommons.ConvexGeometry
 
 variable {𝕜 E ι : Type*} [Field 𝕜] [AddCommGroup E] [Module 𝕜 E]
   {f : ι → Module.Dual 𝕜 E} {c : ι → 𝕜}
@@ -62,4 +62,4 @@ theorem affineSpan_polyhedron_eq_top [LinearOrder 𝕜] [IsStrictOrderedRing �
   simpa only [hactive, tightFace_empty, activeDirection_empty, AffineSubspace.mk'_top] using
     affineSpan_polyhedron_inter_activeSet hx
 
-end UWCommons.KleeMinty.ConvexGeometry
+end UWCommons.ConvexGeometry

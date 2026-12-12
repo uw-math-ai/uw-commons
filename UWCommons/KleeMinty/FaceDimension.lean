@@ -29,13 +29,13 @@ variable {n : ℕ} {ε : K}
 
 private abbrev faceDirection (ε : K) (a : HammingSubcube (Fin n) Bool) :
     Submodule K (Fin n → K) :=
-  UWCommons.KleeMinty.ConvexGeometry.activeDirection (constraintNormal ε) (specifiedBounds a)
+  UWCommons.ConvexGeometry.activeDirection (constraintNormal ε) (specifiedBounds a)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 private theorem mem_faceDirection_iff_coords {a : HammingSubcube (Fin n) Bool} {v : Fin n → K} :
     v ∈ faceDirection ε a ↔
       ∀ i b, a i = some b → v i = if b then -lowerBound ε i v else lowerBound ε i v := by
-  rw [UWCommons.KleeMinty.ConvexGeometry.mem_activeDirection, Prod.forall]
+  rw [UWCommons.ConvexGeometry.mem_activeDirection, Prod.forall]
   refine forall_congr' fun i => forall_congr' fun b => ?_
   rw [mem_specifiedBounds]
   cases b with
@@ -48,8 +48,8 @@ private theorem affineSpan_coordinateFace_eq (hε₀ : 0 ≤ ε) (hε : ε < 1 /
   have hx : facePoint ε a ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold :=
     (feasibleSet_eq_polyhedron (ε := ε) (n := n)) ▸ (facePoint_mem_coordinateFace hε₀ hε a).1
   simpa only [activeSet_facePoint hε₀ hε a, ← feasibleSet_eq_polyhedron, coordinateFace, faceByBounds,
-    faceDirection, UWCommons.KleeMinty.ConvexGeometry.tightFace] using
-    UWCommons.KleeMinty.ConvexGeometry.affineSpan_polyhedron_inter_activeSet hx
+    faceDirection, UWCommons.ConvexGeometry.tightFace] using
+    UWCommons.ConvexGeometry.affineSpan_polyhedron_inter_activeSet hx
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 private theorem eq_of_free_eq {a : HammingSubcube (Fin n) Bool} {v w : Fin n → K}

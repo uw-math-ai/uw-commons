@@ -9,9 +9,12 @@ import Mathlib.Tactic.NormNum
 # Encoding equations for the pinned Frontier simplex module
 
 Samuel Schlesinger's Cslib Frontier development is licensed under Apache 2.0.
-At revision `3edaa3e`, the definitions `flipped`, `var`, `pair`, `cost` and
-`bitSign` are public with unexposed bodies. The local `import all` gives access to those five bodies.
-The proofs use their defining equations and the public dictionary API.
+At revision `3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c`, Frontier's public
+dictionary lemmas state coefficients and basis membership in terms of
+encoding definitions whose bodies are unexposed. This module uses a local
+`import all` to unfold only those public definitions (`flipped`, `var`,
+`pair`, `cost`, and `bitSign`). Its exported results use the public
+dictionary API, so downstream modules can import them normally.
 -/
 
 public section

@@ -1,18 +1,11 @@
 module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
-public import Mathlib.Algebra.Polynomial.Eval.Defs
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Order.Filter.AtTopBot.Defs
+public import UWCommons.KleeMinty.ExponentialGrowth
 public import UWCommons.KleeMinty.ChvatalDictionary
-import Mathlib.Analysis.Polynomial.Basic
-import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Data.Fin.VecNotation
+import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Order.Bornology
 
 /-!
 # Polynomial pivot budgets for the Klee–Minty cube
@@ -31,7 +24,7 @@ consequence of (36) in Klee and Minty's *How Good Is the Simplex Algorithm?*,
 
 public section
 
-open Filter Asymptotics Cslib.Algorithms.Lean.Simplex
+open Filter Cslib.Algorithms.Lean.Simplex
 
 namespace UWCommons.KleeMinty
 
@@ -39,31 +32,12 @@ open Chvatal
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-private theorem eventually_lt_pivot_count_of_isLittleO {budget : ℕ → ℝ}
-    (h : budget =o[atTop] fun n => (2 : ℝ) ^ n) :
-    ∀ᶠ n : ℕ in atTop, budget n < ((2 ^ n - 1 : ℕ) : ℝ) := by
-  filter_upwards [h.bound (show (0 : ℝ) < 1 / 2 by norm_num), eventually_ge_atTop 2] with n hn htwo
-  rw [Nat.cast_sub (Nat.one_le_two_pow), Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one]
-  have hpow : (4 : ℝ) ≤ 2 ^ n := by
-    calc
-      (4 : ℝ) = 2 ^ (2 : ℕ) := by norm_num
-      _ ≤ 2 ^ n := pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) htwo
-  rw [Real.norm_eq_abs (budget n), Real.norm_of_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) n)] at hn
-  linarith [le_abs_self (budget n)]
-
 private theorem eventually_lt_pivot_count (C d : ℕ) :
     ∀ᶠ n : ℕ in atTop, C * (n + 1) ^ d < 2 ^ n - 1 := by
-  have h := (isLittleO_pow_const_const_pow_of_one_lt (R := ℝ) d
-    (show (1 : ℝ) < 2 by norm_num)).const_mul_left (C : ℝ)
-  have hshift : (fun n : ℕ => (C : ℝ) * ((n : ℝ) + 1) ^ d) =o[atTop]
-      fun n => (2 : ℝ) ^ n := by
-    have hs := (h.comp_tendsto (tendsto_add_atTop_nat 1)).const_mul_right
-      (show (1 / 2 : ℝ) ≠ 0 by norm_num)
-    change (fun n : ℕ => (C : ℝ) * (↑(n + 1) : ℝ) ^ d) =o[atTop]
-      (fun n : ℕ => (1 / 2 : ℝ) * 2 ^ (n + 1)) at hs
-    have hexp (n : ℕ) : (1 / 2 : ℝ) * 2 ^ (n + 1) = 2 ^ n := by rw [pow_succ]; ring
-    simpa only [Nat.cast_add, Nat.cast_one, hexp] using hs
-  filter_upwards [eventually_lt_pivot_count_of_isLittleO hshift] with n hn
+  let p : Polynomial ℝ := Polynomial.C (C : ℝ) * (Polynomial.X + 1) ^ d
+  filter_upwards [eventually_polynomial_lt_pivot_count p] with n hn
+  simp only [p, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow,
+    Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_one] at hn
   exact_mod_cast hn
 
 /-- Every polynomial pivot budget is exhausted in all sufficiently large dimensions. -/
@@ -80,16 +54,6 @@ theorem polynomial_fuel_exhausted (C d : ℕ) :
       (initialDictionary (K := K) n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp (eventually_polynomial_fuel_exhausted (K := K) C d)
   exact ⟨N + 1, Nat.succ_pos _, hN _ (Nat.le_succ _)⟩
-
-/-- Every real polynomial in the dimension is eventually below the cube's pivot count. -/
-theorem eventually_polynomial_lt_pivot_count (p : Polynomial ℝ) :
-    ∀ᶠ n : ℕ in atTop, p.eval (n : ℝ) < ((2 ^ n - 1 : ℕ) : ℝ) := by
-  have hpoly : (fun n : ℕ => p.eval (n : ℝ)) =O[atTop] fun n => (n : ℝ) ^ p.natDegree :=
-    (p.isBigO_cobounded_pow_natDegree.mono IsOrderBornology.atTop_le_cobounded).comp_tendsto
-      (tendsto_natCast_atTop_atTop (R := ℝ))
-  exact eventually_lt_pivot_count_of_isLittleO
-    (hpoly.trans_isLittleO (isLittleO_pow_const_const_pow_of_one_lt (R := ℝ) p.natDegree
-      (show (1 : ℝ) < 2 by norm_num)))
 
 private theorem eval_sizePolynomial (p : MvPolynomial (Fin 2) ℝ) (x : ℝ) :
     (MvPolynomial.eval₂Hom Polynomial.C ![Polynomial.X, 2 * Polynomial.X] p).eval x =

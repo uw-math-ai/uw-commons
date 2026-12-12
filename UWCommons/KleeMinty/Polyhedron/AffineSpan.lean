@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Dual.Defs
 
 public section
 
-namespace UWCommons.KleeMinty.ConvexGeometry
+namespace UWCommons.ConvexGeometry
 
 variable {𝕜 E ι : Type*} [Field 𝕜] [AddCommGroup E] [Module 𝕜 E]
   {f : ι → Module.Dual 𝕜 E}
@@ -24,4 +24,4 @@ theorem mem_activeDirection {A : Set ι} {v : E} :
   ext v
   simp [mem_activeDirection]
 
-end UWCommons.KleeMinty.ConvexGeometry
+end UWCommons.ConvexGeometry

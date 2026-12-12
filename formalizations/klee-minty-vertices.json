@@ -71,12 +71,12 @@
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§4, p. 163. The four vertices in the displayed d = 2 table, in reflected order.",
+          "reference": "§4, pp. 162–163. The four vertices of the normalized square, in the reflected order of the recursive construction.",
           "declaration": "UWCommons.KleeMinty.reflectedVertex_two",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§4, p. 163. The eight vertices in the displayed d = 3 table, in reflected order.",
+          "reference": "§4, pp. 162–163. The eight vertices of the normalized 3-cube, in the reflected order of the recursive construction.",
           "declaration": "UWCommons.KleeMinty.reflectedVertex_three",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
@@ -86,7 +86,7 @@
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§2, p. 160, and §7, pp. 170–171. A simple real polytope of class (d, m) admits an affine halfspace presentation with one variable per facet. The geometric interpretation of facets uses PaperLib’s exposed-face theory.",
+          "reference": "§2, p. 160, and §7, pp. 170–171. A simple real polytope of class (d, m) admits one affine slack per facet, reusing PaperLib’s irredundant halfspace representation and unique facet indices.",
           "declaration": "UWCommons.KleeMinty.SimpleRealPolytope.exists_simplexPresentation",
           "file": "UWCommons/KleeMinty/SimpleRealPolytope.lean"
         },
@@ -121,6 +121,11 @@
           "file": "UWCommons/KleeMinty/ScaledFacets.lean"
         },
         {
+          "reference": "§7, pp. 170–173, cube specialization. Every choice of positive facet weights gives a presentation of the same polytope, with one affine variable per facet.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.simplexPresentation_scaledFacetVariable",
+          "file": "UWCommons/KleeMinty/ScaledSimplex.lean"
+        },
+        {
           "reference": "§7, (33), pp. 173–174, cube specialization. The absolute value of the edge gradient depends on the coordinate that flips and its facet-variable scale.",
           "declaration": "UWCommons.KleeMinty.abs_scaledFacetGradient_flipChoice",
           "file": "UWCommons/KleeMinty/ScaledSimplex.lean"
@@ -146,6 +151,11 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
+          "reference": "§7, pp. 171–174, for the normalized Chvátal realization. Below the terminal index the actual dictionary returned by Frontier admits a pivot to the next edge neighbor, with a strict ratio minimum and a strict nonbasic-gradient maximum.",
+          "declaration": "UWCommons.KleeMinty.NormalizedWorstCase.exists_strict_pivot",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
           "reference": "§7, (31), p. 173, and §8, (36), p. 174. The actual projected run is a Hamiltonian path of geometric simplex steps with the lifted dictionary variables as the facet presentation.",
           "declaration": "UWCommons.KleeMinty.normalized_hamiltonian_simplex_path",
           "file": "UWCommons/KleeMinty/Simplex.lean"
@@ -158,22 +168,22 @@
         {
           "reference": "§7, (31)–(35), pp. 173–174, with the iterated cube of §4. The symmetric height Ξₛ(d, 2d) is at least 2^d − 1 in every positive dimension.",
           "declaration": "UWCommons.KleeMinty.two_pow_sub_one_le_realSymmetricSimplexHeight",
-          "file": "UWCommons/KleeMinty/RealSimplex.lean"
+          "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
         {
-          "reference": "§8, (36), p. 174, in full. For every positive d, Ξ(d, 2d) ≥ 2^d − 1. Here Ξ is the maximum over the lengths of simplex paths in the full class of simple real d-polytopes with 2d facets, as defined in §§2 and 7, pp. 160–161 and 171–172.",
+          "reference": "§8, (36), p. 174. For every positive d, Ξ(d, 2d) ≥ 2^d − 1. The height is the maximum of the lengths of simplex paths with affine facet presentations of simple real d-polytopes with 2d facets, as defined in §§2 and 7, pp. 160–161 and 171–172.",
           "declaration": "UWCommons.KleeMinty.two_pow_sub_one_le_realSimplexHeight",
-          "file": "UWCommons/KleeMinty/RealSimplex.lean"
+          "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
         {
-          "reference": "§2, p. 161. The simplex height Ξ(d, m) is at most the increasing-path height H(d, m) in classes admitting a simplex path.",
+          "reference": "§§2 and 7, pp. 160–161 and 171–172. The simplex height Ξ(d, m) is at most the increasing-path height H(d, m) in classes admitting a simplex path.",
           "declaration": "UWCommons.KleeMinty.realSimplexHeight_le_realIncreasingHeight",
           "file": "UWCommons/KleeMinty/RealSimplex.lean"
         },
         {
           "reference": "§4, p. 162. The iterated cube gives H(d, 2d) ≥ 2^d − 1 for every positive dimension d.",
           "declaration": "UWCommons.KleeMinty.two_pow_sub_one_le_realIncreasingHeight",
-          "file": "UWCommons/KleeMinty/RealSimplex.lean"
+          "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
         {
           "reference": "§8, p. 175, quantitative consequence of (36). The diagonal class n = 2m forces γ(m) ≥ (2^m−1)/(2m) for m ≥ 2 in any bound Ξ(n−m, n) ≤ γ(m)n valid for n > m+1.",
@@ -181,7 +191,12 @@
           "file": "UWCommons/KleeMinty/HeightGrowth.lean"
         },
         {
-          "reference": "§8, p. 175. Any coefficient γ in that bound eventually exceeds each real polynomial in the row count, proving the full assertion that no polynomial can majorize γ.",
+          "reference": "§8, pp. 174–175. Each polynomial coefficient fails to bound Ξ(n−m, n) by that coefficient times n at n = 2m, for every sufficiently large m. This follows directly from (36).",
+          "declaration": "UWCommons.KleeMinty.eventually_polynomial_fails_diagonal_simplexHeight_bound",
+          "file": "UWCommons/KleeMinty/HeightGrowth.lean"
+        },
+        {
+          "reference": "§8, p. 175. If Ξ(n−m, n) ≤ γ(m)n for n > m+1, then γ eventually exceeds each real polynomial in the row count.",
           "declaration": "UWCommons.KleeMinty.eventually_polynomial_lt_simplexHeight_factor",
           "file": "UWCommons/KleeMinty/HeightGrowth.lean"
         },

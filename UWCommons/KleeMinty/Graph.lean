@@ -24,7 +24,7 @@ Simplex Algorithm?* ([source scan][KleeMinty]).
 
 public section
 
-open Set UWCommons.KleeMinty.ConvexGeometry
+open Set UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty.DeformedCube
 
@@ -58,7 +58,7 @@ theorem exists_mem_openSegment_of_activeBounds_subset {x y : Fin n → K}
       TauCeti.activeSet (constraintNormal ε) constraintThreshold y) :
     ∃ z ∈ feasibleSet ε n, x ∈ openSegment K y z := by
   rw [feasibleSet_eq_polyhedron] at hx ⊢
-  exact UWCommons.KleeMinty.ConvexGeometry.exists_mem_openSegment_of_activeSet_subset hx hy
+  exact UWCommons.ConvexGeometry.exists_mem_openSegment_of_activeSet_subset hx hy
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] in
 private theorem choices_agreeing_off_eq_pair {a b : Fin n → Bool} {k : Fin n}

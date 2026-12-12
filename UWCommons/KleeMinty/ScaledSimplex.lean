@@ -174,6 +174,25 @@ theorem reflected_symmetric_simplex_step (hε₀ : 0 < ε) (hε : ε < 1 / 2)
     have h := strictSimplexStep_reflected_first_improving hε₀ hε true ⟨N + 1, hnext⟩ i hbit hlow
     rwa [hflip'] at h
 
+/-- The deformed cube has a simplex presentation for any positive facet
+weights. The weights set the variable units used by the pivot rule. -/
+theorem DeformedCube.simplexPresentation_scaledFacetVariable
+    (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (hw : ∀ i, 0 < w i) :
+    SimplexPresentation (feasibleSet ε n) (scaledFacetVariable ε w) where
+  full_dimensional := affineSpan_feasibleSet_eq_top hε₀ hε
+  simple x hx := by
+    rw [Module.finrank_fin_fun]
+    simp_rw [isFacetOf_feasibleSet_iff hε₀ hε]
+    exact card_facets_containing_vertex hε₀ hε hx
+  presentation x := (forall_scaledFacetVariable_nonneg_iff hw x).symm
+  variable_isFacet u := by
+    obtain ⟨⟨i, b⟩, rfl⟩ := (facetIndex n).surjective u
+    rw [scaledFacetVariable_zero_face (i, b) (hw i).ne',
+      isFacetOf_feasibleSet_iff hε₀ hε, isFacet_iff_singleBoundFace hε₀ hε]
+    exact ⟨(i, b), rfl⟩
+  facet_variables _ := (isFacetOf_feasibleSet_iff hε₀ hε).trans
+    (isFacet_iff_existsUnique_scaledFacetVariable hε₀ hε fun i => (hw i).ne')
+
 /-- For every positive dimension and deformation in `(0, 1/2)`, the reflected
 path is a strict Hamiltonian simplex path on the scaled facet presentation.
 The reverse steps with the same presentation are given by
@@ -195,26 +214,11 @@ theorem reflected_hamiltonian_simplex_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) 
     ext x
     exact mem_extremePoints_iff hε₀.le hε
   refine
-    { vertices := fun i => hvisit ▸ mem_range_self i
-      step := ?_
-      full_dimensional := affineSpan_feasibleSet_eq_top hε₀.le hε
-      polytope := ?_
-      simple := ?_
-      presentation := fun x => (forall_scaledFacetVariable_nonneg_iff (reflectedFacetWeight_pos hε₀) x).symm
-      variable_isFacet := ?_
-      facet_variables := fun _ => (isFacetOf_feasibleSet_iff hε₀.le hε).trans
-        (isFacet_iff_existsUnique_scaledFacetVariable hε₀.le hε (fun i => (reflectedFacetWeight_pos hε₀ i).ne')) }
-  · intro i
-    exact (reflected_symmetric_simplex_step hε₀ hε i.isLt).1
-  · intro x hx
-    simp_rw [isFacetOf_feasibleSet_iff hε₀.le hε]
-    exact card_facets_containing_vertex hε₀.le hε hx
-  · intro u
-    obtain ⟨⟨i, b⟩, rfl⟩ := (facetIndex d).surjective u
-    rw [scaledFacetVariable_zero_face (i, b) (reflectedFacetWeight_pos hε₀ i).ne',
-      isFacetOf_feasibleSet_iff hε₀.le hε, isFacet_iff_singleBoundFace hε₀.le hε]
-    exact ⟨(i, b), rfl⟩
-  · rw [hvisit, hverts]
-    exact feasibleSet_eq_convexHull_endpointPoints hε₀.le hε
+    { toSimplexPresentation := simplexPresentation_scaledFacetVariable hε₀.le hε (reflectedFacetWeight_pos hε₀)
+      vertices := fun i => hvisit ▸ mem_range_self i
+      step := fun i => (reflected_symmetric_simplex_step hε₀ hε i.isLt).1
+      polytope := ?_ }
+  rw [hvisit, hverts]
+  exact feasibleSet_eq_convexHull_endpointPoints hε₀.le hε
 
 end UWCommons.KleeMinty

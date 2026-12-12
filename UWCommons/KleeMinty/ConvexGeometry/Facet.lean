@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 
 public section
 
-namespace UWCommons.KleeMinty.ConvexGeometry
+namespace UWCommons.ConvexGeometry
 
 variable {E : Type*}
 
@@ -19,4 +19,4 @@ variable {E : Type*}
   IsProperFaceOf K P F ∧
     Module.finrank K (affineSpan K F).direction + 1 = Module.finrank K (affineSpan K P).direction
 
-end UWCommons.KleeMinty.ConvexGeometry
+end UWCommons.ConvexGeometry

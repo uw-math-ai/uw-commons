@@ -45,12 +45,15 @@ theorem coordinateFace_eq_convexHull (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
 /-- A nonempty geometric face is the convex hull of its extreme points. -/
 theorem convexHull_extremePoints_nonemptyFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (F : NonemptyFace ε n) : convexHull K (F.val.extremePoints K) = F.val := by
-  obtain ⟨a, hF, _⟩ := (nonempty_convex_face_iff_existsUnique hε₀ hε F.val).mp F.property
-  rw [hF]
-  refine Eq.trans ?_ (coordinateFace_eq_convexHull hε₀ hε a).symm
-  congr 1
-  ext x
-  rw [mem_extremePoints_coordinateFace_iff hε₀ hε]
-  simp only [Set.mem_image, Set.mem_ofPred_eq, and_comm]
+  have hhull : convexHull K ((feasibleSet ε n).extremePoints K) = feasibleSet ε n := by
+    have heq : (feasibleSet ε n).extremePoints K = range (endpointPointOver ε) := by
+      ext x
+      exact mem_extremePoints_iff hε₀ hε
+    rw [heq, feasibleSet_eq_convexHull_endpointPoints hε₀ hε]
+  have hext := F.property.2.2
+  rw [hext.extremePoints_eq, inter_comm]
+  refine Subset.antisymm (convexHull_min inter_subset_right F.property.2.1) ?_
+  intro x hx
+  exact hext.convexHull_inter_subset hhull.subset ⟨hhull.symm.subset (hext.subset hx), hx⟩
 
 end UWCommons.KleeMinty.DeformedCube
