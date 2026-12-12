@@ -538,7 +538,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Theo S. Eicher, Cecilia García-Peñalosa (2006). [Institutions, Development, and Economic Growth](<https://doi.org/10.7551/mitpress/3811.001.0001>). The MIT Press.
 - Bruce A. Finlayson (2006). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/0471776688>). Wiley eBooks.
 - Virginia M. Warfield (2006). [Invitation to Didactique](<https://sites.math.washington.edu/~warfield/Inv%20to%20Did66%207-22-06.pdf#page=1>). University of Washington.
-- Rekha R. Thomas (2006). [Lectures in Geometric Combinatorics](<https://doi.org/10.1090/stml/033>). Student mathematical library.
+- Rekha R. Thomas (2006). [Lectures in Geometric Combinatorics](<https://doi.org/10.1090/stml/033>). Student Mathematical Library.
 - Warner, Garth (2006). [Mathematical Aspects of General Relativity](<https://hdl.handle.net/1773/2637>).
 - Guy Brousseau (2006). [Mathematics, Didactical Engineering and Observation](<https://sites.math.washington.edu/~warfield/PME-30%20Plenary%20Address.pdf#page=1>). 30th Conference of the International Group for the Psychology of Mathematics Education.
 - Eric Zivot, Jiahui Wang (2006). [Modeling Financial Time Series with S-PLUS®](<https://link.springer.com/book/10.1007/978-0-387-32348-0>). Springer New York.
@@ -1135,6 +1135,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Yong-Woo Kim (2025). [Fundamentals of Construction Project Delivery Systems](<https://doi.org/10.1201/9781003628842>). Routledge eBooks.
 - Jake VanderPlas (2025). [Guia do Python para Data Science: Ferramentas Essenciais para o Trabalho com Dados](<https://altabooks.com.br/produto/guia-do-python-para-data-science-traducao-da-segunda-edicao/>). Alta Books.
 - Brian Hopkins (2025). [Hands-On Combinatorics: Building Colorful Trains to Manifest Pascal’s Triangle, Fibonacci Numbers, and Much More](<https://doi.org/10.1090/clrm/074>). MAA Press, an imprint of the American Mathematical Society.
+- Rekha R. Thomas (2025). [Lectures in Geometric Combinatorics](<https://www.universitiespress.com/details?id=9789349750821>). Universities Press.
 - Steven Vogel (2025). [Life's Devices: The Physical World of Animals and Plants](<https://press.princeton.edu/books/paperback/9780691270586/lifes-devices>). Princeton University Press.
 - Miguel Alfonso Mendez, Alessandro Parente (2025). [Machine Learning for Fluid Dynamics](<http://hdl.handle.net/2013/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/417519>). Dépôt institutionnel de l'Université libre de Bruxelles (Université Libre de Bruxelles).
 - Daniel Hanson (2025). [Modernes C++ für die Finanzwelt lernen](<https://www.oreilly.com/library/view/modernes-c-fur/9798341628304/>). O’Reilly Media.
