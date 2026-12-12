@@ -691,6 +691,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Bruce A. Finlayson (2012). [Introduction to Chemical Engineering Computing](<https://doi.org/10.1002/9781118309599>). Wiley eBooks.
 - Gunther Uhlmann, editor (2012). [Inverse Problems and Applications: Inside Out II](<https://doi.org/10.1017/9781139424417>). Cambridge University Press.
 - Steen Arne Andersson, Michael D. Perlman (2012). [Lattice-Ordered Conditional Independence Models for Missing Data](<https://sites.stat.washington.edu/people/mdperlma/542%20Multivariate%20Analysis%20Material/542%20LCI%20MissData.pdf>). University of Washington STAT 542.
+- Michael Henle, Brian Hopkins (2012). [Martin Gardner in the Twenty-First Century](<https://doi.org/10.5948/upo9781614448013>). Mathematical Association of America.
 - Andrew D. Loveless (2012). [MATH 126 — Chain Rule and Gradient Review](<https://sites.math.washington.edu/~aloveles/Math324Fall2013/w12m324week5review.pdf>). University of Washington MATH 126.
 - Dave Benson (2012). [Modules of constant Jordan type and vector bundles on projective space](<https://sites.math.washington.edu/~pischool/Notes/Benson-Notes.pdf>). Seattle Summer π-School on Cohomology and Support in Representation Theory.
 - Pere Ara, Brown, K., Thomas H. Lenagan, Edward S. Letzter, J. Toby Stafford, J. Zhang (2012). [New Trends in Noncommutative Algebra](<https://doi.org/10.1090/conm/562>). Contemporary mathematics - American Mathematical Society.
