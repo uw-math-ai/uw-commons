@@ -256,6 +256,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Steven Vogel (1988). [Life's Devices: The Physical World of Animals and Plants](<https://katalog.bibliothek.kit.edu/bib/33369>). Princeton University Press.
 - George F. Carrier, Carl E. Pearson (1988). [Partial Differential Equations: Theory and Technique](<https://lccn.loc.gov/87028925>). Academic Press.
 - Andrew F. Siegel (1988). [Statistics and Data Analysis: An Introduction](<https://bkp.upatras.gr/Record/77114/Details>). Wiley.
+- Jürgen Bokowski, Bernd Sturmfels (1989). [Computational Synthetic Geometry](<https://doi.org/10.1007/BFb0089253>). Lecture Notes in Mathematics.
 - Leon Jay Gleser, Michael D. Perlman, S. James Press, Allan R. Sampson (1989). [Contributions to Probability and Statistics](<https://doi.org/10.1007/978-1-4612-3678-8>). Springer eBooks.
 - R. R. Phelps (1989). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-662-21569-2>). Lecture notes in mathematics.
 - Gerald B. Folland (1989). [Harmonic Analysis in Phase Space](<https://press.princeton.edu/books/paperback/9780691085289/harmonic-analysis-in-phase-space>). Princeton University Press.
