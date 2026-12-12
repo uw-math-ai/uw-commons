@@ -551,6 +551,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Author unrecorded (2006). [Why Are They Called Elliptic Curves?](<https://wstein.org/simuw06/handouts/why_elliptic/index.html>). Summer Institute for Mathematics at the University of Washington.
 - James D. Murray (2006). [Wprowadzenie do biomatematyki](<https://biblioteka.student.akademiazamojska.edu.pl/pl/search_results/1035404309>). Wydawnictwo Naukowe PWN.
 - Thomas Lumley (2007). [Complex Survey Samples in R](<https://faculty.washington.edu/tlumley/old-survey/survey-wss.pdf>). Washington Statistical Society.
+- Diane Maclagan, Rekha R. Thomas (2007). [Computational Algebra and Combinatorics of Toric Ideals](<https://ci.nii.ac.jp/ncid/BB00699899>). Commutative Algebra and Combinatorics.
 - Beth Kelly (2007). [Criteria for Smoothness of X_w](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=12>). Lectures on Schubert Varieties.
 - Anton Dochtermann (2007). [Divided difference operators and the Chow cohomology of the flag variety](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=32>). Lectures on Schubert Varieties.
 - Richard Startz (2007). **EViews Illustrated**. Quantitative Micro Software.
@@ -637,6 +638,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Warner, Garth (2010). [C*-Algebras](<https://hdl.handle.net/1773/16302>).
 - Christopher D. Hacon, Sándor J. Kovács (2010). [Classification of Higher Dimensional Algebraic Varieties](<https://doi.org/10.1007/978-3-0346-0290-7>). Birkhäuser Basel eBooks.
 - Thomas Lumley (2010). [Complex Surveys: A Guide to Analysis Using R](<https://onlinelibrary.wiley.com/doi/book/10.1002/9780470580066>). John Wiley & Sons.
+- Diane Maclagan, Rekha R. Thomas (2010). [Computational Algebra and Combinatorics of Toric Ideals](<https://archive.intlpress.com/site/pub/files/preview/bookpubs/00000299.pdf#page=13>). Commutative Algebra and Combinatorics.
 - Sara Billey, James Burke, Tim Chartier, Anne Greenbaum, Randy LeVeque (2010). [Discrete Mathematical Modeling: Math 381 Course Notes](<https://sites.math.washington.edu/~billey/classes/math.381.spring.2022/course.notes/381notes.pdf>). University of Washington.
 - Alan E. Gelfand, Peter John Diggle, Peter M. Guttorp, Montserrat Fuentes (2010). [Handbook of Spatial Statistics](<https://doi.org/10.1201/9781420072884>). CRC Press eBooks.
 - Grünbaum, Branko (2010). [Lectures on Lost Mathematics](<https://hdl.handle.net/1773/15700>).
