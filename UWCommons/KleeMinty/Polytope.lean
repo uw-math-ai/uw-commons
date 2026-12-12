@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Convex.Hull
 public import UWCommons.KleeMinty.Faces
 import Mathlib.Data.Fin.Tuple.Basic
+import TauCeti.Analysis.Convex.Extreme
 
 /-!
 # Convex hulls of the Klee–Minty faces
@@ -69,16 +70,6 @@ theorem endpointLift_endpointPoint (b : Bool) (a : Fin n → Bool) :
     simpa only [x, Fin.snoc_last] using (endpointPoint_eq_bound (ε := ε) (Fin.snoc a b) (Fin.last n)).symm
   | cast i => rw [endpointLift_castSucc, Fin.init]
 
-private theorem mem_coordinateFace_init {a : SimpleGraph.HammingSubcube (Fin (n + 1)) Bool}
-    {x : Fin (n + 1) → ℚ} (hx : x ∈ coordinateFace ε a) :
-    Fin.init x ∈ coordinateFace ε (Fin.init a) := by
-  refine ⟨Feasible.init hx.1, ?_⟩
-  rintro ⟨i, b⟩ hi
-  have ht := hx.2 (mem_specifiedBounds.mpr (mem_specifiedBounds.mp hi) :
-    (i.castSucc, b) ∈ specifiedBounds a)
-  rw [mem_activeSet_iff_bound] at ht ⊢
-  simpa only [← lowerBound_castSucc, Fin.init] using ht
-
 private theorem mem_segment_endpointLift {x : Fin (n + 1) → ℚ} (hx : Feasible ε x) :
     x ∈ segment ℚ (endpointLift ε false (Fin.init x)) (endpointLift ε true (Fin.init x)) := by
   have hb := feasible_iff_bounds.mp hx (Fin.last n)
@@ -91,73 +82,62 @@ private theorem mem_segment_endpointLift {x : Fin (n + 1) → ℚ} (hx : Feasibl
       smul_eq_mul] using hlast
   | cast i => rw [endpointLift_castSucc, endpointLift_castSucc, ← add_mul, hrs, one_mul, Fin.init]
 
-/-- Every point of a nonempty face is a convex combination of the lifts of
-endpoint vertices. The inductive step takes both affine lifts when the last
-coordinate is free and the specified lift when it is fixed. -/
-theorem coordinateFace_eq_convexHull (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (a : SimpleGraph.HammingSubcube (Fin n) Bool) :
-    coordinateFace ε a = convexHull ℚ (endpointPoint ε '' a.verts) := by
-  refine Subset.antisymm ?_ (convexHull_min ?_ (convex_coordinateFace ε a))
+/-- The two affine lifts in §4 generate the feasible region from the endpoint
+points of the preceding cube. -/
+theorem feasibleSet_eq_convexHull_endpointPoints (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    feasibleSet ε n = convexHull ℚ (range (endpointPoint ε (n := n))) := by
+  refine Subset.antisymm ?_ (convexHull_min ?_ (convex_feasibleSet ε n))
   · induction n with
     | zero =>
       intro x _
-      apply subset_convexHull ℚ
-      refine ⟨Fin.elim0, SimpleGraph.HammingSubcube.mem_verts_iff.mpr ?_, Subsingleton.elim _ _⟩
-      exact fun i => i.elim0
+      exact subset_convexHull ℚ _ ⟨Fin.elim0, Subsingleton.elim _ _⟩
     | succ n ih =>
       intro x hx
-      let p : SimpleGraph.HammingSubcube (Fin n) Bool := ⟨Fin.init a⟩
-      have hp : Fin.init x ∈ convexHull ℚ (endpointPoint ε '' p.verts) :=
-        ih p (mem_coordinateFace_init hx)
-      have hlift (b : Bool) (hb : ∀ c, a (Fin.last n) = some c → b = c) :
-          endpointLift ε b (Fin.init x) ∈ convexHull ℚ (endpointPoint ε '' a.verts) := by
-        refine convexHull_mono (s := endpointLift ε b '' (endpointPoint ε '' p.verts)) ?_ ?_
-        · rintro _ ⟨_, ⟨v, hv, rfl⟩, rfl⟩
-          refine ⟨Fin.snoc v b, ?_, (endpointLift_endpointPoint b v).symm⟩
-          rw [SimpleGraph.HammingSubcube.mem_verts_iff] at hv ⊢
-          intro i c hi
-          induction i using Fin.lastCases with
-          | last => rw [Fin.snoc_last]; exact hb c hi
-          | cast i => rw [Fin.snoc_castSucc]; exact hv i c hi
+      have hprefix := ih (Feasible.init hx)
+      have hlift (b : Bool) :
+          endpointLift ε b (Fin.init x) ∈ convexHull ℚ (range (endpointPoint ε)) := by
+        refine convexHull_mono (s := endpointLift ε b '' range (endpointPoint ε)) ?_ ?_
+        · rintro _ ⟨_, ⟨a, rfl⟩, rfl⟩
+          exact ⟨Fin.snoc a b, (endpointLift_endpointPoint b a).symm⟩
         · rw [← (endpointLift ε b).image_convexHull]
-          exact ⟨Fin.init x, hp, rfl⟩
-      cases hlast : a (Fin.last n) with
-      | none =>
-        exact (convex_convexHull ℚ _).segment_subset
-          (hlift false (fun c hc => by simp [hlast] at hc))
-          (hlift true (fun c hc => by simp [hlast] at hc)) (mem_segment_endpointLift hx.1)
-      | some b =>
-        have ht := mem_activeSet_iff_bound.mp (hx.2 (mem_specifiedBounds.mpr hlast))
-        have hx' : endpointLift ε b (Fin.init x) = x := by
-          funext i
-          induction i using Fin.lastCases with
-          | last => rw [endpointLift_last_init, ht]
-          | cast i => rw [endpointLift_castSucc, Fin.init]
-        rw [← hx']
-        exact hlift b (fun c hc => Option.some.inj (hlast.symm.trans hc))
-  · rintro _ ⟨b, hb, rfl⟩
-    exact (endpointPoint_mem_coordinateFace_iff hε₀ hε a b).mpr
-      (SimpleGraph.HammingSubcube.mem_verts_iff.mp hb)
+          exact ⟨Fin.init x, hprefix, rfl⟩
+      exact (convex_convexHull ℚ _).segment_subset (hlift false) (hlift true)
+        (mem_segment_endpointLift hx)
+  · rintro _ ⟨a, rfl⟩
+    exact endpointPoint_feasible_of_lt_half hε₀ hε a
+
+private theorem range_endpointPoint_inter_coordinateFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : Fin n → Option Bool) :
+    range (endpointPoint ε) ∩ coordinateFace ε a =
+      endpointPoint ε '' {b | ∀ i c, a i = some c → b i = c} := by
+  ext x
+  constructor
+  · rintro ⟨⟨b, rfl⟩, hb⟩
+    exact ⟨b, (endpointPoint_mem_coordinateFace_iff hε₀ hε a b).mp hb, rfl⟩
+  · rintro ⟨b, hb, rfl⟩
+    exact ⟨⟨b, rfl⟩, (endpointPoint_mem_coordinateFace_iff hε₀ hε a b).mpr hb⟩
+
+/-- A coordinate face is the convex hull of the endpoint points satisfying its
+assigned bounds. -/
+theorem coordinateFace_eq_convexHull (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : Fin n → Option Bool) :
+    coordinateFace ε a = convexHull ℚ (endpointPoint ε '' {b | ∀ i c, a i = some c → b i = c}) := by
+  rw [← range_endpointPoint_inter_coordinateFace hε₀ hε a]
+  have hface := isExtreme_coordinateFace ε a
+  have hhull := feasibleSet_eq_convexHull_endpointPoints (n := n) hε₀ hε
+  refine Subset.antisymm ?_ (convexHull_min inter_subset_right (convex_coordinateFace ε a))
+  intro x hx
+  exact hface.convexHull_inter_subset hhull.symm.subset ⟨hhull.subset (hface.subset hx), hx⟩
 
 /-- A nonempty geometric face is the convex hull of its extreme points. -/
 theorem convexHull_extremePoints_nonemptyFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (F : NonemptyFace ε n) : convexHull ℚ (F.val.extremePoints ℚ) = F.val := by
-  obtain ⟨a, rfl⟩ := (subcubeFaceOrderIso hε₀ hε).surjective F
-  rw [extremePoints_subcubeFace_eq, subcubeFaceOrderIso_apply, ← coordinateFace_eq_convexHull hε₀ hε]
-
-/-- The feasible region is the convex hull of the finite family of endpoint points. -/
-theorem feasibleSet_eq_convexHull_endpointPoints (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
-    feasibleSet ε n = convexHull ℚ (range (endpointPoint ε (n := n))) := by
-  let a : SimpleGraph.HammingSubcube (Fin n) Bool := ⊤
-  have hface : coordinateFace ε a = feasibleSet ε n := by
-    ext x
-    refine ⟨fun h => h.1, fun h => ⟨h, ?_⟩⟩
-    rintro ⟨i, b⟩ hi
-    have heq := mem_specifiedBounds.mp hi
-    change (⊤ : SimpleGraph.HammingSubcube (Fin n) Bool) i = some b at heq
-    rw [SimpleGraph.HammingSubcube.top_apply] at heq
-    cases heq
-  simpa only [hface, a, SimpleGraph.HammingSubcube.verts_top, image_univ] using
-    coordinateFace_eq_convexHull hε₀ hε a
+  obtain ⟨a, hF, _⟩ := (nonempty_convex_face_iff_existsUnique hε₀ hε F.val).mp F.property
+  rw [hF]
+  refine Eq.trans ?_ (coordinateFace_eq_convexHull hε₀ hε a).symm
+  congr 1
+  ext x
+  rw [mem_extremePoints_coordinateFace_iff hε₀ hε]
+  simp only [Set.mem_image, Set.mem_ofPred_eq, and_comm]
 
 end UWCommons.KleeMinty.DeformedCube

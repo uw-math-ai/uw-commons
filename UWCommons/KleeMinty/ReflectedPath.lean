@@ -5,8 +5,6 @@ public import UWCommons.KleeMinty.Objective
 public import PaperLib.Analysis.Holder.HilbertCurve.GrayCode
 public import PaperLib.Combinatorics.Words.GrayCode
 import Mathlib.Data.Fin.Rev
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
@@ -341,36 +339,8 @@ theorem reflected_hamiltonian_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ
 
 /-- The Gray-code indices parametrize the geometric vertices of the cube. -/
 noncomputable def reflectedVertexEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
-    Fin (2 ^ n) ≃ (feasibleSet ε n).extremePoints ℚ := by
-  let f (k : Fin (2 ^ n)) : (feasibleSet ε n).extremePoints ℚ :=
-    ⟨reflectedVertex ε n k, (mem_extremePoints_iff_reflectedVertex hε₀ hε).mpr ⟨k, rfl⟩⟩
-  refine Equiv.ofBijective f ⟨fun i j h => reflectedVertex_injective hε₀ hε n (congrArg Subtype.val h), ?_⟩
-  rintro ⟨x, hx⟩
-  obtain ⟨k, hk⟩ := (mem_extremePoints_iff_reflectedVertex hε₀ hε).mp hx
-  exact ⟨k, Subtype.ext hk⟩
-
-/-- A path as in Klee and Minty, §2, whose vertices strictly increase the
-objective. The length counts edges, so a vertex alone has length zero. -/
-def IncreasingEdgePath (ε : ℚ) (objective : (Fin n → ℚ) →ₗ[ℚ] ℚ) {k : ℕ}
-    (p : Fin (k + 1) → Fin n → ℚ) : Prop :=
-  (∀ i, p i ∈ (feasibleSet ε n).extremePoints ℚ) ∧
-    StrictMono (fun i => objective (p i)) ∧
-    ∀ i : Fin k, Adjacent ε (p i.castSucc) (p i.succ)
-
-/-- Strict improvement makes the vertex map injective, so an increasing edge
-path has at most one edge fewer than the cube has vertices. -/
-theorem IncreasingEdgePath.length_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {objective : (Fin n → ℚ) →ₗ[ℚ] ℚ} {k : ℕ} {p : Fin (k + 1) → Fin n → ℚ}
-    (hp : IncreasingEdgePath ε objective p) : k ≤ 2 ^ n - 1 := by
-  let q (i : Fin (k + 1)) := (reflectedVertexEquiv hε₀ hε n).symm ⟨p i, hp.1 i⟩
-  have hq : Function.Injective q := by
-    intro i j h
-    apply hp.2.1.injective
-    apply congrArg objective
-    exact congrArg Subtype.val ((reflectedVertexEquiv hε₀ hε n).symm.injective h)
-  have hcard := Fintype.card_le_of_injective q hq
-  simp only [Fintype.card_fin] at hcard
-  omega
+    Fin (2 ^ n) ≃ (feasibleSet ε n).extremePoints ℚ :=
+  (Equiv.ofBijective _ (reflectedChoices_bijective n)).trans (endpointVertexEquiv hε₀ hε)
 
 /-- Klee and Minty, §4, pp. 162–164. The maximum length of an increasing edge
 path on this deformed cube, allowing any linear objective, is `2 ^ d - 1`. -/

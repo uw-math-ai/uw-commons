@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.LinearAlgebra.Dimension.Constructions
-public import UWCommons.KleeMinty.Faces
+public import UWCommons.KleeMinty.SubcubeFaces
 public import UWCommons.KleeMinty.Graph
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import UWCommons.KleeMinty.Polyhedron

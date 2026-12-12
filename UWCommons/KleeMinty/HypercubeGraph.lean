@@ -21,26 +21,51 @@ namespace UWCommons.KleeMinty.DeformedCube
 
 variable {n : ℕ} {ε : ℚ}
 
+/-- The geometric graph, with extreme points as vertices and segment faces as edges. -/
+@[expose] def vertexGraph (ε : ℚ) (n : ℕ) :
+    SimpleGraph ((feasibleSet ε n).extremePoints ℚ) where
+  Adj x y := Adjacent ε x.val y.val
+  symm := ⟨fun _ _ h => Adjacent.symm h⟩
+  loopless := ⟨fun _ h => And.left h rfl⟩
+
+@[simp] theorem vertexGraph_adj (x y : (feasibleSet ε n).extremePoints ℚ) :
+    (vertexGraph ε n).Adj x y ↔ Adjacent ε x.val y.val := Iff.rfl
+
+/-- The endpoint map identifies the Boolean hypercube with the geometric graph. -/
+noncomputable def hypercubeGraphIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    SimpleGraph.hypercubeGraph n ≃g vertexGraph ε n where
+  toEquiv := endpointVertexEquiv hε₀ hε
+  map_rel_iff' := by
+    intro a b
+    rw [vertexGraph_adj, endpointVertexEquiv_apply_val, endpointVertexEquiv_apply_val,
+      adjacent_endpointPoint_iff hε₀ hε, SimpleGraph.hypercubeGraph_adj]
+
+@[simp] theorem hypercubeGraphIso_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
+    (hypercubeGraphIso hε₀ hε a).val = endpointPoint ε a := by
+  unfold hypercubeGraphIso
+  exact endpointVertexEquiv_apply_val hε₀ hε a
+
 /-- `endpointPoint` identifies the neighbors of a Boolean vertex with the
 geometric neighbors of its endpoint point. -/
 noncomputable def hypercubeNeighborEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
     (SimpleGraph.hypercubeGraph n).neighborSet a ≃
-      {y : Fin n → ℚ // Adjacent ε (endpointPoint ε a) y} := by
-  have hadj (b : Fin n → Bool) :
-      Adjacent ε (endpointPoint ε a) (endpointPoint ε b) ↔ (SimpleGraph.hypercubeGraph n).Adj a b :=
-    (adjacent_endpointPoint_iff hε₀ hε a b).trans SimpleGraph.hypercubeGraph_adj.symm
-  refine Equiv.ofBijective (fun b => ⟨endpointPoint ε b, (hadj b).mpr b.property⟩) ⟨?_, ?_⟩
-  · intro b c h
-    exact Subtype.ext (endpointPoint_injective_of_lt_half hε₀ hε n (congrArg Subtype.val h))
-  · rintro ⟨y, hy⟩
-    obtain ⟨b, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hy.mem_extremePoints.2
-    exact ⟨⟨b, (hadj b).mp hy⟩, rfl⟩
+      {y : Fin n → ℚ // Adjacent ε (endpointPoint ε a) y} :=
+  ((hypercubeGraphIso hε₀ hε).mapNeighborSet a).trans
+    { toFun := fun y => ⟨y.val.val, by
+        have h := y.property
+        change (vertexGraph ε n).Adj (endpointVertexEquiv hε₀ hε a) y.val at h
+        simpa only [vertexGraph_adj, endpointVertexEquiv_apply_val] using h⟩
+      invFun := fun y => ⟨⟨y.val, y.property.mem_extremePoints.2⟩, by
+        change (vertexGraph ε n).Adj (endpointVertexEquiv hε₀ hε a) _
+        simpa only [vertexGraph_adj, endpointVertexEquiv_apply_val] using y.property⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
 
 @[simp] theorem hypercubeNeighborEquiv_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Bool) (b : (SimpleGraph.hypercubeGraph n).neighborSet a) :
     (hypercubeNeighborEquiv hε₀ hε a b).val = endpointPoint ε b := by
   unfold hypercubeNeighborEquiv
-  rfl
+  exact hypercubeGraphIso_apply_val hε₀ hε b.val
 
 /-- Flipping the choice at each coordinate enumerates the geometric neighbors. -/
 noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :

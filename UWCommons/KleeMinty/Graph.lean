@@ -2,6 +2,7 @@ module
 
 public import UWCommons.KleeMinty.Vertices
 import Mathlib.Analysis.Convex.Segment
+import Mathlib.Data.Fintype.BigOperators
 import TauCeti.Analysis.Convex.Extreme
 import UWCommons.KleeMinty.Polyhedron
 
@@ -232,4 +233,44 @@ theorem adjacent_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n �
     ⟨i, by simpa only [flipChoice_same] using (Bool.not_ne_self (a i)).symm,
       fun _ hj => (flipChoice_of_ne a hj).symm⟩
 
+/-- Flipping a choice leaves the interval at the flipped coordinate unchanged. -/
+theorem lowerBound_endpointPoint_flipChoice (a : Fin n → Bool) (i : Fin n) :
+    lowerBound ε i (endpointPoint ε (flipChoice a i)) = lowerBound ε i (endpointPoint ε a) := by
+  apply lowerBound_eq_of_tight_before i
+  intro j hj
+  refine ⟨a j, ?_, endpointPoint_bound_active a j⟩
+  simpa only [flipChoice_of_ne a hj.ne] using
+    (endpointPoint_bound_active (ε := ε) (flipChoice a i) j)
+
 end UWCommons.KleeMinty.DeformedCube
+
+namespace UWCommons.KleeMinty
+
+open DeformedCube
+
+variable {n : ℕ} {ε : ℚ}
+
+/-- A path as in Klee and Minty, §2, whose vertices strictly increase the
+objective. The length counts edges, so a vertex alone has length zero. -/
+@[expose] def IncreasingEdgePath (ε : ℚ) (objective : (Fin n → ℚ) →ₗ[ℚ] ℚ) {k : ℕ}
+    (p : Fin (k + 1) → Fin n → ℚ) : Prop :=
+  (∀ i, p i ∈ (feasibleSet ε n).extremePoints ℚ) ∧
+    StrictMono (fun i => objective (p i)) ∧
+    ∀ i : Fin k, Adjacent ε (p i.castSucc) (p i.succ)
+
+/-- Strict improvement makes the vertex map injective, so an increasing edge
+path has at most one edge fewer than the cube has vertices. -/
+theorem IncreasingEdgePath.length_le (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    {objective : (Fin n → ℚ) →ₗ[ℚ] ℚ} {k : ℕ} {p : Fin (k + 1) → Fin n → ℚ}
+    (hp : IncreasingEdgePath ε objective p) : k ≤ 2 ^ n - 1 := by
+  let q (i : Fin (k + 1)) := (endpointVertexEquiv hε₀ hε).symm ⟨p i, hp.1 i⟩
+  have hq : Function.Injective q := by
+    intro i j h
+    apply hp.2.1.injective
+    exact congrArg (fun x : (feasibleSet ε n).extremePoints ℚ => objective x.val)
+      ((endpointVertexEquiv hε₀ hε).symm.injective h)
+  have hcard := Fintype.card_le_of_injective q hq
+  simp only [Fintype.card_fin, Fintype.card_fun, Fintype.card_bool] at hcard
+  omega
+
+end UWCommons.KleeMinty

@@ -2,7 +2,6 @@ module
 
 public import UWCommons.KleeMinty.Faces
 public import UWCommons.KleeMinty.NormalizedDictionary
-import UWCommons.KleeMinty.DictionaryBasis
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Logic.Equiv.Prod
 import Mathlib.Tactic.NormNum
@@ -22,7 +21,6 @@ open Set
 namespace UWCommons.KleeMinty.Chvatal
 
 open DeformedCube
-open Cslib.Algorithms.Lean.Simplex.KleeMinty
 
 variable {n : ℕ}
 
@@ -31,13 +29,13 @@ private theorem tenth_lt_half : (1 / 10 : ℚ) < 1 / 2 := by norm_num
 
 /-- At an endpoint point, the variable opposite to the coordinate's choice is zero. -/
 theorem liftDictionary_var_endpointPoint_eq_zero_iff (a : Fin n → Bool) (i : Fin n) (c : Bool) :
-    liftDictionary (endpointPoint (1 / 10) a) (var i c) = 0 ↔ a i ≠ c := by
+    liftDictionary (endpointPoint (1 / 10) a) (facetVariable i c) = 0 ↔ a i ≠ c := by
   have h := tight_endpointPoint_iff tenth_nonneg tenth_lt_half a i (!c)
   rw [mem_activeSet_iff_bound] at h
   cases c
-  · rw [var_false, liftDictionary_natAdd_eq_zero_iff]
+  · rw [facetVariable_false, liftDictionary_natAdd_eq_zero_iff]
     simpa using h
-  · rw [var_true, liftDictionary_castAdd_eq_zero_iff]
+  · rw [facetVariable_true, liftDictionary_castAdd_eq_zero_iff]
     simpa using h
 
 /-- The face on which an original variable or upper-row slack vanishes. -/

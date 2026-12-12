@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+public import Mathlib.Data.Set.Card
 public import Mathlib.SetTheory.Cardinal.Finite
-public import PaperLib.Combinatorics.SimpleGraph.HammingSubcube
 public import UWCommons.KleeMinty.Vertices
 import Mathlib.Order.Minimal
 import Mathlib.Tactic.NormNum
@@ -205,48 +205,6 @@ theorem mem_extremePoints_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 /
 /-- The nonempty faces of the cube with the order inherited from set inclusion. -/
 abbrev NonemptyFace (ε : ℚ) (n : ℕ) :=
   {F : Set (Fin n → ℚ) // F.Nonempty ∧ Convex ℚ F ∧ IsExtreme ℚ (feasibleSet ε n) F}
-
-/-- Klee and Minty, §4, pp. 162–163. The geometric face order is the order of
-Hamming subcubes of the Boolean cube. -/
-noncomputable def subcubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
-    SimpleGraph.HammingSubcube (Fin n) Bool ≃o NonemptyFace ε n where
-  toEquiv := Equiv.ofBijective
-    (fun a => ⟨coordinateFace ε a,
-      ⟨facePoint ε a, facePoint_mem_coordinateFace hε₀ hε a⟩,
-      convex_coordinateFace ε a, isExtreme_coordinateFace ε a⟩)
-    ⟨fun a b h => SimpleGraph.HammingSubcube.ext (congrFun
-        (coordinateFace_injective hε₀ hε n (congrArg Subtype.val h))),
-      fun ⟨F, hF⟩ => by
-        obtain ⟨a, ha, -⟩ := (nonempty_convex_face_iff_existsUnique hε₀ hε F).mp hF
-        exact ⟨⟨a⟩, Subtype.ext ha.symm⟩⟩
-  map_rel_iff' {a b} := by
-    change coordinateFace ε a ⊆ coordinateFace ε b ↔ a ≤ b
-    rw [coordinateFace_subset_iff hε₀ hε, SimpleGraph.HammingSubcube.le_iff]
-    exact ⟨fun h i c hc => mem_specifiedBounds.mp (h (mem_specifiedBounds.mpr hc)),
-      fun h ⟨i, c⟩ hc => mem_specifiedBounds.mpr (h i c (mem_specifiedBounds.mp hc))⟩
-
-@[simp] theorem subcubeFaceOrderIso_apply (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (a : SimpleGraph.HammingSubcube (Fin n) Bool) :
-    ((subcubeFaceOrderIso hε₀ hε a : NonemptyFace ε n) : Set (Fin n → ℚ)) =
-      coordinateFace ε a := by unfold subcubeFaceOrderIso; rfl
-
-/-- The geometric vertices of a face are the endpoint images of the vertices
-of its Hamming subcube. -/
-theorem extremePoints_subcubeFace_eq (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (a : SimpleGraph.HammingSubcube (Fin n) Bool) :
-    ((subcubeFaceOrderIso hε₀ hε a : NonemptyFace ε n) : Set (Fin n → ℚ)).extremePoints ℚ =
-      endpointPoint ε '' a.verts := by
-  ext x
-  rw [subcubeFaceOrderIso_apply, mem_extremePoints_coordinateFace_iff hε₀ hε]
-  simp only [Set.mem_image, SimpleGraph.HammingSubcube.mem_verts_iff, and_comm]
-
-/-- A face has exactly two choices at each free coordinate. -/
-theorem ncard_extremePoints_subcubeFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (a : SimpleGraph.HammingSubcube (Fin n) Bool) :
-    (((subcubeFaceOrderIso hε₀ hε a : NonemptyFace ε n) : Set (Fin n → ℚ)).extremePoints ℚ).ncard = 2 ^ a.dim := by
-  rw [extremePoints_subcubeFace_eq hε₀ hε, ncard_image_of_injective _
-    (endpointPoint_injective_of_lt_half hε₀ hε n), ← SimpleGraph.HammingSubcube.coe_vertFinset,
-    ncard_coe_finset, SimpleGraph.HammingSubcube.card_vertFinset, Fintype.card_bool]
 
 private theorem specifiedBounds_none :
     specifiedBounds (fun _ : Fin n => none) = ∅ := by

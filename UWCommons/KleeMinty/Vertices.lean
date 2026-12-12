@@ -125,6 +125,21 @@ theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n 
       rw [TauCeti.mem_activeSet, map_add, hw _ hi, add_zero, TauCeti.mem_activeSet.mp hi]
     exact add_eq_left.mp h
 
+/-- Endpoint choices parametrize the extreme points of the deformed cube. -/
+noncomputable def endpointVertexEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+    (Fin n → Bool) ≃ (feasibleSet ε n).extremePoints ℚ :=
+  Equiv.ofBijective
+    (fun a => ⟨endpointPoint ε a, (mem_extremePoints_iff hε₀ hε).mpr ⟨a, rfl⟩⟩)
+    ⟨fun _ _ h => endpointPoint_injective_of_lt_half hε₀ hε n (congrArg Subtype.val h),
+      fun ⟨x, hx⟩ => by
+        obtain ⟨a, ha⟩ := (mem_extremePoints_iff hε₀ hε).mp hx
+        exact ⟨a, Subtype.ext ha⟩⟩
+
+@[simp] theorem endpointVertexEquiv_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
+    (endpointVertexEquiv hε₀ hε a).val = endpointPoint ε a := by
+  unfold endpointVertexEquiv
+  rfl
+
 /-- For the endpoint construction from Klee and Minty's §4 intervals, the
 chosen bound is active in Tau Ceti's sense, and positive interval width
 excludes the opposite bound. -/

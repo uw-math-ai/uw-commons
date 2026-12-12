@@ -159,4 +159,31 @@ theorem dictionaryPoint_eq_upperBound_of_notMem_basis
   change liftDictionary (projectDictionary n D.basicSolution) (Fin.natAdd n i) = 0
   rw [liftDictionary_projectDictionary hD D.isSolution_basicSolution, D.basicSolution_of_notMem hi]
 
+namespace Chvatal
+
+/-- The original variable for the upper endpoint choice and the slack for
+the lower endpoint choice. This is the variable that is positive at that endpoint. -/
+@[expose] def facetVariable (i : Fin n) (b : Bool) : Fin (n + n) :=
+  if b then Fin.castAdd n i else Fin.natAdd n i
+
+@[simp] theorem facetVariable_false (i : Fin n) : facetVariable i false = Fin.natAdd n i := rfl
+
+@[simp] theorem facetVariable_true (i : Fin n) : facetVariable i true = Fin.castAdd n i := rfl
+
+/-- The normalized coordinate corresponding to an original variable or its slack. -/
+@[expose] def variablePair : Fin (n + n) → Fin n := Fin.addCases id id
+
+@[simp] theorem variablePair_castAdd (i : Fin n) : variablePair (Fin.castAdd n i) = i :=
+  Fin.addCases_left ..
+
+@[simp] theorem variablePair_natAdd (i : Fin n) : variablePair (Fin.natAdd n i) = i :=
+  Fin.addCases_right ..
+
+@[simp] theorem variablePair_facetVariable (i : Fin n) (c : Bool) :
+    variablePair (facetVariable i c) = i := by
+  cases c <;> simp only [facetVariable_false, facetVariable_true, variablePair_castAdd,
+    variablePair_natAdd]
+
+end Chvatal
+
 end UWCommons.KleeMinty

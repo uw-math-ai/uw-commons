@@ -16,7 +16,7 @@
           "file": "UWCommons/KleeMinty/Graph.lean"
         },
         {
-          "reference": "§4, pp. 162–163, combinatorial equivalence to a cube. The endpoint map transports PaperLib's Boolean hypercube degree theorem, giving exactly d geometric neighbors at each vertex.",
+          "reference": "§4, pp. 162–163, combinatorial equivalence to a cube. The endpoint map is a SimpleGraph isomorphism from PaperLib’s Boolean hypercube to geometric adjacency on the extreme-point subtype. Its induced neighbor-set equivalence transports PaperLib’s degree theorem, giving exactly d neighbors at each vertex.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.card_neighbors",
           "file": "UWCommons/KleeMinty/HypercubeGraph.lean"
         },
@@ -33,7 +33,7 @@
         {
           "reference": "§4, pp. 162–163, combinatorial equivalence of the deformed cube and the ordinary cube. The theorem gives the face map of subcubeFaceOrderIso, an order isomorphism from PaperLib’s Boolean Hamming subcubes onto the nonempty convex faces of the rational feasible region.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.subcubeFaceOrderIso_apply",
-          "file": "UWCommons/KleeMinty/Faces.lean"
+          "file": "UWCommons/KleeMinty/SubcubeFaces.lean"
         },
         {
           "reference": "§2, p. 160, vertex definition, and §4, pp. 162–163, cube construction. The formalization identifies a face's vertices with the endpoint choices extending its partial assignment.",
@@ -43,7 +43,7 @@
         {
           "reference": "§2, p. 160, vertices as zero-dimensional faces, and §4, pp. 162–163, cube face incidences. Under the order isomorphism each face’s geometric vertices are precisely the endpoint images of the vertices of the corresponding Hamming subcube.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.extremePoints_subcubeFace_eq",
-          "file": "UWCommons/KleeMinty/Faces.lean"
+          "file": "UWCommons/KleeMinty/SubcubeFaces.lean"
         },
         {
           "reference": "§4, p. 162, corresponding faces of the prism and the deformed polytope. In the iterated cube case, the affine dimension of a face equals the number of free coordinates of its Hamming subcube. The proof uses Tau Ceti’s local slack estimate to identify the affine span and solves the homogeneous active equations in coordinate order.",
@@ -66,7 +66,7 @@
           "file": "UWCommons/KleeMinty/FaceDimension.lean"
         },
         {
-          "reference": "§4, pp. 162–163, the two affine lifts (φ(p), p) and (σ − φ(p), p) that generate the next polytope. Iterating the construction with a fixed or free last coordinate expresses every nonempty face as the convex hull of its extreme points.",
+          "reference": "§4, pp. 162–163, the two affine lifts (φ(p), p) and (σ − φ(p), p) that generate the next polytope. The lifts give the convex hull of the full cube. Tau Ceti’s IsExtreme.convexHull_inter_subset restricts that hull to the endpoint vertices satisfying a face’s assigned bounds.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.convexHull_extremePoints_nonemptyFace",
           "file": "UWCommons/KleeMinty/Polytope.lean"
         },
@@ -141,7 +141,12 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, p. 172, definition of symmetric simplex path, and p. 173, equation (31) in the proof of (29), specialized to the rational cube at ε = 1/10. The path visits all vertices once. At every compared neighbor exactly one nonbasic variable is positive. The chosen gradient is positive and strictly maximal forward for the last coordinate and backward for its negation, using the same lifted facet variables. The proof uses Frontier’s reduced costs and PaperLib’s Gray-code reflection identity.",
+          "reference": "§4, pp. 162–164, the reflected increasing path of the successive interval cube, and §7, pp. 171–172, the simplex path for Dantzig’s entering rule. In the rational witness at ε = 1/10, Frontier's normalized trajectory equals the reflected path at each visit. Both enumerate the vertices in strictly increasing order of their last coordinate.",
+          "declaration": "UWCommons.KleeMinty.reflectedVertex_eq_dantzig_vertex",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
+          "reference": "§7, p. 172, definition of symmetric simplex path, and p. 173, equation (31) in the proof of (29), specialized to the rational cube at ε = 1/10. The path visits all vertices once. At every compared neighbor exactly one nonbasic variable is positive. The chosen gradient is positive and strictly maximal forward for the last coordinate and backward for its negation, using the same lifted facet variables. Frontier’s public dictionary laws identify the gradient with the reduced cost in normalized units. The magnitudes follow from propagation along the successive intervals. The reverse direction uses PaperLib’s Gray-code reflection identity.",
           "declaration": "UWCommons.KleeMinty.normalized_symmetric_simplex_path",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
