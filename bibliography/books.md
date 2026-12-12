@@ -1067,6 +1067,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Michael Hinze, J. Nathan Kutz, Olga Mula, Karsten Urban (2023). [Model Order Reduction and Applications: Cetraro, Italy 2021](<https://doi.org/10.1007/978-3-031-29563-8>). Lecture notes in mathematics.
 - Adrian E Raftery, Luca Scrucca, Chris Fraley, T. Brendan Murphy (2023). [Model-Based Clustering, Classification, and Density Estimation Using mclust in R](<https://www.routledge.com/Model-Based-Clustering-Classification-and-Density-Estimation-Using-mclust/Scrucca-Fraley-Murphy-Adrian-E/p/book/9781032234953>).
 - Archis Ghate (2023). [Optimal Fractionation in Radiotherapy](<https://doi.org/10.1017/9781009341110>). Cambridge University Press eBooks.
+- Gaku Liu (2023). [Polyhedral Combinatorics](<https://drive.google.com/file/d/1TRg7iQ0RpIRteF2IUiKIe3E-YagVnkH0/view?usp=sharing>). Author’s course notes.
 - Jake VanderPlas (2023). [Python Data Science. Niezbędne narzędzia do pracy z danymi. Wydanie II](<https://helion.pl/pobierz-fragment/python-data-science-niezbedne-narzedzia-do-pracy-z-danymi-wydanie-ii-jake-vanderplas%2Cpydasc/pdf#page=2>). Helion.
 - Jake VanderPlas (2023). [Python資料科學學習手冊 第二版](<https://www.gotop.com.tw/book/BookDetails.aspx?Types=v&bn=A727>). 碁峰資訊.
 - A. W. van der Vaart, Jon A. Wellner (2023). [Weak Convergence and Empirical Processes: With Applications to Statistics](<https://link.springer.com/book/10.1007/978-3-031-29040-4>). Springer series in statistics.
