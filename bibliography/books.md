@@ -819,6 +819,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Jake VanderPlas (2018). [Python数据科学手册](<https://hotbook.nbt.edu.cn/nbt/?id=86402&what=detail>). 人民邮电出版社.
 - Ricardo A. Maronna, R. Douglas Martin, Víctor J. Yohai, Matías Salibián-Barrera (2018). [Robust Statistics: Theory and Methods (with R)](<https://www.wiley.com/en-ae/Robust+Statistics%3A+Theory+and+Methods+(with+R)%2C+2nd+Edition-p-9781119214687>). John Wiley & Sons.
 - Peter M. Guttorp (2018). [Stochastic Modeling of Scientific Data](<https://www.routledge.com/Stochastic-Modeling-of-Scientific-Data/Guttorp/p/book/9780203738252>). Chapman & Hall/CRC.
+- Paul Cobb, Kara Jackson, Erin Henrick, Thomas M. Smith, MIST Team (2018). [Systems for Instructional Improvement: Creating Coherence from the Classroom to the District Office](<https://hep.gse.harvard.edu/9781682531778/systems-for-instructional-improvement/>). Harvard Education Press.
 - W. O. Criminale, T. L. Jackson, R. D. Joslin (2018). [Theory and Computation of Hydrodynamic Stability](<https://doi.org/10.1017/9781108566834>). Cambridge University Press.
 - Ruth Vanderpool (2019). [Applied Topology: Spatial Graphs, Knots, and Symmetry Worksheets](<https://faculty.washington.edu/rvanderp/Teaching/342Worksheets/KnotIntro.pdf>). University of Washington Tacoma.
 - Donald E. Marshall (2019). [Complex Analysis](<https://doi.org/10.1017/9781316471227>). Cambridge University Press eBooks.
