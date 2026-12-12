@@ -256,6 +256,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Steven Vogel (1988). [Life's Devices: The Physical World of Animals and Plants](<https://katalog.bibliothek.kit.edu/bib/33369>). Princeton University Press.
 - George F. Carrier, Carl E. Pearson (1988). [Partial Differential Equations: Theory and Technique](<https://lccn.loc.gov/87028925>). Academic Press.
 - Andrew F. Siegel (1988). [Statistics and Data Analysis: An Introduction](<https://bkp.upatras.gr/Record/77114/Details>). Wiley.
+- Jürgen Bokowski, Bernd Sturmfels (1989). [Computational Synthetic Geometry](<https://doi.org/10.1007/BFb0089253>). Lecture Notes in Mathematics.
 - Leon Jay Gleser, Michael D. Perlman, S. James Press, Allan R. Sampson (1989). [Contributions to Probability and Statistics](<https://doi.org/10.1007/978-1-4612-3678-8>). Springer eBooks.
 - R. R. Phelps (1989). [Convex Functions, Monotone Operators and Differentiability](<https://doi.org/10.1007/978-3-662-21569-2>). Lecture notes in mathematics.
 - Gerald B. Folland (1989). [Harmonic Analysis in Phase Space](<https://press.princeton.edu/books/paperback/9780691085289/harmonic-analysis-in-phase-space>). Princeton University Press.
@@ -276,6 +277,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Stephen A. Mitchell (1990). **Quillen's work on the Atiyah-Swan Conjecture**. University of Washington.
 - Richard Startz (1990). [Study Guide to Accompany Dornbusch and Fischer Macroeconomics](<https://books.google.com/books?id=cZm7AAAAIAAJ>). McGraw-Hill.
 - Ivan Niven, Herbert S. Zuckerman, Hugh L. Montgomery (1991). [An Introduction to the Theory of Numbers. Fifth Edition](<https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/mathematics-16ma/number-theory-16mac/an-introduction-to-the-theory-of-numbers-978-0-471-62546-9>). John Wiley & Sons.
+- Peter Gritzmann, Bernd Sturmfels (1991). [Applied Geometry and Discrete Mathematics: The Victor Klee Festschrift](<https://doi.org/10.1090/dimacs/004>). DIMACS Series in Discrete Mathematics and Theoretical Computer Science.
 - Thomas R. Fleming, David P. Harrington (1991). [Counting Processes and Survival Analysis](<https://archive.org/details/countingprocesse0000flem>). Wiley.
 - Akira Ishimaru (1991). [Electromagnetic Wave Propagation, Radiation, and Scattering](<https://opsv-fit.lib.fit.ac.jp/en/recordID/catalog.bib/BA12257959>). Prentice Hall.
 - Robert J. Marks (1991). [Introduction to Shannon Sampling and Interpolation Theory](<https://doi.org/10.1007/978-1-4613-9708-3>). Springer texts in electrical engineering.
@@ -586,6 +588,7 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - John Sylvester (2007). [Transmission Eigenvalues and Non-Radiating Sources](<https://sites.math.washington.edu/~sylvest/papers/aip07.pdf>). Conference on Applied Inverse Problems.
 - Luke Gutzwiller (2007). [Vakil’s Geometric Littlewood-Richardson Rule](<https://sites.math.washington.edu/~billey/classes/schubert.notes/notes.pdf#page=26>). Lectures on Schubert Varieties.
 - Barry Mazur, William A. Stein (2007). [What Is Riemann’s Hypothesis?](<https://wstein.org/edu/2007/simuw07/notes/rh.pdf>). Summer Institute for Mathematics at the University of Washington.
+- Diane Maclagan (2008). [AARMS Tropical Geometry](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf>). Atlantic Association for Research in the Mathematical Sciences Summer School.
 - Richard B. Melrose, Gunther Uhlmann (2008). [An Introduction to Microlocal Analysis](<https://math.mit.edu/~rbm/books/imaast.pdf>). Massachusetts Institute of Technology, Department of Mathematics.
 - Brian C. Fabien (2008). [Analytical System Dynamics: Modeling and Simulation](<https://doi.org/10.1007/978-0-387-85605-6>). Springer eBooks.
 - Florian Hahne, Wolfgang Huber, Robert Gentleman, Seth Falcon (2008). [Bioconductor Case Studies](<https://doi.org/10.1007/978-0-387-77240-0>). Springer.
@@ -594,6 +597,19 @@ The [catalog records](records/) contain additional sources and links. Index clas
 - Dmitry Kozlov (2008). [Combinatorial Algebraic Topology](<https://doi.org/10.1007/978-3-540-71962-5>). Springer Berlin, Heidelberg.
 - Thomas Lumley (2008). [Complex Sampling and R](<https://faculty.washington.edu/tlumley/old-survey/survey-wnar.pdf>). WNAR 2008.
 - William A. Stein (2008). [Elementary Number Theory: Primes, Congruences, and Secrets](<https://doi.org/10.1007/b13279>). Undergraduate Texts in Mathematics.
+- Diane Maclagan (2008). [Lecture 1](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=1>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 10](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=40>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 11](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=43>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 12](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=51>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 16](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=63>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 2](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=7>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 4](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=14>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 5](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=18>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 8](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=31>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lecture 9](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=37>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lectures 13, 14, and 15](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=57>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lectures 17 and 18](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=66>). AARMS Tropical Geometry.
+- Diane Maclagan (2008). [Lectures 6 and 7](<https://web.archive.org/web/20090115212154id_/http://www.warwick.ac.uk/staff/D.Maclagan/AARMS/AARMSTropical.pdf#page=24>). AARMS Tropical Geometry.
 - Rudiger Dornbusch, Stanley Fischer, Richard Startz (2008). [Macroeconomics](<https://ci.nii.ac.jp/ncid/BA84029960>). McGraw-Hill.
 - David Levin, Yuval Peres, Elizabeth L. Wilmer (2008). [Markov Chains and Mixing Times](<https://doi.org/10.1090/mbk/058>). American Mathematical Society eBooks.
 - Noriko Yui, Helena A. Verrill, Doran, Charles (2008). [Modular Forms and String Duality](<https://doi.org/10.1090/fic/054>). American Mathematical Society eBooks.
