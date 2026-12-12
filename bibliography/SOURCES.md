@@ -2422,3 +2422,7 @@ The Oregon State schedule and PIMS report preserve Hao Chen’s UW Mathematics t
 ## AMS–IMS–SIAM Joint Summer Research Conference on Curvature Equations in Conformal Geometry at UW, 1993
 
 Contemporary AMS and Association for Women in Mathematics announcements place the July 10–16 conference at UW Seattle, with Sun-Yung Alice Chang and Richard Schoen as co-chairs. Libin Mou’s CV identifies his presentation, “Critical points of conformally invariant energy functionals.” A complete schedule and a copy of Mou’s presentation remain unlocated. [AMS calendar](https://www.ams.org/journals/notices/199302/199302FullIssue.pdf#page=79) · [AWM announcement](https://files.eric.ed.gov/fulltext/ED417938.pdf#page=60) · [Mou’s CV](https://personalpages.bradley.edu/~mou/CurriculumVita.pdf#page=8)
+
+## Pacific Northwest Geometry Seminar at UW, spring 1991
+
+The organizers’ retrospective program gives the May 4–5 UW Seattle meeting and four presentations by Peter Li, Stephen Semmes, Anatolii Fomenko, and Matt Grayson. It gives titles and affiliations for all four. The catalog links Semmes’s talk to his 1992 Memoirs volume and Li’s to his related 1993 paper with Luen-Fai Tam. Individual talk dates and copies of the presentations remain unlocated. [Organizer program](https://sites.google.com/view/pnwgeometryseminar/past-pngs-meetings-and-speakers) · [Semmes’s memoir](https://doi.org/10.1090/memo/0472) · [Li–Tam article](https://annals.math.princeton.edu/1993/137-1/p05)
