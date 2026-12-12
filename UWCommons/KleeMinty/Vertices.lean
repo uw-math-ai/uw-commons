@@ -78,6 +78,22 @@ theorem coord_eq_of_eq_or_activeBounds {x y : Fin n → K} (i : Fin n)
       exact step i.succ (by simp only [lowerBound_succ, hp]) (h i.succ le_rfl)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- A common tight bound at every earlier coordinate determines the lower bound here. -/
+theorem lowerBound_eq_of_tight_before {x y : Fin n → K} (i : Fin n)
+    (h : ∀ j < i, ∃ c, (j, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x ∧
+      (j, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold y) :
+    lowerBound ε i x = lowerBound ε i y := by
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    cases i using Fin.cases with
+    | zero => simp only [lowerBound_zero]
+    | succ i =>
+      rw [lowerBound_succ, lowerBound_succ]
+      exact congrArg (lowerEndpointOver ε) (coord_eq_of_eq_or_activeBounds i.castSucc
+        (fun j hj => Or.inr (h j (hj.trans_lt Fin.castSucc_lt_succ))))
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Tightness at all the selected bounds determines the endpoint point. -/
 theorem eq_endpointPoint_of_eq_bound {x : Fin n → K} (choices : Fin n → Bool)
     (h : ∀ i, x i = if choices i then 1 - lowerBound ε i x else lowerBound ε i x) :

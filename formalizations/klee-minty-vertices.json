@@ -216,7 +216,7 @@
           "file": "UWCommons/KleeMinty/ScaledSimplex.lean"
         },
         {
-          "reference": "§7, p. 172, definition of a symmetric simplex path, and p. 173, equation (31), specialized to the cube. The normalized Chvátal path visits every vertex once. The chosen gradient is positive and strictly maximal forward for the last coordinate and backward for its negation, with the same lifted facet variables. The proof uses Frontier’s dictionary laws and specializes the symmetric simplex step for explicitly scaled facet variables at ε = 1/10.",
+          "reference": "§7, p. 172, definition of a symmetric simplex path, and p. 173, equation (31), specialized to the cube. The normalized Chvátal path visits every vertex once. The chosen gradient is positive and strictly maximal forward for the last coordinate and backward for its negation, with the same lifted facet variables. The proof identifies the reflected vertices with the actual projected Frontier dictionaries and transports both strict steps using the lifted facet scale at ε = 1/10. The entering variable vanishes at the starting vertex of each oriented edge and is strictly positive at its other endpoint, giving a positive gradient denominator in both directions.",
           "declaration": "UWCommons.KleeMinty.normalized_symmetric_simplex_path",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -226,7 +226,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), with the rule from §7, pp. 171–172, and normalized region from §4, p. 163. Over every linearly ordered field, Frontier’s slack-start trajectory takes exactly 2^d − 1 edge pivots and visits all 2^d vertices of the ε = 1/10 cube once. Dantzig entering selects a nonbasic variable with largest positive reduced cost, and the leaving rule minimizes rhs i / −coeff i s among basic rows with coeff i s < 0. Both rules break ties by smallest variable index. The chosen gradient and leaving ratio comparisons are strict along the entire run. In positive dimension the last coordinate strictly increases from zero at the origin to the unique maximum of one. Dimension zero has one vertex and no pivots. Frontier supplies the run and unnormalized optimum.",
+          "reference": "§8, p. 174, equation (36), with the rule from §7, pp. 171–172, and normalized region from §4, p. 163. Over every linearly ordered field, Frontier’s slack-start trajectory takes exactly 2^d − 1 edge pivots and visits all 2^d vertices of the ε = 1/10 cube once. Dantzig entering selects a nonbasic variable with largest positive reduced cost, and the leaving rule minimizes rhs i / −coeff i s among basic rows with coeff i s < 0. Both rules break ties by smallest variable index. The pivot_gradient field requires a strictly positive entering-variable value in the next dictionary and compares only neighbors with a strictly positive entering-variable value. Gradient and leaving-ratio comparisons are strict along the entire run. In positive dimension the last coordinate strictly increases from zero at the origin to the unique maximum of one. Dimension zero has one vertex and no pivots. Frontier supplies the run and unnormalized optimum.",
           "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -241,7 +241,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), the existential lower bound Ξ(d, 2d) ≥ 2^d − 1. For every positive d the normalized Chvátal cube is a full-dimensional simple real d-polytope with 2d facets and a strict Hamiltonian simplex path of that length. Its two affine facet variables at zero-based index i are 100^i times the lower and upper slacks, as in the scaling construction of §7, p. 173, equations (34)–(35).",
+          "reference": "§8, p. 174, equation (36), the existential lower bound Ξ(d, 2d) ≥ 2^d − 1. For every positive d the normalized Chvátal cube is a full-dimensional simple real d-polytope with 2d facets and a strict Hamiltonian simplex path of that length. Its two affine facet variables at zero-based index i are 100^i times the lower and upper slacks, as in the scaling construction of §7, p. 173, equations (34)–(35). The real field comes from Mathlib’s Cauchy completion at pin fc4f59e577feb1a4956671bc04ac18aaaf8cd842, https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean.",
           "declaration": "UWCommons.KleeMinty.real_simplex_path_lower_bound",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },

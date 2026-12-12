@@ -1,17 +1,16 @@
 module
 
-public import UWCommons.KleeMinty.NormalizedDictionary
+public import UWCommons.KleeMinty.ReflectedDictionary
 import Mathlib.Data.Finset.Card
-import Mathlib.Order.Interval.Set.Fin
-import CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 import Mathlib.Tactic.NormNum
 
 /-!
 # Bases of the normalized Chvátal dictionaries
 
-The public pivot laws preserve equivalence to the original slack program
-and the size of the basis. Strict separation of the normalized bounds
-then forces exactly one basic variable in each original-variable/slack pair.
+The public pivot laws preserve equivalence to the original slack program.
+Each indexed dictionary's basis is counted from its Gray-code presentation.
+Strict separation of the normalized bounds also identifies the basic variables
+of any feasible equivalent dictionary of this size.
 -/
 
 public section
@@ -31,46 +30,49 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
     vertexDictionary (K := K) n 0 = initialDictionary (K := K) n :=
   slackDictionary_kleeMinty.symm
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- The slack start has one basic slack per coordinate. -/
-theorem card_initialDictionary_basis (n : ℕ) : (initialDictionary (K := K) n).basis.card = n := by
-  have hbasis : (initialDictionary (K := K) n).basis = Finset.univ.map (Fin.natAddEmb n) := by
-    ext u
-    rw [initialDictionary, mem_slackDictionary_basis, Finset.mem_map]
-    change n ≤ u.val ↔ ∃ i, i ∈ (Finset.univ : Finset (Fin n)) ∧ Fin.natAdd n i = u
-    simp only [Finset.mem_univ, true_and]
-    exact (Set.ext_iff.mp (Fin.range_natAdd n n) u).symm
-  rw [hbasis, Finset.card_map, Finset.card_univ, Fintype.card_fin]
-
-private theorem vertexDictionary_invariants (hN : N < 2 ^ n) :
-    (initialDictionary (K := K) n).Equivalent (vertexDictionary (K := K) n N) ∧
-      (vertexDictionary (K := K) n N).basis.card = n := by
+/-- Each visited dictionary has the original feasible solutions and objective. -/
+theorem equivalent_vertexDictionary (hN : N < 2 ^ n) :
+    (initialDictionary (K := K) n).Equivalent (vertexDictionary (K := K) n N) := by
   induction N with
   | zero =>
     rw [vertexDictionary_zero]
-    exact ⟨Dictionary.Equivalent.refl _, card_initialDictionary_basis n⟩
   | succ N ih =>
     have hstep : N < 2 ^ n - 1 := by omega
     obtain ⟨r, s, h, hp⟩ := dantzigStep_dict (K := K) hstep
     let D := vertexDictionary (K := K) n N
     have hEquivalent := (D.dantzigStep_eq_pivot_spec (feasible_dict N) h).1
-    obtain ⟨henter, hleave⟩ := D.dantzigStep_eq_pivot_iff.mp h
-    have hr := (D.blandLeaving_eq_some_iff.mp hleave).1
-    have hs := (D.dantzigEntering_eq_some_iff.mp henter).1
-    obtain ⟨hprev, hcard⟩ := ih (by omega)
     change D.pivot r s = vertexDictionary (K := K) n (N + 1) at hp
     rw [← hp]
-    exact ⟨hprev.trans hEquivalent, (D.card_pivot_basis hr hs).trans hcard⟩
+    exact (ih (by omega)).trans hEquivalent
 
-/-- Each visited dictionary has the original feasible solutions and objective. -/
-theorem equivalent_vertexDictionary (hN : N < 2 ^ n) :
-    (initialDictionary (K := K) n).Equivalent (vertexDictionary (K := K) n N) :=
-  (vertexDictionary_invariants hN).1
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- The Gray bit selects exactly one member of each variable pair in the basis. -/
+theorem card_vertexDictionary_basis (n N : ℕ) :
+    (vertexDictionary (K := K) n N).basis.card = n := by
+  let basic : Fin n ↪ Fin (n + n) :=
+    ⟨fun i => endpointBasicVariable i (choices n N i), fun i j h => by
+      simpa only [variablePair_endpointBasicVariable] using congrArg variablePair h⟩
+  have hbasis : (vertexDictionary (K := K) n N).basis = Finset.univ.map basic := by
+    ext u
+    obtain ⟨⟨i, b⟩, rfl⟩ := (endpointBasicVariableEquiv n).surjective u
+    change endpointBasicVariable i b ∈ (vertexDictionary (K := K) n N).basis ↔ _
+    rw [endpointBasicVariable_mem_basis_iff, Finset.mem_map]
+    constructor
+    · intro h
+      refine ⟨i, Finset.mem_univ _, ?_⟩
+      change endpointBasicVariable i (choices n N i) = endpointBasicVariable i b
+      rw [h]
+    · rintro ⟨j, _, h⟩
+      change endpointBasicVariable j (choices n N j) = endpointBasicVariable i b at h
+      obtain ⟨rfl, hb⟩ := Prod.mk.inj ((endpointBasicVariableEquiv n).injective h)
+      exact hb
+  rw [hbasis, Finset.card_map, Finset.card_univ, Fintype.card_fin]
 
-/-- Each visited basis has one variable per coordinate, in cardinality. -/
-theorem card_vertexDictionary_basis (hN : N < 2 ^ n) :
-    (vertexDictionary (K := K) n N).basis.card = n :=
-  (vertexDictionary_invariants hN).2
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- The slack start has one basic slack per coordinate. -/
+theorem card_initialDictionary_basis (n : ℕ) : (initialDictionary (K := K) n).basis.card = n := by
+  rw [← vertexDictionary_zero]
+  exact card_vertexDictionary_basis n 0
 
 /-- The basis of a feasible dictionary of size `n` equivalent to the start
 has precisely one variable in each coordinate pair. -/

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Basic.Real.Basic
-public import UWCommons.KleeMinty.ReflectedDictionary
+public import UWCommons.KleeMinty.DictionaryBasis
 public import UWCommons.KleeMinty.DictionaryFacets
 public import UWCommons.KleeMinty.GeometricSimplex
 public import UWCommons.KleeMinty.Pivot
@@ -37,6 +37,9 @@ Frontier supplies the exact run length, the indexed dictionaries and the
 unnormalized optimum. The linear equivalence and lifting lemmas transfer their
 solutions and objective to the concrete normalized feasible region over an
 ordered field.
+
+The real-polytope witness uses Mathlib's Cauchy-completion construction of
+`ℝ` in `Mathlib.Basic.Real.Basic` at the repository's Mathlib pin `fc4f59e`.
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
@@ -287,26 +290,15 @@ theorem adjacent_eq_flip_of_nonbasic_pos (hN : N < 2 ^ n) {y : Fin n → K}
     (hy : Adjacent (1 / 10) (vertex (K := K) n N) y) {s : Fin (n + n)}
     (hs : s ∉ (vertexDictionary (K := K) n N).basis) (hpos : 0 < liftDictionary y s) :
     y = endpointPointOver (1 / 10 : K) (flipChoice (choices n N) (variablePair s)) := by
-  obtain ⟨a, b, ha, rfl, i, hne, hsame⟩ :=
-    (adjacent_iff_exists_choices tenth_nonneg tenth_lt_half).mp hy
-  have ha' := endpointPoint_injective_of_lt_half tenth_nonneg tenth_lt_half n
-    (ha.trans (vertex_eq_endpointPoint hN))
-  subst a
-  have hb : b (variablePair s) = !choices n N (variablePair s) := by
-    by_contra h
-    apply hpos.ne'
-    rw [eq_nonbasic_endpointBasicVariable_of_notMem hs, liftDictionary_var_endpointPoint_eq_zero_iff]
-    exact h
+  rw [vertex_eq_endpointPoint hN] at hy
+  obtain ⟨i, rfl⟩ := (adjacent_endpointPoint_iff_exists_flipChoice tenth_nonneg tenth_lt_half _ _).mp hy
   have hi : variablePair s = i := by
-    by_contra h
-    exact Bool.not_ne_self _ (hb.symm.trans (hsame _ h).symm)
+    by_contra hne
+    apply hpos.ne'
+    rw [eq_nonbasic_endpointBasicVariable_of_notMem hs, liftDictionary_var_endpointPoint_eq_zero_iff,
+      flipChoice_of_ne _ hne]
+    exact (Bool.not_ne_self _).symm
   rw [hi]
-  congr 1
-  funext j
-  rcases eq_or_ne j i with rfl | hj
-  · rw [flipChoice_same, ← hi]
-    exact hb
-  · rw [flipChoice_of_ne _ hj, hsame _ hj]
 
 /-- Each geometric neighbor lies on the line of its unique changed nonbasic variable, which is
 positive at that neighbor. The other nonbasic variables stay at zero. -/
@@ -315,19 +307,19 @@ theorem adjacent_vertex_dictionaryRay (hN : N < 2 ^ n) {y : Fin n → K}
     ∃ s, s ∉ (vertexDictionary (K := K) n N).basis ∧ 0 < liftDictionary y s ∧
       y = dictionaryRayPoint (vertexDictionary (K := K) n N) s (liftDictionary y s) ∧
       ∀ u ∉ (vertexDictionary (K := K) n N).basis, u ≠ s → liftDictionary y u = 0 := by
-  obtain ⟨a, b, ha, rfl, i, _, hsame⟩ :=
-    (adjacent_iff_exists_choices tenth_nonneg tenth_lt_half).mp hy
-  have hchoices : a = choices n N := endpointPoint_injective_of_lt_half tenth_nonneg tenth_lt_half n
-    (ha.trans (vertex_eq_endpointPoint hN))
-  rw [hchoices] at hsame
+  have hy' : Adjacent (1 / 10 : K) (endpointPointOver (1 / 10) (choices n N)) y :=
+    by simpa only [vertex_eq_endpointPoint (K := K) hN] using hy
+  obtain ⟨i, rfl⟩ := (adjacent_endpointPoint_iff_exists_flipChoice tenth_nonneg tenth_lt_half _ _).mp hy'
   let s := endpointBasicVariable i (!choices n N i)
   have hs : s ∉ (vertexDictionary (K := K) n N).basis := fun h =>
     Bool.not_ne_self _ ((endpointBasicVariable_mem_basis_iff _ _).mp h).symm
   have hD := equivalent_vertexDictionary (K := K) hN
   have hzero (u : Fin (n + n)) (hu : u ∉ (vertexDictionary (K := K) n N).basis) (hne : u ≠ s) :
-      liftDictionary (endpointPointOver (1 / 10 : K) b) u = 0 := by
-    have hji : variablePair u ≠ i := fun h => hne ((eq_nonbasic_endpointBasicVariable_of_notMem hu).trans (by rw [h]))
-    rw [eq_nonbasic_endpointBasicVariable_of_notMem hu, liftDictionary_var_endpointPoint_eq_zero_iff, ← hsame _ hji]
+      liftDictionary (endpointPointOver (1 / 10 : K) (flipChoice (choices n N) i)) u = 0 := by
+    have hji : variablePair u ≠ i := fun h =>
+      hne ((eq_nonbasic_endpointBasicVariable_of_notMem hu).trans (by rw [h]))
+    rw [eq_nonbasic_endpointBasicVariable_of_notMem hu, liftDictionary_var_endpointPoint_eq_zero_iff,
+      flipChoice_of_ne _ hji]
     exact (Bool.not_ne_self _).symm
   have hyLine := eq_dictionaryRayPoint_of_other_nonbasic_zero hD hs _ hzero
   have hyFeas := (liftDictionary_mem_feasibleSet_iff hD _).mpr hy.mem_extremePoints.2.1
@@ -539,28 +531,32 @@ theorem dantzigStep_strictly_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^
   have hnext : vertex (K := K) (n + 1) (N + 1) = z := hunique _ ⟨hadj, hpos⟩
   exact hne (hyz.trans hnext.symm)
 
-/-- The selected dictionary pivot is a strict simplex step with the lifted
-facet variables and the last coordinate as the affine objective. -/
-theorem dantzigStep_isStrictSimplexStep {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
-    IsStrictSimplexStep (feasibleSet (1 / 10 : K) (n + 1))
-      (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable
-      (vertex (K := K) (n + 1) N) (vertex (K := K) (n + 1) (N + 1)) := by
-  obtain ⟨r, s, hstep, _, hadj⟩ := dantzigStep_edge (K := K) hN
-  have he := ((vertexDictionary _ N).dantzigStep_eq_pivot_iff.mp hstep).1
-  have hs := ((vertexDictionary _ N).dantzigEntering_eq_some_iff.mp he).1
-  obtain ⟨hpos, hgrad, hmax⟩ := dantzigStep_strictly_maximizes_nonbasic_gradient hN hstep
-  have hN' : N < 2 ^ (n + 1) := by omega
-  simp only [IsStrictSimplexStep, dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN',
-    LinearMap.coe_toAffineMap, LinearMap.proj_apply]
-  exact ⟨fun _ => adjacent_vertex_unique_nonbasic_pos hN', s, hs, hadj, hpos, hgrad,
-    fun _ hy hne u hu => hmax hy hne u hu.1 hu.2⟩
-
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 private theorem reflectedFacetWeight_tenth (n : ℕ) :
     reflectedFacetWeight (1 / 10 : K) = fun i : Fin n => scale i := by
   funext i
   rw [reflectedFacetWeight, ← inv_pow, one_div, inv_inv, pow_mul, scale]
   norm_num
+
+private theorem vertex_symmetric_simplex_step {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
+    let P := feasibleSet (1 / 10 : K) (n + 1)
+    let objective : (Fin (n + 1) → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
+    IsStrictSimplexStep P objective dictionaryFacetVariable
+      (vertex (K := K) (n + 1) N) (vertex (K := K) (n + 1) (N + 1)) ∧
+    IsStrictSimplexStep P (-objective) dictionaryFacetVariable
+      (vertex (K := K) (n + 1) (N + 1)) (vertex (K := K) (n + 1) N) := by
+  have h := reflected_symmetric_simplex_step (ε := (1 / 10 : K)) (by norm_num) (by norm_num) hN
+  rw [reflectedFacetWeight_tenth, reflectedVertex_eq_dantzig_vertex (by omega : N < 2 ^ (n + 1)),
+    reflectedVertex_eq_dantzig_vertex (by omega : N + 1 < 2 ^ (n + 1))] at h
+  exact h
+
+/-- The selected dictionary pivot is a strict simplex step with the lifted
+facet variables and the last coordinate as the affine objective. -/
+theorem dantzigStep_isStrictSimplexStep {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
+    IsStrictSimplexStep (feasibleSet (1 / 10 : K) (n + 1))
+      (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable
+      (vertex (K := K) (n + 1) N) (vertex (K := K) (n + 1) (N + 1)) :=
+  (vertex_symmetric_simplex_step hN).1
 
 /-- The terminal dictionary projects to the unique maximizer over the whole normalized cube. -/
 theorem vertex_terminal_eq_lastUnit (n : ℕ) :
@@ -696,12 +692,7 @@ theorem normalized_symmetric_simplex_path (n : ℕ) :
     have hk' : k < 2 ^ (n + 1) := by omega
     have hnext : k + 1 < 2 ^ (n + 1) := by omega
     rw [normalizedVisit_eq_vertex hnext, normalizedVisit_eq_vertex hk']
-    refine ⟨Chvatal.dantzigStep_isStrictSimplexStep hk, ?_⟩
-    have h := (reflected_symmetric_simplex_step (ε := (1 / 10 : K))
-      (by norm_num) (by norm_num) hk).2
-    rw [Chvatal.reflectedFacetWeight_tenth, reflectedVertex_eq_dantzig_vertex hk',
-      reflectedVertex_eq_dantzig_vertex hnext] at h
-    exact h
+    exact Chvatal.vertex_symmetric_simplex_step hk
 
 /-- The projection of Frontier's Dantzig run is a strict Hamiltonian simplex path.
 The feasible region, affine objective and facet variables are those of the

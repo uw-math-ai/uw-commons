@@ -1,17 +1,16 @@
 module
 
-public import UWCommons.KleeMinty.DictionaryBasis
+public import UWCommons.KleeMinty.NormalizedDictionary
 public import UWCommons.KleeMinty.GrayCode
-import all CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
+import UWCommons.KleeMinty.FrontierEncoding
 
 /-!
 # Reflected endpoint choices in the simplex dictionaries
 
 This adapter translates Cslib Frontier's Gray bits and variable pairs into the
-endpoint choices and lifted variables of the normalized cube. The comparison
-unfolds Frontier's non-exposed definitions `flipped` and `var`. Basis membership
-and the pivot at the lowest zero bit then follow from Frontier's exported
-membership and pivot lemmas.
+endpoint choices and lifted variables of the normalized cube. Basis membership
+and the pivot at the lowest zero bit follow from the encoding equations and
+Frontier's exported membership and pivot lemmas.
 -/
 
 public section
@@ -30,11 +29,14 @@ theorem choices_eq_testBit_xor (i : Fin n) :
   rw [choices, reflectedChoices, PaperLib.Nat.testBit_grayCode]
 
 private theorem choices_eq_flipped (i : Fin n) : choices n N i = flipped N i := by
-  rw [choices_eq_testBit_xor, flipped]
+  rw [choices_eq_testBit_xor, frontier_flipped_eq]
 
 private theorem endpointBasicVariable_eq_var (i : Fin n) (c : Bool) :
     endpointBasicVariable i c = var i c := by
-  cases c <;> rfl
+  rw [frontier_var_eq]
+  cases c
+  · exact endpointBasicVariable_false i
+  · exact endpointBasicVariable_true i
 
 /-- The Gray bit of a coordinate specifies which variable in its pair is basic. -/
 theorem endpointBasicVariable_mem_basis_iff (i : Fin n) (c : Bool) :

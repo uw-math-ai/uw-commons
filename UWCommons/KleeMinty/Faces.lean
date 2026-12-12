@@ -43,12 +43,14 @@ theorem isExtreme_faceByBounds (ε : K) (s : Set (Fin n × Bool)) :
   exact TauCeti.isExtreme_polyhedron_inter_setOf_subset_activeSet s
 
 theorem convex_faceByBounds (ε : K) (s : Set (Fin n × Bool)) : Convex K (faceByBounds ε s) := by
-  intro x hx y hy a b ha hb hab
-  refine ⟨convex_feasibleSet ε n hx.1 hy.1 ha hb hab, ?_⟩
-  intro j hj
-  rw [TauCeti.mem_activeSet, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul,
-    TauCeti.mem_activeSet.mp (hx.2 hj), TauCeti.mem_activeSet.mp (hy.2 hj),
-    ← add_mul, hab, one_mul]
+  have h : faceByBounds ε s =
+      feasibleSet ε n ∩ ⋂ j ∈ s, {x | constraintNormal ε j x = constraintThreshold j} := by
+    ext x
+    simp only [faceByBounds, mem_ofPred_eq, mem_inter_iff, mem_iInter, subset_def,
+      TauCeti.mem_activeSet]
+  rw [h]
+  exact (convex_feasibleSet ε n).inter
+    (convex_iInter₂ fun j _ => convex_hyperplane (constraintNormal ε j).isLinear _)
 
 /-- Each nonempty convex extreme subset is cut out by the constraints active
 at a single point of that subset. -/

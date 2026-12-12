@@ -49,6 +49,17 @@ theorem IsStrictSimplexStep.objective_lt (h : IsStrictSimplexStep P objective fa
   obtain ⟨_, s, _, _, hpositive, hgradient, _⟩ := h
   exact sub_pos.mp ((div_pos_iff_of_pos_right hpositive).mp hgradient)
 
+omit [IsStrictOrderedRing K] in
+/-- A strict simplex step determines the next vertex for the given objective
+and facet variables. Both gradient comparisons use positive denominators. -/
+theorem IsStrictSimplexStep.next_eq {y : E}
+    (hz : IsStrictSimplexStep P objective facetVar x z)
+    (hy : IsStrictSimplexStep P objective facetVar x y) : y = z := by
+  obtain ⟨_, s, hs, hzad, hsz, _, hzmax⟩ := hz
+  obtain ⟨_, u, hu, hyad, huy, _, hymax⟩ := hy
+  by_contra hne
+  exact lt_asymm (hzmax y hyad hne u ⟨hu, huy⟩) (hymax z hzad (Ne.symm hne) s ⟨hs, hsz⟩)
+
 /-- A sequence of geometric pivots. The length counts edges, so there are
 `length + 1` visits. -/
 structure GeometricSimplexPath {length : ℕ} (P : Set E)

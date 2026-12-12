@@ -104,19 +104,6 @@ noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : 
   unfold endpointNeighbors
   exact hypercubeNeighborEquiv_apply_val hε₀ hε a _
 
-/-- Every geometric neighbor is obtained by flipping one endpoint choice. -/
-theorem adjacent_endpointPoint_iff_exists_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (a : Fin n → Bool) (y : Fin n → K) :
-    Adjacent ε (endpointPointOver ε a) y ↔
-      ∃ i, endpointPointOver ε (flipChoice a i) = y := by
-  constructor
-  · intro h
-    obtain ⟨i, hi⟩ := (endpointNeighbors hε₀ hε a).surjective ⟨y, h⟩
-    refine ⟨i, ?_⟩
-    rw [← endpointNeighbors_apply_val hε₀ hε a i, hi]
-  · rintro ⟨i, rfl⟩
-    exact adjacent_flipChoice hε₀ hε a i
-
 /-- Every geometric vertex has degree `n`. -/
 theorem card_neighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → K}
     (hx : x ∈ (feasibleSet ε n).extremePoints K) :

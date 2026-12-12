@@ -1,15 +1,17 @@
 module
 
 public import PaperLib.Analysis.Holder.HilbertCurve.GrayCode
+public import PaperLib.Combinatorics.Words.GrayCode
 public import UWCommons.KleeMinty.EndpointChoices
 import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
 import Mathlib.Data.Nat.Bitwise
+import Mathlib.Data.Fin.Rev
 
 /-! # Binary-reflected Gray choices and the lowest zero bit -/
 
 public section
 
-open PaperLib.Nat
+open PaperLib.Coding PaperLib.Nat
 
 namespace UWCommons.KleeMinty
 
@@ -99,5 +101,51 @@ theorem reflectedChoices_reverse {N : ℕ} (hN : N < 2 ^ (n + 1)) :
   | cast i =>
     rw [flipChoice_of_ne _ i.castSucc_ne_last, reflectedChoices, Fin.val_castSucc,
       Nat.testBit_two_pow_of_ne i.isLt.ne', Bool.xor_false]
+
+/-- The dictionary bits read from low to high are PaperLib's reflected words in
+reverse coordinate order. -/
+theorem reflectedChoices_eq_binaryReflectedGrayCode (i : Fin (2 ^ n)) (j : Fin n) :
+    boolEquivZModTwo (reflectedChoices n i j) = binaryReflectedGrayCode n i j.rev := by
+  induction n with
+  | zero => exact j.elim0
+  | succ n ih =>
+    by_cases hi : (i : ℕ) < 2 ^ n
+    · rw [binaryReflectedGrayCode_succ_lt hi]
+      induction j using Fin.lastCases with
+      | last =>
+        simp [reflectedChoices, testBit_grayCode, Nat.testBit_lt_two_pow hi,
+          Nat.testBit_lt_two_pow i.isLt]
+      | cast j =>
+        rw [Fin.rev_castSucc, Fin.cons_succ]
+        exact ih ⟨i, hi⟩ j
+    · have hge := Nat.le_of_not_gt hi
+      rw [binaryReflectedGrayCode_succ_ge hge]
+      induction j using Fin.lastCases with
+      | last =>
+        simp [reflectedChoices, testBit_grayCode,
+          Nat.testBit_of_two_pow_le_and_two_pow_add_one_gt hge i.isLt,
+          Nat.testBit_lt_two_pow i.isLt]
+      | cast j =>
+        rw [Fin.rev_castSucc, Fin.cons_succ]
+        have h := congrFun (reflectedChoices_reverse i.isLt) j.castSucc
+        rw [flipChoice_of_ne _ j.castSucc_ne_last] at h
+        rw [← h]
+        have hlt : 2 ^ (n + 1) - 1 - (i : ℕ) < 2 ^ n := by
+          have := Nat.two_pow_pos n
+          have hpow : 2 ^ (n + 1) = 2 * 2 ^ n := pow_succ' _ _
+          omega
+        exact ih ⟨_, hlt⟩ j
+
+/-- The finite Gray code enumerates all endpoint choices. -/
+theorem reflectedChoices_bijective (n : ℕ) :
+    Function.Bijective (fun i : Fin (2 ^ n) => reflectedChoices n i) := by
+  let encode : (Fin n → Bool) ≃ (Fin n → ZMod 2) :=
+    (Equiv.piCongrLeft' (fun _ : Fin n => Bool) Fin.revPerm).trans
+      (Equiv.piCongrRight fun _ => boolEquivZModTwo)
+  apply (encode.bijective.of_comp_iff' _).mp
+  convert binaryReflectedGrayCode_bijective n using 1
+  funext i j
+  change boolEquivZModTwo (reflectedChoices n i j.rev) = _
+  rw [reflectedChoices_eq_binaryReflectedGrayCode, Fin.rev_rev]
 
 end UWCommons.KleeMinty

@@ -140,7 +140,9 @@ theorem eq_dictionaryRayPoint_of_other_nonbasic_zero
       exact congrArg (projectDictionary n) hline
 
 /-- The gradient of normalized objective coordinate `i` per unit increase in
-the original dictionary’s nonbasic variable `s`. -/
+the original dictionary's nonbasic variable `s`. For an edge from the basic
+point, `liftDictionary y s > 0` expresses that `s` becomes positive at `y`
+and makes the denominator strictly positive. -/
 @[expose] def nonbasicGradient (D : Dictionary (Fin (n + n)) K)
     (i : Fin n) (s : Fin (n + n)) (y : Fin n → K) : K :=
   (y i - dictionaryPoint D i) / liftDictionary y s

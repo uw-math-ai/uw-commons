@@ -2,10 +2,9 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import UWCommons.KleeMinty.ConvexGeometry.SegmentAdjacent
-public import UWCommons.KleeMinty.EndpointChoices
+public import UWCommons.KleeMinty.EndpointGeometry
 public import UWCommons.KleeMinty.Faces
 import Mathlib.Analysis.Convex.Segment
-import Mathlib.Tactic.Ring
 import UWCommons.KleeMinty.PathLength
 import UWCommons.KleeMinty.Polyhedron.Face
 
@@ -62,20 +61,6 @@ theorem exists_mem_openSegment_of_activeBounds_subset {x y : Fin n → K}
   rw [feasibleSet_eq_polyhedron] at hx ⊢
   exact UWCommons.KleeMinty.Polyhedron.exists_mem_openSegment_of_activeSet_subset hx hy
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-private theorem lowerBound_eq_of_tight_before {x y : Fin n → K} (i : Fin n)
-    (h : ∀ j < i, ∃ c, Tight ε x j c ∧ Tight ε y j c) :
-    lowerBound ε i x = lowerBound ε i y := by
-  cases n with
-  | zero => exact i.elim0
-  | succ n =>
-    cases i using Fin.cases with
-    | zero => simp only [lowerBound_zero]
-    | succ i =>
-      rw [lowerBound_succ, lowerBound_succ]
-      exact congrArg (lowerEndpointOver ε) (coord_eq_of_eq_or_activeBounds i.castSucc
-        (fun j hj => Or.inr (h j (hj.trans_lt Fin.castSucc_lt_succ))))
-
 omit [IsStrictOrderedRing K] in
 private theorem mem_coordinateFace_except_iff {a : Fin n → Bool} {k : Fin n} {z : Fin n → K} :
     z ∈ coordinateFace ε (fun i => if i = k then none else some (a i)) ↔
@@ -98,8 +83,7 @@ theorem segment_eq_of_one_choice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {a b : Fin n → Bool} {k : Fin n} (hk : a k ≠ b k)
     (hsame : ∀ i ≠ k, a i = b i) :
     segment K (endpointPointOver ε a) (endpointPointOver ε b) =
-      {z ∈ feasibleSet ε n | ∀ i ≠ k,
-        (i, a i) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold z} := by
+      coordinateFace ε (fun i => if i = k then none else some (a i)) := by
   let x := endpointPointOver ε a
   let y := endpointPointOver ε b
   have hx := endpointPoint_feasible_of_lt_half hε₀ hε a
@@ -109,11 +93,10 @@ theorem segment_eq_of_one_choice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     ⟨hx, fun i _ => endpointPoint_bound_active a i⟩
   have hyf : y ∈ coordinateFace ε f := mem_coordinateFace_except_iff.mpr
     ⟨hy, fun i hi => (hsame i hi).symm ▸ endpointPoint_bound_active b i⟩
-  have hleft {z : Fin n → K} (hz : z ∈ segment K x y) :
-      z ∈ feasibleSet ε n ∧ ∀ i ≠ k, Tight ε z i (a i) :=
-    mem_coordinateFace_except_iff.mp ((convex_coordinateFace ε f).segment_subset hxf hyf hz)
-  refine Subset.antisymm (fun _ => hleft) ?_
-  rintro z ⟨hz, htight⟩
+  have hleft := (convex_coordinateFace ε f).segment_subset hxf hyf
+  refine Subset.antisymm hleft ?_
+  intro z hzmem
+  obtain ⟨hz, htight⟩ := mem_coordinateFace_except_iff.mp hzmem
   change z ∈ segment K x y
   have hybound : lowerBound ε k y = lowerBound ε k x :=
     lowerBound_eq_of_tight_before k fun i hi => ⟨a i,
@@ -147,7 +130,7 @@ theorem segment_eq_of_one_choice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     intro j _
     obtain rfl | hj := eq_or_ne j k
     · exact Or.inl hcoord
-    · exact Or.inr ⟨a j, (hleft hw).2 j hj, htight j hj⟩
+    · exact Or.inr ⟨a j, (mem_coordinateFace_except_iff.mp (hleft hw)).2 j hj, htight j hj⟩
   exact hzw ▸ hw
 
 /-- Endpoint vertices are adjacent exactly when their endpoint choices differ at one index. -/
@@ -189,9 +172,8 @@ theorem adjacent_endpointPoint_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a b :
   · rintro ⟨k, hk, hsame⟩
     refine ⟨hinj.ne (fun h => hk (congrFun h k)), ?_⟩
     change IsExtreme K (feasibleSet ε n) (segment K x y)
-    convert isExtreme_coordinateFace ε (fun i => if i = k then none else some (a i)) using 1
     rw [segment_eq_of_one_choice hε₀ hε hk hsame]
-    exact Set.ext fun _ => mem_coordinateFace_except_iff.symm
+    exact isExtreme_coordinateFace ε _
 
 omit [IsStrictOrderedRing K] in
 theorem Adjacent.symm {x y : Fin n → K} (h : Adjacent ε x y) : Adjacent ε y x := by
@@ -224,57 +206,22 @@ theorem adjacent_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n �
     ⟨i, by simpa only [flipChoice_same] using (Bool.not_ne_self (a i)).symm,
       fun _ hj => (flipChoice_of_ne a hj).symm⟩
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- Flipping a choice leaves the interval at the flipped coordinate unchanged. -/
-theorem lowerBound_endpointPoint_flipChoice (a : Fin n → Bool) (i : Fin n) :
-    lowerBound ε i (endpointPointOver ε (flipChoice a i)) = lowerBound ε i (endpointPointOver ε a) := by
-  apply lowerBound_eq_of_tight_before i
-  intro j hj
-  refine ⟨a j, ?_, endpointPoint_bound_active a j⟩
-  simpa only [flipChoice_of_ne a hj.ne] using
-    (endpointPoint_bound_active (ε := ε) (flipChoice a i) j)
-
-/-- Beyond the flipped coordinate, each successive interval multiplies the
-absolute change by the deformation parameter. -/
-theorem abs_sub_endpointPoint_flipChoice (hε : 0 ≤ ε) (a : Fin (n + 1) → Bool) (i j : Fin (n + 1))
-    (hij : i ≤ j) :
-    |endpointPointOver ε (flipChoice a i) j - endpointPointOver ε a j| =
-      ε ^ ((j : ℕ) - i) *
-        |endpointPointOver ε (flipChoice a i) i - endpointPointOver ε a i| := by
-  let x := endpointPointOver ε a
-  let y := endpointPointOver ε (flipChoice a i)
-  change |y j - x j| = _ * |y i - x i|
-  induction j using Fin.induction with
-  | zero =>
-    obtain rfl : i = 0 := le_antisymm hij (Fin.zero_le i)
-    simp
-  | succ j ih =>
-    rcases eq_or_lt_of_le hij with rfl | hlt
-    · simp
-    · have hij' : i ≤ j.castSucc := by
-        have hj : (i : ℕ) < j.succ := hlt
-        exact show (i : ℕ) ≤ j.castSucc from by simpa using Nat.lt_succ_iff.mp hj
-      have hstep : |y j.succ - x j.succ| = ε * |y j.castSucc - x j.castSucc| := by
-        have hx := endpointPoint_eq_bound (ε := ε) a j.succ
-        have hy := endpointPoint_eq_bound (ε := ε) (flipChoice a i) j.succ
-        rw [flipChoice_of_ne a hlt.ne', lowerBound_succ] at hy
-        rw [lowerBound_succ] at hx
-        change x j.succ = if a j.succ then 1 - ε * x j.castSucc
-          else ε * x j.castSucc at hx
-        change y j.succ = if a j.succ then 1 - ε * y j.castSucc
-          else ε * y j.castSucc at hy
-        rw [hx, hy]
-        cases a j.succ
-        · simp only [Bool.false_eq_true, ite_false, ← mul_sub, abs_mul]
-          rw [abs_of_nonneg hε]
-        · simp only [ite_true]
-          rw [show 1 - ε * y j.castSucc - (1 - ε * x j.castSucc) =
-            ε * (x j.castSucc - y j.castSucc) by ring, abs_mul, abs_sub_comm,
-            abs_of_nonneg hε]
-      rw [hstep, ih hij', show (j.succ : ℕ) - i = (j.castSucc : ℕ) - i + 1 by
-        have hj : (i : ℕ) ≤ j.castSucc := hij'
-        simp only [Fin.val_succ, Fin.val_castSucc] at *
-        omega, pow_succ', mul_assoc]
+/-- The neighbors of an endpoint vertex are precisely its single-choice flips. -/
+theorem adjacent_endpointPoint_iff_exists_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : Fin n → Bool) (y : Fin n → K) :
+    Adjacent ε (endpointPointOver ε a) y ↔
+      ∃ i, endpointPointOver ε (flipChoice a i) = y := by
+  constructor
+  · intro hy
+    obtain ⟨b, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hy.mem_extremePoints.2
+    obtain ⟨i, hi, hsame⟩ := (adjacent_endpointPoint_iff hε₀ hε a b).mp hy
+    refine ⟨i, congrArg (endpointPointOver ε) (funext fun j => ?_)⟩
+    rcases eq_or_ne j i with rfl | hj
+    · rw [flipChoice_same]
+      exact (Bool.eq_not_iff.mpr hi.symm).symm
+    · rw [flipChoice_of_ne a hj, hsame j hj]
+  · rintro ⟨i, rfl⟩
+    exact adjacent_flipChoice hε₀ hε a i
 
 end UWCommons.KleeMinty.DeformedCube
 
@@ -315,49 +262,6 @@ open DeformedCube
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {ε : K} {n : ℕ}
-
-/-- Reflect the last coordinate in its interval's midpoint, leaving the prefix fixed. -/
-@[expose] def reflectLast (x : Fin (n + 1) → K) : Fin (n + 1) → K :=
-  Fin.lastCases (1 - x (Fin.last n)) (x ∘ Fin.castSucc)
-
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-@[simp] theorem reflectLast_last (x : Fin (n + 1) → K) :
-    reflectLast x (Fin.last n) = 1 - x (Fin.last n) := Fin.lastCases_last ..
-
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-@[simp] theorem reflectLast_castSucc (x : Fin (n + 1) → K) (i : Fin n) :
-    reflectLast x i.castSucc = x i.castSucc := Fin.lastCases_castSucc ..
-
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-theorem reflectLast_apply_of_ne (x : Fin (n + 1) → K) {i : Fin (n + 1)}
-    (hi : i ≠ Fin.last n) : reflectLast x i = x i := by
-  induction i using Fin.lastCases with
-  | last => exact (hi rfl).elim
-  | cast j => exact reflectLast_castSucc x j
-
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-theorem reflectLast_involutive (n : ℕ) : Function.Involutive (reflectLast (K := K) (n := n)) := by
-  intro x
-  funext i
-  induction i using Fin.lastCases <;> simp
-
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-@[simp] theorem lowerBound_reflectLast (x : Fin (n + 1) → K) (i : Fin (n + 1)) :
-    lowerBound ε i (reflectLast x) = lowerBound ε i x := by
-  induction i using Fin.cases <;> simp
-
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- Reflecting the last coordinate interchanges the last two endpoints. -/
-theorem reflectLast_endpointPoint (a : Fin (n + 1) → Bool) :
-    reflectLast (endpointPointOver ε a) = endpointPointOver ε (flipChoice a (Fin.last n)) := by
-  apply eq_endpointPoint_of_eq_bound
-  intro i
-  rw [lowerBound_reflectLast]
-  have h := endpointPoint_eq_bound (ε := ε) a i
-  rcases eq_or_ne i (Fin.last n) with rfl | hi
-  · rw [reflectLast_last, flipChoice_same, h]
-    cases a (Fin.last n) <;> simp
-  · rw [reflectLast_apply_of_ne _ hi, flipChoice_of_ne a hi, h]
 
 /-- The last-coordinate reflection preserves the geometric edges of the cube. -/
 theorem DeformedCube.Adjacent.reflectLast (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x y : Fin (n + 1) → K}
