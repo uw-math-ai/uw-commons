@@ -29,6 +29,8 @@ open Filter Asymptotics Cslib.Algorithms.Lean.Simplex
 
 namespace UWCommons.KleeMinty
 
+open Chvatal
+
 private theorem eventually_lt_pivot_count_of_isLittleO {budget : ℕ → ℝ}
     (h : budget =o[atTop] fun n => (2 : ℝ) ^ n) :
     ∀ᶠ n : ℕ in atTop, budget n < ((2 ^ n - 1 : ℕ) : ℝ) := by
@@ -59,7 +61,7 @@ private theorem eventually_lt_pivot_count (C d : ℕ) :
 /-- Every polynomial pivot budget is exhausted in all sufficiently large dimensions. -/
 theorem eventually_polynomial_fuel_exhausted (C d : ℕ) :
     ∀ᶠ n : ℕ in atTop, ∀ f ≤ C * (n + 1) ^ d,
-      (initialDictionary n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
+      (initialDictionary (K := ℚ) n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
   filter_upwards [eventually_lt_pivot_count C d] with n hn f hf
   exact (dantzigRun_kleeMinty n f).trans (ite_eq_left (hf.trans_lt hn))
 
@@ -67,7 +69,7 @@ theorem eventually_polynomial_fuel_exhausted (C d : ℕ) :
 exhausts every pivot budget up to that monomial in the dimension plus one. -/
 theorem polynomial_fuel_exhausted (C d : ℕ) :
     ∃ n > 0, ∀ f ≤ C * (n + 1) ^ d,
-      (initialDictionary n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
+      (initialDictionary (K := ℚ) n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp (eventually_polynomial_fuel_exhausted C d)
   exact ⟨N + 1, Nat.succ_pos _, hN _ (Nat.le_succ _)⟩
 
@@ -91,7 +93,7 @@ theorem eventually_bivariate_polynomial_fuel_exhausted (p : MvPolynomial (Fin 2)
       let budget := p.eval ![(n : ℝ), 2 * (n : ℝ)]
       budget < ((2 ^ n - 1 : ℕ) : ℝ) ∧
         ∀ f : ℕ, (f : ℝ) ≤ budget →
-          (initialDictionary n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
+          (initialDictionary (K := ℚ) n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
   let q := MvPolynomial.eval₂Hom Polynomial.C ![Polynomial.X, 2 * Polynomial.X] p
   have hdegree : q.degree ≤ ((Polynomial.X : Polynomial ℝ) ^ q.natDegree).degree := by
     rw [Polynomial.degree_X_pow]
@@ -118,7 +120,7 @@ theorem bivariate_polynomial_fuel_exhausted (p : MvPolynomial (Fin 2) ℝ) :
       let budget := p.eval ![(n : ℝ), 2 * (n : ℝ)]
       budget < ((2 ^ n - 1 : ℕ) : ℝ) ∧
         ∀ f : ℕ, (f : ℝ) ≤ budget →
-          (initialDictionary n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
+          (initialDictionary (K := ℚ) n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
   obtain ⟨N, hN⟩ := eventually_atTop.mp (eventually_bivariate_polynomial_fuel_exhausted p)
   exact ⟨N + 1, Nat.succ_pos _, hN _ (Nat.le_succ _)⟩
 

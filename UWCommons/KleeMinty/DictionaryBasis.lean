@@ -19,77 +19,78 @@ open Cslib.Algorithms.Lean.Simplex Cslib.Algorithms.Lean.Simplex.KleeMinty
 
 namespace UWCommons.KleeMinty.Chvatal
 
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
 open DeformedCube
 
 variable {n N : ℕ}
 
-private theorem castAdd_ne_natAdd (i j : Fin n) : Fin.castAdd n i ≠ Fin.natAdd n j := by
-  intro h
-  have hval := congrArg Fin.val h
-  simp only [Fin.val_castAdd, Fin.val_natAdd] at hval
-  omega
-
 /-- The endpoint choice encoded by the basis at index `N`. -/
 @[expose] def choices (n N : ℕ) (i : Fin n) : Bool :=
-  decide (Fin.castAdd n i ∈ (vertexDictionary n N).basis)
+  decide (Basic N (Fin.castAdd n i))
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 @[simp] theorem castAdd_mem_basis_iff (i : Fin n) :
-    Fin.castAdd n i ∈ (vertexDictionary n N).basis ↔ choices n N i = true :=
-  decide_eq_true_iff.symm
+    Fin.castAdd n i ∈ (vertexDictionary (K := K) n N).basis ↔ choices n N i = true :=
+  mem_dict_basis.trans decide_eq_true_iff.symm
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 @[simp] theorem vertexDictionary_zero (n : ℕ) :
-    vertexDictionary n 0 = initialDictionary n := slackDictionary_kleeMinty.symm
+    vertexDictionary (K := K) n 0 = initialDictionary (K := K) n := slackDictionary_kleeMinty.symm
 
 /-- The public pivot laws give equivalence with the slack start and preserve the
 number of basic variables throughout the indexed run. -/
 private theorem vertexDictionary_invariants (hN : N < 2 ^ n) :
-    (initialDictionary n).Equivalent (vertexDictionary n N) ∧
-      (vertexDictionary n N).basis.card = n := by
+    (initialDictionary (K := K) n).Equivalent (vertexDictionary (K := K) n N) ∧
+      (vertexDictionary (K := K) n N).basis.card = n := by
   induction N with
   | zero =>
     rw [vertexDictionary_zero]
     refine ⟨Dictionary.Equivalent.refl _, ?_⟩
-    have h : (initialDictionary n).basis = Finset.univ.map (Fin.natAddEmb n) := by
+    have h : (initialDictionary (K := K) n).basis = Finset.univ.map (Fin.natAddEmb n) := by
       ext u
       induction u using Fin.addCases with
       | left i =>
         apply iff_of_false (castAdd_notMem_slackDictionary_basis _ _ _ i)
         rintro h
         obtain ⟨j, _, hj⟩ := Finset.mem_map.mp h
-        exact castAdd_ne_natAdd i j hj.symm
+        have h := (endpointBasicVariableEquiv n).injective
+          (show endpointBasicVariable j false = endpointBasicVariable i true from hj)
+        exact Bool.false_ne_true (congrArg Prod.snd h)
       | right i =>
         exact iff_of_true (natAdd_mem_slackDictionary_basis _ _ _ i)
           (Finset.mem_map.mpr ⟨i, Finset.mem_univ _, rfl⟩)
     rw [h, Finset.card_map, Finset.card_univ, Fintype.card_fin]
   | succ N ih =>
     have hstep : N < 2 ^ n - 1 := by omega
-    obtain ⟨r, s, h, hp⟩ := dantzigStep_dict (K := ℚ) hstep
-    obtain ⟨he, hl⟩ := (vertexDictionary n N).dantzigStep_eq_pivot_iff.mp h
-    have hs := ((vertexDictionary n N).dantzigEntering_eq_some_iff.mp he).1
-    have hr := ((vertexDictionary n N).blandLeaving_eq_some_iff.mp hl).1
-    have hequiv := ((vertexDictionary n N).dantzigStep_eq_pivot_spec (feasible_dict N) h).1
+    obtain ⟨r, s, h, hp⟩ := dantzigStep_dict (K := K) hstep
+    obtain ⟨he, hl⟩ := (vertexDictionary (K := K) n N).dantzigStep_eq_pivot_iff.mp h
+    have hs := ((vertexDictionary (K := K) n N).dantzigEntering_eq_some_iff.mp he).1
+    have hr := ((vertexDictionary (K := K) n N).blandLeaving_eq_some_iff.mp hl).1
+    have hequiv := ((vertexDictionary (K := K) n N).dantzigStep_eq_pivot_spec (feasible_dict N) h).1
     obtain ⟨hD, hcard⟩ := ih (by omega)
-    change (vertexDictionary n N).pivot r s = vertexDictionary n (N + 1) at hp
+    change (vertexDictionary (K := K) n N).pivot r s = vertexDictionary (K := K) n (N + 1) at hp
     rw [← hp]
-    exact ⟨hD.trans hequiv, ((vertexDictionary n N).card_pivot_basis hr hs).trans hcard⟩
+    exact ⟨hD.trans hequiv, ((vertexDictionary (K := K) n N).card_pivot_basis hr hs).trans hcard⟩
 
 theorem equivalent_vertexDictionary (hN : N < 2 ^ n) :
-    (initialDictionary n).Equivalent (vertexDictionary n N) :=
-  (vertexDictionary_invariants hN).1
+    (initialDictionary (K := K) n).Equivalent (vertexDictionary (K := K) n N) :=
+  (vertexDictionary_invariants (K := K) hN).1
 
 private theorem basis_eq_image_choices (hN : N < 2 ^ n) :
-    (vertexDictionary n N).basis = Finset.univ.image (fun i => facetVariable i (choices n N i)) := by
-  obtain ⟨hD, hcard⟩ := vertexDictionary_invariants hN
-  let D := vertexDictionary n N
-  have hbasic (i : Fin n) : facetVariable i (choices n N i) ∈ D.basis := by
+    (vertexDictionary (K := K) n N).basis = Finset.univ.image (fun i => endpointBasicVariable i (choices n N i)) := by
+  obtain ⟨hD, hcard⟩ := vertexDictionary_invariants (K := K) hN
+  let D := vertexDictionary (K := K) n N
+  have hbasic (i : Fin n) : endpointBasicVariable i (choices n N i) ∈ D.basis := by
     by_cases hx : Fin.castAdd n i ∈ D.basis
-    · rw [show choices n N i = true from decide_eq_true hx, facetVariable_true]
+    · rw [show choices n N i = true from (castAdd_mem_basis_iff i).mp hx, endpointBasicVariable_true]
       exact hx
-    · rw [show choices n N i = false from decide_eq_false hx, facetVariable_false]
+    · rw [show choices n N i = false from Bool.eq_false_of_not_eq_true
+        (mt (castAdd_mem_basis_iff i).mpr hx), endpointBasicVariable_false]
       by_contra hs
       have hlo := dictionaryPoint_eq_lowerBound_of_notMem_basis hD hx
       have hhi := dictionaryPoint_eq_upperBound_of_notMem_basis hD hs
-      have hwidth := lowerBound_lt_upperBound (by norm_num : (0 : ℚ) ≤ 1 / 10)
+      have hwidth := lowerBound_lt_upperBound (by norm_num : (0 : K) ≤ 1 / 10)
         (by norm_num) (feasible_dictionaryPoint hD (feasible_dict N)) i
       exact hwidth.ne (hlo.symm.trans hhi)
   symm
@@ -99,45 +100,35 @@ private theorem basis_eq_image_choices (hN : N < 2 ^ n) :
     exact hbasic i
   · rw [hcard, Finset.card_image_of_injective, Finset.card_univ, Fintype.card_fin]
     intro i j h
-    simpa only [variablePair_facetVariable] using congrArg variablePair h
+    simpa only [variablePair_endpointBasicVariable] using congrArg variablePair h
 
-theorem facetVariable_mem_basis_iff (hN : N < 2 ^ n) (i : Fin n) (c : Bool) :
-    facetVariable i c ∈ (vertexDictionary n N).basis ↔ choices n N i = c := by
-  rw [basis_eq_image_choices hN, Finset.mem_image]
+theorem endpointBasicVariable_mem_basis_iff (hN : N < 2 ^ n) (i : Fin n) (c : Bool) :
+    endpointBasicVariable i c ∈ (vertexDictionary (K := K) n N).basis ↔ choices n N i = c := by
+  rw [basis_eq_image_choices (K := K) hN, Finset.mem_image]
   constructor
   · rintro ⟨j, _, h⟩
-    have : j = i := by simpa only [variablePair_facetVariable] using congrArg variablePair h
+    have hpair := (endpointBasicVariableEquiv n).injective h
+    have hji : j = i := congrArg Prod.fst hpair
     subst j
-    cases hc : choices n N i <;> cases c
-    · rfl
-    · exact (castAdd_ne_natAdd i i (by simpa only [hc, facetVariable_true,
-        facetVariable_false] using h.symm)).elim
-    · exact (castAdd_ne_natAdd i i (by simpa only [hc, facetVariable_true,
-        facetVariable_false] using h)).elim
-    · rfl
+    exact congrArg Prod.snd hpair
   · rintro rfl
     exact ⟨i, Finset.mem_univ _, rfl⟩
 
 @[simp] theorem natAdd_mem_basis_iff (hN : N < 2 ^ n) (i : Fin n) :
-    Fin.natAdd n i ∈ (vertexDictionary n N).basis ↔ choices n N i = false := by
-  simpa only [facetVariable_false] using facetVariable_mem_basis_iff hN i false
+    Fin.natAdd n i ∈ (vertexDictionary (K := K) n N).basis ↔ choices n N i = false := by
+  simpa only [endpointBasicVariable_false] using endpointBasicVariable_mem_basis_iff (K := K) hN i false
 
 /-- A coordinate pair contains exactly one nonbasic variable at a visited dictionary. -/
-theorem eq_nonbasic_facetVariable_of_notMem (hN : N < 2 ^ n) {u : Fin (n + n)}
-    (hu : u ∉ (vertexDictionary n N).basis) :
-    u = facetVariable (variablePair u) (!choices n N (variablePair u)) := by
-  induction u using Fin.addCases with
-  | left i =>
-    have hc : choices n N i = false := by
-      cases h : choices n N i
-      · rfl
-      · exact (hu ((castAdd_mem_basis_iff i).mpr h)).elim
-    simp only [variablePair_castAdd, hc, Bool.not_false, facetVariable_true]
-  | right i =>
-    have hc : choices n N i = true := by
-      cases h : choices n N i
-      · exact (hu ((natAdd_mem_basis_iff hN i).mpr h)).elim
-      · rfl
-    simp only [variablePair_natAdd, hc, Bool.not_true, facetVariable_false]
+theorem eq_nonbasic_endpointBasicVariable_of_notMem (hN : N < 2 ^ n) {u : Fin (n + n)}
+    (hu : u ∉ (vertexDictionary (K := K) n N).basis) :
+    u = endpointBasicVariable (variablePair u) (!choices n N (variablePair u)) := by
+  obtain ⟨⟨i, c⟩, rfl⟩ := (endpointBasicVariableEquiv n).surjective u
+  change endpointBasicVariable i c ∉ (vertexDictionary (K := K) n N).basis at hu
+  change endpointBasicVariable i c = endpointBasicVariable (variablePair (endpointBasicVariable i c))
+    (!choices n N (variablePair (endpointBasicVariable i c)))
+  rw [variablePair_endpointBasicVariable]
+  congr 1
+  have hne := mt (endpointBasicVariable_mem_basis_iff (K := K) hN i c).mpr hu
+  cases c <;> cases h : choices n N i <;> simp_all
 
 end UWCommons.KleeMinty.Chvatal

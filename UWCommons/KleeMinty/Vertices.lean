@@ -26,31 +26,22 @@ open Set
 
 namespace UWCommons.KleeMinty.DeformedCube
 
-variable {n : ℕ} {ε : ℚ}
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-private abbrev Tight (ε : ℚ) (x : Fin n → ℚ) (i : Fin n) (c : Bool) : Prop :=
+variable {n : ℕ} {ε : K}
+
+private abbrev Tight (ε : K) (x : Fin n → K) (i : Fin n) (c : Bool) : Prop :=
   (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x
 
-/-- Each endpoint point satisfies the bound selected at each coordinate. -/
-theorem endpointPoint_eq_bound (choices : Fin n → Bool) (i : Fin n) :
-    endpointPoint ε choices i =
-      if choices i then 1 - lowerBound ε i (endpointPoint ε choices)
-      else lowerBound ε i (endpointPoint ε choices) := by
-  cases n with
-  | zero => exact i.elim0
-  | succ n =>
-    cases i using Fin.cases with
-    | zero =>
-      simp only [endpointPoint_zero, lowerBound_zero, sub_zero]
-    | succ i => simp only [endpointPoint_succ, lowerBound_succ, upperEndpoint]
-
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The selected constraint is active at an endpoint point. -/
 theorem endpointPoint_bound_active (choices : Fin n → Bool) (i : Fin n) :
     (i, choices i) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold
       (endpointPoint ε choices) :=
   mem_activeSet_iff_bound.mpr (endpointPoint_eq_bound choices i)
 
-private theorem choice_eq_of_tight {x : Fin n → ℚ} {i : Fin n}
+omit [IsStrictOrderedRing K] in
+private theorem choice_eq_of_tight {x : Fin n → K} {i : Fin n}
     (hwidth : lowerBound ε i x < 1 - lowerBound ε i x) {a b : Bool}
     (ha : Tight ε x i a) (hb : Tight ε x i b) : a = b := by
   have heq := (mem_activeSet_iff_bound.mp ha).symm.trans (mem_activeSet_iff_bound.mp hb)
@@ -60,9 +51,10 @@ private theorem choice_eq_of_tight {x : Fin n → ℚ} {i : Fin n}
   · exact (hwidth.ne' heq).elim
   · rfl
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- To determine a coordinate, it suffices that each coordinate up to it
 agrees or has a common active bound. -/
-theorem coord_eq_of_eq_or_activeBounds {x y : Fin n → ℚ} (i : Fin n)
+theorem coord_eq_of_eq_or_activeBounds {x y : Fin n → K} (i : Fin n)
     (h : ∀ j ≤ i, x j = y j ∨ ∃ c,
       (j, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x ∧
       (j, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold y) :
@@ -83,8 +75,9 @@ theorem coord_eq_of_eq_or_activeBounds {x y : Fin n → ℚ} (i : Fin n)
       have hp := ih (fun j hj => h j (hj.trans Fin.castSucc_lt_succ.le))
       exact step i.succ (by simp only [lowerBound_succ, hp]) (h i.succ le_rfl)
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Tightness at all the selected bounds determines the endpoint point. -/
-theorem eq_endpointPoint_of_eq_bound {x : Fin n → ℚ} (choices : Fin n → Bool)
+theorem eq_endpointPoint_of_eq_bound {x : Fin n → K} (choices : Fin n → Bool)
     (h : ∀ i, x i = if choices i then 1 - lowerBound ε i x else lowerBound ε i x) :
     x = endpointPoint ε choices := by
   funext i
@@ -92,8 +85,8 @@ theorem eq_endpointPoint_of_eq_bound {x : Fin n → ℚ} (choices : Fin n → Bo
     Or.inr ⟨choices j, mem_activeSet_iff_bound.mpr (h j), endpointPoint_bound_active choices j⟩
 
 /-- The extreme points of the deformed cube are exactly the endpoint points. -/
-theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → ℚ} :
-    x ∈ (feasibleSet ε n).extremePoints ℚ ↔ ∃ choices, endpointPoint ε choices = x := by
+theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → K} :
+    x ∈ (feasibleSet ε n).extremePoints K ↔ ∃ choices, endpointPoint ε choices = x := by
   rw [feasibleSet_eq_polyhedron, TauCeti.mem_extremePoints_polyhedron_iff,
     ← feasibleSet_eq_polyhedron]
   constructor
@@ -127,7 +120,7 @@ theorem mem_extremePoints_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n 
 
 /-- Endpoint choices parametrize the extreme points of the deformed cube. -/
 noncomputable def endpointVertexEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
-    (Fin n → Bool) ≃ (feasibleSet ε n).extremePoints ℚ :=
+    (Fin n → Bool) ≃ (feasibleSet ε n).extremePoints K :=
   Equiv.ofBijective
     (fun a => ⟨endpointPoint ε a, (mem_extremePoints_iff hε₀ hε).mpr ⟨a, rfl⟩⟩)
     ⟨fun _ _ h => endpointPoint_injective_of_lt_half hε₀ hε n (congrArg Subtype.val h),

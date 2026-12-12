@@ -3,11 +3,12 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.Data.Set.Card
 public import Mathlib.SetTheory.Cardinal.Finite
+public import UWCommons.KleeMinty.Parameters
 public import UWCommons.KleeMinty.Vertices
 import Mathlib.Order.Minimal
 import Mathlib.Tactic.NormNum
-import UWCommons.KleeMinty.Parameters
 import UWCommons.KleeMinty.Polyhedron
+import UWCommons.KleeMinty.PolyhedronAffineSpan
 
 /-!
 # Face lattice of the Klee–Minty cube
@@ -27,19 +28,21 @@ open Set
 
 namespace UWCommons.KleeMinty.DeformedCube
 
-variable {n : ℕ} {ε : ℚ}
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+variable {n : ℕ} {ε : K}
 
 /-- A collection of bounds that are all required to be tight, inside the feasible region. -/
-@[expose] def faceByBounds (ε : ℚ) (s : Set (Fin n × Bool)) : Set (Fin n → ℚ) :=
+@[expose] def faceByBounds (ε : K) (s : Set (Fin n × Bool)) : Set (Fin n → K) :=
   {x ∈ feasibleSet ε n | s ⊆ TauCeti.activeSet (constraintNormal ε) constraintThreshold x}
 
-theorem isExtreme_faceByBounds (ε : ℚ) (s : Set (Fin n × Bool)) :
-    IsExtreme ℚ (feasibleSet ε n) (faceByBounds ε s) := by
+theorem isExtreme_faceByBounds (ε : K) (s : Set (Fin n × Bool)) :
+    IsExtreme K (feasibleSet ε n) (faceByBounds ε s) := by
   unfold faceByBounds
   rw [feasibleSet_eq_polyhedron]
   exact TauCeti.isExtreme_polyhedron_inter_setOf_subset_activeSet s
 
-theorem convex_faceByBounds (ε : ℚ) (s : Set (Fin n × Bool)) : Convex ℚ (faceByBounds ε s) := by
+theorem convex_faceByBounds (ε : K) (s : Set (Fin n × Bool)) : Convex K (faceByBounds ε s) := by
   intro x hx y hy a b ha hb hab
   refine ⟨convex_feasibleSet ε n hx.1 hy.1 ha hb hab, ?_⟩
   intro j hj
@@ -49,8 +52,8 @@ theorem convex_faceByBounds (ε : ℚ) (s : Set (Fin n × Bool)) : Convex ℚ (f
 
 /-- Each nonempty convex extreme subset is cut out by the constraints active
 at a single point of that subset. -/
-theorem exists_faceByBounds_eq {F : Set (Fin n → ℚ)} (hF : F.Nonempty)
-    (hc : Convex ℚ F) (he : IsExtreme ℚ (feasibleSet ε n) F) :
+theorem exists_faceByBounds_eq {F : Set (Fin n → K)} (hF : F.Nonempty)
+    (hc : Convex K F) (he : IsExtreme K (feasibleSet ε n) F) :
     ∃ x ∈ F, F = faceByBounds ε (TauCeti.activeSet (constraintNormal ε) constraintThreshold x) := by
   rw [feasibleSet_eq_polyhedron] at he
   simpa only [faceByBounds, feasibleSet_eq_polyhedron] using
@@ -65,23 +68,23 @@ coordinate free. -/
     (i, b) ∈ specifiedBounds a ↔ a i = some b := Iff.rfl
 
 /-- The face specified by fixing a lower or upper endpoint at each assigned coordinate. -/
-@[expose] def coordinateFace (ε : ℚ) (a : Fin n → Option Bool) : Set (Fin n → ℚ) :=
+@[expose] def coordinateFace (ε : K) (a : Fin n → Option Bool) : Set (Fin n → K) :=
   faceByBounds ε (specifiedBounds a)
 
-theorem convex_coordinateFace (ε : ℚ) (a : Fin n → Option Bool) :
-    Convex ℚ (coordinateFace ε a) := convex_faceByBounds ε _
+theorem convex_coordinateFace (ε : K) (a : Fin n → Option Bool) :
+    Convex K (coordinateFace ε a) := convex_faceByBounds ε _
 
-theorem isExtreme_coordinateFace (ε : ℚ) (a : Fin n → Option Bool) :
-    IsExtreme ℚ (feasibleSet ε n) (coordinateFace ε a) := isExtreme_faceByBounds ε _
+theorem isExtreme_coordinateFace (ε : K) (a : Fin n → Option Bool) :
+    IsExtreme K (feasibleSet ε n) (coordinateFace ε a) := isExtreme_faceByBounds ε _
 
 /-- Record the tight bound of a point when one exists. For feasible points and
 `0 ≤ ε < 1 / 2`, at most one bound is tight at each coordinate. -/
-@[expose] def boundSpecification (ε : ℚ) (x : Fin n → ℚ) (i : Fin n) : Option Bool :=
+@[expose] def boundSpecification (ε : K) (x : Fin n → K) (i : Fin n) : Option Bool :=
   if x i = lowerBound ε i x then some false
   else if x i = 1 - lowerBound ε i x then some true else none
 
 theorem specifiedBounds_boundSpecification (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {x : Fin n → ℚ} (hx : Feasible ε x) :
+    {x : Fin n → K} (hx : Feasible ε x) :
     specifiedBounds (boundSpecification ε x) =
       TauCeti.activeSet (constraintNormal ε) constraintThreshold x := by
   ext ⟨i, b⟩
@@ -95,26 +98,26 @@ theorem specifiedBounds_boundSpecification (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2
     · simp [boundSpecification, hhi]
 
 /-- Use the requested endpoints and use one half of the interval at each free coordinate. -/
-def faceParameters (a : Fin n → Option Bool) (i : Fin n) : ℚ :=
+def faceParameters (a : Fin n → Option Bool) (i : Fin n) : K :=
   (a i).elim (1 / 2) endpointParameter
 
 theorem faceParameters_mem_Icc (a : Fin n → Option Bool) (i : Fin n) :
-    faceParameters a i ∈ Icc 0 1 := by
+    faceParameters a i ∈ Icc (0 : K) 1 := by
   unfold faceParameters
   cases a i with
   | none =>
-    change (1 / 2 : ℚ) ∈ Icc 0 1
+    change (1 / 2 : K) ∈ Icc 0 1
     norm_num
   | some b => cases b <;> simp [endpointParameter]
 
 private theorem faceParameters_eq_endpointParameter_iff (a : Fin n → Option Bool)
-    (i : Fin n) (b : Bool) : faceParameters a i = endpointParameter b ↔ a i = some b := by
+    (i : Fin n) (b : Bool) : faceParameters (K := K) a i = endpointParameter b ↔ a i = some b := by
   cases hi : a i with
   | none => cases b <;> simp [faceParameters, hi, endpointParameter]
   | some c => cases b <;> cases c <;> simp [faceParameters, hi, endpointParameter]
 
 /-- A point witnessing that a coordinate face has exactly the specified common active bounds. -/
-def facePoint (ε : ℚ) (a : Fin n → Option Bool) : Fin n → ℚ :=
+def facePoint (ε : K) (a : Fin n → Option Bool) : Fin n → K :=
   parameterPoint ε (faceParameters a)
 
 theorem activeSet_facePoint (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Option Bool) :
@@ -160,8 +163,8 @@ theorem coordinateFace_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ
 /-- **Face classification.** Each nonempty face of the deformed cube has a unique
 partial endpoint assignment, and every assignment gives a convex face. -/
 theorem nonempty_convex_face_iff_existsUnique (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (F : Set (Fin n → ℚ)) :
-    (F.Nonempty ∧ Convex ℚ F ∧ IsExtreme ℚ (feasibleSet ε n) F) ↔
+    (F : Set (Fin n → K)) :
+    (F.Nonempty ∧ Convex K F ∧ IsExtreme K (feasibleSet ε n) F) ↔
       ∃! a, F = coordinateFace ε a := by
   constructor
   · rintro ⟨hne, hc, he⟩
@@ -190,8 +193,8 @@ theorem endpointPoint_mem_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 /
 
 /-- The vertices of each face are endpoint points whose choices extend its assignment. -/
 theorem mem_extremePoints_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {a : Fin n → Option Bool} {x : Fin n → ℚ} :
-    x ∈ (coordinateFace ε a).extremePoints ℚ ↔
+    {a : Fin n → Option Bool} {x : Fin n → K} :
+    x ∈ (coordinateFace ε a).extremePoints K ↔
       ∃ b, endpointPoint ε b = x ∧ ∀ i c, a i = some c → b i = c := by
   rw [(isExtreme_coordinateFace ε a).extremePoints_eq]
   constructor
@@ -203,25 +206,32 @@ theorem mem_extremePoints_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 /
       (mem_extremePoints_iff hε₀ hε).mpr ⟨b, rfl⟩⟩
 
 /-- The nonempty faces of the cube with the order inherited from set inclusion. -/
-abbrev NonemptyFace (ε : ℚ) (n : ℕ) :=
-  {F : Set (Fin n → ℚ) // F.Nonempty ∧ Convex ℚ F ∧ IsExtreme ℚ (feasibleSet ε n) F}
+abbrev NonemptyFace (ε : K) (n : ℕ) :=
+  {F : Set (Fin n → K) // F.Nonempty ∧ Convex K F ∧ IsExtreme K (feasibleSet ε n) F}
 
 private theorem specifiedBounds_none :
     specifiedBounds (fun _ : Fin n => none) = ∅ := by
   ext ⟨i, b⟩
   simp [specifiedBounds]
 
-@[simp] theorem coordinateFace_none (ε : ℚ) (n : ℕ) :
+omit [IsStrictOrderedRing K] in
+@[simp] theorem coordinateFace_none (ε : K) (n : ℕ) :
     coordinateFace ε (fun _ : Fin n => none) = feasibleSet ε n := by
   ext x
   simp [coordinateFace, specifiedBounds_none, faceByBounds]
 
-/-- A nonempty convex extreme subset is proper if it differs from the whole cube. -/
-@[expose] def IsProperFace (ε : ℚ) (F : Set (Fin n → ℚ)) : Prop :=
-  F.Nonempty ∧ Convex ℚ F ∧ IsExtreme ℚ (feasibleSet ε n) F ∧ F ≠ feasibleSet ε n
+/-- A nonempty convex extreme subset is proper if it differs from the ambient set. -/
+@[expose] def IsProperFaceOf (P F : Set (Fin n → K)) : Prop :=
+  F.Nonempty ∧ Convex K F ∧ IsExtreme K P F ∧ F ≠ P
 
 /-- A facet is a maximal proper face. -/
-@[expose] def IsFacet (ε : ℚ) (F : Set (Fin n → ℚ)) : Prop := Maximal (IsProperFace ε) F
+@[expose] def IsFacetOf (P F : Set (Fin n → K)) : Prop := Maximal (IsProperFaceOf P) F
+
+/-- The proper faces of the deformed cube. -/
+abbrev IsProperFace (ε : K) (F : Set (Fin n → K)) : Prop := IsProperFaceOf (feasibleSet ε n) F
+
+/-- The facets of the deformed cube. -/
+abbrev IsFacet (ε : K) (F : Set (Fin n → K)) : Prop := IsFacetOf (feasibleSet ε n) F
 
 theorem isProperFace_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {a : Fin n → Option Bool} :
@@ -244,7 +254,7 @@ theorem isProperFace_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     exact hsub hj
 
 /-- The face on which a single lower or upper bound is tight. -/
-def singleBoundFace (ε : ℚ) (j : Fin n × Bool) : Set (Fin n → ℚ) :=
+def singleBoundFace (ε : K) (j : Fin n × Bool) : Set (Fin n → K) :=
   coordinateFace ε (Function.update (fun _ => none) j.1 (some j.2))
 
 private theorem specifiedBounds_update_none (j : Fin n × Bool) :
@@ -255,7 +265,8 @@ private theorem specifiedBounds_update_none (j : Fin n × Bool) :
   · simp [eq_comm]
   · simp [hki]
 
-theorem mem_singleBoundFace_iff {x : Fin n → ℚ} {i : Fin n} {b : Bool} :
+omit [IsStrictOrderedRing K] in
+theorem mem_singleBoundFace_iff {x : Fin n → K} {i : Fin n} {b : Bool} :
     x ∈ singleBoundFace ε (i, b) ↔ x ∈ feasibleSet ε n ∧
       x i = if b then 1 - lowerBound ε i x else lowerBound ε i x := by
   unfold singleBoundFace coordinateFace faceByBounds
@@ -269,7 +280,7 @@ theorem isProperFace_singleBoundFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (j :
 
 /-- The facets are exactly the faces with one specified tight bound. -/
 theorem isFacet_iff_singleBoundFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {F : Set (Fin n → ℚ)} : IsFacet ε F ↔ ∃ j, F = singleBoundFace ε j := by
+    {F : Set (Fin n → K)} : IsFacet ε F ↔ ∃ j, F = singleBoundFace ε j := by
   constructor
   · intro h
     obtain ⟨a, rfl, -⟩ := (nonempty_convex_face_iff_existsUnique hε₀ hε F).mp
@@ -309,9 +320,9 @@ theorem singleBoundFace_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
 
 /-- The `2 * n` defining inequalities give `2 * n` distinct facets. -/
 theorem card_facets (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
-    Nat.card {F : Set (Fin n → ℚ) // IsFacet ε F} = 2 * n := by
+    Nat.card {F : Set (Fin n → K) // IsFacet ε F} = 2 * n := by
   classical
-  let f (j : Fin n × Bool) : {F : Set (Fin n → ℚ) // IsFacet ε F} :=
+  let f (j : Fin n × Bool) : {F : Set (Fin n → K) // IsFacet ε F} :=
     ⟨singleBoundFace ε j, (isFacet_iff_singleBoundFace hε₀ hε).mpr ⟨j, rfl⟩⟩
   have hf : Function.Bijective f := by
     constructor
@@ -326,14 +337,14 @@ theorem card_facets (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
 /-- A vertex is in exactly one facet for each coordinate. In particular the
 deformed cube is simple, in the sense of Klee and Minty's §2. -/
 theorem card_facets_containing_vertex (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {x : Fin n → ℚ} (hx : x ∈ (feasibleSet ε n).extremePoints ℚ) :
-    Nat.card {F : Set (Fin n → ℚ) // IsFacet ε F ∧ x ∈ F} = n := by
+    {x : Fin n → K} (hx : x ∈ (feasibleSet ε n).extremePoints K) :
+    Nat.card {F : Set (Fin n → K) // IsFacet ε F ∧ x ∈ F} = n := by
   obtain ⟨a, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hx
   have hmem (i : Fin n) (c : Bool) :
       endpointPoint ε a ∈ singleBoundFace ε (i, c) ↔ a i = c := by
     rw [mem_singleBoundFace_iff, ← mem_activeSet_iff_bound,
       tight_endpointPoint_iff hε₀ hε, and_iff_right hx.1]
-  let f (i : Fin n) : {F : Set (Fin n → ℚ) // IsFacet ε F ∧ endpointPoint ε a ∈ F} :=
+  let f (i : Fin n) : {F : Set (Fin n → K) // IsFacet ε F ∧ endpointPoint ε a ∈ F} :=
     ⟨singleBoundFace ε (i, a i), (isFacet_iff_singleBoundFace hε₀ hε).mpr ⟨_, rfl⟩,
       (hmem i (a i)).mpr rfl⟩
   have hf : Function.Bijective f := by
@@ -349,20 +360,20 @@ theorem card_facets_containing_vertex (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
 /-- The ordinary cube and the deformed cube have the same face incidences. -/
 theorem coordinateFace_subset_iff_undeformed (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     {a b : Fin n → Option Bool} :
-    coordinateFace ε a ⊆ coordinateFace ε b ↔ coordinateFace 0 a ⊆ coordinateFace 0 b := by
-  rw [coordinateFace_subset_iff hε₀ hε, coordinateFace_subset_iff le_rfl (by norm_num)]
+    coordinateFace ε a ⊆ coordinateFace ε b ↔ coordinateFace (0 : K) a ⊆ coordinateFace 0 b := by
+  rw [coordinateFace_subset_iff hε₀ hε, coordinateFace_subset_iff (ε := (0 : K)) le_rfl (by norm_num)]
 
 /-- The feasible region is full dimensional. Starting at the point with all interval
 parameters equal to one half, a sufficiently short move in any direction is feasible. -/
 theorem affineSpan_feasibleSet_eq_top (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
-    affineSpan ℚ (feasibleSet ε n) = ⊤ := by
+    affineSpan K (feasibleSet ε n) = ⊤ := by
   let x := facePoint ε (fun _ : Fin n => none)
   have hx : x ∈ feasibleSet ε n := (facePoint_mem_coordinateFace hε₀ hε _).1
   have hactive : TauCeti.activeSet (constraintNormal ε) constraintThreshold x = ∅ :=
     (activeSet_facePoint hε₀ hε _).trans specifiedBounds_none
   have hx' : x ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold :=
-    feasibleSet_eq_polyhedron ▸ hx
-  have hface : {y ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold |
+    (feasibleSet_eq_polyhedron (ε := ε) (n := n)) ▸ hx
+  have hface : {y : Fin n → K | y ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold ∧
       TauCeti.activeSet (constraintNormal ε) constraintThreshold x ⊆
       TauCeti.activeSet (constraintNormal ε) constraintThreshold y} =
       TauCeti.polyhedron (constraintNormal ε) constraintThreshold := by

@@ -19,25 +19,30 @@ open Set
 
 namespace UWCommons.KleeMinty.DeformedCube
 
-variable {n : ℕ} {ε : ℚ}
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+variable {n : ℕ} {ε : K}
 
 /-- The lower endpoint at a coordinate, as a linear functional of the point. -/
-def lowerBound (ε : ℚ) : {n : ℕ} → Fin n → Module.Dual ℚ (Fin n → ℚ)
+def lowerBound (ε : K) : {n : ℕ} → Fin n → Module.Dual K (Fin n → K)
   | 0, i => i.elim0
   | _ + 1, i => Fin.cases 0 (fun j => ε • LinearMap.proj j.castSucc) i
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The first coordinate has lower endpoint zero. -/
-@[simp] theorem lowerBound_zero (x : Fin (n + 1) → ℚ) : lowerBound ε 0 x = 0 := by
+@[simp] theorem lowerBound_zero (x : Fin (n + 1) → K) : lowerBound ε 0 x = 0 := by
   simp only [lowerBound, Fin.cases_zero, LinearMap.zero_apply]
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The lower endpoint at a successor depends on its predecessor. -/
-@[simp] theorem lowerBound_succ (x : Fin (n + 1) → ℚ) (i : Fin n) :
+@[simp] theorem lowerBound_succ (x : Fin (n + 1) → K) (i : Fin n) :
     lowerBound ε i.succ x = lowerEndpoint ε (x i.castSucc) := by
   simp only [lowerBound, Fin.cases_succ, LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul,
     lowerEndpoint]
 
+omit [IsStrictOrderedRing K] in
 /-- The interval characterization, with the same form for every coordinate. -/
-theorem feasible_iff_bounds {x : Fin n → ℚ} :
+theorem feasible_iff_bounds {x : Fin n → K} :
     Feasible ε x ↔ ∀ i, x i ∈ Icc (lowerBound ε i x) (1 - lowerBound ε i x) := by
   cases n with
   | zero => exact ⟨fun _ i => i.elim0, fun _ => feasible_zero ε x⟩
@@ -45,8 +50,9 @@ theorem feasible_iff_bounds {x : Fin n → ℚ} :
     simp only [Fin.forall_fin_succ, feasible_succ_iff, lowerBound_zero, lowerBound_succ,
       sub_zero, upperEndpoint]
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The bounds on coordinates in the prefix agree with those in the larger cube. -/
-theorem lowerBound_castSucc (x : Fin (n + 1) → ℚ) (i : Fin n) :
+theorem lowerBound_castSucc (x : Fin (n + 1) → K) (i : Fin n) :
     lowerBound ε i.castSucc x = lowerBound ε i (Fin.init x) := by
   cases n with
   | zero => exact i.elim0
@@ -55,15 +61,16 @@ theorem lowerBound_castSucc (x : Fin (n + 1) → ℚ) (i : Fin n) :
     | zero => rw [show (0 : Fin (n + 1)).castSucc = 0 from rfl, lowerBound_zero, lowerBound_zero]
     | succ i => rw [Fin.castSucc_succ, lowerBound_succ, lowerBound_succ, Fin.init]
 
+omit [IsStrictOrderedRing K] in
 /-- Removing the final coordinate preserves feasibility. -/
-theorem Feasible.init {x : Fin (n + 1) → ℚ} (hx : Feasible ε x) : Feasible ε (Fin.init x) := by
+theorem Feasible.init {x : Fin (n + 1) → K} (hx : Feasible ε x) : Feasible ε (Fin.init x) := by
   rw [feasible_iff_bounds] at hx ⊢
   intro i
   simpa only [← lowerBound_castSucc, Fin.init] using hx i.castSucc
 
 /-- Each feasible coordinate has distinct lower and upper bounds. -/
 theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    {x : Fin n → ℚ} (hx : Feasible ε x) (i : Fin n) :
+    {x : Fin n → K} (hx : Feasible ε x) (i : Fin n) :
     lowerBound ε i x < 1 - lowerBound ε i x := by
   cases n with
   | zero => exact i.elim0
@@ -75,5 +82,19 @@ theorem lowerBound_lt_upperBound (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
       simpa only [lowerBound_succ, upperEndpoint] using
         lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε
           (hx.mem_unitInterval_of_nonneg hε₀ j.castSucc)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- Each endpoint point satisfies the bound selected at each coordinate. -/
+theorem endpointPoint_eq_bound (choices : Fin n → Bool) (i : Fin n) :
+    endpointPoint ε choices i =
+      if choices i then 1 - lowerBound ε i (endpointPoint ε choices)
+      else lowerBound ε i (endpointPoint ε choices) := by
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    cases i using Fin.cases with
+    | zero =>
+      simp only [endpointPoint_zero, lowerBound_zero, sub_zero]
+    | succ i => simp only [endpointPoint_succ, lowerBound_succ, upperEndpoint]
 
 end UWCommons.KleeMinty.DeformedCube

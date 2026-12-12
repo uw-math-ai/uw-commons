@@ -9,7 +9,7 @@ public import UWCommons.KleeMinty.Graph
 
 The endpoint map identifies geometric neighbors with neighbors in PaperLib's
 Boolean hypercube graph. This transports the single-coordinate update and degree
-theorems to the rational instance of Klee and Minty's cube construction (§4,
+theorems to Klee and Minty's deformed cube construction (§4,
 pp. 162–163).
 -/
 
@@ -19,16 +19,19 @@ open Set
 
 namespace UWCommons.KleeMinty.DeformedCube
 
-variable {n : ℕ} {ε : ℚ}
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+variable {n : ℕ} {ε : K}
 
 /-- The geometric graph, with extreme points as vertices and segment faces as edges. -/
-@[expose] def vertexGraph (ε : ℚ) (n : ℕ) :
-    SimpleGraph ((feasibleSet ε n).extremePoints ℚ) where
+@[expose] def vertexGraph (ε : K) (n : ℕ) :
+    SimpleGraph ((feasibleSet ε n).extremePoints K) where
   Adj x y := Adjacent ε x.val y.val
   symm := ⟨fun _ _ h => Adjacent.symm h⟩
   loopless := ⟨fun _ h => And.left h rfl⟩
 
-@[simp] theorem vertexGraph_adj (x y : (feasibleSet ε n).extremePoints ℚ) :
+omit [IsStrictOrderedRing K] in
+@[simp] theorem vertexGraph_adj (x y : (feasibleSet ε n).extremePoints K) :
     (vertexGraph ε n).Adj x y ↔ Adjacent ε x.val y.val := Iff.rfl
 
 /-- The endpoint map identifies the Boolean hypercube with the geometric graph. -/
@@ -49,7 +52,7 @@ noncomputable def hypercubeGraphIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
 geometric neighbors of its endpoint point. -/
 noncomputable def hypercubeNeighborEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
     (SimpleGraph.hypercubeGraph n).neighborSet a ≃
-      {y : Fin n → ℚ // Adjacent ε (endpointPoint ε a) y} :=
+      {y : Fin n → K // Adjacent ε (endpointPoint ε a) y} :=
   ((hypercubeGraphIso hε₀ hε).mapNeighborSet a).trans
     { toFun := fun y => ⟨y.val.val, by
         have h := y.property
@@ -69,7 +72,7 @@ noncomputable def hypercubeNeighborEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) 
 
 /-- Flipping the choice at each coordinate enumerates the geometric neighbors. -/
 noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
-    Fin n ≃ {y : Fin n → ℚ // Adjacent ε (endpointPoint ε a) y} := by
+    Fin n ≃ {y : Fin n → K // Adjacent ε (endpointPoint ε a) y} := by
   have adj_iff (b : Fin n → Bool) :
       (SimpleGraph.hypercubeGraph n).Adj a b ↔ ∃ i, b = flipChoice a i := by
     simpa only [flipChoice] using
@@ -96,9 +99,9 @@ noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : 
   exact hypercubeNeighborEquiv_apply_val hε₀ hε a _
 
 /-- Every geometric vertex has degree `n`. -/
-theorem card_neighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → ℚ}
-    (hx : x ∈ (feasibleSet ε n).extremePoints ℚ) :
-    Nat.card {y : Fin n → ℚ // Adjacent ε x y} = n := by
+theorem card_neighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → K}
+    (hx : x ∈ (feasibleSet ε n).extremePoints K) :
+    Nat.card {y : Fin n → K // Adjacent ε x y} = n := by
   obtain ⟨a, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hx
   rw [← Nat.card_congr (hypercubeNeighborEquiv hε₀ hε a), Nat.card_eq_fintype_card,
     SimpleGraph.card_neighborSet_eq_degree, SimpleGraph.degree_hypercubeGraph]

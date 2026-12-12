@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import UWCommons.KleeMinty.SubcubeFaces
 public import UWCommons.KleeMinty.Graph
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import UWCommons.KleeMinty.Polyhedron
+import UWCommons.KleeMinty.PolyhedronAffineSpan
 import UWCommons.KleeMinty.Polytope
 
 /-!
@@ -23,13 +23,16 @@ open Set SimpleGraph
 
 namespace UWCommons.KleeMinty.DeformedCube
 
-variable {n : ℕ} {ε : ℚ}
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-private abbrev faceDirection (ε : ℚ) (a : HammingSubcube (Fin n) Bool) :
-    Submodule ℚ (Fin n → ℚ) :=
+variable {n : ℕ} {ε : K}
+
+private abbrev faceDirection (ε : K) (a : HammingSubcube (Fin n) Bool) :
+    Submodule K (Fin n → K) :=
   UWCommons.Polyhedron.activeDirection (constraintNormal ε) (specifiedBounds a)
 
-private theorem mem_faceDirection_iff_coords {a : HammingSubcube (Fin n) Bool} {v : Fin n → ℚ} :
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem mem_faceDirection_iff_coords {a : HammingSubcube (Fin n) Bool} {v : Fin n → K} :
     v ∈ faceDirection ε a ↔
       ∀ i b, a i = some b → v i = if b then -lowerBound ε i v else lowerBound ε i v := by
   rw [UWCommons.Polyhedron.mem_activeDirection, Prod.forall]
@@ -41,13 +44,14 @@ private theorem mem_faceDirection_iff_coords {a : HammingSubcube (Fin n) Bool} {
 
 private theorem affineSpan_coordinateFace_eq (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : HammingSubcube (Fin n) Bool) :
-    affineSpan ℚ (coordinateFace ε a) = AffineSubspace.mk' (facePoint ε a) (faceDirection ε a) := by
+    affineSpan K (coordinateFace ε a) = AffineSubspace.mk' (facePoint ε a) (faceDirection ε a) := by
   have hx : facePoint ε a ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold :=
-    feasibleSet_eq_polyhedron ▸ (facePoint_mem_coordinateFace hε₀ hε a).1
+    (feasibleSet_eq_polyhedron (ε := ε) (n := n)) ▸ (facePoint_mem_coordinateFace hε₀ hε a).1
   simpa only [activeSet_facePoint hε₀ hε a, ← feasibleSet_eq_polyhedron, coordinateFace, faceByBounds,
     faceDirection] using UWCommons.Polyhedron.affineSpan_polyhedron_inter_activeSet hx
 
-private theorem eq_of_free_eq {a : HammingSubcube (Fin n) Bool} {v w : Fin n → ℚ}
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem eq_of_free_eq {a : HammingSubcube (Fin n) Bool} {v w : Fin n → K}
     (hv : v ∈ faceDirection ε a) (hw : w ∈ faceDirection ε a)
     (hfree : ∀ i : a.freeSet, v i.val = w i.val) : v = w := by
   have step (i : Fin n) (hb : lowerBound ε i v = lowerBound ε i w) : v i = w i := by
@@ -63,20 +67,21 @@ private theorem eq_of_free_eq {a : HammingSubcube (Fin n) Bool} {v w : Fin n →
     | zero => exact step 0 (by simp only [lowerBound_zero])
     | succ i ih => exact step i.succ (by simp only [lowerBound_succ, ih])
 
-private theorem exists_recursivePoint (f : Fin n → ℚ → ℚ) :
-    ∃ v : Fin n → ℚ, ∀ i, v i = f i (lowerBound ε i v) := by
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem exists_recursivePoint (f : Fin n → K → K) :
+    ∃ v : Fin n → K, ∀ i, v i = f i (lowerBound ε i v) := by
   cases n with
   | zero => exact ⟨Fin.elim0, fun i => i.elim0⟩
   | succ n =>
-    let v : Fin (n + 1) → ℚ := Fin.induction (f 0 0) (fun i z => f i.succ (lowerEndpoint ε z))
+    let v : Fin (n + 1) → K := Fin.induction (f 0 0) (fun i z => f i.succ (lowerEndpoint ε z))
     refine ⟨v, fun i => ?_⟩
     cases i using Fin.cases with
     | zero => simp only [v, Fin.induction_zero, lowerBound_zero]
     | succ i => simp only [v, Fin.induction_succ, lowerBound_succ]
 
-private noncomputable def faceDirectionEquiv (ε : ℚ) (a : HammingSubcube (Fin n) Bool) :
-    faceDirection ε a ≃ₗ[ℚ] (a.freeSet → ℚ) := by
-  let restrict : faceDirection ε a →ₗ[ℚ] (a.freeSet → ℚ) :=
+private noncomputable def faceDirectionEquiv (ε : K) (a : HammingSubcube (Fin n) Bool) :
+    faceDirection ε a ≃ₗ[K] (a.freeSet → K) := by
+  let restrict : faceDirection ε a →ₗ[K] (a.freeSet → K) :=
     LinearMap.pi fun i => (LinearMap.proj i.val).comp (faceDirection ε a).subtype
   have heval (v : faceDirection ε a) (i : a.freeSet) : restrict v i = v.val i.val := by
     simp [restrict]
@@ -85,7 +90,7 @@ private noncomputable def faceDirectionEquiv (ε : ℚ) (a : HammingSubcube (Fin
     exact Subtype.ext (eq_of_free_eq v.2 w.2 fun i => by
       rw [← heval v i, ← heval w i, h])
   · intro g
-    let step (i : Fin n) (l : ℚ) : ℚ :=
+    let step (i : Fin n) (l : K) : K :=
       if hi : a i = none then g ⟨i, HammingSubcube.mem_freeSet_iff.mpr hi⟩
       else if a i = some true then -l else l
     obtain ⟨v, hv⟩ := exists_recursivePoint (ε := ε) step
@@ -102,7 +107,7 @@ private noncomputable def faceDirectionEquiv (ε : ℚ) (a : HammingSubcube (Fin
 of the corresponding Hamming subcube. -/
 theorem finrank_direction_subcubeFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : HammingSubcube (Fin n) Bool) :
-    Module.finrank ℚ (affineSpan ℚ (subcubeFaceOrderIso hε₀ hε a).val).direction = a.dim := by
+    Module.finrank K (affineSpan K (subcubeFaceOrderIso hε₀ hε a).val).direction = a.dim := by
   classical
   let : Fintype a.freeSet := Fintype.ofFinite _
   rw [subcubeFaceOrderIso_apply, affineSpan_coordinateFace_eq hε₀ hε, AffineSubspace.direction_mk',
@@ -112,7 +117,7 @@ theorem finrank_direction_subcubeFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
 zero-dimensional faces. -/
 theorem ncard_extremePoints_eq_pow_finrank (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (F : NonemptyFace ε n) :
-    (F.val.extremePoints ℚ).ncard = 2 ^ Module.finrank ℚ (affineSpan ℚ F.val).direction := by
+    (F.val.extremePoints K).ncard = 2 ^ Module.finrank K (affineSpan K F.val).direction := by
   obtain ⟨a, rfl⟩ := (subcubeFaceOrderIso hε₀ hε).surjective F
   rw [finrank_direction_subcubeFace hε₀ hε, ncard_extremePoints_subcubeFace hε₀ hε]
 
@@ -140,7 +145,7 @@ private theorem ncard_specifiedBounds_add_dim (a : HammingSubcube (Fin n) Bool) 
 This includes dimension zero, where there are no facets. -/
 theorem isFacet_iff_finrank_direction_add_one (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (F : NonemptyFace ε n) :
-    IsFacet ε F.val ↔ Module.finrank ℚ (affineSpan ℚ F.val).direction + 1 = n := by
+    IsFacet ε F.val ↔ Module.finrank K (affineSpan K F.val).direction + 1 = n := by
   obtain ⟨a, rfl⟩ := (subcubeFaceOrderIso hε₀ hε).surjective F
   rw [finrank_direction_subcubeFace hε₀ hε, subcubeFaceOrderIso_apply,
     isFacet_coordinateFace_iff_ncard_specifiedBounds hε₀ hε]
@@ -151,8 +156,8 @@ theorem isFacet_iff_finrank_direction_add_one (hε₀ : 0 ≤ ε) (hε : ε < 1 
 one-dimensional faces in the sense of Klee and Minty, §2, p. 160. -/
 theorem exists_adjacent_segment_iff_finrank_eq_one (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (F : NonemptyFace ε n) :
-    (∃ x y, Adjacent ε x y ∧ F.val = segment ℚ x y) ↔
-      Module.finrank ℚ (affineSpan ℚ F.val).direction = 1 := by
+    (∃ x y, Adjacent ε x y ∧ F.val = segment K x y) ↔
+      Module.finrank K (affineSpan K F.val).direction = 1 := by
   constructor
   · rintro ⟨x, y, hxy, hF⟩
     rw [hF, ← convexHull_pair, affineSpan_convexHull, direction_affineSpan, vectorSpan_pair]

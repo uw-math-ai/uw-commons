@@ -6,12 +6,12 @@
       "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf",
       "results": [
         {
-          "reference": "§2, p. 160, zero-dimensional faces, and §4, pp. 162–163, the two lifts (φ(p), p) and (σ − φ(p), p) and the successive interval inequalities. The rational extreme-point classification uses Tau Ceti's active-normal criterion. The local tight_endpointPoint_iff identifies the active bounds by the chosen endpoints and the strict separation of the bounds.",
+          "reference": "§2, p. 160, zero-dimensional faces, and §4, pp. 162–163, the two lifts (φ(p), p) and (σ − φ(p), p) and the successive interval inequalities. The ordered-field extreme-point classification uses Tau Ceti's active-normal criterion. The local tight_endpointPoint_iff identifies the active bounds by the chosen endpoints and the strict separation of the bounds.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.mem_extremePoints_iff",
           "file": "UWCommons/KleeMinty/Vertices.lean"
         },
         {
-          "reference": "§2, p. 160, one-dimensional faces, §4, pp. 162–163, combinatorial equivalence to a cube, and §7, p. 171, adjacency by one disappearing active bound. Nondegenerate segment faces of the rational cube join exactly the endpoint points differing in one choice. Segment endpoints are extreme by Tau Ceti's affine-independent convex-hull theorem.",
+          "reference": "§2, p. 160, one-dimensional faces, §4, pp. 162–163, combinatorial equivalence to a cube, and §7, p. 171, adjacency by one disappearing active bound. Nondegenerate segment faces of the deformed cube join exactly the endpoint points differing in one choice. Segment endpoints are extreme by Tau Ceti's affine-independent convex-hull theorem.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.adjacent_iff_exists_choices",
           "file": "UWCommons/KleeMinty/Graph.lean"
         },
@@ -31,7 +31,7 @@
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–163, combinatorial equivalence of the deformed cube and the ordinary cube. The theorem gives the face map of subcubeFaceOrderIso, an order isomorphism from PaperLib’s Boolean Hamming subcubes onto the nonempty convex faces of the rational feasible region.",
+          "reference": "§4, pp. 162–163, combinatorial equivalence of the deformed cube and the ordinary cube. The theorem gives the face map of subcubeFaceOrderIso, an order isomorphism from PaperLib’s Boolean Hamming subcubes onto the nonempty convex faces of the deformed feasible region.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.subcubeFaceOrderIso_apply",
           "file": "UWCommons/KleeMinty/SubcubeFaces.lean"
         },
@@ -56,7 +56,7 @@
           "file": "UWCommons/KleeMinty/FaceDimension.lean"
         },
         {
-          "reference": "§2, p. 160, a facet is a face of codimension one. The theorem identifies the maximal proper faces of the rational deformed cube with its faces of affine dimension d − 1, with no facets in dimension zero.",
+          "reference": "§2, p. 160, a facet is a face of codimension one. The theorem identifies the maximal proper faces of the deformed cube with its faces of affine dimension d − 1, with no facets in dimension zero.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.isFacet_iff_finrank_direction_add_one",
           "file": "UWCommons/KleeMinty/FaceDimension.lean"
         },
@@ -71,9 +71,9 @@
           "file": "UWCommons/KleeMinty/Polytope.lean"
         },
         {
-          "reference": "§4, pp. 162–163, the successive interval polytope as the convex hull of the lifted vertices. The rational feasible region is exactly the convex hull of the finite family of endpoint points.",
+          "reference": "§4, pp. 162–163, the successive interval polytope as the convex hull of the lifted vertices. The deformed feasible region is exactly the convex hull of the finite family of endpoint points.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.feasibleSet_eq_convexHull_endpointPoints",
-          "file": "UWCommons/KleeMinty/Polytope.lean"
+          "file": "UWCommons/KleeMinty/Hull.lean"
         },
         {
           "reference": "§4, p. 163, the successive interval region can be made arbitrarily close to the cube. The successive interpolation bijection gives a uniform coordinatewise error bound ε in every dimension.",
@@ -96,7 +96,7 @@
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–164, class (d, 2d) increasing path. Page 164 describes ‘writing down the table for d = k − 1 and then repeating it in reverse order’. For every rational 0 < ε < 1/2 the Lean theorem proves unique occurrence of each vertex, adjacency at consecutive indices, and StrictMono of the last coordinate from 0 at the origin to 1 at the final unit vector. The finite enumeration and reflected halves are transported from PaperLib's binary-reflected Gray code.",
+          "reference": "§4, pp. 162–164, class (d, 2d) increasing path. Page 164 describes ‘writing down the table for d = k − 1 and then repeating it in reverse order’. For every 0 < ε < 1/2 the Lean theorem proves unique occurrence of each vertex, adjacency at consecutive indices, and StrictMono of the last coordinate from 0 at the origin to 1 at the final unit vector. The finite enumeration and reflected halves are transported from PaperLib's binary-reflected Gray code.",
           "declaration": "UWCommons.KleeMinty.reflected_hamiltonian_path",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
@@ -106,7 +106,7 @@
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§7, p. 171, the system (P, Φ, φ₀) with ‘the set of restrictions to X of those coordinate functionals whose vanishing determines a facet of P’. In the class (d, 2d) rational instance, every facet is the zero set on the cube of exactly one lifted original variable or slack.",
+          "reference": "§7, p. 171, the system (P, Φ, φ₀) with ‘the set of restrictions to X of those coordinate functionals whose vanishing determines a facet of P’. In the class (d, 2d) normalized instance, every facet is the zero set on the cube of exactly one lifted original variable or slack.",
           "declaration": "UWCommons.KleeMinty.Chvatal.isFacet_iff_existsUnique_dictionaryFacet",
           "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
         },
@@ -126,7 +126,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, p. 173, inequality (33) with the facet-variable scaling in (34)–(35). With δ = 1/10 and τ = 100^d for the lift from dimension d to d + 1, the scaled interval's absolute gradient 1/τ is strictly below δ times every absolute edge gradient in the preceding cube. Frontier's reduced-cost formula gives the preceding gradients in the lifted facet-variable units.",
+          "reference": "§7, p. 173, inequality (33) with the facet-variable scaling in (34)–(35). With δ = 1/10 and τ = 100^d for the lift from dimension d to d + 1, the scaled interval's absolute gradient 1/τ is strictly below δ times every absolute edge gradient in the preceding cube. Frontier's reduced-cost formula gives the preceding gradients in the lifted facet-variable units. The coordinatewise magnitude propagation along edges is isolated in DeformedCube.abs_sub_endpointPoint_flipChoice.",
           "declaration": "UWCommons.KleeMinty.Chvatal.appendFacet_gradient_lt_scaled_prefix_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -136,23 +136,28 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, pp. 170–172, the simplex algorithm with Dantzig’s entering rule, and §8, p. 174, equation (36), for the concrete rational witness. Each projected run output is the normalized basic point of Frontier’s actual KleeMinty.dict at min(fuel, 2^d − 1). The starting dictionary is Frontier’s slackDictionary for the pinned Chvátal program.",
+          "reference": "§7, pp. 170–172, the simplex algorithm with Dantzig’s entering rule, and §8, p. 174, equation (36), for the concrete normalized witness. Each projected run output is the normalized basic point of Frontier’s actual KleeMinty.dict at min(fuel, 2^d − 1). The starting dictionary is Frontier’s slackDictionary for the pinned Chvátal program.",
           "declaration": "UWCommons.KleeMinty.normalizedVisit_eq_frontier_dictionary",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§4, pp. 162–164, the reflected increasing path of the successive interval cube, and §7, pp. 171–172, the simplex path for Dantzig’s entering rule. In the rational witness at ε = 1/10, Frontier's normalized trajectory equals the reflected path at each visit. Both enumerate the vertices in strictly increasing order of their last coordinate.",
+          "reference": "§4, pp. 162–164, the reflected increasing path of the successive interval cube, and §7, pp. 171–172, the simplex path for Dantzig’s entering rule. In the normalized witness at ε = 1/10, Frontier's normalized trajectory equals the reflected path at each visit. Both enumerate the vertices in strictly increasing order of their last coordinate.",
           "declaration": "UWCommons.KleeMinty.reflectedVertex_eq_dantzig_vertex",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, p. 172, definition of symmetric simplex path, and p. 173, equation (31) in the proof of (29), specialized to the rational cube at ε = 1/10. The path visits all vertices once. At every compared neighbor exactly one nonbasic variable is positive. The chosen gradient is positive and strictly maximal forward for the last coordinate and backward for its negation, using the same lifted facet variables. Frontier’s public dictionary laws identify the gradient with the reduced cost in normalized units. The magnitudes follow from propagation along the successive intervals. The reverse direction uses PaperLib’s Gray-code reflection identity.",
+          "reference": "§7, p. 172, definition of symmetric simplex path, and p. 173, equation (31) in the proof of (29), specialized to the normalized cube at ε = 1/10. The path visits all vertices once. At every compared neighbor exactly one nonbasic variable is positive. The chosen gradient is positive and strictly maximal forward for the last coordinate and backward for its negation, using the same lifted facet variables. Frontier’s public dictionary laws identify the gradient with the reduced cost in normalized units. The magnitudes follow from propagation along the successive intervals. The reverse direction uses PaperLib’s Gray-code reflection identity.",
           "declaration": "UWCommons.KleeMinty.normalized_symmetric_simplex_path",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§8, p. 174, equation (36), Ξ(d, 2d) ≥ 2^d − 1. Section 7, p. 172, defines Ξ(d, m) as the maximum simplex path length over simple d-polytopes with m facets, allowing the objective and facet variables to vary. Lean proves the concrete rational witness at ε = 1/10. The normalized cube is full dimensional, simple, and the convex hull of the visited vertices, with exactly 2d facets. Frontier’s dantzigRun_kleeMinty identifies the actual dictionaries and exact 2^d − 1 pivot count, and its isGreatest_kleeMinty gives the unnormalized optimum. The run starts at the origin, maximizes the nonbasic gradient along geometric edges, visits each vertex once, and reaches the unique last-coordinate maximum for d > 0. The corresponding real normalization and interpretation as a bound on the real class-wide maximum are informal.",
+          "reference": "§8, p. 174, equation (36), Ξ(d, 2d) ≥ 2^d − 1. Section 7, p. 172, defines Ξ(d, m) as the maximum simplex path length over simple d-polytopes with m facets, allowing the objective and facet variables to vary. Lean proves the concrete normalized witness at ε = 1/10 over any linearly ordered field, including ℚ and ℝ. The normalized cube is full dimensional, simple, and the convex hull of the visited vertices, with exactly 2d facets. Frontier’s dantzigRun_kleeMinty identifies the actual dictionaries and exact 2^d − 1 pivot count, and its isGreatest_kleeMinty gives the unnormalized optimum. The run starts at the origin, maximizes the nonbasic gradient along geometric edges, visits each vertex once, and reaches the unique last-coordinate maximum for d > 0.",
           "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
+          "reference": "§8, p. 174, equation (36), Ξ(d, 2d) ≥ 2^d − 1 in its real witness form. For every positive d, the theorem gives a full-dimensional simple real polytope with 2d facets and a simplex path of length exactly 2^d − 1. The objective is the last coordinate. The affine facet variables are nonnegative on the polytope, each vanishes on its facet, and the path strictly maximizes the geometric nonbasic gradient of §7, pp. 171–172 at each step. The witness uses the normalized Frontier trajectory and attains the stated lower bound exactly.",
+          "declaration": "UWCommons.KleeMinty.real_simplex_path_lower_bound",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
@@ -178,12 +183,12 @@
       "results": [
         {
           "reference": "Chapter 4, Klee–Minty example, the triangular constraints xᵢ + 2∑_{j<i} 10^(i−j) xⱼ ≤ 100^(i−1) and nonnegativity in one-based indices, as implemented in Frontier's pinned kleeMintyMatrix and kleeMintyRhs. The triangular linear map takes these constraints to the normalized interval bounds at ε = 1/10. Printed page locator unverified.",
-          "declaration": "UWCommons.KleeMinty.chvatalFeasible_iff",
+          "declaration": "UWCommons.KleeMinty.Chvatal.chvatalFeasible_iff",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
         {
           "reference": "Chapter 4, Klee–Minty example, the objective with coefficient 10^(d−j) on the one-based variable xⱼ, as implemented in Frontier's pinned kleeMintyObj. The theorem identifies this objective in positive dimension d as 100^(d − 1) times the last normalized coordinate. Printed page locator unverified.",
-          "declaration": "UWCommons.KleeMinty.kleeMintyObj_eq_scale_mul_last",
+          "declaration": "UWCommons.KleeMinty.Chvatal.kleeMintyObj_eq_scale_mul_last",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         }
       ]

@@ -16,23 +16,27 @@ open Set
 
 namespace UWCommons.KleeMinty.DeformedCube
 
-variable {n : ℕ} {ε : ℚ}
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+variable {n : ℕ} {ε : K}
 
 /-- The normal of the lower (`false`) or upper (`true`) bound of a coordinate. -/
-def constraintNormal (ε : ℚ) (j : Fin n × Bool) : Module.Dual ℚ (Fin n → ℚ) :=
+def constraintNormal (ε : K) (j : Fin n × Bool) : Module.Dual K (Fin n → K) :=
   if j.2 then -(LinearMap.proj j.1 + lowerBound ε j.1)
   else LinearMap.proj j.1 - lowerBound ε j.1
 
-@[simp] theorem constraintNormal_false_apply (i : Fin n) (x : Fin n → ℚ) :
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+@[simp] theorem constraintNormal_false_apply (i : Fin n) (x : Fin n → K) :
     constraintNormal ε (i, false) x = x i - lowerBound ε i x := by
   simp [constraintNormal]
 
-@[simp] theorem constraintNormal_true_apply (i : Fin n) (x : Fin n → ℚ) :
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+@[simp] theorem constraintNormal_true_apply (i : Fin n) (x : Fin n → K) :
     constraintNormal ε (i, true) x = -(x i + lowerBound ε i x) := by
   simp [constraintNormal]
 
 /-- The right-hand side when the normal is oriented so that feasible values lie above it. -/
-def constraintThreshold (j : Fin n × Bool) : ℚ := if j.2 then -1 else 0
+def constraintThreshold (j : Fin n × Bool) : K := if j.2 then -1 else 0
 
 /-- The interval constraints are the intersection of two half-spaces per coordinate. -/
 theorem feasibleSet_eq_polyhedron :
@@ -41,21 +45,22 @@ theorem feasibleSet_eq_polyhedron :
   rw [mem_feasibleSet, feasible_iff_bounds, TauCeti.mem_polyhedron, Prod.forall]
   simp [Bool.forall_bool, mem_Icc, constraintNormal, constraintThreshold, le_sub_iff_add_le]
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- An active constraint means the coordinate equals its selected endpoint. -/
-theorem mem_activeSet_iff_bound {x : Fin n → ℚ} {i : Fin n} {c : Bool} :
+theorem mem_activeSet_iff_bound {x : Fin n → K} {i : Fin n} {c : Bool} :
     (i, c) ∈ TauCeti.activeSet (constraintNormal ε) constraintThreshold x ↔
       x i = if c then 1 - lowerBound ε i x else lowerBound ε i x := by
   cases c with
   | false => simp [TauCeti.mem_activeSet, constraintNormal, constraintThreshold, sub_eq_zero]
   | true =>
     rw [TauCeti.mem_activeSet]
-    change (-(LinearMap.proj i + lowerBound ε i) : Module.Dual ℚ _) x = -1 ↔
+    change (-(LinearMap.proj i + lowerBound ε i) : Module.Dual K _) x = -1 ↔
       x i = 1 - lowerBound ε i x
     rw [LinearMap.neg_apply, LinearMap.add_apply, LinearMap.proj_apply, neg_inj,
       eq_sub_iff_add_eq]
 
 /-- The deformed cube is convex for every value of the deformation parameter. -/
-theorem convex_feasibleSet (ε : ℚ) (n : ℕ) : Convex ℚ (feasibleSet ε n) := by
+theorem convex_feasibleSet (ε : K) (n : ℕ) : Convex K (feasibleSet ε n) := by
   rw [feasibleSet_eq_polyhedron]
   exact TauCeti.convex_polyhedron
 
