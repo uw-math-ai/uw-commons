@@ -71,7 +71,7 @@ def list_field(data, field):
     return value
 
 
-def inspect_scope(base, head, minimum=MIN_LEAN_LINES):
+def measure_scope(base, head):
     diff = iter(git(
         "diff", "--name-status", "-z", "--find-renames", base, head,
         "--", "UWCommons", "UWCommons.lean", "formalizations",
@@ -88,11 +88,16 @@ def inspect_scope(base, head, minimum=MIN_LEAN_LINES):
             sources.add(path)
         if MANIFEST_NAME.fullmatch(path) and status != "D":
             manifests.append(path)
-    if not sources and not manifests:
-        return {"added_lean_lines": 0, "manifests": [], "results": []}
     if any(path != "UWCommons.lean" and not SOURCE_NAME.fullmatch(path) for path in sources):
         raise ValueError("unsupported Lean module path")
     size = sum(added_lines(base, head, path, renamed.get(path)) for path in sorted(sources))
+    return size, sources, sorted(manifests)
+
+
+def inspect_scope(base, head, minimum=MIN_LEAN_LINES):
+    size, sources, manifests = measure_scope(base, head)
+    if not sources and not manifests:
+        return {"added_lean_lines": 0, "manifests": [], "results": []}
     if size < minimum:
         raise ValueError(
             f"Formalization adds {size:,} Lean code lines. A PR must add at least {minimum:,} "
@@ -102,7 +107,7 @@ def inspect_scope(base, head, minimum=MIN_LEAN_LINES):
         raise ValueError("Add or update a formalizations/<slug>.json completion record.")
     results = []
     declarations = set()
-    for path in sorted(manifests):
+    for path in manifests:
         try:
             manifest = json.loads(git("show", f"{head}:{path}"))
             if not isinstance(manifest, dict) or manifest.get("scope") not in ("paper", "theorem"):
@@ -124,7 +129,7 @@ def inspect_scope(base, head, minimum=MIN_LEAN_LINES):
                     results.append({"name": declaration, "file": source_file, "manifest": path})
         except ValueError as error:
             raise ValueError(f"{path}: {error}") from error
-    return {"added_lean_lines": size, "manifests": sorted(manifests), "results": results}
+    return {"added_lean_lines": size, "manifests": manifests, "results": results}
 
 
 if __name__ == "__main__":

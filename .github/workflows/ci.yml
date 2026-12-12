@@ -34,7 +34,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Test formalization scope checks
-        run: python3 -B -m unittest discover -s scripts -p test_formalization_scope.py
+        run: python3 -B -m unittest discover -s scripts -p 'test_formalization_*.py'
       - name: Check formalization scope and size
         id: scope
         env:
