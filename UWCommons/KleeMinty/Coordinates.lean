@@ -3,6 +3,7 @@ module
 public import CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 public import UWCommons.KleeMinty.Normalization
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
@@ -32,6 +33,15 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 open DeformedCube
 
 variable {n : ℕ}
+
+/-- The deformation parameter in Chvátal's normalized coordinates is positive. -/
+theorem tenth_pos : (0 : K) < 1 / 10 := by norm_num
+
+/-- The Chvátal deformation parameter is nonnegative. -/
+theorem tenth_nonneg : (0 : K) ≤ 1 / 10 := tenth_pos.le
+
+/-- The Chvátal deformation parameter is below the endpoint separation threshold. -/
+theorem tenth_lt_half : (1 / 10 : K) < 1 / 2 := by norm_num
 
 /-- Chvátal's original variables in normalized coordinates are scaled lower-bound slacks. -/
 theorem original_eq_scale_mul_lowerSlack (x : Fin n → K) (i : Fin n) :

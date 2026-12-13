@@ -131,14 +131,11 @@ theorem feasible_dictionaryRayPoint_iff (hD : (initialDictionary n).Equivalent D
     FeasibleOver (1 / 10) (dictionaryRayPoint D s t) ↔ t ∈ Icc 0 (D.ratio s r) := by
   constructor
   · intro ht
-    have hmem := (liftDictionary_mem_feasibleSet_iff hD _).mpr ht
-    rw [liftDictionary_dictionaryRayPoint hD hs t] at hmem
-    have hn := ((D.mem_feasibleSet).mp hmem).2
+    have hn := (D.mem_feasibleSet.mp ((liftDictionary_mem_feasibleSet_iff hD _).mpr ht)).2
     have hnₛ := hn s
     have hnᵣ := hn r
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply,
-      D.basicSolution_of_notMem hs, D.ray_self, mul_one, zero_add] at hnₛ
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply,
+    rw [liftDictionary_dictionaryRayPoint_self hD hs] at hnₛ
+    simp only [liftDictionary_dictionaryRayPoint hD hs, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply,
       D.basicSolution_of_mem hr, D.ray_of_mem hr hs] at hnᵣ
     refine ⟨hnₛ, (le_div_iff₀ (neg_pos.mpr hc)).mpr ?_⟩
     linarith
@@ -220,8 +217,8 @@ theorem nonbasicGradient_dictionaryRayPoint
     {D : Dictionary (Fin ((n + 1) + (n + 1))) K} {s : Fin ((n + 1) + (n + 1))}
     (hD : (initialDictionary (n + 1)).Equivalent D) (hs : s ∉ D.basis) {t : K} (ht : t ≠ 0) :
     nonbasicGradient D (Fin.last n) s (dictionaryRayPoint D s t) = D.objCoeff s / scale n := by
-  rw [nonbasicGradient, liftDictionary_dictionaryRayPoint_self hD hs]
-  apply (div_eq_div_iff ht (scale_pos n).ne').mpr
-  rw [mul_comm _ (scale n), scaled_objective_change_along_ray hD hs, mul_comm]
+  rw [nonbasicGradient_eq_projected_ray hD hs _ ht, eq_div_iff (scale_pos n).ne', mul_comm]
+  simpa only [dictionaryRayPoint, Pi.add_apply, Pi.smul_apply, smul_eq_mul, one_mul, add_sub_cancel_left]
+    using scaled_objective_change_along_ray hD hs 1
 
 end UWCommons.KleeMinty

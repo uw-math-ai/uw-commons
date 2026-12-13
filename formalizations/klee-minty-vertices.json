@@ -51,8 +51,28 @@
           "file": "UWCommons/KleeMinty/Faces.lean"
         },
         {
-          "reference": "§4, pp. 162–164. For each 0 < ε < 1/2, the reflected order follows edges through every vertex exactly once with the last coordinate strictly increasing from zero to one. The two halves follow the recursive rule on p. 164. The enumeration reuses PaperLib's reflected Gray code.",
+          "reference": "§4, pp. 162–164. For each 0 < ε < 1/2, the reflected order follows edges through every vertex exactly once with the last coordinate strictly increasing from zero to one. The enumeration reuses PaperLib's reflected Gray code.",
           "declaration": "UWCommons.KleeMinty.reflected_hamiltonian_path",
+          "file": "UWCommons/KleeMinty/ReflectedPath.lean"
+        },
+        {
+          "reference": "§4, pp. 163–164. In the lower half the prefix visits the preceding cube in forward order.",
+          "declaration": "UWCommons.KleeMinty.reflectedVertex_lower_half_castSucc",
+          "file": "UWCommons/KleeMinty/ReflectedPath.lean"
+        },
+        {
+          "reference": "§4, pp. 163–164. In the upper half the prefix visits the preceding cube in reverse order.",
+          "declaration": "UWCommons.KleeMinty.reflectedVertex_upper_half_castSucc",
+          "file": "UWCommons/KleeMinty/ReflectedPath.lean"
+        },
+        {
+          "reference": "§4, pp. 163–164. The lower lift appends ε times the final coordinate of the prefix.",
+          "declaration": "UWCommons.KleeMinty.reflectedVertex_lower_half_last",
+          "file": "UWCommons/KleeMinty/ReflectedPath.lean"
+        },
+        {
+          "reference": "§4, pp. 163–164. The upper lift appends one minus ε times the final coordinate of the reflected prefix.",
+          "declaration": "UWCommons.KleeMinty.reflectedVertex_upper_half_last",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
@@ -72,7 +92,12 @@
         },
         {
           "reference": "§§2 and 7, pp. 160 and 170–171. A simple real polytope of class (d, m) has one affine variable per facet, reusing PaperLib's irredundant halfspace representation and unique facet indices.",
-          "declaration": "UWCommons.KleeMinty.SimpleRealPolytope.exists_simplexPresentation",
+          "declaration": "UWCommons.ConvexGeometry.SimpleRealPolytope.exists_simplexPresentation",
+          "file": "UWCommons/KleeMinty/SimpleRealPolytope.lean"
+        },
+        {
+          "reference": "§§2 and 7, pp. 160 and 170–171. A polytopal simplex presentation on d real coordinates with m affine facet variables belongs to the class (d, m).",
+          "declaration": "UWCommons.ConvexGeometry.SimplexPresentation.simpleRealPolytope",
           "file": "UWCommons/KleeMinty/SimpleRealPolytope.lean"
         },
         {
@@ -114,6 +139,11 @@
           "reference": "§7, p. 173, (33), for successive-interval cubes with reflected facet weights. The new-coordinate gradient in absolute value is less than ε times every prefix edge gradient in absolute value.",
           "declaration": "UWCommons.KleeMinty.abs_reflectedFacetGradient_last_lt_scaled_prefix",
           "file": "UWCommons/KleeMinty/ScaledSimplex.lean"
+        },
+        {
+          "reference": "§7, p. 173, (33), in normalized Chvátal coordinates. The new-coordinate gradient in absolute value is less than one tenth of every prefix edge gradient in absolute value, in the original dictionary variable units.",
+          "declaration": "UWCommons.KleeMinty.Chvatal.appendFacet_gradient_lt_scaled_prefix_gradient",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
           "reference": "§7, pp. 172–173. Specialization of the construction for (29) to the explicit successive-interval cubes of §4. The full reflected path (31) is strict in both directions for opposite objectives and the same weights ε^(−2i).",

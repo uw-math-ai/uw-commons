@@ -1,7 +1,7 @@
 module
 
+public import UWCommons.KleeMinty.GeometricSimplex
 public import UWCommons.KleeMinty.SimpleRealPolytope
-public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Order.Lattice.Nat
 import UWCommons.KleeMinty.ConvexGeometry.PathLength
@@ -64,7 +64,7 @@ theorem realSymmetricSimplexPathLengths_subset (d m : ℕ) :
     realSymmetricSimplexPathLengths d m ⊆ realSimplexPathLengths d m := by
   rintro length ⟨P, objective, facetVar, path, hclass, hpres, hobj, h⟩
   exact ⟨P, objective, facetVar, path, hclass, hpres, hobj,
-    h.toGeometricSimplexPath.toSimplexPath⟩
+    GeometricSimplexPath.toSimplexPath h.toGeometricSimplexPath⟩
 
 /-- The `d` vanishing variables distinguish all visits, so each length is
 strictly less than `m.choose d`. -/

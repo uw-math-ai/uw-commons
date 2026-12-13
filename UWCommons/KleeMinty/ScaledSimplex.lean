@@ -1,6 +1,6 @@
 module
 
-public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
+public import UWCommons.KleeMinty.GeometricSimplex
 public import UWCommons.KleeMinty.ReflectedPath
 public import UWCommons.KleeMinty.ScaledFacetPresentation
 import UWCommons.KleeMinty.Hull

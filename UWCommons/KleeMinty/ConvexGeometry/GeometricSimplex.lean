@@ -6,8 +6,8 @@ public import UWCommons.KleeMinty.ConvexGeometry.SimplexPath
 /-!
 # Simplex paths with affine facet presentations
 
-A strict simplex path is Hamiltonian when it visits the vertices of a
-convex hull presentation.
+The affine objective expansion gives the entering coefficients used by the
+pivot rule. The number of facets bounds the length of any such path.
 -/
 
 public section
@@ -18,12 +18,9 @@ namespace UWCommons.ConvexGeometry
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {E ι : Type*} [AddCommGroup E] [Module K E]
+variable [Module.Finite K E] [Finite ι]
 variable {length : ℕ} {P : Set E} {objective : E →ᵃ[K] K}
 variable {facetVar : ι → E →ᵃ[K] K} {path : Fin (length + 1) → E}
-
-section PresentedPaths
-
-variable [Module.Finite K E] [Finite ι]
 
 /-- With one variable per facet, the quotient-based pivot rule in §7, pp. 171–172,
 is exactly the comparison of the entering coefficients in the nonbasic expansion.
@@ -58,29 +55,10 @@ theorem SimplexPresentation.isSimplexStepWith_iff_coefficients [Fintype ι]
 
 /-- A simplex path visits at most as many points as there are subsets of
 facet labels of size equal to the ambient dimension. -/
-theorem SimplexPath.length_succ_le_choose
-    (h : SimplexPath P objective facetVar path) (hP : SimplexPresentation P facetVar) :
+theorem SimplexPathWith.length_succ_le_choose {compare : K → K → Prop}
+    (h : SimplexPathWith compare P objective facetVar path) (hP : SimplexPresentation P facetVar) :
     length + 1 ≤ (Nat.card ι).choose (Module.finrank K E) := by
   obtain ⟨hfinite, hcard⟩ := hP.finite_extremePoints_and_ncard_le_choose
   exact (h.length_lt_ncard hfinite).trans_le hcard
-
-/-- A Hamiltonian path of unambiguous simplex pivots on a full-dimensional
-simple polytope. Each step has a positive nonbasic gradient strictly greater
-than the gradient to every other neighbor, using the given facet variables. -/
-structure HamiltonianSimplexPath {length : ℕ} (P : Set E)
-    (objective : E →ᵃ[K] K) (facetVar : ι → E →ᵃ[K] K)
-    (path : Fin (length + 1) → E) : Prop extends
-    GeometricSimplexPath P objective facetVar path, SimplexPresentation P facetVar where
-  polytope : P = convexHull K (range path)
-
-/-- Every extreme point belongs to the trajectory, since the visited points
-generate the polytope and are themselves extreme. -/
-theorem HamiltonianSimplexPath.visits (h : HamiltonianSimplexPath P objective facetVar path) :
-    range path = P.extremePoints K := by
-  refine Subset.antisymm (range_subset_iff.mpr h.vertices) ?_
-  rw [h.polytope]
-  exact extremePoints_convexHull_subset
-
-end PresentedPaths
 
 end UWCommons.ConvexGeometry

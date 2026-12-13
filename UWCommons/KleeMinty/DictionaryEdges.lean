@@ -5,7 +5,6 @@ public import UWCommons.KleeMinty.HypercubeGraph
 public import UWCommons.KleeMinty.Pivot
 import UWCommons.KleeMinty.DictionaryFacets
 import UWCommons.KleeMinty.FrontierEncoding
-import Mathlib.Tactic.NormNum
 
 /-!
 # Edges of the normalized Chvátal dictionaries
@@ -26,9 +25,6 @@ open DeformedCube
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {n N : ℕ}
-
-private theorem tenth_nonneg : (0 : K) ≤ 1 / 10 := by norm_num
-private theorem tenth_lt_half : (1 / 10 : K) < 1 / 2 := by norm_num
 
 /-- The normalized basic point of the dictionary with index `N`. -/
 @[expose] def vertex (n N : ℕ) : Fin n → K := dictionaryPoint (vertexDictionary (K := K) n N)

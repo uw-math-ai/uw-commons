@@ -31,6 +31,7 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {E ι : Type*} [AddCommGroup E] [Module K E]
 variable {length : ℕ} {P : Set E} {objective : E →ᵃ[K] K}
 variable {facetVar : ι → E →ᵃ[K] K} {path : Fin (length + 1) → E} {x z : E}
+variable {compare : K → K → Prop}
 
 /-- An improving edge with a unique entering variable at each neighbor, evaluated
 by a comparison of its nonbasic gradient against those of the other edges. -/
@@ -49,8 +50,8 @@ abbrev IsSimplexStep (P : Set E)
     (objective : E →ᵃ[K] K) (facetVar : ι → E →ᵃ[K] K) (x z : E) : Prop :=
   IsSimplexStepWith (· ≤ ·) P objective facetVar x z
 
-/-- A simplex step increases the objective even if the maximum gradient is tied. -/
-theorem IsSimplexStep.objective_lt (h : IsSimplexStep P objective facetVar x z) :
+/-- The positive gradient of a simplex step makes the objective increase. -/
+theorem IsSimplexStepWith.objective_lt (h : IsSimplexStepWith compare P objective facetVar x z) :
     objective x < objective z := by
   obtain ⟨_, s, _, _, hpositive, hgradient, _⟩ := h
   exact sub_pos.mp ((div_pos_iff_of_pos_right hpositive).mp hgradient)
@@ -66,10 +67,6 @@ theorem IsStrictSimplexStep.toIsSimplexStep (h : IsStrictSimplexStep P objective
   obtain ⟨huniq, s, hs, hz, hpos, hgradient, hmax⟩ := h
   exact ⟨huniq, s, hs, hz, hpos, hgradient, fun y hy hne u hu => (hmax y hy hne u hu).le⟩
 
-/-- The objective strictly increases on a strict simplex step. -/
-theorem IsStrictSimplexStep.objective_lt (h : IsStrictSimplexStep P objective facetVar x z) :
-    objective x < objective z := h.toIsSimplexStep.objective_lt
-
 /-- A strict simplex step determines the next vertex for the given objective
 and facet variables. Both gradient comparisons use positive denominators. -/
 theorem IsStrictSimplexStep.next_eq {y : E}
@@ -80,56 +77,47 @@ theorem IsStrictSimplexStep.next_eq {y : E}
   by_contra hne
   exact (not_le_of_gt (hzmax y hyad hne u ⟨hu, huy⟩)) (hymax z hzad (Ne.symm hne) s ⟨hs, hsz⟩)
 
-/-- A simplex path in the sense of Klee and Minty, allowing ties at each pivot. -/
-structure SimplexPath {length : ℕ} (P : Set E)
+/-- A sequence of simplex steps with a specified gradient comparison.
+The length counts edges, so there are `length + 1` visits. -/
+structure SimplexPathWith {length : ℕ} (compare : K → K → Prop) (P : Set E)
     (objective : E →ᵃ[K] K) (facetVar : ι → E →ᵃ[K] K)
     (path : Fin (length + 1) → E) : Prop where
   vertices : ∀ i, path i ∈ P.extremePoints K
-  step : ∀ i : Fin length, IsSimplexStep P objective facetVar (path i.castSucc) (path i.succ)
+  step : ∀ i : Fin length, IsSimplexStepWith compare P objective facetVar (path i.castSucc) (path i.succ)
+
+/-- A simplex path in the sense of Klee and Minty, allowing ties at each pivot. -/
+abbrev SimplexPath (P : Set E) (objective : E →ᵃ[K] K) (facetVar : ι → E →ᵃ[K] K)
+    (path : Fin (length + 1) → E) : Prop := SimplexPathWith (· ≤ ·) P objective facetVar path
+
+/-- A path of unambiguous simplex pivots, with a strict maximum at each step. -/
+abbrev GeometricSimplexPath (P : Set E) (objective : E →ᵃ[K] K) (facetVar : ι → E →ᵃ[K] K)
+    (path : Fin (length + 1) → E) : Prop := SimplexPathWith (· < ·) P objective facetVar path
 
 /-- The objective increases along the entire simplex path. -/
-theorem SimplexPath.increasing (h : SimplexPath P objective facetVar path) :
+theorem SimplexPathWith.increasing (h : SimplexPathWith compare P objective facetVar path) :
     StrictMono (objective ∘ path) := by
   apply Fin.strictMono_iff_lt_succ.mpr
   intro i
   exact (h.step i).objective_lt
 
 /-- The number of edges of any simplex path is strictly below the vertex count. -/
-theorem SimplexPath.length_lt_ncard (h : SimplexPath P objective facetVar path)
+theorem SimplexPathWith.length_lt_ncard (h : SimplexPathWith compare P objective facetVar path)
     (hfinite : (P.extremePoints K).Finite) :
     length < (P.extremePoints K).ncard :=
   PathLength.path_length_lt_ncard hfinite h.vertices h.increasing
 
-/-- A sequence of geometric pivots. The length counts edges, so there are
-`length + 1` visits. -/
-structure GeometricSimplexPath {length : ℕ} (P : Set E)
-    (objective : E →ᵃ[K] K) (facetVar : ι → E →ᵃ[K] K)
-    (path : Fin (length + 1) → E) : Prop where
-  vertices : ∀ i, path i ∈ P.extremePoints K
-  step : ∀ i : Fin length, IsStrictSimplexStep P objective facetVar (path i.castSucc) (path i.succ)
-
 /-- A strict simplex path satisfies the rule permitting ties. -/
 theorem GeometricSimplexPath.toSimplexPath (h : GeometricSimplexPath P objective facetVar path) :
     SimplexPath P objective facetVar path :=
-  ⟨h.vertices, fun i => (h.step i).toIsSimplexStep⟩
-
-/-- The objective increases along the entire path. -/
-theorem GeometricSimplexPath.increasing (h : GeometricSimplexPath P objective facetVar path) :
-    StrictMono (objective ∘ path) := h.toSimplexPath.increasing
-
-/-- A strict simplex path through a polytope with finitely many vertices
-uses at most one fewer edge than there are vertices. -/
-theorem GeometricSimplexPath.length_lt_ncard (h : GeometricSimplexPath P objective facetVar path)
-    (hfinite : (P.extremePoints K).Finite) :
-    length < (P.extremePoints K).ncard :=
-  h.toSimplexPath.length_lt_ncard hfinite
+  ⟨h.vertices, fun i => IsStrictSimplexStep.toIsSimplexStep (h.step i)⟩
 
 /-- Klee and Minty's symmetric simplex path (§7, p. 172). The same facet
 variables make the forward path strict for the objective and the reverse
 path strict for its negation. -/
 structure SymmetricSimplexPath {length : ℕ} (P : Set E)
     (objective : E →ᵃ[K] K) (facetVar : ι → E →ᵃ[K] K)
-    (path : Fin (length + 1) → E) : Prop extends GeometricSimplexPath P objective facetVar path where
+    (path : Fin (length + 1) → E) : Prop extends
+    toGeometricSimplexPath : GeometricSimplexPath P objective facetVar path where
   reverse_step : ∀ i : Fin length,
     IsStrictSimplexStep P (-objective) facetVar (path i.succ) (path i.castSucc)
 

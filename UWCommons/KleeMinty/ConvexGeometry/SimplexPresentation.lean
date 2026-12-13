@@ -135,13 +135,7 @@ theorem SimplexPresentation.activeLinear_bijective (hP : SimplexPresentation P f
   classical
   let A := {u : ι | facetVar u a = 0}
   let L : (E) →ₗ[K] (A → K) := LinearMap.pi fun u => (facetVar u).linear
-  have hregion := eq_affine_polyhedron hP.presentation
-  have hvert := TauCeti.mem_extremePoints_polyhedron_iff.mp (hregion ▸ ha)
-  have hinj : Function.Injective L := LinearMap.ker_eq_bot.mp (by
-    rw [Submodule.eq_bot_iff]
-    intro w hw
-    exact hvert.2 w fun u hu => congr_fun (LinearMap.mem_ker.mp hw)
-      ⟨u, mem_affine_activeSet_iff.mp hu⟩)
+  have hinj : Function.Injective L := activeLinear_injective hP.presentation ha
   let : Fintype A := Fintype.ofFinite _
   have hdim : Module.finrank K (E) = Module.finrank K (A → K) := by
     rw [Module.finrank_pi, ← Nat.card_eq_fintype_card, Nat.card_coe_set_eq]

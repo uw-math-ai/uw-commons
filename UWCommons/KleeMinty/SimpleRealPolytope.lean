@@ -16,9 +16,9 @@ halfspace per facet.
 
 public section
 
-namespace UWCommons.KleeMinty
+namespace UWCommons.ConvexGeometry
 
-open Set ConvexGeometry Matrix Optimization.LatticeFree
+open Set Matrix Optimization.LatticeFree
 
 /-- The class `(d, m)` of §2 consists of full-dimensional real polytopes
 with `m` facets and exactly `d` incident facets at each vertex. -/
@@ -31,7 +31,7 @@ structure SimpleRealPolytope {d : ℕ} (P : Set (Fin d → ℝ)) (m : ℕ) : Pro
 
 /-- A finite convex hull with a simplex presentation belongs to the indicated
 geometric class. -/
-theorem _root_.UWCommons.ConvexGeometry.SimplexPresentation.simpleRealPolytope {d m : ℕ} {P : Set (Fin d → ℝ)}
+theorem SimplexPresentation.simpleRealPolytope {d m : ℕ} {P : Set (Fin d → ℝ)}
     {v : Fin m → (Fin d → ℝ) →ᵃ[ℝ] ℝ} (h : SimplexPresentation P v)
     (hP : Convex.IsPolytope P) : SimpleRealPolytope P m where
   polytope := hP
@@ -81,4 +81,4 @@ theorem SimpleRealPolytope.exists_simplexPresentation {d m : ℕ} {P : Set (Fin 
   subst r
   exact ⟨v, hv⟩
 
-end UWCommons.KleeMinty
+end UWCommons.ConvexGeometry

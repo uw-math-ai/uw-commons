@@ -1,8 +1,10 @@
 module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
-public import UWCommons.KleeMinty.ExponentialGrowth
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Order.Filter.AtTopBot.Defs
 public import UWCommons.KleeMinty.ChvatalDictionary
+import UWCommons.KleeMinty.ExponentialGrowth
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Tactic.FinCases

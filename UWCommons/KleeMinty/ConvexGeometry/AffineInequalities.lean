@@ -2,6 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import TauCeti.Analysis.Convex.Polyhedron.Extreme
+import Mathlib.LinearAlgebra.Pi
 
 /-! # Regions defined by affine inequalities -/
 
@@ -37,18 +38,29 @@ theorem mem_affine_activeSet_iff {z : E} {u : ι} :
     congrFun (facetVar u).decomp' z,
     sub_eq_iff_eq_add, neg_add_cancel]
 
+/-- At a vertex, the linear parts of the vanishing inequalities have trivial
+common kernel, so evaluating them gives an injective linear map. -/
+theorem activeLinear_injective [Finite ι]
+    (hP : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x)
+    {x : E} (hx : x ∈ P.extremePoints K) :
+    Function.Injective (LinearMap.pi fun u : {u : ι // facetVar u x = 0} => (facetVar u).linear) := by
+  rw [eq_affine_polyhedron hP, TauCeti.mem_extremePoints_polyhedron_iff] at hx
+  apply LinearMap.ker_eq_bot.mp
+  rw [Submodule.eq_bot_iff]
+  intro w hw
+  exact hx.2 w fun u hu => congrFun (LinearMap.mem_ker.mp hw) ⟨u, mem_affine_activeSet_iff.mp hu⟩
+
 /-- The vanishing inequalities at a vertex determine that vertex in the
-whole ambient space. Their linear parts have trivial common kernel. -/
+whole ambient space. -/
 theorem eq_of_extreme_of_vanishing_subset [Finite ι]
     (hP : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x)
     {x y : E} (hx : x ∈ P.extremePoints K)
     (hxy : ∀ u, facetVar u x = 0 → facetVar u y = 0) : y = x := by
-  rw [eq_affine_polyhedron hP, TauCeti.mem_extremePoints_polyhedron_iff] at hx
-  apply sub_eq_zero.mp (hx.2 (y - x) ?_)
-  intro u hu
-  have hzero := mem_affine_activeSet_iff.mp hu
-  simpa only [vsub_eq_sub, hzero, hxy u hzero, sub_zero] using
-    (facetVar u).linear_apply_vsub y x
+  apply sub_eq_zero.mp
+  apply activeLinear_injective hP hx
+  funext u
+  simpa only [LinearMap.pi_apply, map_zero, vsub_eq_sub, u.property, hxy u.val u.property, sub_zero] using
+    (facetVar u.val).linear_apply_vsub y x
 
 /-- The set of vanishing affine inequalities identifies a vertex of a finitely
 presented region. -/

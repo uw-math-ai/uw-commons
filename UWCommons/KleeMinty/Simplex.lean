@@ -2,7 +2,7 @@ module
 
 public import UWCommons.KleeMinty.DictionaryEdges
 public import UWCommons.KleeMinty.DictionaryFacets
-public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
+public import UWCommons.KleeMinty.GeometricSimplex
 public import UWCommons.KleeMinty.NormalizedDictionary
 public import UWCommons.KleeMinty.Polytope
 public import UWCommons.KleeMinty.ReflectedPath
@@ -171,9 +171,6 @@ open Cslib.Algorithms.Lean.Simplex.KleeMinty
 
 variable {n N : ℕ}
 
-private theorem tenth_nonneg : (0 : K) ≤ 1 / 10 := by norm_num
-private theorem tenth_lt_half : (1 / 10 : K) < 1 / 2 := by norm_num
-
 /-- Before and at termination, a run with fuel `k` projects to the normalized
 basic solution of Frontier's dictionary indexed by `k`. -/
 theorem _root_.UWCommons.KleeMinty.normalizedVisit_eq_vertex {k : ℕ} (hk : k < 2 ^ n) :
@@ -196,7 +193,7 @@ theorem _root_.UWCommons.KleeMinty.normalizedVisit_eq_reflectedVertex (hN : N < 
 theorem vertex_last_lt_of_lt {a b : ℕ} (hab : a < b) (hb : b < 2 ^ (n + 1)) :
     vertex (K := K) (n + 1) a (Fin.last n) < vertex (K := K) (n + 1) b (Fin.last n) := by
   have ha := hab.trans hb
-  have hmono := reflectedVertex_last_strictMono (show (0 : K) < 1 / 10 by norm_num) tenth_lt_half n
+  have hmono := reflectedVertex_last_strictMono (tenth_pos (K := K)) tenth_lt_half n
   simpa only [reflectedVertex_eq_dantzig_vertex ha, reflectedVertex_eq_dantzig_vertex hb] using
     hmono (a := ⟨a, ha⟩) (b := ⟨b, hb⟩) hab
 
@@ -341,6 +338,28 @@ theorem abs_nonbasicGradient_eq_inv_scale_of_last {N : ℕ} (hN : N < 2 ^ (n + 1
     |nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y| = 1 / scale n := by
   rw [abs_nonbasicGradient_eq_pow_div_scale hN hy hu hpos, hlast, Fin.val_last, Nat.sub_self, pow_zero]
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem reflectedFacetWeight_tenth (n : ℕ) :
+    reflectedFacetWeight (1 / 10 : K) = fun i : Fin n => scale i := by
+  funext i
+  rw [reflectedFacetWeight, ← inv_pow, one_div, inv_inv, pow_mul, scale]
+  norm_num
+
+private theorem nonbasicGradient_eq_reflectedFacetGradient {N : ℕ} (hN : N < 2 ^ (n + 1))
+    {u : Fin ((n + 1) + (n + 1))} (hu : u ∉ (vertexDictionary (K := K) (n + 1) N).basis)
+    (y : Fin (n + 1) → K) :
+    let a := reflectedChoices (n + 1) N
+    let i := variablePair u
+    nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y =
+      (y (Fin.last n) - endpointPointOver (1 / 10) a (Fin.last n)) /
+        scaledFacetVariable (1 / 10 : K) (reflectedFacetWeight (1 / 10)) (facetIndex (n + 1) (i, a i)) y := by
+  dsimp only
+  have hvar : facetIndex (n + 1) (variablePair u, reflectedChoices (n + 1) N (variablePair u)) = u :=
+    (facetIndex_eq_endpointBasicVariable _ _).trans (eq_nonbasic_endpointBasicVariable_of_notMem hu).symm
+  rw [hvar, reflectedFacetWeight_tenth, ← vertex_eq_endpointPoint hN]
+  change _ = (y (Fin.last n) - vertex (n + 1) N (Fin.last n)) / dictionaryFacetVariable (K := K) u y
+  simp only [dictionaryFacetVariable_apply, nonbasicGradient, vertex]
+
 /-- Every oriented edge changing only the appended choice has smaller absolute
 gradient than `1 / 10` times that of every oriented edge in the prefix cube.
 Use each cube's last coordinate as its objective and its lifted Chvátal facet
@@ -355,12 +374,10 @@ theorem appendFacet_gradient_lt_scaled_prefix_gradient {N M : ℕ}
     (hlast : variablePair v = Fin.last (n + 1)) :
     |nonbasicGradient (vertexDictionary (K := K) (n + 2) M) (Fin.last (n + 1)) v z| <
       (1 / 10) * |nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y| := by
-  rw [abs_nonbasicGradient_eq_inv_scale_of_last hM hz hv hvpos hlast,
-    abs_nonbasicGradient_eq_pow_div_scale hN hy hu hpos, scale_succ, ← mul_div_assoc, ← div_div]
-  apply (div_lt_div_iff_of_pos_right (scale_pos n)).mpr
-  have hpow : (1 : K) ≤ 10 ^ (n - (variablePair u : ℕ)) := one_le_pow₀ (by norm_num)
-  exact (by norm_num : (1 / 100 : K) < (1 / 10) * 1).trans_le
-    (mul_le_mul_of_nonneg_left hpow (by norm_num))
+  rw [nonbasicGradient_eq_reflectedFacetGradient hM hv z, nonbasicGradient_eq_reflectedFacetGradient hN hu y,
+    adjacent_eq_flip_of_nonbasic_pos hM hz hv hvpos, adjacent_eq_flip_of_nonbasic_pos hN hy hu hpos, hlast]
+  exact abs_reflectedFacetGradient_last_lt_scaled_prefix (tenth_pos (K := K)) tenth_lt_half
+    (reflectedChoices (n + 2) M) (reflectedChoices (n + 1) N) (variablePair u)
 
 /-- The entering variable's value at the next vertex is the positive pivot ratio. -/
 theorem dantzigStep_entering_eq_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
@@ -383,13 +400,6 @@ theorem dantzigStep_entering_pos (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
   rw [dantzigStep_entering_eq_ratio hN hstep]
   exact (dantzigStep_strictly_minimizes_ratio hN hstep).1
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-private theorem reflectedFacetWeight_tenth (n : ℕ) :
-    reflectedFacetWeight (1 / 10 : K) = fun i : Fin n => scale i := by
-  funext i
-  rw [reflectedFacetWeight, ← inv_pow, one_div, inv_inv, pow_mul, scale]
-  norm_num
-
 private theorem vertex_symmetric_simplex_step {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
     let P := feasibleSet (1 / 10 : K) (n + 1)
     let objective : (Fin (n + 1) → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
@@ -397,7 +407,7 @@ private theorem vertex_symmetric_simplex_step {N : ℕ} (hN : N < 2 ^ (n + 1) - 
       (vertex (K := K) (n + 1) N) (vertex (K := K) (n + 1) (N + 1)) ∧
     IsStrictSimplexStep P (-objective) dictionaryFacetVariable
       (vertex (K := K) (n + 1) (N + 1)) (vertex (K := K) (n + 1) N) := by
-  have h := reflected_symmetric_simplex_step (ε := (1 / 10 : K)) (by norm_num) (by norm_num) hN
+  have h := reflected_symmetric_simplex_step (tenth_pos (K := K)) tenth_lt_half hN
   rw [reflectedFacetWeight_tenth, reflectedVertex_eq_dantzig_vertex (by omega : N < 2 ^ (n + 1)),
     reflectedVertex_eq_dantzig_vertex (by omega : N + 1 < 2 ^ (n + 1))] at h
   exact h
@@ -515,7 +525,7 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
     apply hne
     exact use_last_coordinate
       (P := fun {m} j => ∀ {y : Fin m → K}, FeasibleOver (1 / 10) y → y j = 0 → y = 0)
-      (fun _ _ hy h => (last_eq_zero_iff (by norm_num) hy).mp h) i hi hy hzero.symm
+      (fun _ _ hy h => (last_eq_zero_iff Chvatal.tenth_pos hy).mp h) i hi hy hzero.symm
   extreme_iff _ := by
     simpa only [normalizedVisit_eq_vertex (Fin.isLt _)] using Chvatal.mem_extremePoints_iff_visit
   distinct := by
@@ -557,7 +567,7 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
       (P := fun {m} j => ∀ {y : Fin m → K}, y ∈ feasibleSet (1 / 10) m →
         (y j = 1 ↔ y = Chvatal.vertex (K := K) m (2 ^ m - 1))) (fun n _ hy => by
           rw [Chvatal.vertex_terminal_eq_lastUnit]
-          exact last_eq_one_iff (by norm_num : (0 : K) < 1 / 10) hy) i hi hy
+          exact last_eq_one_iff Chvatal.tenth_pos hy) i hi hy
   improving {a b} hab hb i hi := by
     rw [normalizedVisit_eq_vertex (hab.trans hb), normalizedVisit_eq_vertex hb]
     have h := use_last_coordinate
@@ -582,7 +592,7 @@ theorem normalized_hamiltonian_simplex_path (n : ℕ) :
       dictionaryFacetVariable
       (fun i : Fin (2 ^ (n + 1) - 1 + 1) => normalizedVisit (K := K) (n + 1) i) := by
   rw [normalizedVisit_eq_reflectedPath]
-  have h := reflected_hamiltonian_simplex_path (ε := (1 / 10 : K)) (by norm_num) (by norm_num) n
+  have h := reflected_hamiltonian_simplex_path (Chvatal.tenth_pos (K := K)) Chvatal.tenth_lt_half n
   dsimp only at h
   rw [Chvatal.reflectedFacetWeight_tenth] at h
   exact h
@@ -606,7 +616,7 @@ theorem normalized_symmetricSimplexPath (n : ℕ) :
       dictionaryFacetVariable
       (fun i : Fin (2 ^ (n + 1) - 1 + 1) => normalizedVisit (K := K) (n + 1) i) := by
   rw [normalizedVisit_eq_reflectedPath]
-  have h := reflected_symmetricSimplexPath (ε := (1 / 10 : K)) (by norm_num) (by norm_num) n
+  have h := reflected_symmetricSimplexPath (Chvatal.tenth_pos (K := K)) Chvatal.tenth_lt_half n
   dsimp only at h
   rw [Chvatal.reflectedFacetWeight_tenth] at h
   exact h
@@ -622,7 +632,8 @@ theorem isGreatest_normalized_simplex_path_length (n : ℕ) :
         (path : Fin (k + 1) → Fin d → K), SimplexPath P objective facetVar path}
       (2 ^ d - 1) := by
   dsimp only
-  refine ⟨⟨_, _, _, _, (normalized_hamiltonian_simplex_path (K := K) n).toGeometricSimplexPath.toSimplexPath⟩, ?_⟩
+  refine ⟨⟨_, _, _, _, GeometricSimplexPath.toSimplexPath
+    (normalized_hamiltonian_simplex_path (K := K) n).toGeometricSimplexPath⟩, ?_⟩
   rintro k ⟨_, _, _, _, hpath⟩
   have hlt := hpath.length_lt_ncard (finite_extremePoints Chvatal.tenth_nonneg Chvatal.tenth_lt_half)
   rw [ncard_extremePoints Chvatal.tenth_nonneg Chvatal.tenth_lt_half] at hlt
@@ -645,7 +656,7 @@ theorem simplexPath_eq_normalizedVisit {n length : ℕ} {path : Fin (length + 1)
     have hj : j.val < 2 ^ (n + 1) - 1 := j.isLt.trans_le hle
     have hstep := h.step j
     rw [ih] at hstep
-    exact ((normalized_hamiltonian_simplex_path (K := K) n).step ⟨j, hj⟩).next_eq hstep
+    exact IsStrictSimplexStep.next_eq ((normalized_hamiltonian_simplex_path (K := K) n).step ⟨j, hj⟩) hstep
 
 /-- For the specified facet variables, a simplex path from the origin can
 be extended exactly when its length falls short of the exponential count.
@@ -671,6 +682,7 @@ theorem simplexPath_from_zero_extendible_iff {n length : ℕ}
       (Fin.last n) (by simp) hadj.mem_extremePoints.2.1
     exact (not_lt_of_ge hmax) (heq ▸ himprove)
   · intro hl
-    exact ⟨_, ((normalized_hamiltonian_simplex_path (K := K) n).step ⟨length, hl⟩).toIsSimplexStep⟩
+    exact ⟨_, IsStrictSimplexStep.toIsSimplexStep
+      ((normalized_hamiltonian_simplex_path (K := K) n).step ⟨length, hl⟩)⟩
 
 end UWCommons.KleeMinty
