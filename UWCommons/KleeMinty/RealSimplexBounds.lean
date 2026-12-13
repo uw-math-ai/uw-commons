@@ -47,7 +47,7 @@ theorem real_symmetric_simplex_path_lower_bound (d : ℕ) (hd : 0 < d) :
   refine ⟨feasibleSet (1 / 10 : ℝ) (n + 1),
     (LinearMap.proj (R := ℝ) (φ := fun _ : Fin (n + 1) => ℝ) (Fin.last n)).toAffineMap,
     dictionaryFacetVariable, fun i => normalizedVisit (K := ℝ) (n + 1) i,
-    isPolytope_feasibleSet tenth_nonneg tenth_lt_half, hpath, normalized_symmetricSimplexPath n,
+    isPolytope_feasibleSet tenth_nonneg tenth_lt_half.le, hpath, normalized_symmetricSimplexPath n,
     ⟨mem_image_of_mem _ (hpath.vertices 0).1, ?_⟩, ?_⟩
   · rintro _ ⟨x, hx, rfl⟩
     change normalizedVisit (K := ℝ) (n + 1) 0 (Fin.last n) ≤ x (Fin.last n)

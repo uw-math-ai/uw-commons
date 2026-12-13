@@ -102,6 +102,7 @@ theorem feasible_dictionaryRayPoint_iff_of_extreme (hD : (initialDictionary n).E
     (hx : dictionaryPoint D ∈ feasibleSet (1 / 10 : K) n) (hs : s ∉ D.basis) {b : K}
     (hb : 0 < b) (hvertex : dictionaryRayPoint D s b ∈ (feasibleSet (1 / 10 : K) n).extremePoints K)
     {t : K} : dictionaryRayPoint D s t ∈ feasibleSet (1 / 10 : K) n ↔ t ∈ Icc 0 b := by
+  obtain ⟨hfeasible, hleft⟩ := mem_extremePoints_iff_left.mp hvertex
   constructor
   · intro ht
     have hmem := (liftDictionary_mem_feasibleSet_iff hD _).mpr ht
@@ -114,13 +115,13 @@ theorem feasible_dictionaryRayPoint_iff_of_extreme (hD : (initialDictionary n).E
       rw [openSegment_eq_image']
       refine ⟨b / t, ⟨div_pos hb htpos, (div_lt_one htpos).mpr hbt⟩, ?_⟩
       simp only [dictionaryRayPoint, add_sub_cancel_left, smul_smul, div_mul_cancel₀ _ htpos.ne']
-    have heq := hvertex.2 hx ht hbetween
+    have heq := hleft _ hx _ ht hbetween
     rw [← dictionaryRayPoint_zero D s] at heq
     have hparam := congrArg (fun y => liftDictionary y s) heq
     simp only [liftDictionary_dictionaryRayPoint_self hD hs] at hparam
     exact hb.ne' hparam.symm
   · intro ht
-    apply (convex_feasibleSet (1 / 10) n).segment_subset hx hvertex.1
+    apply (convex_feasibleSet (1 / 10) n).segment_subset hx hfeasible
     rw [segment_dictionaryRayPoint hb.le]
     exact mem_image_of_mem _ ht
 

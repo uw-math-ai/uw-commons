@@ -53,6 +53,14 @@ theorem scaledFacetVariable_apply (w : Fin n → K) (j : Fin n × Bool) (x : Fin
   simp only [constraintSlack_apply, constraintNormal_true_apply, ite_true]
   ring
 
+/-- On the larger cube the old facet variables pull back from the prefix
+with the same weights, as in the definition of `Φ#` in (34), p. 173. -/
+theorem scaledFacetVariable_castSucc (w : Fin (n + 1) → K) (i : Fin n) (b : Bool)
+    (x : Fin (n + 1) → K) :
+    scaledFacetVariable ε w (facetIndex (n + 1) (i.castSucc, b)) x =
+      scaledFacetVariable ε (Fin.init w) (facetIndex n (i, b)) (Fin.init x) := by
+  cases b <;> simp only [scaledFacetVariable_lower, scaledFacetVariable_upper, lowerBound_castSucc, Fin.init]
+
 theorem scaledFacetVariable_eq_zero_iff (x : Fin n → K) (i : Fin n) (b : Bool) (hw : w i ≠ 0) :
     scaledFacetVariable ε w (facetIndex n (i, b)) x = 0 ↔
       x i = if b then 1 - lowerBound ε i x else lowerBound ε i x := by

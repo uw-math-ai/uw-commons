@@ -23,7 +23,8 @@ the original variables and the second block is the upper-row slacks. -/
   slackDictionary (kleeMintyMatrix n) (kleeMintyRhs n) (kleeMintyObj n)
 
 /-- Samuel Schlesinger's `KleeMinty.dict` in Cslib Frontier. The run theorem
-identifies which index is reached for each pivot budget. -/
+identifies which index is reached for each pivot budget. This abbreviation
+preserves the qualified name used by the normalized dictionary API. -/
 abbrev vertexDictionary (n N : ℕ) : Dictionary (Fin (n + n)) K := dict n N
 
 end UWCommons.KleeMinty.Chvatal

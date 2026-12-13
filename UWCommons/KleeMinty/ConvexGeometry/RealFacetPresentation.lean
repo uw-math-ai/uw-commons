@@ -21,8 +21,8 @@ namespace UWCommons.ConvexGeometry
 
 open Set Matrix Optimization.LatticeFree
 
-/-- A real polytope with a simplex presentation is simple and has one facet
-per presentation variable. -/
+/-- Transport the simplicity hypothesis of an affine facet presentation to
+PaperLib's exposed faces, with one facet per presentation variable. -/
 theorem SimplexPresentation.simpleRealPolytope {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {ι : Type*} [Finite ι] {P : Set E} {v : ι → E →ᵃ[ℝ] ℝ}
     (h : SimplexPresentation P v) (hP : Convex.IsPolytope P) :

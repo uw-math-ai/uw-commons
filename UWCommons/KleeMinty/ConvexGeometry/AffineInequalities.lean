@@ -1,7 +1,9 @@
 module
 
-public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Range
+public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import TauCeti.Analysis.Convex.Polyhedron.Extreme
+import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Pi
 
 /-! # Regions defined by affine inequalities -/
@@ -13,6 +15,21 @@ namespace UWCommons.ConvexGeometry
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {E ι : Type*} [AddCommGroup E] [Module K E]
 variable {P : Set E} {facetVar : ι → E →ᵃ[K] K}
+
+omit [IsStrictOrderedRing K] in
+/-- Evaluating the affine inequalities identifies their feasible image with
+the part of the affine range in the nonnegative orthant. -/
+theorem affineMap_pi_image_eq_nonnegative
+    (hP : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x) :
+    let lift := AffineMap.pi facetVar
+    lift '' P = {p ∈ lift.range | 0 ≤ p} := by
+  let lift := AffineMap.pi facetVar
+  ext p
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact ⟨lift.mem_range_self x, (hP x).mp hx⟩
+  · rintro ⟨⟨x, rfl⟩, hx⟩
+    exact ⟨x, (hP x).mpr hx, rfl⟩
 
 private theorem mem_affine_polyhedron_iff (z : E) :
     z ∈ TauCeti.polyhedron (fun u => (facetVar u).linear) (fun u => -facetVar u 0) ↔
@@ -49,6 +66,23 @@ theorem activeLinear_injective [Finite ι]
   rw [Submodule.eq_bot_iff]
   intro w hw
   exact hx.2 w fun u hu => congrFun (LinearMap.mem_ker.mp hw) ⟨u, mem_affine_activeSet_iff.mp hu⟩
+
+/-- For a region defined by finitely many affine inequalities, the existence of
+an extreme point makes the tuple of inequality variables an affine embedding.
+The feasible image is the nonnegative part of its affine range. -/
+theorem affineMap_pi_standardForm [Finite ι]
+    (hP : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x)
+    {a : E} (ha : a ∈ P.extremePoints K) :
+    let lift := AffineMap.pi facetVar
+    Function.Injective lift ∧ Module.finrank K lift.range.direction = Module.finrank K E ∧
+      lift '' P = {p ∈ lift.range | 0 ≤ p} := by
+  let lift := AffineMap.pi facetVar
+  have hlinear : Function.Injective lift.linear := by
+    intro x y hxy
+    apply activeLinear_injective hP ha
+    exact funext fun u => congr_fun hxy u.val
+  refine ⟨lift.linear_injective_iff.mp hlinear, ?_, affineMap_pi_image_eq_nonnegative hP⟩
+  rw [lift.direction_range_eq_range_linear, LinearMap.finrank_range_of_inj hlinear]
 
 /-- The vanishing inequalities at a vertex determine that vertex in the
 whole ambient space. -/

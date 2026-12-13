@@ -51,7 +51,8 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
   simp [endpointLift]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-private theorem endpointLift_last_init (b : Bool) (x : Fin (n + 1) → K) :
+/-- Evaluate the appended coordinate at the prefix of a point using its last interval. -/
+theorem endpointLift_last_init (b : Bool) (x : Fin (n + 1) → K) :
     endpointLift ε b (Fin.init x) (Fin.last n) =
       if b then 1 - lowerBound ε (Fin.last n) x else lowerBound ε (Fin.last n) x := by
   cases b <;> simp [endpointLift, appendLower_init]
@@ -83,6 +84,12 @@ theorem endpointLift_endpointPoint (b : Bool) (a : Fin n → Bool) :
     simpa only [x, Fin.snoc_last] using (endpointPoint_eq_bound (ε := ε) (Fin.snoc a b) (Fin.last n)).symm
   | cast i => rw [endpointLift_castSucc, Fin.init]
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem endpointLift_image_endpointPoints_subset (b : Bool) :
+    endpointLift ε b '' range (endpointPointOver ε (n := n)) ⊆ range (endpointPointOver ε) := by
+  rintro _ ⟨_, ⟨a, rfl⟩, rfl⟩
+  exact ⟨Fin.snoc a b, (endpointLift_endpointPoint b a).symm⟩
+
 private theorem mem_segment_endpointLift {x : Fin (n + 1) → K} (hx : FeasibleOver ε x) :
     x ∈ segment K (endpointLift ε false (Fin.init x)) (endpointLift ε true (Fin.init x)) := by
   have hb := feasible_iff_bounds.mp hx (Fin.last n)
@@ -109,14 +116,38 @@ theorem feasibleSet_eq_convexHull_endpointPoints (hε₀ : 0 ≤ ε) (hε : ε �
       have hprefix := ih (FeasibleOver.init hx)
       have hlift (b : Bool) :
           endpointLift ε b (Fin.init x) ∈ convexHull K (range (endpointPointOver ε)) := by
-        refine convexHull_mono (s := endpointLift ε b '' range (endpointPointOver ε)) ?_ ?_
-        · rintro _ ⟨_, ⟨a, rfl⟩, rfl⟩
-          exact ⟨Fin.snoc a b, (endpointLift_endpointPoint b a).symm⟩
-        · rw [← (endpointLift ε b).image_convexHull]
-          exact ⟨Fin.init x, hprefix, rfl⟩
+        apply convexHull_mono (endpointLift_image_endpointPoints_subset b)
+        rw [← (endpointLift ε b).image_convexHull]
+        exact ⟨Fin.init x, hprefix, rfl⟩
       exact (convex_convexHull K _).segment_subset (hlift false) (hlift true)
         (mem_segment_endpointLift hx)
   · rintro _ ⟨a, rfl⟩
     exact endpointPoint_feasible_of_le_half hε₀ hε a
+
+/-- Each affine lift maps the entire prefix cube into the larger cube. -/
+theorem mapsTo_endpointLift_feasibleSet (hε₀ : 0 ≤ ε) (hε : ε ≤ 1 / 2) (b : Bool) :
+    MapsTo (endpointLift ε b) (feasibleSet ε n) (feasibleSet ε (n + 1)) := by
+  rw [feasibleSet_eq_convexHull_endpointPoints hε₀ hε (n := n),
+    feasibleSet_eq_convexHull_endpointPoints hε₀ hε (n := n + 1)]
+  intro x hx
+  apply convexHull_mono (endpointLift_image_endpointPoints_subset b)
+  rw [← (endpointLift ε b).image_convexHull]
+  exact ⟨x, hx, rfl⟩
+
+/-- Klee and Minty, §7, p. 173. The larger cube is the convex hull of the
+lower and upper affine images of the entire prefix cube. -/
+theorem feasibleSet_eq_convexHull_endpointLifts (hε₀ : 0 ≤ ε) (hε : ε ≤ 1 / 2) :
+    feasibleSet ε (n + 1) =
+      convexHull K (endpointLift ε false '' feasibleSet ε n ∪
+        endpointLift ε true '' feasibleSet ε n) := by
+  refine Subset.antisymm ?_ (convexHull_min ?_ (convex_feasibleSet ε (n + 1)))
+  · intro x hx
+    have hprefix := FeasibleOver.init hx
+    exact (convex_convexHull K _).segment_subset
+      (subset_convexHull K _ (Or.inl ⟨_, hprefix, rfl⟩))
+      (subset_convexHull K _ (Or.inr ⟨_, hprefix, rfl⟩))
+      (mem_segment_endpointLift hx)
+  · exact union_subset (mapsTo_endpointLift_feasibleSet hε₀ hε false).image_subset
+      (mapsTo_endpointLift_feasibleSet hε₀ hε true).image_subset
 
 end UWCommons.KleeMinty.DeformedCube

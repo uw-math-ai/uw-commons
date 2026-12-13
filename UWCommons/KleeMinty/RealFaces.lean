@@ -26,7 +26,7 @@ variable {n : ℕ} {ε : ℝ} {F : Set (Fin n → ℝ)}
 /-- The convex extreme subsets of the real feasible region are its exposed faces. -/
 theorem paperLib_isFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     Convex.IsFace (feasibleSet ε n) F ↔ Convex ℝ F ∧ IsExtreme ℝ (feasibleSet ε n) F :=
-  (isPolytope_feasibleSet hε₀ hε).isFace_iff_convex_and_isExtreme
+  (isPolytope_feasibleSet hε₀ hε.le).isFace_iff_convex_and_isExtreme
 
 private theorem isPolytope_unitCube : Convex.IsPolytope (Icc (0 : Fin n → ℝ) 1) := by
   rw [← feasibleSet_zero_eq_Icc]
@@ -37,7 +37,7 @@ noncomputable def paperLib_unitCubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 
     {F : Set (Fin n → ℝ) // Convex.IsFace (Icc 0 1) F} ≃o
       {F : Set (Fin n → ℝ) // Convex.IsFace (feasibleSet ε n) F} :=
   (paperLib_faceOrderIso isPolytope_unitCube).symm.trans
-    ((unitCubeFaceOrderIso hε₀ hε).trans (paperLib_faceOrderIso (isPolytope_feasibleSet hε₀ hε)))
+    ((unitCubeFaceOrderIso hε₀ hε).trans (paperLib_faceOrderIso (isPolytope_feasibleSet hε₀ hε.le)))
 
 /-- In PaperLib's exposed-face order, corresponding coordinate faces retain
 the same prescribed lower and upper bounds. -/
@@ -68,7 +68,7 @@ theorem affineDim_feasibleSet (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
 the exposed codimension-one faces in PaperLib's real polytope API. -/
 theorem paperLib_isFacet_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     Convex.IsFacet (feasibleSet ε n) F ↔ IsFacet ε F :=
-  (isFacetOf_iff_isFacet (isPolytope_feasibleSet hε₀ hε)).symm.trans (isFacetOf_feasibleSet_iff hε₀ hε)
+  (isFacetOf_iff_isFacet (isPolytope_feasibleSet hε₀ hε.le)).symm.trans (isFacetOf_feasibleSet_iff hε₀ hε)
 
 /-- The exposed one-dimensional faces of the real cube are precisely its edge segments. -/
 theorem paperLib_isEdge_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
@@ -76,7 +76,7 @@ theorem paperLib_isEdge_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
   constructor
   · intro h
     obtain ⟨x, y, hxy, _, _, rfl, _⟩ :=
-      h.extremePoints_eq_pair (isPolytope_feasibleSet hε₀ hε)
+      h.extremePoints_eq_pair (isPolytope_feasibleSet hε₀ hε.le)
     exact ⟨x, y, ⟨hxy, ((paperLib_isFace_iff hε₀ hε).mp h.1).2⟩, rfl⟩
   · rintro ⟨x, y, hxy, rfl⟩
     exact Convex.isEdge_segment_iff.mpr

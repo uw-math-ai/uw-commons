@@ -2,7 +2,6 @@ module
 
 public import UWCommons.KleeMinty.EndpointChoices
 import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Tactic.Ring
 
 /-! # Coordinate changes under a flip of one endpoint choice -/
 
@@ -41,9 +40,7 @@ theorem abs_sub_endpointPoint_flipChoice (hε : 0 ≤ ε) (a : Fin (n + 1) → B
           rw [abs_of_nonneg hε]
         · simp only [ite_true, upperEndpointOver, lowerEndpointOver]
           change |1 - ε * y j.castSucc - (1 - ε * x j.castSucc)| = _
-          rw [show 1 - ε * y j.castSucc - (1 - ε * x j.castSucc) =
-            ε * (x j.castSucc - y j.castSucc) by ring, abs_mul, abs_sub_comm,
-            abs_of_nonneg hε]
+          rw [sub_sub_sub_cancel_left, ← mul_sub, abs_mul, abs_sub_comm, abs_of_nonneg hε]
       rw [hstep, ih hij', show (j.succ : ℕ) - i = (j.castSucc : ℕ) - i + 1 by
         have hj : (i : ℕ) ≤ j.castSucc := hij'
         simp only [Fin.val_succ, Fin.val_castSucc] at *

@@ -1,6 +1,7 @@
 module
 
 public import UWCommons.KleeMinty.Faces
+public import UWCommons.KleeMinty.Hull
 public import UWCommons.KleeMinty.ScaledFacets
 
 /-! # Faces given by scaled facet variables -/
@@ -21,6 +22,29 @@ theorem scaledFacetVariable_zero_face (j : Fin n × Bool) (hw : w j.1 ≠ 0) :
   rcases j with ⟨i, b⟩
   ext x
   rw [mem_ofPred_eq, mem_singleBoundFace_iff, scaledFacetVariable_eq_zero_iff _ _ _ hw]
+
+/-- The last lower and upper slacks vanish precisely on the two affine lifts
+of the prefix cube, as in the construction before (31), p. 173. -/
+theorem image_endpointLift_feasibleSet_eq_last_zero_face (hε₀ : 0 ≤ ε) (hε : ε ≤ 1 / 2)
+    (b : Bool) (w : Fin (n + 1) → K) (hw : w (Fin.last n) ≠ 0) :
+    endpointLift ε b '' feasibleSet ε n =
+      {x ∈ feasibleSet ε (n + 1) | scaledFacetVariable ε w (facetIndex (n + 1) (Fin.last n, b)) x = 0} := by
+  rw [scaledFacetVariable_zero_face _ hw]
+  ext x
+  rw [mem_singleBoundFace_iff]
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    have hinit : Fin.init (endpointLift ε b p) = p :=
+      funext fun i => endpointLift_castSucc b p i
+    have hlast := endpointLift_last_init (ε := ε) b (endpointLift ε b p)
+    rw [hinit] at hlast
+    exact ⟨mapsTo_endpointLift_feasibleSet hε₀ hε b hp, hlast⟩
+  · rintro ⟨hx, hlast⟩
+    refine ⟨Fin.init x, FeasibleOver.init hx, ?_⟩
+    funext i
+    induction i using Fin.lastCases with
+    | last => exact (endpointLift_last_init b x).trans hlast.symm
+    | cast i => exact endpointLift_castSucc b _ i
 
 /-- Every geometric facet is the zero set on the cube of exactly one scaled variable. -/
 theorem isFacet_iff_existsUnique_scaledFacetVariable (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)

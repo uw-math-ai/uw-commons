@@ -76,25 +76,30 @@ noncomputable def hypercubeNeighborEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) 
   unfold hypercubeNeighborEquiv
   exact hypercubeGraphIso_apply_val hε₀ hε b.val
 
-/-- Flipping the choice at each coordinate enumerates the geometric neighbors. -/
-noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
-    Fin n ≃ {y : Fin n → K // Adjacent ε (endpointPointOver ε a) y} := by
-  refine Equiv.ofBijective
-    (fun i => ⟨endpointPointOver ε (Function.update a i (!a i)), adjacent_flipChoice hε₀ hε a i⟩) ⟨?_, ?_⟩
+private noncomputable def hypercubeFlipNeighbors (a : Fin n → Bool) :
+    Fin n ≃ (SimpleGraph.hypercubeGraph n).neighborSet a := by
+  refine Equiv.ofBijective (fun i => ⟨Function.update a i (!a i),
+    SimpleGraph.hypercubeGraph_adj_iff_exists_update_not.mpr ⟨i, rfl⟩⟩) ⟨?_, ?_⟩
   · intro i j h
-    have hchoices := endpointPoint_injective_of_lt_half hε₀ hε n (congrArg Subtype.val h)
     by_contra hij
-    have hi := congrFun hchoices i
+    have hi := congrFun (congrArg Subtype.val h) i
+    change Function.update a i (!a i) i = Function.update a j (!a j) i at hi
     rw [Function.update_self, Function.update_of_ne hij] at hi
     exact Bool.not_ne_self (a i) hi
-  · rintro ⟨y, hy⟩
-    obtain ⟨i, hi⟩ := (adjacent_endpointPoint_iff_exists_flipChoice hε₀ hε a y).mp hy
-    exact ⟨i, Subtype.ext hi⟩
+  · rintro ⟨b, hb⟩
+    obtain ⟨i, rfl⟩ := SimpleGraph.hypercubeGraph_adj_iff_exists_update_not.mp hb
+    exact ⟨i, rfl⟩
+
+/-- Flipping the choice at each coordinate enumerates the geometric neighbors. -/
+noncomputable def endpointNeighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) :
+    Fin n ≃ {y : Fin n → K // Adjacent ε (endpointPointOver ε a) y} :=
+  (hypercubeFlipNeighbors a).trans (hypercubeNeighborEquiv hε₀ hε a)
 
 @[simp] theorem endpointNeighbors_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (a : Fin n → Bool) (i : Fin n) :
     (endpointNeighbors hε₀ hε a i).val = endpointPointOver ε (Function.update a i (!a i)) := by
-  unfold endpointNeighbors
+  change (hypercubeNeighborEquiv hε₀ hε a (hypercubeFlipNeighbors a i)).val = _
+  rw [hypercubeNeighborEquiv_apply_val]
   rfl
 
 /-- Every geometric vertex has degree `n`. -/

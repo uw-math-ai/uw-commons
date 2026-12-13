@@ -23,11 +23,8 @@ The path specializes the construction for the class recurrence
 to the consecutive members of the explicit cube family.
 The lower and upper slacks of an appended coordinate follow the two lifts
 immediately before (31), p. 173. In particular the upper slack with weight
-`τ` is `τ * (1 - ε * previous - current)`, which vanishes at the upper lift.
-Substituting (35) into the printed `τ - τ * α#` after (34) gives
-`τ * (1 - current + ε * previous)`, which evaluates to `2 * τ * ε * previous`
-at the upper lift. The formalization uses the upper bound displayed in §4,
-p. 163, which agrees with the upper lift preceding (31).
+`τ` is `τ * (1 - ε * previous - current)`, which vanishes at the upper lift
+and agrees with the successive-interval upper bound in §4, p. 163.
 -/
 
 public section
@@ -134,10 +131,10 @@ theorem abs_reflectedFacetGradient_last_lt_scaled_prefix (hε₀ : 0 < ε) (hε 
         scaledFacetVariable ε (reflectedFacetWeight ε) (facetIndex (n + 1) (i, b i)) t| := by
   dsimp only
   rw [abs_reflectedFacetGradient_flipChoice hε₀ hε a (Fin.last (n + 1)),
-    abs_reflectedFacetGradient_flipChoice hε₀ hε b i, Fin.val_last, ← pow_succ']
-  apply pow_lt_pow_right_of_lt_one₀ hε₀ (hε.trans (by norm_num : (1 / 2 : K) < 1))
-  have := i.isLt
-  omega
+    Fin.val_last]
+  obtain ⟨_, hleast, hlt⟩ := reflectedFacetGradient_segment_lt_scaled_prefix_min (n := n) hε₀ hε
+  have hadded : ε ^ (n + 1 + (n + 1)) < ε * ε ^ (2 * n) := by simpa only [two_mul] using hlt
+  exact hadded.trans_le (mul_le_mul_of_nonneg_left (hleast.2 ⟨(b, i), rfl⟩) hε₀.le)
 
 /-- The sign of the gradient toward a one-choice neighbor is read from
 the corresponding binary index bit. Positive gradients have a strict magnitude

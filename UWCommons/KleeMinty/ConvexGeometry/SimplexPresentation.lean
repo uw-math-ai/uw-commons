@@ -3,6 +3,7 @@ module
 public import Mathlib.Data.Set.Card
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Range
+public import UWCommons.KleeMinty.ConvexGeometry.AffineInequalities
 public import UWCommons.KleeMinty.ConvexGeometry.Facet
 public import UWCommons.KleeMinty.ConvexGeometry.SegmentAdjacent
 import Mathlib.LinearAlgebra.Dimension.Constructions
@@ -11,7 +12,6 @@ import Mathlib.LinearAlgebra.Pi
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Powerset
 import UWCommons.KleeMinty.ConvexGeometry.Polyhedron.AffineSpan
-import UWCommons.KleeMinty.ConvexGeometry.AffineInequalities
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
 
 /-!
@@ -42,21 +42,6 @@ structure SimplexPresentation [Module.Finite K E] [Finite ι] (P : Set E)
   presentation : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x
   variable_isFacet : ∀ u, IsFacetOf K P {x ∈ P | facetVar u x = 0}
   facet_variables : ∀ F, IsFacetOf K P F → ∃! u, F = {x ∈ P | facetVar u x = 0}
-
-omit [IsStrictOrderedRing K] in
-/-- Evaluating the affine inequalities identifies their feasible image with
-the part of the affine range in the nonnegative orthant. -/
-theorem affineMap_pi_image_eq_nonnegative
-    (hP : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x) :
-    let lift := AffineMap.pi facetVar
-    lift '' P = {p ∈ lift.range | 0 ≤ p} := by
-  let lift := AffineMap.pi facetVar
-  ext p
-  constructor
-  · rintro ⟨x, hx, rfl⟩
-    exact ⟨lift.mem_range_self x, (hP x).mp hx⟩
-  · rintro ⟨⟨x, rfl⟩, hx⟩
-    exact ⟨x, (hP x).mpr hx, rfl⟩
 
 section SimplePresentation
 
@@ -156,14 +141,8 @@ theorem SimplexPresentation.standardForm (hP : SimplexPresentation P facetVar)
     {a : E} (ha : a ∈ P.extremePoints K) :
     let lift := AffineMap.pi facetVar
     Function.Injective lift ∧ Module.finrank K lift.range.direction = Module.finrank K E ∧
-      lift '' P = {p ∈ lift.range | 0 ≤ p} := by
-  let lift := AffineMap.pi facetVar
-  have hlinear : Function.Injective lift.linear := by
-    intro x y hxy
-    apply (hP.activeLinear_bijective ha).1
-    exact funext fun i => congr_fun hxy i.val
-  refine ⟨lift.linear_injective_iff.mp hlinear, ?_, affineMap_pi_image_eq_nonnegative hP.presentation⟩
-  rw [lift.direction_range_eq_range_linear, LinearMap.finrank_range_of_inj hlinear]
+      lift '' P = {p ∈ lift.range | 0 ≤ p} :=
+  affineMap_pi_standardForm hP.presentation ha
 
 /-- Along an edge out of a simple vertex exactly one vanishing facet variable
 becomes positive. For uniqueness, a direction changing only one candidate

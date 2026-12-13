@@ -158,7 +158,7 @@ theorem adjacent_endpointPoint_iff_exists_flipChoice (hε₀ : 0 ≤ ε) (hε : 
   · intro hy
     obtain ⟨b, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hy.mem_extremePoints.2
     obtain ⟨i, hi, hj⟩ := (adjacent_endpointPoint_iff hε₀ hε a b).mp hy
-    have hbit : (!a i) = b i := by cases ha : a i <;> cases hb : b i <;> simp_all
+    have hbit : (!a i) = b i := (Bool.eq_not_of_ne hi.symm).symm
     exact ⟨i, congrArg (endpointPointOver ε) (Function.update_eq_iff.mpr ⟨hbit, hj⟩)⟩
   · rintro ⟨i, rfl⟩
     exact adjacent_flipChoice hε₀ hε a i
