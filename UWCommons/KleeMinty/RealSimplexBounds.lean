@@ -31,19 +31,33 @@ open Set DeformedCube Chvatal ConvexGeometry
 
 /-- For each positive dimension `d`, the normalized Chvátal cube is a simple
 real `d`-polytope with `d + d` facets. Its Hamiltonian simplex path has length
-`2 ^ d - 1` and is strict in both directions with the same facet variables. -/
+`2 ^ d - 1`, runs from a global objective minimum to a global maximum, and
+is strict in both directions with the same facet variables. -/
 theorem real_symmetric_simplex_path_lower_bound (d : ℕ) (hd : 0 < d) :
     ∃ (P : Set (Fin d → ℝ)) (objective : (Fin d → ℝ) →ᵃ[ℝ] ℝ)
       (facetVar : Fin (d + d) → (Fin d → ℝ) →ᵃ[ℝ] ℝ)
       (path : Fin (2 ^ d - 1 + 1) → Fin d → ℝ),
       Convex.IsPolytope P ∧ HamiltonianSimplexPath P objective facetVar path ∧
-        SymmetricSimplexPath P objective facetVar path := by
+        SymmetricSimplexPath P objective facetVar path ∧
+        IsLeast (objective '' P) (objective (path 0)) ∧
+        IsGreatest (objective '' P) (objective (path (Fin.last (2 ^ d - 1)))) := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hd.ne'
-  exact ⟨feasibleSet (1 / 10 : ℝ) (n + 1),
+  have hrun := normalized_dantzig_worst_case (K := ℝ) (n + 1)
+  have hpath := normalized_hamiltonian_simplex_path (K := ℝ) n
+  refine ⟨feasibleSet (1 / 10 : ℝ) (n + 1),
     (LinearMap.proj (R := ℝ) (φ := fun _ : Fin (n + 1) => ℝ) (Fin.last n)).toAffineMap,
     dictionaryFacetVariable, fun i => normalizedVisit (K := ℝ) (n + 1) i,
-    isPolytope_feasibleSet (by norm_num) (by norm_num),
-    normalized_hamiltonian_simplex_path n, normalized_symmetricSimplexPath n⟩
+    isPolytope_feasibleSet tenth_nonneg tenth_lt_half, hpath, normalized_symmetricSimplexPath n,
+    ⟨mem_image_of_mem _ (hpath.vertices 0).1, ?_⟩, ?_⟩
+  · rintro _ ⟨x, hx, rfl⟩
+    change normalizedVisit (K := ℝ) (n + 1) 0 (Fin.last n) ≤ x (Fin.last n)
+    by_cases he : x = normalizedVisit (K := ℝ) (n + 1) 0
+    · rw [he]
+    · exact (hrun.start_strict_minimum (Fin.last n) rfl hx he).le
+  · change IsGreatest ((fun x : Fin (n + 1) → ℝ => x (Fin.last n)) '' feasibleSet (1 / 10) (n + 1))
+      (normalizedVisit (K := ℝ) (n + 1) (2 ^ (n + 1) - 1) (Fin.last n))
+    rw [hrun.terminal (Fin.last n) rfl]
+    exact hrun.optimal (Fin.last n) rfl
 
 /-- For each positive dimension `d`, a simple real `d`-polytope with `d + d`
 facets has a strict Hamiltonian simplex path of length `2 ^ d - 1`. -/
@@ -52,7 +66,7 @@ theorem real_simplex_path_lower_bound (d : ℕ) (hd : 0 < d) :
       (facetVar : Fin (d + d) → (Fin d → ℝ) →ᵃ[ℝ] ℝ)
       (path : Fin (2 ^ d - 1 + 1) → Fin d → ℝ),
       Convex.IsPolytope P ∧ HamiltonianSimplexPath P objective facetVar path := by
-  obtain ⟨P, objective, facetVar, path, hpoly, hpath, _⟩ :=
+  obtain ⟨P, objective, facetVar, path, hpoly, hpath, _, _, _⟩ :=
     real_symmetric_simplex_path_lower_bound d hd
   exact ⟨P, objective, facetVar, path, hpoly, hpath⟩
 
@@ -60,7 +74,7 @@ theorem real_simplex_path_lower_bound (d : ℕ) (hd : 0 < d) :
 symmetric rule of p. 172, using the same positive scaling in both directions. -/
 theorem two_pow_sub_one_mem_realSymmetricSimplexPathLengths (d : ℕ) (hd : 0 < d) :
     2 ^ d - 1 ∈ realSymmetricSimplexPathLengths d (2 * d) := by
-  obtain ⟨P, objective, facetVar, path, hpoly, h, hsymm⟩ :=
+  obtain ⟨P, objective, facetVar, path, hpoly, h, hsymm, _, _⟩ :=
     real_symmetric_simplex_path_lower_bound d hd
   have hlength : 0 < 2 ^ d - 1 := Nat.sub_pos_of_lt (Nat.one_lt_two_pow hd.ne')
   let i : Fin (2 ^ d - 1) := ⟨0, hlength⟩

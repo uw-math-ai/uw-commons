@@ -17,8 +17,9 @@ open Set DeformedCube ConvexGeometry
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {n : ℕ} {ε : K} {w : Fin n → K}
 
-/-- The deformed cube has a simplex presentation for any positive facet
-weights. The weights set the variable units used by the pivot rule. -/
+/-- The deformed cube has a simplex presentation for any positive coordinate
+weights. Both slacks for coordinate `i` use the same weight `w i`, which
+sets their units in the pivot rule. -/
 theorem DeformedCube.simplexPresentation_scaledFacetVariable
     (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (hw : ∀ i, 0 < w i) :
     SimplexPresentation (feasibleSet ε n) (scaledFacetVariable ε w) where
@@ -33,7 +34,8 @@ theorem DeformedCube.simplexPresentation_scaledFacetVariable
     rw [scaledFacetVariable_zero_face (i, b) (hw i).ne',
       isFacetOf_feasibleSet_iff hε₀ hε, isFacet_iff_singleBoundFace hε₀ hε]
     exact ⟨(i, b), rfl⟩
-  facet_variables _ := (isFacetOf_feasibleSet_iff hε₀ hε).trans
-    (isFacet_iff_existsUnique_scaledFacetVariable hε₀ hε fun i => (hw i).ne')
+  facet_variables _ hF :=
+    (isFacet_iff_existsUnique_scaledFacetVariable hε₀ hε fun i => (hw i).ne').mp
+      ((isFacetOf_feasibleSet_iff hε₀ hε).mp hF)
 
 end UWCommons.KleeMinty

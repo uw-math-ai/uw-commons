@@ -5,6 +5,7 @@ public import UWCommons.KleeMinty.ConvexGeometry.SimpleRealPolytope
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
 import Mathlib.Order.Lattice.Nat
 import UWCommons.KleeMinty.ConvexGeometry.PathLength
+import UWCommons.KleeMinty.ConvexGeometry.RealFacetPresentation
 
 /-!
 # Class heights of real polytopes
@@ -33,9 +34,10 @@ in §§2 and 7, pp. 160 and 171–172. A finite convex hull is compact by
 simplicity. The presentation provides one nonconstant affine variable per
 facet by `SimplexPresentation.facetVariable_image_nontrivial`. The condition
 `(objective '' P).Nontrivial` is the requirement on p. 171 that the affine
-objective be nonconstant on the whole polytope. The path can start at any
-vertex. Distinct objective values at every vertex are an optional hypothesis
-in the construction on pp. 172–173. -/
+objective be nonconstant on the whole polytope. This length set admits paths
+from any vertex, including prefixes that have not reached an optimum, and
+allows any maximizing choice when gradients tie. For (36) the normalized
+cube supplies a strict path between the global extrema. -/
 @[expose] def realSimplexPathLengths (d m : ℕ) : Set ℕ :=
   {length | ∃ (P : Set (Fin d → ℝ))
       (objective : (Fin d → ℝ) →ᵃ[ℝ] ℝ) (facetVar : Fin m → (Fin d → ℝ) →ᵃ[ℝ] ℝ)
@@ -102,9 +104,10 @@ theorem realSymmetricSimplexHeight_le_realSimplexHeight {d m : ℕ} :
   csSup_le_csSup' (finite_realSimplexPathLengths d m).bddAbove
     (realSymmetricSimplexPathLengths_subset d m)
 
-/-- Lengths of the increasing edge paths used in the definition of `H(d, m)`
-in §2, pp. 160–161. The objective is a linear functional; the vertices may
-start anywhere on the polytope. -/
+/-- Lengths of increasing edge paths restricted to the simple, full-dimensional
+polytopes of class `(d, m)`. Every witness qualifies for the increasing-path
+lower bound `H(d, m)` of §2, pp. 160–161. The objective is a linear functional
+and the path may start at any vertex. -/
 @[expose] def realIncreasingPathLengths (d m : ℕ) : Set ℕ :=
   {length | ∃ (P : Set (Fin d → ℝ)) (objective : (Fin d → ℝ) →ₗ[ℝ] ℝ)
       (path : Fin (length + 1) → Fin d → ℝ),
@@ -112,7 +115,7 @@ start anywhere on the polytope. -/
         StrictMono (objective ∘ path) ∧
         ∀ i : Fin length, SegmentAdjacent ℝ P (path i.castSucc) (path i.succ)}
 
-/-- Klee and Minty's class height `H(d, m)` for increasing edge paths. -/
+/-- Increasing edge-path height over the simple polytopes used here. -/
 noncomputable def realIncreasingHeight (d m : ℕ) : ℕ := sSup (realIncreasingPathLengths d m)
 
 theorem finite_realIncreasingPathLengths (d m : ℕ) : (realIncreasingPathLengths d m).Finite := by
@@ -132,7 +135,8 @@ Removing the constant of the affine objective preserves its strict order. -/
 theorem realSimplexPathLengths_subset_realIncreasingPathLengths (d m : ℕ) :
     realSimplexPathLengths d m ⊆ realIncreasingPathLengths d m := by
   rintro length ⟨P, objective, vars, path, hpolytope, hpres, _, hpath⟩
-  refine ⟨P, objective.linear, path, hpres.simpleRealPolytope hpolytope, hpath.vertices, ?_, ?_⟩
+  refine ⟨P, objective.linear, path, Nat.card_fin m ▸ hpres.simpleRealPolytope hpolytope,
+    hpath.vertices, ?_, ?_⟩
   · intro i j hij
     have heval (x : Fin d → ℝ) : objective.linear x = objective x - objective 0 := by
       simpa only [vsub_eq_sub, sub_zero] using objective.linear_apply_vsub x 0

@@ -1,8 +1,9 @@
 module
 
-public import UWCommons.KleeMinty.HypercubeGraph
+public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.Objective
 public import UWCommons.KleeMinty.GrayCode
+import UWCommons.KleeMinty.Bitwise
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -134,23 +135,10 @@ theorem reflectedVertex_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : �
 /-- Consecutive reflected vertices are joined by a geometric edge for every allowed deformation. -/
 theorem adjacent_reflectedVertex_succ (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {N : ℕ}
     (hN : N < 2 ^ n - 1) : Adjacent ε (reflectedVertex ε n N) (reflectedVertex ε n (N + 1)) := by
-  have hn : 1 ≤ n := by
-    by_contra! hz
-    have : n = 0 := by omega
-    simp [this] at hN
-  have hs : N + 1 < 2 ^ n := by omega
-  let a : Fin (2 ^ n) := ⟨N, Nat.lt_of_succ_lt hs⟩
-  let b : Fin (2 ^ n) := ⟨N + 1, hs⟩
-  have hdist : hammingDist (reflectedChoices n a) (reflectedChoices n b) =
-      hammingDist (binaryReflectedGrayCode n a) (binaryReflectedGrayCode n b) := by
-    unfold hammingDist
-    refine Finset.card_equiv Fin.revPerm fun i => ?_
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.revPerm_apply,
-      ← reflectedChoices_eq_binaryReflectedGrayCode, boolEquivZModTwo.injective.ne_iff]
-  rw [IsGrayCode.hammingDist_succ (isGrayCode_binaryReflectedGrayCode hn) hs] at hdist
-  let e := hypercubeGraphIso hε₀ hε (n := n)
-  have hedge := e.map_adj_iff.mpr (SimpleGraph.hypercubeGraph_adj_iff_hammingDist_eq_one.mpr hdist)
-  simpa only [vertexGraph_adj, e, hypercubeGraphIso_apply_val, reflectedVertex] using hedge
+  obtain ⟨i, hi, hfirst⟩ := exists_lowest_zero hN
+  rw [reflectedVertex, reflectedVertex, adjacent_endpointPoint_iff hε₀ hε,
+    reflectedChoices_succ_of_lowest_zero hi hfirst]
+  exact ⟨i, by simp, fun j hj => (Function.update_of_ne hj _ _).symm⟩
 
 /-- The last coordinate strictly increases along the entire reflected path. -/
 theorem reflectedVertex_last_strictMono (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ) :
@@ -245,7 +233,8 @@ theorem isGreatest_increasingEdgePath_length (hε₀ : 0 < ε) (hε : ε < 1 / 2
     exact hp.length_le hε₀.le hε
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- The four vertices in reflected order for the normalized square. -/
+/-- The four endpoint entries in reflected order for the normalized square.
+They are distinct vertices for `0 ≤ ε < 1 / 2`. -/
 theorem reflectedVertex_two (ε : K) :
     (fun i : Fin 4 => reflectedVertex ε 2 i) =
       ![![0, 0], ![1, ε], ![1, 1 - ε], ![0, 1]] := by
@@ -258,7 +247,8 @@ theorem reflectedVertex_two (ε : K) :
       lowerEndpointOver, upperEndpointOver, Nat.testBit, Nat.shiftRight_eq_div_pow]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- The eight vertices in reflected order for the normalized three-dimensional cube. -/
+/-- The eight endpoint entries in reflected order for the normalized three-dimensional cube.
+They are distinct vertices for `0 ≤ ε < 1 / 2`. -/
 theorem reflectedVertex_three (ε : K) :
     (fun i : Fin 8 => reflectedVertex ε 3 i) =
       ![![0, 0, 0], ![1, ε, ε ^ 2], ![1, 1 - ε, ε * (1 - ε)], ![0, 1, ε],

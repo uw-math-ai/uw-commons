@@ -41,7 +41,7 @@ structure SimplexPresentation [Module.Finite K E] [Finite ι] (P : Set E)
     Nat.card {F : Set E // IsFacetOf K P F ∧ x ∈ F} = Module.finrank K E
   presentation : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x
   variable_isFacet : ∀ u, IsFacetOf K P {x ∈ P | facetVar u x = 0}
-  facet_variables : ∀ F, IsFacetOf K P F ↔ ∃! u, F = {x ∈ P | facetVar u x = 0}
+  facet_variables : ∀ F, IsFacetOf K P F → ∃! u, F = {x ∈ P | facetVar u x = 0}
 
 omit [IsStrictOrderedRing K] in
 /-- Evaluating the affine inequalities identifies their feasible image with
@@ -62,16 +62,23 @@ section SimplePresentation
 
 variable [Module.Finite K E] [Finite ι]
 
+/-- A facet is the zero set of exactly one presentation variable. -/
+theorem SimplexPresentation.isFacetOf_iff_existsUnique (hP : SimplexPresentation P facetVar)
+    (F : Set E) : IsFacetOf K P F ↔ ∃! u, F = {x ∈ P | facetVar u x = 0} := by
+  refine ⟨hP.facet_variables F, ?_⟩
+  rintro ⟨u, rfl, _⟩
+  exact hP.variable_isFacet u
+
 /-- Zero sets identify the facet indices with the geometric facets. -/
 noncomputable def SimplexPresentation.facetEquiv (hP : SimplexPresentation P facetVar) :
     ι ≃ {F : Set (E) // IsFacetOf K P F} := by
   let facet (u : ι) : Set (E) := {p ∈ P | facetVar u p = 0}
   refine Equiv.ofBijective (fun u => ⟨facet u, hP.variable_isFacet u⟩) ⟨?_, ?_⟩
   · intro i j hij
-    obtain ⟨k, _, hk⟩ := (hP.facet_variables (facet i)).mp (hP.variable_isFacet i)
+    obtain ⟨k, _, hk⟩ := hP.facet_variables (facet i) (hP.variable_isFacet i)
     exact (hk i rfl).trans (hk j (congrArg Subtype.val hij)).symm
   · intro F
-    obtain ⟨u, hu, _⟩ := (hP.facet_variables F).mp F.2
+    obtain ⟨u, hu, _⟩ := hP.facet_variables F F.2
     exact ⟨u, Subtype.ext hu.symm⟩
 
 @[simp] theorem SimplexPresentation.facetEquiv_apply_val (hP : SimplexPresentation P facetVar)

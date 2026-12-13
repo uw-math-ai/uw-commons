@@ -140,6 +140,31 @@ theorem adjacent_iff_exists_choices (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
   · rintro ⟨a, b, rfl, rfl, h⟩
     exact (adjacent_endpointPoint_iff hε₀ hε a b).mpr h
 
+/-- Flipping any one choice moves from an endpoint point to an adjacent vertex. -/
+theorem adjacent_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Bool) (i : Fin n) :
+    Adjacent ε (endpointPointOver ε a) (endpointPointOver ε (Function.update a i (!a i))) :=
+  (adjacent_endpointPoint_iff hε₀ hε _ _).mpr
+    ⟨i, by simp, fun j hj => (Function.update_of_ne hj _ _).symm⟩
+
+/-- The neighbors of an endpoint vertex are precisely its single-choice flips. -/
+theorem adjacent_endpointPoint_iff_exists_flipChoice (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : Fin n → Bool) (y : Fin n → K) :
+    Adjacent ε (endpointPointOver ε a) y ↔
+      ∃ i, endpointPointOver ε (Function.update a i (!a i)) = y := by
+  constructor
+  · intro hy
+    obtain ⟨b, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hy.mem_extremePoints.2
+    obtain ⟨i, hi, hagree⟩ := (adjacent_endpointPoint_iff hε₀ hε a b).mp hy
+    refine ⟨i, congrArg (endpointPointOver ε) (funext fun j => ?_)⟩
+    by_cases hj : j = i
+    · subst j
+      rw [Function.update_self]
+      exact (Bool.eq_not_of_ne hi.symm).symm
+    · rw [Function.update_of_ne hj]
+      exact hagree j hj
+  · rintro ⟨i, rfl⟩
+    exact adjacent_flipChoice hε₀ hε a i
+
 end UWCommons.KleeMinty.DeformedCube
 
 namespace UWCommons.KleeMinty

@@ -86,12 +86,12 @@
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§4, p. 163. The four vertices of the explicit deformed square in the displayed order.",
+          "reference": "§4, p. 163. The reflected endpoint table for the deformed square. These entries are distinct vertices for 0 ≤ ε < 1/2.",
           "declaration": "UWCommons.KleeMinty.reflectedVertex_two",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§4, p. 163. The eight vertices of the explicit deformed 3-cube in the displayed order.",
+          "reference": "§4, p. 163. The reflected endpoint table for the deformed 3-cube. These entries are distinct vertices for 0 ≤ ε < 1/2.",
           "declaration": "UWCommons.KleeMinty.reflectedVertex_three",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
@@ -101,14 +101,14 @@
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§§2 and 7, pp. 160 and 170–171. A simple real polytope of class (d, m) has one affine variable per facet, reusing PaperLib's irredundant halfspace representation and unique facet indices.",
+          "reference": "§§2 and 7, pp. 160 and 170–171. A simple real polytope with m facets admits one affine variable per facet in its original ambient space. The proof uses PaperLib's irredundant halfspace representation and unique facet indices in basis coordinates, then pulls the variables back along the coordinate equivalence.",
           "declaration": "UWCommons.ConvexGeometry.SimpleRealPolytope.exists_simplexPresentation",
-          "file": "UWCommons/KleeMinty/ConvexGeometry/SimpleRealPolytope.lean"
+          "file": "UWCommons/KleeMinty/ConvexGeometry/RealFacetPresentation.lean"
         },
         {
-          "reference": "§§2 and 7, pp. 160 and 170–171. A polytopal simplex presentation on d real coordinates with m affine facet variables belongs to the class (d, m).",
+          "reference": "§§2 and 7, pp. 160 and 170–171. A real polytope with an affine facet presentation is simple in its ambient finite-dimensional real normed space and has as many facets as presentation variables.",
           "declaration": "UWCommons.ConvexGeometry.SimplexPresentation.simpleRealPolytope",
-          "file": "UWCommons/KleeMinty/ConvexGeometry/SimpleRealPolytope.lean"
+          "file": "UWCommons/KleeMinty/ConvexGeometry/RealFacetPresentation.lean"
         },
         {
           "reference": "§7, pp. 170–171. The affine facet-variable map embeds a presented region with a vertex as the intersection of a d-dimensional affine subspace and the nonnegative orthant.",
@@ -141,7 +141,7 @@
           "file": "UWCommons/KleeMinty/ConvexGeometry/GeometricSimplex.lean"
         },
         {
-          "reference": "§4, p. 163, and §7, p. 173, the lifts preceding (31) and the positive weighting in (32)–(33). The variables are the positively scaled lower and upper slacks. The upper slack uses the displayed upper lift and the upper bound 1 − ε x_prev from §4.",
+          "reference": "§4, p. 163, and §7, p. 173, the lifts preceding (31) and the positive weighting in (32)–(33). The lower and upper slacks share a weight at each coordinate. The upper slack is τ(1 − ε·previous − current), which vanishes at the displayed upper lift. Substituting (35) into the expression τ − τ·α# printed after (34) gives τ(1 − current + ε·previous), which instead evaluates to 2τε·previous at that lift. The Lean definition follows the bound in §4 and the lift preceding (31).",
           "declaration": "UWCommons.KleeMinty.DeformedCube.simplexPresentation_scaledFacetVariable",
           "file": "UWCommons/KleeMinty/ScaledFacetPresentation.lean"
         },
@@ -161,13 +161,8 @@
           "file": "UWCommons/KleeMinty/ScaledSimplex.lean"
         },
         {
-          "reference": "§4, pp. 162–164, §7, pp. 171–172, and §8, p. 174, (36). The normalized Chvátal realization projects Frontier's actual slack-start Dantzig run. It takes exactly 2^d − 1 pivots and visits every geometric vertex once by edges. In positive dimension the last coordinate is bounded above by one on the entire feasible set and attains one uniquely at the terminal point. Frontier supplies the run length, indexed dictionaries, and optimum in Chvátal coordinates.",
+          "reference": "§4, pp. 162–164, §7, pp. 171–172, and §8, p. 174, (36). The normalized Chvátal realization projects Frontier's actual slack-start Dantzig run. It takes exactly 2^d − 1 edge pivots and visits every geometric vertex once. The entering gradient maximum and leaving ratio minimum are strict at every pivot. In positive dimension the last coordinate strictly increases from its unique global minimum at zero to its unique global maximum of one at the terminal point. Frontier supplies the run length, indexed dictionaries, and optimum in Chvátal coordinates.",
           "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
-          "file": "UWCommons/KleeMinty/Simplex.lean"
-        },
-        {
-          "reference": "§7, pp. 171–172, in the normalized Chvátal realization. Every nonterminal dictionary admits an actual pivot to the next edge neighbor, with a strict ratio minimum and a strict maximum of the normalized objective gradient.",
-          "declaration": "UWCommons.KleeMinty.NormalizedWorstCase.exists_strict_pivot",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
@@ -191,17 +186,17 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§2, p. 161, and §7, p. 172. The class heights satisfy Ξₛ(d, m) ≤ Ξ(d, m), with empty length sets assigned zero in Lean.",
+          "reference": "§2, p. 161, and §7, p. 172. The class heights satisfy Ξₛ(d, m) ≤ Ξ(d, m). The Lean length sets admit finite prefixes and the weak simplex rule allows ties. Empty length sets have height zero.",
           "declaration": "UWCommons.ConvexGeometry.realSymmetricSimplexHeight_le_realSimplexHeight",
           "file": "UWCommons/KleeMinty/ConvexGeometry/RealSimplex.lean"
         },
         {
-          "reference": "§2, pp. 160–161. The class heights satisfy Ξ(d, m) ≤ H(d, m), with empty length sets assigned zero in Lean.",
+          "reference": "§2, pp. 160–161. The simplex height is bounded by the increasing edge-path height. The Lean realIncreasingPathLengths restricts the witnesses to simple full-dimensional polytopes, sufficient for this comparison since the simplex length set uses that same class. Empty length sets have height zero.",
           "declaration": "UWCommons.ConvexGeometry.realSimplexHeight_le_realIncreasingHeight",
           "file": "UWCommons/KleeMinty/ConvexGeometry/RealSimplex.lean"
         },
         {
-          "reference": "§7, pp. 172–173, cube instance of the reflected order (31), and §8, p. 174, (36). For every positive d a simple real d-polytope with 2d facets has a Hamiltonian simplex path of length 2^d − 1 that is strict in both directions for opposite objectives in the same facet-variable units. The proof uses normalized_symmetricSimplexPath and the exact gradient magnitudes in abs_reflectedFacetGradient_flipChoice. The comparison (33) is proved separately.",
+          "reference": "§7, pp. 172–173, cube instance of the reflected order (31), and §8, p. 174, (36). For every positive d a simple real d-polytope with 2d facets has a Hamiltonian simplex path of length 2^d − 1, from the global minimum to the global maximum. The path is strict in both directions for opposite objectives in the same facet-variable units. The proof uses normalized_symmetricSimplexPath and the exact gradient magnitudes in abs_reflectedFacetGradient_flipChoice. The comparison (33) is proved separately.",
           "declaration": "UWCommons.KleeMinty.real_symmetric_simplex_path_lower_bound",
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
@@ -211,12 +206,12 @@
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
         {
-          "reference": "§8, p. 174, (36). The class simplex height Ξ(d, 2d) is at least 2^d − 1 for every positive d. The height uses the paths and affine facet systems of §7, pp. 171–172.",
+          "reference": "§8, p. 174, (36). For every positive d the class simplex height Ξ(d, 2d) is at least 2^d − 1. The Lean realSimplexPathLengths allows finite prefixes and ties among maximal entering coefficients. The witness real_symmetric_simplex_path_lower_bound runs between global objective extrema and has strict comparisons in both directions, so it also gives the lower bound with a completed run and strictly selected pivots (cf. §§2 and 7, pp. 160–161 and 171–172).",
           "declaration": "UWCommons.KleeMinty.two_pow_sub_one_le_realSimplexHeight",
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
         {
-          "reference": "§4, p. 162. The successive-interval cube gives H(d, 2d) ≥ 2^d − 1 for every positive d.",
+          "reference": "§4, p. 162, with H defined in §2, pp. 160–161. The cube witnesses H(d, 2d) ≥ 2^d − 1 for every positive d. The formalized realIncreasingPathLengths counts paths on simple full-dimensional polytopes only. The same simple cube witnesses the lower bound for the broader increasing-path class.",
           "declaration": "UWCommons.KleeMinty.two_pow_sub_one_le_realIncreasingHeight",
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },

@@ -1,7 +1,6 @@
 module
 
 public import UWCommons.KleeMinty.ConvexGeometry.SimplexPath
-public import Mathlib.SetTheory.Cardinal.Finite
 import UWCommons.KleeMinty.ConvexGeometry.AffineInequalities
 import Mathlib.Data.Fintype.Powerset
 

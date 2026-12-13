@@ -2,7 +2,6 @@ module
 
 public import UWCommons.KleeMinty.ReflectedDictionary
 import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.NormNum
 import UWCommons.KleeMinty.NormalizedDictionary
 
 /-!
@@ -88,7 +87,7 @@ theorem existsUnique_basic_endpointVariable {D : Dictionary (Fin (n + n)) K}
       by_contra h'
       have hlo := dictionaryPoint_eq_lowerBound_of_notMem_basis hD h
       have hhi := dictionaryPoint_eq_upperBound_of_notMem_basis hD h'
-      have hlt := lowerBound_lt_upperBound (by norm_num : (0 : K) ≤ 1 / 10) (by norm_num)
+      have hlt := lowerBound_lt_upperBound tenth_nonneg tenth_lt_half
         (feasible_dictionaryPoint hD hfeas) i
       exact hlt.ne (hlo.symm.trans hhi)
   have himage : D.basis.image variablePair = Finset.univ := by

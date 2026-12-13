@@ -5,7 +5,6 @@ public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.Pivot
 import UWCommons.KleeMinty.DictionaryFacets
 import UWCommons.KleeMinty.FrontierEncoding
-import UWCommons.KleeMinty.HypercubeGraph
 
 /-!
 # Edges of the normalized Chvátal dictionaries

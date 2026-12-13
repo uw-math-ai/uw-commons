@@ -42,7 +42,9 @@ private theorem eventually_lt_pivot_count (C d : ℕ) :
     Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_one] at hn
   exact_mod_cast hn
 
-/-- Every polynomial pivot budget is exhausted in all sufficiently large dimensions. -/
+/-- Every pivot budget bounded by `C * (n + 1) ^ d` is exhausted in sufficiently
+large dimensions `n`. For real polynomials in the row and variable counts,
+see `eventually_bivariate_polynomial_fuel_exhausted`. -/
 theorem eventually_polynomial_fuel_exhausted (C d : ℕ) :
     ∀ᶠ n : ℕ in atTop, ∀ f ≤ C * (n + 1) ^ d,
       (initialDictionary (K := K) n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by

@@ -3,7 +3,6 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import Mathlib.Data.Set.Card
 public import UWCommons.KleeMinty.ConvexGeometry.Facet
-public import UWCommons.KleeMinty.ConvexGeometry.Face
 public import UWCommons.KleeMinty.Vertices
 import Mathlib.Tactic.NormNum
 import UWCommons.KleeMinty.Parameters
