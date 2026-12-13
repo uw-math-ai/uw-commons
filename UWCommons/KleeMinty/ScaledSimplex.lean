@@ -1,6 +1,6 @@
 module
 
-public import UWCommons.KleeMinty.GeometricSimplex
+public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 public import UWCommons.KleeMinty.ReflectedPath
 public import UWCommons.KleeMinty.ScaledFacetPresentation
 import UWCommons.KleeMinty.Hull
@@ -21,8 +21,10 @@ The path specializes the construction for (29) in §7 to the cube family.
 The lower and upper slacks of an appended coordinate follow the two lifts
 immediately before (31), p. 173. In particular the upper slack with weight
 `τ` is `τ * (1 - ε * previous - current)`, which vanishes at the upper lift.
-The printed `τ - τ * α#` after (34), if read with the common `α#` in (35),
-would put the opposite sign on the deformation term in this upper slack.
+Substituting (35) into the printed `τ - τ * α#` after (34) gives
+`τ * (1 - current + ε * previous)`, which evaluates to `2 * τ * ε * previous`
+at the upper lift. The formalization uses the upper bound displayed in §4,
+p. 163, which agrees with the upper lift preceding (31).
 -/
 
 public section
@@ -122,11 +124,14 @@ private theorem strictSimplexStep_reflected_first_improving (hε₀ : 0 < ε) (h
     scaledFacetVariable_entering_iff hε₀.le hε hw a j v
   have hpos (j) : 0 < facetVar (u j) (y j) := ((hvar j (u j)).mpr rfl).2
   have hsign (j : Fin (n + 1)) : 0 < gradient j ↔ N.val.testBit j = reverse := by
-    obtain ⟨M, hM, horder⟩ := exists_reflectedChoices_flipChoice N j
+    let M := reflectedNeighborIndex N j
+    have hM := reflectedChoices_neighborIndex N j
+    have horder := lt_reflectedNeighborIndex_iff N j
     have heq : reflectedVertex ε (n + 1) M = y j := congrArg (endpointPointOver ε) hM
     have hmono := reflectedVertex_last_strictMono hε₀ hε n
     have hne : N ≠ M := by
       intro h
+      change reflectedChoices (n + 1) M = _ at hM
       rw [← h] at hM
       exact Bool.not_ne_self (a j) (by simpa only [Function.update_self] using (congrFun hM j).symm)
     dsimp only [gradient]

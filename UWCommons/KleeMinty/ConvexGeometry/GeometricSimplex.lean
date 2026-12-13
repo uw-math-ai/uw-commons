@@ -61,4 +61,22 @@ theorem SimplexPathWith.length_succ_le_choose {compare : K → K → Prop}
   obtain ⟨hfinite, hcard⟩ := hP.finite_extremePoints_and_ncard_le_choose
   exact (h.length_lt_ncard hfinite).trans_le hcard
 
+/-- A Hamiltonian path of unambiguous simplex pivots on a full-dimensional
+simple polytope. Each step has a positive nonbasic gradient strictly greater
+than the gradient to every other neighbor, using the given facet variables. -/
+structure HamiltonianSimplexPath {length : ℕ} (P : Set E)
+    (objective : E →ᵃ[K] K) (facetVar : ι → E →ᵃ[K] K)
+    (path : Fin (length + 1) → E) : Prop extends
+    toGeometricSimplexPath : GeometricSimplexPath P objective facetVar path,
+    SimplexPresentation P facetVar where
+  polytope : P = convexHull K (range path)
+
+/-- The visited points generate the polytope and are themselves extreme. -/
+theorem HamiltonianSimplexPath.visits {length : ℕ} {P : Set E} {objective : E →ᵃ[K] K}
+    {facetVar : ι → E →ᵃ[K] K} {path : Fin (length + 1) → E}
+    (h : HamiltonianSimplexPath P objective facetVar path) : range path = P.extremePoints K := by
+  refine Subset.antisymm (range_subset_iff.mpr h.vertices) ?_
+  rw [h.polytope]
+  exact extremePoints_convexHull_subset
+
 end UWCommons.ConvexGeometry

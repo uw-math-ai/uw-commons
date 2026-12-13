@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Convex.Extreme
 public import UWCommons.KleeMinty.NormalizedDictionary
-public import UWCommons.KleeMinty.FrontierPivot
+public import UWCommons.KleeMinty.Simplex.FrontierPivot
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.Tactic.Linarith
 import UWCommons.KleeMinty.Convex
@@ -19,6 +19,7 @@ equivalent dictionaries.
 
 public section
 
+open UWCommons.Simplex (dantzigStep_pivot_facts)
 open Set Cslib.Algorithms.Lean.Simplex
 
 namespace UWCommons.KleeMinty

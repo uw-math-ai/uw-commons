@@ -27,17 +27,6 @@ open DeformedCube
 
 variable {n : ℕ}
 
-/-- At an endpoint point, the variable opposite to the coordinate's choice is zero. -/
-theorem liftDictionary_var_endpointPoint_eq_zero_iff (a : Fin n → Bool) (i : Fin n) (c : Bool) :
-    liftDictionary (endpointPointOver (1 / 10 : K) a) (endpointBasicVariable i c) = 0 ↔ a i ≠ c := by
-  have h := tight_endpointPoint_iff (tenth_nonneg (K := K)) tenth_lt_half a i (!c)
-  rw [mem_activeSet_iff_bound] at h
-  cases c
-  · rw [endpointBasicVariable_false, liftDictionary_natAdd_eq_zero_iff]
-    simpa using h
-  · rw [endpointBasicVariable_true, liftDictionary_castAdd_eq_zero_iff]
-    simpa using h
-
 /-- The facet variable as an affine functional on normalized space, in Chvátal's
 units. Its lower and upper cases are the corresponding scaled slacks. -/
 @[expose] def dictionaryFacetVariable (u : Fin (n + n)) : (Fin n → K) →ᵃ[K] K :=
@@ -49,6 +38,15 @@ units. Its lower and upper cases are the corresponding scaled slacks. -/
   cases b
   · rw [dictionaryFacetVariable, scaledFacetVariable_lower, facetIndex_false, liftDictionary_castAdd]
   · rw [dictionaryFacetVariable, scaledFacetVariable_upper, facetIndex_true, liftDictionary_natAdd]
+
+/-- At an endpoint point, the variable opposite to the coordinate's choice is zero. -/
+theorem liftDictionary_var_endpointPoint_eq_zero_iff (a : Fin n → Bool) (i : Fin n) (c : Bool) :
+    liftDictionary (endpointPointOver (1 / 10 : K) a) (endpointBasicVariable i c) = 0 ↔ a i ≠ c := by
+  have hindex : facetIndex n (i, !c) = endpointBasicVariable i c := by
+    rw [facetIndex_eq_endpointBasicVariable, Bool.not_not]
+  rw [← hindex, ← dictionaryFacetVariable_apply, dictionaryFacetVariable,
+    scaledFacetVariable_endpointPoint_eq_zero_iff tenth_nonneg tenth_lt_half a i (!c) (scale_pos i).ne']
+  cases a i <;> cases c <;> decide
 
 /-- The affine map whose coordinate restrictions are the lifted facet variables. -/
 def dictionaryFacetMap (n : ℕ) : (Fin n → K) →ᵃ[K] (Fin (n + n) → K) :=
@@ -108,29 +106,28 @@ theorem forall_dictionaryFacetVariable_nonneg_iff (y : Fin n → K) :
 @[expose] def dictionaryFacet (u : Fin (n + n)) : Set (Fin n → K) :=
   {y ∈ feasibleSet (1 / 10) n | liftDictionary y u = 0}
 
+theorem dictionaryFacet_facetIndex (j : Fin n × Bool) :
+    dictionaryFacet (K := K) (facetIndex n j) = singleBoundFace (1 / 10) j := by
+  unfold dictionaryFacet
+  simp only [← dictionaryFacetVariable_apply, dictionaryFacetVariable]
+  exact scaledFacetVariable_zero_face j (scale_pos (K := K) j.1).ne'
+
 /-- An original variable vanishes on the corresponding lower-bound facet. -/
 @[simp] theorem dictionaryFacet_castAdd (i : Fin n) :
     dictionaryFacet (K := K) (Fin.castAdd n i) = singleBoundFace (1 / 10) (i, false) := by
-  ext y
-  rw [dictionaryFacet, mem_ofPred_eq, liftDictionary_castAdd_eq_zero_iff]
-  simpa only [Bool.false_eq_true, ite_false]
-    using (mem_singleBoundFace_iff (ε := 1 / 10) (x := y) (i := i) (b := false)).symm
+  simpa only [facetIndex_false] using dictionaryFacet_facetIndex (K := K) (i, false)
 
 /-- An upper-row slack vanishes on the corresponding upper-bound facet. -/
 @[simp] theorem dictionaryFacet_natAdd (i : Fin n) :
     dictionaryFacet (K := K) (Fin.natAdd n i) = singleBoundFace (1 / 10) (i, true) := by
-  ext y
-  rw [dictionaryFacet, mem_ofPred_eq, liftDictionary_natAdd_eq_zero_iff]
-  simpa only [ite_true]
-    using (mem_singleBoundFace_iff (ε := 1 / 10) (x := y) (i := i) (b := true)).symm
+  simpa only [facetIndex_true] using dictionaryFacet_facetIndex (K := K) (i, true)
 
 /-- The variable basic for an endpoint choice vanishes on the opposite facet.
 In particular, the variable labeled `true` vanishes on the lower facet. -/
 @[simp] theorem dictionaryFacet_endpointBasicVariable (i : Fin n) (c : Bool) :
     dictionaryFacet (K := K) (endpointBasicVariable i c) = singleBoundFace (1 / 10) (i, !c) := by
-  cases c
-  · exact dictionaryFacet_natAdd i
-  · exact dictionaryFacet_castAdd i
+  simpa only [facetIndex_eq_endpointBasicVariable, Bool.not_not] using
+    dictionaryFacet_facetIndex (K := K) (i, !c)
 
 /-- Each facet is the zero set of a unique lifted dictionary variable on the cube. -/
 theorem isFacet_iff_existsUnique_dictionaryFacet {F : Set (Fin n → K)} :

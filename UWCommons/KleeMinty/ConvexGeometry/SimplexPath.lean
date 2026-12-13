@@ -111,6 +111,34 @@ theorem GeometricSimplexPath.toSimplexPath (h : GeometricSimplexPath P objective
     SimplexPath P objective facetVar path :=
   ⟨h.vertices, fun i => IsStrictSimplexStep.toIsSimplexStep (h.step i)⟩
 
+/-- Once a simplex path meets a strict path ending at an objective maximum,
+its remaining visits are consecutive visits of that strict path. -/
+theorem GeometricSimplexPath.eq_interval (h : GeometricSimplexPath P objective facetVar path)
+    (hmax : ∀ ⦃z⦄, z ∈ P → objective z ≤ objective (path (Fin.last length)))
+    {m : ℕ} {q : Fin (m + 1) → E} (hq : SimplexPath P objective facetVar q)
+    (start : Fin (length + 1)) (hstart : q 0 = path start) :
+    ∀ i, ∃ j : Fin (length + 1), j.val = start.val + i.val ∧ q i = path j := by
+  intro i
+  induction i using Fin.induction with
+  | zero => exact ⟨start, by simp, hstart⟩
+  | succ i ih =>
+    obtain ⟨j, hj, heq⟩ := ih
+    have hlt : j.val < length := by
+      by_contra! hge
+      have hjlast : j = Fin.last length := Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ j.isLt) hge)
+      have hstep := (hq.step i).objective_lt
+      rw [heq, hjlast] at hstep
+      exact hstep.not_ge (hmax (hq.vertices i.succ).1)
+    let k : Fin length := ⟨j, hlt⟩
+    refine ⟨k.succ, ?_, ?_⟩
+    · change j.val = start.val + i.val at hj
+      change j.val + 1 = start.val + (i.val + 1)
+      rw [hj, Nat.add_assoc]
+    · have hcast : k.castSucc = j := Fin.ext rfl
+      apply IsStrictSimplexStep.next_eq (h.step k)
+      rw [hcast, ← heq]
+      exact hq.step i
+
 /-- Klee and Minty's symmetric simplex path (§7, p. 172). The same facet
 variables make the forward path strict for the objective and the reverse
 path strict for its negation. -/

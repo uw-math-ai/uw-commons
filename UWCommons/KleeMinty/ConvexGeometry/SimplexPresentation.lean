@@ -241,13 +241,8 @@ theorem SimplexPresentation.segmentAdjacent_iff_existsUnique_enteringVariable
   have hface : IsExtreme K P F := by
     rw [hF, hregion]
     exact isExtreme_tightFace f c indices
-  have hconvex : Convex K P := hregion.symm ▸ TauCeti.convex_polyhedron
-  have hsegment : segment K a b ⊆ F := by
-    rw [segment_eq_image_lineMap]
-    rintro _ ⟨t, ht, rfl⟩
-    refine ⟨hconvex.lineMap_mem ha.1 hb.1 ht, fun j hj => ?_⟩
-    rw [AffineMap.apply_lineMap, haF.2 j hj, hbF.2 j hj]
-    simp
+  have hconvex : Convex K F := hF ▸ convex_tightFace f c indices
+  have hsegment : segment K a b ⊆ F := hconvex.segment_subset haF hbF
   let L := AffineMap.pi (fun j : {j : ι | facetVar j a = 0} => facetVar j.val)
   have hL : Function.Injective L := L.linear_injective_iff.mp (hP.activeLinear_bijective ha).1
   have hline {p q : E} {t : K} (hp : p ∈ F) (hq : q ∈ F)

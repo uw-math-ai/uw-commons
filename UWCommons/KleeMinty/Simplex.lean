@@ -2,12 +2,12 @@ module
 
 public import UWCommons.KleeMinty.DictionaryEdges
 public import UWCommons.KleeMinty.DictionaryFacets
-public import UWCommons.KleeMinty.GeometricSimplex
+public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 public import UWCommons.KleeMinty.NormalizedDictionary
 public import UWCommons.KleeMinty.Polytope
 public import UWCommons.KleeMinty.ReflectedPath
 import UWCommons.KleeMinty.FrontierEncoding
-import UWCommons.KleeMinty.FrontierPivot
+import UWCommons.KleeMinty.Simplex.FrontierPivot
 import UWCommons.KleeMinty.Hull
 import UWCommons.KleeMinty.PolyhedronAffineSpan
 import UWCommons.KleeMinty.ScaledSimplex
@@ -58,6 +58,7 @@ quantify over the whole normalized feasible set.
 
 public section
 
+open UWCommons.Simplex (dantzigStep_pivot_facts)
 open Set Matrix Cslib.Algorithms.Lean.Simplex UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty
@@ -171,13 +172,6 @@ open Cslib.Algorithms.Lean.Simplex.KleeMinty
 
 variable {n N : ℕ}
 
-/-- Before and at termination, a run with fuel `k` projects to the normalized
-basic solution of Frontier's dictionary indexed by `k`. -/
-theorem _root_.UWCommons.KleeMinty.normalizedVisit_eq_vertex {k : ℕ} (hk : k < 2 ^ n) :
-    normalizedVisit (K := K) n k = vertex (K := K) n k := by
-  rw [normalizedVisit_eq_frontier_dictionary, min_eq_left (by omega)]
-  rfl
-
 /-- The projected dictionary vertices are the Gray-code vertices in the same order. -/
 theorem _root_.UWCommons.KleeMinty.reflectedVertex_eq_dantzig_vertex (hN : N < 2 ^ n) :
     reflectedVertex (1 / 10) n N = vertex (K := K) n N :=
@@ -201,8 +195,9 @@ theorem vertex_injective (n : ℕ) : Function.Injective (fun i : Fin (2 ^ n) => 
   simpa only [reflectedVertex_eq_dantzig_vertex (Fin.isLt _)] using
     reflectedVertex_injective (K := K) tenth_nonneg tenth_lt_half n
 
-/-- Every geometric vertex occurs in the normalized run. -/
-theorem mem_extremePoints_iff_visit {y : Fin n → K} :
+/-- The cube's geometric vertices are exactly the projected indexed dictionaries.
+For the actual run from the slack start, see `NormalizedWorstCase.extreme_iff`. -/
+theorem mem_extremePoints_iff_indexed_vertex {y : Fin n → K} :
     y ∈ (feasibleSet (1 / 10 : K) n).extremePoints K ↔
       ∃ i : Fin (2 ^ n), vertex (K := K) n i = y := by
   simpa only [reflectedVertex_eq_dantzig_vertex (Fin.isLt _)] using
@@ -527,7 +522,7 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
       (P := fun {m} j => ∀ {y : Fin m → K}, FeasibleOver (1 / 10) y → y j = 0 → y = 0)
       (fun _ _ hy h => (last_eq_zero_iff Chvatal.tenth_pos hy).mp h) i hi hy hzero.symm
   extreme_iff _ := by
-    simpa only [normalizedVisit_eq_vertex (Fin.isLt _)] using Chvatal.mem_extremePoints_iff_visit
+    simpa only [normalizedVisit_eq_vertex (Fin.isLt _)] using Chvatal.mem_extremePoints_iff_indexed_vertex
   distinct := by
     simpa only [normalizedVisit_eq_vertex (Fin.isLt _)] using Chvatal.vertex_injective n
   polytope := by
@@ -537,7 +532,7 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
     simp only [mem_range]
     rw [← mem_extremePoints_iff Chvatal.tenth_nonneg Chvatal.tenth_lt_half]
     simpa only [normalizedVisit_eq_vertex (Fin.isLt _)] using
-      (Chvatal.mem_extremePoints_iff_visit (n := n) (y := y))
+      (Chvatal.mem_extremePoints_iff_indexed_vertex (n := n) (y := y))
   nonbasic_ray k {u} hu := by
     rw [normalizedVisit_eq_vertex k.isLt]
     exact Chvatal.nonbasic_ray_ends_at_unique_neighbor k.isLt hu
@@ -639,6 +634,53 @@ theorem isGreatest_normalized_simplex_path_length (n : ℕ) :
   rw [ncard_extremePoints Chvatal.tenth_nonneg Chvatal.tenth_lt_half] at hlt
   omega
 
+/-- Starting at any visited vertex, every simplex path for the normalized
+objective follows the corresponding interval of the run. Its length is at most
+the number of pivots remaining from that vertex. -/
+theorem simplexPath_eq_normalizedVisit_add {n length : ℕ}
+    {path : Fin (length + 1) → Fin (n + 1) → K}
+    (h : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
+      (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable path)
+    (a : Fin (2 ^ (n + 1) - 1 + 1)) (hstart : path 0 = normalizedVisit (K := K) (n + 1) a) :
+    a.val + length ≤ 2 ^ (n + 1) - 1 ∧
+      ∀ i, path i = normalizedVisit (K := K) (n + 1) (a.val + i.val) := by
+  have hmax ⦃y : Fin (n + 1) → K⦄ (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
+      y (Fin.last n) ≤ normalizedVisit (K := K) (n + 1) (2 ^ (n + 1) - 1) (Fin.last n) :=
+    (normalized_dantzig_worst_case (n + 1)).last_le_terminal (Fin.last n) (by simp) hy
+  have hinterval := GeometricSimplexPath.eq_interval
+    (normalized_hamiltonian_simplex_path (K := K) n).toGeometricSimplexPath hmax h a hstart
+  obtain ⟨j, hj, _⟩ := hinterval (Fin.last length)
+  refine ⟨hj ▸ Nat.le_of_lt_succ j.isLt, fun i => ?_⟩
+  obtain ⟨j, hj, heq⟩ := hinterval i
+  simpa only [hj] using (heq : path i = normalizedVisit (K := K) (n + 1) j.val)
+
+/-- With the same facet variables and the negated objective, every simplex
+path from a visited vertex follows the run backward. It has at most the
+starting index many steps before reaching the origin. -/
+theorem simplexPath_eq_normalizedVisit_sub {n length : ℕ}
+    {path : Fin (length + 1) → Fin (n + 1) → K}
+    (h : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
+      (-(LinearMap.proj (Fin.last n)).toAffineMap) dictionaryFacetVariable path)
+    (a : Fin (2 ^ (n + 1) - 1 + 1)) (hstart : path 0 = normalizedVisit (K := K) (n + 1) a) :
+    length ≤ a.val ∧ ∀ i, path i = normalizedVisit (K := K) (n + 1) (a.val - i.val) := by
+  have hreverse := (symmetricSimplexPath_iff.mp (normalized_symmetricSimplexPath (K := K) n)).2
+  have hmax ⦃y : Fin (n + 1) → K⦄ (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
+      -y (Fin.last n) ≤
+        -normalizedVisit (K := K) (n + 1) (Fin.last (2 ^ (n + 1) - 1)).rev (Fin.last n) := by
+    rw [Fin.rev_last, Fin.val_zero, (normalized_dantzig_worst_case (n + 1)).start, Pi.zero_apply, neg_zero]
+    exact neg_nonpos.mpr ((mem_feasibleSet.mp hy).mem_unitInterval_of_nonneg Chvatal.tenth_nonneg (Fin.last n)).1
+  have hinterval := hreverse.eq_interval hmax h a.rev (by simpa using hstart)
+  obtain ⟨j, hj, _⟩ := hinterval (Fin.last length)
+  have ha := a.isLt
+  have hjlt := j.isLt
+  simp only [Fin.val_rev, Fin.val_last] at hj
+  refine ⟨by omega, fun i => ?_⟩
+  obtain ⟨k, hk, heq⟩ := hinterval i
+  change path i = normalizedVisit (K := K) (n + 1) k.rev.val at heq
+  rw [heq, Fin.val_rev, hk, Fin.val_rev]
+  congr 1
+  omega
+
 /-- For the normalized objective and dictionary facet variables, every geometric
 simplex path starting at the origin is a prefix of the projected run. The
 definition of a simplex path here permits ties. Strictness of the projected
@@ -648,15 +690,8 @@ theorem simplexPath_eq_normalizedVisit {n length : ℕ} {path : Fin (length + 1)
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable path)
     (hstart : path 0 = 0) :
     length ≤ 2 ^ (n + 1) - 1 ∧ ∀ i, path i = normalizedVisit (K := K) (n + 1) i := by
-  have hle := (isGreatest_normalized_simplex_path_length (K := K) n).2 ⟨_, _, _, path, h⟩
-  refine ⟨hle, fun i => ?_⟩
-  induction i using Fin.induction with
-  | zero => exact hstart.trans (normalized_dantzig_worst_case (n + 1)).start.symm
-  | succ j ih =>
-    have hj : j.val < 2 ^ (n + 1) - 1 := j.isLt.trans_le hle
-    have hstep := h.step j
-    rw [ih] at hstep
-    exact IsStrictSimplexStep.next_eq ((normalized_hamiltonian_simplex_path (K := K) n).step ⟨j, hj⟩) hstep
+  simpa only [Fin.val_zero, zero_add] using simplexPath_eq_normalizedVisit_add h 0
+    (hstart.trans (normalized_dantzig_worst_case (n + 1)).start.symm)
 
 /-- For the specified facet variables, a simplex path from the origin can
 be extended exactly when its length falls short of the exponential count.

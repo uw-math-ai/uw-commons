@@ -1,6 +1,6 @@
 module
 
-public import UWCommons.KleeMinty.RealSimplex
+public import UWCommons.KleeMinty.ConvexGeometry.RealSimplex
 import UWCommons.KleeMinty.RealPolytope
 import UWCommons.KleeMinty.Simplex
 
@@ -17,7 +17,10 @@ between dimensions is established separately by
 `abs_reflectedFacetGradient_last_lt_scaled_prefix`. The path length proves
 equation (36) of Klee and Minty, *How Good Is the Simplex Algorithm?*,
 *Inequalities III* (1972), §8, p. 174, and also bounds the increasing-path
-height introduced in §2.
+height introduced in §2. In the paper's notation the full claim (36) is
+`Ξ(d, 2d) ≥ 2 ^ d - 1` for every positive dimension `d`, where `Ξ(d, m)`
+maximizes simplex-path length over simple real `d`-polytopes with `m` facets,
+affine facet presentations, and nonconstant affine objectives.
 -/
 
 public section

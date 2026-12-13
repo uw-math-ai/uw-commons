@@ -19,7 +19,7 @@ therefore fails on the diagonal for all sufficiently large `m`.
 
 public section
 
-open Filter
+open Filter UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty
 

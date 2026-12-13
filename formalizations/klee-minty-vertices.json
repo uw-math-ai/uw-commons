@@ -11,8 +11,13 @@
           "file": "UWCommons/KleeMinty/Hull.lean"
         },
         {
-          "reference": "§§2 and 4, pp. 160 and 162–163. The vertices of the explicit successive-interval cube are precisely the feasible points with one tight bound per coordinate. The forward direction uses Mathlib's extreme-point inclusion for convex hulls, and the converse uses Tau Ceti's active-normal characterization.",
+          "reference": "§§2 and 4, pp. 160 and 162–163. The extreme points of the explicit successive-interval cube are precisely the points obtained by recursively choosing one endpoint in each coordinate. The forward direction uses Mathlib's convex-hull extreme-point inclusion, and the converse uses Tau Ceti's active-normal characterization.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.mem_extremePoints_iff",
+          "file": "UWCommons/KleeMinty/Vertices.lean"
+        },
+        {
+          "reference": "§§2 and 4, pp. 160 and 162–163. At a recursively chosen endpoint vertex, a coordinate bound is tight exactly when it is the chosen bound.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.tight_endpointPoint_iff",
           "file": "UWCommons/KleeMinty/Vertices.lean"
         },
         {
@@ -24,6 +29,11 @@
           "reference": "§§2 and 4, pp. 160 and 162–163. Two vertices of the explicit cube span an edge exactly when their endpoint choices differ in one coordinate.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.adjacent_iff_exists_choices",
           "file": "UWCommons/KleeMinty/Graph.lean"
+        },
+        {
+          "reference": "§4, pp. 162–163, a consequence of the combinatorial equivalence with the cube. The geometric graph has d · 2^(d−1) unoriented edges, using PaperLib’s hypercube edge count.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.card_geometric_edges",
+          "file": "UWCommons/KleeMinty/HypercubeGraph.lean"
         },
         {
           "reference": "§2, p. 160, specialized to the explicit cube in §4. The one-dimensional faces are precisely the segments joining adjacent vertices.",
@@ -86,19 +96,19 @@
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
-          "reference": "§4, pp. 162–164, with the definition of height in §2, p. 161. The greatest increasing edge-path length on this explicit d-cube is 2^d − 1 when the maximum ranges over all linear objectives. The last coordinate attains it.",
+          "reference": "§4, pp. 162–164, with height defined in §2, p. 161. For d > 0 the greatest increasing edge-path length on this explicit d-cube is 2^d − 1 over all linear objectives, attained by the last coordinate.",
           "declaration": "UWCommons.KleeMinty.isGreatest_increasingEdgePath_length",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
           "reference": "§§2 and 7, pp. 160 and 170–171. A simple real polytope of class (d, m) has one affine variable per facet, reusing PaperLib's irredundant halfspace representation and unique facet indices.",
           "declaration": "UWCommons.ConvexGeometry.SimpleRealPolytope.exists_simplexPresentation",
-          "file": "UWCommons/KleeMinty/SimpleRealPolytope.lean"
+          "file": "UWCommons/KleeMinty/ConvexGeometry/SimpleRealPolytope.lean"
         },
         {
           "reference": "§§2 and 7, pp. 160 and 170–171. A polytopal simplex presentation on d real coordinates with m affine facet variables belongs to the class (d, m).",
           "declaration": "UWCommons.ConvexGeometry.SimplexPresentation.simpleRealPolytope",
-          "file": "UWCommons/KleeMinty/SimpleRealPolytope.lean"
+          "file": "UWCommons/KleeMinty/ConvexGeometry/SimpleRealPolytope.lean"
         },
         {
           "reference": "§7, pp. 170–171. The affine facet-variable map embeds a presented region with a vertex as the intersection of a d-dimensional affine subspace and the nonnegative orthant.",
@@ -131,7 +141,7 @@
           "file": "UWCommons/KleeMinty/ConvexGeometry/GeometricSimplex.lean"
         },
         {
-          "reference": "§4, p. 163, and §7, p. 173, the two lifts preceding (31) and the scaling in (32)–(33). Positive coordinate weights leave the feasible region unchanged and give one affine variable per facet. The upper variable vanishes at the displayed upper lift, using the upper bound 1 − ε x_prev.",
+          "reference": "§4, p. 163, and §7, p. 173, the lifts preceding (31) and the positive weighting in (32)–(33). The variables are the positively scaled lower and upper slacks. The upper slack uses the displayed upper lift and the upper bound 1 − ε x_prev from §4.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.simplexPresentation_scaledFacetVariable",
           "file": "UWCommons/KleeMinty/ScaledFacetPresentation.lean"
         },
@@ -146,7 +156,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, pp. 172–173. Specialization of the construction for (29) to the explicit successive-interval cubes of §4. The full reflected path (31) is strict in both directions for opposite objectives and the same weights ε^(−2i).",
+          "reference": "§7, equation (29), p. 172, specialized to the explicit successive-interval cube family in §4, p. 163. The reflected path (31), p. 173, is strict in both directions for opposite objectives and the same weights ε^(−2i).",
           "declaration": "UWCommons.KleeMinty.reflected_symmetricSimplexPath",
           "file": "UWCommons/KleeMinty/ScaledSimplex.lean"
         },
@@ -161,8 +171,13 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, pp. 171–172, applied to Frontier's normalized Chvátal instance. With the prescribed objective and facet variables, any geometric simplex path from the origin is a prefix of the normalized run.",
-          "declaration": "UWCommons.KleeMinty.simplexPath_eq_normalizedVisit",
+          "reference": "§7, pp. 171–172, applied to the normalized realization of (31), p. 173. Any simplex path starting at an indexed vertex follows the corresponding forward interval of the projected run, including under a rule allowing ties.",
+          "declaration": "UWCommons.KleeMinty.simplexPath_eq_normalizedVisit_add",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
+          "reference": "§7, pp. 172–173, the reverse direction of the symmetric path (31) for the normalized Chvátal instance. With the opposite objective and the same facet variables, any simplex path from an indexed vertex visits consecutive vertices in reverse order.",
+          "declaration": "UWCommons.KleeMinty.simplexPath_eq_normalizedVisit_sub",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
@@ -177,13 +192,13 @@
         },
         {
           "reference": "§2, p. 161, and §7, p. 172. The class heights satisfy Ξₛ(d, m) ≤ Ξ(d, m), with empty length sets assigned zero in Lean.",
-          "declaration": "UWCommons.KleeMinty.realSymmetricSimplexHeight_le_realSimplexHeight",
-          "file": "UWCommons/KleeMinty/RealSimplex.lean"
+          "declaration": "UWCommons.ConvexGeometry.realSymmetricSimplexHeight_le_realSimplexHeight",
+          "file": "UWCommons/KleeMinty/ConvexGeometry/RealSimplex.lean"
         },
         {
           "reference": "§2, pp. 160–161. The class heights satisfy Ξ(d, m) ≤ H(d, m), with empty length sets assigned zero in Lean.",
-          "declaration": "UWCommons.KleeMinty.realSimplexHeight_le_realIncreasingHeight",
-          "file": "UWCommons/KleeMinty/RealSimplex.lean"
+          "declaration": "UWCommons.ConvexGeometry.realSimplexHeight_le_realIncreasingHeight",
+          "file": "UWCommons/KleeMinty/ConvexGeometry/RealSimplex.lean"
         },
         {
           "reference": "§7, pp. 172–173, cube instance of the reflected order (31), and §8, p. 174, (36). For every positive d a simple real d-polytope with 2d facets has a Hamiltonian simplex path of length 2^d − 1 that is strict in both directions for opposite objectives in the same facet-variable units. The proof uses normalized_symmetricSimplexPath and the exact gradient magnitudes in abs_reflectedFacetGradient_flipChoice. The comparison (33) is proved separately.",
@@ -227,62 +242,62 @@
       "source": "https://books.google.com/books?vid=ISBN9780716715870",
       "results": [
         {
-          "reference": "Derived from pinned Frontier's kleeMintyMatrix and kleeMintyRhs for its encoding of the Chapter 4 example. The inverse of normalization in every positive coordinate takes the difference of consecutive rescaled coordinates. The initial coordinate is covered by denormalize_zero.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's kleeMintyMatrix and kleeMintyRhs. The inverse of normalization in every positive coordinate takes the difference of consecutive rescaled coordinates. The initial coordinate is covered by denormalize_zero.",
           "declaration": "UWCommons.KleeMinty.Chvatal.denormalize_succ",
           "file": "UWCommons/KleeMinty/Normalization.lean"
         },
         {
-          "reference": "Derived from pinned Frontier's kleeMintyMatrix and kleeMintyRhs for its encoding of the Chapter 4 example. The triangular system with weights 10^(i−j) and upper bounds 100^i is feasible exactly when its normalized image lies in the successive-interval cube with ε = 1/10.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's kleeMintyMatrix and kleeMintyRhs. The triangular system with weights 10^(i−j) and upper bounds 100^i is feasible exactly when its normalized image lies in the successive-interval cube with ε = 1/10.",
           "declaration": "UWCommons.KleeMinty.Chvatal.chvatalFeasible_iff",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
         {
-          "reference": "Derived from pinned Frontier's kleeMintyMatrix and kleeMintyRhs for its encoding of the Chapter 4 example. The triangular linear equivalence sends the matrix feasible region onto the normalized successive-interval cube.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's kleeMintyMatrix and kleeMintyRhs. The triangular linear equivalence sends the matrix feasible region onto the normalized successive-interval cube.",
           "declaration": "UWCommons.KleeMinty.Chvatal.normalization_image_feasibleSet",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
         {
-          "reference": "Derived from pinned Frontier's kleeMintyObj for its encoding of the Chapter 4 example. In dimension d > 0 the encoded objective is exactly 100^(d−1) times the last normalized coordinate.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's kleeMintyObj. In dimension d > 0 the encoded objective is exactly 100^(d−1) times the last normalized coordinate.",
           "declaration": "UWCommons.KleeMinty.Chvatal.kleeMintyObj_eq_scale_mul_last",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
         {
-          "reference": "Derived from pinned Frontier's kleeMintyMatrix and slackDictionary for its encoding of the Chapter 4 example. Each geometric facet is the zero set of exactly one lifted original coordinate or slack, in the sense of Klee–Minty §7, p. 171.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's kleeMintyMatrix and slackDictionary. Each geometric facet is the zero set of exactly one lifted original coordinate or slack, in the sense of Klee–Minty §7, p. 171.",
           "declaration": "UWCommons.KleeMinty.Chvatal.isFacetOf_iff_existsUnique_dictionaryFacet",
           "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
         },
         {
-          "reference": "Derived from pinned Frontier's dantzigRun_kleeMinty for its encoding of the Chapter 4 example. Projecting the basic solution of the actual slack-start run gives the indexed vertex up to the terminal index and stays there with additional fuel.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's dantzigRun_kleeMinty. Projecting the basic solution of the actual slack-start run gives the indexed vertex up to the terminal index and stays there with additional fuel.",
           "declaration": "UWCommons.KleeMinty.normalizedVisit_eq_frontier_dictionary",
           "file": "UWCommons/KleeMinty/NormalizedDictionary.lean"
         },
         {
-          "reference": "Derived from pinned Frontier's KleeMinty.dict and KleeMinty.mem_dict_basis for its encoding of the Chapter 4 example. Each indexed dictionary projects to the corresponding reflected vertex, matching the reflected order of Klee–Minty (31), p. 173.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's KleeMinty.dict and KleeMinty.mem_dict_basis. Each indexed dictionary projects to the corresponding reflected vertex, matching the reflected order of Klee–Minty (31), p. 173.",
           "declaration": "UWCommons.KleeMinty.reflectedVertex_eq_dantzig_vertex",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "Derived from pinned Frontier's KleeMinty.dantzigStep_dict and KleeMinty.pivot_dict for its encoding of the Chapter 4 example. Varying the entering nonbasic variable from zero to the pivot ratio sweeps the whole corresponding normalized edge.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's KleeMinty.dantzigStep_dict and KleeMinty.pivot_dict. Varying the entering nonbasic variable from zero to the pivot ratio sweeps the whole corresponding normalized edge.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_sweeps_edge",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "Derived from pinned Frontier's KleeMinty.dict and KleeMinty.mem_dict_basis for its encoding of the Chapter 4 example. At every indexed dictionary each nonbasic variable parametrizes an incident normalized edge. Its feasible parameters run from zero to its value at the unique adjacent vertex, in the sense of Klee–Minty §7, p. 171.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's KleeMinty.dict and KleeMinty.mem_dict_basis. At every indexed dictionary each nonbasic variable parametrizes an incident normalized edge. Its feasible parameters run from zero to its value at the unique adjacent vertex, in the sense of Klee–Minty §7, p. 171.",
           "declaration": "UWCommons.KleeMinty.Chvatal.nonbasic_ray_ends_at_unique_neighbor",
           "file": "UWCommons/KleeMinty/DictionaryEdges.lean"
         },
         {
-          "reference": "Derived from pinned Frontier's KleeMinty.blandLeaving_dict and KleeMinty.dict_coeff for its encoding of the Chapter 4 example. At each actual nonterminal pivot the leaving row has a positive minimum ratio strictly smaller than any competing eligible row.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's KleeMinty.blandLeaving_dict and KleeMinty.dict_coeff. At each actual nonterminal pivot the leaving row has a positive minimum ratio strictly smaller than any competing eligible row.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_strictly_minimizes_ratio",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "Derived from pinned Frontier's KleeMinty.dantzigEntering_dict and KleeMinty.dict_objCoeff for its encoding of the Chapter 4 example. Along the selected edge the lifted entering variable increases strictly. The nonbasic gradient of Klee–Minty §7, p. 171, is positive and strictly larger than every alternative.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's KleeMinty.dantzigEntering_dict and KleeMinty.dict_objCoeff. Along the selected edge the lifted entering variable increases strictly. The nonbasic gradient of Klee–Minty §7, p. 171, is positive and strictly larger than every alternative.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_strictly_maximizes_nonbasic_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "Derived from pinned Frontier's KleeMinty.dantzigEntering_dict and KleeMinty.dict_objCoeff for its encoding of the Chapter 4 example. At every preterminal dictionary the slope of the normalized objective per unit of the actual entering variable is positive and strictly larger than those of all other nonbasic rays. This is the dictionary counterpart of Klee–Minty §7, pp. 171–172.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's KleeMinty.dantzigEntering_dict and KleeMinty.dict_objCoeff. At every preterminal dictionary the slope of the normalized objective per unit of the actual entering variable is positive and strictly larger than those of all other nonbasic rays. This is the dictionary counterpart of Klee–Minty §7, pp. 171–172.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_strictly_maximizes_ray_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         }

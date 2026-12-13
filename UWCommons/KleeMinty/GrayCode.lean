@@ -34,29 +34,44 @@ private theorem reflectedChoices_xor_mask (N : ℕ) (i : Fin n) :
       Bool.xor_false, Function.update_of_ne hji]
     rfl
 
-/-- The reflected index of the neighbor that flips coordinate `i` is obtained by
-complementing all binary index bits through `i`. It is later in the order
-exactly when bit `i` of the starting index is zero. -/
-theorem exists_reflectedChoices_flipChoice (N : Fin (2 ^ n)) (i : Fin n) :
-    ∃ M : Fin (2 ^ n), reflectedChoices n M =
-      Function.update (reflectedChoices n N) i (!reflectedChoices n N i) ∧
-      (N < M ↔ N.val.testBit i = false) := by
+/-- The index of the neighbor that flips choice `i`, computed by complementing
+the binary index bits from zero through `i`. -/
+@[expose] def reflectedNeighborIndex (N : Fin (2 ^ n)) (i : Fin n) : Fin (2 ^ n) := by
   have hmask : 2 ^ (i.val + 1) - 1 < 2 ^ n := by
     have hle : (2 : ℕ) ^ (i.val + 1) ≤ 2 ^ n := Nat.pow_le_pow_right (by decide) i.isLt
     have hpos := Nat.two_pow_pos (i.val + 1)
     omega
-  let M : Fin (2 ^ n) := ⟨N.val ^^^ (2 ^ (i.val + 1) - 1), Nat.xor_lt_two_pow N.isLt hmask⟩
-  refine ⟨M, reflectedChoices_xor_mask N i, ?_⟩
-  have hbit : M.val.testBit i = !N.val.testBit i := by
-    simp [M, Nat.testBit_xor, Nat.testBit_two_pow_sub_one]
-  have hagree (j : ℕ) (hj : i.val < j) : N.val.testBit j = M.val.testBit j := by
-    simp [M, Nat.testBit_xor, Nat.testBit_two_pow_sub_one, show ¬j < i.val + 1 by omega]
+  exact ⟨N.val ^^^ (2 ^ (i.val + 1) - 1), Nat.xor_lt_two_pow N.isLt hmask⟩
+
+@[simp] theorem reflectedNeighborIndex_val (N : Fin (2 ^ n)) (i : Fin n) :
+    (reflectedNeighborIndex N i).val = N.val ^^^ (2 ^ (i.val + 1) - 1) := rfl
+
+theorem reflectedChoices_neighborIndex (N : Fin (2 ^ n)) (i : Fin n) :
+    reflectedChoices n (reflectedNeighborIndex N i) =
+      Function.update (reflectedChoices n N) i (!reflectedChoices n N i) :=
+  reflectedChoices_xor_mask N i
+
+/-- A neighbor is later in the reflected order exactly when bit `i` of the
+starting index is zero. -/
+theorem lt_reflectedNeighborIndex_iff (N : Fin (2 ^ n)) (i : Fin n) :
+    N < reflectedNeighborIndex N i ↔ N.val.testBit i = false := by
+  have hbit : (reflectedNeighborIndex N i).val.testBit i = !N.val.testBit i := by
+    simp [Nat.testBit_xor, Nat.testBit_two_pow_sub_one]
+  have hagree (j : ℕ) (hj : i.val < j) :
+      N.val.testBit j = (reflectedNeighborIndex N i).val.testBit j := by
+    simp [Nat.testBit_xor, Nat.testBit_two_pow_sub_one, show ¬j < i.val + 1 by omega]
   cases h : N.val.testBit i
   · rw [h, Bool.not_false] at hbit
     exact iff_of_true (Nat.lt_of_testBit i h hbit hagree) rfl
   · rw [h, Bool.not_true] at hbit
     exact iff_of_false (not_lt_of_gt (Nat.lt_of_testBit i hbit h fun j hj => (hagree j hj).symm))
       Bool.false_ne_true.symm
+
+theorem exists_reflectedChoices_flipChoice (N : Fin (2 ^ n)) (i : Fin n) :
+    ∃ M : Fin (2 ^ n), reflectedChoices n M =
+      Function.update (reflectedChoices n N) i (!reflectedChoices n N i) ∧
+      (N < M ↔ N.val.testBit i = false) :=
+  ⟨reflectedNeighborIndex N i, reflectedChoices_neighborIndex N i, lt_reflectedNeighborIndex_iff N i⟩
 
 /-- Incrementing the index flips the endpoint at its lowest zero bit. -/
 theorem reflectedChoices_succ_of_lowest_zero {N : ℕ} {i : Fin n} (hi : N.testBit i = false)

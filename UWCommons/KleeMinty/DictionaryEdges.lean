@@ -1,10 +1,11 @@
 module
 
 public import UWCommons.KleeMinty.DictionaryBasis
-public import UWCommons.KleeMinty.HypercubeGraph
+public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.Pivot
 import UWCommons.KleeMinty.DictionaryFacets
 import UWCommons.KleeMinty.FrontierEncoding
+import UWCommons.KleeMinty.HypercubeGraph
 
 /-!
 # Edges of the normalized Chvátal dictionaries
@@ -25,9 +26,6 @@ open DeformedCube
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {n N : ℕ}
-
-/-- The normalized basic point of the dictionary with index `N`. -/
-@[expose] def vertex (n N : ℕ) : Fin n → K := dictionaryPoint (vertexDictionary (K := K) n N)
 
 /-- The actual basic solution satisfies the endpoint bound encoded by each Gray bit. -/
 theorem vertex_eq_endpointPoint (hN : N < 2 ^ n) :

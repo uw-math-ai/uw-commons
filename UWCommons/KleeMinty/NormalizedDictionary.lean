@@ -145,6 +145,9 @@ theorem value_eq_scale_mul_projectDictionary_last {D : Dictionary (Fin ((n + 1) 
 @[expose] def dictionaryPoint (D : Dictionary (Fin (n + n)) K) : Fin n → K :=
   projectDictionary n D.basicSolution
 
+/-- The normalized basic point of the dictionary with index `N`. -/
+@[expose] def Chvatal.vertex (n N : ℕ) : Fin n → K := dictionaryPoint (vertexDictionary (K := K) n N)
+
 /-- The normalized basic point returned by Frontier's `runWith dantzigStep`
 from the slack dictionary with the given pivot budget. After termination it
 is the terminal point. -/
@@ -162,6 +165,13 @@ theorem normalizedVisit_eq_frontier_dictionary (n fuel : ℕ) :
   split_ifs with h
   · rw [min_eq_left h.le]
   · rw [min_eq_right (Nat.le_of_not_gt h)]
+
+/-- Before and at termination, a run with fuel `k` projects to the normalized
+basic solution of Frontier's dictionary indexed by `k`. -/
+theorem normalizedVisit_eq_vertex {k : ℕ} (hk : k < 2 ^ n) :
+    normalizedVisit (K := K) n k = vertex (K := K) n k := by
+  rw [normalizedVisit_eq_frontier_dictionary, min_eq_left (by omega)]
+  rfl
 
 theorem feasible_dictionaryPoint {D : Dictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) (hfeas : D.Feasible) :
