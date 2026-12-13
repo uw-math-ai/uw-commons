@@ -3,6 +3,7 @@ module
 public import TauCeti.Analysis.Convex.Polyhedron.Extreme
 public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
 public import UWCommons.KleeMinty.Bounds
+import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
 
 /-!
 # Half-space description of the Klee–Minty deformed cube
@@ -60,6 +61,16 @@ theorem feasibleSet_eq_polyhedron :
   ext x
   rw [mem_feasibleSet, feasible_iff_bounds, TauCeti.mem_polyhedron, Prod.forall]
   simp [Bool.forall_bool, mem_Icc, constraintNormal, constraintThreshold, le_sub_iff_add_le]
+
+/-- A feasible point can be extended away from any point satisfying its active bounds.
+This places it in the open segment from that point to a feasible point. -/
+theorem exists_mem_openSegment_of_activeBounds_subset {x y : Fin n → K}
+    (hx : x ∈ feasibleSet ε n)
+    (hy : TauCeti.activeSet (constraintNormal ε) constraintThreshold x ⊆
+      TauCeti.activeSet (constraintNormal ε) constraintThreshold y) :
+    ∃ z ∈ feasibleSet ε n, x ∈ openSegment K y z := by
+  rw [feasibleSet_eq_polyhedron] at hx ⊢
+  exact UWCommons.ConvexGeometry.exists_mem_openSegment_of_activeSet_subset hx hy
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- An active constraint means the coordinate equals its selected endpoint. -/

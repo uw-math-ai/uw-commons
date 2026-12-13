@@ -35,7 +35,7 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 private theorem eventually_lt_pivot_count (C d : ℕ) :
     ∀ᶠ n : ℕ in atTop, C * (n + 1) ^ d < 2 ^ n - 1 := by
   let p : Polynomial ℝ := Polynomial.C (C : ℝ) * (Polynomial.X + 1) ^ d
-  filter_upwards [eventually_polynomial_lt_pivot_count p] with n hn
+  filter_upwards [eventually_polynomial_lt_two_pow_sub_one p] with n hn
   simp only [p, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow,
     Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_one] at hn
   exact_mod_cast hn
@@ -77,7 +77,7 @@ theorem eventually_bivariate_polynomial_fuel_exhausted (p : MvPolynomial (Fin 2)
         ∀ f : ℕ, (f : ℝ) ≤ budget →
           (initialDictionary (K := K) n).dantzigRun f = .outOfFuel (Chvatal.vertexDictionary n f) := by
   let q := MvPolynomial.eval₂Hom Polynomial.C ![Polynomial.X, 2 * Polynomial.X] p
-  filter_upwards [eventually_polynomial_lt_pivot_count q] with n hn
+  filter_upwards [eventually_polynomial_lt_two_pow_sub_one q] with n hn
   rw [eval_sizePolynomial] at hn
   refine ⟨hn, fun f hf => ?_⟩
   have hlt : f < 2 ^ n - 1 := by exact_mod_cast hf.trans_lt hn

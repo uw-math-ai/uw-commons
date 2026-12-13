@@ -156,12 +156,12 @@
           "file": "UWCommons/KleeMinty/RealSimplex.lean"
         },
         {
-          "reference": "§7, pp. 172–173, cube instance of the construction for (29) with the reflected order (31) and gradient separation (33), and §8, p. 174, (36). For every positive d a simple real d-polytope with 2d facets has a Hamiltonian simplex path of length 2^d − 1 that is strict in both directions for opposite objectives in the same facet-variable units.",
+          "reference": "§7, pp. 172–173, cube instance of the reflected order (31), and §8, p. 174, (36). For every positive d a simple real d-polytope with 2d facets has a Hamiltonian simplex path of length 2^d − 1 that is strict in both directions for opposite objectives in the same facet-variable units. The proof uses normalized_symmetricSimplexPath and the exact gradient magnitudes in abs_reflectedFacetGradient_flipChoice. The comparison (33) is proved separately.",
           "declaration": "UWCommons.KleeMinty.real_symmetric_simplex_path_lower_bound",
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
         {
-          "reference": "§7, pp. 172–173, by iterating the construction for (29) on the explicit cube family. The symmetric height Ξₛ(d, 2d) is at least 2^d − 1 for every positive d.",
+          "reference": "§7, pp. 172–173, the reflected construction (31) on the explicit cube family. The symmetric height Ξₛ(d, 2d) is at least 2^d − 1 for every positive d.",
           "declaration": "UWCommons.KleeMinty.two_pow_sub_one_le_realSymmetricSimplexHeight",
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
@@ -239,7 +239,7 @@
         {
           "reference": "Derived from pinned Frontier's KleeMinty.dict and KleeMinty.mem_dict_basis for its encoding of the Chapter 4 example. At every indexed dictionary each nonbasic variable parametrizes an incident normalized edge. Its feasible parameters run from zero to its value at the unique adjacent vertex, in the sense of Klee–Minty §7, p. 171.",
           "declaration": "UWCommons.KleeMinty.Chvatal.nonbasic_ray_ends_at_unique_neighbor",
-          "file": "UWCommons/KleeMinty/Simplex.lean"
+          "file": "UWCommons/KleeMinty/DictionaryEdges.lean"
         },
         {
           "reference": "Derived from pinned Frontier's KleeMinty.blandLeaving_dict and KleeMinty.dict_coeff for its encoding of the Chapter 4 example. At each actual nonterminal pivot the leaving row has a positive minimum ratio strictly smaller than any competing eligible row.",

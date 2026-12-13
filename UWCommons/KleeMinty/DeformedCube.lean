@@ -231,8 +231,9 @@ theorem feasible_succ_iff (ε : ℚ) {n : ℕ} {x : Fin (n + 1) → ℚ} :
   feasibleOver_succ_iff ε
 
 /-- The rational endpoint constructor. Numeric literals for the parameter and
-the coordinates are inferred as rational numbers. -/
-abbrev endpointPoint (ε : ℚ) : {n : ℕ} → (Fin n → Bool) → (Fin n → ℚ) :=
+the coordinates are inferred as rational numbers. The separate definition keeps
+the rational simp rules specific to this constructor. -/
+@[expose] def endpointPoint (ε : ℚ) : {n : ℕ} → (Fin n → Bool) → (Fin n → ℚ) :=
   endpointPointOver ε
 
 /-- At the first coordinate the rational endpoint choices give zero and one. -/

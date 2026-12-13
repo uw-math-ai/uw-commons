@@ -10,7 +10,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Powerset
-import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
+import UWCommons.KleeMinty.ConvexGeometry.Polyhedron.AffineSpan
 import UWCommons.KleeMinty.ConvexGeometry.AffineInequalities
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
 
@@ -239,14 +239,14 @@ theorem SimplexPresentation.segmentAdjacent_iff_existsUnique_enteringVariable
   let c := fun j => -facetVar j 0
   have hregion : P = TauCeti.polyhedron f c :=
     eq_affine_polyhedron hP.presentation
-  have hF : F = {p ∈ TauCeti.polyhedron f c | indices ⊆ TauCeti.activeSet f c p} := by
+  have hF : F = tightFace f c indices := by
     ext p
-    simp only [F, mem_ofPred_eq, ← hregion, Set.subset_def]
+    simp only [F, tightFace, mem_ofPred_eq, ← hregion, Set.subset_def]
     exact and_congr_right fun _ => forall_congr' fun _ =>
       imp_congr_right fun _ => mem_affine_activeSet_iff.symm
   have hface : IsExtreme K P F := by
     rw [hF, hregion]
-    exact TauCeti.isExtreme_polyhedron_inter_setOf_subset_activeSet indices
+    exact isExtreme_tightFace f c indices
   have hconvex : Convex K P := hregion.symm ▸ TauCeti.convex_polyhedron
   have hsegment : segment K a b ⊆ F := by
     rw [segment_eq_image_lineMap]

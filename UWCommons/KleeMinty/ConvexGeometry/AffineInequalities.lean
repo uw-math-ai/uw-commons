@@ -18,8 +18,8 @@ private theorem mem_affine_polyhedron_iff (z : E) :
       ∀ u, 0 ≤ facetVar u z := by
   rw [TauCeti.mem_polyhedron]
   refine forall_congr' fun u => ?_
-  rw [show (facetVar u).linear z = facetVar u z - facetVar u 0 by
-    simpa only [vsub_eq_sub, sub_zero] using (facetVar u).linear_apply_vsub z 0,
+  rw [show (facetVar u).linear z = facetVar u z - facetVar u 0 from
+    congrFun (facetVar u).decomp' z,
     le_sub_iff_add_le, neg_add_cancel]
 
 /-- Express affine nonnegativity constraints as linear half-spaces. -/
@@ -33,8 +33,8 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem mem_affine_activeSet_iff {z : E} {u : ι} :
     u ∈ TauCeti.activeSet (fun u => (facetVar u).linear) (fun u => -facetVar u 0) z ↔
       facetVar u z = 0 := by
-  rw [TauCeti.mem_activeSet, show (facetVar u).linear z = facetVar u z - facetVar u 0 by
-    simpa only [vsub_eq_sub, sub_zero] using (facetVar u).linear_apply_vsub z 0,
+  rw [TauCeti.mem_activeSet, show (facetVar u).linear z = facetVar u z - facetVar u 0 from
+    congrFun (facetVar u).decomp' z,
     sub_eq_iff_eq_add, neg_add_cancel]
 
 /-- The vanishing inequalities at a vertex determine that vertex in the

@@ -8,7 +8,13 @@ import UWCommons.KleeMinty.Simplex
 # Exponential lower bounds for real simplex height
 
 The normalized Chvátal trajectory is a symmetric simplex path in the
-class of simple real `d`-polytopes with `2 * d` facets. Its length proves
+class of simple real `d`-polytopes with `2 * d` facets.
+`normalized_symmetricSimplexPath` identifies this trajectory with the
+reflected order (31). Its strict gradient comparisons follow directly
+from `abs_reflectedFacetGradient_flipChoice`, which computes the magnitude
+of every edge gradient in the scaled facet units. The comparison (33)
+between dimensions is established separately by
+`abs_reflectedFacetGradient_last_lt_scaled_prefix`. The path length proves
 equation (36) of Klee and Minty, *How Good Is the Simplex Algorithm?*,
 *Inequalities III* (1972), §8, p. 174, and also bounds the increasing-path
 height introduced in §2.
@@ -64,8 +70,8 @@ theorem two_pow_sub_one_mem_realSymmetricSimplexPathLengths (d : ℕ) (hd : 0 < 
   exact ⟨P, objective, facetVar, path, hpoly, h.toSimplexPresentation, hobj, hsymm⟩
 
 /-- The symmetric simplex height has the exponential lower bound in class
-`(d, 2d)`. This is witnessed by iterating the reflected construction (31)
-for the explicit cube family with the gradient comparison (33), p. 173. -/
+`(d, 2d)`, witnessed by the strict reflected path (31) in the normalized
+cube family. -/
 theorem two_pow_sub_one_le_realSymmetricSimplexHeight (d : ℕ) (hd : 0 < d) :
     2 ^ d - 1 ≤ realSymmetricSimplexHeight d (2 * d) := by
   have h := two_pow_sub_one_mem_realSymmetricSimplexPathLengths d hd

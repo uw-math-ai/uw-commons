@@ -23,14 +23,17 @@ open Filter
 
 namespace UWCommons.KleeMinty
 
+private theorem diagonal_simplexHeight_lower_bound {m : ℕ} (hm : 0 < m) :
+    ((2 ^ m - 1 : ℕ) : ℝ) ≤ realSimplexHeight m (2 * m) := by
+  exact_mod_cast two_pow_sub_one_le_realSimplexHeight m hm
+
 /-- The diagonal case of the coefficient bound discussed in §8, p. 175.
 If `Ξ(n - m, n) ≤ γ m * n`, equation (36) forces
 `γ m ≥ (2 ^ m - 1) / (2 * m)` for every `m ≥ 2`. -/
 theorem simplexHeight_factor_lower_bound (γ : ℕ → ℝ)
     (hγ : ∀ m n : ℕ, 2 ≤ m → m + 1 < n → (realSimplexHeight (n - m) n : ℝ) ≤ γ m * n)
     {m : ℕ} (hm : 2 ≤ m) : ((2 ^ m - 1 : ℕ) : ℝ) / (2 * (m : ℝ)) ≤ γ m := by
-  have hheight : ((2 ^ m - 1 : ℕ) : ℝ) ≤ realSimplexHeight m (2 * m) := by
-    exact_mod_cast two_pow_sub_one_le_realSimplexHeight m (by omega)
+  have hheight := diagonal_simplexHeight_lower_bound (m := m) (by omega)
   have hbound := hγ m (2 * m) hm (by omega)
   rw [show 2 * m - m = m by omega, Nat.cast_mul, Nat.cast_ofNat] at hbound
   have hmpos : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)
@@ -42,10 +45,9 @@ cube length and holds whether the coefficient can bound all classes. -/
 theorem eventually_polynomial_fails_diagonal_simplexHeight_bound (p : Polynomial ℝ) :
     ∀ᶠ m : ℕ in atTop,
       p.eval (m : ℝ) * (2 * (m : ℝ)) < (realSimplexHeight m (2 * m) : ℝ) := by
-  filter_upwards [eventually_polynomial_lt_pivot_count (p * (2 * Polynomial.X)),
-    eventually_ge_atTop 2] with m hp hm
-  have hheight : ((2 ^ m - 1 : ℕ) : ℝ) ≤ realSimplexHeight m (2 * m) := by
-    exact_mod_cast two_pow_sub_one_le_realSimplexHeight m (by omega)
+  filter_upwards [eventually_polynomial_lt_two_pow_sub_one (p * (2 * Polynomial.X)),
+    eventually_ge_atTop 1] with m hp hm
+  have hheight := diagonal_simplexHeight_lower_bound (m := m) (by omega)
   exact (by simpa only [Polynomial.eval_mul, Polynomial.eval_ofNat, Polynomial.eval_X] using
     hp : p.eval (m : ℝ) * (2 * (m : ℝ)) < ((2 ^ m - 1 : ℕ) : ℝ)).trans_le hheight
 

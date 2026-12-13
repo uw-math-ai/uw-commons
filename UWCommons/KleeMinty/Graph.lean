@@ -5,7 +5,6 @@ public import UWCommons.KleeMinty.ConvexGeometry.SegmentAdjacent
 public import UWCommons.KleeMinty.EndpointGeometry
 public import UWCommons.KleeMinty.Faces
 import Mathlib.Analysis.Convex.Hull
-import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
 import UWCommons.KleeMinty.ConvexGeometry.PathLength
 import UWCommons.KleeMinty.Polytope
 
@@ -46,16 +45,6 @@ abbrev Adjacent (ε : K) (x y : Fin n → K) : Prop :=
 
 @[simp] theorem vertexGraph_adj (x y : (feasibleSet ε n).extremePoints K) :
     (vertexGraph ε n).Adj x y ↔ Adjacent ε x.val y.val := Iff.rfl
-
-/-- A feasible point can be extended away from any point satisfying its active bounds.
-This places it in the open segment from that point to a feasible point. -/
-theorem exists_mem_openSegment_of_activeBounds_subset {x y : Fin n → K}
-    (hx : x ∈ feasibleSet ε n)
-    (hy : TauCeti.activeSet (constraintNormal ε) constraintThreshold x ⊆
-      TauCeti.activeSet (constraintNormal ε) constraintThreshold y) :
-    ∃ z ∈ feasibleSet ε n, x ∈ openSegment K y z := by
-  rw [feasibleSet_eq_polyhedron] at hx ⊢
-  exact UWCommons.ConvexGeometry.exists_mem_openSegment_of_activeSet_subset hx hy
 
 omit [Field K] [LinearOrder K] [IsStrictOrderedRing K] in
 private theorem choices_agreeing_off_eq_pair {a b : Fin n → Bool} {k : Fin n}

@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import UWCommons.KleeMinty.Convex
 import Mathlib.Tactic.NormNum
-import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
+import UWCommons.KleeMinty.ConvexGeometry.Polyhedron.AffineSpan
 import UWCommons.KleeMinty.Parameters
 
 /-! # Full dimensionality of the normalized cube -/
