@@ -1,0 +1,323 @@
+module
+
+public import Mathlib.Data.Set.Card
+public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Range
+public import UWCommons.KleeMinty.ConvexGeometry.AffineInequalities
+public import UWCommons.KleeMinty.ConvexGeometry.Facet
+public import UWCommons.KleeMinty.ConvexGeometry.SegmentAdjacent
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Pi
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Data.Fintype.Powerset
+import UWCommons.KleeMinty.ConvexGeometry.Polyhedron.AffineSpan
+import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
+
+/-!
+# Affine facet variables of a simple polytope
+
+This is the presentation used in Klee and Minty, *How Good Is the Simplex
+Algorithm?*, §7, pp. 170–171. The nonbasic facet variables at each vertex
+give a system of affine coordinates.
+-/
+
+public section
+
+open Set
+
+namespace UWCommons.ConvexGeometry
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {E ι : Type*} [AddCommGroup E] [Module K E]
+variable {P : Set E} {facetVar : ι → E →ᵃ[K] K}
+
+/-- A full-dimensional simple region with one affine inequality for each facet.
+The presentation can be specified independently of an objective or path. -/
+structure SimplexPresentation [Module.Finite K E] [Finite ι] (P : Set E)
+    (facetVar : ι → E →ᵃ[K] K) : Prop where
+  full_dimensional : affineSpan K P = ⊤
+  simple : ∀ x ∈ P.extremePoints K,
+    Nat.card {F : Set E // IsFacetOf K P F ∧ x ∈ F} = Module.finrank K E
+  presentation : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x
+  variable_isFacet : ∀ u, IsFacetOf K P {x ∈ P | facetVar u x = 0}
+  facet_variables : ∀ F, IsFacetOf K P F → ∃! u, F = {x ∈ P | facetVar u x = 0}
+
+section SimplePresentation
+
+variable [Module.Finite K E] [Finite ι]
+
+/-- A facet is the zero set of exactly one presentation variable. -/
+theorem SimplexPresentation.isFacetOf_iff_existsUnique (hP : SimplexPresentation P facetVar)
+    (F : Set E) : IsFacetOf K P F ↔ ∃! u, F = {x ∈ P | facetVar u x = 0} := by
+  refine ⟨hP.facet_variables F, ?_⟩
+  rintro ⟨u, rfl, _⟩
+  exact hP.variable_isFacet u
+
+/-- Zero sets identify the facet indices with the geometric facets. -/
+noncomputable def SimplexPresentation.facetEquiv (hP : SimplexPresentation P facetVar) :
+    ι ≃ {F : Set (E) // IsFacetOf K P F} := by
+  let facet (u : ι) : Set (E) := {p ∈ P | facetVar u p = 0}
+  refine Equiv.ofBijective (fun u => ⟨facet u, hP.variable_isFacet u⟩) ⟨?_, ?_⟩
+  · intro i j hij
+    obtain ⟨k, _, hk⟩ := hP.facet_variables (facet i) (hP.variable_isFacet i)
+    exact (hk i rfl).trans (hk j (congrArg Subtype.val hij)).symm
+  · intro F
+    obtain ⟨u, hu, _⟩ := hP.facet_variables F F.2
+    exact ⟨u, Subtype.ext hu.symm⟩
+
+@[simp] theorem SimplexPresentation.facetEquiv_apply_val (hP : SimplexPresentation P facetVar)
+    (u : ι) : (hP.facetEquiv u).val = {p ∈ P | facetVar u p = 0} := by
+  unfold SimplexPresentation.facetEquiv
+  rfl
+
+/-- The number of facets equals the number of labels. -/
+theorem SimplexPresentation.facets (hP : SimplexPresentation P facetVar) :
+    Nat.card {F : Set (E) // IsFacetOf K P F} = Nat.card ι :=
+  Nat.card_congr hP.facetEquiv.symm
+
+/-- Each vertex of a simple presentation has exactly `d` vanishing variables. -/
+theorem SimplexPresentation.ncard_vanishing (hP : SimplexPresentation P facetVar)
+    {a : E} (ha : a ∈ P.extremePoints K) :
+    {u : ι | facetVar u a = 0}.ncard = Module.finrank K E := by
+  let e := hP.facetEquiv
+  have hval (u : ι) : (e u).val = {p ∈ P | facetVar u p = 0} := hP.facetEquiv_apply_val u
+  have hmem (u : ι) : facetVar u a = 0 ↔ a ∈ (e u).val := by
+    rw [hval]
+    exact ⟨fun hu => ⟨ha.1, hu⟩, And.right⟩
+  let e' : {u : ι // facetVar u a = 0} ≃ {F : Set (E) // IsFacetOf K P F ∧ a ∈ F} :=
+    (e.subtypeEquiv (q := fun F => a ∈ F.val) hmem).trans
+      (Equiv.subtypeSubtypeEquivSubtypeInter (IsFacetOf K P) (fun F => a ∈ F))
+  change Nat.card {u : ι // facetVar u a = 0} = Module.finrank K E
+  exact (Nat.card_congr e').trans (hP.simple a ha)
+
+/-- A facet variable is nonconstant on the region, as required of a variable
+in Klee and Minty's terminology. Its zero set is a nonempty proper face. -/
+theorem SimplexPresentation.facetVariable_image_nontrivial (hP : SimplexPresentation P facetVar)
+    (u : ι) : (facetVar u '' P).Nontrivial := by
+  obtain ⟨⟨x, hx, hxzero⟩, _, hF, hne⟩ := (hP.variable_isFacet u).1
+  have hnsub : ¬ P ⊆ {p ∈ P | facetVar u p = 0} := fun h => hne (hF.subset.antisymm h)
+  obtain ⟨y, hy, hyout⟩ := not_subset.mp hnsub
+  refine ⟨facetVar u x, mem_image_of_mem _ hx, facetVar u y, mem_image_of_mem _ hy, ?_⟩
+  intro hxy
+  exact hyout ⟨hy, hxy.symm.trans hxzero⟩
+
+/-- The active facet sets inject the vertices into the `d`-element subsets
+of the facet index type. This bound applies to the whole vertex set. -/
+theorem SimplexPresentation.finite_extremePoints_and_ncard_le_choose (hP : SimplexPresentation P facetVar) :
+    (P.extremePoints K).Finite ∧ (P.extremePoints K).ncard ≤ (Nat.card ι).choose (Module.finrank K E) := by
+  classical
+  let active (x : E) := {u : ι | facetVar u x = 0}
+  have hinj : Set.InjOn active (P.extremePoints K) :=
+    injOn_vanishingSets hP.presentation
+  let candidates := {s ⊆ (univ : Set (ι)) | s.ncard = Module.finrank K E}
+  have hmaps : Set.MapsTo active (P.extremePoints K) candidates :=
+    fun _ hx => ⟨subset_univ _, hP.ncard_vanishing hx⟩
+  have hfinite : candidates.Finite := toFinite _
+  refine ⟨Set.Finite.of_injOn hmaps hinj hfinite, ?_⟩
+  have hcard := ncard_le_ncard_of_injOn active hmaps hinj hfinite
+  dsimp only [candidates] at hcard
+  rwa [ncard_powerset_ncard (finite_univ : (univ : Set (ι)).Finite), ncard_univ] at hcard
+
+/-- At a simple vertex the linear parts of its vanishing facet variables give
+linear coordinates on the ambient space. -/
+theorem SimplexPresentation.activeLinear_bijective (hP : SimplexPresentation P facetVar)
+    {a : E} (ha : a ∈ P.extremePoints K) :
+    Function.Bijective (LinearMap.pi fun u : {u : ι | facetVar u a = 0} => (facetVar u).linear) := by
+  classical
+  let A := {u : ι | facetVar u a = 0}
+  let L : (E) →ₗ[K] (A → K) := LinearMap.pi fun u => (facetVar u).linear
+  have hinj : Function.Injective L := activeLinear_injective hP.presentation ha
+  let : Fintype A := Fintype.ofFinite _
+  have hdim : Module.finrank K (E) = Module.finrank K (A → K) := by
+    rw [Module.finrank_pi, ← Nat.card_eq_fintype_card, Nat.card_coe_set_eq]
+    exact (hP.ncard_vanishing ha).symm
+  exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hinj⟩
+
+/-- The facet variables embed a presented region as the intersection of the
+nonnegative orthant with a `d`-dimensional affine subspace. The embedding
+keeps the units of the variables used in the gradient comparisons. -/
+theorem SimplexPresentation.standardForm (hP : SimplexPresentation P facetVar)
+    {a : E} (ha : a ∈ P.extremePoints K) :
+    let lift := AffineMap.pi facetVar
+    Function.Injective lift ∧ Module.finrank K lift.range.direction = Module.finrank K E ∧
+      lift '' P = {p ∈ lift.range | 0 ≤ p} :=
+  affineMap_pi_standardForm hP.presentation ha
+
+/-- Along an edge out of a simple vertex exactly one vanishing facet variable
+becomes positive. For uniqueness, a direction changing only one candidate
+would lie in the line of the edge, so it must change the other candidate too. -/
+theorem SimplexPresentation.existsUnique_enteringVariable (hP : SimplexPresentation P facetVar)
+    {a b : E} (hab : SegmentAdjacent K P a b) :
+    ∃! u, facetVar u a = 0 ∧ 0 < facetVar u b := by
+  classical
+  have ha := hab.mem_extremePoints.1
+  have hb := hab.mem_extremePoints.2.1
+  obtain ⟨i, hiₐ, hiᵦ⟩ : ∃ i, facetVar i a = 0 ∧ 0 < facetVar i b := by
+    by_contra! hnone
+    exact hab.1.symm (eq_of_extreme_of_vanishing_subset hP.presentation ha fun u hu =>
+      le_antisymm (hnone u hu) (hP.presentation b |>.mp hb u))
+  refine ⟨i, ⟨hiₐ, hiᵦ⟩, fun j ⟨hjₐ, hjᵦ⟩ => ?_⟩
+  by_contra hji
+  let i' : {u : ι | facetVar u a = 0} := ⟨i, hiₐ⟩
+  let j' : {u : ι | facetVar u a = 0} := ⟨j, hjₐ⟩
+  let g := Function.update (fun _ : {u : ι | facetVar u a = 0} => (0 : K)) i' 1
+  obtain ⟨w, hw⟩ := (hP.activeLinear_bijective ha).2 g
+  have heval (u : {u : ι | facetVar u a = 0}) : (facetVar u).linear w = g u := congr_fun hw u
+  let : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
+  let z := midpoint K a b
+  let f := fun u => (facetVar u).linear
+  let c := fun u => -facetVar u 0
+  have hregion : P = TauCeti.polyhedron f c :=
+    eq_affine_polyhedron hP.presentation
+  have ha' : a ∈ TauCeti.polyhedron f c := hregion ▸ ha.1
+  have hb' : b ∈ TauCeti.polyhedron f c := hregion ▸ hb
+  have hzseg : z ∈ openSegment K a b := midpoint_mem_openSegment a b
+  have hz : z ∈ TauCeti.polyhedron f c := hregion ▸ hab.2.subset (openSegment_subset_segment _ _ _ hzseg)
+  have hwactive : w ∈ activeDirection f (TauCeti.activeSet f c z) := by
+    apply mem_activeDirection.mpr
+    intro u hu
+    obtain ⟨huₐ, huᵦ⟩ := TauCeti.mem_activeSet_of_mem_openSegment ha' hb' hzseg hu
+    refine (heval ⟨u, mem_affine_activeSet_iff.mp huₐ⟩).trans (Function.update_of_ne ?_ _ _)
+    intro heq
+    exact hiᵦ.ne' (congrArg (fun k => facetVar k b) (congrArg Subtype.val heq) ▸ mem_affine_activeSet_iff.mp huᵦ)
+  have hface : tightFace f c (TauCeti.activeSet f c z) ⊆ segment K a b := by
+    exact tightFace_subset_of_mem_isExtreme (hregion ▸ hab.2)
+      (openSegment_subset_segment _ _ _ hzseg)
+  have hdir := AffineSubspace.direction_le (affineSpan_mono K hface)
+  rw [affineSpan_polyhedron_inter_activeSet hz, AffineSubspace.direction_mk',
+    ← convexHull_pair, affineSpan_convexHull, direction_affineSpan, vectorSpan_pair] at hdir
+  obtain ⟨t, ht⟩ := Submodule.mem_span_singleton.mp (hdir hwactive)
+  have hdiff (u : ι) : (facetVar u).linear (a -ᵥ b) = facetVar u a - facetVar u b := (facetVar u).linear_apply_vsub a b
+  have hzero := heval j'
+  dsimp only [g] at hzero
+  rw [Function.update_of_ne (fun h => hji (congrArg Subtype.val h)), ← ht, map_smul,
+    smul_eq_mul, hdiff, hjₐ, zero_sub] at hzero
+  have htzero := (mul_eq_zero.mp hzero).resolve_right (neg_ne_zero.mpr hjᵦ.ne')
+  have hiw := heval i'
+  dsimp only [g] at hiw
+  rw [Function.update_self, ← ht, htzero, zero_smul, map_zero] at hiw
+  exact zero_ne_one hiw
+
+/-- Klee and Minty, §7, p. 171. Two vertices are adjacent exactly when one
+nonbasic variable at the first vertex becomes positive at the second.
+The common zero constraints define a face. In the coordinates at the first
+vertex, this face can only extend along the one changing variable. -/
+theorem SimplexPresentation.segmentAdjacent_iff_existsUnique_enteringVariable
+    (hP : SimplexPresentation P facetVar) {a b : E}
+    (ha : a ∈ P.extremePoints K) (hb : b ∈ P.extremePoints K) :
+    SegmentAdjacent K P a b ↔ ∃! i, facetVar i a = 0 ∧ 0 < facetVar i b := by
+  refine ⟨hP.existsUnique_enteringVariable, ?_⟩
+  rintro ⟨i, ⟨hiₐ, hiᵦ⟩, huniq⟩
+  have hab : a ≠ b := fun h => hiᵦ.ne' (h ▸ hiₐ)
+  let indices := {j : ι | facetVar j a = 0 ∧ j ≠ i}
+  let F := {p ∈ P | ∀ j ∈ indices, facetVar j p = 0}
+  have haF : a ∈ F := ⟨ha.1, fun _ hj => hj.1⟩
+  have hbF : b ∈ F := ⟨hb.1, fun j hj => le_antisymm
+    (le_of_not_gt fun h => hj.2 (huniq j ⟨hj.1, h⟩)) ((hP.presentation b).mp hb.1 j)⟩
+  let f := fun j => (facetVar j).linear
+  let c := fun j => -facetVar j 0
+  have hregion : P = TauCeti.polyhedron f c :=
+    eq_affine_polyhedron hP.presentation
+  have hF : F = tightFace f c indices := by
+    ext p
+    simp only [F, tightFace, mem_ofPred_eq, ← hregion, Set.subset_def]
+    exact and_congr_right fun _ => forall_congr' fun _ =>
+      imp_congr_right fun _ => mem_affine_activeSet_iff.symm
+  have hface : IsExtreme K P F := by
+    rw [hF, hregion]
+    exact isExtreme_tightFace f c indices
+  have hconvex : Convex K F := hF ▸ convex_tightFace f c indices
+  have hsegment : segment K a b ⊆ F := hconvex.segment_subset haF hbF
+  let L := AffineMap.pi (fun j : {j : ι | facetVar j a = 0} => facetVar j.val)
+  have hL : Function.Injective L := L.linear_injective_iff.mp (hP.activeLinear_bijective ha).1
+  have hline {p q : E} {t : K} (hp : p ∈ F) (hq : q ∈ F)
+      (ht : facetVar i q = t * facetVar i p) : AffineMap.lineMap a p t = q := by
+    apply hL
+    ext j
+    change facetVar j.val (AffineMap.lineMap a p t) = facetVar j.val q
+    rw [AffineMap.apply_lineMap, AffineMap.lineMap_apply_module, smul_eq_mul, smul_eq_mul,
+      j.property, mul_zero, zero_add]
+    by_cases hji : j.val = i
+    · simpa only [hji] using ht.symm
+    · rw [hp.2 j ⟨j.property, hji⟩, hq.2 j ⟨j.property, hji⟩, mul_zero]
+  have hsubset : F ⊆ segment K a b := by
+    intro p hp
+    have hnonneg := (hP.presentation p).mp hp.1 i
+    have hle : facetVar i p ≤ facetVar i b := by
+      by_contra! hgt
+      have hpos := hiᵦ.trans hgt
+      have heq := hline hp hbF (t := facetVar i b / facetVar i p) ((div_mul_cancel₀ _ hpos.ne').symm)
+      have hseg : b ∈ openSegment K a p := heq ▸ lineMap_mem_openSegment K a p
+        ⟨div_pos hiᵦ hpos, (div_lt_one hpos).mpr hgt⟩
+      exact hab (hb.2 ha.1 hp.1 hseg)
+    have heq := hline hbF hp (t := facetVar i p / facetVar i b) ((div_mul_cancel₀ _ hiᵦ.ne').symm)
+    exact heq ▸ lineMap_mem_segment K a b ⟨div_nonneg hnonneg hiᵦ.le, (div_le_one hiᵦ).mpr hle⟩
+  exact ⟨hab, Subset.antisymm hsubset hsegment ▸ hface⟩
+
+section Objective
+
+variable [Fintype ι]
+
+/-- Klee and Minty, §7, p. 171. Every affine objective has a unique expansion
+as its value at the vertex plus a linear combination of the nonbasic
+variables there. The expansion holds on the whole ambient space. -/
+theorem SimplexPresentation.existsUnique_nonbasicObjective
+    (hP : SimplexPresentation P facetVar) {a : E} (ha : a ∈ P.extremePoints K)
+    (objective : (E) →ᵃ[K] K) :
+    let A := {u : ι // facetVar u a = 0}
+    ∃! γ : A → K, ∀ x, objective x = objective a + ∑ u : A, γ u * facetVar u.val x := by
+  classical
+  let A := {u : ι // facetVar u a = 0}
+  let e : E ≃ₗ[K] (A → K) :=
+    LinearEquiv.ofBijective (LinearMap.pi fun u : A => (facetVar u.val).linear) (hP.activeLinear_bijective ha)
+  let g := objective.linear.comp e.symm.toLinearMap
+  let coefficients := LinearEquiv.piRing K K A K
+  have heval (x : E) (u : A) : e (x - a) u = facetVar u.val x := by
+    change (facetVar u.val).linear (x - a) = _
+    rw [← vsub_eq_sub, (facetVar u.val).linear_apply_vsub, vsub_eq_sub, u.property, sub_zero]
+  have hg (x : E) : g (e (x - a)) = objective x - objective a := by
+    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+      ← vsub_eq_sub, objective.linear_apply_vsub, vsub_eq_sub]
+  have hsum (γ : A → K) (x : E) :
+      coefficients.symm γ (e (x - a)) = ∑ u : A, γ u * facetVar u.val x := by
+    simp only [coefficients, LinearEquiv.piRing_symm_apply, heval, smul_eq_mul, mul_comm]
+  have hexpand (γ : A → K) (x : E) :
+      (objective x = objective a + ∑ u : A, γ u * facetVar u.val x) ↔
+        coefficients.symm γ (e (x - a)) = g (e (x - a)) := by
+    rw [hsum, hg, eq_sub_iff_add_eq, add_comm, eq_comm]
+  refine ⟨coefficients g, fun x => (hexpand _ x).mpr (by rw [coefficients.symm_apply_apply]), ?_⟩
+  intro γ hγ
+  apply coefficients.symm.injective
+  rw [coefficients.symm_apply_apply]
+  apply LinearMap.ext
+  intro z
+  have h := (hexpand γ (e.symm z + a)).mp (hγ _)
+  simpa only [add_sub_cancel_right, LinearEquiv.apply_symm_apply] using h
+
+/-- The coefficient of the unique entering variable is the objective gain
+per unit increase along the edge. Its denominator is strictly positive. -/
+theorem SimplexPresentation.nonbasicObjective_coeff_of_adjacent
+    (hP : SimplexPresentation P facetVar) {a b : E} (hab : SegmentAdjacent K P a b)
+    (objective : (E) →ᵃ[K] K) {γ : {u : ι // facetVar u a = 0} → K}
+    (hγ : ∀ x, objective x = objective a + ∑ u, γ u * facetVar u.val x)
+    {i : ι} (hiₐ : facetVar i a = 0) (hiᵦ : 0 < facetVar i b) :
+    γ ⟨i, hiₐ⟩ = (objective b - objective a) / facetVar i b := by
+  classical
+  obtain ⟨j, _, huniq⟩ := hP.existsUnique_enteringVariable hab
+  have hi := huniq i ⟨hiₐ, hiᵦ⟩
+  let u : {u : ι // facetVar u a = 0} := ⟨i, hiₐ⟩
+  have hsum : (∑ w : {u : ι // facetVar u a = 0}, γ w * facetVar w.val b) = γ u * facetVar i b := by
+    rw [Finset.sum_eq_single u _ (by simp)]
+    intro w _ hw
+    have hzero : facetVar w.val b = 0 := le_antisymm
+      (le_of_not_gt fun h => hw (Subtype.ext ((huniq w.val ⟨w.property, h⟩).trans hi.symm)))
+      ((hP.presentation b).mp hab.mem_extremePoints.2.1 w.val)
+    rw [hzero, mul_zero]
+  rw [hγ b, hsum, add_sub_cancel_left, mul_div_cancel_right₀ _ hiᵦ.ne']
+
+end Objective
+
+end SimplePresentation
+
+end UWCommons.ConvexGeometry
