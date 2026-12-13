@@ -147,7 +147,10 @@ theorem realSimplexPathLengths_subset_realIncreasingPathLengths (d m : ℕ) :
     obtain ⟨_, _, _, hedge, _⟩ := hpath.step i
     exact hedge
 
-/-- Klee and Minty, p. 161, `Ξ(d, m) ≤ H(d, m)`.
+/-- Simplex height is bounded by increasing-path height on the same class of
+simple real polytopes. This gives the comparison `Ξ(d, m) ≤ H(d, m)` of
+Klee and Minty, §§2 and 7, pp. 160–161 and 171–172. Any broader increasing-path
+class containing the simple polytopes has the same inequality by inclusion.
 An empty length set contributes height zero. -/
 theorem realSimplexHeight_le_realIncreasingHeight {d m : ℕ} :
     realSimplexHeight d m ≤ realIncreasingHeight d m :=

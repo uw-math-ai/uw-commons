@@ -309,13 +309,6 @@ theorem abs_nonbasicGradient_eq_inv_scale_of_last {N : ℕ} (hN : N < 2 ^ (n + 1
     |nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y| = 1 / scale n := by
   rw [abs_nonbasicGradient_eq_pow_div_scale hN hy hu hpos, hlast, Fin.val_last, Nat.sub_self, pow_zero]
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
-private theorem reflectedFacetWeight_tenth (n : ℕ) :
-    reflectedFacetWeight (1 / 10 : K) = fun i : Fin n => scale i := by
-  funext i
-  rw [reflectedFacetWeight, ← inv_pow, one_div, inv_inv, pow_mul, scale]
-  norm_num
-
 private theorem nonbasicGradient_eq_reflectedFacetGradient {N : ℕ} (hN : N < 2 ^ (n + 1))
     {u : Fin ((n + 1) + (n + 1))} (hu : u ∉ (vertexDictionary (K := K) (n + 1) N).basis)
     (y : Fin (n + 1) → K) :
@@ -327,8 +320,7 @@ private theorem nonbasicGradient_eq_reflectedFacetGradient {N : ℕ} (hN : N < 2
   dsimp only
   have hvar : facetIndex (n + 1) (variablePair u, reflectedChoices (n + 1) N (variablePair u)) = u :=
     (facetIndex_eq_endpointBasicVariable _ _).trans (eq_nonbasic_endpointBasicVariable_of_notMem hu).symm
-  rw [hvar, reflectedFacetWeight_tenth, ← vertex_eq_endpointPoint hN]
-  change _ = (y (Fin.last n) - vertex (n + 1) N (Fin.last n)) / dictionaryFacetVariable (K := K) u y
+  rw [hvar, ← dictionaryFacetVariable_eq_reflected, ← vertex_eq_endpointPoint hN]
   simp only [dictionaryFacetVariable_apply, nonbasicGradient, vertex]
 
 /-- Every oriented edge changing only the appended choice has smaller absolute
@@ -379,7 +371,7 @@ private theorem vertex_symmetric_simplex_step {N : ℕ} (hN : N < 2 ^ (n + 1) - 
     IsStrictSimplexStep P (-objective) dictionaryFacetVariable
       (vertex (K := K) (n + 1) (N + 1)) (vertex (K := K) (n + 1) N) := by
   have h := reflected_symmetric_simplex_step (tenth_pos (K := K)) tenth_lt_half hN
-  rw [reflectedFacetWeight_tenth, reflectedVertex_eq_dantzig_vertex (by omega : N < 2 ^ (n + 1)),
+  rw [← dictionaryFacetVariable_eq_reflected, reflectedVertex_eq_dantzig_vertex (by omega : N < 2 ^ (n + 1)),
     reflectedVertex_eq_dantzig_vertex (by omega : N + 1 < 2 ^ (n + 1))] at h
   exact h
 
@@ -565,7 +557,7 @@ theorem normalized_hamiltonian_simplex_path (n : ℕ) :
   rw [normalizedVisit_eq_reflectedPath]
   have h := reflected_hamiltonian_simplex_path (Chvatal.tenth_pos (K := K)) Chvatal.tenth_lt_half n
   dsimp only at h
-  rw [Chvatal.reflectedFacetWeight_tenth] at h
+  rw [← Chvatal.dictionaryFacetVariable_eq_reflected] at h
   exact h
 
 /-- A reverse step of the normalized trajectory uniquely maximizes the
@@ -589,7 +581,7 @@ theorem normalized_symmetricSimplexPath (n : ℕ) :
   rw [normalizedVisit_eq_reflectedPath]
   have h := reflected_symmetricSimplexPath (Chvatal.tenth_pos (K := K)) Chvatal.tenth_lt_half n
   dsimp only at h
-  rw [Chvatal.reflectedFacetWeight_tenth] at h
+  rw [← Chvatal.dictionaryFacetVariable_eq_reflected] at h
   exact h
 
 /-- The normalized run attains the maximum possible length on its cube, even

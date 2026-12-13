@@ -3,7 +3,7 @@ module
 public import UWCommons.KleeMinty.DictionaryBasis
 public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.Pivot
-import UWCommons.KleeMinty.DictionaryFacets
+import UWCommons.KleeMinty.DictionarySlacks
 import UWCommons.KleeMinty.FrontierEncoding
 
 /-!

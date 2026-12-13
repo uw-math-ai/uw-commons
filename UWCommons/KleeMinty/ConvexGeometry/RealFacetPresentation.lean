@@ -5,6 +5,7 @@ public import UWCommons.KleeMinty.ConvexGeometry.SimplexPresentation
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import PaperLib.Analysis.PolyhedralBanach.FacePoly
 import PaperLib.Optimization.LatticeFree.Polyhedron
+import UWCommons.KleeMinty.ConvexGeometry.RealFacet
 
 /-!
 # Affine facet presentations of real polytopes

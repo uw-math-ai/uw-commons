@@ -23,6 +23,11 @@ def paperLib_faceOrderIso (hP : Convex.IsPolytope P) :
   unfold paperLib_faceOrderIso
   rfl
 
+@[simp] theorem paperLib_faceOrderIso_symm_apply (hP : Convex.IsPolytope P)
+    (F : {F : Set E // Convex.IsFace P F}) : ((paperLib_faceOrderIso hP).symm F).val = F.val := by
+  unfold paperLib_faceOrderIso
+  rfl
+
 /-- The codimension-one face predicates agree on real polytopes. -/
 theorem isFacetOf_iff_isFacet (hP : Convex.IsPolytope P) :
     IsFacetOf ℝ P F ↔ Convex.IsFacet P F := by

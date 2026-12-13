@@ -43,21 +43,33 @@ theorem simplexHeight_factor_lower_bound (γ : ℕ → ℝ)
   have hmpos : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)
   exact (div_le_iff₀ (mul_pos (by norm_num) hmpos)).mpr (hheight.trans hbound)
 
-/-- Every polynomial coefficient fails on the diagonal classes, for all
-sufficiently large row counts. This comparison needs only the attained
-cube length and holds whether the coefficient can bound all classes. -/
-theorem eventually_polynomial_fails_diagonal_simplexHeight_bound (p : Polynomial ℝ) :
+/-- Every polynomial coefficient fails on the diagonal classes even for
+the symmetric rule, which requires strict choices in both directions.
+The lower bound is witnessed by runs between global extrema. -/
+theorem eventually_polynomial_fails_diagonal_symmetricSimplexHeight_bound (p : Polynomial ℝ) :
     ∀ᶠ m : ℕ in atTop,
-      p.eval (m : ℝ) * (2 * (m : ℝ)) < (realSimplexHeight m (2 * m) : ℝ) := by
+      p.eval (m : ℝ) * (2 * (m : ℝ)) < (realSymmetricSimplexHeight m (2 * m) : ℝ) := by
   filter_upwards [eventually_polynomial_lt_two_pow_sub_one (p * (2 * Polynomial.X)),
     eventually_ge_atTop 1] with m hp hm
-  have hheight := diagonal_simplexHeight_lower_bound (m := m) (by omega)
+  have hheight : ((2 ^ m - 1 : ℕ) : ℝ) ≤ realSymmetricSimplexHeight m (2 * m) := by
+    exact_mod_cast two_pow_sub_one_le_realSymmetricSimplexHeight m (by omega)
   exact (by simpa only [Polynomial.eval_mul, Polynomial.eval_ofNat, Polynomial.eval_X] using
     hp : p.eval (m : ℝ) * (2 * (m : ℝ)) < ((2 ^ m - 1 : ℕ) : ℝ)).trans_le hheight
 
+/-- Every polynomial coefficient fails on the diagonal classes, for all
+sufficiently large row counts. The simplex height allows ties, and the
+symmetric cube witness gives the same obstruction with strict choices. -/
+theorem eventually_polynomial_fails_diagonal_simplexHeight_bound (p : Polynomial ℝ) :
+    ∀ᶠ m : ℕ in atTop,
+      p.eval (m : ℝ) * (2 * (m : ℝ)) < (realSimplexHeight m (2 * m) : ℝ) := by
+  filter_upwards [eventually_polynomial_fails_diagonal_symmetricSimplexHeight_bound p] with m hm
+  exact hm.trans_le (by exact_mod_cast realSymmetricSimplexHeight_le_realSimplexHeight (d := m))
+
 /-- If a coefficient `γ` gives the proposed bound linear in the standard-form
 variable count at fixed row count, it eventually exceeds every real
-polynomial in the row count. -/
+polynomial in the row count. The stated height allows ties. Bounding the
+symmetric height instead yields the same conclusion by
+`eventually_polynomial_fails_diagonal_symmetricSimplexHeight_bound`. -/
 theorem eventually_polynomial_lt_simplexHeight_factor (γ : ℕ → ℝ)
     (hγ : ∀ m n : ℕ, 2 ≤ m → m + 1 < n → (realSimplexHeight (n - m) n : ℝ) ≤ γ m * n)
     (p : Polynomial ℝ) : ∀ᶠ m : ℕ in atTop, p.eval (m : ℝ) < γ m := by

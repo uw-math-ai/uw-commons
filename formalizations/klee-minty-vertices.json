@@ -46,6 +46,11 @@
           "file": "UWCommons/KleeMinty/SubcubeFaces.lean"
         },
         {
+          "reference": "§4, pp. 162–163, the same coordinate-face correspondence in PaperLib's exposed-face order over the reals.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.paperLib_unitCubeFaceOrderIso_apply_coordinateFace",
+          "file": "UWCommons/KleeMinty/RealFaces.lean"
+        },
+        {
           "reference": "§4, pp. 162–163. The successive-interpolation bijection between the ordinary cube and the deformed cube moves each coordinate by at most ε, making the explicit cube arbitrarily close to the ordinary cube.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.abs_parameterPoint_sub_le",
           "file": "UWCommons/KleeMinty/Parameters.lean"
@@ -156,7 +161,7 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, equation (29), p. 172, specialized to the explicit successive-interval cube family in §4, p. 163. The reflected path (31), p. 173, is strict in both directions for opposite objectives and the same weights ε^(−2i).",
+          "reference": "§7, pp. 172–173, the cube instance of the reflection used for equation (29), Ξₛ(d + 1, m + 2) ≥ 2 Ξₛ(d, m) + 1. On the successive-interval cubes of §4, p. 163, the reflected path (31) is strict in both directions for opposite objectives and the same weights ε^(−2i).",
           "declaration": "UWCommons.KleeMinty.reflected_symmetricSimplexPath",
           "file": "UWCommons/KleeMinty/ScaledSimplex.lean"
         },
@@ -191,7 +196,7 @@
           "file": "UWCommons/KleeMinty/ConvexGeometry/RealSimplex.lean"
         },
         {
-          "reference": "§2, pp. 160–161. The simplex height is bounded by the increasing edge-path height. The Lean realIncreasingPathLengths restricts the witnesses to simple full-dimensional polytopes, sufficient for this comparison since the simplex length set uses that same class. Empty length sets have height zero.",
+          "reference": "§2, pp. 160–161, and §7, p. 172. Simplex height is bounded by increasing edge-path height on the same class of simple full-dimensional polytopes. The comparison with H also follows for any broader class containing these witnesses. Empty length sets have height zero.",
           "declaration": "UWCommons.ConvexGeometry.realSimplexHeight_le_realIncreasingHeight",
           "file": "UWCommons/KleeMinty/ConvexGeometry/RealSimplex.lean"
         },
@@ -206,22 +211,27 @@
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
         {
-          "reference": "§8, p. 174, (36). For every positive d the class simplex height Ξ(d, 2d) is at least 2^d − 1. The Lean realSimplexPathLengths allows finite prefixes and ties among maximal entering coefficients. The witness real_symmetric_simplex_path_lower_bound runs between global objective extrema and has strict comparisons in both directions, so it also gives the lower bound with a completed run and strictly selected pivots (cf. §§2 and 7, pp. 160–161 and 171–172).",
+          "reference": "§8, p. 174, (36). For every positive d the class simplex height Ξ(d, 2d) is at least 2^d − 1. The ordinary simplex rule on pp. 171–172 allows ties, as does realSimplexPathLengths. The bound for the unambiguous rule is supplied by real_symmetric_simplex_path_lower_bound, a completed run between global objective extrema with strict comparisons in both directions.",
           "declaration": "UWCommons.KleeMinty.two_pow_sub_one_le_realSimplexHeight",
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
         {
-          "reference": "§4, p. 162, with H defined in §2, pp. 160–161. The cube witnesses H(d, 2d) ≥ 2^d − 1 for every positive d. The formalized realIncreasingPathLengths counts paths on simple full-dimensional polytopes only. The same simple cube witnesses the lower bound for the broader increasing-path class.",
+          "reference": "§4, p. 162, with H defined in §2, pp. 160–161. The cube witnesses H(d, 2d) ≥ 2^d − 1 for every positive d. The formalized realIncreasingPathLengths counts paths on simple full-dimensional polytopes, and the witness also qualifies in any broader increasing-path class.",
           "declaration": "UWCommons.KleeMinty.two_pow_sub_one_le_realIncreasingHeight",
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
         {
-          "reference": "§8, p. 175, consequence of (36). For every polynomial p, the bound Ξ(n − m, n) ≤ p(m)n fails on n = 2m for every sufficiently large m.",
+          "reference": "§8, p. 175, consequence of (36). For every polynomial p, the bound Ξ(n − m, n) ≤ p(m)n fails on n = 2m for every sufficiently large m. This height allows ties. The symmetric-height version proves the same obstruction for strict choices using the completed cube run.",
           "declaration": "UWCommons.KleeMinty.eventually_polynomial_fails_diagonal_simplexHeight_bound",
           "file": "UWCommons/KleeMinty/HeightGrowth.lean"
         },
         {
-          "reference": "§8, p. 175, final paragraph, conditional on hγ. If a coefficient γ(m) bounds Ξ(n − m, n) by γ(m)n for every m ≥ 2 and n > m + 1, it eventually exceeds every polynomial in m. Existence of such a coefficient is left open.",
+          "reference": "§8, p. 175, consequence of (36), strengthened using the strict reflected path (31) in §7, p. 173. The diagonal classes defeat every polynomial coefficient even for the symmetric height Ξₛ, using completed runs with strict choices in both directions.",
+          "declaration": "UWCommons.KleeMinty.eventually_polynomial_fails_diagonal_symmetricSimplexHeight_bound",
+          "file": "UWCommons/KleeMinty/HeightGrowth.lean"
+        },
+        {
+          "reference": "§8, p. 175, final paragraph, conditional on hγ. If a coefficient γ(m) bounds the ordinary simplex height Ξ(n − m, n), which allows ties, by γ(m)n for every m ≥ 2 and n > m + 1, it eventually exceeds every polynomial in m. The symmetric diagonal lower bound yields the same conclusion for any coefficient bounding the strict rule. Existence of such a coefficient is left open.",
           "declaration": "UWCommons.KleeMinty.eventually_polynomial_lt_simplexHeight_factor",
           "file": "UWCommons/KleeMinty/HeightGrowth.lean"
         },
@@ -259,6 +269,11 @@
         {
           "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's kleeMintyMatrix and slackDictionary. Each geometric facet is the zero set of exactly one lifted original coordinate or slack, in the sense of Klee–Minty §7, p. 171.",
           "declaration": "UWCommons.KleeMinty.Chvatal.isFacetOf_iff_existsUnique_dictionaryFacet",
+          "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
+        },
+        {
+          "reference": "Chapter 4, the Klee–Minty example, and Klee–Minty §7, p. 173, (32)–(33). At ε = 1/10, Chvátal's original variables and row slacks agree with the reflected facet variables of weight ε^(−2i), so the geometric comparisons use the actual dictionary units.",
+          "declaration": "UWCommons.KleeMinty.Chvatal.dictionaryFacetVariable_eq_reflected",
           "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
         },
         {

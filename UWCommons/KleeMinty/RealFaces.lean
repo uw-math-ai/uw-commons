@@ -28,15 +28,26 @@ theorem paperLib_isFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     Convex.IsFace (feasibleSet ε n) F ↔ Convex ℝ F ∧ IsExtreme ℝ (feasibleSet ε n) F :=
   (isPolytope_feasibleSet hε₀ hε).isFace_iff_convex_and_isExtreme
 
+private theorem isPolytope_unitCube : Convex.IsPolytope (Icc (0 : Fin n → ℝ) 1) := by
+  rw [← feasibleSet_zero_eq_Icc]
+  exact isPolytope_feasibleSet le_rfl (by norm_num)
+
 /-- The real cube and its deformation have isomorphic exposed-face orders. -/
 noncomputable def paperLib_unitCubeFaceOrderIso (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     {F : Set (Fin n → ℝ) // Convex.IsFace (Icc 0 1) F} ≃o
       {F : Set (Fin n → ℝ) // Convex.IsFace (feasibleSet ε n) F} :=
-  let ordinary : {F : Set (Fin n → ℝ) // Convex.IsFace (Icc 0 1) F} ≃o
-      ConvexFaceOf ℝ (Icc (0 : Fin n → ℝ) 1) := by
-    rw [← feasibleSet_zero_eq_Icc]
-    exact (paperLib_faceOrderIso (isPolytope_feasibleSet (ε := 0) le_rfl (by norm_num))).symm
-  ordinary.trans ((unitCubeFaceOrderIso hε₀ hε).trans (paperLib_faceOrderIso (isPolytope_feasibleSet hε₀ hε)))
+  (paperLib_faceOrderIso isPolytope_unitCube).symm.trans
+    ((unitCubeFaceOrderIso hε₀ hε).trans (paperLib_faceOrderIso (isPolytope_feasibleSet hε₀ hε)))
+
+/-- In PaperLib's exposed-face order, corresponding coordinate faces retain
+the same prescribed lower and upper bounds. -/
+theorem paperLib_unitCubeFaceOrderIso_apply_coordinateFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : SimpleGraph.HammingSubcube (Fin n) Bool)
+    (F : {F : Set (Fin n → ℝ) // Convex.IsFace (Icc 0 1) F}) (hF : F.val = coordinateFace 0 a) :
+    (paperLib_unitCubeFaceOrderIso hε₀ hε F).val = coordinateFace ε a := by
+  simp only [paperLib_unitCubeFaceOrderIso, OrderIso.trans_apply, paperLib_faceOrderIso_apply]
+  apply unitCubeFaceOrderIso_apply_coordinateFace hε₀ hε a
+  simpa only [paperLib_faceOrderIso_symm_apply] using hF
 
 /-- The segment-face graph over the reals is PaperLib's polytope 1-skeleton. -/
 theorem vertexGraph_eq_polytopeGraph (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :

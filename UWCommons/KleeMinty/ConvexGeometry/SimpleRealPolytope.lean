@@ -1,6 +1,6 @@
 module
 
-public import UWCommons.KleeMinty.ConvexGeometry.RealFacet
+public import PaperLib.Analysis.PolyhedralBanach.Polytope
 
 /-! # Simple real polytopes -/
 

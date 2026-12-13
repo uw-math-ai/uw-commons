@@ -1,11 +1,9 @@
 module
 
-public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
-public import UWCommons.KleeMinty.Faces
-public import UWCommons.KleeMinty.ScaledFacets
-public import UWCommons.KleeMinty.NormalizedDictionary
-import Mathlib.Tactic.NormNum
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Range
+public import UWCommons.KleeMinty.DictionarySlacks
 import UWCommons.KleeMinty.FaceDimension
+import Mathlib.Tactic.NormNum
 
 /-!
 # Facet variables of the normalized Chvátal program
@@ -27,26 +25,18 @@ open DeformedCube
 
 variable {n : ℕ}
 
-/-- The facet variable as an affine functional on normalized space, in Chvátal's
-units. Its lower and upper cases are the corresponding scaled slacks. -/
-@[expose] def dictionaryFacetVariable (u : Fin (n + n)) : (Fin n → K) →ᵃ[K] K :=
-  scaledFacetVariable (1 / 10 : K) (fun i => scale i) u
-
-@[simp] theorem dictionaryFacetVariable_apply (u : Fin (n + n)) (y : Fin n → K) :
-    dictionaryFacetVariable (K := K) u y = liftDictionary y u := by
-  obtain ⟨⟨i, b⟩, rfl⟩ := (facetIndex n).surjective u
-  cases b
-  · rw [dictionaryFacetVariable, scaledFacetVariable_lower, facetIndex_false, liftDictionary_castAdd]
-  · rw [dictionaryFacetVariable, scaledFacetVariable_upper, facetIndex_true, liftDictionary_natAdd]
-
-/-- At an endpoint point, the variable opposite to the coordinate's choice is zero. -/
-theorem liftDictionary_var_endpointPoint_eq_zero_iff (a : Fin n → Bool) (i : Fin n) (c : Bool) :
-    liftDictionary (endpointPointOver (1 / 10 : K) a) (endpointBasicVariable i c) = 0 ↔ a i ≠ c := by
-  have hindex : facetIndex n (i, !c) = endpointBasicVariable i c := by
-    rw [facetIndex_eq_endpointBasicVariable, Bool.not_not]
-  rw [← hindex, ← dictionaryFacetVariable_apply, dictionaryFacetVariable,
-    scaledFacetVariable_endpointPoint_eq_zero_iff tenth_nonneg tenth_lt_half a i (!c) (scale_pos i).ne']
-  cases a i <;> cases c <;> decide
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- At deformation `1 / 10`, the reflected facet maps are exactly the
+lifted Chvátal variables, since their weights are `100^i`. -/
+theorem dictionaryFacetVariable_eq_reflected (n : ℕ) :
+    dictionaryFacetVariable (K := K) (n := n) =
+      scaledFacetVariable (1 / 10 : K) (reflectedFacetWeight (1 / 10)) := by
+  have hw : reflectedFacetWeight (1 / 10 : K) = fun i : Fin n => scale i := by
+    funext i
+    rw [reflectedFacetWeight, ← inv_pow, one_div, inv_inv, pow_mul, scale]
+    norm_num
+  rw [hw]
+  rfl
 
 /-- The affine map whose coordinate restrictions are the lifted facet variables. -/
 def dictionaryFacetMap (n : ℕ) : (Fin n → K) →ᵃ[K] (Fin (n + n) → K) :=
@@ -71,14 +61,14 @@ theorem dictionaryFacetMap_injective (n : ℕ) :
 
 /-- The affine space in the lifted variables cut out by the dictionary equations. -/
 def dictionaryAffineSpace (n : ℕ) : AffineSubspace K (Fin (n + n) → K) :=
-  (⊤ : AffineSubspace K (Fin n → K)).map (dictionaryFacetMap n)
+  (dictionaryFacetMap n).range
 
 /-- Every equivalent dictionary gives the same affine space in standard form. -/
 theorem mem_dictionaryAffineSpace_iff {D : Dictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) (z : Fin (n + n) → K) :
     z ∈ dictionaryAffineSpace (K := K) n ↔ D.IsSolution z := by
-  rw [dictionaryAffineSpace, AffineSubspace.mem_map]
-  simp only [AffineSubspace.mem_top, true_and, dictionaryFacetMap_eq_liftDictionary]
+  rw [dictionaryAffineSpace, AffineMap.mem_range]
+  simp only [dictionaryFacetMap_eq_liftDictionary]
   exact ⟨fun ⟨y, hy⟩ => hy ▸ isSolution_liftDictionary hD y,
     fun hz => ⟨projectDictionary n z, liftDictionary_projectDictionary hD hz⟩⟩
 
@@ -96,11 +86,6 @@ theorem image_dictionaryFacetMap_feasibleSet {D : Dictionary (Fin (n + n)) K}
   exact ⟨fun ⟨y, hy, heq⟩ => heq ▸ (liftDictionary_mem_feasibleSet_iff h y).mpr hy,
     fun hz => ⟨projectDictionary n z, feasible_projectDictionary h hz,
       liftDictionary_projectDictionary h ((initialDictionary n).mem_feasibleSet.mp hz).1⟩⟩
-
-/-- All facet variables are nonnegative exactly on the normalized feasible region. -/
-theorem forall_dictionaryFacetVariable_nonneg_iff (y : Fin n → K) :
-    (∀ u, 0 ≤ dictionaryFacetVariable (K := K) u y) ↔ FeasibleOver (1 / 10) y := by
-  exact forall_scaledFacetVariable_nonneg_iff (w := fun i => scale i) (fun i => scale_pos i) y
 
 /-- The face on which an original variable or upper-row slack vanishes. -/
 @[expose] def dictionaryFacet (u : Fin (n + n)) : Set (Fin n → K) :=

@@ -18,6 +18,15 @@ public section
 
 open Set
 
+namespace UWCommons.KleeMinty
+
+/-- The pair of slacks at coordinate `i` uses the common weight `ε^(-2i)`
+in the reflected simplex construction. -/
+@[expose] def reflectedFacetWeight {K : Type*} [Field K] {n : ℕ} (ε : K) (i : Fin n) : K :=
+  (ε ^ (2 * i.val))⁻¹
+
+end UWCommons.KleeMinty
+
 namespace UWCommons.KleeMinty.DeformedCube
 
 variable {K : Type*} [Field K]

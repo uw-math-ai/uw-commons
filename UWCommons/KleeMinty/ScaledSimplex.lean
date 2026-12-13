@@ -2,9 +2,10 @@ module
 
 public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 public import UWCommons.KleeMinty.ReflectedPath
-public import UWCommons.KleeMinty.ScaledFacetPresentation
+public import UWCommons.KleeMinty.ScaledFacets
 import UWCommons.KleeMinty.Hull
 import UWCommons.KleeMinty.Bitwise
+import UWCommons.KleeMinty.ScaledFacetPresentation
 import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
 import Mathlib.Tactic.FieldSimp
 
@@ -17,7 +18,9 @@ by `(ε ^ (2 * i))⁻¹` makes the smallest improving coordinate the unique
 largest-gradient choice. The same scales work in reverse for the negated
 objective. This gives the symmetric simplex path of the normalized cube family
 from Klee and Minty's *How Good Is the Simplex Algorithm?*, §4, pp. 162–164.
-The path specializes the construction for (29) in §7 to the cube family.
+The path specializes the construction for the class recurrence
+`Ξₛ(d + 1, m + 2) ≥ 2 * Ξₛ(d, m) + 1` in §7, p. 172, equation (29),
+to the consecutive members of the explicit cube family.
 The lower and upper slacks of an appended coordinate follow the two lifts
 immediately before (31), p. 173. In particular the upper slack with weight
 `τ` is `τ * (1 - ε * previous - current)`, which vanishes at the upper lift.
@@ -55,9 +58,6 @@ theorem abs_scaledFacetGradient_flipChoice {w : Fin (n + 1) → K} (hε₀ : 0 �
     scaledFacetVariable_flipChoice hε₀ hε, abs_sub_endpointPoint_flipChoice hε₀ a i _ (Fin.le_last i),
     Fin.val_last]
   field_simp [(hw i).ne', hne]
-
-/-- Weights making the unique maximal gradient come from the first improving coordinate. -/
-@[expose] def reflectedFacetWeight (ε : K) (i : Fin n) : K := (ε ^ (2 * i.val))⁻¹
 
 private theorem reflectedFacetWeight_pos (hε₀ : 0 < ε) (i : Fin n) :
     0 < reflectedFacetWeight ε i := inv_pos.mpr (pow_pos hε₀ _)
