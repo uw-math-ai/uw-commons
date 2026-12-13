@@ -1,9 +1,9 @@
 module
 
 public import UWCommons.KleeMinty.EndpointGeometry
-public import UWCommons.KleeMinty.Faces
 public import UWCommons.KleeMinty.FacetIndex
-import UWCommons.KleeMinty.Convex
+public import UWCommons.KleeMinty.Convex
+import UWCommons.KleeMinty.Vertices
 import Mathlib.Tactic.Ring
 
 /-!
@@ -105,15 +105,21 @@ theorem scaledFacetVariable_endpointPoint_eq_zero_iff (hε₀ : 0 ≤ ε) (hε :
   rw [scaledFacetVariable_eq_zero_iff _ _ _ hw, ← mem_activeSet_iff_bound]
   exact tight_endpointPoint_iff hε₀ hε a i b
 
-private theorem scaledFacetVariable_flipChoice_pos (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (hw : ∀ i, 0 < w i) (a : Fin n → Bool) (i : Fin n) :
-    0 < scaledFacetVariable ε w (facetIndex n (i, a i)) (endpointPointOver ε (Function.update a i (!a i))) := by
-  let y := endpointPointOver ε (Function.update a i (!a i))
-  have hnonneg := (forall_scaledFacetVariable_nonneg_iff hw y).mpr
-    (endpointPoint_feasible_of_lt_half hε₀ hε (Function.update a i (!a i))) (facetIndex n (i, a i))
+/-- Only the weight of the changed coordinate is needed for positivity
+of the released variable on the adjacent vertex. -/
+theorem scaledFacetVariable_flipChoice_pos (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (a : Fin n → Bool) (i : Fin n) (hw : 0 < w i) :
+    0 < scaledFacetVariable ε w (facetIndex n (i, a i))
+      (endpointPointOver ε (Function.update a i (!a i))) := by
+  have hnonneg : 0 ≤ scaledFacetVariable ε w (facetIndex n (i, a i))
+      (endpointPointOver ε (Function.update a i (!a i))) := by
+    rw [scaledFacetVariable_flipChoice hε₀ hε]
+    exact mul_nonneg hw.le (abs_nonneg _)
   refine hnonneg.lt_of_ne fun h => ?_
-  have := (scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε (Function.update a i (!a i)) i (a i) (hw i).ne').mp h.symm
-  exact Bool.not_ne_self (a i) (by simpa only [Function.update_self] using this)
+  have heq := (scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε
+    (Function.update a i (!a i)) i (a i) hw.ne').mp h.symm
+  rw [Function.update_self] at heq
+  exact Bool.not_ne_self (a i) heq
 
 /-- Flipping choice `i` makes just one previously zero facet variable positive,
 the one belonging to the bound selected at `i` before the flip. -/
@@ -135,30 +141,6 @@ theorem scaledFacetVariable_entering_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     rfl
   · rintro rfl
     exact ⟨(scaledFacetVariable_endpointPoint_eq_zero_iff hε₀ hε a i (a i) (hw i).ne').mpr rfl,
-      scaledFacetVariable_flipChoice_pos hε₀ hε hw a i⟩
-
-omit [IsStrictOrderedRing K] in
-/-- Intersecting the zero set of a scaled variable with the cube gives its bound face. -/
-theorem scaledFacetVariable_zero_face (j : Fin n × Bool) (hw : w j.1 ≠ 0) :
-    {x ∈ feasibleSet ε n | scaledFacetVariable ε w (facetIndex n j) x = 0} = singleBoundFace ε j := by
-  rcases j with ⟨i, b⟩
-  ext x
-  rw [mem_ofPred_eq, mem_singleBoundFace_iff, scaledFacetVariable_eq_zero_iff _ _ _ hw]
-
-/-- Every geometric facet is the zero set on the cube of exactly one scaled variable. -/
-theorem isFacet_iff_existsUnique_scaledFacetVariable (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (hw : ∀ i, w i ≠ 0) {F : Set (Fin n → K)} :
-    IsFacet ε F ↔ ∃! u, F = {x ∈ feasibleSet ε n | scaledFacetVariable ε w u x = 0} := by
-  rw [isFacet_iff_singleBoundFace hε₀ hε]
-  constructor
-  · rintro ⟨j, rfl⟩
-    refine ⟨facetIndex n j, (scaledFacetVariable_zero_face j (hw j.1)).symm, ?_⟩
-    intro u hu
-    obtain ⟨k, rfl⟩ := (facetIndex n).surjective u
-    rw [scaledFacetVariable_zero_face k (hw k.1)] at hu
-    exact congrArg (facetIndex n) (singleBoundFace_injective hε₀ hε hu.symm)
-  · rintro ⟨u, hF, _⟩
-    obtain ⟨j, rfl⟩ := (facetIndex n).surjective u
-    exact ⟨j, hF.trans (scaledFacetVariable_zero_face j (hw j.1))⟩
+      scaledFacetVariable_flipChoice_pos hε₀ hε a i (hw i)⟩
 
 end UWCommons.KleeMinty.DeformedCube

@@ -29,10 +29,6 @@ variable {n : ℕ} {ε : K}
 
 open AffineMap
 
-@[simp] theorem lineMap_half (l : K) : lineMap l (1 - l) (1 / 2 : K) = 1 / 2 := by
-  rw [lineMap_apply_ring']
-  ring
-
 private theorem intervalInterpolation_mem_iff {l t : K} (hl : l < 1 - l) :
     lineMap l (1 - l) t ∈ Icc l (1 - l) ↔ t ∈ Icc 0 1 := by
   rw [← segment_eq_Icc hl.le, segment_eq_image_lineMap]

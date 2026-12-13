@@ -7,7 +7,8 @@ public import UWCommons.KleeMinty.ConvexGeometry.SimplexPath
 # Simplex paths with affine facet presentations
 
 The affine objective expansion gives the entering coefficients used by the
-pivot rule. The number of facets bounds the length of any such path.
+pivot rule. A path on a region of dimension `d` with `m` facets visits at most
+`m.choose d` vertices.
 -/
 
 public section

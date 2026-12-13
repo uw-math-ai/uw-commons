@@ -102,7 +102,8 @@ theorem card_neighbors (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → K}
     (hx : x ∈ (feasibleSet ε n).extremePoints K) :
     Nat.card {y : Fin n → K // Adjacent ε x y} = n := by
   obtain ⟨a, rfl⟩ := (mem_extremePoints_iff hε₀ hε).mp hx
-  exact (Nat.card_congr (endpointNeighbors hε₀ hε a)).symm.trans (Nat.card_fin n)
+  rw [← Nat.card_congr (hypercubeNeighborEquiv hε₀ hε a), Nat.card_eq_fintype_card,
+    SimpleGraph.card_neighborSet_eq_degree, SimpleGraph.degree_hypercubeGraph]
 
 /-- The number of unoriented geometric edges. PaperLib counts the edges of
 the ordinary hypercube, and the endpoint graph isomorphism transports that count. -/

@@ -97,7 +97,7 @@ private theorem mem_segment_endpointLift {x : Fin (n + 1) → K} (hx : FeasibleO
 
 /-- The two affine lifts generate the feasible region from the endpoint
 points of the preceding cube. -/
-theorem feasibleSet_eq_convexHull_endpointPoints (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
+theorem feasibleSet_eq_convexHull_endpointPoints (hε₀ : 0 ≤ ε) (hε : ε ≤ 1 / 2) :
     feasibleSet ε n = convexHull K (range (endpointPointOver ε (n := n))) := by
   refine Subset.antisymm ?_ (convexHull_min ?_ (convex_feasibleSet ε n))
   · induction n with
@@ -117,6 +117,6 @@ theorem feasibleSet_eq_convexHull_endpointPoints (hε₀ : 0 ≤ ε) (hε : ε <
       exact (convex_convexHull K _).segment_subset (hlift false) (hlift true)
         (mem_segment_endpointLift hx)
   · rintro _ ⟨a, rfl⟩
-    exact endpointPoint_feasible_of_lt_half hε₀ hε a
+    exact endpointPoint_feasible_of_le_half hε₀ hε a
 
 end UWCommons.KleeMinty.DeformedCube

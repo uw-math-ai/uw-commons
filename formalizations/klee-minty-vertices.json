@@ -151,6 +151,11 @@
           "file": "UWCommons/KleeMinty/ScaledFacetPresentation.lean"
         },
         {
+          "reference": "§7, p. 173, (33), for the segment and successive-interval prefix cube with the reflected facet weights. The maximum absolute segment gradient is ε^(2n+2) and the minimum absolute prefix gradient in dimension n+1 is ε^(2n). The former is strictly less than ε times the latter.",
+          "declaration": "UWCommons.KleeMinty.reflectedFacetGradient_segment_lt_scaled_prefix_min",
+          "file": "UWCommons/KleeMinty/ScaledSimplex.lean"
+        },
+        {
           "reference": "§7, p. 173, (33), for successive-interval cubes with reflected facet weights. The new-coordinate gradient in absolute value is less than ε times every prefix edge gradient in absolute value.",
           "declaration": "UWCommons.KleeMinty.abs_reflectedFacetGradient_last_lt_scaled_prefix",
           "file": "UWCommons/KleeMinty/ScaledSimplex.lean"
@@ -166,7 +171,7 @@
           "file": "UWCommons/KleeMinty/ScaledSimplex.lean"
         },
         {
-          "reference": "§4, pp. 162–164, §7, pp. 171–172, and §8, p. 174, (36). The normalized Chvátal realization projects Frontier's actual slack-start Dantzig run. It takes exactly 2^d − 1 edge pivots and visits every geometric vertex once. The entering gradient maximum and leaving ratio minimum are strict at every pivot. In positive dimension the last coordinate strictly increases from its unique global minimum at zero to its unique global maximum of one at the terminal point. Frontier supplies the run length, indexed dictionaries, and optimum in Chvátal coordinates.",
+          "reference": "§4, pp. 162–164, §7, pp. 171–172, and §8, p. 174, (36). The normalized Chvátal realization projects Frontier's actual slack-start Dantzig run. It takes exactly 2^d − 1 edge pivots and visits every geometric vertex once. The entering reduced-cost and geometric gradient maxima and the leaving ratio minimum are strict at every pivot. In positive dimension the last coordinate strictly increases from its unique global minimum at zero to its unique global maximum of one at the terminal point. Frontier supplies the run length, indexed dictionaries, and optimum in Chvátal coordinates.",
           "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
@@ -183,6 +188,11 @@
         {
           "reference": "§7, pp. 171–172, applied to Frontier's normalized Chvátal instance. A geometric simplex path from the origin has an improving simplex step exactly when it has used fewer than 2^d − 1 pivots.",
           "declaration": "UWCommons.KleeMinty.simplexPath_from_zero_extendible_iff",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
+          "reference": "§7, pp. 171–172, applied to the normalized realization of (31), p. 173. A geometric simplex path from the origin attains the global optimum exactly at the terminal pivot count.",
+          "declaration": "UWCommons.KleeMinty.simplexPath_from_zero_isGreatest_iff",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
@@ -231,8 +241,8 @@
           "file": "UWCommons/KleeMinty/HeightGrowth.lean"
         },
         {
-          "reference": "§8, p. 175, final paragraph, conditional on hγ. If a coefficient γ(m) bounds the ordinary simplex height Ξ(n − m, n), which allows ties, by γ(m)n for every m ≥ 2 and n > m + 1, it eventually exceeds every polynomial in m. The symmetric diagonal lower bound yields the same conclusion for any coefficient bounding the strict rule. Existence of such a coefficient is left open.",
-          "declaration": "UWCommons.KleeMinty.eventually_polynomial_lt_simplexHeight_factor",
+          "reference": "§8, p. 175, final paragraph. For every polynomial p there are row and variable counts m, n with m ≥ 2 and n > m + 1 for which Ξ(n − m, n) exceeds p(m)n. The diagonal cube family witnesses the failure.",
+          "declaration": "UWCommons.KleeMinty.not_polynomial_simplexHeight_bound",
           "file": "UWCommons/KleeMinty/HeightGrowth.lean"
         },
         {
@@ -252,7 +262,7 @@
           "file": "UWCommons/KleeMinty/Normalization.lean"
         },
         {
-          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's kleeMintyMatrix and kleeMintyRhs. The triangular system with weights 10^(i−j) and upper bounds 100^i is feasible exactly when its normalized image lies in the successive-interval cube with ε = 1/10.",
+          "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's kleeMintyMatrix and kleeMintyRhs. The matrix program x ≥ 0 and xᵢ + 2 ∑_{j<i} 10^(i−j)xⱼ ≤ 100^i is feasible exactly when its normalized image lies in the successive-interval cube with ε = 1/10.",
           "declaration": "UWCommons.KleeMinty.Chvatal.chvatalFeasible_iff",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
@@ -260,6 +270,11 @@
           "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's kleeMintyMatrix and kleeMintyRhs. The triangular linear equivalence sends the matrix feasible region onto the normalized successive-interval cube.",
           "declaration": "UWCommons.KleeMinty.Chvatal.normalization_image_feasibleSet",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
+        },
+        {
+          "reference": "Chapter 4, the Klee–Minty example, and Klee–Minty §7, pp. 170–171. Evaluating the lifted facet variables maps the normalized feasible region onto the feasible set of every dictionary equivalent to Frontier's slack dictionary for the imported matrix program.",
+          "declaration": "UWCommons.KleeMinty.Chvatal.image_dictionaryFacetMap_feasibleSet",
+          "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
         },
         {
           "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's kleeMintyObj. In dimension d > 0 the encoded objective is exactly 100^(d−1) times the last normalized coordinate.",

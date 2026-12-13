@@ -3,7 +3,7 @@ module
 public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 public import UWCommons.KleeMinty.ReflectedPath
 public import UWCommons.KleeMinty.ScaledFacets
-import UWCommons.KleeMinty.Hull
+import UWCommons.KleeMinty.Vertices
 import UWCommons.KleeMinty.Bitwise
 import UWCommons.KleeMinty.ScaledFacetPresentation
 import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
@@ -44,20 +44,20 @@ variable {n : ℕ} {ε : K} {w : Fin n → K}
 /-- In scaled facet units the absolute gradient toward a one-choice neighbor
 depends only on the flipped coordinate. -/
 theorem abs_scaledFacetGradient_flipChoice {w : Fin (n + 1) → K} (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
-    (hw : ∀ i, 0 < w i) (a : Fin (n + 1) → Bool) (i : Fin (n + 1)) :
+    (a : Fin (n + 1) → Bool) (i : Fin (n + 1)) (hw : 0 < w i) :
     let x := endpointPointOver ε a
     let y := endpointPointOver ε (Function.update a i (!a i))
     |(y (Fin.last n) - x (Fin.last n)) / scaledFacetVariable ε w (facetIndex (n + 1) (i, a i)) y| =
       ε ^ (n - i.val) / w i := by
   dsimp only
-  have hpos := ((scaledFacetVariable_entering_iff hε₀ hε hw a i (facetIndex (n + 1) (i, a i))).mpr rfl).2
+  have hpos := scaledFacetVariable_flipChoice_pos hε₀ hε a i hw
   have hp := hpos.ne'
   rw [scaledFacetVariable_flipChoice hε₀ hε] at hp
   have hne := (mul_ne_zero_iff.mp hp).2
   rw [abs_div, abs_of_pos hpos,
     scaledFacetVariable_flipChoice hε₀ hε, abs_sub_endpointPoint_flipChoice hε₀ a i _ (Fin.le_last i),
     Fin.val_last]
-  field_simp [(hw i).ne', hne]
+  field_simp [hw.ne', hne]
 
 private theorem reflectedFacetWeight_pos (hε₀ : 0 < ε) (i : Fin n) :
     0 < reflectedFacetWeight ε i := inv_pos.mpr (pow_pos hε₀ _)
@@ -72,11 +72,50 @@ theorem abs_reflectedFacetGradient_flipChoice (hε₀ : 0 < ε) (hε : ε < 1 / 
       scaledFacetVariable ε (reflectedFacetWeight ε) (facetIndex (n + 1) (i, a i)) y| =
       ε ^ (n + i.val) := by
   dsimp only
-  rw [abs_scaledFacetGradient_flipChoice hε₀.le hε (reflectedFacetWeight_pos hε₀),
+  rw [abs_scaledFacetGradient_flipChoice hε₀.le hε a i (reflectedFacetWeight_pos hε₀ i),
     reflectedFacetWeight, div_inv_eq_mul, ← pow_add]
   congr 1
   have := i.isLt
   omega
+
+/-- Equation (33), p. 173, with the segment and the prefix cube kept in
+their original spaces. Give both facets of the segment weight
+`τ = (ε ^ (2 * (n + 1)))⁻¹`. The segment has the same absolute gradient
+`1 / τ` in both directions. It is less than `ε` times the least absolute
+gradient of the prefix cube, which occurs on every last-coordinate edge. -/
+theorem reflectedFacetGradient_segment_lt_scaled_prefix_min (hε₀ : 0 < ε) (hε : ε < 1 / 2) :
+    let τ := (ε ^ (2 * (n + 1)))⁻¹
+    let segmentGradient (a : Fin 1 → Bool) :=
+      let x := endpointPointOver ε a
+      let y := endpointPointOver ε (Function.update a 0 (!a 0))
+      |(y 0 - x 0) / scaledFacetVariable ε (fun _ => τ) (facetIndex 1 (0, a 0)) y|
+    let prefixGradient (b : Fin (n + 1) → Bool) (i : Fin (n + 1)) :=
+      let x := endpointPointOver ε b
+      let y := endpointPointOver ε (Function.update b i (!b i))
+      |(y (Fin.last n) - x (Fin.last n)) /
+        scaledFacetVariable ε (reflectedFacetWeight ε) (facetIndex (n + 1) (i, b i)) y|
+    IsGreatest (range segmentGradient) (ε ^ (2 * (n + 1))) ∧
+      IsLeast (range fun e : (Fin (n + 1) → Bool) × Fin (n + 1) => prefixGradient e.1 e.2)
+        (ε ^ (2 * n)) ∧
+      ε ^ (2 * (n + 1)) < ε * ε ^ (2 * n) := by
+  dsimp only
+  have hε₁ : ε < 1 := hε.trans (by norm_num)
+  have hτ : 0 < (ε ^ (2 * (n + 1)))⁻¹ := inv_pos.mpr (pow_pos hε₀ _)
+  have hsegment (a : Fin 1 → Bool) :=
+    abs_scaledFacetGradient_flipChoice (w := fun _ => (ε ^ (2 * (n + 1)))⁻¹) hε₀.le hε a 0 hτ
+  simp only [Fin.last_zero, Fin.val_zero, Nat.sub_zero, pow_zero, one_div, inv_inv] at hsegment
+  refine ⟨⟨⟨fun _ => false, hsegment _⟩, ?_⟩, ⟨?_, ?_⟩, ?_⟩
+  · rintro _ ⟨a, rfl⟩
+    exact (hsegment a).le
+  · refine ⟨(fun _ => false, Fin.last n), ?_⟩
+    dsimp only
+    rw [abs_reflectedFacetGradient_flipChoice hε₀ hε, Fin.val_last, two_mul]
+  · rintro _ ⟨⟨b, i⟩, rfl⟩
+    dsimp only
+    rw [abs_reflectedFacetGradient_flipChoice hε₀ hε, two_mul]
+    exact (pow_right_strictAnti₀ hε₀ hε₁).antitone (Nat.add_le_add_left (Fin.le_last i) n)
+  · rw [← pow_succ']
+    exact pow_lt_pow_right_of_lt_one₀ hε₀ hε₁ (by omega)
 
 /-- The gradient comparison in Klee and Minty (33), p. 173, for the
 successive-interval cubes. In dimension `n + 2`, a flip at the added
@@ -223,16 +262,12 @@ theorem reflected_hamiltonian_simplex_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) 
     ext x
     rw [mem_extremePoints_iff_reflectedVertex hε₀.le hε]
     exact ⟨fun ⟨i, hi⟩ => ⟨Fin.cast hsize i, hi⟩, fun ⟨i, hi⟩ => ⟨Fin.cast hsize.symm i, hi⟩⟩
-  have hverts : (feasibleSet ε d).extremePoints K = range (endpointPointOver ε (n := d)) := by
-    ext x
-    exact mem_extremePoints_iff hε₀.le hε
   refine
     { toSimplexPresentation := simplexPresentation_scaledFacetVariable hε₀.le hε (reflectedFacetWeight_pos hε₀)
       vertices := fun i => hvisit ▸ mem_range_self i
       step := fun i => (reflected_symmetric_simplex_step hε₀ hε i.isLt).1
       polytope := ?_ }
-  rw [hvisit, hverts]
-  exact feasibleSet_eq_convexHull_endpointPoints hε₀.le hε
+  rw [hvisit, convexHull_extremePoints_feasibleSet hε₀.le hε]
 
 /-- The reflected trajectory on the explicit cube of §4 is symmetric with
 one system of positive facet weights, in the sense of §7, p. 172. -/

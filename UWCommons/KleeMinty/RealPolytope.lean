@@ -16,6 +16,6 @@ theorem isPolytope_feasibleSet {n : ℕ} {ε : ℝ} (hε₀ : 0 ≤ ε) (hε : �
   classical
   let h := Set.finite_range (endpointPointOver ε (n := n))
   refine ⟨h.toFinset, ?_⟩
-  rw [Set.Finite.coe_toFinset, feasibleSet_eq_convexHull_endpointPoints hε₀ hε]
+  rw [Set.Finite.coe_toFinset, feasibleSet_eq_convexHull_endpointPoints hε₀ hε.le]
 
 end UWCommons.KleeMinty.DeformedCube

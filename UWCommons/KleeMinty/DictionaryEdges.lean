@@ -1,9 +1,9 @@
 module
 
 public import UWCommons.KleeMinty.DictionaryBasis
+import UWCommons.KleeMinty.DictionaryFacets
 public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.Pivot
-import UWCommons.KleeMinty.DictionarySlacks
 import UWCommons.KleeMinty.FrontierEncoding
 
 /-!
@@ -87,6 +87,13 @@ theorem adjacent_eq_flip_of_nonbasic_pos (hN : N < 2 ^ n) {y : Fin n → K}
   have hs' := (nonbasic_pos_flipChoice_iff hN i s).mp ⟨hs, hpos⟩
   rw [hs', variablePair_endpointBasicVariable]
 
+/-- Every neighbor makes exactly one nonbasic variable positive. -/
+theorem adjacent_vertex_unique_nonbasic_pos (hN : N < 2 ^ n) {y : Fin n → K}
+    (hy : Adjacent (1 / 10) (vertex (K := K) n N) y) :
+    ∃! s, s ∉ (vertexDictionary (K := K) n N).basis ∧ 0 < liftDictionary y s := by
+  simpa only [dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN] using
+    (simplexPresentation_dictionaryFacetVariable n).existsUnique_enteringVariable hy
+
 /-- Each geometric neighbor lies on the line of its unique changed nonbasic variable, which is
 positive at that neighbor. The other nonbasic variables stay at zero. -/
 theorem adjacent_vertex_dictionaryRay (hN : N < 2 ^ n) {y : Fin n → K}
@@ -94,22 +101,17 @@ theorem adjacent_vertex_dictionaryRay (hN : N < 2 ^ n) {y : Fin n → K}
     ∃ s, s ∉ (vertexDictionary (K := K) n N).basis ∧ 0 < liftDictionary y s ∧
       y = dictionaryRayPoint (vertexDictionary (K := K) n N) s (liftDictionary y s) ∧
       ∀ u ∉ (vertexDictionary (K := K) n N).basis, u ≠ s → liftDictionary y u = 0 := by
-  have hy' : Adjacent (1 / 10 : K) (endpointPointOver (1 / 10) (reflectedChoices n N)) y :=
-    by simpa only [vertex_eq_endpointPoint (K := K) hN] using hy
-  obtain ⟨i, rfl⟩ := (adjacent_endpointPoint_iff_exists_flipChoice tenth_nonneg tenth_lt_half _ _).mp hy'
-  let s := endpointBasicVariable i (!reflectedChoices n N i)
-  obtain ⟨hs, hpos⟩ := (nonbasic_pos_flipChoice_iff (K := K) hN i s).mpr rfl
+  obtain ⟨s, ⟨hs, hpos⟩, huniq⟩ := adjacent_vertex_unique_nonbasic_pos hN hy
   have hnonneg := (forall_dictionaryFacetVariable_nonneg_iff _).mpr hy.mem_extremePoints.2.1
-  have hD := equivalent_vertexDictionary (K := K) hN
   have hzero (u : Fin (n + n)) (hu : u ∉ (vertexDictionary (K := K) n N).basis) (hne : u ≠ s) :
-      liftDictionary (endpointPointOver (1 / 10 : K)
-        (Function.update (reflectedChoices n N) i (!reflectedChoices n N i))) u = 0 := by
-    have hle := le_of_not_gt fun hpos => hne ((nonbasic_pos_flipChoice_iff hN i u).mp ⟨hu, hpos⟩)
+      liftDictionary y u = 0 := by
+    have hle := le_of_not_gt fun hu' => hne (huniq u ⟨hu, hu'⟩)
     exact hle.antisymm (by simpa only [dictionaryFacetVariable_apply] using hnonneg u)
-  exact ⟨s, hs, hpos, eq_dictionaryRayPoint_of_other_nonbasic_zero hD hs _ hzero, hzero⟩
+  exact ⟨s, hs, hpos,
+    eq_dictionaryRayPoint_of_other_nonbasic_zero (equivalent_vertexDictionary hN) hs _ hzero, hzero⟩
 
-/-- Once the released nonbasic variable is known, its value at the adjacent
-vertex is exactly the parameter that reaches the vertex along the ray. -/
+/-- The released variable's value at the adjacent vertex is exactly the ray
+parameter that reaches it. -/
 theorem eq_dictionaryRayPoint_of_adjacent (hN : N < 2 ^ n) {y : Fin n → K}
     (hy : Adjacent (1 / 10) (vertex (K := K) n N) y) {u : Fin (n + n)}
     (hu : u ∉ (vertexDictionary (K := K) n N).basis) (hpos : 0 < liftDictionary y u) :
@@ -120,15 +122,6 @@ theorem eq_dictionaryRayPoint_of_adjacent (hN : N < 2 ^ n) {y : Fin n → K}
     exact hpos.ne' (hzero u hu hne)
   subst s
   exact hline
-
-/-- Every neighbor makes exactly one nonbasic variable positive. -/
-theorem adjacent_vertex_unique_nonbasic_pos (hN : N < 2 ^ n) {y : Fin n → K}
-    (hy : Adjacent (1 / 10) (vertex (K := K) n N) y) :
-    ∃! s, s ∉ (vertexDictionary (K := K) n N).basis ∧ 0 < liftDictionary y s := by
-  obtain ⟨s, hs, hpos, -, hzero⟩ := adjacent_vertex_dictionaryRay hN hy
-  exact ⟨s, ⟨hs, hpos⟩, fun u hu => by
-    by_contra hne
-    exact hu.2.ne' (hzero u hu.1 hne)⟩
 
 /-- Conversely, every nonbasic variable at an indexed dictionary has a
 unique geometric neighbor where it becomes positive. -/

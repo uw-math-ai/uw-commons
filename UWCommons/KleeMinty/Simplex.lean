@@ -4,11 +4,10 @@ public import UWCommons.KleeMinty.DictionaryEdges
 public import UWCommons.KleeMinty.DictionaryFacets
 public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 public import UWCommons.KleeMinty.NormalizedDictionary
-public import UWCommons.KleeMinty.Polytope
 public import UWCommons.KleeMinty.ReflectedPath
 import UWCommons.KleeMinty.FrontierEncoding
 import UWCommons.KleeMinty.Simplex.FrontierPivot
-import UWCommons.KleeMinty.Hull
+import UWCommons.KleeMinty.Vertices
 import UWCommons.KleeMinty.PolyhedronAffineSpan
 import UWCommons.KleeMinty.ScaledSimplex
 import Mathlib.Tactic.NormNum
@@ -72,9 +71,9 @@ open DeformedCube
 /-- Full normalized worst-case statement for the imported dictionary rule.
 The `run` field identifies each indexed dictionary with the output of the
 slack-start run. At every budget below termination, `pivot_edge` supplies the
-pivot for `pivot_ratio` and `pivot_gradient`. Each nonbasic ray runs along an
-edge up to a unique endpoint by `nonbasic_ray`, and each neighbor has exactly
-one positive entering variable by `Chvatal.adjacent_vertex_unique_nonbasic_pos`.
+pivot for `pivot_entering`, `pivot_ratio`, and `pivot_gradient`. Each nonbasic
+ray runs along an edge up to a unique endpoint by `nonbasic_ray`. Each neighbor
+has exactly one positive entering variable by `Chvatal.adjacent_vertex_unique_nonbasic_pos`.
 The finite visit indices include the initial and terminal vertices. -/
 structure NormalizedWorstCase (n : ℕ) : Prop where
   full_dimensional : affineSpan K (feasibleSet (1 / 10 : K) n) = ⊤
@@ -106,6 +105,11 @@ structure NormalizedWorstCase (n : ℕ) : Prop where
     ∃ r s, (Chvatal.vertexDictionary (K := K) n k).dantzigStep = .pivot r s ∧
       (Chvatal.vertexDictionary (K := K) n k).pivot r s = Chvatal.vertexDictionary (K := K) n (k + 1) ∧
       Adjacent (1 / 10) (normalizedVisit (K := K) n k) (normalizedVisit (K := K) n (k + 1))
+  pivot_entering {k : ℕ} (hk : k < 2 ^ n - 1) {r s : Fin (n + n)}
+      (hs : (Chvatal.vertexDictionary (K := K) n k).dantzigStep = .pivot r s) :
+    let D := Chvatal.vertexDictionary (K := K) n k
+    s ∉ D.basis ∧ 0 < D.objCoeff s ∧
+      ∀ u ∉ D.basis, u ≠ s → D.objCoeff u < D.objCoeff s
   pivot_ratio {k : ℕ} (hk : k < 2 ^ n - 1) {r s : Fin (n + n)}
       (hs : (Chvatal.vertexDictionary (K := K) n k).dantzigStep = .pivot r s) :
     let D := Chvatal.vertexDictionary (K := K) n k
@@ -494,13 +498,12 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
   distinct := by
     simpa only [normalizedVisit_eq_vertex (Fin.isLt _)] using Chvatal.vertex_injective n
   polytope := by
-    rw [feasibleSet_eq_convexHull_endpointPoints Chvatal.tenth_nonneg Chvatal.tenth_lt_half]
-    congr 1
-    ext y
-    simp only [mem_range]
-    rw [← mem_extremePoints_iff Chvatal.tenth_nonneg Chvatal.tenth_lt_half]
-    simpa only [normalizedVisit_eq_vertex (Fin.isLt _)] using
-      (Chvatal.mem_extremePoints_iff_indexed_vertex (n := n) (y := y))
+    have hvisit : range (fun i : Fin (2 ^ n) => normalizedVisit (K := K) n i) =
+        (feasibleSet (1 / 10 : K) n).extremePoints K := by
+      ext y
+      simpa only [mem_range, normalizedVisit_eq_vertex (Fin.isLt _)] using
+        (Chvatal.mem_extremePoints_iff_indexed_vertex (n := n) (y := y)).symm
+    rw [hvisit, convexHull_extremePoints_feasibleSet Chvatal.tenth_nonneg Chvatal.tenth_lt_half]
   nonbasic_ray k {u} hu := by
     rw [normalizedVisit_eq_vertex k.isLt]
     exact Chvatal.nonbasic_ray_ends_at_unique_neighbor k.isLt hu
@@ -508,6 +511,7 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
     rw [normalizedVisit_eq_vertex (by omega : k < 2 ^ n),
       normalizedVisit_eq_vertex (by omega : k + 1 < 2 ^ n)]
     exact Chvatal.dantzigStep_edge hk
+  pivot_entering {k} _ {r s} hs := Chvatal.dantzigStep_strictly_maximizes_objCoeff hs
   pivot_ratio {k} hk {r s} hs := Chvatal.dantzigStep_strictly_minimizes_ratio hk hs
   pivot_gradient {k} hk {r s} hs i hi := by
     rw [normalizedVisit_eq_vertex (by omega : k < 2 ^ n),
@@ -662,8 +666,7 @@ theorem simplexPath_eq_normalizedVisit {n length : ℕ} {path : Fin (length + 1)
     (hstart.trans (normalized_dantzig_worst_case (n + 1)).start.symm)
 
 /-- For the specified facet variables, a simplex path from the origin can
-be extended exactly when its length falls short of the exponential count.
-At that count its last vertex is the normalized optimum. -/
+be extended exactly when its length falls short of the exponential count. -/
 theorem simplexPath_from_zero_extendible_iff {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (h : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
@@ -687,5 +690,32 @@ theorem simplexPath_from_zero_extendible_iff {n length : ℕ}
   · intro hl
     exact ⟨_, IsStrictSimplexStep.toIsSimplexStep
       ((normalized_hamiltonian_simplex_path (K := K) n).step ⟨length, hl⟩)⟩
+
+/-- A geometric simplex path from the origin attains the global objective
+maximum exactly at the terminal pivot count. This applies to the weak rule
+because every nonterminal step has a unique maximizing neighbor. -/
+theorem simplexPath_from_zero_isGreatest_iff {n length : ℕ}
+    {path : Fin (length + 1) → Fin (n + 1) → K}
+    (h : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
+      (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable path)
+    (hstart : path 0 = 0) :
+    IsGreatest ((fun y : Fin (n + 1) → K => y (Fin.last n)) '' feasibleSet (1 / 10) (n + 1))
+      (path (Fin.last length) (Fin.last n)) ↔ length = 2 ^ (n + 1) - 1 := by
+  obtain ⟨hle, hprefix⟩ := simplexPath_eq_normalizedVisit h hstart
+  have hrun := normalized_dantzig_worst_case (K := K) (n + 1)
+  have hlast : (Fin.last n).val + 1 = n + 1 := Fin.val_last n ▸ rfl
+  rw [hprefix (Fin.last length), Fin.val_last]
+  have hopt := hrun.optimal (Fin.last n) hlast
+  have hterminal := hrun.terminal (Fin.last n) hlast
+  constructor
+  · intro hgreatest
+    by_contra hne
+    have himprove := hrun.improving (lt_of_le_of_ne hle hne)
+      (Nat.sub_lt (Nat.two_pow_pos _) Nat.one_pos) (Fin.last n) hlast
+    rw [hterminal] at himprove
+    exact himprove.not_ge (hgreatest.2 hopt.1)
+  · intro heq
+    rw [heq, hterminal]
+    exact hopt
 
 end UWCommons.KleeMinty

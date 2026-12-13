@@ -2,6 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Range
 public import UWCommons.KleeMinty.DictionarySlacks
+public import UWCommons.KleeMinty.ScaledFacetPresentation
 import UWCommons.KleeMinty.FaceDimension
 import Mathlib.Tactic.NormNum
 
@@ -15,7 +16,7 @@ given by an original coordinate or an upper-row slack.
 
 public section
 
-open Set Cslib.Algorithms.Lean.Simplex
+open Set Cslib.Algorithms.Lean.Simplex UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty.Chvatal
 
@@ -37,6 +38,14 @@ theorem dictionaryFacetVariable_eq_reflected (n : ℕ) :
     norm_num
   rw [hw]
   rfl
+
+/-- The lifted dictionary variables present the same simple polytope as the
+reflected facet variables at deformation `1 / 10`. -/
+theorem simplexPresentation_dictionaryFacetVariable (n : ℕ) :
+    SimplexPresentation (feasibleSet (1 / 10 : K) n) dictionaryFacetVariable := by
+  rw [dictionaryFacetVariable_eq_reflected]
+  exact simplexPresentation_scaledFacetVariable tenth_nonneg tenth_lt_half
+    (fun i => inv_pos.mpr (pow_pos tenth_pos _))
 
 /-- The affine map whose coordinate restrictions are the lifted facet variables. -/
 def dictionaryFacetMap (n : ℕ) : (Fin n → K) →ᵃ[K] (Fin (n + n) → K) :=
@@ -78,14 +87,14 @@ this embedding. -/
 theorem image_dictionaryFacetMap_feasibleSet {D : Dictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) :
     dictionaryFacetMap (K := K) n '' feasibleSet (1 / 10 : K) n = D.feasibleSet := by
-  rw [← (initialDictionary n).feasibleSet_eq hD]
-  clear hD
+  have h := affineMap_pi_image_eq_nonnegative
+    (P := feasibleSet (1 / 10 : K) n) (facetVar := dictionaryFacetVariable)
+    (fun y => (forall_dictionaryFacetVariable_nonneg_iff y).symm)
+  change dictionaryFacetMap (K := K) n '' feasibleSet (1 / 10 : K) n =
+    {z ∈ dictionaryAffineSpace n | 0 ≤ z} at h
+  rw [h]
   ext z
-  simp only [mem_image, dictionaryFacetMap_eq_liftDictionary]
-  have h := Dictionary.Equivalent.refl (initialDictionary (K := K) n)
-  exact ⟨fun ⟨y, hy, heq⟩ => heq ▸ (liftDictionary_mem_feasibleSet_iff h y).mpr hy,
-    fun hz => ⟨projectDictionary n z, feasible_projectDictionary h hz,
-      liftDictionary_projectDictionary h ((initialDictionary n).mem_feasibleSet.mp hz).1⟩⟩
+  exact and_congr_left' (mem_dictionaryAffineSpace_iff hD z) |>.trans D.mem_feasibleSet.symm
 
 /-- The face on which an original variable or upper-row slack vanishes. -/
 @[expose] def dictionaryFacet (u : Fin (n + n)) : Set (Fin n → K) :=

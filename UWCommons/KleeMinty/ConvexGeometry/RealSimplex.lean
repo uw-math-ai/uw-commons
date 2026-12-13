@@ -70,11 +70,14 @@ theorem realSymmetricSimplexPathLengths_subset (d m : ℕ) :
 
 /-- The `d` vanishing variables distinguish all visits, so each length is
 strictly less than `m.choose d`. -/
-theorem finite_realSimplexPathLengths (d m : ℕ) : (realSimplexPathLengths d m).Finite := by
-  refine (finite_lt_nat (m.choose d)).subset ?_
-  rintro length ⟨_, _, _, _, _, hP, _, h⟩
+theorem realSimplexPathLength_lt_choose {d m length : ℕ}
+    (h : length ∈ realSimplexPathLengths d m) : length < m.choose d := by
+  obtain ⟨_, _, _, _, _, hP, _, hpath⟩ := h
   change length + 1 ≤ m.choose d
-  simpa only [Nat.card_fin, Module.finrank_fin_fun] using h.length_succ_le_choose hP
+  simpa only [Nat.card_fin, Module.finrank_fin_fun] using hpath.length_succ_le_choose hP
+
+theorem finite_realSimplexPathLengths (d m : ℕ) : (realSimplexPathLengths d m).Finite :=
+  (finite_lt_nat (m.choose d)).subset fun _ h => realSimplexPathLength_lt_choose h
 
 theorem isGreatest_realSimplexHeight {d m : ℕ} (h : (realSimplexPathLengths d m).Nonempty) :
     IsGreatest (realSimplexPathLengths d m) (realSimplexHeight d m) :=
@@ -85,10 +88,7 @@ facets, minus one. Empty classes have height zero. -/
 theorem realSimplexHeight_le_choose_sub_one (d m : ℕ) :
     realSimplexHeight d m ≤ m.choose d - 1 := by
   by_cases h : (realSimplexPathLengths d m).Nonempty
-  · obtain ⟨_, _, _, _, _, hpres, _, hpath⟩ := (isGreatest_realSimplexHeight h).1
-    have hbound := hpath.length_succ_le_choose hpres
-    rw [Nat.card_fin, Module.finrank_fin_fun] at hbound
-    exact Nat.le_sub_of_add_le hbound
+  · exact Nat.le_sub_of_add_le (realSimplexPathLength_lt_choose (isGreatest_realSimplexHeight h).1)
   · simp [realSimplexHeight, Set.not_nonempty_iff_eq_empty.mp h]
 
 /-- Symmetric simplex height is attained in every class with a symmetric path. -/

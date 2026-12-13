@@ -65,6 +65,20 @@ theorem eventually_polynomial_fails_diagonal_simplexHeight_bound (p : Polynomial
   filter_upwards [eventually_polynomial_fails_diagonal_symmetricSimplexHeight_bound p] with m hm
   exact hm.trans_le (by exact_mod_cast realSymmetricSimplexHeight_le_realSimplexHeight (d := m))
 
+/-- The worst-case bound discussed in §8, p. 175, cannot hold with a
+polynomial coefficient in the row count. The counterexamples already occur
+when the number of standard-form variables is twice the number of rows. -/
+theorem not_polynomial_simplexHeight_bound (p : Polynomial ℝ) :
+    ¬ ∀ m n : ℕ, 2 ≤ m → m + 1 < n →
+      (realSimplexHeight (n - m) n : ℝ) ≤ p.eval (m : ℝ) * (n : ℝ) := by
+  intro h
+  obtain ⟨N, hN⟩ := eventually_atTop.mp (eventually_polynomial_fails_diagonal_simplexHeight_bound p)
+  let m := max N 2
+  have hm : 2 ≤ m := le_max_right _ _
+  have hdiag := diagonal_simplexHeight_upper_bound (γ := fun k => p.eval (k : ℝ))
+    (m := m) (h m (2 * m) hm (by omega))
+  exact (hN m (le_max_left _ _)).not_ge hdiag
+
 /-- If a coefficient `γ` gives the proposed bound linear in the standard-form
 variable count at fixed row count, it eventually exceeds every real
 polynomial in the row count. The stated height allows ties. Bounding the

@@ -1,9 +1,8 @@
 module
 
-public import UWCommons.KleeMinty.ScaledFacets
+public import UWCommons.KleeMinty.ScaledFacetFaces
 public import UWCommons.KleeMinty.ConvexGeometry.SimplexPresentation
 import UWCommons.KleeMinty.FaceDimension
-import UWCommons.KleeMinty.Hull
 import UWCommons.KleeMinty.PolyhedronAffineSpan
 
 /-! # The simplex presentation by scaled cube facets -/
