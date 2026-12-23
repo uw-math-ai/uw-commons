@@ -1,0 +1,1981 @@
+{
+  "scope": "paper",
+  "papers": [
+    {
+      "citation": "Ernest Michael, Continuous Selections. I, Annals of Mathematics 63 (1956), 361–382",
+      "source": "https://doi.org/10.2307/1969615",
+      "results": [
+        {
+          "reference": "Example 1.3*, singleton prescription on a closed subset, with general lower hemicontinuous fibers off the closed subset, its selection consequence is stated in Some extension theorems for continuous functions (1953), Proposition 2.4 proof, statement (2), p. 792",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_prescribeOn",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Example 1.3*, exact criterion derived from the closed-set construction for a lower hemicontinuous correspondence defined separately on a closed subset and its complement",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_replaceOn_closed_iff",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Application of Example 1.3* and Proposition 2.3, transferring the narrowing V obstruction from Paraconvex Sets, Example 1.1 and Theorem 2.1, pp. 373–375, to the Hilbert cube with every fiber a compact individually paraconvex subset of the unit disk",
+          "declaration": "UWCommons.MichaelSelections.exists_pointwiseParaconvex_no_neighborhood_selection_hilbertCube",
+          "file": "UWCommons/MichaelSelections/LocalParaconvexity.lean"
+        },
+        {
+          "reference": "Example 1.3* and Theorem 3.2″, derived extension criterion for a prescription on a closed subset when the nonempty closed convex fibers are specified only on the complement, both directions for real Fréchet targets",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_off_closed_iff",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Example 1.3* and Theorem 3.2″, derived Banach-valued extension criterion using convergence of the distance from each prescribed value to the outside fibers, both directions",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_off_closed_iff_tendsto_infEDist",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Consequence of Example 1.3* and Theorem 3.2″, extension of a prescription on an arbitrary subset characterized by limits in the fibers on its closure and eventual lower contact from outside the closure, both directions for Fréchet targets",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_iff_limits_of_prescription",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Consequence of Example 1.3* and Theorem 3.2″, extension from any subset for globally lower hemicontinuous Fréchet-valued constraints characterized by convergence within the prescribed subset to a permitted value at each point of its closure",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_iff_limits",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Consequence of Example 1.3* and Theorem 3.2″, Banach-valued extension from any subset equivalent to the local Cauchy condition and convergence of distances to each fixed boundary fiber",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_iff_cauchy_and_infDist",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Consequence of Example 1.3* and Theorem 3.2″, for a graph closed over the closure of the prescribed subset the local Cauchy condition exactly characterizes extension of a compatible Fréchet-valued prescription",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_closedGraph_iff_cauchy",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Consequence of Example 1.3* and Theorem 3.2″, on a paracompact Hausdorff domain with a sequential product the graph is closed exactly when every ambient continuous map admits a global selection agreeing on any subset where that map is feasible",
+          "declaration": "UWCommons.MichaelSelections.isClosed_graph_iff_extendable_prescriptions",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Consequence of Example 1.3* and Theorem 3.2″, extending arbitrary restrictions of ambient continuous maps is equivalent to closedness of every ambient map's feasible set, without a countability condition on the domain",
+          "declaration": "UWCommons.MichaelSelections.extendable_prescriptions_iff_isClosed_feasible_sets",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Consequence of Example 1.3* and Theorem 3.2″, for a product whose topology is determined by its compact subsets, closedness of the graph is equivalent to the arbitrary-subset extension property after all compact Hausdorff changes of base",
+          "declaration": "UWCommons.MichaelSelections.isClosed_graph_iff_extendable_prescriptions_on_compact_bases",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Closed-graph criterion for the real interval case of the selection theorems in §3, the graph is closed exactly when all its horizontal sections are closed",
+          "declaration": "UWCommons.MichaelSelections.isClosed_realConvex_graph_iff_isClosed_lower_sections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Consequence of Example 1.3* and the real interval case of Theorem 3.2″, for real interval fibers closedness of the graph is equivalent to the arbitrary-subset extension property on any normal paracompact domain",
+          "declaration": "UWCommons.MichaelSelections.isClosed_realConvex_graph_iff_extendable_prescriptions",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Sharpness example for the closed graph criterion derived from Example 1.3* and Theorem 3.2″, compact convex planar fibers over a paracompact Hausdorff domain can have the arbitrary-subset extension property and a nonclosed graph",
+          "declaration": "UWCommons.MichaelSelections.exists_compactConvex_nonclosed_graph_extendable_prescriptions",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Finite-dimensional application of the convex selection setting in §3, for closed convex fibers with nonempty interior, closedness of every horizontal section is equivalent to closedness of the graph",
+          "declaration": "UWCommons.MichaelSelections.isClosed_graph_iff_isClosed_lower_sections_of_nonempty_interior",
+          "file": "UWCommons/MichaelSelections/AffineConstraintSelections.lean"
+        },
+        {
+          "reference": "Example for the boundary compatibility criterion derived from Example 1.3* and Theorem 3.2″, compact convex interval fibers with a continuous ambient prescription on a dense open subset but no agreeing global selection",
+          "declaration": "UWCommons.MichaelSelections.exists_compactConvex_no_selection_agreeOn_dense_open",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Consequence of Theorem 3.2″, existence of continuous selections for arbitrary closed convex constraints is equivalent to nonemptiness of the greatest lower hemicontinuous subcorrespondence at every point",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_iff_nonempty_lowerHemicontinuousKernel",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Consequence of Theorem 3.2″ and Example 1.3*, extension of a closed-set prescription in arbitrary closed convex constraints is equivalent to membership in the everywhere nonempty lower hemicontinuous kernel",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_iff_mem_lowerHemicontinuousKernel",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Consequence of Theorem 3.2″ and Example 1.3*, the lower hemicontinuous kernel with nonempty values records all values attained by continuous selections",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuousKernel_eq_selection_values",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Consequence of the real closed-interval selection theorem in §3 and Example 1.3*, exact lower-limit criterion for extension in arbitrary closed interval constraints on normal countably paracompact domains and arbitrary compact interval constraints on normal domains",
+          "declaration": "UWCommons.MichaelSelections.exists_real_interval_selection_extend_iff_forall_mem_fiberLowerLimit",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Refinement of the selection criterion derived from Theorem 3.2″, the lower-limit refinements of closed constraints on a countable domain into a second-countable target reach the greatest lower hemicontinuous subcorrespondence at a countable ordinal",
+          "declaration": "UWCommons.MichaelSelections.exists_countable_selectionRefinementStage_eq_kernel",
+          "file": "UWCommons/MichaelSelections/SelectionRefinement.lean"
+        },
+        {
+          "reference": "Consequence of Theorem 3.2″, continuous selection in closed convex constraints on countable paracompact Hausdorff domains with separable Banach targets is equivalent to nonemptiness at every countable lower-limit refinement stage",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_iff_nonempty_at_countable_refinement_stages",
+          "file": "UWCommons/MichaelSelections/SelectionRefinement.lean"
+        },
+        {
+          "reference": "Example for the lower-limit criterion derived from Theorem 3.2″, compact convex planar constraints on the square of a convergent sequence have nonempty first refinements but an empty second-stage fiber",
+          "declaration": "UWCommons.MichaelSelections.exists_compactConvex_firstRefinement_nonempty_no_selection",
+          "file": "UWCommons/MichaelSelections/SelectionKernelExample.lean"
+        },
+        {
+          "reference": "Proposition 2.3, Example 1.3*, and §3, derived extension criterion for possibly nonclosed convex fibers with open lower sections off a closed zero set, both directions",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_off_zeroSet_iff_of_hasOpenLowerSections",
+          "file": "UWCommons/MichaelSelections/OpenConvexSelections.lean"
+        },
+        {
+          "reference": "Example 1.3* and §3, derived sharpness of the open-lower-section extension criterion using the constant positive real half-line, universal extension equivalent to being a zero set",
+          "declaration": "UWCommons.MichaelSelections.zeroSet_iff_hasOpenLowerSectionSelectionExtensions",
+          "file": "UWCommons/MichaelSelections/OpenConvexSelections.lean"
+        },
+        {
+          "reference": "Proposition 2.3, preservation of lower semicontinuity by pointwise closure and its converse",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_closure_iff",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Metric formulation of the §2 definition of lower semicontinuity, using upper semicontinuity of extended distances to the fibers and allowing empty fibers",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_iff_upperSemicontinuous_infEDist",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Extension of Theorem 3.2″ and Example 1.3* to complete convex fibers in first-countable Hausdorff locally convex real spaces, including incomplete ambient spaces",
+          "declaration": "UWCommons.MichaelSelections.exists_continuous_selection_extend_of_isComplete",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Footnote 3, extension from a closed subset of a paracompact Hausdorff space into a nonempty closed convex subset of a Banach space, identified in Michael, Paraconvex Sets (1959), Theorem A, p. 372 and the proof of Corollary 2.2, p. 375",
+          "declaration": "UWCommons.MichaelSelections.exists_extension_to_closedConvex",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Footnote 3, extension into nonempty complete convex subsets of first-countable Hausdorff locally convex real spaces",
+          "declaration": "UWCommons.MichaelSelections.exists_extension_to_completeConvex",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Footnote 3, range-refined extension consequence with the range in the closed convex hull of the given map on a nonempty closed set",
+          "declaration": "UWCommons.MichaelSelections.exists_extension_range_subset_closedConvexHull",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Equivalent formulation of the extension characterization in §3 and footnote 3 using closed metric factorizations of completely metrizable prescriptions, both directions",
+          "declaration": "UWCommons.MichaelSelections.collectionwiseNormal_iff_closedMetricFactorizations",
+          "file": "UWCommons/MichaelSelections/MetrizableSubspaceExtension.lean"
+        },
+        {
+          "reference": "Application of §3 and footnote 3 with Dugundji, Theorem 4.1, ordinary convex-hull extension when the prescribed range is completely metrizable, or metrizable and the prescribed subset is a zero set",
+          "declaration": "UWCommons.MichaelSelections.exists_extension_range_subset_convexHull_of_metrizable_range",
+          "file": "UWCommons/MichaelSelections/MetrizableSubspaceExtension.lean"
+        },
+        {
+          "reference": "Application of the perfect normality characterization in §3 and footnote 3 with Dugundji, Theorem 4.1, ordinary convex-hull extension of prescriptions with separable metrizable range",
+          "declaration": "UWCommons.MichaelSelections.exists_extension_range_subset_convexHull_of_perfectlyNormalSpace",
+          "file": "UWCommons/MichaelSelections/MetrizableSubspaceExtension.lean"
+        },
+        {
+          "reference": "Application of the separable extension case in §3 and footnote 3, continuous pseudometric extension preserving diameter bounds on normal domains when the prescribed pseudometric has a countable dense family",
+          "declaration": "UWCommons.MichaelSelections.exists_continuousPseudometric_extension_of_countable_dense",
+          "file": "UWCommons/MichaelSelections/ContinuousPseudometricExtension.lean"
+        },
+        {
+          "reference": "Pseudometric formulation of the extension characterization in §3, both directions, with a converse test by two-valued pseudometrics",
+          "declaration": "UWCommons.MichaelSelections.collectionwiseNormal_iff_continuousPseudometric_extensions",
+          "file": "UWCommons/MichaelSelections/ContinuousPseudometricExtension.lean"
+        },
+        {
+          "reference": "Theorem 3.2″ and Example 1.3*, uniform-metric application in which restriction of bounded selections maps each closed ball onto the closed ball of the same radius",
+          "declaration": "UWCommons.MichaelSelections.restrictBoundedSelection_image_closedBall",
+          "file": "UWCommons/MichaelSelections/UniformSelectionExtension.lean"
+        },
+        {
+          "reference": "Theorem 3.2″ and Example 1.3*, application to continuous parameter families of bounded selections with least-distance extensions and closed-set prescription in the parameter space",
+          "declaration": "UWCommons.MichaelSelections.exists_optimal_boundedSelection_family_extend",
+          "file": "UWCommons/MichaelSelections/UniformSelectionExtension.lean"
+        },
+        {
+          "reference": "§3 extension characterization, bounded extensions into the ℓ¹ test spaces force collectionwise normality",
+          "declaration": "UWCommons.MichaelSelections.collectionwiseNormal_of_boundedExtensions_lp",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Separable extension characterization from §3 and footnote 3, bounded extension into ℓ¹(ℕ, ℝ) forces normality",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_of_boundedExtensions_lpNat",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Application of §3 and Example 1.3*, exact lifting of closed uniform balls of bounded selections for separable closed convex fibers on normal countably paracompact spaces",
+          "declaration": "UWCommons.MichaelSelections.restrictBoundedSelection_image_closedBall_of_countablyParacompact",
+          "file": "UWCommons/MichaelSelections/UniformSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of §3 and Example 1.3*, exact closed uniform ball lifting for compact-or-whole convex fibers on collectionwise normal spaces",
+          "declaration": "UWCommons.MichaelSelections.restrictBoundedSelection_image_closedBall_of_collectionwiseNormal",
+          "file": "UWCommons/MichaelSelections/UniformSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of §3 and Example 1.3*, exact closed uniform ball lifting for compact-or-whole convex fibers in a separable target on normal spaces",
+          "declaration": "UWCommons.MichaelSelections.restrictBoundedSelection_image_closedBall_of_normalSpace",
+          "file": "UWCommons/MichaelSelections/UniformSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, Hausdorff stability of the set of optimal bounded extensions with simultaneous changes of data and reference",
+          "declaration": "UWCommons.MichaelSelections.hausdorffDist_optimalExtensionFiber_le_of_image_closedBall",
+          "file": "UWCommons/MichaelSelections/UniformSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, continuous families of optimal bounded extensions with varying references and a closed-set prescription in the parameter space",
+          "declaration": "UWCommons.MichaelSelections.exists_optimal_boundedSelection_family_extend_of_image_closedBall",
+          "file": "UWCommons/MichaelSelections/UniformSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, one jointly continuous operator chooses uniform-distance-optimal bounded extensions from reference selections and prescriptions",
+          "declaration": "UWCommons.MichaelSelections.exists_optimal_boundedSelection_extensionOperator",
+          "file": "UWCommons/MichaelSelections/UniformSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, uniform homotopy lifting for bounded selections that preserves displacement from the initial datum",
+          "declaration": "UWCommons.MichaelSelections.exists_optimal_boundedSelection_homotopyLift",
+          "file": "UWCommons/MichaelSelections/UniformSelectionExtension.lean"
+        },
+        {
+          "reference": "Operator form of the §3 extension characterization using Proposition 7.2, collectionwise normality characterized by norm-preserving continuous homogeneous bounded extension operators, both directions",
+          "declaration": "UWCommons.MichaelSelections.collectionwiseNormal_iff_normPreserving_homogeneous_bounded_extensions",
+          "file": "UWCommons/MichaelSelections/UniformSelectionExtension.lean"
+        },
+        {
+          "reference": "Separable operator form of §3 and footnote 3 using Proposition 7.2, normality characterized by norm-preserving continuous homogeneous bounded extension operators, both directions",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_iff_normPreserving_homogeneous_bounded_extensions",
+          "file": "UWCommons/MichaelSelections/UniformSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of footnote 3 and Example 1.3*, continuous families of bounded extensions preserving the closed convex hull of each range and retaining prescriptions on a closed parameter subset",
+          "declaration": "UWCommons.MichaelSelections.exists_closedConvexRange_boundedExtension_family",
+          "file": "UWCommons/MichaelSelections/ConvexHullExtensions.lean"
+        },
+        {
+          "reference": "Application of footnote 3 and Proposition 7.2, continuous real-homogeneous norm-preserving bounded extension operator preserving the closed convex hull of each range",
+          "declaration": "UWCommons.MichaelSelections.exists_homogeneous_closedConvexRange_boundedExtension",
+          "file": "UWCommons/MichaelSelections/ConvexHullExtensions.lean"
+        },
+        {
+          "reference": "Application of footnote 3, §3 and Proposition 7.2, closed-convex-hull-preserving homogeneous bounded extension operators for arbitrary Banach targets on collectionwise normal spaces",
+          "declaration": "UWCommons.MichaelSelections.exists_homogeneous_closedConvexRange_boundedExtension_of_collectionwiseNormal",
+          "file": "UWCommons/MichaelSelections/ConvexHullExtensions.lean"
+        },
+        {
+          "reference": "Application of footnote 3, §3 and Proposition 7.2, closed-convex-hull-preserving homogeneous bounded extension operators for separable Banach targets on normal spaces",
+          "declaration": "UWCommons.MichaelSelections.exists_homogeneous_closedConvexRange_boundedExtension_of_normalSpace",
+          "file": "UWCommons/MichaelSelections/ConvexHullExtensions.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, extension of compact-open families of selections with compatible prescriptions on closed subsets of the locally compact domain and parameter space",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenSelection_family_extend",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, extension of compact-open families with complete convex fibers in a possibly incomplete locally convex target and with closed-set prescriptions in both variables",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenSelection_family_extend_of_isComplete",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, compact-open restriction to any closed subset of a locally compact paracompact Hausdorff domain admits a continuous section through a given selection",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenSelection_section",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.5, Theorem 3.2″ and Example 1.3*, restriction to a closed subset of a paracompact Hausdorff domain is open in the compact-open topology",
+          "declaration": "UWCommons.MichaelSelections.isOpenMap_restrictCompactOpenSelection",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.5, Theorem 3.2″ and Example 1.3*, selections in complete convex fibers can satisfy the closure of an open convex constraint on any closed subset where the constraint is feasible",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_mem_closure_on_closed_of_isComplete",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.5, Theorem 3.2″ and Example 1.3*, compact-open restriction to a closed subset of a paracompact Hausdorff domain is open for complete convex fibers in a possibly incomplete locally convex target",
+          "declaration": "UWCommons.MichaelSelections.isOpenMap_restrictCompactOpenSelection_of_isComplete",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, a compact-open extension operator depending jointly on the prescribed and reference selections, fixing the reference when they agree on the closed subset",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenSelection_extensionOperator",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, lifts of compact-open homotopies that stay at the reference selection whenever the prescription returns to the initial value",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenSelection_homotopyLift",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, the compact-open restriction map has the homotopy lifting property with respect to every parameter space",
+          "declaration": "UWCommons.MichaelSelections.hasHomotopyLiftingProperty_restrictCompactOpenSelection",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, compact-open restriction has a continuous section whose image is a strong deformation retract through a homotopy that preserves the prescribed restriction",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenSelection_strongDeformationRetraction",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, joint compact-open extension through a reference selection on a metrizable domain for complete convex fibers with closed graph",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenSelection_extensionOperator_of_metrizableSpace",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, extending compact-open families with compatible prescriptions on two closed subsets when the domain and parameter space are metrizable and the complete convex fibers have closed graph",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenSelection_family_extend_of_metrizableSpace",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.5, Theorem 3.2″ and Example 1.3*, the map sending a continuous map to its quotient and its restriction to a closed subset is an open quotient onto compatible compact-open data for complete convex fibers",
+          "declaration": "UWCommons.MichaelSelections.isOpenQuotientMap_compactOpenLiftDataMap",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of the compact convex selection result in §3 and Example 1.3*, the induced open quotient for compact convex fibers on normal Hausdorff domains with locally finite refinements of point-finite open covers",
+          "declaration": "UWCommons.MichaelSelections.isOpenQuotientMap_compactOpenLiftDataMap_of_pointFiniteCoverRefinements",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of the separable compact convex selection result in §3 and Example 1.3*, the induced open quotient for compact convex fibers in separable targets on normal Hausdorff domains",
+          "declaration": "UWCommons.MichaelSelections.isOpenQuotientMap_compactOpenLiftDataMap_of_compact_of_separableSpace",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of the §3 cover argument and Example 1.3*, the induced open quotient for separable closed convex fibers on normal Hausdorff domains with locally finite refinements of point-countable open covers",
+          "declaration": "UWCommons.MichaelSelections.isOpenQuotientMap_compactOpenLiftDataMap_of_pointCountableCoverRefinements",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of the separable closed convex selection result in §3 and Example 1.3*, the induced open quotient on normal countably paracompact Hausdorff domains",
+          "declaration": "UWCommons.MichaelSelections.isOpenQuotientMap_compactOpenLiftDataMap_of_countablyParacompactSpace",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, openness is equivalent to relative lifting on compact subspaces of a Hausdorff quotient whose topology is generated by compact subsets",
+          "declaration": "UWCommons.MichaelSelections.isOpenMap_iff_surjective_compactOpenLiftDataMap_on_compactSubsets",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, postcomposition on compact-open maps from a nonempty paracompact Hausdorff domain is an open quotient exactly when the surjection with complete convex fibers is open",
+          "declaration": "UWCommons.MichaelSelections.isOpenQuotientMap_postcomp_iff",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, jointly continuous lifts from compatible compact-open data with prescriptions on closed subsets of the domain and the parameter space",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenLiftData_family_extend",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, homotopy lifting for compatible compact-open data over paracompact Hausdorff parameter spaces",
+          "declaration": "UWCommons.MichaelSelections.hasHomotopyLiftingProperty_compactOpenLiftDataMap",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, a continuous section through any lift when the compatible compact-open data space is paracompact Hausdorff",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenLiftData_section",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, a continuous operator lifting compatible compact-open data and returning any reference map that already lifts the data",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenLiftData_operator",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, a Hurewicz fibration on compact-open lift data for a locally compact sigma-compact Hausdorff domain and metrizable quotient",
+          "declaration": "UWCommons.MichaelSelections.hasHomotopyLiftingProperty_compactOpenLiftDataMap_of_sigmaCompactSpace",
+          "file": "UWCommons/MichaelSelections/CompactOpenSelectionExtension.lean"
+        },
+        {
+          "reference": "Sharpness for the compact-open lifting application of Theorem 3.2″ and Example 1.3*, an open quotient with relatively closed convex fibers in an incomplete normed space whose postcomposition misses the identity path of the interval",
+          "declaration": "UWCommons.MichaelSelections.exists_openQuotient_closedConvexFiber_not_surjective_postcomp",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Application of the §2 open-hitting-set definition, lower hemicontinuity of the compact convex subsets of the fibers for the Hausdorff topology",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_convexBodies_subset",
+          "file": "UWCommons/MichaelSelections/ConvexBodySelections.lean"
+        },
+        {
+          "reference": "Approximation lemma for the Hausdorff-valued application of Theorem 3.2″, approximation of a reference body by compact convex subsets at any error above the one-sided Hausdorff distance",
+          "declaration": "UWCommons.MichaelSelections.exists_convexBody_subset_dist_lt",
+          "file": "UWCommons/MichaelSelections/ConvexBodySelections.lean"
+        },
+        {
+          "reference": "Optimality of the one-sided Hausdorff distance as the infimum in the Hausdorff-valued application of Theorem 3.2″",
+          "declaration": "UWCommons.MichaelSelections.oneSidedHausdorffDist_le_dist_of_convexBody_subset",
+          "file": "UWCommons/MichaelSelections/ConvexBodySelections.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, extending a Hausdorff-continuous family of compact convex subsets prescribed on a closed subset",
+          "declaration": "UWCommons.MichaelSelections.exists_convexBody_selection_extend",
+          "file": "UWCommons/MichaelSelections/ConvexBodySelections.lean"
+        },
+        {
+          "reference": "Application of §3 and Example 1.3*, Hausdorff-continuous extension inside compact convex fibers on normal domains with locally finite refinements of point-finite covers",
+          "declaration": "UWCommons.MichaelSelections.exists_convexBody_selection_extend_of_pointFiniteCoverRefinements",
+          "file": "UWCommons/MichaelSelections/ConvexBodySelections.lean"
+        },
+        {
+          "reference": "Application of §3 and Example 1.3*, Hausdorff-continuous extension in separable Banach targets on normal countably paracompact domains, and on normal domains for compact convex fibers",
+          "declaration": "UWCommons.MichaelSelections.exists_convexBody_selection_extend_of_separable",
+          "file": "UWCommons/MichaelSelections/ConvexBodySelections.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.5, Theorem 3.2″ and Example 1.3*, prescribed compact convex subsets within any fixed factor above one of the optimal Hausdorff error",
+          "declaration": "UWCommons.MichaelSelections.exists_convexBody_selection_extend_dist_le",
+          "file": "UWCommons/MichaelSelections/ConvexBodySelections.lean"
+        },
+        {
+          "reference": "Continuity of the optimal error in the Hausdorff-valued application of Theorem 3.2″, including unbounded target sets",
+          "declaration": "UWCommons.MichaelSelections.continuous_oneSidedHausdorffDist_HausdorffClosedConvex",
+          "file": "UWCommons/MichaelSelections/ConvexBodySelections.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.5, Theorem 3.2″ and Example 1.3*, jointly continuous choice of approximately nearest compact convex subsets with a closed-set prescription",
+          "declaration": "UWCommons.MichaelSelections.exists_approxNearest_convexBody_extend",
+          "file": "UWCommons/MichaelSelections/ConvexBodySelections.lean"
+        },
+        {
+          "reference": "Retraction consequence of the Hausdorff-valued application of Theorem 3.2″, choosing compact convex subsets within any fixed factor above one of the least possible Hausdorff distance",
+          "declaration": "UWCommons.MichaelSelections.exists_approxNearest_convexBody",
+          "file": "UWCommons/MichaelSelections/ConvexBodySelections.lean"
+        },
+        {
+          "reference": "Sharpness of the Hausdorff-valued approximation consequence of Theorem 3.2″, a Lipschitz family of planar compact convex sets with no continuous choice of a body attaining the best error",
+          "declaration": "UWCommons.MichaelSelections.exists_hausdorffConvexBody_no_exact_nearest",
+          "file": "UWCommons/MichaelSelections/ConvexBodySelections.lean"
+        },
+        {
+          "reference": "Theorem 3.2″, paracompact Hausdorff characterization by closed convex Banach-valued selections, both directions, also stated in Some extension theorems for continuous functions (1953), Proposition 2.4 proof, statement (1), p. 792",
+          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Theorem 3.2″ and Example 1.3*, section 3, equivalence of the closed-convex selection property with its prescribed closed-subset extension form on paracompact Hausdorff domains",
+          "declaration": "UWCommons.MichaelSelections.hasClosedConvexSelectionExtensions_iff_hasClosedConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Theorem 3.2″ with the closed-set prescription of Example 1.3*, both directions, combining statements (1) and (2) in Some extension theorems for continuous functions (1953), Proposition 2.4 proof, p. 792. The extension implication is also Theorem 1 in Selection Theorems for Continuous Functions (1954), pp. 241–242.",
+          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexSelectionExtensions",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Sharpness application of Theorem 3.2″ to transfinite closed covers. The closed initial intervals of the countable ordinals are compact and determine the topology, but the union of the pieces before the first infinite ordinal is not closed and the global closed convex selection property fails.",
+          "declaration": "UWCommons.MichaelSelections.firstUncountableOrdinal_compact_initialSegments",
+          "file": "UWCommons/MichaelSelections/LocallyFiniteClosedCover.lean"
+        },
+        {
+          "reference": "Extension of Theorem 3.2″ to arbitrary topological spaces, equivalence of normality and paracompactness together with closed convex Banach-valued selection",
+          "declaration": "UWCommons.MichaelSelections.paracompactNormal_iff_hasClosedConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Strengthened test for Theorem 3.2″, the single target ℓ¹(X) with all fibers in the closed unit ball suffices for the characterization",
+          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexSelections_unitBall_lp",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Theorem 3.2″, strengthened test using approximate selection in ℓ¹(X) at any fixed positive tolerance at most the unit-ball radius, both directions",
+          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexApproxSelections_unitBall_lp",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Theorem 3.2″, variant characterizing paracompact Hausdorff domains by exact selection for nonempty convex ℓ¹(X)-valued correspondences with open lower sections, both directions",
+          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasOpenLowerSectionConvexSelections_lp",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Footnote 7, continuous selection in the closed convex hull of each nonempty fiber",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_in_closedConvexHull",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Footnote 7, equivalence between the closed convex selection property and selection in pointwise closed convex hulls of arbitrary nonempty lower hemicontinuous fibers, both directions, also stated as Theorems B and B′ in Paraconvex Sets (1959), pp. 372 and 374",
+          "declaration": "UWCommons.MichaelSelections.hasClosedConvexSelections_iff_hasClosedConvexHullSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Extension of footnote 7, selection for arbitrary nonempty convex values on paracompact Hausdorff domains covered by countably many closed discrete subsets, including incomplete first-countable locally convex targets",
+          "declaration": "UWCommons.MichaelSelections.exists_convex_selection_of_closedDiscrete_cover",
+          "file": "UWCommons/MichaelSelections/OrdinaryConvexSelections.lean"
+        },
+        {
+          "reference": "Extension of footnote 7 and Example 1.3*, extending prescribed selections in ordinary convex values on a countable closed discrete cover",
+          "declaration": "UWCommons.MichaelSelections.exists_convex_selection_extend_of_closedDiscrete_cover",
+          "file": "UWCommons/MichaelSelections/OrdinaryConvexSelections.lean"
+        },
+        {
+          "reference": "Extension of footnote 7 and Example 1.3*, closed-set prescription in the pointwise ordinary convex hulls of arbitrary nonempty lower hemicontinuous fibers",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_in_convexHull_extend_of_closedDiscrete_cover",
+          "file": "UWCommons/MichaelSelections/OrdinaryConvexSelections.lean"
+        },
+        {
+          "reference": "Extension of footnote 7, §3 and Example 1.3*, prescribed exact convex selection in separable Fréchet targets on normal domains covered by countably many closed discrete subsets",
+          "declaration": "UWCommons.MichaelSelections.exists_convex_selection_extend_separable_of_closedDiscrete_cover",
+          "file": "UWCommons/MichaelSelections/OrdinaryConvexSelections.lean"
+        },
+        {
+          "reference": "Extension of footnote 7, §3 and Example 1.3*, prescribed exact selection for separable convex fibers with the point-countable cover criterion and a countable closed discrete decomposition",
+          "declaration": "UWCommons.MichaelSelections.exists_convex_selection_extend_separableFibers_of_closedDiscrete_cover",
+          "file": "UWCommons/MichaelSelections/OrdinaryConvexSelections.lean"
+        },
+        {
+          "reference": "Extension of footnote 7 and Theorem 3.2″, exact convex selection in the closed unit ball of ℓ¹(X) characterizes paracompact Hausdorff spaces covered by countably many closed discrete subsets, both directions",
+          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_closedDiscrete_cover_iff_convexSelections_unitBall_lp",
+          "file": "UWCommons/MichaelSelections/OrdinaryConvexSelections.lean"
+        },
+        {
+          "reference": "Extension of footnote 7 and Example 1.3*, prescribed ordinary convex-hull selection in all Banach targets characterizes paracompact Hausdorff spaces covered by countably many closed discrete subsets, both directions",
+          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_closedDiscrete_cover_iff_convexHullSelectionExtensions",
+          "file": "UWCommons/MichaelSelections/OrdinaryConvexSelections.lean"
+        },
+        {
+          "reference": "Compact-domain application of the ordinary convex selection criterion associated with footnote 7, the bounded test over a compact Hausdorff space is equivalent to countability",
+          "declaration": "UWCommons.MichaelSelections.countable_iff_convexSelections_unitBall_lp_of_compactSpace",
+          "file": "UWCommons/MichaelSelections/OrdinaryConvexSelections.lean"
+        },
+        {
+          "reference": "Sharpness example for footnote 7, compact unit interval and lower hemicontinuous convex fibers in separable ℓ¹ with a common nonempty compact convex closure and no continuous selection in the original fibers",
+          "declaration": "UWCommons.MichaelSelections.exists_convex_commonCompactClosure_no_selection_unitInterval",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Sharpness and closed-set extension consequence of footnote 7 and Example 1.3*, also identified in Paraconvex Sets, pp. 372 and 374. Two convex values in separable ℓ¹ with a common compact closure encode both parts of any partition of a normal space. A prescribed selection on a closed Gδ subset extends exactly when both parts are Fσ.",
+          "declaration": "UWCommons.MichaelSelections.exists_twoConvexValues_commonCompactClosure_extension_iff",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Consequence of footnote 7, whose closed-hull statement is restated in Paraconvex Sets, Theorem B′, p. 374. A Polish domain is countable exactly when every lower hemicontinuous convex correspondence in separable ℓ¹ with a common nonempty compact closure admits a continuous selection in the fibers.",
+          "declaration": "UWCommons.MichaelSelections.countable_iff_convexSelections_commonCompactClosure_lp",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Consequence of footnote 7 and Example 1.3*. A coordinate-tail correspondence with one compact convex closure extends a selection prescribed on an arbitrary closed subset exactly when an increasing closed cover carries continuous labels and agrees with the prescribed coordinate on each stage.",
+          "declaration": "UWCommons.MichaelSelections.exists_tailConvexSelection_extend_iff",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Consequence of footnote 7 and Example 1.3*. For a prescription on a closed Gδ subset, a countable closed cover on which the labels are continuous is necessary and sufficient.",
+          "declaration": "UWCommons.MichaelSelections.exists_tailConvexSelection_extend_isGDelta_iff",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Consequence of footnote 7 and Example 1.3*. In a countable partition, the tail correspondence extends any compatible selection on a closed Gδ subset exactly when every label class is Fσ.",
+          "declaration": "UWCommons.MichaelSelections.exists_tailConvexSelection_extend_countableRange_iff",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Consequence of footnote 7, whose closed-hull statement is restated in Paraconvex Sets, Theorem B′, p. 374. On compact Hausdorff domains, the two-value test in separable ℓ¹ with a common nonempty compact closure characterizes countability.",
+          "declaration": "UWCommons.MichaelSelections.countable_iff_convexSelections_commonCompactClosure_lp_of_compactSpace",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Consequence of footnote 7, whose closed-hull statement is restated in Paraconvex Sets, Theorem B′, p. 374. On locally compact paracompact Hausdorff domains, the two-value test with a common nonempty compact closure characterizes countability of every compact subset.",
+          "declaration": "UWCommons.MichaelSelections.countable_compact_iff_convexSelections_commonCompactClosure_lp",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Sharpness consequence of footnote 7 and Example 1.3*, using Some extension theorems for continuous functions, Theorem 3.1(b), p. 793. A constant convex fiber dense in a compact convex subset of separable ℓ¹ can fail to extend a prescription to any neighborhood of a closed subset of a paracompact Hausdorff domain.",
+          "declaration": "UWCommons.MichaelSelections.exists_tailConvexPrescription_no_neighborhood_extension",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Ordinary convex-hull extension consequence of footnote 7 and Example 1.3*, a countable paracompact Hausdorff domain admits continuous convex selections extending any compatible closed-set prescription, including in incomplete first-countable Hausdorff locally convex real targets",
+          "declaration": "UWCommons.MichaelSelections.exists_convex_selection_extend_of_countable",
+          "file": "UWCommons/MichaelSelections/OrdinaryConvexSelections.lean"
+        },
+        {
+          "reference": "Application of footnote 7, continuous selections in closed bicombing hulls in complete metric spaces with a conical geodesic bicombing",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_in_closed_bicombing_hull",
+          "file": "UWCommons/MichaelSelections/BicombingSelections.lean"
+        },
+        {
+          "reference": "§3, collectionwise normality and selection for nonempty compact convex values or the whole Banach space, both directions",
+          "declaration": "UWCommons.MichaelSelections.collectionwiseNormal_iff_hasCompactOrWholeConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3, Fréchet-target extension of the forward selection implication for compact-or-whole convex values on collectionwise normal domains",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_collectionwiseNormal",
+          "file": "UWCommons/MichaelSelections/CompactConvexSelection.lean"
+        },
+        {
+          "reference": "§3, Banach-valued extension from closed subsets and collectionwise normality, both directions",
+          "declaration": "UWCommons.MichaelSelections.collectionwiseNormal_iff_hasBanachExtensions",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "§3, normality and selection for compact-or-whole convex values in separable Banach spaces, both directions",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_iff_hasSeparableCompactOrWholeConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3, Fréchet-target extension of the forward selection implication for compact-or-whole convex values with a separable target on normal domains",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_separableSpace",
+          "file": "UWCommons/MichaelSelections/CompactConvexSelection.lean"
+        },
+        {
+          "reference": "§3, normality characterized by selection for nonempty compact convex values in separable Banach spaces, both directions",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_iff_hasSeparableCompactConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Compact-value companion to the selection characterizations in §3 and the converse of Theorem 3.2″, equivalence between compact convex selection in arbitrary Banach targets and normality with locally finite refinements of point-finite open covers",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_and_pointFiniteCoverRefinements_iff_hasCompactConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Application of the compact-value selection characterization in §3, continuous selections for compact convex Banach-valued fibers on normal countably compact domains",
+          "declaration": "UWCommons.MichaelSelections.hasCompactConvexSelections_of_countablyCompactSpace",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Example for the selection characterizations in §3 and Theorem 3.2″, the countable ordinals have compact-or-whole convex selection and separable closed convex selection but fail arbitrary Banach closed convex selection",
+          "declaration": "UWCommons.MichaelSelections.selection_properties_firstUncountableOrdinal",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Counterexample for the converse cover construction of Theorem 3.2″, the open initial segments on the countable ordinals give bounded closed convex fibers that no continuous map can approximate everywhere within distance strictly less than one",
+          "declaration": "UWCommons.MichaelSelections.exists_closedConvex_unitBall_no_approxSelection_firstUncountableOrdinal",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3, normality and countable paracompactness characterized by selection for nonempty closed real intervals, including unbounded intervals, both directions",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasClosedRealSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3, normality and countable paracompactness characterized by selection for separable Banach targets, both directions",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasSeparableClosedConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3, Fréchet-target extension of the forward implication for closed convex values with a separable target on normal countably paracompact domains",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_countablyParacompactSpace",
+          "file": "UWCommons/MichaelSelections/CompactConvexSelection.lean"
+        },
+        {
+          "reference": "§3, scalar counterpart of the countably paracompact normal characterization, strict continuous insertion between upper and lower semicontinuous bounds, both directions",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasStrictRealInsertion",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3, variant of the countably paracompact normal characterization for convex correspondences with open lower sections and a common countable set meeting every fiber, both directions",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasOpenLowerSectionConvexSelections_of_countable_range",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3, open-valued counterpart of the countably paracompact normal characterization, continuous selection for nonempty open convex values in finite-dimensional targets, both directions",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasFiniteDimensionalOpenConvexSelections",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "§3 and Example 1.3*, closed-set prescription in the finite-dimensional open-valued case on normal countably paracompact domains",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_openConvex_of_finiteDimensional",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Related to the §3 selection characterizations, exact characterization for open convex values in arbitrary Banach targets on T₁ domains by paracompactness, Hausdorffness, and a countable closed discrete cover",
+          "declaration": "UWCommons.MichaelSelections.hasOpenConvexSelections_iff_paracompactHausdorff_closedDiscrete_cover",
+          "file": "UWCommons/MichaelSelections/OpenConvexSelections.lean"
+        },
+        {
+          "reference": "Sharpness of the finite-dimensional open-convex selection consequence of §3, bounded open convex fibers over the compact unit interval with no continuous selection in ℓ¹([0,1])",
+          "declaration": "UWCommons.MichaelSelections.exists_boundedOpenConvex_no_selection_unitInterval",
+          "file": "UWCommons/MichaelSelections/OpenConvexSelections.lean"
+        },
+        {
+          "reference": "Consequence of Theorem 3.2″ and Example 1.3*, prescribed selection in real Fréchet targets for closed convex fibers or convex fibers with closed affine span and nonempty relative interior, on paracompact Hausdorff domains admitting a countable closed discrete cover",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_closedDiscrete_cover",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "§3, perfect normality and selection for arbitrary nonempty real intervals, both directions",
+          "declaration": "UWCommons.MichaelSelections.perfectlyNormalSpace_iff_hasRealIntervalSelections",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "§3, perfect normality characterized by selection for mixtures of closed convex and finite-dimensional convex values in separable Banach targets, both directions",
+          "declaration": "UWCommons.MichaelSelections.perfectlyNormalSpace_iff_hasSeparableClosedOrFiniteDimensionalSelections",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "Combining the mixed-fiber selection result in §3 with Theorem 3.2″, perfect normality and paracompactness characterized by selection for closed-or-finite-dimensional convex values in arbitrary real Banach targets on T₁ domains",
+          "declaration": "UWCommons.MichaelSelections.paracompactPerfectlyNormal_iff_hasClosedOrFiniteDimensionalSelections",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "Refinement of the mixed-fiber characterization in §3 and the cover test in Theorem 3.2″, both directions using only values in the closed unit ball of ℓ¹(X)",
+          "declaration": "UWCommons.MichaelSelections.paracompactPerfectlyNormal_iff_hasClosedOrFiniteDimensionalSelections_unitBall_lp",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "§3, Fréchet-target extension of selection for mixtures of closed convex values and values of finite-dimensional affine span, with relative-interior selection in each finite-dimensional fiber",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_closed_or_finiteDimensional",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Application of §3, relative-interior selection for nonempty convex values in separable real Fréchet targets when each nonclosed fiber has closed affine span and nonempty relative interior",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_closed_or_intrinsicInterior",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "§3, finite-dimensional selection for arbitrary nonempty convex fibers, in their relative interiors",
+          "declaration": "UWCommons.MichaelSelections.exists_relativeInterior_selection_of_finiteDimensional",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Application of the lower semicontinuity condition in §2 to the finite-dimensional fibers of §3, lower semicontinuity of affine dimension",
+          "declaration": "UWCommons.MichaelSelections.lowerSemicontinuous_finrank_affineSpan",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Application of §3, the upper semicontinuity test for locally constant finite affine dimension",
+          "declaration": "UWCommons.MichaelSelections.upperSemicontinuous_finrank_affineSpan_iff",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Application of the finite-dimensional selection argument of §3, openness of the relative-interior graph inside the graph of affine spans of locally constant dimension",
+          "declaration": "UWCommons.MichaelSelections.eventually_mem_intrinsicInterior_of_locallyConstant_finrank",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Application of §3 and Theorem 3.2″, selection into the relative interiors for locally constant finite affine dimension on a paracompact Hausdorff domain",
+          "declaration": "UWCommons.MichaelSelections.exists_relativeInterior_selection_of_locallyConstant_finrank",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Application of §3 and Example 1.3*, extension of a relative-interior selection from a closed subset for locally constant finite affine dimension",
+          "declaration": "UWCommons.MichaelSelections.exists_relativeInterior_selection_extend_of_locallyConstant_finrank",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Application of §3 and Example 1.3*, extension of an arbitrary selection from a closed zero set with relative-interior values off that set for locally constant finite affine dimension",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_zeroSet_of_locallyConstant_finrank",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Application of the §3 mixed-fiber theorem, relative-interior selection when each positive affine-dimension stratum is a countable union of closed sets",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_closed_or_finiteDimensional_of_affineDimensionAtLeast_isFsigma",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Application of §3 and Example 1.3*, prescribed relative-interior selection when the portions of the positive affine-dimension strata outside the prescribed set are countable unions of closed sets in the domain",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_closed_or_finiteDimensional_of_affineDimensionAtLeast_isFsigma",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Application of §3 and Theorem 3.2″, closed convex selection with a single countable family witnessing all finite affine dimension bounds, characterized by countable closed covers of the strata",
+          "declaration": "UWCommons.MichaelSelections.affineDimensionAtLeast_isFsigma_iff_exists_seq_affineIndependent_selections",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Application of §3 and Theorem 3.2″, exact stratum criterion for a countable family of selections that affinely spans every closed convex fiber of finite affine dimension",
+          "declaration": "UWCommons.MichaelSelections.affineDimensionAtLeast_isFsigma_iff_exists_seq_affineSpanning_selections",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "§3 mixed closed-or-finite-dimensional selection with Fσ affine-dimension strata on normal countably paracompact domains, with compact fiber closures and point-finite refinements or separable fibers and point-countable refinements",
+          "declaration": "UWCommons.MichaelSelections.exists_relativeInterior_selection_of_fsigma_strata_of_coverRefinements",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "§3 mixed closed-or-finite-dimensional selection and Example 1.3*, extending a prescription with Fσ affine-dimension strata off the prescribed set under the compact-closure or separable-fiber cover hypotheses",
+          "declaration": "UWCommons.MichaelSelections.exists_relativeInterior_selection_extend_of_fsigma_strata_of_coverRefinements",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "§3 finite-dimensional selection extended to mixed fibers in a separable Fréchet target on a normal countably paracompact domain with Fσ affine-dimension strata",
+          "declaration": "UWCommons.MichaelSelections.exists_relativeInterior_selection_of_fsigma_strata_of_separableSpace",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "§3 finite-dimensional selection and Example 1.3*, prescribed extension in a separable Fréchet target when the affine-dimension strata off the prescribed set are Fσ",
+          "declaration": "UWCommons.MichaelSelections.exists_relativeInterior_selection_extend_of_fsigma_strata_of_separableSpace",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "§3 finite-dimensional selection characterization with Fσ affine-dimension strata, equivalence with normality and countable paracompactness",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasFiniteDimensionalFsigmaStrataSelections",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "§3 mixed closed-or-finite-dimensional selection in separable Fréchet targets, the Fσ affine-dimension conditions are equivalent to existence of a countable family of selections witnessing all finite affine-dimension bounds",
+          "declaration": "UWCommons.MichaelSelections.affineDimensionAtLeast_isFsigma_iff_exists_seq_affineIndependent_mixedSelections",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Extension of the mixed closed-or-finite-dimensional selection theorem in §3, Fσ affine-dimension strata are equivalent to countable relative-interior witnesses for all finite bounds under the compact-closure or separable-fiber cover hypotheses",
+          "declaration": "UWCommons.MichaelSelections.affineDimensionAtLeast_isFsigma_iff_exists_seq_relativeInteriorSelections_of_coverRefinements",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Extension of §3 and Example 1.3*, the countable relative-interior witness criterion for positive affine-dimension strata off a closed set with a common prescription",
+          "declaration": "UWCommons.MichaelSelections.affineDimensionAtLeast_sdiff_isFsigma_iff_exists_seq_relativeInteriorExtensions",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Extension of §3 and Example 1.3*, equivalence of Fσ strata and prescribed countable relative-interior witnesses in a possibly incomplete and nonseparable target, with totally bounded fibers for point-finite covers or separable fibers for point-countable covers",
+          "declaration": "UWCommons.MichaelSelections.affineDimensionAtLeast_sdiff_isFsigma_iff_exists_seq_relativeInteriorExtensions_of_completeFibers",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Extension of §3 and Example 1.3*, relative-interior selection with closed-set prescription and Fσ affine-dimension strata in a possibly incomplete separable target with complete or finite-dimensional fibers",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_complete_or_finiteDimensional_of_fsigma_strata",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Example for §3, the compact ordinal interval [0, ω₁] admits finite-dimensional relative-interior selection with Fσ affine-dimension strata and fails selection for arbitrary real intervals",
+          "declaration": "UWCommons.MichaelSelections.fsigmaStrata_and_realInterval_selection_properties_Iic_omegaOne",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.5, §3 and Example 1.3*, a closed-set convex constraint up to closure in a separable Fréchet target over a normal countably paracompact domain",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_mem_closure_on_closed_of_countablyParacompactSpace",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "§3 real interval selection test, on a normal countably paracompact domain the singleton-or-positive-interval correspondence admits a selection exactly when the prescribed closed subset is Gδ",
+          "declaration": "UWCommons.MichaelSelections.exists_zeroOrPos_selection_iff_isGDelta",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "Compact interval example for §3 and Example 1.3*, two constant selections span each fiber affinely even though no countable family of selections is dense in every fiber",
+          "declaration": "UWCommons.MichaelSelections.exists_compactRealInterval_affineSpanning_no_denseSelections",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "§3, extension of closed-or-finite-dimensional selection to arbitrary real Fréchet targets on perfectly normal paracompact Hausdorff domains",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_closed_or_finiteDimensional_of_paracompactSpace",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "§3 and Example 1.3*, closed-subset extension for closed-or-finite-dimensional fibers in separable real Fréchet targets, with relative-interior selection off the prescribed set",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_closed_or_finiteDimensional",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "§3 and Example 1.3*, prescribed extension for closed-or-finite-dimensional fibers in arbitrary real Fréchet targets on perfectly normal paracompact Hausdorff domains",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_closed_or_finiteDimensional_of_paracompactSpace",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Extension of the separable-target selection result in §3 and Example 1.3* to possibly incomplete targets with complete or finite-dimensional values, with relative-interior selection off the prescribed set",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_complete_or_finiteDimensional",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Extension of the separable-target selection result in §3 and Example 1.3* to complete fibers or fibers with complete affine span and nonempty relative interior, with closed-set prescription",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_complete_or_completeAffineSpan",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "§3 and Example 1.3*, closed-subset extension for compact-or-whole convex values in real Fréchet targets on collectionwise normal domains",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compactOrWhole_of_collectionwiseNormal",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "§3 and Example 1.3*, closed-subset extension for compact-or-whole convex values in separable real Fréchet targets on normal domains",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compactOrWhole_of_separableSpace",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of the compact-convex selection result in §3 and Example 1.3*, prescribed selections on normal domains for closed convex fibers in a compact metrizable subset of a locally convex space",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_isCompact_metrizable",
+          "file": "UWCommons/MichaelSelections/CompactMetrizableSelections.lean"
+        },
+        {
+          "reference": "Application of §3, Example 1.3*, and footnote 3, extension of weakly continuous families of probability measures on compact metrizable spaces from closed subsets of normal domains",
+          "declaration": "UWCommons.MichaelSelections.exists_probabilityMeasure_extension",
+          "file": "UWCommons/MichaelSelections/ProbabilityMeasureExtensions.lean"
+        },
+        {
+          "reference": "Application of §3, Example 1.3*, and footnote 3, a linear isometric extension operator for Banach-valued maps on compact metrizable closed subsets of normal domains, with the range in the original closed convex hull",
+          "declaration": "UWCommons.MichaelSelections.exists_linearIsometry_bounded_extension_of_isCompact_metrizable",
+          "file": "UWCommons/MichaelSelections/ProbabilityMeasureExtensions.lean"
+        },
+        {
+          "reference": "§3 and footnote 3, extension consequence on normal spaces for maps with separable range, with the extension in the closed convex hull of the original range",
+          "declaration": "UWCommons.MichaelSelections.exists_extension_range_subset_closedConvexHull_of_isSeparable",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "§3 and Example 1.3*, closed-subset extension for closed convex values in separable real Fréchet targets on normal countably paracompact domains",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_countablyParacompactSpace",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Theorem 3.2″ and Example 1.3*, consequence giving a fiberwise graph representation by continuous selections",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_iff_exists_selection_at_value",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Consequence of the §2 open-hitting-set definition, lower semicontinuity is equivalent to openness of the graph projection",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_iff_isOpenMap_selectionGraph_fst",
+          "file": "UWCommons/MichaelSelections/SelectionGraph.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, a jointly continuous fiberwise retraction that retains compatible prescriptions on an arbitrary closed subset of the product",
+          "declaration": "UWCommons.MichaelSelections.exists_fiberwise_retraction_extend",
+          "file": "UWCommons/MichaelSelections/SelectionGraph.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, closedness and lower semicontinuity characterized by existence of a jointly continuous fiberwise retraction for nonempty convex values",
+          "declaration": "UWCommons.MichaelSelections.isClosed_selectionGraph_and_lowerHemicontinuous_iff_exists_fiberwise_retraction",
+          "file": "UWCommons/MichaelSelections/SelectionGraph.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, the graph is a strong deformation retract of the product via a homotopy preserving the base",
+          "declaration": "UWCommons.MichaelSelections.exists_fiberwise_strongDeformationRetraction",
+          "file": "UWCommons/MichaelSelections/SelectionGraph.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, the graph projection has the homotopy lifting property with respect to every space",
+          "declaration": "UWCommons.MichaelSelections.hasHomotopyLiftingProperty_selectionGraph_fst",
+          "file": "UWCommons/MichaelSelections/SelectionGraph.lean"
+        },
+        {
+          "reference": "Sharpness of the closed-graph retraction application of Theorem 3.2″ and Example 1.3*, a compact-interval example with compact convex fibers and no continuous fiberwise retraction",
+          "declaration": "UWCommons.MichaelSelections.exists_compactConvex_no_fiberwise_retraction",
+          "file": "UWCommons/MichaelSelections/SelectionGraph.lean"
+        },
+        {
+          "reference": "Application of §3, a fiberwise dense sequence of continuous selections for a closed convex correspondence from a perfectly normal domain to a separable real Fréchet space",
+          "declaration": "UWCommons.MichaelSelections.exists_seq_dense_selections",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of the separable-target selection theorem in §3, equivalence between countable fiberwise dense selection and countable closed covers of the open hitting sets",
+          "declaration": "UWCommons.MichaelSelections.exists_seq_dense_selections_iff_hit_compl_isGDelta",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of the separable-target selection theorem in §3 and Example 1.3*, extending a prescribed dense sequence from a closed Gδ subset with each index retained",
+          "declaration": "UWCommons.MichaelSelections.exists_seq_dense_selections_extend_of_hit_compl_isGDelta",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of the separable Banach selection theorem in §3, characterization of jointly continuous exhaustive Baire-space parametrizations by countable closed covers of the open hitting sets",
+          "declaration": "UWCommons.MichaelSelections.exists_baireParametrization_iff_hit_compl_isGDelta",
+          "file": "UWCommons/MichaelSelections/ParameterizedSelections.lean"
+        },
+        {
+          "reference": "Application of the separable Banach selection theorem in §3 and Example 1.3*, extending an exhaustive jointly continuous Baire-space parametrization prescribed on a closed Gδ subset",
+          "declaration": "UWCommons.MichaelSelections.exists_baireParametrization_extend",
+          "file": "UWCommons/MichaelSelections/ParameterizedSelections.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, compact graphs and lower hemicontinuity characterized by jointly continuous parametrizations of convex fibers by products of finite discrete spaces",
+          "declaration": "UWCommons.MichaelSelections.exists_compactParametrization_iff_isCompact_graph_and_lowerHemicontinuous",
+          "file": "UWCommons/MichaelSelections/ParameterizedSelections.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, compact graphs and lower hemicontinuity characterized by jointly continuous parametrizations of convex fibers by the Hilbert cube",
+          "declaration": "UWCommons.MichaelSelections.exists_hilbertCubeParametrization_iff_isCompact_graph_and_lowerHemicontinuous",
+          "file": "UWCommons/MichaelSelections/ParameterizedSelections.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, openness of a compact-source surjection with convex fibers characterized by a jointly continuous exhaustive Hilbert-cube family of sections",
+          "declaration": "UWCommons.MichaelSelections.isOpenMap_iff_exists_hilbertCube_family_of_sections",
+          "file": "UWCommons/MichaelSelections/ParameterizedSelections.lean"
+        },
+        {
+          "reference": "Application of §3, fiberwise dense selections in separable real Fréchet targets for mixtures of closed convex values and convex values with nonempty relative interior and closed affine span",
+          "declaration": "UWCommons.MichaelSelections.exists_seq_dense_selections_of_closed_or_intrinsicInterior",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Application of the separable Banach selection theorem in §3, characterizing perfect normality by its real-valued dense-selection consequence",
+          "declaration": "UWCommons.MichaelSelections.perfectlyNormalSpace_iff_hasDenseRealSelections",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Theorem 3.2″, strict approximation consequence for continuous tolerances",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_dist_lt_of_approximation",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Relative form of the approximation used for Theorem 3.2″ with Example 1.3*, correcting a continuous map into a normed target with nonclosed convex fibers while fixing compatible values on a closed subset",
+          "declaration": "UWCommons.MichaelSelections.exists_approxSelection_eqOn",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Relative form of the approximation used for Theorem 3.2″ with Example 1.3* and footnote 3, extension of Banach-valued approximations from a closed subset with a variable lower semicontinuous error bound",
+          "declaration": "UWCommons.MichaelSelections.exists_approxSelection_extend",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of the approximation for Theorem 3.2″ and Example 1.3*, extension of separable Banach-valued approximations with a variable lower semicontinuous error bound on normal countably paracompact domains",
+          "declaration": "UWCommons.MichaelSelections.exists_approxSelection_extend_of_countablyParacompactSpace",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.5, Theorem 3.2″ and Example 1.3*, prescribed exact selection within a lower semicontinuous error tolerance about a continuous approximation",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_dist_lt_of_approximation",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Consequence of Propositions 2.3 and 2.5, lower hemicontinuity of closed convex fibers restricted to moving closed balls under strict feasibility",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_inter_closedBall_of_exists_mem_ball",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.5, lower hemicontinuity for closed constraints approached from an open-graph constraint along feasible segments",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_inter_of_openGraph_of_openSegment",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.5, Theorem 3.2″, and Example 1.3*, prescribed Fréchet-valued selection satisfying a compact family of convex inequalities under pointwise strict feasibility",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_compact_convex_inequalities",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.5, Theorem 3.2″ and Example 1.3*, prescribed selection within a lower semicontinuous error tolerance with equality allowed on the prescribed set",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_dist_le_of_approximation",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.5, lower hemicontinuity under moving closed-ball constraints that permit zero radius at feasible centers",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_inter_closedBall_of_continuous_radius",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.5, Theorem 3.2″ and Example 1.3*, prescribed selections within any fixed factor greater than one of a continuously varying distance to the fiber",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_dist_le_mul_infDist",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.5, Theorem 3.2″ and Example 1.3*, continuous approximate nearest-point selection on the Hausdorff space of nonempty closed convex sets with a closed-subset prescription",
+          "declaration": "UWCommons.MichaelSelections.exists_approxNearest_HausdorffClosedConvex_extend",
+          "file": "UWCommons/MichaelSelections/HausdorffSelections.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.5 and Theorem 3.2″, continuous families of approximate nearest-point retractions for Hausdorff-continuous closed convex fibers over any topological parameter space",
+          "declaration": "UWCommons.MichaelSelections.exists_fiberwise_approxNearest_of_continuous_closeds",
+          "file": "UWCommons/MichaelSelections/HausdorffSelections.lean"
+        },
+        {
+          "reference": "Exact counterpart of the moving-ball application of Proposition 2.5 and Theorem 3.2″ in uniformly convex Banach spaces, continuity of distance to the fibers is equivalent to existence of a unique continuous nearest-point selection",
+          "declaration": "UWCommons.MichaelSelections.continuous_infDist_iff_existsUnique_nearestSelection",
+          "file": "UWCommons/MichaelSelections/ExactNearestSelections.lean"
+        },
+        {
+          "reference": "Uniformly convex application of the nearest-point criterion associated with Proposition 2.5, joint continuity of the unique nearest point for the Hausdorff topology on nonempty closed convex sets",
+          "declaration": "UWCommons.MichaelSelections.existsUnique_nearest_HausdorffClosedConvex",
+          "file": "UWCommons/MichaelSelections/ExactNearestSelections.lean"
+        },
+        {
+          "reference": "Application of the nearest-point criterion associated with Proposition 2.5, Wijsman continuity of closed convex families in uniformly convex real Banach spaces characterized by joint continuity of the exact projection",
+          "declaration": "UWCommons.MichaelSelections.continuous_wijsman_iff_existsUnique_nearest",
+          "file": "UWCommons/MichaelSelections/ExactNearestSelections.lean"
+        },
+        {
+          "reference": "Sharpness of the closed-ball selection consequence of Propositions 2.3 and 2.5 and Theorem 3.2″, compact convex segments that meet the closed unit ball but admit no selection within it",
+          "declaration": "UWCommons.MichaelSelections.exists_closedConvex_meets_closedUnitBall_no_bounded_selection",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Sharpness of the approximate nearest-point application of Proposition 2.5 and Theorem 3.2″, a 2-Lipschitz family of compact convex sets for Hausdorff distance with distance one from the origin and no continuous nearest-point selection",
+          "declaration": "UWCommons.MichaelSelections.exists_hausdorffCompactConvex_no_nearest_selection",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, equivariant continuous selection with prescribed values on a closed invariant subset for a compact group action",
+          "declaration": "UWCommons.MichaelSelections.exists_equivariant_selection_extend",
+          "file": "UWCommons/MichaelSelections/EquivariantSelection.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.5 and Theorem 3.2″, extension of prescribed selections into the convex hulls of intersections with open-graph constraints",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_convexHull_inter_of_hasOpenCGraph",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Theorem 3.2″, application to lifting continuous maps along open maps with closed convex fibers in Fréchet spaces and extending prescribed lifts",
+          "declaration": "UWCommons.MichaelSelections.exists_lift_extend_of_isOpenMap",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, relative lifting for open maps with complete convex fibers in a possibly incomplete first-countable locally convex target",
+          "declaration": "UWCommons.MichaelSelections.exists_lift_extend_of_isOpenMap_of_isComplete",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, relative lifting into countable inverse limits with open surjective initial and pullback maps having complete convex fibers",
+          "declaration": "UWCommons.MichaelSelections.exists_lift_extend_inverseLimit_of_completeConvex",
+          "file": "UWCommons/MichaelSelections/InverseLimitLifting.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, the induced map of countable inverse limits is an open quotient map with continuous sections through every source thread under the pullback hypotheses",
+          "declaration": "UWCommons.MichaelSelections.openSurjection_liftMap_of_completeConvex",
+          "file": "UWCommons/MichaelSelections/InverseLimitLifting.lean"
+        },
+        {
+          "reference": "Counterexample for the inverse-limit application of Theorem 3.2″ and Example 1.3*, the finite truncation maps of bounded real sequences are open surjections with complete convex fibers",
+          "declaration": "UWCommons.MichaelSelections.truncateBoundedRealSequence_stageProperties",
+          "file": "UWCommons/MichaelSelections/InverseLimitLifting.lean"
+        },
+        {
+          "reference": "Counterexample for the inverse-limit application of Theorem 3.2″ and Example 1.3*, finite-stage surjectivity does not imply surjectivity on the inverse limit",
+          "declaration": "UWCommons.MichaelSelections.not_surjective_liftMap_truncateBoundedRealSequence",
+          "file": "UWCommons/MichaelSelections/InverseLimitLifting.lean"
+        },
+        {
+          "reference": "Theorem 3.2″ and Example 1.3*, application characterizing open maps by continuous sections through each point when all fibers are closed and convex",
+          "declaration": "UWCommons.MichaelSelections.isOpenMap_iff_exists_section_at_each_point",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Counterexample to omitting closedness from Theorem 3.2″, using dense convex fibers over the compact unit interval",
+          "declaration": "UWCommons.MichaelSelections.exists_denseConvex_no_selection_unitInterval",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Sharpness of Theorem 3.2″ under weakening the Banach hypothesis, a correspondence on the compact unit interval with nonempty closed convex fibers and no continuous selection into the incomplete space of finitely supported ℓ¹ sequences",
+          "declaration": "UWCommons.MichaelSelections.exists_closedConvex_no_selection_incomplete_unitInterval",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Example 1.3* and footnote 3, application of the singleton prescription to the finitely supported ℓ¹ obstruction, with no selection on any open neighborhood of the prescribed closed set",
+          "declaration": "UWCommons.MichaelSelections.exists_singletonOrUniv_finitelySupportedL1_no_neighborhood_selection",
+          "file": "UWCommons/MichaelSelections/SelectionCounterexamples.lean"
+        },
+        {
+          "reference": "Proposition 7.2, real Banach-space case of homogeneous continuous right inverses for surjective bounded linear maps, also stated without homogeneity as Corollary 1 in Selected Selection Theorems, pp. 233 and 237",
+          "declaration": "UWCommons.MichaelSelections.exists_continuous_linearSurjection_rightInverse",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Extension of Proposition 7.2 to real Fréchet sources and real normed targets, continuous homogeneous sections characterized by bounded lifting of the target unit ball",
+          "declaration": "UWCommons.MichaelSelections.exists_homogeneous_rightInverse_iff_bounded_lifts",
+          "file": "UWCommons/MichaelSelections/BoundedLiftSections.lean"
+        },
+        {
+          "reference": "Extension of Proposition 7.2 and Example 1.3* to a closed bounded disk in a real Fréchet source, retaining a closed-set homogeneous prescription under the disk constraint",
+          "declaration": "UWCommons.MichaelSelections.exists_homogeneous_rightInverse_extend_of_boundedDisk",
+          "file": "UWCommons/MichaelSelections/BoundedLiftSections.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, extending prescribed lifts into a closed convex constraint with polyhedral linear image",
+          "declaration": "UWCommons.MichaelSelections.exists_lift_extend_of_polyhedral_image",
+          "file": "UWCommons/MichaelSelections/PolyhedralSections.lean"
+        },
+        {
+          "reference": "Application of Proposition 7.2 and Example 1.3*, extending prescribed norm-preserving homogeneous sections of Banach quotients onto finite-dimensional targets with polyhedral unit balls",
+          "declaration": "UWCommons.MichaelSelections.exists_normPreserving_homogeneous_rightInverse_extend_of_polyhedral_ball",
+          "file": "UWCommons/MichaelSelections/PolyhedralSections.lean"
+        },
+        {
+          "reference": "Extension of Proposition 7.2 to real Fréchet sources with compact closed bounded sets, homogeneous sections of surjections onto normed spaces characterized by finite dimensionality of the target",
+          "declaration": "UWCommons.MichaelSelections.exists_homogeneous_rightInverse_iff_finiteDimensional_of_montel",
+          "file": "UWCommons/MichaelSelections/BoundedLiftSections.lean"
+        },
+        {
+          "reference": "Sharpness of the Banach-source hypothesis in Proposition 7.2, Fréchet surjections onto every infinite-dimensional separable real Banach space with continuous sections and with every positively homogeneous right inverse discontinuous at zero",
+          "declaration": "UWCommons.MichaelSelections.exists_frechet_surjection_no_homogeneous_rightInverse",
+          "file": "UWCommons/MichaelSelections/CompactImageQuotient.lean"
+        },
+        {
+          "reference": "Construction for the Fréchet-source example associated with Proposition 7.2, a compact dense-range operator yields a surjection with relatively compact images of bounded sets",
+          "declaration": "UWCommons.MichaelSelections.exists_frechet_surjection_of_denseRange_compactOperator",
+          "file": "UWCommons/MichaelSelections/CompactImageQuotient.lean"
+        },
+        {
+          "reference": "Application of Proposition 7.2 and Example 1.3*, bounded real-homogeneous right inverse extending a prescribed section on a closed scalar-invariant subset",
+          "declaration": "UWCommons.MichaelSelections.exists_continuous_linearSurjection_rightInverse_extend_of_bound",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Application of Proposition 7.2 and Example 1.3*, bounded complex-homogeneous right inverse extending a prescribed section on a closed scalar-invariant subset",
+          "declaration": "UWCommons.MichaelSelections.exists_continuous_complex_rightInverse_extend_of_bound",
+          "file": "UWCommons/MichaelSelections/HomogeneousSections.lean"
+        },
+        {
+          "reference": "Application of Proposition 7.2 and Example 1.3*, extension of prescribed homogeneous representatives of complex Banach quotients with norm bound 1 + ε",
+          "declaration": "UWCommons.MichaelSelections.exists_complex_homogeneous_section_mkQL_extend",
+          "file": "UWCommons/MichaelSelections/HomogeneousSections.lean"
+        },
+        {
+          "reference": "Proposition 7.2, consequence giving a homogeneous product homeomorphism compatible with the quotient operator and its kernel",
+          "declaration": "UWCommons.MichaelSelections.exists_homogeneous_homeomorph_kerProd",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Operator-norm extension of the inverse-fiber application in Proposition 7.2, joint continuity of the infimum of preimage norms",
+          "declaration": "UWCommons.MichaelSelections.continuous_operatorPreimageNorm",
+          "file": "UWCommons/MichaelSelections/OperatorFamilySections.lean"
+        },
+        {
+          "reference": "Application of Proposition 7.2 and Example 1.3*, joint homogeneous choice of preimages for all real Banach surjections between two fixed spaces, retaining a closed-set prescription and an arbitrary factor greater than one of the infimum of preimage norms",
+          "declaration": "UWCommons.MichaelSelections.exists_homogeneous_operator_preimage_selection_extend",
+          "file": "UWCommons/MichaelSelections/OperatorFamilySections.lean"
+        },
+        {
+          "reference": "Operator-norm extension of Proposition 7.2, a joint kernel-product homeomorphism respecting the operators, kernel translations and scalar multiplication",
+          "declaration": "UWCommons.MichaelSelections.exists_homeomorph_operatorKernels_prod",
+          "file": "UWCommons/MichaelSelections/OperatorFamilySections.lean"
+        },
+        {
+          "reference": "Quantitative extension of Proposition 7.2 for uniformly convex real Banach sources, joint continuity and homogeneity of the unique minimum-norm choice of preimage",
+          "declaration": "UWCommons.MichaelSelections.existsUnique_homogeneous_minNorm_operator_preimage",
+          "file": "UWCommons/MichaelSelections/ExactNearestSelections.lean"
+        },
+        {
+          "reference": "Quotient-space application of Proposition 7.2, homogeneous norm-preserving selection of representatives for quotients of uniformly convex real Banach spaces",
+          "declaration": "UWCommons.MichaelSelections.exists_homogeneous_section_mkQL_norm_eq",
+          "file": "UWCommons/MichaelSelections/ExactNearestSelections.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3* to Fréchet spaces, extension of continuous sections on closed subsets for continuous real-linear surjections",
+          "declaration": "UWCommons.MichaelSelections.exists_continuous_section_extend_frechet",
+          "file": "UWCommons/MichaelSelections/FrechetQuotients.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3* to the Schwartz jet surjection, a Fréchet-space example where continuous sections exist but the homogeneity conclusion of Proposition 7.2 fails",
+          "declaration": "UWCommons.MichaelSelections.schwartzJetAtZero_has_continuous_section_no_posHomogeneous",
+          "file": "UWCommons/MichaelSelections/SchwartzJetSections.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3* to canonical quotients of real Fréchet spaces by closed subspaces, with extension of prescribed sections",
+          "declaration": "UWCommons.MichaelSelections.exists_continuous_section_extend_frechet_mkQ",
+          "file": "UWCommons/MichaelSelections/FrechetQuotients.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, extending prescribed sections of open linear surjections with complete kernel in possibly incomplete first-countable locally convex sources",
+          "declaration": "UWCommons.MichaelSelections.exists_continuous_section_extend_of_isComplete_ker",
+          "file": "UWCommons/MichaelSelections/FrechetQuotients.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, closed-set prescriptions for quotients by complete subspaces of possibly incomplete first-countable locally convex sources",
+          "declaration": "UWCommons.MichaelSelections.exists_continuous_section_extend_mkQ_of_isComplete",
+          "file": "UWCommons/MichaelSelections/FrechetQuotients.lean"
+        },
+        {
+          "reference": "Fréchet-space product consequence of Theorem 3.2″ and Example 1.3*, a homeomorphism for linear surjections intertwining translations by the kernel, as a topological version of the Banach-space construction in Proposition 7.2",
+          "declaration": "UWCommons.MichaelSelections.exists_homeomorph_kerProd_frechet",
+          "file": "UWCommons/MichaelSelections/FrechetQuotients.lean"
+        },
+        {
+          "reference": "Fréchet-space product consequence of Theorem 3.2″ and Example 1.3* for canonical quotients by closed subspaces, intertwining translations by the subspace",
+          "declaration": "UWCommons.MichaelSelections.exists_homeomorph_submoduleProd_frechet",
+          "file": "UWCommons/MichaelSelections/FrechetQuotients.lean"
+        },
+        {
+          "reference": "Topological counterpart to Proposition 7.2 for quotients by complete subspaces, with a product homeomorphism intertwining translations by the subspace",
+          "declaration": "UWCommons.MichaelSelections.exists_homeomorph_submoduleProd_of_isComplete",
+          "file": "UWCommons/MichaelSelections/FrechetQuotients.lean"
+        },
+        {
+          "reference": "Proposition 7.2, quantitative quotient-space application with a homogeneous section of norm bound 1 + ε for every positive ε",
+          "declaration": "UWCommons.MichaelSelections.exists_homogeneous_section_mkQL_norm_le",
+          "file": "UWCommons/MichaelSelections/LinearSelectionExamples.lean"
+        },
+        {
+          "reference": "Proposition 7.2 and footnote 3, application giving a norm-preserving continuous real-homogeneous right inverse to restriction of bounded Banach-valued functions",
+          "declaration": "UWCommons.MichaelSelections.exists_normPreserving_homogeneous_bounded_extension",
+          "file": "UWCommons/MichaelSelections/UniformSelectionExtension.lean"
+        },
+        {
+          "reference": "Consequence of the §2 metric formulation of lower semicontinuity, continuous fixed-point distances give lower hemicontinuity for nonempty fibers",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_of_continuous_infDist",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Joint form of the fixed-point distance test associated with §2, using uniform 1-Lipschitz continuity in the center",
+          "declaration": "UWCommons.MichaelSelections.continuous_infDist_prod_iff",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.6 and footnote 7, the closed convex hull of Dirac evaluations on a nonempty closed subset of a compact metric space consists exactly of probability measures concentrated on that subset",
+          "declaration": "UWCommons.MichaelSelections.probabilityMeasureWeakEmbedding_mem_closedConvexHull_dirac_iff",
+          "file": "UWCommons/MichaelSelections/ProbabilityMeasureExtensions.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.6, the compact convex selection theorem in §3 and Example 1.3*, continuous probabilities concentrated on nonempty closed fibers with closed-set prescription",
+          "declaration": "UWCommons.MichaelSelections.exists_probabilityMeasure_concentrated_extend",
+          "file": "UWCommons/MichaelSelections/ProbabilityMeasureExtensions.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.6, §3 and footnote 7, a norm-nonincreasing linear averaging operator for an open surjection from a compact metric space, preserving fiberwise closed convex hulls",
+          "declaration": "UWCommons.MichaelSelections.exists_linear_averaging_of_isOpenMap",
+          "file": "UWCommons/MichaelSelections/ProbabilityMeasureExtensions.lean"
+        },
+        {
+          "reference": "Criterion for attaining the sharp norm bound in the quotient-space application of Proposition 7.2, equivalent to proximinality of the kernel",
+          "declaration": "UWCommons.MichaelSelections.exists_norm_le_section_mkQL_iff_isProximinal",
+          "file": "UWCommons/MichaelSelections/LinearSelectionExamples.lean"
+        },
+        {
+          "reference": "Sharpness of the quotient-space consequence of Proposition 7.2, a quotient by a closed hyperplane has homogeneous sections at every factor above one but no norm-nonincreasing section",
+          "declaration": "UWCommons.MichaelSelections.dyadicKernelQuotient_hasAlmostNormPreservingSection_noNormPreservingSection",
+          "file": "UWCommons/MichaelSelections/LinearSelectionExamples.lean"
+        },
+        {
+          "reference": "Sharpness in the quotient-space application of Proposition 7.2, source dimensions at most two admit a linear isometric section whenever every vector has a norm-preserving lift",
+          "declaration": "UWCommons.MichaelSelections.exists_linearIsometry_rightInverse_of_finrank_le_two",
+          "file": "UWCommons/MichaelSelections/MinimumNormSections.lean"
+        },
+        {
+          "reference": "Sharpness of the norm bound in the quotient-space application of Proposition 7.2, a three-dimensional Banach quotient onto the Euclidean plane with minimum-norm lifts in every fiber and no continuous choice of such lifts",
+          "declaration": "UWCommons.MichaelSelections.liftedDiskProjection_hasAlmostNormPreservingSection_noNormPreservingSection",
+          "file": "UWCommons/MichaelSelections/MinimumNormSections.lean"
+        },
+        {
+          "reference": "Local sharpness for the norm-controlled quotient-space application of Proposition 7.2, no minimum-norm section continuous at one on any neighborhood of one",
+          "declaration": "UWCommons.MichaelSelections.liftedDiskProjection_not_continuousAt_minimumNorm_section_one",
+          "file": "UWCommons/MichaelSelections/MinimumNormSections.lean"
+        },
+        {
+          "reference": "Local sharpness for the norm-controlled quotient-space application of Proposition 7.2, no minimum-norm section continuous at a nonzero real target on a neighborhood of that target",
+          "declaration": "UWCommons.MichaelSelections.liftedDiskProjection_not_continuousAt_minimumNorm_section_ofReal",
+          "file": "UWCommons/MichaelSelections/MinimumNormSections.lean"
+        },
+        {
+          "reference": "Sharpness for the norm-controlled quotient-space application of Proposition 7.2, the exact continuity locus of every pointwise minimum-norm section of the lifted-disk quotient",
+          "declaration": "UWCommons.MichaelSelections.liftedDiskProjection_continuousAt_minimumNorm_section_iff",
+          "file": "UWCommons/MichaelSelections/MinimumNormSections.lean"
+        },
+        {
+          "reference": "Application of the selection characterizations in §3 and the norm-controlled quotient form of Proposition 7.2, exact criterion for a continuous minimum-norm lift through the lifted-disk quotient over a normal domain",
+          "declaration": "UWCommons.MichaelSelections.exists_minimumNorm_lift_liftedDiskProjection_iff",
+          "file": "UWCommons/MichaelSelections/MinimumNormSections.lean"
+        },
+        {
+          "reference": "Application of §3, Example 1.3* and the norm-controlled quotient form of Proposition 7.2, exact criterion for extending a continuous minimum-norm lift from a closed subset",
+          "declaration": "UWCommons.MichaelSelections.exists_minimumNorm_lift_extend_liftedDiskProjection_iff",
+          "file": "UWCommons/MichaelSelections/MinimumNormSections.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.6 and the perfect-normality selection result in §3, continuous probability measures whose supports equal the closed fibers",
+          "declaration": "UWCommons.MichaelSelections.exists_probabilityMeasure_support_eq",
+          "file": "UWCommons/MichaelSelections/ProbabilityMeasureExtensions.lean"
+        },
+        {
+          "reference": "Application of the perfect-normality equivalence in §3, full-support probability selection characterizes perfect normality, with singleton and two-point tests in the unit interval",
+          "declaration": "UWCommons.MichaelSelections.perfectlyNormalSpace_iff_hasProbabilityMeasure_support_eq",
+          "file": "UWCommons/MichaelSelections/ProbabilityMeasureExtensions.lean"
+        },
+        {
+          "reference": "§3, bounded variant of the collectionwise-normal characterization, both directions using only compact subsets or the full closed unit ball of ℓ¹",
+          "declaration": "UWCommons.MichaelSelections.collectionwiseNormal_iff_hasCompactOrClosedUnitBallSelections_lp",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3, compact-or-whole selection extended to noncompact fibers with a jointly continuous nearest-point rule on a collectionwise normal source",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_collectionwiseNormal_of_nearest_on",
+          "file": "UWCommons/MichaelSelections/CompactConvexSelection.lean"
+        },
+        {
+          "reference": "§3, separable-target selection extended to noncompact fibers with a jointly continuous nearest-point rule on a normal source",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_normalSpace_of_nearest_on",
+          "file": "UWCommons/MichaelSelections/CompactConvexSelection.lean"
+        },
+        {
+          "reference": "§3, separable-target characterization of normality by compact-or-closed-unit-ball selections, both directions",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_iff_hasSeparableCompactOrClosedUnitBallSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3 and Example 1.3*, closed-subset prescription for compact-or-closed-ball values on a collectionwise normal domain",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compactOrClosedBall_of_collectionwiseNormal",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "§3 and Example 1.3*, closed-subset prescription for compact-or-closed-ball values with a separable Banach target on a normal domain",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compactOrClosedBall_of_normalSpace",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Example 1.3*, closed-set extension from any lower hemicontinuous selection theorem whose admissible fibers include singletons at each domain point",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_value_property",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Extension of the converse of Theorem 3.2″ to arbitrary topological spaces, the bounded ℓ¹ approximation property at any fixed tolerance in (0, 1] characterizes normality and paracompactness",
+          "declaration": "UWCommons.MichaelSelections.paracompactNormal_iff_hasClosedConvexApproxSelections_unitBall_lp",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Bounded single-target test for the separable Banach selection characterization in §3, exact selections in the closed unit ball of ℓ¹(ℕ, ℝ) characterize normality and countable paracompactness",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasClosedConvexSelections_unitBall_lpNat",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Approximate version of the bounded separable test for §3, any fixed tolerance in (0, 1] gives the equivalence with normality and countable paracompactness",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasClosedConvexApproxSelections_unitBall_lpNat",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Compact-value companion to §3 and Example 1.3*, closed-set prescription for compact convex Fréchet-valued fibers when the normal domain has locally finite refinements of point-finite covers",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compact_of_pointFiniteCoverRefinements",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Moving-ball application of the compact-or-whole theorem in §3 and Example 1.3*, closed-set prescription for compact convex or moving closed-ball fibers on a collectionwise normal domain",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compactOrMovingClosedBall_of_collectionwiseNormal",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Moving-ball application of the separable compact-or-whole theorem in §3 and Example 1.3*, closed-set prescription on a normal domain with a separable Banach target",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compactOrMovingClosedBall_of_normalSpace",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Generalization of Example 1.3*, replacing the original fibers on a closed subset by a lower hemicontinuous subcorrespondence",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_replaceOn_closed",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Application of the §2 open-hitting-set definition, lower hemicontinuity of the supports of a weakly continuous probability family in a second-countable metric space",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_probabilityMeasure_support",
+          "file": "UWCommons/MichaelSelections/ProbabilityMeasureExtensions.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.6, the separable Banach selection theorem in §3, and Example 1.3*, prescribed 1-Wasserstein-continuous probability selection on nonempty closed fibers in a complete separable metric space",
+          "declaration": "UWCommons.MichaelSelections.exists_wassersteinSelection_extend",
+          "file": "UWCommons/MichaelSelections/WassersteinSelections.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.6 and the separable Banach selection theorem in §3, 1-Wasserstein-continuous probability selection on nonempty closed fibers without a prescription",
+          "declaration": "UWCommons.MichaelSelections.exists_wassersteinSelection",
+          "file": "UWCommons/MichaelSelections/WassersteinSelections.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.6, §3, and Example 1.3*, extending weakly continuous probability families concentrated on closed fibers in complete separable metric spaces, with arbitrary prescribed laws",
+          "declaration": "UWCommons.MichaelSelections.exists_probabilityMeasure_concentrated_extend_of_completeSpace",
+          "file": "UWCommons/MichaelSelections/WassersteinSelections.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.6 and §3, weakly continuous probabilities concentrated on nonempty closed fibers in a complete separable metric space",
+          "declaration": "UWCommons.MichaelSelections.exists_probabilityMeasure_concentrated_of_completeSpace",
+          "file": "UWCommons/MichaelSelections/WassersteinSelections.lean"
+        },
+        {
+          "reference": "Application of §2 and the perfectly normal selection result in §3, full-support weakly continuous probability families characterize lower hemicontinuity of nonempty closed fibers in a complete separable metric space",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_iff_exists_probabilityMeasure_support",
+          "file": "UWCommons/MichaelSelections/WassersteinSelections.lean"
+        },
+        {
+          "reference": "Application of §2 and §3, openness of a continuous surjection from a complete separable metric space onto a perfectly normal T₁ space characterized by weakly continuous probabilities with full support on the fibers",
+          "declaration": "UWCommons.MichaelSelections.isOpenMap_iff_exists_probabilityMeasure_support",
+          "file": "UWCommons/MichaelSelections/WassersteinSelections.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.6 and §3, contractive linear averaging on bounded continuous Banach-valued functions along open continuous surjections from complete separable metric spaces",
+          "declaration": "UWCommons.MichaelSelections.exists_bounded_linear_averaging_of_isOpenMap",
+          "file": "UWCommons/MichaelSelections/WassersteinSelections.lean"
+        },
+        {
+          "reference": "Application of footnote 3 and the separable Banach selection result in §3, closed-convex-hull-preserving linear isometric extension of bounded continuous Banach-valued functions from a closed complete separable metric subspace",
+          "declaration": "UWCommons.MichaelSelections.exists_linearIsometry_bounded_extension_of_closedEmbedding",
+          "file": "UWCommons/MichaelSelections/WassersteinSelections.lean"
+        },
+        {
+          "reference": "Probability-selection counterpart of the separable Banach characterization in §3, normality and countable paracompactness characterized by weakly continuous probabilities concentrated on nonempty closed fibers in the unit ball of ℓ¹(ℕ, ℝ)",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasProbabilitySelections_unitBall_lpNat",
+          "file": "UWCommons/MichaelSelections/WassersteinSelections.lean"
+        },
+        {
+          "reference": "§3 compact convex selection with Propositions 2.3 and 2.5 and Example 1.3*, selection respecting the closure of a feasible open convex constraint on a closed subset",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_mem_closure_on_closed_of_isCompact",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Combination of the compact-valued and finite-dimensional selection results of §3, relative-interior selection for mixed compact-closure fibers in arbitrary real Fréchet targets",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_compactClosures_of_closed_or_finiteDimensional",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Combination of the compact-valued and finite-dimensional selection results of §3 with Example 1.3*, prescribed extension for mixed fibers with compact closure",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_compactClosures_of_closed_or_finiteDimensional",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Combination of the compact-valued and finite-dimensional selection results of §3, characterizing perfect normality and locally finite refinability of point-finite covers by mixed compact-closure selection, both directions",
+          "declaration": "UWCommons.MichaelSelections.perfectlyNormal_and_pointFiniteCoverRefinements_iff_hasCompactClosureSelections",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "Extension of the compact-or-whole result in §3 to exceptional fibers with a continuous approximate nearest-point rule on a collectionwise normal domain",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_collectionwiseNormal_of_approxNearest_on",
+          "file": "UWCommons/MichaelSelections/CompactConvexSelection.lean"
+        },
+        {
+          "reference": "Extension of the separable compact-or-whole result in §3 to exceptional fibers with a continuous approximate nearest-point rule on a normal domain",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_normalSpace_of_approxNearest_on",
+          "file": "UWCommons/MichaelSelections/CompactConvexSelection.lean"
+        },
+        {
+          "reference": "Application of §3, Theorem 3.2″ and Example 1.3*, extending prescribed selections for compact fibers or fibers from a Hausdorff-continuous family on collectionwise normal domains",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_collectionwiseNormal_of_compact_or_Hausdorff",
+          "file": "UWCommons/MichaelSelections/HausdorffSelections.lean"
+        },
+        {
+          "reference": "Application of §3, Theorem 3.2″ and Example 1.3*, extending prescribed selections for compact fibers or fibers from a Hausdorff-continuous family in a separable Banach target on normal domains",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_normalSpace_of_compact_or_Hausdorff",
+          "file": "UWCommons/MichaelSelections/HausdorffSelections.lean"
+        },
+        {
+          "reference": "Propositions 2.3 and 2.5 and §3, application to compact convex selection under a countable family of open-graph constraints",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_compact_of_countable_openConstraints",
+          "file": "UWCommons/MichaelSelections/CompactOpenConstraints.lean"
+        },
+        {
+          "reference": "Propositions 2.3 and 2.5, §3, and Example 1.3*, closed-set prescription under a countable family of open-graph constraints",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compact_of_countable_openConstraints",
+          "file": "UWCommons/MichaelSelections/CompactOpenConstraints.lean"
+        },
+        {
+          "reference": "Propositions 2.3 and 2.5 and §3, application to selection within open convex constraints on compact convex fibers",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_compact_inter_of_hasOpenCGraph",
+          "file": "UWCommons/MichaelSelections/CompactOpenConstraints.lean"
+        },
+        {
+          "reference": "Propositions 2.3 and 2.5, §3, and Example 1.3*, closed-set prescription under open convex constraints on compact convex fibers",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compact_inter_of_hasOpenCGraph",
+          "file": "UWCommons/MichaelSelections/CompactOpenConstraints.lean"
+        },
+        {
+          "reference": "Proposition 2.5 and §3, characterization using open convex constraints on the constant compact real interval, both directions",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasOpenGraphSelections_unitInterval",
+          "file": "UWCommons/MichaelSelections/CompactOpenConstraints.lean"
+        },
+        {
+          "reference": "Proposition 2.5 and §3, characterization of normality and countable paracompactness by open constraints on compact convex fibers in separable Banach targets, both directions",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasSeparableCompactConvexSelectionsWithOpenConstraints",
+          "file": "UWCommons/MichaelSelections/CompactOpenConstraints.lean"
+        },
+        {
+          "reference": "Proposition 2.5 and §3, constrained compact convex selection characterization for arbitrary Banach targets, including refinability of point-finite open covers, both directions",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_and_pointFiniteCoverRefinements_iff_hasCompactConvexSelectionsWithOpenConstraints",
+          "file": "UWCommons/MichaelSelections/CompactOpenConstraints.lean"
+        },
+        {
+          "reference": "Proposition 2.5 and §3, ordinary convex-hull selection under open-graph constraints for compact convex fibers in arbitrary Banach targets with the point-finite cover hypothesis",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_compact_convexHull_inter_of_hasOpenCGraph_of_pointFiniteCoverRefinements",
+          "file": "UWCommons/MichaelSelections/CompactOpenConstraints.lean"
+        },
+        {
+          "reference": "Proposition 2.5 and §3, ordinary convex-hull selection under open-graph constraints for compact convex fibers in separable Banach targets",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_compact_convexHull_inter_of_hasOpenCGraph_of_separableSpace",
+          "file": "UWCommons/MichaelSelections/CompactOpenConstraints.lean"
+        },
+        {
+          "reference": "Proposition 2.5, §3, and Example 1.3*, prescribed ordinary convex-hull selection under open-graph constraints for arbitrary Banach targets with the point-finite cover hypothesis",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compact_convexHull_inter_of_hasOpenCGraph_of_pointFiniteCoverRefinements",
+          "file": "UWCommons/MichaelSelections/CompactOpenConstraints.lean"
+        },
+        {
+          "reference": "Proposition 2.5, §3, and Example 1.3*, prescribed ordinary convex-hull selection under open-graph constraints in separable Banach targets",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compact_convexHull_inter_of_hasOpenCGraph_of_separableSpace",
+          "file": "UWCommons/MichaelSelections/CompactOpenConstraints.lean"
+        },
+        {
+          "reference": "Propositions 2.3 and 2.5, §3, and Example 1.3*, application to a compact family of strict convex inequalities with closed-set prescription",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compact_of_strict_convex_inequalities",
+          "file": "UWCommons/MichaelSelections/CompactOpenConstraints.lean"
+        },
+        {
+          "reference": "§3 and Theorem 3.2″, cardinal refinement of the closed convex selection characterization, both directions at each infinite cover and target density bound",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_and_openRefinements_iff_closedConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3 and Theorem 3.2″, fixed-cardinality closed convex characterization by bounded ℓ¹ approximate selections at any tolerance in (0, 1], both directions",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_and_openRefinements_iff_closedConvexApproxSelections_lp",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3, cardinal refinement of compact convex selection by locally finite refinements of point-finite open covers, both directions",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_and_pointFiniteOpenRefinements_iff_compactConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3, fixed-cardinality compact convex characterization by bounded ℓ¹ approximate selections at any tolerance in (0, 1], both directions",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_and_pointFiniteOpenRefinements_iff_compactConvexApproxSelections_lp",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3, cardinal refinement of compact-or-whole selection by disjoint open expansions of discrete closed families, both directions",
+          "declaration": "UWCommons.MichaelSelections.disjointOpenExpansions_iff_compactOrWholeConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3, disjoint expansion characterization at each infinite cardinal by approximate selections for compact convex fibers or the closed unit ball of ℓ¹, both directions",
+          "declaration": "UWCommons.MichaelSelections.disjointOpenExpansions_iff_compactOrUnitBallConvexApproxSelections_lp",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3 and the cover-simplex argument of Theorem 3.2″, selection characterization for open lower sections when a common indexed family meets every convex fiber, both directions",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_and_openRefinements_iff_openLowerSectionConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "§3 and Example 1.3*, fixed-cardinality closed convex selection with closed-set prescription in real Fréchet targets",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_openRefinements",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "§3 and Example 1.3*, fixed-cardinality compact convex selection with closed-set prescription in real Fréchet targets",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compact_of_pointFiniteOpenRefinements",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "§3 and Example 1.3*, fixed-cardinality compact-or-whole selection with closed-set prescription in real Fréchet targets",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_compactOrWhole_of_disjointOpenExpansions",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "§3 and footnote 3, cardinal refinement of the characterization of Banach-valued extension from closed subsets by disjoint open expansions, both directions",
+          "declaration": "UWCommons.MichaelSelections.disjointOpenExpansions_iff_banachExtensions",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Extension of the cover arguments of §3 and Theorem 3.2″, normality and locally finite refinements of point-countable covers characterized by closed convex selection with separable fibers, both directions",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_and_pointCountableCoverRefinements_iff_hasSeparableFiberSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Refinement of the cover test in §3 and Theorem 3.2″, normality and locally finite refinability of point-countable open covers characterized by selections for separable closed convex fibers in the unit ball of ℓ¹(X), both directions",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_and_pointCountableCoverRefinements_iff_hasSeparableFiberSelections_unitBall_lp",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Extension of the cover argument of Theorem 3.2″, the bounded ℓ¹ approximation test at any fixed tolerance in (0, 1] for separable fibers, both directions",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_and_pointCountableCoverRefinements_iff_hasSeparableFiberApproxSelections_lp",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Application of the §3 cover arguments and Example 1.3*, extending prescribed selections for separable closed convex fibers in real Fréchet targets",
+          "declaration": "UWCommons.MichaelSelections.exists_separableFiber_selection_extend_of_pointCountableCoverRefinements",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.5 and Example 1.3*, closed-set convex constraints up to closure for separable closed convex fibers on normal domains with refinements of point-countable open covers",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_mem_closure_on_closed_of_separableFibers",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Combination of the cover and finite-dimensional selection arguments in §3, relative-interior selection for mixed closed or finite-dimensional convex separable fibers in arbitrary real Fréchet targets",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_separableFibers_of_closed_or_finiteDimensional",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Combination of the cover and finite-dimensional selection arguments in §3 with Example 1.3*, closed-set prescription for mixed closed or finite-dimensional convex separable fibers",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_separableFibers_of_closed_or_finiteDimensional",
+          "file": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean"
+        },
+        {
+          "reference": "Combination of the cover and finite-dimensional selection arguments in §3, equivalence between mixed selection for separable fibers and perfect normality with locally finite refinements of point-countable open covers, both directions",
+          "declaration": "UWCommons.MichaelSelections.perfectlyNormal_and_pointCountableCoverRefinements_iff_hasSeparableFiberMixedSelections",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "Combination of the cover and finite-dimensional selection arguments in §3, bounded test for mixed selection with separable fibers using only the unit ball of ℓ¹(X), both directions",
+          "declaration": "UWCommons.MichaelSelections.perfectlyNormal_and_pointCountableCoverRefinements_iff_hasSeparableFiberMixedSelections_unitBall_lp",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "Comparison example for §3, the perfectly normal variant of Bing's example has mixed closed or finite-dimensional convex selection for separable fibers and fails the compact-or-whole selection property",
+          "declaration": "UWCommons.MichaelSelections.separableFiberMixedSelections_bingPerfectExample",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "Application of §3 and Theorem 3.2″, the separable-fiber selection condition on meta-Lindelöf spaces characterizes normality and paracompactness, both directions",
+          "declaration": "UWCommons.MichaelSelections.paracompactNormal_iff_hasSeparableFiberSelections_of_metaLindelof",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Example for the cover arguments of §3 and Theorem 3.2″, the countable ordinals admit closed convex selection with separable fibers and fail the unrestricted Banach-valued condition",
+          "declaration": "UWCommons.MichaelSelections.separableFiberSelections_firstUncountableOrdinal",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Application of §3 and Example 1.3*, separability of every fiber over a metrizable domain characterized by a countable fiberwise dense sequence of continuous selections, both directions",
+          "declaration": "UWCommons.MichaelSelections.exists_seq_dense_selections_iff_isSeparable_of_metrizableSpace",
+          "file": "UWCommons/MichaelSelections/ParameterizedSelections.lean"
+        },
+        {
+          "reference": "Application of §3 and Example 1.3*, extending a prescribed countable dense sequence on a closed subset of a metrizable domain in an arbitrary Banach target with separable fibers",
+          "declaration": "UWCommons.MichaelSelections.exists_seq_dense_selections_extend_of_metrizableSpace_of_isSeparable",
+          "file": "UWCommons/MichaelSelections/ParameterizedSelections.lean"
+        },
+        {
+          "reference": "Application of §3 and Example 1.3*, exhaustive jointly continuous Baire-space parametrizations over metrizable domains characterized by separability of the fibers, both directions",
+          "declaration": "UWCommons.MichaelSelections.exists_baireParametrization_iff_isSeparable_of_metrizableSpace",
+          "file": "UWCommons/MichaelSelections/ParameterizedSelections.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, openness of a Banach-space surjection with separable convex fibers characterized by a jointly continuous exhaustive Baire-space family of sections",
+          "declaration": "UWCommons.MichaelSelections.isOpenMap_iff_exists_baire_family_of_sections_of_isSeparable",
+          "file": "UWCommons/MichaelSelections/ParameterizedSelections.lean"
+        },
+        {
+          "reference": "Application of §3 and Example 1.3*, prescribed closed convex selection in every separable real Banach target on every subspace of Bing's Example G",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_separable_bingSubspace",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Comparison example for §3, Bing's Example G has closed convex selection with separable fibers in arbitrary Banach targets and fails compact-or-whole convex selection in arbitrary Banach targets",
+          "declaration": "UWCommons.MichaelSelections.separableFiberSelections_bingExample",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Bounded comparison example for the collectionwise normal characterization in §3, a correspondence with singleton or closed unit ball values over Bing's Example G admits no approximation of error strictly less than one",
+          "declaration": "UWCommons.MichaelSelections.exists_singletonOrUnitBall_no_approxSelection_bingExample",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Comparison example for the perfect-normality characterization in §3, nonempty interval values contained in [0, 1] over Bing's Example G with no continuous selection",
+          "declaration": "UWCommons.MichaelSelections.exists_boundedRealInterval_no_selection_bingExample",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "Application of Example 1.3* and the compact-convex selection results in §3, a compact Hausdorff domain and a compact convex range without the metrizability hypothesis admit a lower hemicontinuous compact convex correspondence with no selection even on any open neighborhood of the prescription",
+          "declaration": "UWCommons.MichaelSelections.exists_compactConvex_no_neighborhood_selection_coordinateCube",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Application of the selection characterizations in §3, a perfectly normal Hausdorff domain with selections for separable closed convex fibers in arbitrary Banach targets but without the compact-or-whole selection property",
+          "declaration": "UWCommons.MichaelSelections.separableFiberSelections_bingPerfectExample",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Application of Example 1.3* and §3, singleton-or-unit-ball values on a perfectly normal Hausdorff domain with no strict unit-error approximation on any open neighborhood of the marked set",
+          "declaration": "UWCommons.MichaelSelections.exists_singletonOrUnitBall_no_neighborhood_approxSelection_bingPerfectExample",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Application and sharpness of the closed convex hull in footnote 3, a closed separable metrizable subspace of the paracompact Hausdorff Michael line separates the closed and ordinary convex-hull conclusions, also a counterexample to cases (a) and (b) of the remark after Theorem 7.1 in Michael (1953), pp. 804–805",
+          "declaration": "UWCommons.MichaelSelections.exists_extension_into_closedConvexHull_not_convexHull_michaelLine",
+          "file": "UWCommons/MichaelSelections/MetrizableSubspaceExtension.lean"
+        },
+        {
+          "reference": "Application of the perfect-normality selection characterization in §3, bounded interval obstruction on any closed subset that fails to be Gδ",
+          "declaration": "UWCommons.MichaelSelections.exists_boundedRealInterval_no_selection_of_not_isGDelta",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "Comparison example for §3 and Theorem 3.2″, the compact ordinal interval [0, ω₁] has the closed convex Banach selection property and fails the bounded real interval selection property",
+          "declaration": "UWCommons.MichaelSelections.selection_properties_Iic_omegaOne",
+          "file": "UWCommons/MichaelSelections/RealIntervalSelections.lean"
+        },
+        {
+          "reference": "Application of the extension criterion in §3 and footnote 3 with Arens, Theorems 4.2 and 5.2, collectionwise normality characterized by simultaneous linear isometric extension on separable subspaces of bounded continuous Banach-valued maps, both directions",
+          "declaration": "UWCommons.MichaelSelections.collectionwiseNormal_iff_linearIsometricExtensions_separable_submodules",
+          "file": "UWCommons/MichaelSelections/SimultaneousPseudometricExtension.lean"
+        },
+        {
+          "reference": "Application of the separable extension criterion in §3 and footnote 3 with Arens, Theorems 4.2 and 5.2, normality characterized by simultaneous linear isometric extension on separable subspaces of bounded continuous maps into separable Banach spaces, both directions",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_iff_linearIsometricExtensions_separable_submodules",
+          "file": "UWCommons/MichaelSelections/SimultaneousPseudometricExtension.lean"
+        },
+        {
+          "reference": "Extension of the compact convex selection theorem in §3, geometric prerequisite that every closed bounded slice of a closed locally compact convex set is compact in a real normed space",
+          "declaration": "UWCommons.MichaelSelections.locallyCompactSpace_iff_isCompact_inter_closedBall",
+          "file": "UWCommons/MichaelSelections/LocallyCompactFibers.lean"
+        },
+        {
+          "reference": "Application of the open-graph intersection in Proposition 2.5, upper semicontinuity of the distance from a continuous center to nonempty lower hemicontinuous fibers",
+          "declaration": "UWCommons.MichaelSelections.upperSemicontinuous_infDist_of_lowerHemicontinuous",
+          "file": "UWCommons/MichaelSelections/LocallyCompactFibers.lean"
+        },
+        {
+          "reference": "Application of the closed real interval criterion in §3, one continuous radius meeting every fiber and containing every point prescribed on a closed subset",
+          "declaration": "UWCommons.MichaelSelections.exists_continuous_feasibleRadius",
+          "file": "UWCommons/MichaelSelections/LocallyCompactFibers.lean"
+        },
+        {
+          "reference": "Extension of the compact convex selection theorem in §3 with Example 1.3*, closed-set extension within a feasible continuous ball for closed locally compact convex fibers in a possibly incomplete normed space",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_locallyCompact_within_closedBall",
+          "file": "UWCommons/MichaelSelections/LocallyCompactFibers.lean"
+        },
+        {
+          "reference": "Extension of the compact-or-whole convex selection theorem in §3 with Example 1.3*, closed-set extension within a feasible continuous ball on a collectionwise normal space",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_locallyCompactOrWhole_within_closedBall",
+          "file": "UWCommons/MichaelSelections/LocallyCompactFibers.lean"
+        },
+        {
+          "reference": "Extension combining the compact convex and closed real selection theorems in §3 with Example 1.3*, extending prescribed selections in closed locally compact convex fibers of any real normed space",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_locallyCompact",
+          "file": "UWCommons/MichaelSelections/LocallyCompactFibers.lean"
+        },
+        {
+          "reference": "Extension combining the compact-or-whole and closed real selection theorems in §3 with Example 1.3*, extending prescribed selections in closed locally compact or whole-space fibers on countably paracompact collectionwise normal spaces",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_locallyCompactOrWhole",
+          "file": "UWCommons/MichaelSelections/LocallyCompactFibers.lean"
+        },
+        {
+          "reference": "Extension of §3, both directions of the closed locally compact convex selection criterion for normal countably paracompact domains with locally finite refinements of point-finite open covers",
+          "declaration": "UWCommons.MichaelSelections.normal_countablyParacompact_pointFiniteRefinements_iff_hasLocallyCompactConvexSelections",
+          "file": "UWCommons/MichaelSelections/LocallyCompactFibers.lean"
+        },
+        {
+          "reference": "Extension of §3, both directions of the closed locally compact-or-whole convex selection criterion for countably paracompact collectionwise normal domains",
+          "declaration": "UWCommons.MichaelSelections.collectionwiseNormal_countablyParacompact_iff_hasLocallyCompactOrWholeConvexSelections",
+          "file": "UWCommons/MichaelSelections/LocallyCompactFibers.lean"
+        },
+        {
+          "reference": "Application of the §3 characterizations, Bing’s perfectly normal example separates the two closed locally compact convex selection criteria",
+          "declaration": "UWCommons.MichaelSelections.locallyCompactConvexSelections_bingPerfectExample",
+          "file": "UWCommons/MichaelSelections/LocallyCompactFibers.lean"
+        },
+        {
+          "reference": "Application of the §3 characterizations, the countable ordinals admit closed locally compact-or-whole convex selections and fail the unrestricted closed convex selection property of Theorem 3.2″",
+          "declaration": "UWCommons.MichaelSelections.locallyCompactOrWholeConvexSelections_firstUncountableOrdinal",
+          "file": "UWCommons/MichaelSelections/LocallyCompactFibers.lean"
+        },
+        {
+          "reference": "Application of the §2 lower semicontinuity criterion to exact finite-dimensional affine constraints under the interior image condition",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_affineConstraint",
+          "file": "UWCommons/MichaelSelections/AffineConstraintSelections.lean"
+        },
+        {
+          "reference": "Application of the §2 lower semicontinuity criterion, openness of the interior image values for jointly continuous affine constraints",
+          "declaration": "UWCommons.MichaelSelections.isOpen_affineConstraint_interiorImage",
+          "file": "UWCommons/MichaelSelections/AffineConstraintSelections.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, prescribed selection in complete convex fibers with exact finite-dimensional affine constraints",
+          "declaration": "UWCommons.MichaelSelections.exists_affineConstraint_selection_extend",
+          "file": "UWCommons/MichaelSelections/AffineConstraintSelections.lean"
+        },
+        {
+          "reference": "Application of the separable compact convex selection result in §3 and Example 1.3*, prescribed selection with exact affine constraints on normal domains",
+          "declaration": "UWCommons.MichaelSelections.exists_affineConstraint_selection_extend_of_isCompact",
+          "file": "UWCommons/MichaelSelections/AffineConstraintSelections.lean"
+        },
+        {
+          "reference": "Application of Propositions 2.3 and 2.5, Theorem 3.2″ and Example 1.3*, prescribed selections satisfying exact affine constraints and a compact family of weak convex inequalities",
+          "declaration": "UWCommons.MichaelSelections.exists_affineConstraint_selection_extend_with_inequalities",
+          "file": "UWCommons/MichaelSelections/AffineConstraintSelections.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, prescribed lifting of continuous parameter families of interior affine image values",
+          "declaration": "UWCommons.MichaelSelections.exists_affineConstraint_family_extend",
+          "file": "UWCommons/MichaelSelections/AffineConstraintSelections.lean"
+        },
+        {
+          "reference": "Application of the §2 lower semicontinuity criterion, intersection of convex correspondences whose pointwise difference contains zero in its interior",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_inter_of_zero_mem_interior_sub",
+          "file": "UWCommons/MichaelSelections/AffineConstraintSelections.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, prescribed selection in a transverse intersection in finite dimension",
+          "declaration": "UWCommons.MichaelSelections.exists_inter_selection_extend_of_zero_mem_interior_sub",
+          "file": "UWCommons/MichaelSelections/AffineConstraintSelections.lean"
+        },
+        {
+          "reference": "Planar example for the transverse-intersection application of Theorem 3.2″, two compact convex segments with singleton intersection and zero interior to their difference",
+          "declaration": "UWCommons.MichaelSelections.exists_transverse_compactConvex_inter_singleton",
+          "file": "UWCommons/MichaelSelections/AffineConstraintSelections.lean"
+        },
+        {
+          "reference": "Sharpness example for the affine-constraint application of Theorem 3.2″, pointwise feasible affine equalities without a continuous solution for the constant interval correspondence",
+          "declaration": "UWCommons.MichaelSelections.exists_feasible_affineConstraint_no_continuous_selection",
+          "file": "UWCommons/MichaelSelections/AffineConstraintSelections.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″ and Example 1.3*, prescribed continuous affine separation of Hausdorff-continuous convex sets with an upper semicontinuous margin strictly below half their distance",
+          "declaration": "UWCommons.MichaelSelections.exists_affineSeparator_extend",
+          "file": "UWCommons/MichaelSelections/AffineSeparation.lean"
+        },
+        {
+          "reference": "Application of Theorem 3.2″, a jointly continuous choice of affine separator for all Hausdorff pairs at positive distance, with any fixed positive fraction below one of the optimal margin",
+          "declaration": "UWCommons.MichaelSelections.exists_joint_affineSeparator_of_fraction",
+          "file": "UWCommons/MichaelSelections/AffineSeparation.lean"
+        },
+        {
+          "reference": "Pointwise bound for the affine separation application of Theorem 3.2″, geometric Hahn–Banach attains the optimal positive affine margin for two nonempty convex sets at positive distance",
+          "declaration": "UWCommons.MichaelSelections.affineSeparators_nonempty_of_twice_margin_le",
+          "file": "UWCommons/MichaelSelections/AffineSeparation.lean"
+        },
+        {
+          "reference": "Exact-margin case of the affine separation application of Theorem 3.2″, a uniformly convex dual gives a unique norm-continuous optimal separator of every Hausdorff-continuous family of positively separated convex pairs",
+          "declaration": "UWCommons.MichaelSelections.existsUnique_continuous_optimal_affineSeparator",
+          "file": "UWCommons/MichaelSelections/AffineSeparation.lean"
+        },
+        {
+          "reference": "Sharpness example for the affine separation application of Theorem 3.2″, two moving singleton families with an optimal pointwise separator and no continuous choice at that margin",
+          "declaration": "UWCommons.MichaelSelections.exists_singletonFamilies_no_optimal_affineSeparator",
+          "file": "UWCommons/MichaelSelections/AffineSeparation.lean"
+        },
+        {
+          "reference": "Moving-ball selection associated with Proposition 2.5 and §3, a countable dense family of selections gives a continuous selection within any continuous factor greater than one of the distance, on any topological domain",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_dist_le_mul_infDist_of_dense_selections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Moving-ball selection associated with Proposition 2.5 and §3, joint distance continuity is equivalent to continuous approximate nearest-point retractions with all factors above one when countably many continuous selections are dense in the fibers",
+          "declaration": "UWCommons.MichaelSelections.continuous_infDist_prod_iff_exists_approxNearest_of_dense_selections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.5, Example 1.3*, and Theorem 3.2″, a continuous approximate nearest-point rule on the convex Wijsman hyperspace of a separable Banach space extends compatible prescriptions on closed sets of parameter–point pairs",
+          "declaration": "UWCommons.MichaelSelections.exists_approxNearest_WijsmanClosedConvex_extend",
+          "file": "UWCommons/MichaelSelections/HausdorffSelections.lean"
+        },
+        {
+          "reference": "Application of Proposition 2.5 and Theorem 3.2″, Wijsman continuity is equivalent to jointly continuous approximate nearest-point rules for all factors above one in a separable Banach space",
+          "declaration": "UWCommons.MichaelSelections.continuous_wijsman_iff_exists_approxNearest",
+          "file": "UWCommons/MichaelSelections/HausdorffSelections.lean"
+        },
+        {
+          "reference": "Extension of the compact-or-whole selection theorem in §3 with Example 1.3*, prescribed selection on a normal domain when the noncompact fibers come from a Wijsman-continuous family in a separable Banach space",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_normalSpace_of_compact_or_wijsman",
+          "file": "UWCommons/MichaelSelections/HausdorffSelections.lean"
+        },
+        {
+          "reference": "Example for the Wijsman extension of the §3 compact-or-whole theorem, expanding half-lines form a Wijsman-continuous family that fails Hausdorff continuity at infinity",
+          "declaration": "UWCommons.MichaelSelections.exists_continuous_wijsman_not_Hausdorff_halfLines",
+          "file": "UWCommons/MichaelSelections/HausdorffSelections.lean"
+        },
+        {
+          "reference": "Example 1.3* and Theorem 3.2″, compact-open extension operator on metrizable domains for complete convex fibers, continuous in the prescribed and reference selections and fixing the reference when it extends the prescription",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenSelection_extensionOperator_of_metrizableSpace_of_isComplete",
+          "file": "UWCommons/MichaelSelections/MetricSelectionExtension.lean"
+        },
+        {
+          "reference": "Example 1.3* and Theorem 3.2″, lower hemicontinuity characterized by jointly continuous transport of an arbitrary graph point to a specified fiber over a metrizable base, with identity at the starting fiber, both directions",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_iff_exists_selectionGraph_transport",
+          "file": "UWCommons/MichaelSelections/MetricSelectionExtension.lean"
+        },
+        {
+          "reference": "Example 1.3* and Theorem 3.2″, application to homotopy lifting of graph projections over metrizable bases with complete convex fibers, retaining the initial lift at every return to the initial base value",
+          "declaration": "UWCommons.MichaelSelections.exists_regular_homotopyLift_selectionGraph_of_metrizableSpace",
+          "file": "UWCommons/MichaelSelections/MetricSelectionExtension.lean"
+        },
+        {
+          "reference": "Example 1.3* and Theorem 3.2″, application to the Hurewicz lifting property for compact-open selection restriction over a metrizable domain with complete convex fibers",
+          "declaration": "UWCommons.MichaelSelections.hasHomotopyLiftingProperty_restrictCompactOpenSelection_of_metrizableSpace",
+          "file": "UWCommons/MichaelSelections/MetricSelectionExtension.lean"
+        },
+        {
+          "reference": "Example 1.3* and Theorem 3.2″, application giving a compact convex-valued correspondence on the unit interval whose graph projection is a Hurewicz fibration and whose graph is nonclosed",
+          "declaration": "UWCommons.MichaelSelections.exists_nonclosedGraph_compactConvex_homotopyLiftingProperty",
+          "file": "UWCommons/MichaelSelections/MetricSelectionExtension.lean"
+        },
+        {
+          "reference": "Example 1.3* and Theorem 3.2″, joint compact-open lifting and prescription operator for open continuous surjections with complete convex fibers when the domain and quotient are metrizable, with identity on reference lifts already satisfying the data",
+          "declaration": "UWCommons.MichaelSelections.exists_compactOpenLiftData_operator_of_metrizableSpace",
+          "file": "UWCommons/MichaelSelections/MetricSelectionExtension.lean"
+        },
+        {
+          "reference": "Example 1.3* and Theorem 3.2″, Hurewicz lifting property of the compact-open map to compatible base maps and closed-set lift prescriptions for an open continuous surjection with complete convex fibers when the domain and quotient are metrizable",
+          "declaration": "UWCommons.MichaelSelections.hasHomotopyLiftingProperty_compactOpenLiftDataMap_of_metrizableSpace",
+          "file": "UWCommons/MichaelSelections/MetricSelectionExtension.lean"
+        }
+      ]
+    }
+  ]
+}
