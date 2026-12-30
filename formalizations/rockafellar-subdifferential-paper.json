@@ -1,5 +1,5 @@
 {
-  "scope": "paper",
+  "scope": "theorem",
   "papers": [
     {
       "citation": "R. Tyrrell Rockafellar, Characterization of the Subdifferentials of Convex Functions, Pacific Journal of Mathematics 17 (1966), 497--510",
@@ -13,6 +13,11 @@
         {
           "reference": "Theorem 1 supporting continuous-dual subgradient inequality at a graph point, p. 499",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.mem_dualSubdifferentialGraph_iff_subgradient_inequality",
+          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
+        },
+        {
+          "reference": "Supporting non-vacuity fact for the maximality clause in Theorem 1: the empty relation is not maximal because the singleton zero pair is a cyclically monotone extension.",
+          "declaration": "UWCommons.RockafellarCyclicMonotonicity.not_isMaximalCyclicallyMonotone_empty",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
@@ -64,60 +69,55 @@
     },
     {
       "citation": "R. Tyrrell Rockafellar, On the maximal monotonicity of subdifferential mappings, Pacific Journal of Mathematics 33 (1970), 209--216",
-      "source": "https://projecteuclid.org/journals/pacific-journal-of-mathematics/volume-33/issue-1/On-the-maximal-monotonicity-of-subdifferential-mappings/10.2140/pjm.1970.33.209.full",
+      "source": "https://sites.math.washington.edu/~rtr/papers/rtr031-MaxMonoSubdiff.pdf",
       "results": [
         {
-          "reference": "Theorem A, maximal monotonicity of a proper lower-semicontinuous convex subdifferential on a Banach space, p. 210 (upstream PaperLib coverage at FormalPapers revision e40841e338ca701766205118b02a9f4339ceef94)",
+          "reference": "Theorem A, Banach-space maximal monotonicity of the subdifferential of a proper lower-semicontinuous convex function. Upstream reuse is PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean, declaration MonotoneOperator.isDualMaximalMonotone_subdifferential, at FormalPapers revision e40841e338ca701766205118b02a9f4339ceef94. Checked #print axioms output for the upstream declaration and the capstones isMaximalMonotoneRelation_dualSubdifferential, isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq, and dualSubdifferentialGraph_eq_iff_exists_add_const: [propext, Classical.choice, Quot.sound].",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem A, equality for a dual-monotone relation containing the subdifferential graph, p. 210",
+          "reference": "Theorem A, graph form of maximality for every dual-monotone extension containing the subdifferential graph. The local proof reuses the upstream `MonotoneOperator.isDualMaximalMonotone_subdifferential` from `PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean`.",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferentialGraph_eq_of_subset",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem B, a maximal cyclic relation admits a proper lower-semicontinuous convex subdifferential potential, pp. 210--212",
+          "reference": "Theorem B, a maximal cyclic relation admits a proper lower-semicontinuous convex subdifferential potential",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.IsMaximalCyclicallyMonotone.exists_proper_lsc_convex_subdifferential",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem B, maximal cyclic monotonicity of a proper closed convex subdifferential graph, pp. 210--212",
+          "reference": "Theorem B, the subdifferential graph of a proper closed convex Banach-space potential is maximal cyclically monotone. The proof uses the local Theorem A bridge.",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_dualSubdifferential",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem B, maximal cyclic monotonicity characterized by equality with a proper closed convex subdifferential graph, pp. 210--212",
+          "reference": "Theorem B, maximal cyclic monotonicity is equivalent to equality with the subdifferential graph of a proper lower-semicontinuous convex potential.",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Corollary of Theorems A and B, cyclic and maximal dual monotonicity for a maximal cyclic relation, pp. 210--212",
+          "reference": "Corollary of Theorems A and B, a relation is maximal cyclically monotone exactly when it is cyclically monotone and maximal for the dual monotonicity inequality.",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonotoneRelation",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem B construction identity, the normalized chain potential equals the potential minus its base value, pp. 210--212",
+          "reference": "Theorem B construction identity, the normalized chain potential equals the potential minus its value at the chosen graph point.",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.rockafellarDualPotential_subdifferentialGraph_eq_sub",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem B uniqueness conclusion, normalized proper closed convex potentials with the same graph agree, pp. 210--212",
+          "reference": "Theorem B uniqueness, normalization at a graph point gives a unique proper lower-semicontinuous convex potential with the prescribed graph.",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.IsMaximalCyclicallyMonotone.existsUnique_normalized_potential",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem B uniqueness specialization for finite-valued finite-dimensional potentials, with completeness supplied by finite dimensionality, pp. 210--212",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const_of_finite",
+          "reference": "Supporting consequence of Theorem B, normed-space uniqueness when every point of each effective domain has a continuous-dual subgradient. The exported declaration does not assume completeness and is used as the domain-sensitive uniqueness bridge.",
+          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const_of_subdifferential_nonempty_on_domain",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem B uniqueness specialization for common effective domains in finite dimension, pp. 210--212",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const_of_common_domain_finiteDimensional",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Theorem B uniqueness conclusion, equality of Banach-space subdifferential graphs iff the potentials differ by a finite additive constant, pp. 210--212",
+          "reference": "Theorem B uniqueness, equality of Banach-space subdifferential graphs is equivalent to differing by one finite real additive constant.",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         }
