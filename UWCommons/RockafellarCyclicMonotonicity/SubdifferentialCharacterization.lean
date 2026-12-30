@@ -16,7 +16,9 @@ For a real normed space and its continuous dual, Rockafellar's 1966 Theorem 1 gi
 containment in the subdifferential graph of a proper, lower semicontinuous convex
 function exactly for relations satisfying the finite-cycle inequality. This is
 the normed-space specialization of the original locally convex statement. The
-baseline theorem in `ContinuousDual.lean` includes the empty relation.
+baseline theorem in `ContinuousDual.lean` includes the empty relation. The maximality and
+additive-constant conclusions are the continuous-dual specialization of Rockafellar's 1966
+Theorem 3.
 
 Rockafellar's 1970 Theorem A states that every proper lower semicontinuous convex
 function on a real Banach space has a maximal monotone subdifferential. Theorem B
@@ -52,8 +54,9 @@ is lower semicontinuous, and satisfies `Γ ⊆ graph (∂ f)`. When `E` is Banac
 convex `f` has a maximal dual-monotone subdifferential graph, and a relation is maximal cyclically
 monotone exactly when it is `graph (∂ f)` for such an `f`. If two proper closed convex Banach
 potentials have the same continuous-dual subdifferential graph, they differ by one finite real
-additive constant. The chain potential realizes the relation, is proper, lower semicontinuous,
-and convex, and is normalized to zero at its chosen graph point.
+additive constant. The total chain-potential definition accepts arbitrary `Γ` and base point `p`.
+Its realization, properness, and normalization theorems require a cyclically monotone `Γ` and a
+chosen graph point `p ∈ Γ`, while equality with the subdifferential graph also requires maximality.
 -/
 
 public section
@@ -90,7 +93,8 @@ def IsMaximalCyclicallyMonotone (Γ : Set (E × StrongDual ℝ E)) : Prop :=
     ∀ Γ' : Set (E × StrongDual ℝ E), IsCyclicallyMonotone Γ' → Γ ⊆ Γ' → Γ' ⊆ Γ
 
 /-- The empty relation is not maximal because the singleton zero pair is a cyclically monotone
-extension. -/
+extension.  This is the non-vacuity fact used in the maximality part of Rockafellar's 1966
+Theorem 3. -/
 theorem not_isMaximalCyclicallyMonotone_empty :
     ¬ IsMaximalCyclicallyMonotone (∅ : Set (E × StrongDual ℝ E)) := by
   let q : E × StrongDual ℝ E := (0, 0)
@@ -104,14 +108,17 @@ theorem not_isMaximalCyclicallyMonotone_empty :
   exact hmax.2 _ hq (Set.empty_subset ({q} : Set (E × StrongDual ℝ E)))
     (Set.mem_singleton q)
 
-/-- The explicit Rockafellar--Rüschendorf potential attached to a nonempty relation and a
-base graph point.  The sign converts the negative evaluation cost into a convex potential. -/
+/-- The total Rockafellar--Rüschendorf chain potential for a relation and a base point.
+The definition accepts arbitrary `Γ` and `p`.  The sign converts the negative evaluation cost into
+a convex potential.  Properness, normalization, and graph containment are established below under
+cyclic monotonicity and the hypothesis `p ∈ Γ`; graph equality additionally uses maximality. -/
 noncomputable def rockafellarDualPotential (Γ : Set (E × StrongDual ℝ E))
     (p : E × StrongDual ℝ E) : E → EReal :=
   fun x ↦ -TauCeti.rockafellarPotential
     (TauCeti.pairingCost (evaluationPairing E)) Γ p x
 
-/-- The explicit potential is normalized to zero at the source coordinate of its base point. -/
+/-- Under cyclic monotonicity and a chosen graph point, the potential is normalized to zero at the
+source coordinate of that point. -/
 theorem rockafellarDualPotential_self
     {Γ : Set (E × StrongDual ℝ E)} {p : E × StrongDual ℝ E}
     (hΓ : IsCyclicallyMonotone Γ) (hp : p ∈ Γ) :
@@ -134,7 +141,8 @@ theorem isCyclicallyMonotone_subset_rockafellarDualPotential
   exact hq'
 
 /-- The explicit Rockafellar potential realizes a maximal cyclic relation exactly as its
-continuous-dual subdifferential graph. -/
+continuous-dual subdifferential graph.  This is the continuous-dual specialization of the
+maximality conclusion in Rockafellar's 1966 Theorem 3. -/
 theorem IsMaximalCyclicallyMonotone.eq_rockafellarDualPotential
     {Γ : Set (E × StrongDual ℝ E)}
     (hΓ : IsMaximalCyclicallyMonotone Γ)
@@ -454,7 +462,8 @@ theorem isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonoto
   · rintro ⟨hcyc, hmax⟩
     exact ⟨hcyc, fun Δ hΔ hsub ↦ (eq_of_monotone_extension hmax hΔ.isMonotoneRelation hsub).symm.subset⟩
 
-/-- Adding a finite constant leaves the continuous-dual subdifferential graph unchanged. -/
+/-- Adding a finite constant leaves the continuous-dual subdifferential graph unchanged.  This is
+the additive-constant observation in Rockafellar's 1966 Theorem 3. -/
 theorem dualSubdifferentialGraph_add_const (f : E → EReal) (c : ℝ) :
     dualSubdifferentialGraph (fun x ↦ f x + (c : EReal)) = dualSubdifferentialGraph f := by
   ext ⟨x, y⟩
@@ -793,7 +802,8 @@ private theorem near_dual_subgradient_of_finite_conjugate
   · simpa only [div_one, ε] using half_lt_self hδ
 
 /-- A real Banach space's proper lower-semicontinuous convex potentials have equal continuous-dual
-subdifferentials exactly when they differ by a real additive constant on the whole space.
+subdifferentials exactly when they differ by a real additive constant on the whole space.  No
+additional subgradient-existence hypothesis on the effective domains is required.
 Squared-norm regularization makes the dual potentials finite and continuous. The
 Brøndsted--Rockafellar approximation and the continuous convex sum rule are the pinned
 PaperLib revision `e40841e338ca701766205118b02a9f4339ceef94`, while the secant-slope
@@ -899,7 +909,8 @@ theorem IsMaximalCyclicallyMonotone.existsUnique_normalized_potential
   exact funext fun x ↦ add_zero (g x)
 
 /-- The chain formula reconstructs a proper lower semicontinuous convex Banach-space
-potential from its whole subdifferential, with the value at the chosen base point subtracted. -/
+potential from its whole subdifferential, with the value at the chosen base point subtracted.  No
+additional subgradient-existence hypothesis on the effective domain is required. -/
 theorem rockafellarDualPotential_subdifferentialGraph_eq_sub
     [CompleteSpace E] {f : E → EReal} (hf : TauCeti.IsProper f)
     (hfl : LowerSemicontinuous f) (hfc : Convex ℝ {z : E × ℝ | f z.1 ≤ z.2})
@@ -920,12 +931,9 @@ theorem rockafellarDualPotential_subdifferentialGraph_eq_sub
 
 
 
-/-- **Normed-space uniqueness under domain subgradients.** If two proper lower-semicontinuous
-convex potentials have equal continuous-dual subdifferential graphs, and every point of each effective
-domain admits a continuous-dual subgradient, then their effective domains coincide and the
-potentials differ by one finite additive constant. The domain need not have nonempty ambient
-interior. The proof applies the secant-slope argument on each finite line segment and uses radial
-lower-semicontinuity at its endpoints. -/
+/-- **Independent normed-space supplement.** Under the displayed domain-subgradient hypotheses,
+the secant-slope argument gives uniqueness up to a finite additive constant without completeness.
+This declaration is not needed by the Banach-space Theorem B characterization above. -/
 private theorem dualSubdifferentialGraph_eq_iff_exists_add_const_of_subdifferential_nonempty_on_domain_core
     {f g : E → EReal}
     (hf_prop : TauCeti.IsProper f) (hg_prop : TauCeti.IsProper g)
@@ -1193,8 +1201,9 @@ private theorem dualSubdifferentialGraph_eq_iff_exists_add_const_of_subdifferent
     exact dualSubdifferentialGraph_add_const g c
 
 
-/-- Normed-space uniqueness under domain subgradient hypotheses, exposed through the secant-slope
-proof above. -/
+/-- Independent normed-space supplement.  Under the displayed domain-subgradient hypotheses,
+the secant-slope argument gives uniqueness up to a finite additive constant without completeness.
+This declaration is not needed by the Banach-space Theorem B characterization above. -/
 theorem dualSubdifferentialGraph_eq_iff_exists_add_const_of_subdifferential_nonempty_on_domain
     {f g : E → EReal}
     (hf_prop : TauCeti.IsProper f) (hg_prop : TauCeti.IsProper g)
