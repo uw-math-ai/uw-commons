@@ -33,12 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- The evaluation pairing between a real normed space and its continuous dual. -/
 def evaluationPairing (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
     E →ₗ[ℝ] StrongDual ℝ E →ₗ[ℝ] ℝ :=
-  (topDualPairing ℝ E).flip
-
-/-- The evaluation pairing is Mathlib's topological dual pairing with the primal argument first. -/
-theorem evaluationPairing_eq_topDualPairing_flip :
-    evaluationPairing E = (topDualPairing ℝ E).flip := by
-  rfl
+  (ContinuousLinearMap.coeLM ℝ : StrongDual ℝ E →ₗ[ℝ] E →ₗ[ℝ] ℝ).flip
 
 @[simp]
 theorem evaluationPairing_apply (x : E) (y : StrongDual ℝ E) :
@@ -99,6 +94,45 @@ theorem isCyclicallyMonotone_iff_pairingCost (Γ : Set (E × StrongDual ℝ E)) 
         simpa only [Equiv.apply_symm_apply] using
           (Equiv.sum_comp (finRotate (n + 1)).symm (fun i ↦ y i (x (finRotate (n + 1) i)))).symm
       _ ≤ _ := hsum
+
+theorem isCyclicallyMonotone_empty :
+    IsCyclicallyMonotone (∅ : Set (E × StrongDual ℝ E)) := by
+  intro n x y hmem
+  exact False.elim (hmem 0)
+
+theorem IsCyclicallyMonotone.mono {Γ Δ : Set (E × StrongDual ℝ E)}
+    (hΔ : IsCyclicallyMonotone Δ) (hΓ : Γ ⊆ Δ) : IsCyclicallyMonotone Γ := by
+  intro n x y hmem
+  exact hΔ n x y (fun i ↦ hΓ (hmem i))
+
+theorem IsCyclicallyMonotone.sum_sub_nonneg {Γ : Set (E × StrongDual ℝ E)}
+    (hΓ : IsCyclicallyMonotone Γ) {n : ℕ} (x : Fin n → E)
+    (y : Fin n → StrongDual ℝ E) (hmem : ∀ i, (x i, y i) ∈ Γ)
+    (σ : Equiv.Perm (Fin n)) :
+    0 ≤ ∑ i, y i (x i - x (σ i)) :=
+  sum_sub_nonneg_of_isCyclicallyMonotone hΓ x y hmem σ
+
+theorem IsCyclicallyMonotone.pairing_sum_le {Γ : Set (E × StrongDual ℝ E)}
+    (hΓ : IsCyclicallyMonotone Γ) (n : ℕ) (x : Fin n → E)
+    (y : Fin n → StrongDual ℝ E) (hmem : ∀ i, (x i, y i) ∈ Γ)
+    (σ : Equiv.Perm (Fin n)) :
+    ∑ i, y (σ i) (x i) ≤ ∑ i, y i (x i) := by
+  have hpair := (isCyclicallyMonotone_iff_pairingCost Γ).mp hΓ
+  rw [TauCeti.isCyclicallyMonotone_iff] at hpair
+  simpa only [TauCeti.pairingCost_apply, evaluationPairing_apply,
+    Finset.sum_neg_distrib, neg_le_neg_iff] using hpair n x y hmem σ
+
+theorem isCyclicallyMonotone_singleton (q : E × StrongDual ℝ E) :
+    IsCyclicallyMonotone ({q} : Set (E × StrongDual ℝ E)) := by
+  apply (isCyclicallyMonotone_iff_pairingCost _).2
+  rw [TauCeti.isCyclicallyMonotone_iff]
+  intro n x y hmem σ
+  have hy (i : Fin n) : y i = q.2 := by
+    have hi : (x i, y i) = q := Set.mem_singleton_iff.mp (hmem i)
+    exact congrArg Prod.snd hi
+  simp only [TauCeti.pairingCost_apply, evaluationPairing_apply]
+  simp only [hy]
+  exact le_rfl
 
 /-- The pairing subdifferential consists of the continuous linear functionals satisfying
 Rockafellar's subgradient inequality at a point where the potential is finite. -/
