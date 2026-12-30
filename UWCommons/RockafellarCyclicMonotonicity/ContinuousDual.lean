@@ -33,7 +33,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- The evaluation pairing between a real normed space and its continuous dual. -/
 def evaluationPairing (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
     E →ₗ[ℝ] StrongDual ℝ E →ₗ[ℝ] ℝ :=
-  (ContinuousLinearMap.coeLM ℝ : StrongDual ℝ E →ₗ[ℝ] E →ₗ[ℝ] ℝ).flip
+  (topDualPairing ℝ E).flip
+
+/-- The evaluation pairing is Mathlib's topological dual pairing with the primal argument first. -/
+theorem evaluationPairing_eq_topDualPairing_flip :
+    evaluationPairing E = (topDualPairing ℝ E).flip := by
+  rfl
 
 @[simp]
 theorem evaluationPairing_apply (x : E) (y : StrongDual ℝ E) :
@@ -104,7 +109,8 @@ theorem mem_subdifferential_iff {f : E → EReal} {x : E} {y : StrongDual ℝ E}
 
 /-- **Rockafellar's Theorem 1, subdifferential inclusion.**
 A relation is cyclically monotone exactly when it is contained in the subdifferential graph of a
-proper, convex, lower semicontinuous extended-real function. -/
+proper, convex, lower semicontinuous extended-real function. This is the baseline declaration
+mapped as upstream coverage for the 1966 paper in the completion record. -/
 theorem isCyclicallyMonotone_iff_exists_subdifferential (Γ : Set (E × StrongDual ℝ E)) :
     IsCyclicallyMonotone Γ ↔
       ∃ f : E → EReal,
