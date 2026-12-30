@@ -1,124 +1,54 @@
 {
-  "scope": "paper",
+  "scope": "theorem",
   "papers": [
     {
-      "citation": "R. Tyrrell Rockafellar, Characterization of the Subdifferentials of Convex Functions, Pacific Journal of Mathematics 17 (1966), 497--510, Theorem 1",
+      "citation": "R. Tyrrell Rockafellar, Characterization of the Subdifferentials of Convex Functions, Pacific Journal of Mathematics 17 (1966), 497--510",
       "source": "https://sites.math.washington.edu/~rtr/papers/rtr010-CharSubdiffConvexFn.pdf",
       "results": [
         {
-          "reference": "Rockafellar (1966), Theorem 1, pp. 498–499, finite-cycle inequality implies subdifferential inclusion",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isCyclicallyMonotone_subset_rockafellarDualPotential",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), proof of Theorem 1 and paragraph on p. 500, explicit potential and maximality",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.IsMaximalCyclicallyMonotone.eq_rockafellarDualPotential",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), Theorem 1, pp. 498–499, telescoping chain-potential upper bound for every containing subdifferential potential",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.rockafellarDualPotential_le_sub_of_subset",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), Theorem 1, p. 498, continuous-dual subgradient inequality",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.mem_dualSubdifferentialGraph_iff_subgradient_inequality",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), Theorem 1, pp. 498–500, both directions of the finite-cycle characterization",
+          "reference": "Theorem 1, both directions, pp. 498--499",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isCyclicallyMonotone_iff_exists_dualSubdifferentialGraph",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Rockafellar (1966), paragraph after Theorem 1 on p. 500, maximal cyclicity and maximal monotonicity, using Rockafellar (1970), Theorem 1",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonotoneRelation",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), paragraph after Theorem 1 on p. 500, maximal cyclic relation equals a subdifferential graph",
+          "reference": "Theorem 1 maximality clause and the maximality discussion on p. 500",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Rockafellar (1966), p. 500 paragraph after Theorem 1, additive-constant invariance",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_add_const",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), Theorem 1 and the uniqueness paragraph on p. 500, unrestricted Banach-space uniqueness of proper lower-semicontinuous convex potentials",
+          "reference": "Theorem 1 additive-constant and uniqueness discussion on p. 500, Banach-space specialization",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Rockafellar (1966), p. 500 uniqueness paragraph beginning “It remains to observe”, connected open region under the listed common-subgradient closure and continuity hypotheses",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_on_open_of_eq",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), p. 500 uniqueness paragraph beginning “It remains to observe”, common effective-domain interior under the listed continuity hypotheses",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_on_common_interior",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), p. 500 uniqueness paragraph and radial endpoint argument, equal effective domains with nonempty interiors",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const_of_nonempty_interior",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), p. 500 boundary-extension argument, finite-dimensional common-domain specialization",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const_of_common_domain_finiteDimensional",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), p. 500 uniqueness paragraph, positive strong-convexity specialization",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const_of_strongConvex",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), p. 500 uniqueness paragraph, full-domain finite continuous specialization",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const_of_continuous",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), p. 500 uniqueness paragraph, full-domain finite-dimensional specialization",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const_of_finite",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), p. 500 uniqueness paragraph, everywhere-subdifferentiable specialization",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const_of_subdifferential_nonempty",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), p. 500 maximal-subdifferential discussion, subgradient at every finite-domain point",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const_of_subdifferential_nonempty_on_domain",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1970), Theorem 1, pp. 210–212, Banach-space maximal monotonicity",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_dualSubdifferential",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1966), p. 500 maximal-subdifferential discussion, together with Rockafellar (1970), Theorem 1",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_dualSubdifferentialGraph_iff",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Rockafellar (1970), Theorem 1, pp. 210–212, maximal monotone relation comparison",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferentialGraph_eq_of_subset",
+          "reference": "Theorem 1 additive-constant invariance in the p. 500 uniqueness discussion",
+          "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_add_const",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         }
       ]
     },
     {
-      "citation": "R. Tyrrell Rockafellar, On the maximal monotonicity of subdifferential mappings, Pacific Journal of Mathematics 33 (1970), 209--216, Theorem 1",
+      "citation": "R. Tyrrell Rockafellar, On the maximal monotonicity of subdifferential mappings, Pacific Journal of Mathematics 33 (1970), 209--216",
       "source": "https://projecteuclid.org/journals/pacific-journal-of-mathematics/volume-33/issue-1/On-the-maximal-monotonicity-of-subdifferential-mappings/10.2140/pjm.1970.33.209.full",
       "results": [
         {
-          "reference": "Rockafellar (1970), Theorem 1, pp. 210–212, Banach-space maximal monotonicity of proper lower-semicontinuous convex subdifferentials",
+          "reference": "Theorem 1, pp. 210--212, maximal monotonicity of proper lower-semicontinuous convex subdifferentials on a Banach space",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential",
+          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
+        },
+        {
+          "reference": "Theorem 1, pp. 210--212, equality of a monotone relation containing the subdifferential graph",
+          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferentialGraph_eq_of_subset",
+          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
+        },
+        {
+          "reference": "1966 Theorem 1 maximality clause together with 1970 Theorem 1, p. 500 and pp. 210--212",
+          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonotoneRelation",
+          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
+        },
+        {
+          "reference": "1966 Theorem 1 maximality clause together with 1970 Theorem 1, p. 500 and pp. 210--212",
+          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_dualSubdifferential",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         }
       ]
