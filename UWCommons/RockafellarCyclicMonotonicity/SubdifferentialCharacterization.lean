@@ -47,7 +47,7 @@ approximation, and Tau Ceti's `ConvexOn.sub_eq_sub_of_slope_le`. The correspondi
 Hilbert-space characterization and uniqueness are in
 `PaperLib/Optimization/MonotoneOperator/MaximalCyclicMonotone.lean` at the same
 PaperLib revision.
-The Banach maximal-monotonicity declaration used here is available at
+The Banach maximal-monotonicity declaration used here is available at the commit-pinned source
 https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean#L281-L287.
 
 * R. T. Rockafellar, [Characterization of the subdifferentials of convex functions](
@@ -80,10 +80,13 @@ monotonicity theorem used in that bridge, and Theorem B gives the maximal cyclic
 characterization.
 The CI `#print axioms` audit for the capstones
 `isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq`,
+`isMaximalCyclicallyMonotone_dualSubdifferential`,
 `dualSubdifferentialGraph_eq_iff_exists_add_const`,
 `isMaximalMonotoneRelation_dualSubdifferential`, and
 `isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonotoneRelation` reports
-`[propext, Classical.choice, Quot.sound]`.
+`[propext, Classical.choice, Quot.sound]` for each declaration. The same audit reports
+`[propext, Classical.choice, Quot.sound]` for the pinned upstream declaration
+`MonotoneOperator.isDualMaximalMonotone_subdifferential`.
 -/
 
 public section
@@ -126,7 +129,6 @@ theorem mem_relationGraph_iff {T : E → Set (StrongDual ℝ E)} {x : E}
     rw [relationGraph_eq_monotoneOperator_graph]
     exact MonotoneOperator.mem_graph_iff
 
-@[simp]
 theorem mem_relationGraph_iff_monotoneOperator_graph {T : E → Set (StrongDual ℝ E)}
     {x : E} {y : StrongDual ℝ E} :
     (x, y) ∈ relationGraph T ↔ (x, y) ∈ MonotoneOperator.graph T :=
@@ -309,7 +311,10 @@ private theorem IsMaximalCyclicallyMonotone.eq_subdifferential
   hsub.antisymm (hΓ.2 _ (dualSubdifferentialGraph_isCyclicallyMonotone f) hsub)
 
 /-- A maximal cyclically monotone relation on a real normed space is a subdifferential graph.
-Existence follows from the containment direction of Rockafellar (1966), Theorem 1. -/
+Existence follows from the containment direction of Rockafellar (1966), Theorem 1. The returned
+properness statement is `TauCeti.isProper_iff`, namely that the potential never takes `⊥` and is
+finite at some point. The graph is the explicit `dualSubdifferentialGraph` definition from
+`ChainPotential.lean`, whose membership condition also forces finiteness at every graph base point. -/
 theorem IsMaximalCyclicallyMonotone.exists_proper_lsc_convex_subdifferential
     {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ) :
     ∃ f : E → EReal, TauCeti.IsProper f ∧

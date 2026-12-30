@@ -30,7 +30,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- The graph of the continuous-dual subdifferential of an extended-real potential.
 
 The set comprehension keeps this module's public dependency at the continuous-dual subdifferential
-API and avoids the Banach maximal-monotonicity graph algebra. -/
+API and avoids the Banach maximal-monotonicity graph algebra. By the defining equation, a graph
+point `(x, y)` forces `f x ≠ ⊥` and `f x ≠ ⊤` through
+`TauCeti.mem_subdifferential_iff`. -/
 @[expose] def dualSubdifferentialGraph (f : E → EReal) : Set (E × StrongDual ℝ E) :=
   {p | p.2 ∈ TauCeti.subdifferential (evaluationPairing E) f p.1}
 
