@@ -109,6 +109,11 @@
           "reference": "Supporting extension interface for Theorem 4, maximality as exclusion of every larger dual-monotone graph",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_iff_no_monotone_extension",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
+        },
+        {
+          "reference": "Theorem 4, maximal monotonicity of the continuous-dual subdifferential on a Banach space, proved here through Rockafellar (1970), Theorem A and the pinned `MonotoneOperator.isDualMaximalMonotone_subdifferential` in `PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean`",
+          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential",
+          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         }
       ]
     },
@@ -132,12 +137,7 @@
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem A, both directions in graph-extension form for a proper lower-semicontinuous convex potential. The maximality step reuses PaperLib `MonotoneOperator.isDualMaximalMonotone_subdifferential` at FormalPapers revision e40841e338ca701766205118b02a9f4339ceef94.",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Theorem B, both directions, maximal cyclically monotone relations are exactly continuous-dual subdifferential graphs of proper lower-semicontinuous convex potentials, with properness unpacked through `TauCeti.isProper_iff`",
+          "reference": "Theorem B, both directions, maximal cyclically monotone relations are exactly continuous-dual subdifferential graphs of proper lower-semicontinuous convex potentials, with properness unpacked through `TauCeti.isProper_iff`; the uniqueness clause is supplied by `dualSubdifferentialGraph_eq_iff_exists_add_const`",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },

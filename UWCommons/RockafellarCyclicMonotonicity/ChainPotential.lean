@@ -2,7 +2,7 @@ module
 
 public import UWCommons.RockafellarCyclicMonotonicity.ContinuousDual
 import Mathlib.Analysis.Convex.Continuous
-public import PaperLib.Analysis.Variational.MoreauDecomposition
+public import TauCeti.Analysis.Convex.Subdifferential
 import TauCeti.Analysis.Convex.EffectiveDomain
 
 /-!
@@ -202,16 +202,10 @@ theorem convex_epigraph_rockafellarDualPotential
 /-- The explicit graph-based chain potential is proper for a cyclically monotone relation. -/
 theorem isProper_rockafellarDualPotential {Γ : Set (E × StrongDual ℝ E)}
     {p : E × StrongDual ℝ E} (hΓ : IsCyclicallyMonotone Γ) (hp : p ∈ Γ) :
-    TauCeti.IsProper (rockafellarDualPotential Γ p) :=
-  TauCeti.isProper_iff.mpr
-    ⟨rockafellarDualPotential_ne_bot hp, ⟨p.1, by rw [rockafellarDualPotential_self hΓ hp]; simp⟩⟩
-
-theorem rockafellarDualPotential_ne_bot_of_cyclicallyMonotone
-    {Γ : Set (E × StrongDual ℝ E)} {p : E × StrongDual ℝ E}
-    (_hΓ : IsCyclicallyMonotone Γ) (hp : p ∈ Γ) (x : E) :
-    rockafellarDualPotential Γ p x ≠ ⊥ := by
-  exact rockafellarDualPotential_ne_bot hp x
-
+    (∀ x, rockafellarDualPotential Γ p x ≠ ⊥) ∧
+      ∃ x, rockafellarDualPotential Γ p x ≠ ⊤ := by
+  refine ⟨rockafellarDualPotential_ne_bot hp, ?_⟩
+  exact ⟨p.1, by rw [rockafellarDualPotential_self hΓ hp]; simp⟩
 
 /-- The chain potential is bounded above by every convex potential whose subdifferential
 contains the relation, after normalizing at a graph point. This is the direct telescoping
