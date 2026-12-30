@@ -3,6 +3,7 @@ import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Analysis.Convex.Continuous
 public import UWCommons.RockafellarCyclicMonotonicity.ChainPotential
 public import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
+public import PaperLib.Optimization.MonotoneOperator.MaximalMonotone
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.EffectiveDomain
 import TauCeti.Analysis.Convex.FenchelMoreau
@@ -32,7 +33,12 @@ The graph and finite-chain construction are factored into
 `UWCommons/RockafellarCyclicMonotonicity/ChainPotential.lean`, which can be imported without the
 Banach maximal-monotonicity bridge.
 For graph statements of ordinary monotonicity we apply the canonical PaperLib
-predicates to the fibers of the relation. PaperLib provides Theorem A in
+predicates to the fibers of the relation. The relation graph is defined through
+`MonotoneOperator.graph`, and the bridge lemmas below expose its `mem_graph_iff`
+interface without requiring downstream users to unfold fibers. PaperLib's
+cyclic-maximality predicate in `MaximalCyclicMonotone.lean` additionally assumes
+an inner-product space, so it cannot replace this module's dual-pair predicate
+for a general Banach space. PaperLib provides Theorem A in
 `PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean` and
 `TauCeti.brondsted_rockafellar` in `PaperLib/Analysis/Convex/BrondstedRockafellar.lean`,
 both at FormalPapers revision `e40841e338ca701766205118b02a9f4339ceef94`.
@@ -98,13 +104,33 @@ private theorem evaluationPairing_eq_topDualPairing_flip_local :
 def relationFibers (Γ : Set (E × StrongDual ℝ E)) : E → Set (StrongDual ℝ E) :=
   fun x ↦ {y | (x, y) ∈ Γ}
 
+/-- The operator graph of a relation's fibers, using PaperLib's canonical graph representation.
+
+The Banach-space result uses the relation-level cyclic predicate from `ChainPotential.lean` because
+the continuous dual need not be an inner-product space. PaperLib's generic `graph` and
+`mem_graph_iff` remain the common representation boundary, while
+`MonotoneOperator.IsMaximalCyclicallyMonotone.eq_of_subset` and `graph_nonempty` are available only
+after an inner-product specialization. -/
 def relationGraph (T : E → Set (StrongDual ℝ E)) : Set (E × StrongDual ℝ E) :=
-  {p | p.2 ∈ T p.1}
+  MonotoneOperator.graph T
+
+theorem relationGraph_eq_monotoneOperator_graph (T : E → Set (StrongDual ℝ E)) :
+    relationGraph T = MonotoneOperator.graph T := by
+  ext p
+  exact MonotoneOperator.mem_graph_iff
 
 @[simp]
 theorem mem_relationGraph_iff {T : E → Set (StrongDual ℝ E)} {x : E}
     {y : StrongDual ℝ E} : (x, y) ∈ relationGraph T ↔ y ∈ T x :=
-  Iff.rfl
+  by
+    rw [relationGraph_eq_monotoneOperator_graph]
+    exact MonotoneOperator.mem_graph_iff
+
+@[simp]
+theorem mem_relationGraph_iff_monotoneOperator_graph {T : E → Set (StrongDual ℝ E)}
+    {x : E} {y : StrongDual ℝ E} :
+    (x, y) ∈ relationGraph T ↔ (x, y) ∈ MonotoneOperator.graph T :=
+  by rw [relationGraph_eq_monotoneOperator_graph]
 
 @[simp]
 theorem mem_relationFibers_iff {Γ : Set (E × StrongDual ℝ E)} {x : E}
@@ -115,6 +141,11 @@ theorem relationGraph_relationFibers (Γ : Set (E × StrongDual ℝ E)) :
     relationGraph (relationFibers Γ) = Γ := by
   rfl
 
+theorem monotoneOperator_graph_relationFibers (Γ : Set (E × StrongDual ℝ E)) :
+    MonotoneOperator.graph (relationFibers Γ) = Γ := by
+  rw [← relationGraph_eq_monotoneOperator_graph]
+  exact relationGraph_relationFibers Γ
+
 theorem relation_subset_iff_fiber_subset {Γ Δ : Set (E × StrongDual ℝ E)} :
     Γ ⊆ Δ ↔ ∀ x, relationFibers Γ x ⊆ relationFibers Δ x := by
   constructor
@@ -122,6 +153,32 @@ theorem relation_subset_iff_fiber_subset {Γ Δ : Set (E × StrongDual ℝ E)} :
     exact hΓΔ hy
   · intro hΓΔ p hp
     exact hΓΔ p.1 hp
+
+theorem relation_subset_iff_monotoneOperator_graph_subset
+    {Γ : Set (E × StrongDual ℝ E)} {T : E → Set (StrongDual ℝ E)} :
+    Γ ⊆ MonotoneOperator.graph T ↔
+      ∀ x, relationFibers Γ x ⊆ T x := by
+  constructor
+  · intro hΓT x y hy
+    exact MonotoneOperator.mem_graph_iff.mp
+      (hΓT (mem_relationFibers_iff.mpr hy))
+  · intro hΓT p hp
+    exact MonotoneOperator.mem_graph_iff.mpr (hΓT p.1 (mem_relationFibers_iff.mp hp))
+
+theorem IsMaximalCyclicallyMonotone.monotoneOperator_graph_nonempty
+    {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ) :
+    (MonotoneOperator.graph (relationFibers Γ)).Nonempty := by
+  rw [monotoneOperator_graph_relationFibers]
+  exact hΓ.graph_nonempty
+
+theorem IsMaximalCyclicallyMonotone.eq_of_monotoneOperator_graph_subset
+    {Γ : Set (E × StrongDual ℝ E)}
+    (hΓ : IsMaximalCyclicallyMonotone Γ)
+    {T : E → Set (StrongDual ℝ E)}
+    (hT : IsCyclicallyMonotone (MonotoneOperator.graph T))
+    (hsub : Γ ⊆ MonotoneOperator.graph T) :
+    Γ = MonotoneOperator.graph T := by
+  exact hsub.antisymm (hΓ.2 _ hT hsub)
 
 
 /-- Dual monotonicity of the fibers of a relation, using the evaluation pairing. -/
@@ -963,11 +1020,7 @@ theorem IsMaximalCyclicallyMonotone.exists_rockafellarDualPotential_graph_eq
     {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ) :
     ∃ p : E × StrongDual ℝ E, p ∈ Γ ∧
       Γ = dualSubdifferentialGraph (rockafellarDualPotential Γ p) := by
-  have hne : Γ.Nonempty := by
-    by_contra hne
-    have heq : Γ = ∅ := Set.not_nonempty_iff_eq_empty.mp hne
-    apply not_isMaximalCyclicallyMonotone_empty (E := E)
-    simpa [heq] using hΓ
+  have hne := hΓ.graph_nonempty
   obtain ⟨p, hp⟩ := hne
   exact ⟨p, hp, hΓ.eq_rockafellarDualPotential hp⟩
 
@@ -1012,9 +1065,14 @@ theorem isMaximalCyclicallyMonotone_iff_exists_fenchelYoung_graph
   · rintro ⟨f, hf, hconv, hlsc, hgraph⟩
     exact ⟨f, hf, hconv, hlsc, hgraph.trans (dualSubdifferentialGraph_eq_fenchelYoung f).symm⟩
 
-theorem IsMaximalCyclicallyMonotone.normalized_potential_eq
+/-- The normalized chain potential is determined by any graph presentation.
+
+This is the normalization identity in Rockafellar's 1966 construction, with the additive constant
+fixed by `f p.1 = 0`. Maximal cyclic monotonicity is unnecessary once the graph equality is given,
+because `rockafellarDualPotential_subdifferentialGraph_eq_sub` supplies the identity directly. -/
+theorem rockafellarDualPotential_eq_of_graph_eq
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E]
-    (_hΓ : IsMaximalCyclicallyMonotone Γ) {p : E × StrongDual ℝ E} (hp : p ∈ Γ)
+    {p : E × StrongDual ℝ E} (hp : p ∈ Γ)
     {f : E → EReal} (hf : TauCeti.IsProper f)
     (hconv : Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)})
     (hlsc : LowerSemicontinuous f) (hgraph : Γ = dualSubdifferentialGraph f)

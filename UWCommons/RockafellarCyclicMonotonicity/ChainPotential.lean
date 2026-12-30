@@ -63,6 +63,20 @@ theorem not_isMaximalCyclicallyMonotone_empty :
     (Set.empty_subset ({q} : Set (E × StrongDual ℝ E)))
     (Set.mem_singleton q)
 
+/-! The relation-level maximality predicate above is deliberately stated for a Banach space and its
+continuous dual. PaperLib's `MonotoneOperator.IsMaximalCyclicallyMonotone` is an inner-product-space
+predicate, so its `eq_of_subset` and `graph_nonempty` theorems cannot be used for an arbitrary dual
+pair. The graph bridge to PaperLib's generic `MonotoneOperator.graph` is exposed in
+`SubdifferentialCharacterization.lean`; the nonemptiness fact here mirrors PaperLib's
+`graph_nonempty` API for this dual-pair relation. -/
+
+theorem IsMaximalCyclicallyMonotone.graph_nonempty
+    {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ) :
+    Γ.Nonempty := by
+  by_contra hne
+  apply not_isMaximalCyclicallyMonotone_empty (E := E)
+  simpa [Set.not_nonempty_iff_eq_empty.mp hne] using hΓ
+
 /-- The total Rockafellar--Rüschendorf chain potential for a relation and a base point.
 The definition accepts arbitrary `Γ` and `p`.  The sign converts the negative evaluation cost into
 a convex potential.  Properness, normalization, and graph containment are established below under
