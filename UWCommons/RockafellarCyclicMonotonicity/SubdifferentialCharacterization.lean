@@ -2,8 +2,6 @@ module
 import PaperLib.Analysis.Convex.ClosedHull
 import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Analysis.Convex.Continuous
-public import PaperLib.Optimization.MonotoneOperator.MaximalMonotone
-
 public import UWCommons.RockafellarCyclicMonotonicity.ContinuousDual
 public import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
 import TauCeti.Analysis.Convex.Deriv
@@ -66,9 +64,12 @@ namespace UWCommons.RockafellarCyclicMonotonicity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The graph of the continuous-dual subdifferential of an extended-real potential. -/
+/-- The graph of the continuous-dual subdifferential of an extended-real potential.
+
+The set comprehension keeps this module's public dependency at the Banach-space subdifferential
+API instead of importing the Hilbert-space monotone-operator graph algebra. -/
 def dualSubdifferentialGraph (f : E → EReal) : Set (E × StrongDual ℝ E) :=
-  MonotoneOperator.graph (TauCeti.subdifferential (evaluationPairing E) f)
+  {p | p.2 ∈ TauCeti.subdifferential (evaluationPairing E) f p.1}
 
 @[simp]
 theorem mem_dualSubdifferentialGraph_iff {f : E → EReal} {x : E} {y : StrongDual ℝ E} :
@@ -470,58 +471,60 @@ private theorem subdifferential_eq_of_graph_eq {f g : E → EReal}
       TauCeti.subdifferential (evaluationPairing E) g x :=
   Set.ext fun y ↦ Set.ext_iff.mp h (x, y)
 
-private theorem slope_le_slope_of_common_subgradient_closure
-    {u v : E → EReal} {Ω : Set E}
-    (_hu : Convex ℝ {p : E × ℝ | u p.1 ≤ p.2}) (hubot : ∀ x, u x ≠ ⊥)
-    (_hv : Convex ℝ {p : E × ℝ | v p.1 ≤ p.2}) (hvbot : ∀ x, v x ≠ ⊥)
-    (hΩ : IsOpen Ω) (huΩ : ∀ x ∈ Ω, u x ≠ ⊤) (hvΩ : ∀ x ∈ Ω, v x ≠ ⊤)
+/-- A subgradient bounds every secant slope ending at its base point. -/
+private theorem slope_le_of_subgradient {w : E → EReal} (hwbot : ∀ x, w x ≠ ⊥)
+    {z k : E} {a b : ℝ} (hab : a < b) {y : StrongDual ℝ E}
+    (hy : y ∈ TauCeti.subdifferential (evaluationPairing E) w (z + b • k))
+    (hza : w (z + a • k) ≠ ⊤) (hzb : w (z + b • k) ≠ ⊤) :
+    slope (fun t => (w (z + t • k)).toReal) a b ≤ y k := by
+  have hsub := (TauCeti.mem_subdifferential_iff_forall_toReal_add_le
+    (evaluationPairing E) hwbot hzb).mp hy
+  have hval := hsub (z + a • k) hza
+  rw [slope_def_field]
+  have hmap : y ((z + a • k) - (z + b • k)) = (a - b) * y k := by
+    rw [show (z + a • k) - (z + b • k) = (a - b) • k by module]
+    simp [smul_eq_mul]
+  simp only [evaluationPairing_apply] at hval
+  rw [hmap] at hval
+  apply (div_le_iff₀ (sub_pos.mpr hab)).2
+  linarith
+
+/-- A subgradient bounds every secant slope starting at its base point. -/
+private theorem subgradient_le_slope {w : E → EReal} (hwbot : ∀ x, w x ≠ ⊥)
+    {z k : E} {a b : ℝ} (hab : a < b) {y : StrongDual ℝ E}
+    (hy : y ∈ TauCeti.subdifferential (evaluationPairing E) w (z + a • k))
+    (hza : w (z + a • k) ≠ ⊤) (hzb : w (z + b • k) ≠ ⊤) :
+    y k ≤ slope (fun t => (w (z + t • k)).toReal) a b := by
+  have hsub := (TauCeti.mem_subdifferential_iff_forall_toReal_add_le
+    (evaluationPairing E) hwbot hza).mp hy
+  have hval := hsub (z + b • k) hzb
+  rw [slope_def_field]
+  have hmap : y ((z + b • k) - (z + a • k)) = (b - a) * y k := by
+    rw [show (z + b • k) - (z + a • k) = (b - a) • k by module]
+    simp [smul_eq_mul]
+  simp only [evaluationPairing_apply] at hval
+  rw [hmap] at hval
+  apply (le_div_iff₀ (sub_pos.mpr hab)).2
+  linarith
+
+/-- Closure transport for any common support witness. The subgradient argument supplies `hcross`
+below, while this secant-slope and local-constancy machinery is independent of that witness. -/
+private theorem slope_le_slope_of_common_support_closure
+    {u v : E → EReal} {Ω D : Set E}
+    (hΩ : IsOpen Ω)
     (huc : ContinuousOn (fun x => (u x).toReal) Ω)
     (hvc : ContinuousOn (fun x => (v x).toReal) Ω)
-    (hD : Ω ⊆ closure {z : E | ∃ y : StrongDual ℝ E,
-      y ∈ TauCeti.subdifferential (evaluationPairing E) u z ∧
-      y ∈ TauCeti.subdifferential (evaluationPairing E) v z})
+    (hD : Ω ⊆ closure D)
+    (hcross : ∀ {z k : E} {a b c : ℝ}, z ∈ D →
+      z - b • k + a • k ∈ Ω → z - b • k + b • k ∈ Ω →
+      z - b • k + c • k ∈ Ω → a < b → b < c →
+      slope (fun t => (u (z - b • k + t • k)).toReal) a b ≤
+        slope (fun t => (v (z - b • k + t • k)).toReal) b c)
     {x h : E} {a b c : ℝ} (ha : x + a • h ∈ Ω) (hb : x + b • h ∈ Ω)
     (hc : x + c • h ∈ Ω) (hab : a < b) (hbc : b < c) :
     slope (fun t => (u (x + t • h)).toReal) a b ≤
       slope (fun t => (v (x + t • h)).toReal) b c := by
-  have hleft (w : E → EReal) (hwbot : ∀ x, w x ≠ ⊥)
-      {z k : E} {a b : ℝ} (hab : a < b)
-      {y : StrongDual ℝ E}
-      (hy : y ∈ TauCeti.subdifferential (evaluationPairing E) w (z + b • k))
-      (hza : w (z + a • k) ≠ ⊤) (hzb : w (z + b • k) ≠ ⊤) :
-      slope (fun t => (w (z + t • k)).toReal) a b ≤ y k := by
-    have hsub := (TauCeti.mem_subdifferential_iff_forall_toReal_add_le
-      (evaluationPairing E) hwbot hzb).mp hy
-    have hval := hsub (z + a • k) hza
-    rw [slope_def_field]
-    have hmap : y ((z + a • k) - (z + b • k)) = (a - b) * y k := by
-      rw [show (z + a • k) - (z + b • k) = (a - b) • k by module]
-      simp [smul_eq_mul]
-    simp only [evaluationPairing_apply] at hval
-    rw [hmap] at hval
-    apply (div_le_iff₀ (sub_pos.mpr hab)).2
-    linarith
-  have hright (w : E → EReal) (hwbot : ∀ x, w x ≠ ⊥)
-      {z k : E} {a b : ℝ} (hab : a < b)
-      {y : StrongDual ℝ E}
-      (hy : y ∈ TauCeti.subdifferential (evaluationPairing E) w (z + a • k))
-      (hza : w (z + a • k) ≠ ⊤) (hzb : w (z + b • k) ≠ ⊤) :
-      y k ≤ slope (fun t => (w (z + t • k)).toReal) a b := by
-    have hsub := (TauCeti.mem_subdifferential_iff_forall_toReal_add_le
-      (evaluationPairing E) hwbot hza).mp hy
-    have hval := hsub (z + b • k) hzb
-    rw [slope_def_field]
-    have hmap : y ((z + b • k) - (z + a • k)) = (b - a) * y k := by
-      rw [show (z + b • k) - (z + a • k) = (b - a) • k by module]
-      simp [smul_eq_mul]
-    simp only [evaluationPairing_apply] at hval
-    rw [hmap] at hval
-    apply (le_div_iff₀ (sub_pos.mpr hab)).2
-    linarith
-  have hD' : Ω ⊆ closure {z : E | ∃ y : StrongDual ℝ E,
-      y ∈ TauCeti.subdifferential (evaluationPairing E) u z ∧
-      y ∈ TauCeti.subdifferential (evaluationPairing E) v z} := hD
-  have hc' := mem_closure_iff_nhdsWithin_neBot.mp (hD' hb)
+  have hne := mem_closure_iff_nhdsWithin_neBot.mp (hD hb)
   have hcont' {w : E → EReal} (hwc : ContinuousOn (fun x => (w x).toReal) Ω)
       {t : ℝ} (ht : x + t • h ∈ Ω) :
       Tendsto (fun z => (w (z - b • h + t • h)).toReal)
@@ -555,32 +558,12 @@ private theorem slope_le_slope_of_common_subgradient_closure
         change (x + b • h) - b • h + t • h ∈ Ω
         rw [heq]
         exact ht))
-  let S : Set E := {z : E | ∃ y : StrongDual ℝ E,
-      y ∈ TauCeti.subdifferential (evaluationPairing E) u z ∧
-      y ∈ TauCeti.subdifferential (evaluationPairing E) v z}
-  have hfilter : 𝓝[S] (x + b • h) ≤ 𝓝 (x + b • h) := nhdsWithin_le_nhds
+  have hfilter : 𝓝[D] (x + b • h) ≤ 𝓝 (x + b • h) := nhdsWithin_le_nhds
   refine le_of_tendsto_of_tendsto (hF.mono_left hfilter)
     (hG.mono_left hfilter) ?_
-  have hself : ∀ᶠ z in (𝓝[ {z : E | ∃ y : StrongDual ℝ E,
-      y ∈ TauCeti.subdifferential (evaluationPairing E) u z ∧
-      y ∈ TauCeti.subdifferential (evaluationPairing E) v z} ] (x + b • h)),
-      z ∈ {z : E | ∃ y : StrongDual ℝ E,
-      y ∈ TauCeti.subdifferential (evaluationPairing E) u z ∧
-      y ∈ TauCeti.subdifferential (evaluationPairing E) v z} :=
-    self_mem_nhdsWithin
-  filter_upwards [hself, (hmemΩ' ha).filter_mono hfilter,
-    (hmemΩ' hb).filter_mono hfilter, (hmemΩ' hc).filter_mono hfilter] with z ⟨y, hyu, hyv⟩ hza hzb hzc
-  have hyu' : y ∈ TauCeti.subdifferential (evaluationPairing E) u
-      (z - b • h + b • h) := by simpa only [sub_add_cancel] using hyu
-  have hyv' : y ∈ TauCeti.subdifferential (evaluationPairing E) v
-      (z - b • h + b • h) := by simpa only [sub_add_cancel] using hyv
-  have hza' : u (z - b • h + a • h) ≠ ⊤ := huΩ _ hza
-  have hzb' : u (z - b • h + b • h) ≠ ⊤ := huΩ _ hzb
-  have hzb'' : v (z - b • h + b • h) ≠ ⊤ := hvΩ _ hzb
-  have hzc' : v (z - b • h + c • h) ≠ ⊤ := hvΩ _ hzc
-
-  exact (hleft u hubot (z := z - b • h) (k := h) hab hyu' hza' hzb').trans
-    (hright v hvbot (z := z - b • h) (k := h) hbc hyv' hzb'' hzc')
+  filter_upwards [self_mem_nhdsWithin, (hmemΩ' ha).filter_mono hfilter,
+    (hmemΩ' hb).filter_mono hfilter, (hmemΩ' hc).filter_mono hfilter] with z hz hza hzb hzc
+  exact hcross hz hza hzb hzc hab hbc
 
 
 
@@ -600,6 +583,32 @@ private theorem exists_add_const_of_common_subgradient_closure
       y ∈ TauCeti.subdifferential (evaluationPairing E) u z ∧
       y ∈ TauCeti.subdifferential (evaluationPairing E) v z}) :
     ∃ c : ℝ, Ω.EqOn u (fun x => v x + (c : EReal)) := by
+  let D : Set E := {z : E | ∃ y : StrongDual ℝ E,
+      y ∈ TauCeti.subdifferential (evaluationPairing E) u z ∧
+      y ∈ TauCeti.subdifferential (evaluationPairing E) v z}
+  have hD' : Ω ⊆ closure D := by simpa only [D] using hD
+  have hcross_uv : ∀ {z k : E} {a b c : ℝ}, z ∈ D →
+      z - b • k + a • k ∈ Ω → z - b • k + b • k ∈ Ω →
+      z - b • k + c • k ∈ Ω → a < b → b < c →
+      slope (fun t => (u (z - b • k + t • k)).toReal) a b ≤
+        slope (fun t => (v (z - b • k + t • k)).toReal) b c := by
+    intro z k a b c hz hza hzb hzc hab hbc
+    obtain ⟨y, hyu, hyv⟩ := hz
+    exact (slope_le_of_subgradient hubot hab (by simpa only [sub_add_cancel] using hyu)
+      (huΩ _ hza) (huΩ _ hzb)).trans
+      (subgradient_le_slope hvbot hbc (by simpa only [sub_add_cancel] using hyv)
+        (hvΩ _ hzb) (hvΩ _ hzc))
+  have hcross_vu : ∀ {z k : E} {a b c : ℝ}, z ∈ D →
+      z - b • k + a • k ∈ Ω → z - b • k + b • k ∈ Ω →
+      z - b • k + c • k ∈ Ω → a < b → b < c →
+      slope (fun t => (v (z - b • k + t • k)).toReal) a b ≤
+        slope (fun t => (u (z - b • k + t • k)).toReal) b c := by
+    intro z k a b c hz hza hzb hzc hab hbc
+    obtain ⟨y, hyu, hyv⟩ := hz
+    exact (slope_le_of_subgradient hvbot hab (by simpa only [sub_add_cancel] using hyv)
+      (hvΩ _ hza) (hvΩ _ hzb)).trans
+      (subgradient_le_slope hubot hbc (by simpa only [sub_add_cancel] using hyu)
+        (huΩ _ hzb) (huΩ _ hzc))
   have hloc : ∀ x ∈ Ω, ∀ᶠ y in 𝓝 x,
       (u y).toReal - (v y).toReal = (u x).toReal - (v x).toReal := by
     intro x hx
@@ -624,12 +633,11 @@ private theorem exists_add_const_of_common_subgradient_closure
     have hmid {a b c : ℝ} (ha : a ∈ I) (hc : c ∈ I) (hab : a < b) (hbc : b < c) :
         b ∈ I := hIc.ordConnected.out ha hc ⟨hab.le, hbc.le⟩
     have key := hφ.sub_eq_sub_of_slope_le hψ
-      (fun a b c ha hc hab hbc => slope_le_slope_of_common_subgradient_closure
-        hu hubot hv hvbot hΩ huΩ hvΩ huc hvc hD
+      (fun a b c ha hc hab hbc => slope_le_slope_of_common_support_closure
+        hΩ huc hvc hD' hcross_uv
         (hIΩ ha) (hIΩ (hmid ha hc hab hbc)) (hIΩ hc) hab hbc)
-      (fun a b c ha hc hab hbc => slope_le_slope_of_common_subgradient_closure
-        hv hvbot hu hubot hΩ hvΩ huΩ hvc huc (by
-          simpa only [and_comm] using hD)
+      (fun a b c ha hc hab hbc => slope_le_slope_of_common_support_closure
+        hΩ hvc huc hD' hcross_vu
         (hIΩ ha) (hIΩ (hmid ha hc hab hbc)) (hIΩ hc) hab hbc)
       (s := 0) (t := 1) (by rw [hIo.interior_eq]; simpa [I] using hr)
       (by rw [hIo.interior_eq]; simpa [I, dist_eq_norm] using hy)
