@@ -15,11 +15,12 @@ import Mathlib.Analysis.Calculus.MeanValue
 /-!
 # Maximal cyclic monotonicity on a Banach space
 
-The source theorem being formalized says that a relation
+The source theorem being formalized is specialized here to a real Banach space. A relation
 `Γ ⊆ E × E*` is cyclically monotone exactly when it is contained in the
 continuous-dual subdifferential graph of a proper lower-semicontinuous convex
-potential.  A maximal cyclically monotone relation is equal to that graph.  In
-the Banach specialization, the same graph is maximal for dual monotonicity.
+potential.  Under the Banach assumptions below, a maximal cyclically monotone
+relation is equal to that graph.  The same graph is maximal for dual
+monotonicity.
 Rockafellar's uniqueness discussion says that potentials with this graph differ
 by a finite additive constant in the regular settings used there. The graph
 equality and constant-shift direction are formalized for arbitrary Banach
@@ -40,23 +41,27 @@ theorem supplied by PaperLib.
 
 The source is R. T. Rockafellar, *Characterization of the Subdifferentials of
 Convex Functions*, Pacific Journal of Mathematics 17 (1966), 497--510,
-Theorem 1, especially the maximality discussion following the construction of
-the potential.  The additive-constant direction and the proved Banach uniqueness
+Theorem 1 for the containment result, with the additive-constant discussion
+following the construction of the potential on p. 500. The proved Banach uniqueness
 specializations are recorded below.  The Banach maximal-monotonicity
 input is Rockafellar, *On the maximal monotonicity of subdifferential mappings*,
-Pacific Journal of Mathematics 33 (1970), 209--216, Theorem 1, as formalized in
+Pacific Journal of Mathematics 33 (1970), 209--216, Theorems A and B, as formalized in
 `MonotoneOperator.isDualMaximalMonotone_subdifferential`.
 
-The full source theorem has the following form. For a relation `Γ` in a real
+Rockafellar's full 1966 Theorem 1 says that, for a relation `Γ` in a real
 locally convex space and its continuous dual, the finite-cycle inequality is
 equivalent to the existence of a proper convex lower-semicontinuous potential
-`f` with `Γ ⊆ graph (∂ f)`. A relation is maximal for that finite-cycle
-inequality exactly when equality holds. Adding a finite constant to `f` leaves
-its subdifferential unchanged. The unrestricted Banach uniqueness declaration
-uses squared-norm regularization and Brøndsted--Rockafellar density. Further
-specializations state the regularity assumptions used in their proofs. In the Banach specialization,
-Rockafellar's maximal monotonicity theorem identifies the same graph as
-maximal for the dual pairing.
+`f` with `Γ ⊆ graph (∂ f)`. This file uses the real normed-space specialization
+of that containment theorem from `ContinuousDual.lean`. The Banach-space
+maximality and uniqueness results below are the later milestones. Maximality is
+with respect to all relations on `E × E*` satisfying the dual-pairing
+monotonicity predicate. The predicate `MonotoneOperator.IsDualMaximalMonotone`
+imported from PaperLib explicitly quantifies over every monotone operator
+`E → Set E*`, so the graph formulation has the same maximality meaning. Adding
+a finite constant to `f` leaves its subdifferential unchanged. The unrestricted
+Banach uniqueness declaration uses squared-norm regularization and
+Brøndsted--Rockafellar density. Further specializations state the regularity
+assumptions used in their proofs.
 -/
 
 public section
@@ -154,11 +159,6 @@ theorem mem_operatorOfRelation_iff {Γ : Set (E × StrongDual ℝ E)} {x : E}
     {y : StrongDual ℝ E} : y ∈ operatorOfRelation Γ x ↔ (x, y) ∈ Γ :=
   Iff.rfl
 
-/-- Membership of a relation pair is equivalent to membership in its operator fiber. -/
-theorem relation_operator_mem_iff (Γ : Set (E × StrongDual ℝ E)) (p : E × StrongDual ℝ E) :
-    p.2 ∈ operatorOfRelation Γ p.1 ↔ p ∈ Γ := by
-  exact Iff.rfl
-
 /-- Dual-paired monotonicity of a relation, represented by PaperLib's canonical operator predicate.
 
 This is a reducible relation-level adapter.  The operator `operatorOfRelation Γ` is the single
@@ -189,13 +189,6 @@ theorem IsCyclicallyMonotone.isMonotoneRelation {Γ : Set (E × StrongDual ℝ E
       · simpa using hp₁
       · simpa using hp₂)
   simpa [Fin.sum_univ_two, sub_eq_add_neg, map_sub, add_comm] using h
-
-/-- The operator associated with a cyclically monotone relation is dual monotone. -/
-theorem IsCyclicallyMonotone.isDualSetMonotone {Γ : Set (E × StrongDual ℝ E)}
-    (hΓ : IsCyclicallyMonotone Γ) :
-    MonotoneOperator.IsDualSetMonotone (operatorOfRelation Γ) := by
-  intro x₁ x₂ p₁ p₂ hp₁ hp₂
-  exact hΓ.isMonotoneRelation (x₁ := x₁) (x₂ := x₂) (p₁ := p₁) (p₂ := p₂) hp₁ hp₂
 
 /-- A maximal cyclically monotone relation is dual maximally monotone. -/
 theorem IsMaximalCyclicallyMonotone.isMaximalMonotoneRelation
@@ -339,7 +332,7 @@ theorem isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonoto
   · rintro ⟨hcyc, hmax⟩
     refine ⟨hcyc, fun Δ hΔ hsub p hp ↦ ?_⟩
     let TΔ := operatorOfRelation Δ
-    have hΔmono : MonotoneOperator.IsDualSetMonotone TΔ := hΔ.isDualSetMonotone
+    have hΔmono : MonotoneOperator.IsDualSetMonotone TΔ := hΔ.isMonotoneRelation
     have hΓmax := hmax
     have hpT : p.2 ∈ TΔ p.1 := hp
     have hpΓ : p.2 ∈ operatorOfRelation Γ p.1 := hΓmax.mem_of_monotone (fun y q hq ↦ by
@@ -347,9 +340,10 @@ theorem isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonoto
       exact hΔmono hpT hqΔ)
     exact hpΓ
 
-/-- **Banach-space maximal cyclic characterization.** A relation is maximally cyclically
-monotone exactly when it is the graph of the continuous-dual subdifferential of a proper,
-convex, lower-semicontinuous extended-real potential. -/
+/-- **Banach-space maximal cyclic characterization.** Rockafellar 1970, Theorem B,
+states that a cyclically monotone relation is maximal exactly when it is the graph of
+the continuous-dual subdifferential of a proper, convex, lower-semicontinuous
+extended-real potential. -/
 theorem isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] :
     IsMaximalCyclicallyMonotone Γ ↔
@@ -377,7 +371,7 @@ theorem isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq
         MonotoneOperator.isDualMaximalMonotone_subdifferential
           (TauCeti.isProper_iff.mpr ⟨hbot, htop⟩) hlsc hconv
       have hΔmono : MonotoneOperator.IsDualSetMonotone (operatorOfRelation Δ) :=
-        hΔ.isDualSetMonotone
+        hΔ.isMonotoneRelation
       have hop : operatorOfRelation (dualSubdifferentialGraph f) =
           TauCeti.subdifferential (topDualPairing ℝ E).flip f := by
         funext x
@@ -404,8 +398,13 @@ theorem isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq
 This is the continuous-dual specialization of
 `MonotoneOperator.isDualMaximalMonotone_subdifferential` from the pinned
 FormalPapers revision `e40841e338ca701766205118b02a9f4339ceef94`,
-`PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean`, theorem 1 in
-Rockafellar, *On the maximal monotonicity of subdifferential mappings* (1970).
+`PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean`, Theorem A
+in Rockafellar, *On the maximal monotonicity of subdifferential mappings* (1970).
+PaperLib defines `MonotoneOperator.IsDualMaximalMonotone` as dual-pairing
+monotonicity together with membership of every pair monotonically related to
+the graph. Its `eq_of_subset` theorem quantifies over an arbitrary
+`MonotoneOperator.IsDualSetMonotone` extension, which verifies maximality among
+all dual-monotone relations on `E × E*`.
 The slope-constancy input used by the uniqueness corollaries is
 `ConvexOn.sub_eq_sub_of_slope_le` from the pinned Tau Ceti revision
 `aa3cfad1274c06cff25f2b58848498b3c3f68d0f`, `TauCeti/Analysis/Convex/Deriv.lean`.
@@ -461,13 +460,6 @@ theorem IsMaximalCyclicallyMonotone.isMonotoneRelation
     IsMonotoneRelation Γ :=
   hΓ.1.isMonotoneRelation
 
-theorem IsMaximalCyclicallyMonotone.isDualSetMonotone
-    {Γ : Set (E × StrongDual ℝ E)}
-    (hΓ : IsMaximalCyclicallyMonotone Γ) :
-    MonotoneOperator.IsDualSetMonotone (operatorOfRelation Γ) := by
-  intro x₁ x₂ p₁ p₂ hp₁ hp₂
-  exact hΓ.isMonotoneRelation hp₁ hp₂
-
 theorem isCyclicallyMonotone_dualSubdifferentialGraph (f : E → EReal) :
     IsCyclicallyMonotone (dualSubdifferentialGraph f) :=
   (isCyclicallyMonotone_iff_pairingCost _).2
@@ -479,7 +471,7 @@ theorem isMonotoneRelation_dualSubdifferentialGraph (f : E → EReal) :
 
 theorem isDualSetMonotone_dualSubdifferentialGraph (f : E → EReal) :
     MonotoneOperator.IsDualSetMonotone (operatorOfRelation (dualSubdifferentialGraph f)) :=
-  (isCyclicallyMonotone_dualSubdifferentialGraph f).isDualSetMonotone
+  (isCyclicallyMonotone_dualSubdifferentialGraph f).isMonotoneRelation
 
 theorem isMaximalCyclicallyMonotone_dualSubdifferential
     {f : E → EReal} [CompleteSpace E] (hf : TauCeti.IsProper f)
@@ -543,11 +535,6 @@ theorem isCyclicallyMonotone_iff_operatorOfRelation {Γ : Set (E × StrongDual �
     apply h n x y
     intro i
     exact hy i
-
-/-- Relation monotonicity is the canonical dual operator monotonicity predicate. -/
-theorem isMonotoneRelation_iff_operatorOfRelation {Γ : Set (E × StrongDual ℝ E)} :
-    IsMonotoneRelation Γ ↔ MonotoneOperator.IsDualSetMonotone (operatorOfRelation Γ) :=
-  Iff.rfl
 
 /-- Maximal cyclicity can be checked against cyclic graphs of set-valued operators. -/
 theorem isMaximalCyclicallyMonotone_iff_operator_maximal {Γ : Set (E × StrongDual ℝ E)} :
@@ -619,7 +606,8 @@ theorem isCyclicallyMonotone_graphOfOperator_iff (T : E → Set (StrongDual ℝ 
 theorem isMonotoneRelation_graphOfOperator_iff (T : E → Set (StrongDual ℝ E)) :
     IsMonotoneRelation (graphOfOperator T) ↔
       MonotoneOperator.IsDualSetMonotone T := by
-  rw [isMonotoneRelation_iff_operatorOfRelation, operatorOfRelation_graphOfOperator]
+  change MonotoneOperator.IsDualSetMonotone (operatorOfRelation (graphOfOperator T)) ↔ _
+  rw [operatorOfRelation_graphOfOperator]
 
 theorem IsCyclicallyMonotone.graph_subset_of_operator_subset
     {S T : E → Set (StrongDual ℝ E)}
@@ -1161,13 +1149,13 @@ theorem dualSubdifferentialGraph_eq_iff_exists_add_const
   have hcancel := congrArg (fun r : EReal ↦ r - (q x : EReal)) he
   simpa only [EReal.add_sub_cancel_right] using hcancel
 
-/-- **Banach uniqueness from everywhere nonempty subdifferentials.** If two proper convex
-potentials on a real Banach space have the same continuous-dual subdifferential graph, and the
+/-- **Full-domain uniqueness from everywhere nonempty subdifferentials.** If two proper convex
+potentials on a real normed space have the same continuous-dual subdifferential graph, and the
 subdifferential of the first potential is nonempty at every point, then the potentials differ by a
 finite additive constant. The proof compares one-dimensional secant slopes on every affine line.
 This is the full-domain specialization of the unrestricted Banach theorem above. -/
 theorem dualSubdifferentialGraph_eq_iff_exists_add_const_of_subdifferential_nonempty
-    {f g : E → EReal} [CompleteSpace E]
+    {f g : E → EReal}
     (hf_prop : TauCeti.IsProper f) (hg_prop : TauCeti.IsProper g)
     (hf_conv : Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)})
     (hg_conv : Convex ℝ {p : E × ℝ | g p.1 ≤ (p.2 : EReal)})
@@ -1302,9 +1290,9 @@ theorem dualSubdifferentialGraph_eq_iff_exists_add_const_of_subdifferential_none
   · rintro ⟨c, rfl⟩
     exact dualSubdifferentialGraph_add_const g c
 
-/-- A finite continuous specialization of the Banach uniqueness theorem. -/
+/-- A finite continuous specialization of the full-domain uniqueness theorem. -/
 theorem dualSubdifferentialGraph_eq_iff_exists_add_const_of_continuous
-    {f g : E → EReal} [CompleteSpace E]
+    {f g : E → EReal}
     (hf_prop : TauCeti.IsProper f) (hg_prop : TauCeti.IsProper g)
     (hf_conv : Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)})
     (hg_conv : Convex ℝ {p : E × ℝ | g p.1 ≤ (p.2 : EReal)})
@@ -1529,89 +1517,6 @@ theorem dualSubdifferentialGraph_eq_iff_exists_add_const_of_common_domain_finite
   exact dualSubdifferentialGraph_eq_iff_exists_add_const_of_nonempty_interior
     hf_prop hg_prop hf_lsc hg_lsc hf_conv hg_conv hf_int hg_int hf_cont hg_cont hdom
 
-/-- Translate every dual value in a relation by the continuous functional `q`. -/
-def dualTranslateRelation (Γ : Set (E × StrongDual ℝ E)) (q : StrongDual ℝ E) :
-    Set (E × StrongDual ℝ E) :=
-  {p | (p.1, p.2 - q) ∈ Γ}
-
-/-- Membership in a translated relation is membership after subtracting the translation. -/
-@[simp]
-theorem mem_dualTranslateRelation_iff {Γ : Set (E × StrongDual ℝ E)} {q : StrongDual ℝ E}
-    {x : E} {y : StrongDual ℝ E} :
-    (x, y) ∈ dualTranslateRelation Γ q ↔ (x, y - q) ∈ Γ :=
-  Iff.rfl
-
-/-- Translation by zero leaves a relation unchanged. -/
-theorem dualTranslateRelation_zero (Γ : Set (E × StrongDual ℝ E)) :
-    dualTranslateRelation Γ 0 = Γ := by
-  ext p
-  rcases p with ⟨x, y⟩
-  simp [dualTranslateRelation]
-
-/-- Successive dual translations add their translation functionals. -/
-theorem dualTranslateRelation_translate (Γ : Set (E × StrongDual ℝ E))
-    (q r : StrongDual ℝ E) :
-    dualTranslateRelation (dualTranslateRelation Γ q) r =
-      dualTranslateRelation Γ (q + r) := by
-  ext p
-  rcases p with ⟨x, y⟩
-  simp [dualTranslateRelation, sub_sub, add_comm]
-
-/-- A common dual translation preserves and reflects relation inclusion. -/
-theorem dualTranslateRelation_subset_iff {Γ Δ : Set (E × StrongDual ℝ E)}
-    (q : StrongDual ℝ E) :
-    dualTranslateRelation Γ q ⊆ dualTranslateRelation Δ q ↔ Γ ⊆ Δ := by
-  constructor
-  · intro h p hp
-    have hpq : (p.1, p.2 + q) ∈ dualTranslateRelation Γ q := by
-      change (p.1, p.2 + q - q) ∈ Γ
-      simp [hp]
-    have hmem := h hpq
-    simpa [dualTranslateRelation] using hmem
-  · intro h p hp
-    exact h (by simpa [dualTranslateRelation] using hp)
-
-/-- A common dual translation preserves and reflects relation equality. -/
-theorem dualTranslateRelation_eq_iff {Γ Δ : Set (E × StrongDual ℝ E)}
-    (q : StrongDual ℝ E) :
-    dualTranslateRelation Γ q = dualTranslateRelation Δ q ↔ Γ = Δ := by
-  constructor
-  · intro h
-    exact Set.Subset.antisymm
-      ((dualTranslateRelation_subset_iff q).mp (h.le))
-      ((dualTranslateRelation_subset_iff q).mp (h.ge))
-  · intro h
-    rw [h]
-
-/-- Translating a subdifferential graph adds the corresponding affine functional to its potential. -/
-theorem dualTranslateRelation_dualSubdifferentialGraph (f : E → EReal)
-    (q : StrongDual ℝ E) (c : ℝ) :
-    dualTranslateRelation (dualSubdifferentialGraph f) q =
-      dualSubdifferentialGraph (fun x ↦ f x + ((q x + c : ℝ) : EReal)) := by
-  ext p
-  rcases p with ⟨x, y⟩
-  change y - q ∈ TauCeti.subdifferential (evaluationPairing E) f x ↔
-    y ∈ TauCeti.subdifferential (evaluationPairing E)
-      (fun z ↦ f z + ((q z + c : ℝ) : EReal)) x
-  simpa only [evaluationPairing_apply] using
-    (TauCeti.mem_subdifferential_add_affine_iff (evaluationPairing E) (f := f)
-      (x := x) (y := y) q c).symm
-
-/-- An affine dual shift of a subdifferential graph remains cyclically monotone. -/
-theorem dualSubdifferentialGraph_affine_shift_cyclic (f : E → EReal)
-    (q : StrongDual ℝ E) (c : ℝ) :
-    IsCyclicallyMonotone
-      (dualTranslateRelation (dualSubdifferentialGraph f) q) := by
-  rw [dualTranslateRelation_dualSubdifferentialGraph f q c]
-  exact isCyclicallyMonotone_dualSubdifferentialGraph _
-
-/-- An affine dual shift of a subdifferential graph remains dual-paired monotone. -/
-theorem dualSubdifferentialGraph_affine_shift_monotone (f : E → EReal)
-    (q : StrongDual ℝ E) (c : ℝ) :
-    IsMonotoneRelation
-      (dualTranslateRelation (dualSubdifferentialGraph f) q) := by
-  exact (dualSubdifferentialGraph_affine_shift_cyclic f q c).isMonotoneRelation
-
 /-- Membership in the graph is exactly Rockafellar's continuous-dual subgradient inequality. -/
 theorem mem_dualSubdifferentialGraph_iff_subgradient_inequality
     {f : E → EReal} {x : E} {y : StrongDual ℝ E} :
@@ -1626,58 +1531,14 @@ theorem dualSubdifferentialGraph_mem_finite_of_nonempty
   obtain ⟨p, hp⟩ := hne
   exact ⟨p.1, (mem_dualSubdifferentialGraph_finite hp).2⟩
 
-/-- The continuous-dual form of Rockafellar's cyclic characterization with graph inclusion. -/
-theorem isCyclicallyMonotone_iff_exists_dualSubdifferentialGraph (Γ : Set (E × StrongDual ℝ E)) :
-    IsCyclicallyMonotone Γ ↔
-      ∃ f : E → EReal,
-        (∀ x, f x ≠ ⊥) ∧ (∃ x, f x ≠ ⊤) ∧
-          Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)} ∧ LowerSemicontinuous f ∧
-          Γ ⊆ dualSubdifferentialGraph f := by
-  simpa only [dualSubdifferentialGraph] using
-    (isCyclicallyMonotone_iff_exists_subdifferential Γ)
-
-/-- A maximal cyclic relation is exactly a continuous-dual subdifferential graph. -/
-theorem isMaximalCyclicallyMonotone_iff_exists_dualSubdifferentialGraph_eq
-    {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] :
-    IsMaximalCyclicallyMonotone Γ ↔
-      ∃ f : E → EReal,
-        (∀ x, f x ≠ ⊥) ∧ (∃ x, f x ≠ ⊤) ∧
-          Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)} ∧ LowerSemicontinuous f ∧
-          Γ = dualSubdifferentialGraph f :=
-  isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq
-
 /-- Every maximal cyclic relation has a continuous-dual subdifferential potential. -/
 theorem IsMaximalCyclicallyMonotone.exists_dualSubdifferentialGraph_eq
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E]
     (hΓ : IsMaximalCyclicallyMonotone Γ) :
     ∃ f : E → EReal, Γ = dualSubdifferentialGraph f := by
   obtain ⟨f, hbot, htop, hconv, hlsc, hEq⟩ :=
-    (isMaximalCyclicallyMonotone_iff_exists_dualSubdifferentialGraph_eq (E := E)).mp hΓ
+    (isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq (E := E)).mp hΓ
   exact ⟨f, hEq⟩
-
-/-- Fibers of a translated relation are translated fibers of the original relation. -/
-theorem operatorOfRelation_dualTranslateRelation
-    (Γ : Set (E × StrongDual ℝ E)) (q : StrongDual ℝ E) (x : E) :
-    operatorOfRelation (dualTranslateRelation Γ q) x =
-      {y | (x, y - q) ∈ Γ} := by
-  ext y
-  rfl
-
-/-- Translation preserves the empty relation. -/
-theorem dualTranslateRelation_empty (q : StrongDual ℝ E) :
-    dualTranslateRelation (∅ : Set (E × StrongDual ℝ E)) q = ∅ := by
-  ext p
-  simp [dualTranslateRelation]
-
-/-- Translation preserves relation nonemptiness. -/
-theorem dualTranslateRelation_nonempty_iff {Γ : Set (E × StrongDual ℝ E)}
-    (q : StrongDual ℝ E) :
-    (dualTranslateRelation Γ q).Nonempty ↔ Γ.Nonempty := by
-  constructor
-  · rintro ⟨p, hp⟩
-    exact ⟨(p.1, p.2 - q), hp⟩
-  · rintro ⟨p, hp⟩
-    exact ⟨(p.1, p.2 + q), by simpa [dualTranslateRelation] using hp⟩
 
 theorem IsMaximalCyclicallyMonotone.mem_of_cyclic_insert
     {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ)
@@ -1749,9 +1610,8 @@ theorem isMaximalMonotoneRelation_dualSubdifferentialGraph_eq_of_subset
   have hsubOp : ∀ x, operatorOfRelation (dualSubdifferentialGraph f) x ⊆
       operatorOfRelation Γ x :=
     (relation_subset_iff_operator_subset.mp hΓ)
-  have hdualmono := hmono
   have hop := MonotoneOperator.IsDualMaximalMonotone.eq_of_subset hmax
-    (isMonotoneRelation_iff_operatorOfRelation.mp hmono) hsubOp
+    hmono hsubOp
   exact relation_eq_iff_operator_eq.mpr hop.symm
 
 theorem isMaximalCyclicallyMonotone_of_eq_dualSubdifferentialGraph
@@ -1763,12 +1623,6 @@ theorem isMaximalCyclicallyMonotone_of_eq_dualSubdifferentialGraph
     IsMaximalCyclicallyMonotone Γ := by
   rw [hEq]
   exact isMaximalCyclicallyMonotone_dualSubdifferential hf hlsc hconv
-
-theorem IsMaximalCyclicallyMonotone.eq_of_contained_potential
-    {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ)
-    {f : E → EReal} (hsub : Γ ⊆ dualSubdifferentialGraph f) :
-    Γ = dualSubdifferentialGraph f := by
-  exact hΓ.eq_subdifferential hsub
 
 theorem isCyclicallyMonotone_of_subset_dualSubdifferentialGraph
     {Γ : Set (E × StrongDual ℝ E)} {f : E → EReal}
@@ -1844,12 +1698,6 @@ theorem isMaximalCyclicallyMonotone_dualSubdifferentialGraph_iff
     have hmono : IsMonotoneRelation Δ := hΔ.isMonotoneRelation
     exact (IsMaximalMonotoneRelation.eq_of_subset h hmono hsub) ▸ hp
 
-theorem dualSubdifferentialGraph_eq_of_maximal_cyclic_and_contained
-    {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ)
-    {f : E → EReal} (hsub : Γ ⊆ dualSubdifferentialGraph f) :
-    dualSubdifferentialGraph f = Γ :=
-  (hΓ.eq_of_contained_potential hsub).symm
-
 /-- A nonempty subdifferential relation is exactly the existence of one subgradient pair. -/
 theorem dualSubdifferentialGraph_nonempty_iff_exists_mem {f : E → EReal} :
     (dualSubdifferentialGraph f).Nonempty ↔
@@ -1872,26 +1720,6 @@ theorem isMaximalCyclicallyMonotone_iff_isMaximalMonotoneRelation_of_cyclic
     exact ⟨hcyc, fun Δ hΔ hsub p hp ↦
       (h.eq_of_subset hΔ.isMonotoneRelation (relation_subset_iff_operator_subset.mpr
         (fun x y hy ↦ hsub hy))).symm ▸ hp⟩
-
-/-- Translation of a graph after adding a constant agrees with the translated potential graph. -/
-theorem dualTranslateRelation_dualSubdifferentialGraph_add_const
-    (f : E → EReal) (q : StrongDual ℝ E) (c d : ℝ) :
-    dualTranslateRelation (dualSubdifferentialGraph (fun x ↦ f x + (d : EReal))) q =
-      dualSubdifferentialGraph (fun x ↦ f x + ((q x + (c + d) : ℝ) : EReal)) := by
-  rw [dualTranslateRelation_dualSubdifferentialGraph
-    (fun x ↦ f x + (d : EReal)) q c]
-  congr 1
-  funext x
-  simp only [EReal.coe_add, add_assoc, add_comm, add_left_comm]
-
-/-- A translated zero-potential graph is cyclically monotone. -/
-theorem isCyclicallyMonotone_dualTranslateRelation_of_eq
-    {Γ : Set (E × StrongDual ℝ E)} (q : StrongDual ℝ E)
-    (hΓ : Γ = dualSubdifferentialGraph (fun _ ↦ (0 : EReal))) :
-    IsCyclicallyMonotone (dualTranslateRelation Γ q) := by
-  rw [hΓ, dualTranslateRelation_dualSubdifferentialGraph
-    (fun x ↦ (0 : EReal)) q 0]
-  exact isCyclicallyMonotone_dualSubdifferentialGraph _
 
 theorem isMonotoneRelation_iff_pairwise
     {Γ : Set (E × StrongDual ℝ E)} :
