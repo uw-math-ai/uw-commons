@@ -1,6 +1,7 @@
 module
 
 import UWCommons.KleeMinty.DictionaryFacets
+import UWCommons.KleeMinty.DictionaryBasis
 public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.Pivot
 public import UWCommons.KleeMinty.ReflectedTrajectory

@@ -19,6 +19,10 @@ defined by the first interval `[0, 1]` and each subsequent interval
 feasible point, and distinct sequences give distinct points. The definitions
 and coordinate equations take the deformation parameter `ε` explicitly.
 
+The `*Over` definitions are the canonical APIs over an ordered field. The
+rational names below are explicit compatibility aliases for the original
+normalized milestone statements.
+
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
 
@@ -243,13 +247,13 @@ theorem endpointPoint_injective_of_lt_half {ε : K} (hε₀ : 0 ≤ ε) (hε : �
       have hx := endpointPoint_mem_unitInterval_of_le_half hε₀ hε.le a i.castSucc
       exact endpoint_choice_injective (lowerEndpoint_lt_upperEndpoint_of_lt_half hε₀ hε hx) hnext
 
-/-- The rational lower endpoint of the interval following coordinate `x`. -/
+/-- Compatibility alias for `lowerEndpointOver` at rational coordinates. -/
 @[expose] def lowerEndpoint (ε x : ℚ) : ℚ := lowerEndpointOver ε x
 
-/-- The rational upper endpoint of the interval following coordinate `x`. -/
+/-- Compatibility alias for `upperEndpointOver` at rational coordinates. -/
 @[expose] def upperEndpoint (ε x : ℚ) : ℚ := 1 - lowerEndpoint ε x
 
-/-- Feasibility for rational coordinates. -/
+/-- Compatibility alias for `FeasibleOver` at rational coordinates. -/
 @[expose] def Feasible (ε : ℚ) : {n : ℕ} → (Fin n → ℚ) → Prop := FeasibleOver ε
 
 /-- The empty rational tuple is feasible. -/
@@ -263,9 +267,7 @@ theorem feasible_succ_iff (ε : ℚ) {n : ℕ} {x : Fin (n + 1) → ℚ} :
           Set.Icc (lowerEndpoint ε (x i.castSucc)) (upperEndpoint ε (x i.castSucc)) :=
   feasibleOver_succ_iff ε
 
-/-- The rational endpoint constructor. Numeric literals for the parameter and
-the coordinates are inferred as rational numbers. The separate definition keeps
-the rational simp rules specific to this constructor. -/
+/-- Compatibility alias for `endpointPointOver` at rational coordinates. -/
 @[expose] def endpointPoint (ε : ℚ) : {n : ℕ} → (Fin n → Bool) → (Fin n → ℚ) :=
   endpointPointOver ε
 

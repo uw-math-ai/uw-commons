@@ -233,8 +233,7 @@ theorem isGreatest_increasingEdgePath_length (hε₀ : 0 < ε) (hε : ε < 1 / 2
     exact hp.length_le hε₀.le hε
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- The four endpoint entries in reflected order for the normalized square.
-They are distinct vertices for `0 ≤ ε < 1 / 2`. -/
+/-- The four endpoint entries in reflected order for the normalized square. -/
 theorem reflectedVertex_two (ε : K) :
     (fun i : Fin 4 => reflectedVertex ε 2 i) =
       ![![0, 0], ![1, ε], ![1, 1 - ε], ![0, 1]] := by
@@ -247,8 +246,7 @@ theorem reflectedVertex_two (ε : K) :
       lowerEndpointOver, upperEndpointOver, Nat.testBit, Nat.shiftRight_eq_div_pow]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- The eight endpoint entries in reflected order for the normalized three-dimensional cube.
-They are distinct vertices for `0 ≤ ε < 1 / 2`. -/
+/-- The eight endpoint entries in reflected order for the normalized three-dimensional cube. -/
 theorem reflectedVertex_three (ε : K) :
     (fun i : Fin 8 => reflectedVertex ε 3 i) =
       ![![0, 0, 0], ![1, ε, ε ^ 2], ![1, 1 - ε, ε * (1 - ε)], ![0, 1, ε],

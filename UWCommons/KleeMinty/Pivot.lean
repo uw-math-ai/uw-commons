@@ -75,7 +75,7 @@ theorem segment_dictionaryPoint_pivot (hD : D.Feasible) (hr : r ∈ D.basis) (hs
 theorem segment_dictionaryPoint_dantzigPivot (hD : D.Feasible) (hstep : D.dantzigStep = .pivot r s) :
     segment K (dictionaryPoint D) (dictionaryPoint (D.pivot r s)) =
       dictionaryRayPoint D s '' Icc 0 (D.ratio s r) := by
-  obtain ⟨hs, _, _, hr, hc, _⟩ := dantzigStep_pivot_facts hstep
+  obtain ⟨hs, _, _, _, hr, hc, _ , _⟩ := dantzigStep_pivot_facts hstep
   exact segment_dictionaryPoint_pivot hD hr hs hc
 
 /-- Lift the normalized line back to the dictionary. The entering variable has value
@@ -153,7 +153,7 @@ theorem feasible_dictionaryRayPoint_iff (hD : (initialDictionary n).Equivalent D
 theorem feasible_dictionaryRayPoint_dantzig_iff (hD : (initialDictionary n).Equivalent D)
     (hfeas : D.Feasible) (hstep : D.dantzigStep = .pivot r s) {t : K} :
     FeasibleOver (1 / 10) (dictionaryRayPoint D s t) ↔ t ∈ Icc 0 (D.ratio s r) := by
-  obtain ⟨hs, _, _, hr, hc, hmin⟩ := dantzigStep_pivot_facts hstep
+  obtain ⟨hs, _, _, _, hr, hc, hmin, _⟩ := dantzigStep_pivot_facts hstep
   exact feasible_dictionaryRayPoint_iff hD hfeas hs hr hc hmin
 
 /-- When all nonbasic variables except `s` vanish, the point is on the line of `s`.

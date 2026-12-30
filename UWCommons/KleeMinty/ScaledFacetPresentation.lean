@@ -3,7 +3,7 @@ module
 public import UWCommons.KleeMinty.ScaledFacetFaces
 public import UWCommons.KleeMinty.ConvexGeometry.SimplexPresentation
 import UWCommons.KleeMinty.FaceDimension
-import UWCommons.KleeMinty.PolyhedronAffineSpan
+import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
 
 /-! # The simplex presentation by scaled cube facets -/
 

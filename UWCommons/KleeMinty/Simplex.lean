@@ -4,9 +4,10 @@ public import UWCommons.KleeMinty.DictionaryEdges
 public import UWCommons.KleeMinty.DictionaryFacets
 public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 import UWCommons.KleeMinty.FrontierEncoding
+import UWCommons.KleeMinty.ReflectedDictionary
 import UWCommons.KleeMinty.Simplex.FrontierPivot
 import UWCommons.KleeMinty.Vertices
-import UWCommons.KleeMinty.PolyhedronAffineSpan
+import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
 import UWCommons.KleeMinty.ScaledSimplex
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -212,7 +213,7 @@ theorem dantzigStep_sweeps_edge (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
       segment K (vertex (K := K) n N) (vertex (K := K) n (N + 1)) =
         dictionaryRayPoint (vertexDictionary (K := K) n N) s '' Icc 0 ((vertexDictionary (K := K) n N).ratio s r) := by
   obtain ⟨hp, hadj⟩ := pivot_eq_next_and_adjacent hN hstep
-  obtain ⟨hs, _, _, hr, hc, _⟩ := dantzigStep_pivot_facts hstep
+  obtain ⟨hs, _, _, _, hr, hc, _ , _⟩ := dantzigStep_pivot_facts hstep
   have hfeas := feasible_dict (K := K) (n := n) N
   refine ⟨lt_of_le_of_ne ((vertexDictionary (K := K) n N).ratio_nonneg hfeas hr hc) ?_, ?_⟩
   · intro hzero
@@ -255,7 +256,7 @@ private theorem dantzigStep_strictly_maximizes_objCoeff {r s : Fin (n + n)}
     let D := vertexDictionary (K := K) n N
     s ∉ D.basis ∧ 0 < D.objCoeff s ∧
       ∀ u ∉ D.basis, u ≠ s → D.objCoeff u < D.objCoeff s := by
-  obtain ⟨hs, hpos, hmax, _⟩ := dantzigStep_pivot_facts hstep
+  obtain ⟨hs, hpos, hmax, _, _, _, _, _⟩ := dantzigStep_pivot_facts hstep
   refine ⟨hs, hpos, fun u hu hne => (hmax u hu).lt_of_ne fun heq => hne ?_⟩
   exact objCoeff_abs_injective_on_nonbasic hu hs (congrArg abs heq)
 
@@ -327,7 +328,7 @@ theorem dantzigStep_entering_eq_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
     liftDictionary (vertex (K := K) n (N + 1)) s =
       (vertexDictionary (K := K) n N).ratio s r := by
   obtain ⟨hp, _⟩ := pivot_eq_next_and_adjacent hN hstep
-  obtain ⟨hs, _, _, hr, hc, _⟩ := dantzigStep_pivot_facts hstep
+  obtain ⟨hs, _, _, _, hr, hc, _ , _⟩ := dantzigStep_pivot_facts hstep
   have hD : (initialDictionary (K := K) n).Equivalent (vertexDictionary (K := K) n N) :=
     equivalent_vertexDictionary (by omega)
   have heq := dictionaryPoint_pivot hr hs hc.ne

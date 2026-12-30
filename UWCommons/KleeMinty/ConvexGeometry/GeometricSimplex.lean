@@ -26,14 +26,16 @@ variable {facetVar : ι → E →ᵃ[K] K} {path : Fin (length + 1) → E}
 /-- With one variable per facet, the quotient-based pivot rule in §7, pp. 171–172,
 is exactly the comparison of the entering coefficients in the nonbasic expansion.
 Use `(· ≤ ·)` for the simplex rule and `(· < ·)` for the unambiguous rule. -/
-theorem SimplexPresentation.isSimplexStepWith_iff_coefficients [Fintype ι]
+theorem SimplexPresentation.isSimplexStepWith_iff_coefficients
     (hP : SimplexPresentation P facetVar) {x z : E}
     (compare : K → K → Prop) {γ : {u : ι // facetVar u x = 0} → K}
-    (hγ : ∀ p, objective p = objective x + ∑ u, γ u * facetVar u.val p) :
+    (hγ : letI : Fintype ι := Fintype.ofFinite ι
+      ∀ p, objective p = objective x + ∑ u, γ u * facetVar u.val p) :
     IsSimplexStepWith compare P objective facetVar x z ↔
       ∃ s : {u : ι // facetVar u x = 0}, SegmentAdjacent K P x z ∧ 0 < facetVar s.val z ∧
         0 < γ s ∧ ∀ y, SegmentAdjacent K P x y → y ≠ z →
           ∀ u : {u : ι // facetVar u x = 0}, 0 < facetVar u.val y → compare (γ u) (γ s) := by
+  let : Fintype ι := Fintype.ofFinite ι
   have hcoeff {y : E} (hy : SegmentAdjacent K P x y)
       (u : {u : ι // facetVar u x = 0}) (hu : 0 < facetVar u.val y) :
       γ u = (objective y - objective x) / facetVar u.val y :=

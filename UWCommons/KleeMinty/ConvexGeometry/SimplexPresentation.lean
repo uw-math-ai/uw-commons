@@ -257,16 +257,16 @@ theorem SimplexPresentation.segmentAdjacent_iff_existsUnique_enteringVariable
 
 section Objective
 
-variable [Fintype ι]
-
 /-- Klee and Minty, §7, p. 171. Every affine objective has a unique expansion
 as its value at the vertex plus a linear combination of the nonbasic
 variables there. The expansion holds on the whole ambient space. -/
 theorem SimplexPresentation.existsUnique_nonbasicObjective
     (hP : SimplexPresentation P facetVar) {a : E} (ha : a ∈ P.extremePoints K)
     (objective : (E) →ᵃ[K] K) :
+    letI : Fintype ι := Fintype.ofFinite ι
     let A := {u : ι // facetVar u a = 0}
     ∃! γ : A → K, ∀ x, objective x = objective a + ∑ u : A, γ u * facetVar u.val x := by
+  let : Fintype ι := Fintype.ofFinite ι
   classical
   let A := {u : ι // facetVar u a = 0}
   let e : E ≃ₗ[K] (A → K) :=
@@ -300,9 +300,12 @@ per unit increase along the edge. Its denominator is strictly positive. -/
 theorem SimplexPresentation.nonbasicObjective_coeff_of_adjacent
     (hP : SimplexPresentation P facetVar) {a b : E} (hab : SegmentAdjacent K P a b)
     (objective : (E) →ᵃ[K] K) {γ : {u : ι // facetVar u a = 0} → K}
-    (hγ : ∀ x, objective x = objective a + ∑ u, γ u * facetVar u.val x)
+    (hγ : letI : Fintype ι := Fintype.ofFinite ι
+      ∀ x, objective x = objective a + ∑ u, γ u * facetVar u.val x)
     {i : ι} (hiₐ : facetVar i a = 0) (hiᵦ : 0 < facetVar i b) :
+    letI : Fintype ι := Fintype.ofFinite ι
     γ ⟨i, hiₐ⟩ = (objective b - objective a) / facetVar i b := by
+  let : Fintype ι := Fintype.ofFinite ι
   classical
   obtain ⟨j, _, huniq⟩ := hP.existsUnique_enteringVariable hab
   have hi := huniq i ⟨hiₐ, hiᵦ⟩
