@@ -31,9 +31,16 @@ theorem SimplexPresentation.simpleRealPolytope {E : Type*} [NormedAddCommGroup E
   full_dimensional := h.full_dimensional
   facets := by
     rw [Nat.card_congr (Equiv.subtypeEquivRight fun _ => (isFacetOf_iff_isFacet hP).symm), h.facets]
-  simple x hx :=
-    (Nat.card_congr (Equiv.subtypeEquivRight fun _ =>
+  paperlib := by
+    refine ⟨hP, ?_⟩
+    intro x hx
+    have hspan : vectorSpan ℝ P = ⊤ :=
+      AffineSubspace.vectorSpan_eq_top_of_affineSpan_eq_top ℝ E E h.full_dimensional
+    have hfinrank : Module.finrank ℝ (vectorSpan ℝ P) = Module.finrank ℝ E := by
+      rw [hspan, finrank_top]
+    have hcount := (Nat.card_congr (Equiv.subtypeEquivRight fun _ =>
       and_congr_left' (isFacetOf_iff_isFacet hP))).symm.trans (h.simple x hx)
+    simpa only [Set.ncard_ofPred, hfinrank] using hcount
 
 /-- An irredundant halfspace representation in basis coordinates gives one
 affine slack per facet of a simple real polytope. The pulled-back slacks
@@ -67,7 +74,7 @@ theorem SimpleRealPolytope.exists_simplexPresentation {E : Type*}
     refine ⟨h.full_dimensional, ?_, ?_, ?_, ?_⟩
     · intro x hx
       exact (Nat.card_congr (Equiv.subtypeEquivRight fun _ =>
-        and_congr_left' (isFacetOf_iff_isFacet h.polytope))).trans (h.simple x hx)
+        and_congr_left' (isFacetOf_iff_isFacet h.polytope))).trans (h.vertexFacetCount hx)
     · intro x
       rw [← hmem x]
       simp only [mem_halfspaceInter_iff, heval, sub_nonneg]

@@ -7,5 +7,5 @@ public import UWCommons.KleeMinty.FrontierAPI
 
 This module reexports the equations and reduced-cost magnitude theorem used by
 UW Commons geometry. The implementation details of Frontier's opaque encoding
-are isolated in `FrontierAPI`.
+are isolated in `FrontierAdapter`.
 -/
