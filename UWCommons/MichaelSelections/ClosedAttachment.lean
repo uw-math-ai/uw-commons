@@ -171,7 +171,7 @@ theorem normalHausdorff [T2Space X] [NormalSpace X] [T2Space Y] [NormalSpace Y]
     (hA : IsClosed A) : T2Space (Space g) ∧ NormalSpace (Space g) := by
   have : T1Space (Space g) := t1Space g hA
   have hN : NormalSpace (Space g) := by
-    apply normalSpace_iff_hasSeparableCompactConvexSelections.mpr
+    apply (normalSpace_iff_hasSeparableCompactConvexSelections.{_, 0}).mpr
     intro E _ _ _ _ F hF hne hconv hcomp
     refine exists_selection g hA (P := fun S ↦ S.Nonempty ∧ Convex ℝ S ∧ IsCompact S)
       (fun y ↦ ⟨singleton_nonempty y, convex_singleton y, isCompact_singleton⟩) ?_ ?_ hF

@@ -41,7 +41,7 @@ open scoped lp
 
 namespace UWCommons.MichaelSelections
 
-universe u
+universe u v
 
 variable {X : Type u}
 
@@ -322,7 +322,7 @@ with open lower sections off it exactly when it is a zero set. For necessity, us
 the constant fiber `(0, ∞)` off the prescribed subset and prescribe zero on it. -/
 theorem zeroSet_iff_hasOpenLowerSectionSelectionExtensions {A : Set X} :
     (∃ u : C(X, ℝ), A = u ⁻¹' {0}) ↔
-      ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+      ∀ (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
         (F : X → Set E), HasOpenLowerSections ((Aᶜ : Set X).domRestrict F) →
           (∀ x ∉ A, (F x).Nonempty) → (∀ x ∉ A, Convex ℝ (F x)) →
           ∀ g : C(A, E),
@@ -332,23 +332,40 @@ theorem zeroSet_iff_hasOpenLowerSectionSelectionExtensions {A : Set X} :
   · rintro ⟨u, hu⟩ E _ _ _ F hF hne hconv g hboundary
     exact (exists_selection_off_zeroSet_iff_of_hasOpenLowerSections hu hF hne hconv g).mpr hboundary
   · intro h
-    let F : X → Set ℝ := fun _ ↦ Ioi 0
-    let g : C(A, ℝ) := ContinuousMap.const _ 0
+    let e : ULift.{v} ℝ ≃L[ℝ] ℝ := ContinuousLinearEquiv.ulift
+    let F : X → Set (ULift.{v} ℝ) := fun _ ↦ e.symm '' Ioi 0
+    let g : C(A, ULift.{v} ℝ) := ContinuousMap.const _ (e.symm 0)
     have hF : HasOpenLowerSections ((Aᶜ : Set X).domRestrict F) := by
-      apply hasOpenLowerSections_iff_isOpen.mpr
-      intro y
-      by_cases hy : y ∈ Ioi (0 : ℝ) <;> simp [domRestrict, F, hy]
-    have hd : Metric.infEDist (0 : ℝ) (Ioi 0) = 0 := by
+      rw [hasOpenLowerSections_restrict_iff]
+      exact HasOpenLowerSectionsOn.const
+    have hd : Metric.infEDist (e.symm 0) (e.symm '' Ioi 0) = 0 := by
+      have hIso : Isometry (e.symm : ℝ → ULift.{v} ℝ) := by
+        intro x y
+        change edist (ULift.up.{v, 0} x) (ULift.up.{v, 0} y) = edist x y
+        rfl
+      rw [Metric.infEDist_image hIso]
       rw [← Metric.infEDist_closure, closure_Ioi]
       exact Metric.infEDist_zero_of_mem self_mem_Ici
     have hboundary (a : A) :
         Tendsto (fun x ↦ Metric.infEDist (g a) (F x)) (𝓝[Aᶜ] a.val) (𝓝 0) := by
       simpa only [g, ContinuousMap.const_apply, F, hd] using tendsto_const_nhds
-    obtain ⟨f, hf, hfg⟩ := h ℝ F hF (fun _ _ ↦ nonempty_Ioi) (fun _ _ ↦ convex_Ioi 0) g hboundary
-    refine ⟨f, Set.ext fun x ↦ ?_⟩
-    change x ∈ A ↔ f x = 0
-    exact ⟨fun hx ↦ DFunLike.congr_fun hfg ⟨x, hx⟩,
-      fun hz ↦ not_not.mp fun hx ↦ (ne_of_gt (show 0 < f x from hf x hx)) hz⟩
+    obtain ⟨f, hf, hfg⟩ := h (ULift.{v} ℝ) F hF
+      (fun _ _ ↦ (nonempty_Ioi.image e.symm))
+      (fun _ _ ↦ (convex_Ioi 0).linear_image e.symm.toLinearMap) g hboundary
+    refine ⟨⟨fun x ↦ e (f x), e.continuous.comp f.continuous⟩, Set.ext fun x ↦ ?_⟩
+    change x ∈ A ↔ e (f x) = 0
+    constructor
+    · intro hx
+      have hzero : f x = e.symm 0 := by
+        simpa [g] using DFunLike.congr_fun hfg ⟨x, hx⟩
+      simp [hzero]
+    · intro hz
+      by_contra hAx
+      obtain ⟨y, hy, hfy⟩ := hf x hAx
+      have hpositive : 0 < e (f x) := by
+        rw [← hfy, e.apply_symm_apply]
+        exact hy
+      exact (ne_of_gt hpositive) hz
 
 end ZeroSetPrescription
 

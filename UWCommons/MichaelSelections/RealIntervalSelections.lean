@@ -1,6 +1,7 @@
 module
 
 public import UWCommons.MichaelSelections.FiniteDimensionalSelections
+import UWCommons.MichaelSelections.OrdinalTails
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 
 /-!
@@ -291,12 +292,25 @@ theorem fsigmaStrata_and_realInterval_selection_properties_Iic_omegaOne :
     ⟨inferInstance, inferInstance⟩, fun h ↦ ?_⟩
   exact hfail (h F hF (fun x ↦ (hval x).1) (fun x ↦ (hval x).2.1))
 
-/-- The mixed closed-or-finite-dimensional selection property for separable
-Banach targets characterizes perfect normality. The real line is sufficient
-for the reverse implication. -/
+/-! The class used in Michael's statement of Theorem 3.1″(b) is larger than
+the closed-or-finite-dimensional subcase formalized below.  We record its
+source definition explicitly so that the completion record does not silently
+identify the two classes. -/
+
+universe w
+
+/-- Michael's class `D(E)` consists of convex sets containing the interior of
+their closure, written `I(cl B)` in the paper. -/
+def IsMichaelDSet {E : Type w} [TopologicalSpace E] [AddCommGroup E]
+    [Module ℝ E] (B : Set E) : Prop :=
+  Convex ℝ B ∧ interior (closure B) ⊆ B
+
+/-- The mixed closed-or-finite-dimensional selection property is the
+closed-or-finite-dimensional subcase of Michael's Theorem 3.1″(b). The
+full `D(E)` class is recorded by `IsMichaelDSet` above. -/
 theorem perfectlyNormalSpace_iff_hasSeparableClosedOrFiniteDimensionalSelections :
     PerfectlyNormalSpace X ↔
-      ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+      ∀ (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
         [TopologicalSpace.SeparableSpace E] (F : X → Set E),
         LowerHemicontinuous F → (∀ x, (F x).Nonempty) → (∀ x, Convex ℝ (F x)) →
         (∀ x, IsClosed (F x) ∨ FiniteDimensional ℝ (affineSpan ℝ (F x)).direction) →
@@ -309,7 +323,22 @@ theorem perfectlyNormalSpace_iff_hasSeparableClosedOrFiniteDimensionalSelections
   · intro h
     apply perfectlyNormalSpace_of_hasRealIntervalSelections
     intro F hF hne hconv
-    exact h ℝ F hF hne hconv (fun _ ↦ Or.inr inferInstance)
+    let e : ULift.{v} ℝ ≃L[ℝ] ℝ := ContinuousLinearEquiv.ulift
+    let G : X → Set (ULift.{v} ℝ) := fun x ↦ e.symm '' F x
+    have hG : LowerHemicontinuous G :=
+      lowerHemicontinuous_image_of_continuous e.symm.continuous hF
+    have hdim (x : X) :
+        FiniteDimensional ℝ (affineSpan ℝ (G x)).direction := by
+      let : FiniteDimensional ℝ (ULift.{v} ℝ) := e.symm.toLinearEquiv.finiteDimensional
+      infer_instance
+    obtain ⟨g, hg⟩ := h (ULift.{v} ℝ) G hG
+      (fun x ↦ (hne x).image _) (fun x ↦ (hconv x).linear_image e.symm.toLinearMap)
+      (fun x ↦ Or.inr (hdim x))
+    refine ⟨⟨fun x ↦ e (g x), e.continuous.comp g.continuous⟩, fun x ↦ ?_⟩
+    obtain ⟨y, hy, hey⟩ := hg x
+    change e (g x) ∈ F x
+    rw [← hey, e.apply_symm_apply]
+    exact hy
 
 /-- The single-coordinate interval test forces perfect normality even
 with separable finite-dimensional fibers in the unit ball. -/

@@ -3,6 +3,7 @@ module
 public import UWCommons.MichaelSelections.SelectionApplications
 public import TauCeti.Topology.Homotopy.Lifting.Basic
 
+import UWCommons.MichaelSelections.LinearMetricExtension
 import Mathlib.Analysis.Convex.PartitionOfUnity
 import Mathlib.Analysis.LocallyConvex.AbsConvex
 import Mathlib.Topology.CompactOpen

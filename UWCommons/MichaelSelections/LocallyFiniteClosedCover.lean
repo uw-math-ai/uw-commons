@@ -657,7 +657,7 @@ theorem perfectlyNormal_iff_sigmaLocallyFinite_closed_cover :
   · intro hpieces
     apply perfectlyNormalSpace_iff_normalSpace_and_forall_isOpen_isFσ.mpr
     refine ⟨?_, fun U hU ↦ ?_⟩
-    · apply normalSpace_iff_hasSeparableCompactConvexSelections.mpr
+    · apply (normalSpace_iff_hasSeparableCompactConvexSelections.{_, 0}).mpr
       intro E _ _ _ _ F hF hne hv hcomp
       refine exists_selection_of_sigmaLocallyFinite_closed_cover hK hfin hcover hcoherent
         (P := fun S ↦ S.Nonempty ∧ Convex ℝ S ∧ IsCompact S)
