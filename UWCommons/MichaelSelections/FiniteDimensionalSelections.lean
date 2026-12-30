@@ -265,8 +265,9 @@ theorem exists_interior_selection_of_finiteDimensional [FiniteDimensional ℝ E]
 /-- For nonempty open convex values in a finite-dimensional target, lower
 hemicontinuity implies that any continuous selection prescribed on a closed
 subset extends over a normal countably paracompact domain. -/
-theorem exists_selection_extend_openConvex_of_finiteDimensional [FiniteDimensional ℝ E]
-    {X : Type*} [TopologicalSpace X] [NormalSpace X] [CountablyParacompactSpace X]
+theorem exists_selection_extend_openConvex_of_finiteDimensional {E : Type v}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {X : Type u} [TopologicalSpace X] [NormalSpace X] [CountablyParacompactSpace X]
     {F : X → Set E} (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
     (hconv : ∀ x, Convex ℝ (F x)) (hopen : ∀ x, IsOpen (F x))
     {A : Set X} (hA : IsClosed A) {g : C(A, E)} (hg : ∀ x : A, g x ∈ F x) :

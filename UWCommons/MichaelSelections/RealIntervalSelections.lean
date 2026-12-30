@@ -292,22 +292,10 @@ theorem fsigmaStrata_and_realInterval_selection_properties_Iic_omegaOne :
     ⟨inferInstance, inferInstance⟩, fun h ↦ ?_⟩
   exact hfail (h F hF (fun x ↦ (hval x).1) (fun x ↦ (hval x).2.1))
 
-/-! The class used in Michael's statement of Theorem 3.1″(b) is larger than
-the closed-or-finite-dimensional subcase formalized below.  We record its
-source definition explicitly so that the completion record does not silently
-identify the two classes. -/
-
-universe w
-
-/-- Michael's class `D(E)` consists of convex sets containing the interior of
-their closure, written `I(cl B)` in the paper. -/
-def IsMichaelDSet {E : Type w} [TopologicalSpace E] [AddCommGroup E]
-    [Module ℝ E] (B : Set E) : Prop :=
-  Convex ℝ B ∧ interior (closure B) ⊆ B
-
-/-- The mixed closed-or-finite-dimensional selection property is the
-closed-or-finite-dimensional subcase of Michael's Theorem 3.1″(b). The
-full `D(E)` class is recorded by `IsMichaelDSet` above. -/
+/-- A mixed closed-or-finite-dimensional selection consequence of the
+perfect-normality theorem. This is the closed-or-finite-dimensional subcase
+of Michael's §3 theorem, recorded separately from the paper's larger class of
+convex values containing the interior of their closures. -/
 theorem perfectlyNormalSpace_iff_hasSeparableClosedOrFiniteDimensionalSelections :
     PerfectlyNormalSpace X ↔
       ∀ (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
