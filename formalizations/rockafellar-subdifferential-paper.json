@@ -1,5 +1,5 @@
 {
-  "scope": "paper",
+  "scope": "theorem",
   "papers": [
     {
       "citation": "R. Tyrrell Rockafellar, Characterization of the Subdifferentials of Convex Functions, Pacific Journal of Mathematics 17 (1966), 497--510",
@@ -86,6 +86,11 @@
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
+          "reference": "Theorem 4, Banach-space maximal monotonicity of a proper lower-semicontinuous convex subdifferential, also the later Rockafellar (1970) Theorem A statement. The bridge reuses the pinned PaperLib theorem at https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean#L281-L287",
+          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential",
+          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
+        },
+        {
           "reference": "Theorem 3, maximal cyclic monotonicity is equivalent to equality with a subdifferential graph, cross-referenced to Rockafellar (1970), Theorem B",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
@@ -93,11 +98,6 @@
         {
           "reference": "Theorem 3, maximal cyclic monotonicity is equivalent to equality with the normalized Rockafellar chain graph",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_rockafellarDualPotential",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
-          "reference": "Theorem 3, existence of a normalized proper lower-semicontinuous convex potential",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_normalized_potential",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
@@ -116,12 +116,12 @@
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem 4, graph maximality unfolded to the explicit dual pairing inequality for every monotonically related point",
+          "reference": "Supporting pairing interface for Theorem 4, graph maximality unfolded to the explicit dual pairing inequality for every monotonically related point",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_iff_pairing",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem 4, maximality as exclusion of every larger dual-monotone graph",
+          "reference": "Supporting extension interface for Theorem 4, maximality as exclusion of every larger dual-monotone graph",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_iff_no_monotone_extension",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         }
@@ -131,11 +131,6 @@
       "citation": "R. Tyrrell Rockafellar, On the maximal monotonicity of subdifferential mappings, Pacific Journal of Mathematics 33 (1970), 209--216",
       "source": "https://sites.math.washington.edu/~rtr/papers/rtr031-MaxMonoSubdiff.pdf",
       "results": [
-        {
-          "reference": "Theorem A, Banach-space maximal monotonicity of the subdifferential of a proper lower-semicontinuous convex function. Upstream reuse is MonotoneOperator.isDualMaximalMonotone_subdifferential in PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean at FormalPapers revision e40841e338ca701766205118b02a9f4339ceef94",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
         {
           "reference": "Theorem A, graph form of maximality for every dual-monotone extension containing the subdifferential graph, reusing the pinned PaperLib theorem",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferentialGraph_eq_of_subset",
@@ -147,7 +142,7 @@
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem A, explicit pairing maximality criterion for a continuous-dual subdifferential graph",
+          "reference": "Supporting pairing interface for Theorem A, explicit maximality criterion for a continuous-dual subdifferential graph",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential_iff_pairing",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
