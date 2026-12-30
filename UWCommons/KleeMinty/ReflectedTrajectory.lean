@@ -37,15 +37,49 @@ theorem vertex_eq_endpointPoint (hN : N < 2 ^ n) :
 
 end Chvatal
 
-/-- The projected dictionary vertices are the Gray-code vertices in the same order. -/
-theorem reflectedVertex_eq_dantzig_vertex (hN : N < 2 ^ n) :
-    reflectedVertex (1 / 10) n N = vertex (K := K) n N :=
+/-- The projected dictionary vertices are the reflected Gray-code endpoint points
+in the same order. -/
+theorem reflectedEndpointPoint_eq_dantzig_vertex (hN : N < 2 ^ n) :
+    reflectedEndpointPoint (1 / 10) n N = vertex (K := K) n N :=
   (vertex_eq_endpointPoint hN).symm
 
 /-- Each visit of the actual run, through termination, is the corresponding
-vertex of the reflected path. -/
-theorem normalizedVisit_eq_reflectedVertex (hN : N < 2 ^ n) :
-    normalizedVisit (K := K) n N = reflectedVertex (1 / 10) n N :=
-  (normalizedVisit_eq_vertex hN).trans (reflectedVertex_eq_dantzig_vertex hN).symm
+endpoint point in the reflected path. -/
+theorem normalizedVisit_eq_reflectedEndpointPoint (hN : N < 2 ^ n) :
+    normalizedVisit (K := K) n N = reflectedEndpointPoint (1 / 10) n N :=
+  (normalizedVisit_eq_vertex hN).trans (reflectedEndpointPoint_eq_dantzig_vertex hN).symm
+
+namespace Chvatal
+
+open Cslib.Algorithms.Lean.Simplex.KleeMinty
+open DeformedCube
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {n : ℕ}
+
+/-- The last coordinate of the projected dictionary vertices strictly increases. -/
+theorem vertex_last_lt_of_lt {a b : ℕ} (hab : a < b) (hb : b < 2 ^ (n + 1)) :
+    vertex (K := K) (n + 1) a (Fin.last n) < vertex (K := K) (n + 1) b (Fin.last n) := by
+  have ha := hab.trans hb
+  have hmono := reflectedEndpointPoint_last_strictMono (tenth_pos (K := K)) tenth_lt_half n
+  simpa only [reflectedEndpointPoint_eq_dantzig_vertex ha, reflectedEndpointPoint_eq_dantzig_vertex hb] using
+    hmono (a := ⟨a, ha⟩) (b := ⟨b, hb⟩) hab
+
+theorem vertex_injective (n : ℕ) : Function.Injective (fun i : Fin (2 ^ n) => vertex (K := K) n i) := by
+  simpa only [reflectedEndpointPoint_eq_dantzig_vertex (Fin.isLt _)] using
+    reflectedEndpointPoint_injective (K := K) tenth_nonneg tenth_lt_half n
+
+/-- The cube's geometric vertices are exactly the projected indexed dictionaries.
+For the actual run from the slack start, see `NormalizedWorstCase.extreme_iff`. -/
+theorem mem_extremePoints_iff_indexed_vertex {y : Fin n → K} :
+    y ∈ (feasibleSet (1 / 10 : K) n).extremePoints K ↔
+      ∃ i : Fin (2 ^ n), vertex (K := K) n i = y := by
+  simpa only [reflectedEndpointPoint_eq_dantzig_vertex (Fin.isLt _)] using
+    mem_extremePoints_iff_reflectedEndpointPoint (x := y) tenth_nonneg tenth_lt_half
+
+@[simp] theorem vertex_zero (n : ℕ) : vertex (K := K) n 0 = 0 := by
+  rw [← reflectedEndpointPoint_eq_dantzig_vertex (Nat.two_pow_pos n), reflectedEndpointPoint_zero]
+
+end Chvatal
 
 end UWCommons.KleeMinty

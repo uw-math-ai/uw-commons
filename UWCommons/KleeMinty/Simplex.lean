@@ -5,7 +5,6 @@ public import UWCommons.KleeMinty.DictionaryFacets
 public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 import UWCommons.KleeMinty.FrontierEncoding
 import UWCommons.KleeMinty.ReflectedDictionary
-import UWCommons.KleeMinty.Simplex.FrontierPivot
 import UWCommons.KleeMinty.Vertices
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
 import UWCommons.KleeMinty.ScaledSimplex
@@ -56,7 +55,6 @@ quantify over the whole normalized feasible set.
 
 public section
 
-open UWCommons.Simplex (dantzigStep_pivot_facts)
 open Set Matrix Cslib.Algorithms.Lean.Simplex UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty
@@ -151,29 +149,6 @@ open Cslib.Algorithms.Lean.Simplex.KleeMinty
 
 variable {n N : ℕ}
 
-/-- The last coordinate of the projected dictionary vertices strictly increases. -/
-theorem vertex_last_lt_of_lt {a b : ℕ} (hab : a < b) (hb : b < 2 ^ (n + 1)) :
-    vertex (K := K) (n + 1) a (Fin.last n) < vertex (K := K) (n + 1) b (Fin.last n) := by
-  have ha := hab.trans hb
-  have hmono := reflectedVertex_last_strictMono (tenth_pos (K := K)) tenth_lt_half n
-  simpa only [reflectedVertex_eq_dantzig_vertex ha, reflectedVertex_eq_dantzig_vertex hb] using
-    hmono (a := ⟨a, ha⟩) (b := ⟨b, hb⟩) hab
-
-theorem vertex_injective (n : ℕ) : Function.Injective (fun i : Fin (2 ^ n) => vertex (K := K) n i) := by
-  simpa only [reflectedVertex_eq_dantzig_vertex (Fin.isLt _)] using
-    reflectedVertex_injective (K := K) tenth_nonneg tenth_lt_half n
-
-/-- The cube's geometric vertices are exactly the projected indexed dictionaries.
-For the actual run from the slack start, see `NormalizedWorstCase.extreme_iff`. -/
-theorem mem_extremePoints_iff_indexed_vertex {y : Fin n → K} :
-    y ∈ (feasibleSet (1 / 10 : K) n).extremePoints K ↔
-      ∃ i : Fin (2 ^ n), vertex (K := K) n i = y := by
-  simpa only [reflectedVertex_eq_dantzig_vertex (Fin.isLt _)] using
-    mem_extremePoints_iff_reflectedVertex (x := y) tenth_nonneg tenth_lt_half
-
-@[simp] theorem vertex_zero (n : ℕ) : vertex (K := K) n 0 = 0 := by
-  rw [← reflectedVertex_eq_dantzig_vertex (Nat.two_pow_pos n), reflectedVertex_zero]
-
 /-- An actual step before the terminal dictionary is a pivot to the next geometric vertex. -/
 theorem dantzigStep_edge (hN : N < 2 ^ n - 1) :
     ∃ r s, (vertexDictionary (K := K) n N).dantzigStep = .pivot r s ∧
@@ -181,9 +156,9 @@ theorem dantzigStep_edge (hN : N < 2 ^ n - 1) :
       Adjacent (1 / 10) (vertex (K := K) n N) (vertex (K := K) n (N + 1)) := by
   obtain ⟨r, s, hs, hp⟩ := dantzigStep_dict (K := K) hN
   refine ⟨r, s, hs, hp, ?_⟩
-  rw [← reflectedVertex_eq_dantzig_vertex (by omega : N < 2 ^ n),
-    ← reflectedVertex_eq_dantzig_vertex (by omega : N + 1 < 2 ^ n)]
-  exact adjacent_reflectedVertex_succ tenth_nonneg tenth_lt_half hN
+  rw [← reflectedEndpointPoint_eq_dantzig_vertex (by omega : N < 2 ^ n),
+    ← reflectedEndpointPoint_eq_dantzig_vertex (by omega : N + 1 < 2 ^ n)]
+  exact adjacent_reflectedEndpointPoint_succ tenth_nonneg tenth_lt_half hN
 
 /-- When the selected step is the supplied pivot, it reaches the next indexed
 dictionary and traverses a geometric edge. -/
@@ -205,25 +180,6 @@ theorem dantzigStep_at_first_zero_bit (hN : N < 2 ^ n) {i : Fin n}
   exact ⟨dantzigStep_dict_eq_pivot_endpointVariables hN hi hfirst,
     reflectedChoices_succ_of_lowest_zero hi hfirst⟩
 
-/-- The selected dictionary ray traverses the geometric edge up to the ratio of its leaving
-row. The ratio is strictly positive for every pivot on this trajectory. -/
-theorem dantzigStep_sweeps_edge (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
-    (hstep : (vertexDictionary (K := K) n N).dantzigStep = .pivot r s) :
-    0 < (vertexDictionary (K := K) n N).ratio s r ∧
-      segment K (vertex (K := K) n N) (vertex (K := K) n (N + 1)) =
-        dictionaryRayPoint (vertexDictionary (K := K) n N) s '' Icc 0 ((vertexDictionary (K := K) n N).ratio s r) := by
-  obtain ⟨hp, hadj⟩ := pivot_eq_next_and_adjacent hN hstep
-  obtain ⟨hs, _, _, _, hr, hc, _ , _⟩ := dantzigStep_pivot_facts hstep
-  have hfeas := feasible_dict (K := K) (n := n) N
-  refine ⟨lt_of_le_of_ne ((vertexDictionary (K := K) n N).ratio_nonneg hfeas hr hc) ?_, ?_⟩
-  · intro hzero
-    have heq := dictionaryPoint_pivot hr hs hc.ne
-    rw [hp, ← hzero, dictionaryRayPoint_zero] at heq
-    exact hadj.1 heq.symm
-  · have hsegment := segment_dictionaryPoint_dantzigPivot hfeas hstep
-    rw [hp] at hsegment
-    exact hsegment
-
 /-- The selected ratio is positive and strictly smaller than that of every
 other limiting basic row. -/
 theorem dantzigStep_strictly_minimizes_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
@@ -237,6 +193,20 @@ theorem dantzigStep_strictly_minimizes_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n 
   rw [hl] at hleave
   obtain rfl := Option.some.inj hleave
   exact ⟨hpos, hmin⟩
+
+/-- The selected dictionary ray traverses the geometric edge up to the ratio of its leaving
+row. The ratio is strictly positive for every pivot on this trajectory. -/
+theorem dantzigStep_sweeps_edge (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
+    (hstep : (vertexDictionary (K := K) n N).dantzigStep = .pivot r s) :
+    0 < (vertexDictionary (K := K) n N).ratio s r ∧
+      segment K (vertex (K := K) n N) (vertex (K := K) n (N + 1)) =
+        dictionaryRayPoint (vertexDictionary (K := K) n N) s '' Icc 0 ((vertexDictionary (K := K) n N).ratio s r) := by
+  obtain ⟨hp, _⟩ := pivot_eq_next_and_adjacent hN hstep
+  have hfeas := feasible_dict (K := K) (n := n) N
+  refine ⟨(dantzigStep_strictly_minimizes_ratio hN hstep).1, ?_⟩
+  have hsegment := segment_dictionaryPoint_dantzigPivot hfeas hstep
+  rw [hp] at hsegment
+  exact hsegment
 
 /-- Distinct nonbasic variables have distinct absolute reduced costs. -/
 theorem objCoeff_abs_injective_on_nonbasic {u v : Fin (n + n)}
@@ -256,7 +226,9 @@ private theorem dantzigStep_strictly_maximizes_objCoeff {r s : Fin (n + n)}
     let D := vertexDictionary (K := K) n N
     s ∉ D.basis ∧ 0 < D.objCoeff s ∧
       ∀ u ∉ D.basis, u ≠ s → D.objCoeff u < D.objCoeff s := by
-  obtain ⟨hs, hpos, hmax, _, _, _, _, _⟩ := dantzigStep_pivot_facts hstep
+  obtain ⟨he, _⟩ := (vertexDictionary (K := K) n N).dantzigStep_eq_pivot_iff.mp hstep
+  obtain ⟨hs, hpos, hmax, _⟩ :=
+    (vertexDictionary (K := K) n N).dantzigEntering_eq_some_iff.mp he
   refine ⟨hs, hpos, fun u hu hne => (hmax u hu).lt_of_ne fun heq => hne ?_⟩
   exact objCoeff_abs_injective_on_nonbasic hu hs (congrArg abs heq)
 
@@ -328,7 +300,10 @@ theorem dantzigStep_entering_eq_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
     liftDictionary (vertex (K := K) n (N + 1)) s =
       (vertexDictionary (K := K) n N).ratio s r := by
   obtain ⟨hp, _⟩ := pivot_eq_next_and_adjacent hN hstep
-  obtain ⟨hs, _, _, _, hr, hc, _ , _⟩ := dantzigStep_pivot_facts hstep
+  obtain ⟨he, hl⟩ := (vertexDictionary (K := K) n N).dantzigStep_eq_pivot_iff.mp hstep
+  have hs := ((vertexDictionary (K := K) n N).dantzigEntering_eq_some_iff.mp he).1
+  have hleave := (vertexDictionary (K := K) n N).blandLeaving_eq_some_iff.mp hl
+  obtain ⟨hr, hc, _, _⟩ := hleave
   have hD : (initialDictionary (K := K) n).Equivalent (vertexDictionary (K := K) n N) :=
     equivalent_vertexDictionary (by omega)
   have heq := dictionaryPoint_pivot hr hs hc.ne
@@ -351,8 +326,8 @@ private theorem vertex_symmetric_simplex_step {N : ℕ} (hN : N < 2 ^ (n + 1) - 
     IsStrictSimplexStep P (-objective) dictionaryFacetVariable
       (vertex (K := K) (n + 1) (N + 1)) (vertex (K := K) (n + 1) N) := by
   have h := reflected_symmetric_simplex_step (tenth_pos (K := K)) tenth_lt_half hN
-  rw [← dictionaryFacetVariable_eq_reflected, reflectedVertex_eq_dantzig_vertex (by omega : N < 2 ^ (n + 1)),
-    reflectedVertex_eq_dantzig_vertex (by omega : N + 1 < 2 ^ (n + 1))] at h
+  rw [← dictionaryFacetVariable_eq_reflected, reflectedEndpointPoint_eq_dantzig_vertex (by omega : N < 2 ^ (n + 1)),
+    reflectedEndpointPoint_eq_dantzig_vertex (by omega : N + 1 < 2 ^ (n + 1))] at h
   exact h
 
 /-- The selected dictionary pivot is a strict simplex step with the lifted
@@ -430,7 +405,8 @@ theorem dantzigStep_strictly_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^
           nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) u y <
             nonbasicGradient (vertexDictionary (K := K) (n + 1) N) (Fin.last n) s
               (vertex (K := K) (n + 1) (N + 1)) := by
-  have hs := (dantzigStep_pivot_facts hstep).1
+  have he := ((vertexDictionary (K := K) (n + 1) N).dantzigStep_eq_pivot_iff.mp hstep).1
+  have hs := ((vertexDictionary (K := K) (n + 1) N).dantzigEntering_eq_some_iff.mp he).1
   have hspos := dantzigStep_entering_pos hN hstep
   have hN' : N < 2 ^ (n + 1) := by omega
   have hadj := (pivot_eq_next_and_adjacent hN hstep).2
@@ -458,7 +434,8 @@ theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) 
   obtain ⟨hspos, _, hmax⟩ := dantzigStep_strictly_maximizes_nonbasic_gradient hN hstep
   refine ⟨hspos, fun y hy u hu hup => ?_⟩
   obtain rfl | hne := eq_or_ne y (vertex (K := K) (n + 1) (N + 1))
-  · have hs := (dantzigStep_pivot_facts hstep).1
+  · have he := ((vertexDictionary (K := K) (n + 1) N).dantzigStep_eq_pivot_iff.mp hstep).1
+    have hs := ((vertexDictionary (K := K) (n + 1) N).dantzigEntering_eq_some_iff.mp he).1
     obtain rfl : u = s := (adjacent_vertex_unique_nonbasic_pos (by omega) hy).unique ⟨hu, hup⟩ ⟨hs, hspos⟩
     exact le_rfl
   · exact (hmax hy hne u hu hup).le
@@ -467,8 +444,8 @@ theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) 
 Its uniqueness as a maximizer is recorded by `NormalizedWorstCase.unique_optimum`. -/
 theorem vertex_terminal_eq_lastUnit (n : ℕ) :
     vertex (K := K) (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
-  rw [← reflectedVertex_eq_dantzig_vertex (Nat.sub_lt (Nat.two_pow_pos _) Nat.one_pos)]
-  exact reflectedVertex_terminal (1 / 10) n
+  rw [← reflectedEndpointPoint_eq_dantzig_vertex (Nat.sub_lt (Nat.two_pow_pos _) Nat.one_pos)]
+  exact reflectedEndpointPoint_terminal (1 / 10) n
 
 /-- The normalized objective attains one at the final dictionary. -/
 theorem vertex_terminal_last (n : ℕ) : vertex (K := K) (n + 1) (2 ^ (n + 1) - 1) (Fin.last n) = 1 := by
@@ -573,11 +550,11 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
 
 private theorem normalizedVisit_eq_reflectedPath (n : ℕ) :
     (fun i : Fin (2 ^ (n + 1) - 1 + 1) => normalizedVisit (K := K) (n + 1) i) =
-      (fun i : Fin (2 ^ (n + 1) - 1 + 1) => reflectedVertex (1 / 10 : K) (n + 1) i) := by
+      (fun i : Fin (2 ^ (n + 1) - 1 + 1) => reflectedEndpointPoint (1 / 10 : K) (n + 1) i) := by
   funext i
   have hi := i.isLt
   have hpos := Nat.two_pow_pos (n + 1)
-  exact normalizedVisit_eq_reflectedVertex (by omega)
+  exact normalizedVisit_eq_reflectedEndpointPoint (by omega)
 
 /-- The projection of Frontier's Dantzig run is a strict Hamiltonian simplex path.
 The feasible region, affine objective and facet variables are those of the

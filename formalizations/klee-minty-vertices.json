@@ -77,32 +77,32 @@
         },
         {
           "reference": "§4, pp. 163–164, and the reflected order (31), §7, p. 173. In the lower half the prefix visits the preceding cube in forward order.",
-          "declaration": "UWCommons.KleeMinty.reflectedVertex_lower_half_castSucc",
+          "declaration": "UWCommons.KleeMinty.reflectedEndpointPoint_lower_half_castSucc",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
           "reference": "§4, pp. 163–164, and the reflected order (31), §7, p. 173. In the upper half the prefix visits the preceding cube in reverse order.",
-          "declaration": "UWCommons.KleeMinty.reflectedVertex_upper_half_castSucc",
+          "declaration": "UWCommons.KleeMinty.reflectedEndpointPoint_upper_half_castSucc",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
           "reference": "§4, pp. 163–164, and the reflected order (31), §7, p. 173. The lower lift appends ε times the final coordinate of the prefix.",
-          "declaration": "UWCommons.KleeMinty.reflectedVertex_lower_half_last",
+          "declaration": "UWCommons.KleeMinty.reflectedEndpointPoint_lower_half_last",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
           "reference": "§4, pp. 163–164, and the reflected order (31), §7, p. 173. The upper lift appends one minus ε times the final coordinate of the reflected prefix.",
-          "declaration": "UWCommons.KleeMinty.reflectedVertex_upper_half_last",
+          "declaration": "UWCommons.KleeMinty.reflectedEndpointPoint_upper_half_last",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
           "reference": "§4, p. 163. The reflected endpoint table for the deformed square. These entries are distinct vertices for 0 ≤ ε < 1/2.",
-          "declaration": "UWCommons.KleeMinty.reflectedVertex_two",
+          "declaration": "UWCommons.KleeMinty.reflectedEndpointPoint_two",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
           "reference": "§4, p. 163. The reflected endpoint table for the deformed 3-cube. These entries are distinct vertices for 0 ≤ ε < 1/2.",
-          "declaration": "UWCommons.KleeMinty.reflectedVertex_three",
+          "declaration": "UWCommons.KleeMinty.reflectedEndpointPoint_three",
           "file": "UWCommons/KleeMinty/ReflectedPath.lean"
         },
         {
@@ -323,7 +323,7 @@
         },
         {
           "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's KleeMinty.dict and KleeMinty.mem_dict_basis. Each indexed dictionary projects to the corresponding reflected vertex, matching the reflected order of Klee–Minty (31), p. 173.",
-          "declaration": "UWCommons.KleeMinty.reflectedVertex_eq_dantzig_vertex",
+          "declaration": "UWCommons.KleeMinty.reflectedEndpointPoint_eq_dantzig_vertex",
           "file": "UWCommons/KleeMinty/ReflectedTrajectory.lean"
         },
         {

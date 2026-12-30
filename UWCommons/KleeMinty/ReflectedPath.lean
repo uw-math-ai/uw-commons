@@ -44,16 +44,17 @@ private theorem lowerEndpoint_lt_upperEndpoint_of_two (hε₀ : 0 ≤ ε) (hε :
   change ε * a < 1 - ε * b
   linarith
 
-/-- The vertex in the reflected order at index `N`, with arbitrary deformation parameter. -/
-@[expose] def reflectedVertex (ε : K) (n N : ℕ) : Fin n → K :=
+/-- The endpoint point in the reflected order at index `N`. It is a geometric vertex
+when `0 ≤ ε < 1 / 2`, as certified by `reflectedVertexEquiv`. -/
+@[expose] def reflectedEndpointPoint (ε : K) (n N : ℕ) : Fin n → K :=
   endpointPointOver ε (reflectedChoices n N)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- Reversing the reflected order is the last-coordinate reflection. -/
-theorem reflectedVertex_reverse {N : ℕ} (hN : N < 2 ^ (n + 1)) :
-    reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1 - N) =
-      reflectLast (reflectedVertex ε (n + 1) N) := by
-  rw [reflectedVertex, reflectedChoices_reverse hN, reflectedVertex, reflectLast_endpointPoint]
+theorem reflectedEndpointPoint_reverse {N : ℕ} (hN : N < 2 ^ (n + 1)) :
+    reflectedEndpointPoint ε (n + 1) (2 ^ (n + 1) - 1 - N) =
+      reflectLast (reflectedEndpointPoint ε (n + 1) N) := by
+  rw [reflectedEndpointPoint, reflectedChoices_reverse hN, reflectedEndpointPoint, reflectLast_endpointPoint]
 
 private theorem choices_castSucc_upper_half {N : ℕ} (hN : N < 2 ^ (n + 1)) (i : Fin n) :
     reflectedChoices (n + 1) N i.castSucc = reflectedChoices n (2 ^ (n + 1) - (N + 1)) i := by
@@ -64,60 +65,67 @@ private theorem choices_castSucc_upper_half {N : ℕ} (hN : N < 2 ^ (n + 1)) (i 
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- In the lower half of the reflected path the prefix is the previous path in forward order. -/
-theorem reflectedVertex_lower_half_castSucc (N : ℕ) (i : Fin n) :
-    reflectedVertex ε (n + 1) N i.castSucc = reflectedVertex ε n N i := by
-  rw [reflectedVertex, reflectedVertex, endpointPoint_castSucc]
+theorem reflectedEndpointPoint_lower_half_castSucc (N : ℕ) (i : Fin n) :
+    reflectedEndpointPoint ε (n + 1) N i.castSucc = reflectedEndpointPoint ε n N i := by
+  rw [reflectedEndpointPoint, reflectedEndpointPoint, endpointPoint_castSucc]
   rfl
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- In the upper half the prefix is the previous path in reverse order. -/
-theorem reflectedVertex_upper_half_castSucc {N : ℕ} (hN : N < 2 ^ (n + 1)) (i : Fin n) :
-    reflectedVertex ε (n + 1) N i.castSucc =
-      reflectedVertex ε n (2 ^ (n + 1) - (N + 1)) i := by
+theorem reflectedEndpointPoint_upper_half_castSucc {N : ℕ} (hN : N < 2 ^ (n + 1)) (i : Fin n) :
+    reflectedEndpointPoint ε (n + 1) N i.castSucc =
+      reflectedEndpointPoint ε n (2 ^ (n + 1) - (N + 1)) i := by
   have h : reflectedChoices (n + 1) N ∘ Fin.castSucc =
       reflectedChoices n (2 ^ (n + 1) - (N + 1)) := funext (choices_castSucc_upper_half hN)
-  rw [reflectedVertex, reflectedVertex, endpointPoint_castSucc, h]
+  rw [reflectedEndpointPoint, reflectedEndpointPoint, endpointPoint_castSucc, h]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The appended lower-half coordinate is the previous final coordinate multiplied by `ε`. -/
-theorem reflectedVertex_lower_half_last {N : ℕ} (hN : N < 2 ^ (n + 1)) :
-    reflectedVertex ε (n + 2) N (Fin.last (n + 1)) =
-      ε * reflectedVertex ε (n + 1) N (Fin.last n) := by
-  rw [reflectedVertex, ← Fin.succ_last, endpointPointOver_succ, Fin.succ_last,
-    choices_last_lower_half hN, ite_eq_right Bool.false_ne_true, lowerEndpointOver, ← reflectedVertex,
-    reflectedVertex_lower_half_castSucc]
+theorem reflectedEndpointPoint_lower_half_last {N : ℕ} (hN : N < 2 ^ (n + 1)) :
+    reflectedEndpointPoint ε (n + 2) N (Fin.last (n + 1)) =
+      ε * reflectedEndpointPoint ε (n + 1) N (Fin.last n) := by
+  rw [reflectedEndpointPoint, ← Fin.succ_last, endpointPointOver_succ, Fin.succ_last,
+    choices_last_lower_half hN, ite_eq_right Bool.false_ne_true, lowerEndpointOver, ← reflectedEndpointPoint,
+    reflectedEndpointPoint_lower_half_castSucc]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The appended upper-half coordinate is one minus `ε` times the final coordinate
 of the reflected prefix. -/
-theorem reflectedVertex_upper_half_last {N : ℕ} (hlo : 2 ^ (n + 1) ≤ N) (hhi : N < 2 ^ (n + 2)) :
-    reflectedVertex ε (n + 2) N (Fin.last (n + 1)) =
-      1 - ε * reflectedVertex ε (n + 1) (2 ^ (n + 2) - (N + 1)) (Fin.last n) := by
-  rw [reflectedVertex, ← Fin.succ_last, endpointPointOver_succ, Fin.succ_last,
-    choices_last_upper_half hlo hhi, ite_eq_left rfl, upperEndpointOver, lowerEndpointOver, ← reflectedVertex,
-    reflectedVertex_upper_half_castSucc hhi]
+theorem reflectedEndpointPoint_upper_half_last {N : ℕ} (hlo : 2 ^ (n + 1) ≤ N) (hhi : N < 2 ^ (n + 2)) :
+    reflectedEndpointPoint ε (n + 2) N (Fin.last (n + 1)) =
+      1 - ε * reflectedEndpointPoint ε (n + 1) (2 ^ (n + 2) - (N + 1)) (Fin.last n) := by
+  rw [reflectedEndpointPoint, ← Fin.succ_last, endpointPointOver_succ, Fin.succ_last,
+    choices_last_upper_half hlo hhi, ite_eq_left rfl, upperEndpointOver, lowerEndpointOver, ← reflectedEndpointPoint,
+    reflectedEndpointPoint_upper_half_castSucc hhi]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- The reflected vertex at index zero is the origin in every dimension. -/
-theorem reflectedVertex_zero (ε : K) (n : ℕ) : reflectedVertex ε n 0 = 0 := by
+/-- The reflected endpoint point at index zero is the origin in every dimension. -/
+theorem reflectedEndpointPoint_zero (ε : K) (n : ℕ) : reflectedEndpointPoint ε n 0 = 0 := by
   symm
   apply eq_endpointPoint_of_eq_bound
   intro i
   simp [reflectedChoices]
 
-/-- The Gray-code indices parametrize the geometric vertices of the cube. -/
+/-- For `0 ≤ ε < 1 / 2`, the Gray-code indices parametrize the geometric vertices
+through the endpoint construction. -/
 noncomputable def reflectedVertexEquiv (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
     Fin (2 ^ n) ≃ (feasibleSet ε n).extremePoints K :=
   (Equiv.ofBijective _ (reflectedChoices_bijective n)).trans (endpointVertexEquiv hε₀ hε)
 
 @[simp] theorem reflectedVertexEquiv_apply_val (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
     (i : Fin (2 ^ n)) :
-    (reflectedVertexEquiv hε₀ hε n i).val = reflectedVertex ε n i := by
-  simp [reflectedVertexEquiv, reflectedVertex]
+    (reflectedVertexEquiv hε₀ hε n i).val = reflectedEndpointPoint ε n i := by
+  simp [reflectedVertexEquiv, reflectedEndpointPoint]
+
+theorem reflectedEndpointPoint_mem_extremePoints (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2)
+    (i : Fin (2 ^ n)) :
+    reflectedEndpointPoint ε n i ∈ (feasibleSet ε n).extremePoints K := by
+  rw [← reflectedVertexEquiv_apply_val hε₀ hε i]
+  exact (reflectedVertexEquiv hε₀ hε n i).property
 
 /-- Every geometric vertex is covered by the reflected sequence. -/
-theorem mem_extremePoints_iff_reflectedVertex (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → K} :
-    x ∈ (feasibleSet ε n).extremePoints K ↔ ∃ i : Fin (2 ^ n), reflectedVertex ε n i = x := by
+theorem mem_extremePoints_iff_reflectedEndpointPoint (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {x : Fin n → K} :
+    x ∈ (feasibleSet ε n).extremePoints K ↔ ∃ i : Fin (2 ^ n), reflectedEndpointPoint ε n i = x := by
   constructor
   · intro hx
     obtain ⟨i, hi⟩ := (reflectedVertexEquiv hε₀ hε n).surjective ⟨x, hx⟩
@@ -126,33 +134,33 @@ theorem mem_extremePoints_iff_reflectedVertex (hε₀ : 0 ≤ ε) (hε : ε < 1 
     rw [← reflectedVertexEquiv_apply_val hε₀ hε i]
     exact (reflectedVertexEquiv hε₀ hε n i).property
 
-theorem reflectedVertex_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
-    Function.Injective (fun i : Fin (2 ^ n) => reflectedVertex ε n i) := by
+theorem reflectedEndpointPoint_injective (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (n : ℕ) :
+    Function.Injective (fun i : Fin (2 ^ n) => reflectedEndpointPoint ε n i) := by
   intro a b h
   apply (reflectedVertexEquiv hε₀ hε n).injective
   exact Subtype.ext (by simpa only [reflectedVertexEquiv_apply_val] using h)
 
-/-- Consecutive reflected vertices are joined by a geometric edge for every allowed deformation. -/
-theorem adjacent_reflectedVertex_succ (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {N : ℕ}
-    (hN : N < 2 ^ n - 1) : Adjacent ε (reflectedVertex ε n N) (reflectedVertex ε n (N + 1)) := by
+/-- Consecutive reflected endpoint points are joined by a geometric edge for every allowed deformation. -/
+theorem adjacent_reflectedEndpointPoint_succ (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) {N : ℕ}
+    (hN : N < 2 ^ n - 1) : Adjacent ε (reflectedEndpointPoint ε n N) (reflectedEndpointPoint ε n (N + 1)) := by
   obtain ⟨i, hi, hfirst⟩ := exists_lowest_zero hN
-  rw [reflectedVertex, reflectedVertex, adjacent_endpointPoint_iff hε₀ hε,
+  rw [reflectedEndpointPoint, reflectedEndpointPoint, adjacent_endpointPoint_iff hε₀ hε,
     reflectedChoices_succ_of_lowest_zero hi hfirst]
   exact ⟨i, by simp, fun j hj => (Function.update_of_ne hj _ _).symm⟩
 
 /-- The last coordinate strictly increases along the entire reflected path. -/
-theorem reflectedVertex_last_strictMono (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ) :
-    StrictMono (fun i : Fin (2 ^ (n + 1)) => reflectedVertex ε (n + 1) i (Fin.last n)) := by
+theorem reflectedEndpointPoint_last_strictMono (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ) :
+    StrictMono (fun i : Fin (2 ^ (n + 1)) => reflectedEndpointPoint ε (n + 1) i (Fin.last n)) := by
   induction n with
   | zero =>
     intro a b hab
     have ha : (a : ℕ) = 0 := by have := b.isLt; omega
     have hb : (b : ℕ) = 1 := by have := b.isLt; omega
-    change reflectedVertex ε 1 (a : ℕ) 0 < reflectedVertex ε 1 (b : ℕ) 0
+    change reflectedEndpointPoint ε 1 (a : ℕ) 0 < reflectedEndpointPoint ε 1 (b : ℕ) 0
     have hchoice : reflectedChoices 1 1 0 = true := by
       rw [reflectedChoices, grayCode_one]
       decide
-    rw [ha, hb, reflectedVertex_zero, Pi.zero_apply, reflectedVertex, endpointPointOver_zero, hchoice]
+    rw [ha, hb, reflectedEndpointPoint_zero, Pi.zero_apply, reflectedEndpointPoint, endpointPointOver_zero, hchoice]
     exact zero_lt_one
   | succ n ih =>
     intro a b hab
@@ -160,21 +168,21 @@ theorem reflectedVertex_last_strictMono (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n 
     have ha := a.isLt
     have hb := b.isLt
     have hpow : 2 ^ (n + 2) = 2 * 2 ^ (n + 1) := pow_succ' _ _
-    change reflectedVertex ε (n + 2) a (Fin.last (n + 1)) <
-      reflectedVertex ε (n + 2) b (Fin.last (n + 1))
+    change reflectedEndpointPoint ε (n + 2) a (Fin.last (n + 1)) <
+      reflectedEndpointPoint ε (n + 2) b (Fin.last (n + 1))
     by_cases hlo : (b : ℕ) < 2 ^ (n + 1)
     · have hal := hab'.trans hlo
-      rw [reflectedVertex_lower_half_last hal, reflectedVertex_lower_half_last hlo]
+      rw [reflectedEndpointPoint_lower_half_last hal, reflectedEndpointPoint_lower_half_last hlo]
       exact mul_lt_mul_of_pos_left (ih (a := ⟨a, hal⟩) (b := ⟨b, hlo⟩) hab') hε₀
     · have hbl : 2 ^ (n + 1) ≤ (b : ℕ) := Nat.le_of_not_gt hlo
-      rw [reflectedVertex_upper_half_last hbl hb]
+      rw [reflectedEndpointPoint_upper_half_last hbl hb]
       by_cases hal : (a : ℕ) < 2 ^ (n + 1)
-      · rw [reflectedVertex_lower_half_last hal]
+      · rw [reflectedEndpointPoint_lower_half_last hal]
         exact lowerEndpoint_lt_upperEndpoint_of_two hε₀.le hε
           (endpointPoint_mem_unitInterval_of_lt_half hε₀.le hε _ _)
           (endpointPoint_mem_unitInterval_of_lt_half hε₀.le hε _ _)
       · have hau : 2 ^ (n + 1) ≤ (a : ℕ) := Nat.le_of_not_gt hal
-        rw [reflectedVertex_upper_half_last hau ha]
+        rw [reflectedEndpointPoint_upper_half_last hau ha]
         let i : Fin (2 ^ (n + 1)) := ⟨2 ^ (n + 2) - ((b : ℕ) + 1), by omega⟩
         let j : Fin (2 ^ (n + 1)) := ⟨2 ^ (n + 2) - ((a : ℕ) + 1), by omega⟩
         have hij : i < j := by change (i : ℕ) < (j : ℕ); dsimp [i, j]; omega
@@ -182,10 +190,10 @@ theorem reflectedVertex_last_strictMono (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n 
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The last point of the reflected enumeration is the final unit vector for every deformation. -/
-theorem reflectedVertex_terminal (ε : K) (n : ℕ) :
-    reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
-  have h := reflectedVertex_reverse (ε := ε) (n := n) (N := 0) (Nat.two_pow_pos _)
-  rw [Nat.sub_zero, reflectedVertex_zero] at h
+theorem reflectedEndpointPoint_terminal (ε : K) (n : ℕ) :
+    reflectedEndpointPoint ε (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
+  have h := reflectedEndpointPoint_reverse (ε := ε) (n := n) (N := 0) (Nat.two_pow_pos _)
+  rw [Nat.sub_zero, reflectedEndpointPoint_zero] at h
   rw [h]
   funext i
   induction i using Fin.lastCases with
@@ -197,18 +205,18 @@ theorem reflectedVertex_terminal (ε : K) (n : ℕ) :
 the last unit vector and visit every vertex once. -/
 theorem reflected_hamiltonian_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ) :
     (∀ x : Fin (n + 1) → K, x ∈ (feasibleSet ε (n + 1)).extremePoints K ↔
-      ∃! k : Fin (2 ^ (n + 1)), reflectedVertex ε (n + 1) k = x) ∧
+      ∃! k : Fin (2 ^ (n + 1)), reflectedEndpointPoint ε (n + 1) k = x) ∧
     (∀ k < 2 ^ (n + 1) - 1,
-      Adjacent ε (reflectedVertex ε (n + 1) k) (reflectedVertex ε (n + 1) (k + 1))) ∧
-    StrictMono (fun i : Fin (2 ^ (n + 1)) => reflectedVertex ε (n + 1) i (Fin.last n)) ∧
-    reflectedVertex ε (n + 1) 0 = 0 ∧
-    reflectedVertex ε (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
-  refine ⟨?_, fun _ hk => adjacent_reflectedVertex_succ hε₀.le hε hk,
-    reflectedVertex_last_strictMono hε₀ hε n, reflectedVertex_zero ε (n + 1),
-    reflectedVertex_terminal ε n⟩
+      Adjacent ε (reflectedEndpointPoint ε (n + 1) k) (reflectedEndpointPoint ε (n + 1) (k + 1))) ∧
+    StrictMono (fun i : Fin (2 ^ (n + 1)) => reflectedEndpointPoint ε (n + 1) i (Fin.last n)) ∧
+    reflectedEndpointPoint ε (n + 1) 0 = 0 ∧
+    reflectedEndpointPoint ε (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
+  refine ⟨?_, fun _ hk => adjacent_reflectedEndpointPoint_succ hε₀.le hε hk,
+    reflectedEndpointPoint_last_strictMono hε₀ hε n, reflectedEndpointPoint_zero ε (n + 1),
+    reflectedEndpointPoint_terminal ε n⟩
   intro x
-  rw [mem_extremePoints_iff_reflectedVertex hε₀.le hε]
-  exact ⟨fun ⟨i, hi⟩ => ⟨i, hi, fun j hj => reflectedVertex_injective hε₀.le hε _ (hj.trans hi.symm)⟩,
+  rw [mem_extremePoints_iff_reflectedEndpointPoint hε₀.le hε]
+  exact ⟨fun ⟨i, hi⟩ => ⟨i, hi, fun j hj => reflectedEndpointPoint_injective hε₀.le hε _ (hj.trans hi.symm)⟩,
     ExistsUnique.exists⟩
 
 /-- The maximum length of an increasing edge
@@ -218,43 +226,43 @@ theorem isGreatest_increasingEdgePath_length (hε₀ : 0 < ε) (hε : ε < 1 / 2
         (p : Fin (k + 1) → Fin (n + 1) → K), IncreasingEdgePath ε objective p}
       (2 ^ (n + 1) - 1) := by
   have hcount : 2 ^ (n + 1) - 1 + 1 = 2 ^ (n + 1) := Nat.sub_add_cancel Nat.one_le_two_pow
-  refine ⟨⟨LinearMap.proj (Fin.last n), fun i => reflectedVertex ε (n + 1) i, ?_⟩, ?_⟩
-  · refine ⟨fun i => (mem_extremePoints_iff_reflectedVertex hε₀.le hε).mpr
+  refine ⟨⟨LinearMap.proj (Fin.last n), fun i => reflectedEndpointPoint ε (n + 1) i, ?_⟩, ?_⟩
+  · refine ⟨fun i => (mem_extremePoints_iff_reflectedEndpointPoint hε₀.le hε).mpr
       ⟨Fin.cast hcount i, rfl⟩, ?_, ?_⟩
     · intro i j hij
-      change reflectedVertex ε (n + 1) i (Fin.last n) < reflectedVertex ε (n + 1) j (Fin.last n)
+      change reflectedEndpointPoint ε (n + 1) i (Fin.last n) < reflectedEndpointPoint ε (n + 1) j (Fin.last n)
       have hcast : Fin.cast hcount i < Fin.cast hcount j := hij
-      exact reflectedVertex_last_strictMono hε₀ hε n (a := Fin.cast hcount i)
+      exact reflectedEndpointPoint_last_strictMono hε₀ hε n (a := Fin.cast hcount i)
         (b := Fin.cast hcount j) hcast
     · intro i
-      change Adjacent ε (reflectedVertex ε (n + 1) i) (reflectedVertex ε (n + 1) (i.val + 1))
-      exact adjacent_reflectedVertex_succ hε₀.le hε i.isLt
+      change Adjacent ε (reflectedEndpointPoint ε (n + 1) i) (reflectedEndpointPoint ε (n + 1) (i.val + 1))
+      exact adjacent_reflectedEndpointPoint_succ hε₀.le hε i.isLt
   · rintro k ⟨_, _, hp⟩
     exact hp.length_le hε₀.le hε
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The four endpoint entries in reflected order for the normalized square. -/
-theorem reflectedVertex_two (ε : K) :
-    (fun i : Fin 4 => reflectedVertex ε 2 i) =
+theorem reflectedEndpointPoint_two (ε : K) :
+    (fun i : Fin 4 => reflectedEndpointPoint ε 2 i) =
       ![![0, 0], ![1, ε], ![1, 1 - ε], ![0, 1]] := by
   funext i j
   refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun k => k.elim0) j) j
   all_goals
-    simp only [reflectedVertex, endpointPointOver_zero, endpointPointOver_succ,
+    simp only [reflectedEndpointPoint, endpointPointOver_zero, endpointPointOver_succ,
       Fin.castSucc_zero]
     fin_cases i <;> norm_num [reflectedChoices, grayCode_def,
       lowerEndpointOver, upperEndpointOver, Nat.testBit, Nat.shiftRight_eq_div_pow]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The eight endpoint entries in reflected order for the normalized three-dimensional cube. -/
-theorem reflectedVertex_three (ε : K) :
-    (fun i : Fin 8 => reflectedVertex ε 3 i) =
+theorem reflectedEndpointPoint_three (ε : K) :
+    (fun i : Fin 8 => reflectedEndpointPoint ε 3 i) =
       ![![0, 0, 0], ![1, ε, ε ^ 2], ![1, 1 - ε, ε * (1 - ε)], ![0, 1, ε],
         ![0, 1, 1 - ε], ![1, 1 - ε, 1 - ε * (1 - ε)], ![1, ε, 1 - ε ^ 2], ![0, 0, 1]] := by
   funext i j
   refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun k => Fin.cases ?_ (fun l => l.elim0) k) j) j
   all_goals
-    simp only [reflectedVertex, endpointPointOver_zero, endpointPointOver_succ,
+    simp only [reflectedEndpointPoint, endpointPointOver_zero, endpointPointOver_succ,
       Fin.castSucc_zero, Fin.castSucc_succ]
     fin_cases i <;> norm_num [reflectedChoices, grayCode_def,
       lowerEndpointOver, upperEndpointOver, Nat.testBit, Nat.shiftRight_eq_div_pow, pow_two]

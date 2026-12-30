@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.Convex.Extreme
 public import UWCommons.KleeMinty.NormalizedDictionary
-import UWCommons.KleeMinty.Simplex.FrontierPivot
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.Tactic.Linarith
 import UWCommons.KleeMinty.Convex
@@ -19,7 +18,6 @@ equivalent dictionaries.
 
 public section
 
-open UWCommons.Simplex (dantzigStep_pivot_facts)
 open Set Cslib.Algorithms.Lean.Simplex
 
 namespace UWCommons.KleeMinty
@@ -75,7 +73,9 @@ theorem segment_dictionaryPoint_pivot (hD : D.Feasible) (hr : r ∈ D.basis) (hs
 theorem segment_dictionaryPoint_dantzigPivot (hD : D.Feasible) (hstep : D.dantzigStep = .pivot r s) :
     segment K (dictionaryPoint D) (dictionaryPoint (D.pivot r s)) =
       dictionaryRayPoint D s '' Icc 0 (D.ratio s r) := by
-  obtain ⟨hs, _, _, _, hr, hc, _ , _⟩ := dantzigStep_pivot_facts hstep
+  obtain ⟨he, hl⟩ := D.dantzigStep_eq_pivot_iff.mp hstep
+  have hs := (D.dantzigEntering_eq_some_iff.mp he).1
+  obtain ⟨hr, hc, _, _⟩ := D.blandLeaving_eq_some_iff.mp hl
   exact segment_dictionaryPoint_pivot hD hr hs hc
 
 /-- Lift the normalized line back to the dictionary. The entering variable has value
@@ -153,7 +153,9 @@ theorem feasible_dictionaryRayPoint_iff (hD : (initialDictionary n).Equivalent D
 theorem feasible_dictionaryRayPoint_dantzig_iff (hD : (initialDictionary n).Equivalent D)
     (hfeas : D.Feasible) (hstep : D.dantzigStep = .pivot r s) {t : K} :
     FeasibleOver (1 / 10) (dictionaryRayPoint D s t) ↔ t ∈ Icc 0 (D.ratio s r) := by
-  obtain ⟨hs, _, _, _, hr, hc, hmin, _⟩ := dantzigStep_pivot_facts hstep
+  obtain ⟨he, hl⟩ := D.dantzigStep_eq_pivot_iff.mp hstep
+  have hs := (D.dantzigEntering_eq_some_iff.mp he).1
+  obtain ⟨hr, hc, hmin, _⟩ := D.blandLeaving_eq_some_iff.mp hl
   exact feasible_dictionaryRayPoint_iff hD hfeas hs hr hc hmin
 
 /-- When all nonbasic variables except `s` vanish, the point is on the line of `s`.

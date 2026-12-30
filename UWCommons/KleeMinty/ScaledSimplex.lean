@@ -144,7 +144,7 @@ private theorem strictSimplexStep_reflected_first_improving (hε₀ : 0 < ε) (h
     (hi : N.val.testBit i = reverse) (hfirst : ∀ j < i.val, N.val.testBit j ≠ reverse) :
     let objective : (Fin (n + 1) → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
     IsStrictSimplexStep (feasibleSet ε (n + 1)) (if reverse then -objective else objective)
-      (scaledFacetVariable ε (reflectedFacetWeight ε)) (reflectedVertex ε (n + 1) N)
+      (scaledFacetVariable ε (reflectedFacetWeight ε)) (reflectedEndpointPoint ε (n + 1) N)
       (endpointPointOver ε
         (Function.update (reflectedChoices (n + 1) N) i (!reflectedChoices (n + 1) N i))) := by
   let a := reflectedChoices (n + 1) N
@@ -163,8 +163,8 @@ private theorem strictSimplexStep_reflected_first_improving (hε₀ : 0 < ε) (h
     let M := reflectedNeighborIndex N j
     have hM := reflectedChoices_neighborIndex N j
     have horder := lt_reflectedNeighborIndex_iff N j
-    have heq : reflectedVertex ε (n + 1) M = y j := congrArg (endpointPointOver ε) hM
-    have hmono := reflectedVertex_last_strictMono hε₀ hε n
+    have heq : reflectedEndpointPoint ε (n + 1) M = y j := congrArg (endpointPointOver ε) hM
+    have hmono := reflectedEndpointPoint_last_strictMono hε₀ hε n
     have hne : N ≠ M := by
       intro h
       change reflectedChoices (n + 1) M = _ at hM
@@ -178,8 +178,8 @@ private theorem strictSimplexStep_reflected_first_improving (hε₀ : 0 < ε) (h
       exact hmono.lt_iff_lt.trans horder
     · change 0 < -y j (Fin.last n) - -x (Fin.last n) ↔ _
       rw [sub_pos, neg_lt_neg_iff, ← heq]
-      change reflectedVertex ε (n + 1) M (Fin.last n) <
-        reflectedVertex ε (n + 1) N (Fin.last n) ↔ _
+      change reflectedEndpointPoint ε (n + 1) M (Fin.last n) <
+        reflectedEndpointPoint ε (n + 1) N (Fin.last n) ↔ _
       rw [hmono.lt_iff_lt]
       have hrev : M < N ↔ ¬ N < M :=
         ⟨fun h => h.not_gt, fun h => lt_of_le_of_ne (le_of_not_gt h) hne.symm⟩
@@ -217,8 +217,8 @@ theorem reflected_symmetric_simplex_step (hε₀ : 0 < ε) (hε : ε < 1 / 2)
     {N : ℕ} (hN : N < 2 ^ (n + 1) - 1) :
     let objective : (Fin (n + 1) → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
     let facetVar := scaledFacetVariable (n := n + 1) ε (reflectedFacetWeight ε)
-    let x := reflectedVertex ε (n + 1) N
-    let y := reflectedVertex ε (n + 1) (N + 1)
+    let x := reflectedEndpointPoint ε (n + 1) N
+    let y := reflectedEndpointPoint ε (n + 1) (N + 1)
     IsStrictSimplexStep (feasibleSet ε (n + 1)) objective facetVar x y ∧
       IsStrictSimplexStep (feasibleSet ε (n + 1)) (-objective) facetVar y x := by
   obtain ⟨i, hi, hfirst⟩ := exists_lowest_zero hN
@@ -249,15 +249,15 @@ The reverse steps with the same presentation are given by
 theorem reflected_hamiltonian_simplex_path (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ) :
     let d := n + 1
     let objective : (Fin d → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
-    let path : Fin (2 ^ d - 1 + 1) → Fin d → K := fun i => reflectedVertex ε d i
+    let path : Fin (2 ^ d - 1 + 1) → Fin d → K := fun i => reflectedEndpointPoint ε d i
     HamiltonianSimplexPath (feasibleSet ε d) objective
       (scaledFacetVariable ε (reflectedFacetWeight ε)) path := by
   let d := n + 1
   have hsize : 2 ^ d - 1 + 1 = 2 ^ d := Nat.sub_add_cancel Nat.one_le_two_pow
-  let path : Fin (2 ^ d - 1 + 1) → Fin d → K := fun i => reflectedVertex ε d i
+  let path : Fin (2 ^ d - 1 + 1) → Fin d → K := fun i => reflectedEndpointPoint ε d i
   have hvisit : range path = (feasibleSet ε d).extremePoints K := by
     ext x
-    rw [mem_extremePoints_iff_reflectedVertex hε₀.le hε]
+    rw [mem_extremePoints_iff_reflectedEndpointPoint hε₀.le hε]
     exact ⟨fun ⟨i, hi⟩ => ⟨Fin.cast hsize i, hi⟩, fun ⟨i, hi⟩ => ⟨Fin.cast hsize.symm i, hi⟩⟩
   refine
     { toSimplexPresentation := simplexPresentation_scaledFacetVariable hε₀.le hε (reflectedFacetWeight_pos hε₀)
@@ -271,7 +271,7 @@ one system of positive facet weights, in the sense of §7, p. 172. -/
 theorem reflected_symmetricSimplexPath (hε₀ : 0 < ε) (hε : ε < 1 / 2) (n : ℕ) :
     let d := n + 1
     let objective : (Fin d → K) →ᵃ[K] K := (LinearMap.proj (Fin.last n)).toAffineMap
-    let path : Fin (2 ^ d - 1 + 1) → Fin d → K := fun i => reflectedVertex ε d i
+    let path : Fin (2 ^ d - 1 + 1) → Fin d → K := fun i => reflectedEndpointPoint ε d i
     SymmetricSimplexPath (feasibleSet ε d) objective
       (scaledFacetVariable ε (reflectedFacetWeight ε)) path :=
   ⟨(reflected_hamiltonian_simplex_path hε₀ hε n).toGeometricSimplexPath,
