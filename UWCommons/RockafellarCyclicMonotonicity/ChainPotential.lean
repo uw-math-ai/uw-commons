@@ -89,6 +89,15 @@ noncomputable def rockafellarDualPotential (Γ : Set (E × StrongDual ℝ E))
   fun x ↦ -TauCeti.rockafellarPotential
     (TauCeti.pairingCost (evaluationPairing E)) Γ p x
 
+/-- A finite chain of points in `Γ` starting at `p`.
+
+The subtype packages the two admissibility conditions with the chain itself.  It is used as the
+index of the public supremum formulas below, so callers never need to supply proof-valued indices
+for the same chain. -/
+@[expose] def RockafellarFiniteChain (Γ : Set (E × StrongDual ℝ E))
+    (p : E × StrongDual ℝ E) (n : ℕ) :=
+  {w : Fin (n + 1) → E × StrongDual ℝ E // w 0 = p ∧ ∀ i, w i ∈ Γ}
+
 /-- Under cyclic monotonicity and a chosen graph point, the potential is normalized to zero at the
 source coordinate of that point. -/
 theorem rockafellarDualPotential_self
@@ -146,9 +155,8 @@ Every term uses a finite chain starting at the chosen graph point. -/
 theorem rockafellarDualPotential_eq_iSup
     (Γ : Set (E × StrongDual ℝ E)) (p : E × StrongDual ℝ E) (x : E) :
     rockafellarDualPotential Γ p x =
-      ⨆ (n : ℕ) (w : Fin (n + 1) → E × StrongDual ℝ E) (_ : w 0 = p)
-        (_ : ∀ i, w i ∈ Γ),
-        ((-TauCeti.rockafellarChainValue (TauCeti.pairingCost (evaluationPairing E)) w x : ℝ) :
+      ⨆ (n : ℕ) (w : RockafellarFiniteChain Γ p n),
+        ((-TauCeti.rockafellarChainValue (TauCeti.pairingCost (evaluationPairing E)) w.1 x : ℝ) :
           EReal) := by
   apply le_antisymm
   · apply EReal.neg_le.mpr
@@ -156,8 +164,9 @@ theorem rockafellarDualPotential_eq_iSup
     intro n w hw₀ hw
     apply EReal.neg_le.mp
     rw [← EReal.coe_neg]
-    exact le_iSup_of_le n (le_iSup_of_le w (le_iSup_of_le hw₀ (le_iSup_of_le hw le_rfl)))
-  · refine iSup_le fun n ↦ iSup_le fun w ↦ iSup_le fun hw₀ ↦ iSup_le fun hw ↦ ?_
+    exact le_iSup_of_le n (le_iSup_of_le ⟨w, hw₀, hw⟩ le_rfl)
+  · refine iSup_le fun n ↦ iSup_le fun w ↦ ?_
+    rcases w with ⟨w, hw₀, hw⟩
     rw [EReal.coe_neg, rockafellarDualPotential, EReal.neg_le_neg_iff]
     exact TauCeti.rockafellarPotential_le hw₀ hw x
 
@@ -179,10 +188,9 @@ the negative evaluation cost convention. This is the affine expansion of
 theorem rockafellarDualPotential_eq_iSup_affine
     (Γ : Set (E × StrongDual ℝ E)) (p : E × StrongDual ℝ E) (x : E) :
     rockafellarDualPotential Γ p x =
-      ⨆ (n : ℕ) (w : Fin (n + 1) → E × StrongDual ℝ E) (_ : w 0 = p)
-        (_ : ∀ i, w i ∈ Γ),
-        (((w (Fin.last n)).2 x -
-          TauCeti.rockafellarChainValue (TauCeti.pairingCost (evaluationPairing E)) w 0 : ℝ) :
+      ⨆ (n : ℕ) (w : RockafellarFiniteChain Γ p n),
+        (((w.1 (Fin.last n)).2 x -
+          TauCeti.rockafellarChainValue (TauCeti.pairingCost (evaluationPairing E)) w.1 0 : ℝ) :
           EReal) := by
   rw [rockafellarDualPotential_eq_iSup]
   simp only [neg_rockafellarChainValue_eq]
@@ -192,11 +200,10 @@ theorem lowerSemicontinuous_rockafellarDualPotential
     (Γ : Set (E × StrongDual ℝ E)) (p : E × StrongDual ℝ E) :
     LowerSemicontinuous (rockafellarDualPotential Γ p) := by
   simp only [funext (rockafellarDualPotential_eq_iSup Γ p)]
-  refine lowerSemicontinuous_iSup fun n ↦ lowerSemicontinuous_iSup fun w ↦
-    lowerSemicontinuous_iSup fun _ ↦ lowerSemicontinuous_iSup fun _ ↦ ?_
+  refine lowerSemicontinuous_iSup fun n ↦ lowerSemicontinuous_iSup fun w ↦ ?_
   simp only [neg_rockafellarChainValue_eq]
   exact (continuous_coe_real_ereal.comp
-    ((w (Fin.last n)).2.continuous.sub continuous_const)).lowerSemicontinuous
+    ((w.1 (Fin.last n)).2.continuous.sub continuous_const)).lowerSemicontinuous
 
 /-- The real epigraph of the chain potential is the intersection of the half-spaces
 given by the admissible chains. -/
@@ -208,19 +215,17 @@ theorem convex_epigraph_rockafellarDualPotential
     (w (Fin.last n)).2.toLinearMap.comp (LinearMap.fst ℝ E ℝ) - LinearMap.snd ℝ E ℝ
   have hepi :
       {z : E × ℝ | rockafellarDualPotential Γ p z.1 ≤ z.2} =
-        ⋂ (n : ℕ) (w : Fin (n + 1) → E × StrongDual ℝ E) (_ : w 0 = p)
-            (_ : ∀ i, w i ∈ Γ),
-            {z | L n w z ≤ TauCeti.rockafellarChainValue c w 0} := by
+        ⋂ (n : ℕ) (w : RockafellarFiniteChain Γ p n),
+            {z | L n w.1 z ≤ TauCeti.rockafellarChainValue c w.1 0} := by
     ext z
     simp only [mem_ofPred_eq, rockafellarDualPotential_eq_iSup, iSup_le_iff,
       mem_iInter, EReal.coe_le_coe_iff, neg_rockafellarChainValue_eq, L, c, LinearMap.sub_apply,
       LinearMap.comp_apply, LinearMap.fst_apply, LinearMap.snd_apply,
       ContinuousLinearMap.coe_coe]
-    exact forall_congr' fun n ↦ forall_congr' fun w ↦ forall_congr' fun _ ↦
-      forall_congr' fun _ ↦ sub_le_comm
+    exact forall_congr' fun n ↦ forall_congr' fun w ↦ sub_le_comm
   rw [hepi]
-  exact convex_iInter fun n ↦ convex_iInter fun w ↦ convex_iInter fun _ ↦
-    convex_iInter fun _ ↦ convex_halfSpace_le (L n w).isLinear _
+  exact convex_iInter fun n ↦ convex_iInter fun w ↦
+    convex_halfSpace_le (L n w.1).isLinear _
 
 /-- The explicit graph-based chain potential is proper for a cyclically monotone relation. -/
 theorem isProper_rockafellarDualPotential {Γ : Set (E × StrongDual ℝ E)}

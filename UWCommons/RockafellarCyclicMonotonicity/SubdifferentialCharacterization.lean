@@ -3,8 +3,7 @@ import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Analysis.Convex.Continuous
 public import UWCommons.RockafellarCyclicMonotonicity.ChainPotential
 import PaperLib.Analysis.Convex.BrondstedRockafellar
-public import PaperLib.Analysis.Variational.MoreauDecomposition
-import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
+public import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.EffectiveDomain
 import TauCeti.Analysis.Convex.FenchelMoreau
@@ -978,7 +977,7 @@ theorem rockafellarDualPotential_subdifferentialGraph_eq_sub
     simpa only [g, rockafellarDualPotential_self hΓ.1 hp, zero_add] using congrFun hc p.1
   rw [hbase, congrFun hc x, EReal.add_sub_cancel_right]
 
-/-! This public bundle theorem exposes the construction and its least normalized potential without
+/-- This public bundle theorem exposes the construction and its least normalized potential without
 requiring callers to unpack the individual construction lemmas. Although the comparison function
 `f` is arbitrary, `hsub hp` puts the chosen base point in its subdifferential graph. Thus
 `f p.1` is neither `⊥` nor `⊤`, so the normalization subtraction is finite at the base point. -/
