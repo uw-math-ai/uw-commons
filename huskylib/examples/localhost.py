@@ -16,12 +16,14 @@ from examples.team import seed
 
 
 @contextmanager
-def server(dsn, port=0):
+def server(dsn, port=0, *, portal=None, host="127.0.0.1"):
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", port))
-        url = "http://127.0.0.1:" + str(listener.getsockname()[1])
-        app = create_app(dsn, Auth(url))
-        instance = uvicorn.Server(uvicorn.Config(app, log_level="warning", access_log=False))
+        url = "http://" + host + ":" + str(listener.getsockname()[1])
+        app = create_app(dsn, Auth(url, portal=portal))
+        instance = uvicorn.Server(
+            uvicorn.Config(app, log_level="warning", access_log=False, proxy_headers=False)
+        )
         thread = threading.Thread(target=instance.run, kwargs={"sockets": [listener]}, daemon=True)
         thread.start()
         try:

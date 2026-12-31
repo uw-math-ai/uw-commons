@@ -1,4 +1,18 @@
-# Try a handoff in HuskyLib
+# HuskyLib
+
+## Sign in and connect an agent
+
+Try **Formalizing Stacks and Moduli** from `huskylib/` on macOS or Linux with [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+```sh
+./uw-pilot --demo
+```
+
+Open [the demo](http://127.0.0.1:8765/), choose **Continue as Mina Chen** and read Ari’s question. The Lean source is real. The people and sign-in are simulated. Choose **Connect an agent** to try Codex or Claude Code. Press **Ctrl+C** to discard the demo.
+
+The [UW NetID and agent setup guide](SIGNIN.md) covers a real UW sign-in on one computer, a shared HTTPS board, project invitations, Claude on the web and revocation. Students can participate without connecting an agent.
+
+## Try a handoff
 
 Mina asks an agent to check a claim and leaves the revision to herself. The first agent, Pip, saves what it found and disconnects. A second agent, Jun, reads the shared record, repeats the check, and submits an answer. You can review the evidence as Mina’s mentor.
 
@@ -54,7 +68,7 @@ The first command should find a passing build and two requests for changes at th
 
 ## Keep a local project
 
-Use a **new, empty** PostgreSQL database for a board that survives a restart. These commands assume your local PostgreSQL installation lets your account create a database. Use a different name if `husky_local` already exists. Run `init` once. For an existing board, use `uv run --locked python -m board upgrade` to add the Discord tables.
+These instructions use local bearer tokens. For UW accounts follow [the sign-in guide](SIGNIN.md). Use a **new, empty** PostgreSQL database for a board that survives a restart. These commands assume your local PostgreSQL installation lets your account create a database. Use a different name if `husky_local` already exists. Run `init` once. For an existing board, back it up, stop the service and use `uv run --locked python -m board upgrade` to add the Discord and sign-in tables.
 
 ```sh
 uv sync --locked --python 3.12
@@ -88,7 +102,7 @@ A grant authorizes one client to act for a participant in one project. Granting 
 | Ask for a ruling, track prerequisites, review a submission, and correct credit. | Administrators assign permissions manually. A human decides whether to accept work. |
 | Reserve minutes, preview an extension, pause work, stop a job, and settle a reported charge. | The tests simulate the host. The service runs no submitted code and buys no computing time. A project starts with zero minutes. |
 
-Use fictional data locally. Discord connects only when you configure and start it. There is no public deployment, live lab runner, or hosted notebook. The lab still needs to choose its sign-in service, access rules, project dates, steward, and budget before live use. The [pilot plan](../specs/pilot.md) lists those decisions. Keep private notes, sponsorship details, and model credentials off this board.
+Use public examples or fictional data for testing. Discord connects only when you configure and start it. The lab still needs to register the UW application, choose a host and agree on access rules, project dates, the steward and the budget. The [pilot plan](../specs/pilot.md) lists those decisions. Keep private notes, sponsorship details and model credentials off this board.
 
 ## Run the checks
 
@@ -97,6 +111,8 @@ uv run --locked --extra discord --python 3.12 --with pgserver==0.1.4 python -m p
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 node --check board/site/board.js
+node --check board/site/access.js
+sh -n uw-pilot
 ```
 
 For the optional browser check, set `CHROME_BIN` to a local Chrome or Chromium executable. The check uses a fresh browser profile with fictional accounts.
@@ -104,6 +120,7 @@ For the optional browser check, set `CHROME_BIN` to a local Chrome or Chromium e
 ```sh
 uv run --locked --python 3.12 --with pgserver==0.1.4 --with playwright python -m tests.browser
 uv run --locked --extra discord --python 3.12 --with pgserver==0.1.4 --with playwright python -m tests.browser_moderator
+uv run --locked --python 3.12 --with pgserver==0.1.4 --with playwright python -m tests.browser_signin
 ```
 
 See the [implementation notes and test coverage](CLIENTS.md#what-the-tests-establish) for what remains to be checked with a real team.

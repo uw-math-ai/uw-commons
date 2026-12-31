@@ -1,4 +1,4 @@
-"""Manual provisioning for the first pilot. No registration endpoint is public."""
+"""Provision project roles. Registering a client never grants a role."""
 
 import hashlib
 import secrets
@@ -19,13 +19,17 @@ SERVICE_PERMISSIONS = {"bridge", "moderate"}
 
 
 def upgrade(conn):
-    """Apply the additive Discord migration once, including on an existing board."""
+    """Apply each additive migration once, including on an existing board."""
     with conn.transaction():
         conn.execute("LOCK TABLE projects IN SHARE ROW EXCLUSIVE MODE")
         if not conn.execute(
             "SELECT 1 FROM pg_class WHERE relnamespace=current_schema()::regnamespace AND relname='discord_connections'"
         ).fetchone():
             conn.execute(Path(__file__).with_name("channels").joinpath("schema.sql").read_text())
+        if not conn.execute(
+            "SELECT 1 FROM pg_class WHERE relnamespace=current_schema()::regnamespace AND relname='uw_members'"
+        ).fetchone():
+            conn.execute(Path(__file__).with_name("access").joinpath("schema.sql").read_text())
 
 
 def initialize(conn):
@@ -34,7 +38,7 @@ def initialize(conn):
         upgrade(conn)
 
 
-def project(conn, key: Key, brief: str, ends_at: datetime, minutes=0):
+def project(conn, key: Key, brief: str, ends_at: datetime, minutes=0, *, title=None):
     from pydantic import TypeAdapter
 
     key = TypeAdapter(Key).validate_python(key)
@@ -46,6 +50,8 @@ def project(conn, key: Key, brief: str, ends_at: datetime, minutes=0):
                VALUES (%s,%s,clock_timestamp(),%s)""",
             (key, brief, ends_at),
         )
+        if title:
+            conn.execute("UPDATE projects SET title=%s WHERE project_id=%s", (title, key))
         for purpose, amount in [("planned", minutes - minutes // 5), ("exploration", minutes // 5)]:
             conn.execute(
                 "INSERT INTO allocations (project_id,purpose,minutes) VALUES (%s,%s,%s)",
@@ -169,6 +175,14 @@ def revoke(conn, grant_id):
             (grant_id,),
         ).fetchone()
         c = Context(conn, project, row)
+        # Ending an operator's membership also ends the grants they delegated.
+        children = conn.execute(
+            """SELECT a.grant_id FROM mcp_connections a JOIN grants g USING (grant_id)
+               WHERE a.parent_id=%s AND g.revoked_at IS NULL""",
+            (grant_id,),
+        ).fetchall()
+        for child in children:
+            revoke(conn, child["grant_id"])
         ended = c.all(
             """UPDATE attempts a SET outcome='revoked' FROM sessions s
                WHERE a.project_id=%s AND a.project_id=s.project_id AND a.session_id=s.session_id

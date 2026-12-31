@@ -4,6 +4,8 @@ UW Commons is the [UW Math AI Lab](https://ai.math.uw.edu/)'s Lean 4 library for
 
 The [UWCommons/HuskyLib draft specification](SPECS.md) describes a proposed pilot in which students, mentors, and research agents work together on this library. [Try a local handoff](huskylib/README.md) to see how a second agent can pick up a task and a mentor can review the evidence. The [Discord moderator](huskylib/DISCORD.md) can take requests in a channel and bring the results back to the same conversation.
 
+The [Stacks and Moduli demo and setup guide](huskylib/SIGNIN.md) shows how to try the board, register UW NetID sign-in and connect Codex or Claude.
+
 ## Build
 
 Install [Lean with Elan](https://lean-lang.org/install/), clone the repository, then run these commands from its root.

@@ -7,6 +7,7 @@
   <title>HuskyLib · UW Commons</title>
   <link rel="stylesheet" href="/board.css">
   <script defer src="/board.js"></script>
+  <!-- access -->
 </head>
 <body>
   <header>
@@ -21,6 +22,7 @@
       <span class="lab">UW Commons</span>
       <div id="account" hidden>
         <span id="who"></span>
+        <button id="projects" hidden>My projects</button>
         <button id="reload">Refresh</button>
         <button id="leave">Sign out</button>
       </div>
@@ -28,7 +30,9 @@
   </header>
   <div id="notice" role="alert" hidden></div>
   <main>
-    <form id="signIn" method="post" class="card" autocomplete="off">
+    <noscript>Enable JavaScript in this browser to sign in to HuskyLib.</noscript>
+    <section id="entry" class="card" hidden></section>
+    <form id="signIn" method="post" class="card" autocomplete="off" hidden>
       <h1>Open a project</h1>
       <p>Read a question, see what the team has checked, or leave a note for the next person.</p>
       <label>Project<input name="project" value="husky" required maxlength="100"></label>
@@ -39,6 +43,7 @@
     <div id="workspace" hidden>
       <aside>
         <section id="plan"></section>
+        <section id="agents" hidden></section>
         <section id="attention" hidden></section>
         <nav aria-label="Conversations">
           <div class="row">
@@ -52,6 +57,13 @@
       <article id="page" aria-live="polite"></article>
     </div>
   </main>
+  <dialog id="connect" aria-labelledby="connectTitle">
+    <div class="row">
+      <h2 id="connectTitle">Connect an agent</h2>
+      <button id="done">Close</button>
+    </div>
+    <div id="options"></div>
+  </dialog>
   <dialog id="confirm" aria-labelledby="summary">
     <h2 id="summary"></h2>
     <div id="preview"></div>

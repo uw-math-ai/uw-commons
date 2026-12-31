@@ -11,6 +11,7 @@ import psycopg
 from psycopg.rows import dict_row
 
 from . import admin
+from .access import members
 from .channels import config
 
 
@@ -18,10 +19,12 @@ def main():
     parser = argparse.ArgumentParser(description="Prepare a private HuskyLib board.")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init", help="Create the tables once in an empty database.")
-    commands.add_parser("upgrade", help="Add Discord support to an existing board.")
+    commands.add_parser("upgrade", help="Add the current tables to an existing board.")
+    members.commands(commands)
     plan = commands.add_parser("project", help="Approve a manually configured project period.")
     plan.add_argument("key")
     plan.add_argument("--brief", required=True)
+    plan.add_argument("--title")
     plan.add_argument("--until", type=datetime.fromisoformat, required=True)
     plan.add_argument("--minutes", type=int, default=0)
     grant = commands.add_parser("grant", help="Give one client access to a project.")
@@ -48,7 +51,11 @@ def main():
                 case "upgrade":
                     admin.upgrade(conn)
                 case "project":
-                    admin.project(conn, args.key, args.brief, args.until, args.minutes)
+                    admin.project(
+                        conn, args.key, args.brief, args.until, args.minutes, title=args.title
+                    )
+                case "admit" | "invite" | "cancel-invite" | "members":
+                    members.manage(conn, args)
                 case "grant":
                     result = admin.grant(
                         conn,

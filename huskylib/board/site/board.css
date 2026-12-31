@@ -102,3 +102,41 @@ dialog::backdrop { background: #26193477 }
   .conversation section > div { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap }
   dl { grid-template-columns: 1fr; gap: .35rem }
 }
+/* The project stays in view while a client connects. */
+#entry { width:min(100%, 500px); margin:clamp(28px, 8vh, 90px) auto; padding:clamp(1.25rem, 4vw, 2.15rem) }
+#entry h1, #connect h2 { font:normal clamp(1.65rem, 4vw, 2.1rem)/1.12 Georgia, serif; letter-spacing:-.025em }
+#entry > * + *, #options > * + *, #options, #entry details, #entry details + p { margin-top:1.1rem }
+#entry p, #options p { line-height:1.55 }
+#entry > p:first-of-type, .quiet { color:var(--muted); font-weight:400 }
+#entry .context, #options .context { font-size:.94rem }
+#entry .callback { margin-top:.45rem; font-family:ui-monospace,monospace; font-size:.85rem }
+#entry .project-title { border-top:1px solid var(--line); padding-top:1rem; color:var(--purple); margin-bottom:.25rem }
+#connect { max-height:90dvh }
+#connect .row { margin-top:0 }
+#agents { padding-bottom:1.3rem; border-bottom:1px solid var(--line); margin-bottom:1.3rem }
+.wide { width:100%; padding:.78rem }
+.pick { border-block:1px solid var(--line) }
+.pick button { display:flex; align-items:center; justify-content:space-between; text-align:left; font-size:1rem; padding:.9rem .25rem; gap:1rem; width:100%; border:none; border-radius:0 }
+.pick button::after { content:"→"; font-size:1.25rem; font-weight:400 }
+.pick button + button { border-top:1px solid var(--line) }
+.actions { display:flex; align-items:center; gap:.85rem; flex-wrap:wrap }
+.actions button { padding:.7rem 1rem }
+.copy-line { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; padding:1rem; margin-top:.8rem; border-radius:6px; background:var(--light) }
+.copy-line code { font-size:.9rem; flex:auto; user-select:all; white-space:pre-wrap; overflow-wrap:anywhere }
+.copy-line button { border-color:#c6badc }
+.link-action { text-decoration:underline; text-underline-offset:3px; border:none; background:none; padding:.35rem 0 }
+.connected-agent { padding-top:1rem }
+.connected-agent p { font-size:.95rem }
+.success { color:#215c3d; font-weight:600 }
+#entry .grant-choice { display:flex; align-items:flex-start; gap:.7rem; font-weight:400; cursor:pointer }
+.grant-choice input { width:1.12rem; height:1.12rem; margin-top:.2rem; accent-color:var(--purple); flex-shrink:0 }
+main a {color:var(--purple); text-underline-offset:3px}
+@media (max-width: 760px) {
+  #account { width:100% }
+  #account #who:not(:empty) { width:100% }
+  #account button { padding:.55rem .68rem }
+  #entry { margin-top:1.5rem }
+  #connect { padding:1.1rem }
+  #connect, #entry { font-size:.97rem }
+  #agents { padding-bottom:1rem; margin-bottom:1rem }
+}

@@ -87,3 +87,10 @@ class Team:
 @pytest.fixture
 def team(dsn):
     return Team(dsn)
+
+
+@pytest.fixture
+def portal(team, monkeypatch):
+    from .portal import Portal
+
+    return Portal(team, monkeypatch)
