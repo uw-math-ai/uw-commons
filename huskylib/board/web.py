@@ -22,6 +22,8 @@ from starlette.routing import Route
 
 from . import decisions, discussion, review  # noqa: F401  Register the operations with both transports.
 from .auth import Auth
+from .channels import delivery, directions, memory, messages, proposals  # noqa: F401
+from .channels import review as channel_review  # noqa: F401
 from .core import Error, authenticate, invalid, operations, perform, unavailable
 from .results import result_schema
 
@@ -70,7 +72,9 @@ class Board:
         header = request.headers.getlist("authorization")
         credential = self.auth.verify(header[0] if len(header) == 1 else "")
         actor = self.execute(credential)
-        if request.url.path == "/mcp" and actor["kind"] != "agent":
+        if request.url.path == "/mcp" and (
+            actor["kind"] != "agent" or "read" not in actor["permissions"]
+        ):
             raise unavailable()
         request.state.credential = credential
         request.state.actor = actor

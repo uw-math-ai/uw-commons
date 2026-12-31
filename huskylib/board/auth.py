@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 
 import jwt
 
-from .admin import PERMISSIONS, digest
+from .admin import PERMISSIONS, SERVICE_PERMISSIONS, digest
 from .core import Credential, unauthenticated
 
 
@@ -62,7 +62,7 @@ class Auth:
             "resource": self.resource,
             "authorization_servers": [self.issuer],
             "bearer_methods_supported": ["header"],
-            "scopes_supported": sorted(set.union(*PERMISSIONS.values())),
+            "scopes_supported": sorted(set.union(*PERMISSIONS.values()) | SERVICE_PERMISSIONS),
         }
 
     def verify(self, header: str):

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Run from any directory. Keep all private trial data under huskylib/local/.
+set -eu
+cd "$(dirname "$0")"
+exec uv run --locked --python 3.12 --extra discord --with pgserver==0.1.4 python -m moderator.local "$@"

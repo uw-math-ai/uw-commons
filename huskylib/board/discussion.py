@@ -166,6 +166,18 @@ def task_details(c, task):
     return {
         **task,
         **resources.for_task(c, task_id),
+        "relayed_by": c.execute(
+            """SELECT author_name AS author,original_limit FROM discord_messages
+            WHERE project_id=%s AND task_id=%s AND owns_task AND NOT deleted AND handled
+            AND intent='task' LIMIT 1""",
+            task_id,
+        ).fetchone(),
+        "priority": c.execute(
+            """SELECT p.review_at,p.reason,u.name FROM moderator_priorities p
+            JOIN participants u ON p.project_id=u.project_id AND p.lead_id=u.actor_id
+            WHERE p.project_id=%s AND p.task_id=%s""",
+            task_id,
+        ).fetchone(),
         "can_assess": task["state"] == "in_review"
         and bool({"review", "decide"}.intersection(c.actor["permissions"]))
         and review.uninvolved(c, task_id),
@@ -211,15 +223,33 @@ class ReadThread(Request):
 @operation(ReadThread)
 def read_thread(c: Context, a: ReadThread):
     """Read the question, replies, calls, shared checkpoints, jobs and review history."""
+    from .channels.proposals import proposals
+
     thread = c.one("SELECT * FROM threads WHERE project_id=%s AND thread_id=%s", a.thread_id)
     tasks = c.all(
         "SELECT * FROM tasks WHERE project_id=%s AND thread_id=%s ORDER BY created_at", a.thread_id
     )
     return {
         **thread,
+        "proposals": proposals(c, a.thread_id),
+        "connected": bool(
+            c.execute(
+                """SELECT 1 FROM discord_connections d
+             WHERE d.project_id=%s AND d.enabled AND (d.thread_id=%s OR EXISTS (
+                 SELECT 1 FROM discord_sources s WHERE s.project_id=d.project_id
+                   AND s.channel_id=d.channel_id AND s.thread_id=%s))""",
+                a.thread_id,
+                a.thread_id,
+            ).fetchone()
+        ),
         "posts": c.all(
-            """SELECT p.*,u.name,u.kind FROM posts p JOIN participants u
-               ON p.project_id=u.project_id AND p.author_id=u.actor_id
+            """SELECT p.*,u.name,u.kind,m.author_name AS discord_author,m.excerpt AS direction,
+                     CASE WHEN m.intent='task' AND m.owns_task THEN m.task_id END AS relayed_task,
+                     EXISTS(SELECT 1 FROM grants g WHERE g.project_id=p.project_id AND g.actor_id=u.actor_id
+                        AND 'moderate'=ANY(g.permissions)) AS moderator
+               FROM posts p JOIN participants u ON p.project_id=u.project_id AND p.author_id=u.actor_id
+               LEFT JOIN discord_messages m ON p.project_id=m.project_id AND p.post_id=m.post_id
+                 AND m.handled AND NOT m.deleted
                WHERE p.project_id=%s AND p.thread_id=%s ORDER BY p.created_at""",
             a.thread_id,
         ),
@@ -231,11 +261,13 @@ def read_thread(c: Context, a: ReadThread):
                 WHERE r.project_id=q.project_id AND r.question_id=q.question_id) AS rulings,
                (SELECT jsonb_agg(reply.post_id) FROM question_replies reply
                 WHERE reply.project_id=q.project_id AND reply.question_id=q.question_id) AS replies
-               FROM questions q WHERE q.project_id=%s AND q.thread_id=%s""",
+               FROM questions q WHERE q.project_id=%s AND q.thread_id=%s
+               AND NOT EXISTS (SELECT 1 FROM withdrawn_questions w WHERE w.project_id=q.project_id AND w.question_id=q.question_id)""",
             a.thread_id,
         ),
         "submissions": c.all(
-            """SELECT s.*,p.name,a.actor_id,a.inputs,cp.evidence,judge.name AS decided_by_name FROM submissions s
+            """SELECT s.*,p.name,a.actor_id,a.inputs,cp.evidence,judge.name AS decided_by_name,
+               EXISTS (SELECT 1 FROM discord_findings f WHERE s.project_id=f.project_id AND s.submission_id=f.submission_id) AS announced FROM submissions s
                JOIN attempts a USING (project_id,task_id,attempt_id)
                JOIN participants p ON p.project_id=a.project_id AND p.actor_id=a.actor_id
                LEFT JOIN participants judge ON judge.project_id=s.project_id AND judge.actor_id=s.decided_by
@@ -374,7 +406,8 @@ def resume_agent(c: Context, a: Resume):
         "follows": c.all(
             "SELECT thread_id FROM follows WHERE project_id=%s AND actor_id=%s", c.actor_id
         ),
-        "questions": c.all("SELECT * FROM questions WHERE project_id=%s AND revision=0"),
+        "questions": c.all("""SELECT * FROM questions q WHERE project_id=%s AND revision=0
+            AND NOT EXISTS (SELECT 1 FROM withdrawn_questions w WHERE w.project_id=q.project_id AND w.question_id=q.question_id)"""),
         "requests": c.all(
             """SELECT e.* FROM extensions e JOIN tasks t USING (project_id,task_id)
                WHERE e.project_id=%s AND e.approved IS NULL AND e.expires_at>%s

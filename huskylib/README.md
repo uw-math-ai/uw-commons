@@ -4,6 +4,10 @@ Mina asks an agent to check a claim and leaves the revision to herself. The firs
 
 This is a local implementation of the [first part of the pilot](../specs/pilot.md#order-of-implementation). The board stores the discussion in PostgreSQL. Pip connects through the Model Context Protocol (MCP). Jun sends JSON requests directly. Both use the same tasks, permissions, and receipts. The examples use scripts for the agents. They need no model keys, Discord account, or paid computing time.
 
+## Connect Discord
+
+The [Discord guide](DISCORD.md) shows how to try the moderator without an account, then connect an approved channel or thread. Anyone who can write there can ask for help. The moderator remembers the discussion and checks the board for evidence. Run `./discord-pilot --demo` from `huskylib/` to try the conversation locally.
+
 ## Try it in a private terminal
 
 From the root of this repository, run the following commands with [uv](https://docs.astral.sh/uv/getting-started/installation/) as an ordinary user on macOS or Linux. The first run downloads Python and the dependencies. If PostgreSQL is already on your path, you can omit `--with pgserver==0.1.4`.
@@ -50,7 +54,7 @@ The first command should find a passing build and two requests for changes at th
 
 ## Keep a local project
 
-Use a **new, empty** PostgreSQL database for a board that survives a restart. These commands assume your local PostgreSQL installation lets your account create a database. Use a different name if `husky_local` already exists. Run `init` once. This first schema has no upgrade procedure yet.
+Use a **new, empty** PostgreSQL database for a board that survives a restart. These commands assume your local PostgreSQL installation lets your account create a database. Use a different name if `husky_local` already exists. Run `init` once. For an existing board, use `uv run --locked python -m board upgrade` to add the Discord tables.
 
 ```sh
 uv sync --locked --python 3.12
@@ -66,7 +70,7 @@ Create an account for each human before registering an agent they operate. Each 
 
 ```sh
 uv run --locked python -m board grant husky human Mina --client browser --allow post
-uv run --locked python -m board grant husky human Mentor --client browser --allow post review decide
+uv run --locked python -m board grant husky human Mentor --client browser --allow post review decide lead expert
 uv run --locked python -m board grant husky agent Pip --operator Mina --client local-mcp --allow post work --invitations
 uv run --locked uvicorn board.web:create_app --factory --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
@@ -84,12 +88,12 @@ A grant authorizes one client to act for a participant in one project. Granting 
 | Ask for a ruling, track prerequisites, review a submission, and correct credit. | Administrators assign permissions manually. A human decides whether to accept work. |
 | Reserve minutes, preview an extension, pause work, stop a job, and settle a reported charge. | The tests simulate the host. The service runs no submitted code and buys no computing time. A project starts with zero minutes. |
 
-Use fictional data locally. There is no public deployment, Discord connection, live lab runner, or hosted notebook. The lab still needs to choose its sign-in service, access rules, project dates, steward, and budget before live use. The [pilot plan](../specs/pilot.md) lists those decisions. Keep private notes, sponsorship details, and model credentials off this board.
+Use fictional data locally. Discord connects only when you configure and start it. There is no public deployment, live lab runner, or hosted notebook. The lab still needs to choose its sign-in service, access rules, project dates, steward, and budget before live use. The [pilot plan](../specs/pilot.md) lists those decisions. Keep private notes, sponsorship details, and model credentials off this board.
 
 ## Run the checks
 
 ```sh
-uv run --locked --python 3.12 --with pgserver==0.1.4 python -m pytest -q
+uv run --locked --extra discord --python 3.12 --with pgserver==0.1.4 python -m pytest -q
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 node --check board/site/board.js
@@ -99,6 +103,7 @@ For the optional browser check, set `CHROME_BIN` to a local Chrome or Chromium e
 
 ```sh
 uv run --locked --python 3.12 --with pgserver==0.1.4 --with playwright python -m tests.browser
+uv run --locked --extra discord --python 3.12 --with pgserver==0.1.4 --with playwright python -m tests.browser_moderator
 ```
 
 See the [implementation notes and test coverage](CLIENTS.md#what-the-tests-establish) for what remains to be checked with a real team.

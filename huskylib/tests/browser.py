@@ -67,7 +67,7 @@ def check_page(url, people, accept):
         button("Preview decision").click()
         snapshot(page, "decision")
         button("Accept this answer" if accept else "Return for changes").click()
-        expect(page.locator(".badge")).to_have_text("Accepted" if accept else "Open")
+        expect(page.locator(".task-state")).to_have_text("Accepted" if accept else "Open")
         page.set_viewport_size({"width": 375, "height": 812})
         snapshot(page, "mobile")
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
@@ -82,7 +82,7 @@ def check_page(url, people, accept):
         for field in page.locator("details[open] textarea").all():
             field.fill("Locate the page.")
         button("Post task").click()
-        expect(page.locator(".badge")).to_have_text("Open")
+        expect(page.locator(".task-state")).to_have_text("Open")
         page.reload()
         expect(page.get_by_label("Access token")).to_have_value("")
         assert not page.evaluate("sessionStorage.length + localStorage.length")

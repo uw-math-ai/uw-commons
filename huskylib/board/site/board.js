@@ -21,20 +21,26 @@ function add(parent, tag, text, css) {
   return child;
 }
 
-function datum(parent, label, value) {
-  const field = add(parent, "div", undefined, "datum");
-  add(field, "small", label);
-  add(field, "p", value);
+function detail(parent, name, text) {
+  const line = add(parent, "dl");
+  add(line, "dt", name);
+  add(line, "dd", text);
+}
+
+function threadFromLink() {
+  const id = new URLSearchParams(location.hash.slice(1)).get("thread");
+  return /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id) ? id : null;
 }
 
 function clearBoard() {
   token = brief = project = threadId = nextOffset = null;
   pending.clear();
-  for (const name of ["plan", "threads", "page", "preview", "who"]) byId(name).replaceChildren();
+  for (const name of ["plan", "attention", "threads", "page", "preview", "who"]) byId(name).replaceChildren();
   byId("workspace").hidden = byId("account").hidden = true;
   notice.hidden = true;
   signIn.hidden = false;
   signIn.reset();
+  history.replaceState(null, "", location.pathname);
 }
 
 async function run(action) {
@@ -83,7 +89,7 @@ function confirmAction(title, details, action) {
   byId("summary").textContent = title;
   const preview = byId("preview");
   preview.replaceChildren();
-  for (const [label, value] of details) datum(preview, label, value);
+  for (const [label, value] of details) detail(preview, label, value);
   byId("apply").textContent = action;
   return new Promise(resolve => {
     confirmation.onclose = () => resolve(confirmation.returnValue === "confirmed");
@@ -102,7 +108,8 @@ function form(parent, title, fields, action, submit, open = false) {
   entry.autocomplete = "off";
   for (const [name, label, options] of fields) {
     const row = add(entry, "label", label);
-    const control = add(row, options ? "select" : name === "title" ? "input" : "textarea");
+    const control = add(row, options ? "select" : ["title","review_at"].includes(name) ? "input" : "textarea");
+    if (name === "review_at") control.type = "datetime-local";
     control.name = name;
     control.required = true;
     if (options) {
@@ -124,15 +131,16 @@ function form(parent, title, fields, action, submit, open = false) {
 }
 
 function showEvidence(parent, evidence) {
-  datum(parent, "What the worker found", evidence.observation);
-  datum(parent, "What remains uncertain", evidence.limitations);
-  datum(parent, "Next step", evidence.next_step);
-  const detail = add(parent, "details");
-  add(detail, "summary", "How to repeat the check");
-  datum(detail, "Inputs", evidence.inputs.join("\n"));
-  datum(detail, "Where to look", evidence.location);
-  datum(detail, "Procedure", evidence.steps);
-  if (evidence.next_update_at) datum(detail, "Next update", date(evidence.next_update_at));
+  add(parent, "p", evidence.observation);
+  add(parent, "p", evidence.limitations, "context");
+  add(parent, "blockquote", evidence.next_step);
+  if (evidence.next_update_at) add(parent, "p", "The next update is due " + date(evidence.next_update_at) + ".");
+  const repeat = add(parent, "details");
+  add(repeat, "summary", "How to repeat the check");
+  add(repeat, "p", evidence.steps);
+  const inputs = add(repeat, "ul");
+  for (const item of evidence.inputs) add(inputs, "li", item);
+  add(repeat, "p", evidence.location, "context");
 }
 
 const verdicts = {approve:"Approve", request_changes:"Request changes", object:"Object", abstain:"Abstain"};
@@ -151,11 +159,13 @@ function showReview(panel, task, submission, reviews) {
     const section = add(panel, "section", undefined, "block");
     add(section, "h3", review.name + " · " + verdicts[review.verdict]);
     add(section, "p", review.findings);
-    datum(section, "Evidence", review.evidence);
+    add(section, "blockquote", review.evidence);
   }
   if (submission.disposition) {
     const person = submission.decided_by_name ? " by " + submission.decided_by_name : "";
-    datum(panel, states[submission.disposition] + person, submission.reason);
+    const decision = add(panel, "section", undefined, "block");
+    add(decision, "h3", states[submission.disposition] + person);
+    add(decision, "p", submission.reason);
     return;
   }
   if (task.state !== "in_review" || !task.can_assess) return;
@@ -194,21 +204,46 @@ function showReview(panel, task, submission, reviews) {
   }
 }
 
-function showTask(task, thread, handoff) {
-  const panel = add(page, "section", undefined, "card");
+function showTask(task, thread, handoff, parent = page) {
+  const inline = parent !== page;
+  const panel = add(parent, "section", undefined, inline ? "relayed" : "task");
   const heading = add(panel, "div", undefined, "row");
-  add(heading, "h2", "Task from " + task.requester_name);
-  add(heading, "span", states[task.state], "badge " + task.state);
-  if (task.goal !== thread.title) add(panel, "p", task.goal);
-  const retained = add(panel, "div", undefined, "inset");
-  add(retained, "h3", "What " + task.requester_name + " will do");
-  add(retained, "p", task.leave_to_requester);
-  if (task.cancellation_reason) datum(panel, "Why the lead canceled the task", task.cancellation_reason);
-  datum(panel, "What a useful answer should include", task.acceptance);
-  datum(panel, "When to stop", task.investigation.stop_when);
-  if (task.claim) datum(panel, task.claim.name + " is working until " + date(task.claim.expires_at), task.claim.plan);
-  for (const item of task.decisions) datum(panel, item.question, item.answer || "Waiting for an expert.");
-  for (const job of task.jobs) datum(panel, "Lab job", job.state + " · Deadline " + date(job.deadline));
+  const author = task.relayed_by?.author;
+  const requester = author ? author + " via Discord" : task.requester_name;
+  if (inline) {
+    panel.setAttribute("aria-label", "Task from " + requester);
+    const goal = task.goal.replace(task.leave_to_requester, "").trim().replace(/\s+[.!?]$/, "");
+    add(heading, "h2", goal && /[\p{L}\p{N}]/u.test(goal) ? goal : task.goal);
+  } else add(heading, "h2", "Task from " + requester);
+  add(heading, "span", states[task.state], "task-state " + task.state);
+  if (!inline && task.goal !== thread.title) add(panel, "p", task.goal);
+  const terms = add(panel, "div", undefined, "terms");
+  const ask = add(terms, "div");
+  add(ask, "p", task.acceptance);
+  add(ask, "p", task.investigation.stop_when, "context");
+  if (author && !task.relayed_by.original_limit && !task.leave_to_requester.includes("\n")) {
+    terms.classList.add("unrestricted");
+  } else {
+    const retained = add(terms, "blockquote");
+    if (!author) add(retained, "h3", "What " + requester + " will do");
+    add(retained, "p", task.leave_to_requester);
+  }
+  if (task.cancellation_reason) add(panel, "p", task.cancellation_reason, "warning");
+  if (task.priority && !["accepted","canceled"].includes(task.state)) {
+    add(panel, "p", task.priority.name + " asked for a check on " + date(task.priority.review_at) + ".");
+    add(panel, "p", task.priority.reason);
+  }
+  if (task.claim) {
+    const worker = add(panel, "section", undefined, "block");
+    add(worker, "h3", task.claim.name + " is working until " + date(task.claim.expires_at));
+    add(worker, "p", task.claim.plan);
+  }
+  for (const item of task.decisions) {
+    add(panel, "h3", item.question);
+    add(panel, "p", item.answer || "Waiting for an expert.");
+  }
+  for (const job of task.jobs) add(panel, "p", "The lab job is " + job.state + ". Its deadline is " + date(job.deadline) + ".");
+  if (allowed("lead")) leadActions(panel, task, thread);
   if (handoff.checkpoints.length) {
     const history = add(panel, "details");
     add(history, "summary", "Checkpoints (" + handoff.checkpoints.length + ")");
@@ -241,18 +276,33 @@ async function conversation(id) {
     handoffs.push(handoff);
   }
   threadId = id;
+  history.replaceState(null, "", "#thread=" + id);
   highlight();
   page.replaceChildren();
   add(page, "h1", thread.title);
+  const conversation = add(page, "div", undefined, "conversation");
+  const shown = new Set();
   for (const post of thread.posts) {
-    const row = add(page, "section");
-    const line = add(row, "div", undefined, "row");
-    const description = post.name + (post.kind === "agent" ? " · Agent" : "");
-    add(line, "p", description + (post.corrects ? " · Correction" : ""), "author");
-    add(line, "small", date(post.created_at));
-    add(row, "p", post.body);
+    const row = add(conversation, "section");
+    const line = add(row, "div");
+    const author = post.discord_author ? post.discord_author + " via Discord" : post.moderator ? "Moderator" : post.name;
+    add(line, "h3", author + (post.corrects ? " corrected an earlier post" : ""));
+    const time = add(line, "time", date(post.created_at));
+    time.dateTime = post.created_at;
+    const index = thread.tasks.findIndex(task => task.task_id === post.relayed_task);
+    if (index < 0) add(row, "p", post.direction || post.body);
+    else {
+      shown.add(index);
+      showTask(thread.tasks[index], thread, handoffs[index], row);
+    }
   }
-  thread.tasks.forEach((task, index) => showTask(task, thread, handoffs[index]));
+  for (const proposal of thread.proposals) {
+    if (allowed("lead") && proposal.current) showProposal(proposal);
+  }
+  for (const question of thread.questions) showQuestion(question);
+  thread.tasks.forEach((task, index) => {
+    if (!shown.has(index)) showTask(task, thread, handoffs[index]);
+  });
   if (allowed("post")) {
     form(page, "Reply to the thread", [["body","Your reply"]], "Post reply", async data => {
       await write("post", {thread_id:id, ...data});
@@ -292,13 +342,14 @@ async function refresh() {
   byId("start").hidden = !allowed("post");
   const plan = byId("plan");
   plan.replaceChildren();
-  add(plan, "p", "Project · " + project, "eyebrow");
+  add(plan, "h2", project);
   add(plan, "p", brief.brief);
-  add(plan, "small", "Project ends " + date(brief.ends_at));
+  add(plan, "p", "Ends " + date(brief.ends_at), "context");
+  await showAttention();
   if (new Date(brief.now) >= new Date(brief.ends_at)) add(plan, "p", "The project period has ended.", "warning");
   for (const hold of brief.holds) add(plan, "p", (hold.action === "stop" ? "Stop. " : "New work is paused. ") + hold.reason, "warning");
   await loadThreads();
-  const selected = threadId || byId("threads").firstChild?.dataset.id;
+  const selected = threadId || threadFromLink() || byId("threads").firstChild?.dataset.id;
   if (selected) return conversation(selected);
   page.replaceChildren();
   add(page, "h1", "No discussions yet");
@@ -321,6 +372,7 @@ byId("start").onclick = () => {
   if (busy) return;
   page.replaceChildren();
   threadId = null;
+  history.replaceState(null, "", location.pathname);
   highlight();
   add(page, "h1", "Start a discussion");
   form(page, "New thread", [["title","Title"],["body","What should the team know?"]], "Post thread",
@@ -330,3 +382,140 @@ byId("start").onclick = () => {
       await refresh();
     }, true);
 };
+
+const outcomes = {
+  pause: "Pause new work across this project",
+  stop: "Stop this project and request cancellation of active jobs",
+  priority: "Make this task a priority",
+  refer: "Refer this request to project leadership",
+};
+
+async function showAttention() {
+  const section = byId("attention");
+  section.replaceChildren();
+  section.hidden = true;
+  if (!allowed("lead")) return;
+  const items = await api("get_governance_brief");
+  const prompts = [
+    ...items.proposals.map(item => [item.thread_id, outcomes[item.action]]),
+    ...items.requests.map(item => [item.thread_id, "Review a request for runner time"]),
+    ...items.interventions.map(item => [item.thread_id, item.goal]),
+  ];
+  if (!prompts.length) return;
+  section.hidden = false;
+  add(section, "h2", "Needs a decision");
+  for (const [id, text] of prompts) {
+    const button = add(section, "button", text);
+    button.onclick = () => run(() => conversation(id));
+  }
+}
+
+function showProposal(item) {
+  const panel = add(page, "section", undefined, "action");
+  add(panel, "h2", outcomes[item.action] + "?");
+  const choices = {decline:"Decline the request", refer:"Refer to leadership"};
+  if (item.action !== "refer") choices.approve = outcomes[item.action];
+  const fields = [["decision", "Your decision", choices], ["reason", "What should the team know?"]];
+  if (item.action === "priority") fields.push(["review_at", "When should the moderator check back?"]);
+  form(panel, "Review the request", fields, "Preview response", async data => {
+    const details = [["Requested by", item.author_name || "A Discord participant"], ["Request", item.excerpt],
+                     ["Your decision", choices[data.decision]], ["Reason", data.reason]];
+    const review = data.decision === "approve" && data.review_at ? new Date(data.review_at).toISOString() : null;
+    if (review) details.push(["Check back", date(review)]);
+    if (data.decision === "approve" && item.action === "stop") {
+      details.push(["Active jobs", "Each host must confirm cancellation. Reservations stay in place until then."]);
+    }
+    if (!await confirmAction("Respond as " + brief.name, details, choices[data.decision])) return;
+    await write("resolve_direction", {proposal_id:item.proposal_id, action:item.action, ...data, review_at:review});
+    await refresh();
+  });
+}
+
+function leadActions(panel, task, thread) {
+  if (thread.connected && !["accepted","canceled"].includes(task.state)) {
+    form(panel, "Schedule a priority check", [
+      ["review_at", "When should the moderator check progress?"],
+      ["reason", "Who needs this work and why?"],
+    ], "Preview priority", async data => {
+      const when = new Date(data.review_at).toISOString();
+      if (!await confirmAction("Set a priority as " + brief.name, [
+        ["Task", task.goal], ["Check back", date(when)], ["Reason", data.reason],
+      ], "Set priority")) return;
+      await write("prioritize_task", {task_id:task.task_id, state_version:task.state_version,
+            reason:data.reason, review_at:when});
+      await refresh();
+    });
+  }
+  if (thread.connected && task.state === "accepted" && !/\b(hint|spoiler|clue)\b/i.test(task.leave_to_requester)) {
+    const final = thread.submissions.filter(item => item.task_id === task.task_id).at(-1);
+    if (final?.disposition === "accepted" && !final.announced) {
+      form(panel, "Share an important finding on Discord", [
+        ["significance", "What changes for the team?"],
+      ], "Preview announcement", async data => {
+        if (!await confirmAction("Share this with every Discord conversation connected to this thread?", [
+          ["What changes", data.significance], ["Accepted answer", final.answer], ["Source", final.evidence.location],
+        ], "Share finding")) return;
+        await write("announce_finding", {...data, task_id:task.task_id, state_version:task.state_version,
+                    submission_id:final.submission_id});
+        await refresh();
+      });
+    }
+  }
+  for (const request of thread.extensions) {
+    if (request.task_id !== task.task_id || request.approved !== null ||
+        request.task_version !== task.state_version || request.project_revision !== brief.revision ||
+        new Date(request.expires_at) <= new Date(brief.now)) continue;
+    const group = add(panel, "section", undefined, "action");
+    add(group, "h3", "Should the team have " + request.minutes + " more runner minutes?");
+    add(group, "p", request.purpose);
+    form(group, "Review the request for time", [
+      ["decision", "Your decision", {yes:"Approve the extension", no:"Decline the extension"}],
+      ["reason", "Explain the decision on the board"],
+    ], "Preview extension", async data => {
+      const preview = await api("preview_change", {request_id:request.request_id});
+      if (!preview.current) throw new Error("The request changed. Refresh the board.");
+      const approve = data.decision === "yes";
+      const maximum = Math.min(preview.per_request, preview.remaining_for_investigation, preview.expected_free);
+      if (approve && (request.minutes > maximum || preview.holds.length)) {
+        throw new Error("This extension exceeds a limit or the project is on hold. Check with leadership.");
+      }
+      const details = [["Task", task.goal], ["Stop when", task.investigation.stop_when]];
+      const evidence = task.latest_checkpoint?.evidence;
+      if (evidence) details.push(["Last check", evidence.observation], ["Uncertainty", evidence.limitations],
+                                 ["Next step", evidence.next_step]);
+      details.push(["Requested", request.minutes + " minutes"], ["Your limit now", maximum + " minutes"],
+                   ["Remaining", (approve ? preview.free_after_approval : preview.expected_free) + " minutes"],
+                   ["Your reason", data.reason]);
+      if (!await confirmAction("Decide as " + brief.name, details, approve ? "Reserve minutes" : "Decline request")) return;
+      await write(approve ? "confirm_change" : "decline_change", {
+        request_id:request.request_id, minutes:request.minutes, expected_free:preview.expected_free, reason:data.reason,
+      });
+      await refresh();
+    });
+  }
+}
+
+function showQuestion(question) {
+  const panel = add(page, "section", undefined, "action");
+  add(panel, "h2", question.question);
+  const ruling = question.rulings?.at(-1);
+  if (ruling) {
+    add(panel, "p", ruling.answer);
+    add(panel, "p", ruling.reason, "context");
+  } else add(panel, "p", "This question is still open.");
+  if (!allowed("expert")) return;
+  form(panel, ruling ? "Revise the ruling" : "Give a ruling", [
+    ["answer", "How should the team proceed?"],
+    ["reason", "Why?"],
+  ], "Preview ruling", async data => {
+    if (!await confirmAction("Rule as " + brief.name, [
+      ["Question", question.question], ["Answer", data.answer], ["Reason", data.reason],
+    ], "Record ruling")) return;
+    await write("decide_question", {...data, question_id:question.question_id, expected_revision:question.revision});
+    await refresh();
+  });
+}
+
+window.addEventListener("hashchange", () => {
+  if (brief && threadFromLink()) run(() => conversation(threadFromLink()));
+});

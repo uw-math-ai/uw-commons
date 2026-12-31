@@ -47,7 +47,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/uv"
           "$RUNNER_TEMP/uv/bin/python" -m pip install uv==0.13.5
-          "$RUNNER_TEMP/uv/bin/uv" sync --locked --python 3.12
+          "$RUNNER_TEMP/uv/bin/uv" sync --locked --python 3.12 --extra discord
       - name: Check Python and JavaScript
         run: |
           .venv/bin/ruff check .

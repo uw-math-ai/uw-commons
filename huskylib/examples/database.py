@@ -44,6 +44,14 @@ def database():
     # Keep the socket path short. Only the current user can enter this directory.
     with tempfile.TemporaryDirectory(prefix="husky-", dir="/tmp") as directory:
         data = Path(directory) / "data"
+        with postgres(binaries, directory, data, temporary=True) as dsn:
+            yield dsn
+
+
+@contextmanager
+def postgres(binaries, directory, data, *, temporary=False):
+    """Run a private cluster on a socket in an owner-only temporary directory."""
+    if not (data / "PG_VERSION").exists():
         subprocess.run(
             [
                 binaries / "initdb",
@@ -56,53 +64,54 @@ def database():
                 "UTF8",
                 "--auth-local=trust",
                 "--auth-host=reject",
-                "--no-sync",
+                *(["--no-sync"] if temporary else []),
             ],
             check=True,
             stdout=subprocess.DEVNULL,
         )
-        dsn = make_conninfo(
-            host=directory, port=5432, user="postgres", dbname="postgres", connect_timeout=2
+    dsn = make_conninfo(
+        host=directory, port=5432, user="postgres", dbname="postgres", connect_timeout=2
+    )
+    with (Path(directory) / "server.log").open("w") as log:
+        process = subprocess.Popen(
+            [
+                binaries / "postgres",
+                "-D",
+                data,
+                "-p",
+                "5432",
+                "-k",
+                directory,
+                "-c",
+                "listen_addresses=",
+                "-c",
+                "unix_socket_permissions=0700",
+            ],
+            stdout=log,
+            stderr=log,
+            start_new_session=True,
         )
-        with (Path(directory) / "server.log").open("w") as log:
-            process = subprocess.Popen(
-                [
-                    binaries / "postgres",
-                    "-D",
-                    data,
-                    "-p",
-                    "5432",
-                    "-k",
-                    directory,
-                    "-c",
-                    "listen_addresses=",
-                    "-c",
-                    "unix_socket_permissions=0700",
-                ],
-                stdout=log,
-                stderr=log,
-            )
-            try:
-                end = time.monotonic() + 15
-                while process.poll() is None and time.monotonic() < end:
-                    try:
-                        with psycopg.connect(dsn):
-                            break
-                    except psycopg.OperationalError:
-                        time.sleep(0.05)
-                else:
-                    raise RuntimeError(
-                        "PostgreSQL could not start. Check the installation or set TEST_DATABASE_URL."
-                    )
-                yield dsn
-            finally:
-                if process.poll() is None:
-                    process.send_signal(signal.SIGINT)
+        try:
+            end = time.monotonic() + 15
+            while process.poll() is None and time.monotonic() < end:
                 try:
-                    process.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait()
+                    with psycopg.connect(dsn):
+                        break
+                except psycopg.OperationalError:
+                    time.sleep(0.05)
+            else:
+                raise RuntimeError(
+                    "PostgreSQL could not start. Check the installation or set TEST_DATABASE_URL."
+                )
+            yield dsn
+        finally:
+            if process.poll() is None:
+                process.send_signal(signal.SIGINT)
+            try:
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
 
 
 @contextmanager
