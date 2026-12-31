@@ -37,7 +37,11 @@ revision `e40841e338ca701766205118b02a9f4339ceef94`.
 The Banach uniqueness proof is defined in this module. It uses squared-norm regularization,
 Brøndsted–Rockafellar approximation from the pinned FormalPapers revision, and Tau Ceti's
 `ConvexOn.sub_eq_sub_of_slope_le`.
-The Banach maximal-monotonicity declaration used here is available at the commit-pinned source
+The Banach maximal-monotonicity declaration used here is Rockafellar's Theorem A from
+R. T. Rockafellar, *On the maximal monotonicity of subdifferential mappings*, Pacific J. Math.
+33 (1970), 209–216. The author copy is
+https://sites.math.washington.edu/~rtr/papers/rtr031-MaxMonoSubdiff.pdf. The Lean declaration is
+available at the commit-pinned source
 https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean#L281-L287.
 
 * R. T. Rockafellar, [Characterization of the subdifferentials of convex functions](
@@ -146,9 +150,10 @@ private theorem IsCyclicallyMonotone.isMonotoneRelation {Γ : Set (E × StrongDu
 
 /-- The Banach-space maximal-monotonicity statement in graph notation. This declaration is the
 continuous-dual instantiation of the pinned PaperLib theorem
-`MonotoneOperator.isDualMaximalMonotone_subdifferential`, which its source documents as
-Rockafellar's 1970 *Convex Analysis* result. It supplies the maximal-monotonicity ingredient used
-for Rockafellar's 1966 Theorem 4. The PaperLib source is pinned at FormalPapers revision
+`MonotoneOperator.isDualMaximalMonotone_subdifferential`, which is Rockafellar's Theorem A in
+his 1970 paper *On the maximal monotonicity of subdifferential mappings*, Pacific J. Math. 33,
+209–216. It supplies the maximal-monotonicity ingredient used for Rockafellar's 1966 Theorem 4.
+The PaperLib source is pinned at FormalPapers revision
 `e40841e338ca701766205118b02a9f4339ceef94`. -/
 theorem isMaximalMonotoneRelation_dualSubdifferential {f : E → EReal} [CompleteSpace E]
     (hf : TauCeti.IsProper f) (hlsc : LowerSemicontinuous f)
@@ -264,6 +269,9 @@ theorem isMaximalCyclicallyMonotone_dualSubdifferential
   refine ⟨dualSubdifferentialGraph_isCyclicallyMonotone f, fun Δ hΔ hsub ↦ ?_⟩
   exact (isMaximalMonotoneRelation_dualSubdifferentialGraph_eq_of_subset hf hlsc hconv
     hsub hΔ.isMonotoneRelation).subset
+
+/-! The following private equivalence is an internal helper for the public endpoint-expanded and
+Fenchel–Young formulations. It is not a separately mapped source result in the completion record. -/
 
 /-- Rockafellar's Theorem 3 existence and converse, in the continuous-dual Banach specialization.
 The potential is proper, lower semicontinuous, and convex, and the relation is its full
@@ -1042,3 +1050,16 @@ end UWCommons.RockafellarCyclicMonotonicity
 #print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential
 #print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_dualSubdifferential
 #print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonotoneRelation
+#print axioms MonotoneOperator.isDualMaximalMonotone_subdifferential
+
+/- Verified output from `lake build UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean`:
+
+`isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq` uses axioms
+`[propext, Classical.choice, Quot.sound]`.
+`dualSubdifferentialGraph_eq_iff_exists_add_const` uses axioms
+`[propext, Classical.choice, Quot.sound]`.
+`isMaximalMonotoneRelation_dualSubdifferential` uses axioms
+`[propext, Classical.choice, Quot.sound]`.
+The pinned PaperLib `MonotoneOperator.isDualMaximalMonotone_subdifferential` uses axioms
+`[propext, Classical.choice, Quot.sound]`.
+-/

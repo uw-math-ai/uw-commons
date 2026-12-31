@@ -95,17 +95,21 @@ theorem isCyclicallyMonotone_iff_pairingCost (Γ : Set (E × StrongDual ℝ E)) 
           (Equiv.sum_comp (finRotate (n + 1)).symm (fun i ↦ y i (x (finRotate (n + 1) i)))).symm
       _ ≤ _ := hsum
 
-/-- The empty relation satisfies the finite-cycle condition vacuously. -/
+/-- The empty relation satisfies Rockafellar's finite-cycle condition vacuously.
+
+This specializes Tau Ceti's cost-level empty-set theorem through the pairing-cost bridge. -/
 theorem isCyclicallyMonotone_empty :
     IsCyclicallyMonotone (∅ : Set (E × StrongDual ℝ E)) := by
-  intro n x y hmem
-  exact False.elim (hmem 0)
+  rw [isCyclicallyMonotone_iff_pairingCost]
+  exact TauCeti.isCyclicallyMonotone_empty _
 
-/-- Cyclic monotonicity is inherited by subsets of a relation. -/
+/-- Cyclic monotonicity is inherited by subsets of a relation.
+
+This specializes Tau Ceti's cost-level subset theorem through the pairing-cost bridge. -/
 theorem IsCyclicallyMonotone.mono {Γ Δ : Set (E × StrongDual ℝ E)}
     (hΔ : IsCyclicallyMonotone Δ) (hΓ : Γ ⊆ Δ) : IsCyclicallyMonotone Γ := by
-  intro n x y hmem
-  exact hΔ n x y (fun i ↦ hΓ (hmem i))
+  rw [isCyclicallyMonotone_iff_pairingCost] at hΔ ⊢
+  exact TauCeti.IsCyclicallyMonotone.mono hΔ hΓ
 
 /-- Every permutation of a finite cyclically monotone family has nonnegative total increment. -/
 theorem IsCyclicallyMonotone.sum_sub_nonneg {Γ : Set (E × StrongDual ℝ E)}
