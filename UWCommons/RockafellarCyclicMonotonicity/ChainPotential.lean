@@ -68,8 +68,8 @@ theorem not_isMaximalCyclicallyMonotone_empty :
 /-! The relation-level maximality predicate above is deliberately stated for a Banach space and its
 continuous dual. PaperLib's `MonotoneOperator.IsMaximalCyclicallyMonotone` is an inner-product-space
 predicate, so its `eq_of_subset` and `graph_nonempty` theorems cannot be used for an arbitrary dual
-pair. The graph bridge to PaperLib's generic `MonotoneOperator.graph` is exposed in
-`SubdifferentialCharacterization.lean`; the nonemptiness fact here mirrors PaperLib's
+pair. `SubdifferentialCharacterization.lean` adapts relations to PaperLib's monotonicity predicates
+through its `relationFibers` definition. The nonemptiness fact here mirrors PaperLib's
 `graph_nonempty` API for this dual-pair relation. -/
 
 theorem IsMaximalCyclicallyMonotone.graph_nonempty

@@ -3,7 +3,6 @@ import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Analysis.Convex.Continuous
 public import UWCommons.RockafellarCyclicMonotonicity.ChainPotential
 public import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
-public import PaperLib.Optimization.MonotoneOperator.MaximalMonotone
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.EffectiveDomain
 import TauCeti.Analysis.Convex.FenchelMoreau
@@ -20,11 +19,10 @@ baseline theorem in `ContinuousDual.lean` includes the empty relation. The maxim
 additive-constant conclusions are the continuous-dual specialization of Rockafellar's 1966
 Theorem 3.
 
-Rockafellar's 1970 Theorem A states that every proper lower semicontinuous convex
-function on a real Banach space has a maximal monotone subdifferential. Theorem B
-characterizes maximal cyclically monotone relations on the space and its
-continuous dual as exactly these subdifferential graphs. The graph determines
-the potential up to an additive real constant.
+Rockafellar's 1966 Theorem 3 characterizes maximal cyclically monotone relations
+on the space and its continuous dual as exactly these subdifferential graphs,
+with the potential determined up to an additive real constant. Theorem 4 gives
+the corresponding Banach-space maximal-monotonicity statement.
 
 We use the negative evaluation cost and the chain potential from Tau Ceti
 (revision `aa3cfad1274c06cff25f2b58848498b3c3f68d0f`,
@@ -33,34 +31,25 @@ The graph and finite-chain construction are factored into
 `UWCommons/RockafellarCyclicMonotonicity/ChainPotential.lean`, which can be imported without the
 Banach maximal-monotonicity bridge.
 For graph statements of ordinary monotonicity we apply the canonical PaperLib
-predicates to the fibers of the relation. The relation graph is defined through
-`MonotoneOperator.graph`, and the bridge lemmas below expose its `mem_graph_iff`
-interface without requiring downstream users to unfold fibers. PaperLib's
-cyclic-maximality predicate in `MaximalCyclicMonotone.lean` additionally assumes
-an inner-product space, so it cannot replace this module's dual-pair predicate
-for a general Banach space. PaperLib provides Theorem A in
-`PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean` and
-`TauCeti.brondsted_rockafellar` in `PaperLib/Analysis/Convex/BrondstedRockafellar.lean`,
-both at FormalPapers revision `e40841e338ca701766205118b02a9f4339ceef94`.
-The proof of uniqueness uses squared-norm regularization, Brøndsted–Rockafellar
-approximation, and Tau Ceti's `ConvexOn.sub_eq_sub_of_slope_le`. The corresponding
-Hilbert-space characterization and uniqueness are in
-`PaperLib/Optimization/MonotoneOperator/MaximalCyclicMonotone.lean` at the same
-PaperLib revision.
+predicates to the fibers of the relation. The Banach maximal-monotonicity
+declaration and `TauCeti.brondsted_rockafellar` are available at FormalPapers
+revision `e40841e338ca701766205118b02a9f4339ceef94`.
+The Banach uniqueness proof is defined in this module. It uses squared-norm regularization,
+Brøndsted–Rockafellar approximation from the pinned FormalPapers revision, and Tau Ceti's
+`ConvexOn.sub_eq_sub_of_slope_le`.
 The Banach maximal-monotonicity declaration used here is available at the commit-pinned source
 https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean#L281-L287.
 
 * R. T. Rockafellar, [Characterization of the subdifferentials of convex functions](
   https://sites.math.washington.edu/~rtr/papers/rtr010-CharSubdiffConvexFn.pdf),
   Pacific J. Math. 17 (1966), 497–510.
-* R. T. Rockafellar, [On the maximal monotonicity of subdifferential mappings](
-  https://sites.math.washington.edu/~rtr/papers/rtr031-MaxMonoSubdiff.pdf),
-  Pacific J. Math. 33 (1970), 209–216, Theorems A and B.
 
-The assigned numbered source results are Rockafellar (1966), Theorems 1, 3, and 4, together with
-Rockafellar (1970), Theorems A and B. Rockafellar's 1966 Theorem 4 is stated for Banach spaces and
-gives the maximal-monotonicity characterization in the continuous dual. This module proves that
-statement through the later 1970 Theorem A and the pinned PaperLib Banach-space declaration
+The theorem statements and constructions are on the author's-copy printed pages 498–500 for
+Theorem 1, 501–503 for Theorem 3, and 504–505 for Theorem 4.
+The assigned numbered source results are Rockafellar (1966), Theorems 1, 3, and 4.
+Rockafellar's Theorem 4 is stated for Banach spaces and gives the
+maximal-monotonicity characterization in the continuous dual. This module proves that
+statement through the pinned PaperLib Banach-space declaration
 `MonotoneOperator.isDualMaximalMonotone_subdifferential`; the Hilbert-space module is not used for
 this bridge. The complete source statement formalized by this module is
 the following. For every real normed
@@ -70,14 +59,15 @@ is lower semicontinuous, and satisfies `Γ ⊆ graph (∂ f)`. When `E` is Banac
 convex `f` has a maximal dual-monotone subdifferential graph, and a relation is maximal cyclically
 monotone exactly when it is `graph (∂ f)` for such an `f`. If two proper closed convex Banach
 potentials have the same continuous-dual subdifferential graph, they differ by one finite real
-additive constant. The total chain-potential definition accepts arbitrary `Γ` and base point `p`.
+additive constant. A point in `dualSubdifferentialGraph f` automatically has a finite potential
+value at its base point, because subdifferential membership excludes both EReal endpoints. The
+total chain-potential definition accepts arbitrary `Γ` and base point `p`.
 Its realization, properness, and normalization theorems require a cyclically monotone `Γ` and a
 chosen graph point `p ∈ Γ`, while equality with the subdifferential graph also requires maximality.
 Theorem 1 supplies the finite-cycle and subdifferential containment equivalence. Theorem 3 gives
 the equality `Γ = graph (∂ f)` for maximal cyclically monotone `Γ` and the additive-constant
-uniqueness of proper closed convex potentials. Theorem A gives the Banach-space maximal-
-monotonicity theorem used in that bridge, and Theorem B gives the maximal cyclic-monotonicity graph
-characterization.
+uniqueness of proper closed convex potentials. Theorem 4 gives the Banach-space maximal-
+monotonicity theorem used in that bridge and its consequence for maximal cyclic relations.
 The CI `#print axioms` audit for the capstones
 `isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq`,
 `isMaximalCyclicallyMonotone_dualSubdifferential`,
@@ -107,47 +97,13 @@ private theorem evaluationPairing_eq_topDualPairing_flip_local :
 def relationFibers (Γ : Set (E × StrongDual ℝ E)) : E → Set (StrongDual ℝ E) :=
   fun x ↦ {y | (x, y) ∈ Γ}
 
-/-- The operator graph of a relation's fibers, using PaperLib's canonical graph representation.
-
-The Banach-space result uses the relation-level cyclic predicate from `ChainPotential.lean` because
-the continuous dual need not be an inner-product space. PaperLib's generic `graph` and
-`mem_graph_iff` remain the common representation boundary, while
-`MonotoneOperator.IsMaximalCyclicallyMonotone.eq_of_subset` and `graph_nonempty` are available only
-after an inner-product specialization. -/
-def relationGraph (T : E → Set (StrongDual ℝ E)) : Set (E × StrongDual ℝ E) :=
-  MonotoneOperator.graph T
-
-theorem relationGraph_eq_monotoneOperator_graph (T : E → Set (StrongDual ℝ E)) :
-    relationGraph T = MonotoneOperator.graph T := by
-  ext p
-  exact MonotoneOperator.mem_graph_iff
-
-@[simp]
-theorem mem_relationGraph_iff {T : E → Set (StrongDual ℝ E)} {x : E}
-    {y : StrongDual ℝ E} : (x, y) ∈ relationGraph T ↔ y ∈ T x :=
-  by
-    rw [relationGraph_eq_monotoneOperator_graph]
-    exact MonotoneOperator.mem_graph_iff
-
-theorem mem_relationGraph_iff_monotoneOperator_graph {T : E → Set (StrongDual ℝ E)}
-    {x : E} {y : StrongDual ℝ E} :
-    (x, y) ∈ relationGraph T ↔ (x, y) ∈ MonotoneOperator.graph T :=
-  by rw [relationGraph_eq_monotoneOperator_graph]
-
+/-- Membership in a relation fiber is membership of the corresponding ordered pair. -/
 @[simp]
 theorem mem_relationFibers_iff {Γ : Set (E × StrongDual ℝ E)} {x : E}
     {y : StrongDual ℝ E} : y ∈ relationFibers Γ x ↔ (x, y) ∈ Γ :=
   Iff.rfl
 
-theorem relationGraph_relationFibers (Γ : Set (E × StrongDual ℝ E)) :
-    relationGraph (relationFibers Γ) = Γ := by
-  rfl
-
-theorem monotoneOperator_graph_relationFibers (Γ : Set (E × StrongDual ℝ E)) :
-    MonotoneOperator.graph (relationFibers Γ) = Γ := by
-  rw [← relationGraph_eq_monotoneOperator_graph]
-  exact relationGraph_relationFibers Γ
-
+/-- Inclusion of relations is equivalent to pointwise inclusion of their fibers. -/
 theorem relation_subset_iff_fiber_subset {Γ Δ : Set (E × StrongDual ℝ E)} :
     Γ ⊆ Δ ↔ ∀ x, relationFibers Γ x ⊆ relationFibers Δ x := by
   constructor
@@ -155,33 +111,6 @@ theorem relation_subset_iff_fiber_subset {Γ Δ : Set (E × StrongDual ℝ E)} :
     exact hΓΔ hy
   · intro hΓΔ p hp
     exact hΓΔ p.1 hp
-
-theorem relation_subset_iff_monotoneOperator_graph_subset
-    {Γ : Set (E × StrongDual ℝ E)} {T : E → Set (StrongDual ℝ E)} :
-    Γ ⊆ MonotoneOperator.graph T ↔
-      ∀ x, relationFibers Γ x ⊆ T x := by
-  constructor
-  · intro hΓT x y hy
-    exact MonotoneOperator.mem_graph_iff.mp
-      (hΓT (mem_relationFibers_iff.mpr hy))
-  · intro hΓT p hp
-    exact MonotoneOperator.mem_graph_iff.mpr (hΓT p.1 (mem_relationFibers_iff.mp hp))
-
-theorem IsMaximalCyclicallyMonotone.monotoneOperator_graph_nonempty
-    {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ) :
-    (MonotoneOperator.graph (relationFibers Γ)).Nonempty := by
-  rw [monotoneOperator_graph_relationFibers]
-  exact hΓ.graph_nonempty
-
-theorem IsMaximalCyclicallyMonotone.eq_of_monotoneOperator_graph_subset
-    {Γ : Set (E × StrongDual ℝ E)}
-    (hΓ : IsMaximalCyclicallyMonotone Γ)
-    {T : E → Set (StrongDual ℝ E)}
-    (hT : IsCyclicallyMonotone (MonotoneOperator.graph T))
-    (hsub : Γ ⊆ MonotoneOperator.graph T) :
-    Γ = MonotoneOperator.graph T := by
-  exact hsub.antisymm (hΓ.2 _ hT hsub)
-
 
 /-- Dual monotonicity of the fibers of a relation, using the evaluation pairing. -/
 abbrev IsMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
@@ -193,7 +122,7 @@ abbrev IsMaximalMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
   MonotoneOperator.IsDualMaximalMonotone (relationFibers Γ)
 
 /-- Graph form of maximal dual monotonicity. The second clause is Rockafellar's explicit pairing
-inequality for a point monotonically related to every point of the graph. -/
+inequality for a point monotonically related to every point of the graph, as used in Theorem 4. -/
 theorem isMaximalMonotoneRelation_iff_pairing {Γ : Set (E × StrongDual ℝ E)} :
     IsMaximalMonotoneRelation Γ ↔
       (∀ ⦃x₁ x₂ : E⦄ ⦃p₁ p₂ : StrongDual ℝ E⦄,
@@ -217,10 +146,11 @@ private theorem IsCyclicallyMonotone.isMonotoneRelation {Γ : Set (E × StrongDu
 
 
 /-- The Banach-space maximal-monotonicity statement of Rockafellar (1966), Theorem 4,
-and Rockafellar (1970), Theorem A, in graph notation. The proof is
+in graph notation. The proof is
 `MonotoneOperator.isDualMaximalMonotone_subdifferential` in
 `PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean`, pinned at FormalPapers
-revision `e40841e338ca701766205118b02a9f4339ceef94`. -/
+revision `e40841e338ca701766205118b02a9f4339ceef94` and matching printed pp. 504--505 of the
+author's copy. -/
 theorem isMaximalMonotoneRelation_dualSubdifferential {f : E → EReal} [CompleteSpace E]
     (hf : TauCeti.IsProper f) (hlsc : LowerSemicontinuous f)
     (hconv : Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)}) :
@@ -230,7 +160,7 @@ theorem isMaximalMonotoneRelation_dualSubdifferential {f : E → EReal} [Complet
   rw [evaluationPairing_eq_topDualPairing_flip_local]
   exact MonotoneOperator.isDualMaximalMonotone_subdifferential hf hlsc hconv
 
-/-- Supporting monotonicity interface for a continuous-dual subdifferential graph. -/
+/-- Every continuous-dual subdifferential graph is monotone for the evaluation pairing. -/
 theorem isMonotoneRelation_dualSubdifferential (f : E → EReal) :
     IsMonotoneRelation (dualSubdifferentialGraph f) := by
   change MonotoneOperator.IsDualSetMonotone
@@ -251,7 +181,7 @@ private theorem eq_of_monotone_extension {Γ Δ : Set (E × StrongDual ℝ E)}
 /-! The next characterization records maximality both as the pointwise pairing test used by
 PaperLib and as the absence of a larger monotone graph. -/
 
-/-- Supporting extension interface for maximal dual monotonicity of a graph. -/
+/-- Maximal evaluation-pairing monotonicity is equivalent to having no larger monotone relation. -/
 theorem isMaximalMonotoneRelation_iff_no_monotone_extension
     {Γ : Set (E × StrongDual ℝ E)} :
     IsMaximalMonotoneRelation Γ ↔
@@ -292,7 +222,8 @@ theorem isMaximalMonotoneRelation_iff_no_monotone_extension
     have hΔΓ : Δ ⊆ Γ := hmax Δ hΔ (Set.subset_insert _ _)
     exact hΔΓ (Set.mem_insert _ _)
 
-/-- In graph inclusion form, Theorem A excludes every strict dual-monotone extension. -/
+/-- In graph inclusion form, Rockafellar's 1966 Theorem 4 excludes every strict dual-monotone
+extension of a continuous-dual subdifferential graph. -/
 theorem isMaximalMonotoneRelation_dualSubdifferentialGraph_eq_of_subset
     {f : E → EReal} [CompleteSpace E] (hf : TauCeti.IsProper f)
     (hlsc : LowerSemicontinuous f)
@@ -325,8 +256,7 @@ theorem IsMaximalCyclicallyMonotone.exists_proper_lsc_convex_subdifferential
   exact ⟨f, TauCeti.isProper_iff.mpr ⟨hbot, htop⟩, hconv, hlsc, hΓ.eq_subdifferential hsub⟩
 
 /-- The subdifferential graph of a proper lower semicontinuous convex function on a real Banach
-space is maximal cyclically monotone. This is the converse direction of the graph characterization
-in Rockafellar (1970), Theorem B. -/
+space is maximal cyclically monotone, the converse direction of Rockafellar's 1966 Theorem 3. -/
 theorem isMaximalCyclicallyMonotone_dualSubdifferential
     {f : E → EReal} [CompleteSpace E] (hf : TauCeti.IsProper f)
     (hlsc : LowerSemicontinuous f)
@@ -336,6 +266,9 @@ theorem isMaximalCyclicallyMonotone_dualSubdifferential
   exact (isMaximalMonotoneRelation_dualSubdifferentialGraph_eq_of_subset hf hlsc hconv
     hsub hΔ.isMonotoneRelation).subset
 
+/-- Rockafellar's Theorem 3 existence and converse, in the continuous-dual Banach specialization.
+The potential is proper, lower semicontinuous, and convex, and the relation is its full
+subdifferential graph. -/
 theorem isMaximalCyclicallyMonotone_iff_exists_proper_lsc_convex_subdifferential
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] :
     IsMaximalCyclicallyMonotone Γ ↔
@@ -349,7 +282,8 @@ theorem isMaximalCyclicallyMonotone_iff_exists_proper_lsc_convex_subdifferential
     rw [hEq]
     exact isMaximalCyclicallyMonotone_dualSubdifferential hf hlsc hconv
 
-/-- Rockafellar (1970), Theorem B, graph characterization on a real Banach space. -/
+/-- Rockafellar's Theorem 3 with properness expanded into the two endpoint conditions on `EReal`.
+The equivalence is the complete maximal cyclic-monotonicity characterization. -/
 theorem isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] :
     IsMaximalCyclicallyMonotone Γ ↔
@@ -364,8 +298,8 @@ theorem isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq
   · rintro ⟨f, hbot, htop, hconv, hlsc, heq⟩
     exact ⟨f, TauCeti.isProper_iff.mpr ⟨hbot, htop⟩, hconv, hlsc, heq⟩
 
-/-- Corollary of Theorems A and B. A relation is maximal cyclically monotone exactly when
-it is cyclically monotone and maximal for the ordinary dual monotonicity inequality. -/
+/-- Rockafellar's Theorems 3 and 4 imply that maximal cyclic monotonicity is equivalent to cyclic
+monotonicity together with maximal monotonicity for the evaluation pairing. -/
 theorem isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonotoneRelation
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] :
     IsMaximalCyclicallyMonotone Γ ↔
@@ -391,6 +325,7 @@ theorem dualSubdifferentialGraph_add_const (f : E → EReal) (c : ℝ) :
     (TauCeti.mem_subdifferential_add_affine_iff (evaluationPairing E) (f := f)
       (x := x) (y := y) 0 c)
 
+/-- Fenchel--Young equality is the continuous-dual graph membership criterion. -/
 theorem mem_dualSubdifferentialGraph_iff_fenchelYoung
     {f : E → EReal} {x : E} {y : StrongDual ℝ E} :
     (x, y) ∈ dualSubdifferentialGraph f ↔
@@ -401,6 +336,7 @@ theorem mem_dualSubdifferentialGraph_iff_fenchelYoung
     (TauCeti.mem_subdifferential_iff_add_fenchelConjugate_eq
       (B := evaluationPairing E) (f := f) (x := x) (y := y))
 
+/-- The continuous-dual subdifferential graph is the Fenchel--Young equality set. -/
 theorem dualSubdifferentialGraph_eq_fenchelYoung
     (f : E → EReal) :
     dualSubdifferentialGraph f =
@@ -410,6 +346,7 @@ theorem dualSubdifferentialGraph_eq_fenchelYoung
   ext ⟨x, y⟩
   exact mem_dualSubdifferentialGraph_iff_fenchelYoung
 
+/-- Properness gives the Fenchel--Young inequality for every primal-dual pair. -/
 theorem fenchelYoung_le_of_proper
     {f : E → EReal} (hf : TauCeti.IsProper f) (x : E) (y : StrongDual ℝ E) :
     (y x : EReal) ≤ f x + TauCeti.fenchelConjugate (evaluationPairing E) f y := by
@@ -418,6 +355,7 @@ theorem fenchelYoung_le_of_proper
     (TauCeti.le_add_fenchelConjugate (evaluationPairing E) (hf.ne_bot x)
       (TauCeti.fenchelConjugate_ne_bot (evaluationPairing E) hz y))
 
+/-- Adding a continuous affine functional translates the dual component of a subdifferential graph. -/
 theorem dualSubdifferentialGraph_add_affine
     (f : E → EReal) (q : StrongDual ℝ E) (c : ℝ) :
     dualSubdifferentialGraph (fun x ↦ f x + ((q x + c : ℝ) : EReal)) =
@@ -656,6 +594,8 @@ private theorem proper_add_real {X : Type*} {f : X → EReal} (hf : TauCeti.IsPr
     ⟨fun y h ↦ (EReal.add_eq_bot_iff.mp h).elim (hf.ne_bot y) (EReal.coe_ne_bot _),
       x, EReal.add_ne_top hx (EReal.coe_ne_top _)⟩
 
+/-- Properness, epigraph convexity, lower semicontinuity, and graph form are preserved by an affine
+perturbation of the potential. -/
 theorem dualSubdifferentialGraph_add_affine_preserves_characterization
     {f : E → EReal} (hf : TauCeti.IsProper f)
     (hfl : LowerSemicontinuous f)
@@ -676,6 +616,8 @@ theorem dualSubdifferentialGraph_add_affine_preserves_characterization
   · exact hfl.add' hqE.lowerSemicontinuous fun _ ↦
       EReal.continuousAt_add (.inr (EReal.coe_ne_bot _)) (.inr (EReal.coe_ne_top _))
 
+/-- Affine perturbations of proper closed convex potentials have maximal cyclically monotone
+subdifferential graphs. -/
 theorem isMaximalCyclicallyMonotone_dualSubdifferential_add_affine
     [CompleteSpace E] {f : E → EReal} (hf : TauCeti.IsProper f)
     (hfl : LowerSemicontinuous f)
@@ -687,6 +629,7 @@ theorem isMaximalCyclicallyMonotone_dualSubdifferential_add_affine
     dualSubdifferentialGraph_add_affine_preserves_characterization hf hfl hfc q c
   exact isMaximalCyclicallyMonotone_dualSubdifferential hf' hfl' hfc'
 
+/-- Properness is invariant under adding a finite continuous affine function. -/
 theorem isProper_iff_add_affine
     {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
     TauCeti.IsProper (fun x ↦ f x + ((q x + c : ℝ) : EReal)) ↔
@@ -704,6 +647,7 @@ theorem isProper_iff_add_affine
   · intro hproper
     exact proper_add_real hproper (fun x ↦ q x + c)
 
+/-- Convexity of the real epigraph is invariant under adding a continuous affine function. -/
 theorem convex_epigraph_iff_add_affine
     {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
     Convex ℝ {z : E × ℝ | f z.1 + ((q z.1 + c : ℝ) : EReal) ≤ (z.2 : EReal)} ↔
@@ -711,6 +655,7 @@ theorem convex_epigraph_iff_add_affine
   simpa only [evaluationPairing_apply] using
     (TauCeti.convex_epigraph_add_affine_iff (evaluationPairing E) q c)
 
+/-- Lower semicontinuity is invariant under adding a continuous affine function. -/
 theorem lowerSemicontinuous_iff_add_affine
     {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
     LowerSemicontinuous (fun x ↦ f x + ((q x + c : ℝ) : EReal)) ↔
@@ -733,6 +678,7 @@ theorem lowerSemicontinuous_iff_add_affine
     exact hf.add' ha.lowerSemicontinuous fun _ ↦
       EReal.continuousAt_add (.inr (EReal.coe_ne_bot _)) (.inr (EReal.coe_ne_top _))
 
+/-- The three proper closed convex hypotheses are invariant under an affine perturbation. -/
 theorem characterization_iff_add_affine
     {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
     (TauCeti.IsProper f ∧ Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)} ∧
@@ -751,6 +697,7 @@ theorem characterization_iff_add_affine
       (convex_epigraph_iff_add_affine q c).1 hfc,
       (lowerSemicontinuous_iff_add_affine q c).1 hfl⟩
 
+/-- Affine perturbations preserve maximal monotonicity of a continuous-dual subdifferential graph. -/
 theorem isMaximalMonotoneRelation_dualSubdifferential_add_affine
     [CompleteSpace E] {f : E → EReal} (hf : TauCeti.IsProper f)
     (hfl : LowerSemicontinuous f)
@@ -990,16 +937,6 @@ theorem rockafellarDualPotential_subdifferentialGraph_eq_sub
     simpa only [g, rockafellarDualPotential_self hΓ.1 hp, zero_add] using congrFun hc p.1
   rw [hbase, congrFun hc x, EReal.add_sub_cancel_right]
 
-theorem rockafellarDualPotential_eq_subdifferentialGraph_sub
-    [CompleteSpace E] {f : E → EReal} (hf : TauCeti.IsProper f)
-    (hfl : LowerSemicontinuous f)
-    (hfc : Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)})
-    {p : E × StrongDual ℝ E} (hp : p ∈ dualSubdifferentialGraph f) :
-    rockafellarDualPotential (dualSubdifferentialGraph f) p =
-      fun x ↦ f x - f p.1 := by
-  funext x
-  exact rockafellarDualPotential_subdifferentialGraph_eq_sub hf hfl hfc hp x
-
 /-! This public bundle theorem exposes the construction and its least normalized potential without
 requiring callers to unpack the individual construction lemmas. -/
 
@@ -1021,6 +958,8 @@ theorem rockafellarDualPotential_is_normalized_least
   intro f hsub x
   exact rockafellarDualPotential_le_sub_of_subset hp hsub x
 
+/-- Rockafellar's Theorem 3 construction for a maximal relation. A graph point normalizes the
+chain potential and its graph is exactly the original relation. -/
 theorem IsMaximalCyclicallyMonotone.exists_rockafellarDualPotential_graph_eq
     {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ) :
     ∃ p : E × StrongDual ℝ E, p ∈ Γ ∧
@@ -1029,6 +968,8 @@ theorem IsMaximalCyclicallyMonotone.exists_rockafellarDualPotential_graph_eq
   obtain ⟨p, hp⟩ := hne
   exact ⟨p, hp, hΓ.eq_rockafellarDualPotential hp⟩
 
+/-- A cyclic relation is maximal exactly when one of its normalized chain potentials presents the
+whole relation as a subdifferential graph. -/
 theorem isMaximalCyclicallyMonotone_iff_exists_rockafellarDualPotential
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] :
     IsMaximalCyclicallyMonotone Γ ↔
@@ -1046,6 +987,8 @@ theorem isMaximalCyclicallyMonotone_iff_exists_rockafellarDualPotential
     rw [hEq]
     exact hmax
 
+/-- Theorem 3's maximal cyclic relation is maximal for the ordinary evaluation-pairing
+monotonicity of Theorem 4. -/
 theorem IsMaximalCyclicallyMonotone.isMaximalMonotoneRelation
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E]
     (hΓ : IsMaximalCyclicallyMonotone Γ) : IsMaximalMonotoneRelation Γ := by
@@ -1054,6 +997,8 @@ theorem IsMaximalCyclicallyMonotone.isMaximalMonotoneRelation
   rw [hEq]
   exact isMaximalMonotoneRelation_dualSubdifferential hf hlsc hconv
 
+/-- Theorem 3 in Fenchel--Young form. Maximal cyclic relations are exactly proper closed convex
+subdifferential equality graphs written as Fenchel--Young equality sets. -/
 theorem isMaximalCyclicallyMonotone_iff_exists_fenchelYoung_graph
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] :
     IsMaximalCyclicallyMonotone Γ ↔
@@ -1090,3 +1035,9 @@ theorem rockafellarDualPotential_eq_of_graph_eq
     rockafellarDualPotential_subdifferentialGraph_eq_sub hf hlsc hconv hp' x
 
 end UWCommons.RockafellarCyclicMonotonicity
+
+#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq
+#print axioms UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const
+#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential
+#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_dualSubdifferential
+#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonotoneRelation

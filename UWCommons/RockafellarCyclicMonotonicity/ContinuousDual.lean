@@ -95,16 +95,19 @@ theorem isCyclicallyMonotone_iff_pairingCost (Γ : Set (E × StrongDual ℝ E)) 
           (Equiv.sum_comp (finRotate (n + 1)).symm (fun i ↦ y i (x (finRotate (n + 1) i)))).symm
       _ ≤ _ := hsum
 
+/-- The empty relation satisfies the finite-cycle condition vacuously. -/
 theorem isCyclicallyMonotone_empty :
     IsCyclicallyMonotone (∅ : Set (E × StrongDual ℝ E)) := by
   intro n x y hmem
   exact False.elim (hmem 0)
 
+/-- Cyclic monotonicity is inherited by subsets of a relation. -/
 theorem IsCyclicallyMonotone.mono {Γ Δ : Set (E × StrongDual ℝ E)}
     (hΔ : IsCyclicallyMonotone Δ) (hΓ : Γ ⊆ Δ) : IsCyclicallyMonotone Γ := by
   intro n x y hmem
   exact hΔ n x y (fun i ↦ hΓ (hmem i))
 
+/-- Every permutation of a finite cyclically monotone family has nonnegative total increment. -/
 theorem IsCyclicallyMonotone.sum_sub_nonneg {Γ : Set (E × StrongDual ℝ E)}
     (hΓ : IsCyclicallyMonotone Γ) {n : ℕ} (x : Fin n → E)
     (y : Fin n → StrongDual ℝ E) (hmem : ∀ i, (x i, y i) ∈ Γ)
@@ -112,6 +115,7 @@ theorem IsCyclicallyMonotone.sum_sub_nonneg {Γ : Set (E × StrongDual ℝ E)}
     0 ≤ ∑ i, y i (x i - x (σ i)) :=
   sum_sub_nonneg_of_isCyclicallyMonotone hΓ x y hmem σ
 
+/-- The finite-cycle condition in pairing form bounds every permuted pairing sum. -/
 theorem IsCyclicallyMonotone.pairing_sum_le {Γ : Set (E × StrongDual ℝ E)}
     (hΓ : IsCyclicallyMonotone Γ) (n : ℕ) (x : Fin n → E)
     (y : Fin n → StrongDual ℝ E) (hmem : ∀ i, (x i, y i) ∈ Γ)
@@ -122,6 +126,7 @@ theorem IsCyclicallyMonotone.pairing_sum_le {Γ : Set (E × StrongDual ℝ E)}
   simpa only [TauCeti.pairingCost_apply, evaluationPairing_apply,
     Finset.sum_neg_distrib, neg_le_neg_iff] using hpair n x y hmem σ
 
+/-- A singleton relation is cyclically monotone. -/
 theorem isCyclicallyMonotone_singleton (q : E × StrongDual ℝ E) :
     IsCyclicallyMonotone ({q} : Set (E × StrongDual ℝ E)) := by
   apply (isCyclicallyMonotone_iff_pairingCost _).2
