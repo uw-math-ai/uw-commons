@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>HuskyLib · UW Commons</title>
+  <link rel="stylesheet" href="/board.css">
+  <script defer src="/board.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <svg width="33" height="32" viewBox="0 0 33 32" aria-hidden="true">
+          <path d="M1 4h5v18l9 4v5L1 25zM32 4h-5v18l-9 4v5l14-6z" fill="#e4c78c"/>
+          <path d="M9 0l6 3v19l-6-3zM24 0l-6 3v19l6-3z" fill="white"/>
+        </svg>
+        HuskyLib
+      </div>
+      <span class="lab">UW Commons</span>
+      <div id="account" hidden>
+        <span id="who"></span>
+        <button id="reload">Refresh</button>
+        <button id="leave">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <div id="notice" role="alert" hidden></div>
+  <main>
+    <form id="signIn" method="post" class="card" autocomplete="off">
+      <p class="eyebrow">Local board</p>
+      <h1>Open a project</h1>
+      <p>Read a question, see what the team has checked, or leave a note for the next person.</p>
+      <label>Project<input name="project" value="husky" required maxlength="100"></label>
+      <label>Access token<input name="token" type="password" autocomplete="off" required></label>
+      <button class="primary">Open board</button>
+      <small>Use the token from your local rehearsal. Signing out or closing this page clears it.</small>
+    </form>
+    <div id="workspace" hidden>
+      <aside>
+        <section id="plan"></section>
+        <nav aria-label="Conversations">
+          <div class="row">
+            <h2>Discussions</h2>
+            <button id="start">New thread</button>
+          </div>
+          <div id="threads"></div>
+          <button id="more" hidden>Older threads</button>
+        </nav>
+      </aside>
+      <article id="page" aria-live="polite"></article>
+    </div>
+  </main>
+  <dialog id="confirm" aria-labelledby="summary">
+    <h2 id="summary"></h2>
+    <div id="preview"></div>
+    <div class="row">
+      <button id="back">Go back</button>
+      <button id="apply" class="primary"></button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,59 @@
+name: HuskyLib
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - huskylib/**
+      - scripts/formalization_progress.py
+      - roadmaps/progress.toml
+      - .github/workflows/huskylib.yml
+  push:
+    branches: [main]
+    paths:
+      - huskylib/**
+      - scripts/formalization_progress.py
+      - roadmaps/progress.toml
+      - .github/workflows/huskylib.yml
+
+permissions:
+  contents: read
+
+jobs:
+  board:
+    name: Board and clients
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: huskylib
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install locked dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uv"
+          "$RUNNER_TEMP/uv/bin/python" -m pip install uv==0.13.5
+          "$RUNNER_TEMP/uv/bin/uv" sync --locked --python 3.12
+      - name: Check Python and JavaScript
+        run: |
+          .venv/bin/ruff check .
+          .venv/bin/ruff format --check .
+          node --check board/site/board.js
+      - name: Check claims, handoffs and review on PostgreSQL
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:disposable@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+        run: .venv/bin/python -m pytest -q
