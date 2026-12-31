@@ -144,11 +144,12 @@ private theorem IsCyclicallyMonotone.isMonotoneRelation {Γ : Set (E × StrongDu
   simpa [Fin.sum_univ_two, sub_eq_add_neg, map_sub, add_comm] using h
 
 
-/-- The Banach-space maximal-monotonicity statement of Rockafellar (1966), Theorem 4,
-in graph notation. The proof is
-`MonotoneOperator.isDualMaximalMonotone_subdifferential` in
-`PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean`, pinned at FormalPapers
-revision `e40841e338ca701766205118b02a9f4339ceef94`. -/
+/-- The Banach-space maximal-monotonicity statement in graph notation. This declaration is the
+continuous-dual instantiation of the pinned PaperLib theorem
+`MonotoneOperator.isDualMaximalMonotone_subdifferential`, which its source documents as
+Rockafellar's 1970 *Convex Analysis* result. It supplies the maximal-monotonicity ingredient used
+for Rockafellar's 1966 Theorem 4. The PaperLib source is pinned at FormalPapers revision
+`e40841e338ca701766205118b02a9f4339ceef94`. -/
 theorem isMaximalMonotoneRelation_dualSubdifferential {f : E → EReal} [CompleteSpace E]
     (hf : TauCeti.IsProper f) (hlsc : LowerSemicontinuous f)
     (hconv : Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)}) :

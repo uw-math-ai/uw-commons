@@ -66,10 +66,11 @@ theorem not_isMaximalCyclicallyMonotone_empty :
     (Set.empty_subset ({q} : Set (E × StrongDual ℝ E)))
     (Set.mem_singleton q)
 
-/-! The relation-level maximality predicate above is deliberately stated for a Banach space and its
-continuous dual. PaperLib's `MonotoneOperator.IsMaximalCyclicallyMonotone` is an inner-product-space
-predicate, so its `eq_of_subset` and `graph_nonempty` theorems cannot be used for an arbitrary dual
-pair. `SubdifferentialCharacterization.lean` adapts relations to PaperLib's monotonicity predicates
+/-! The relation-level maximality predicate above is stated for a real normed space and its
+continuous dual, with no completeness assumption. PaperLib's
+`MonotoneOperator.IsMaximalCyclicallyMonotone` is an inner-product-space predicate, so its
+`eq_of_subset` and `graph_nonempty` theorems cannot be used for an arbitrary dual pair.
+`SubdifferentialCharacterization.lean` adapts relations to PaperLib's monotonicity predicates
 through its `relationFibers` definition. The nonemptiness fact here mirrors PaperLib's
 `graph_nonempty` API for this dual-pair relation. -/
 

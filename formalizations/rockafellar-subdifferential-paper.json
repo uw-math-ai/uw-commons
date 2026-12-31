@@ -111,7 +111,7 @@
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem 4, maximal monotonicity of the continuous-dual subdifferential on a Banach space (the proof reuses the pinned PaperLib declaration `MonotoneOperator.isDualMaximalMonotone_subdifferential`; https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean#L281-L287)",
+          "reference": "Pinned PaperLib reuse of Rockafellar, *Convex Analysis* (1970), Banach-space maximal-monotonicity theorem, instantiated for the continuous-dual graph by `MonotoneOperator.isDualMaximalMonotone_subdifferential`; this supplies the maximal-monotonicity ingredient for Rockafellar (1966), Theorem 4 (https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean#L281-L287)",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
@@ -136,7 +136,7 @@
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem 4, graph-inclusion form of maximal monotonicity (the proof reuses the pinned PaperLib declaration `MonotoneOperator.isDualMaximalMonotone_subdifferential`; https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean#L281-L287)",
+          "reference": "Rockafellar (1966), Theorem 4, graph-inclusion consequence, using the pinned PaperLib reuse of Rockafellar's 1970 Banach-space maximal-monotonicity theorem `MonotoneOperator.isDualMaximalMonotone_subdifferential` (https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean#L281-L287)",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferentialGraph_eq_of_subset",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
