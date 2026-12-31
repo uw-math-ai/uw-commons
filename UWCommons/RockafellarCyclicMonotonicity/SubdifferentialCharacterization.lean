@@ -2,7 +2,8 @@ module
 import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Analysis.Convex.Continuous
 public import UWCommons.RockafellarCyclicMonotonicity.ChainPotential
-public import PaperLib.Analysis.Convex.BrondstedRockafellar
+import PaperLib.Analysis.Convex.BrondstedRockafellar
+public import PaperLib.Analysis.Variational.MoreauDecomposition
 import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.EffectiveDomain
@@ -105,17 +106,17 @@ private theorem evaluationPairing_eq_topDualPairing_flip_local :
 
 
 /-- The set-valued operator whose graph is a relation `Γ`. -/
-def relationFibers (Γ : Set (E × StrongDual ℝ E)) : E → Set (StrongDual ℝ E) :=
+private def relationFibers (Γ : Set (E × StrongDual ℝ E)) : E → Set (StrongDual ℝ E) :=
   fun x ↦ {y | (x, y) ∈ Γ}
 
 /-- Membership in a relation fiber is membership of the corresponding ordered pair. -/
 @[simp]
-theorem mem_relationFibers_iff {Γ : Set (E × StrongDual ℝ E)} {x : E}
+private theorem mem_relationFibers_iff {Γ : Set (E × StrongDual ℝ E)} {x : E}
     {y : StrongDual ℝ E} : y ∈ relationFibers Γ x ↔ (x, y) ∈ Γ :=
   Iff.rfl
 
 /-- Inclusion of relations is equivalent to pointwise inclusion of their fibers. -/
-theorem relation_subset_iff_fiber_subset {Γ Δ : Set (E × StrongDual ℝ E)} :
+private theorem relation_subset_iff_fiber_subset {Γ Δ : Set (E × StrongDual ℝ E)} :
     Γ ⊆ Δ ↔ ∀ x, relationFibers Γ x ⊆ relationFibers Δ x := by
   constructor
   · intro hΓΔ x y hy
