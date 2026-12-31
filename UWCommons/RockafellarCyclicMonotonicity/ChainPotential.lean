@@ -170,6 +170,12 @@ private theorem neg_rockafellarChainValue_eq {n : ℕ}
     evaluationPairing_apply, map_zero, LinearMap.zero_apply, neg_zero, zero_add]
   ring
 
+/-- For a real normed space `E`, any relation, base point, and evaluation point, the chain
+potential is the supremum over all finite chains starting at the base point and lying in the
+relation. Each term is the affine functional given by the terminal dual vector evaluated at `x`,
+minus the chain value at zero under
+the negative evaluation cost convention. This is the affine expansion of
+`rockafellarDualPotential_eq_iSup`. -/
 theorem rockafellarDualPotential_eq_iSup_affine
     (Γ : Set (E × StrongDual ℝ E)) (p : E × StrongDual ℝ E) (x : E) :
     rockafellarDualPotential Γ p x =

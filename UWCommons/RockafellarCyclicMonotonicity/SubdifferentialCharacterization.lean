@@ -267,7 +267,7 @@ theorem isMaximalCyclicallyMonotone_dualSubdifferential
 /-- Rockafellar's Theorem 3 existence and converse, in the continuous-dual Banach specialization.
 The potential is proper, lower semicontinuous, and convex, and the relation is its full
 subdifferential graph. -/
-theorem isMaximalCyclicallyMonotone_iff_exists_proper_lsc_convex_subdifferential
+private theorem isMaximalCyclicallyMonotone_iff_exists_proper_lsc_convex_subdifferential
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] :
     IsMaximalCyclicallyMonotone Γ ↔
       ∃ f : E → EReal, TauCeti.IsProper f ∧
