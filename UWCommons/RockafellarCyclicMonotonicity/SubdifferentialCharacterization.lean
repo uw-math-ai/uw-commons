@@ -140,6 +140,100 @@ This is an abbreviation for PaperLib's canonical maximal dual-monotonicity predi
 abbrev IsMaximalMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
   MonotoneOperator.IsDualMaximalMonotone (relationFibers Γ)
 
+/-- Translating every dual component by one continuous linear functional preserves the finite-cycle
+inequality. -/
+theorem isCyclicallyMonotone_dualTranslation_iff {Γ : Set (E × StrongDual ℝ E)}
+    (q : StrongDual ℝ E) :
+    IsCyclicallyMonotone {p : E × StrongDual ℝ E | (p.1, p.2 - q) ∈ Γ} ↔
+      IsCyclicallyMonotone Γ := by
+  have hshift {Δ : Set (E × StrongDual ℝ E)} {r : StrongDual ℝ E}
+      (hΔ : IsCyclicallyMonotone Δ) :
+      IsCyclicallyMonotone {p : E × StrongDual ℝ E | (p.1, p.2 - r) ∈ Δ} := by
+    intro n x y hmem
+    have hmem' : ∀ i, (x i, y i - r) ∈ Δ := hmem
+    have hcycle := hΔ n x (fun i ↦ y i - r) hmem'
+    have hrotate : ∑ i : Fin (n + 1), r (x (finRotate (n + 1) i)) =
+        ∑ i : Fin (n + 1), r (x i) := by
+      simpa only [Equiv.symm_apply_apply] using
+        (Equiv.sum_comp (finRotate (n + 1)) (fun i ↦ r (x i)))
+    have hcancel : ∑ i : Fin (n + 1), r (x i - x (finRotate (n + 1) i)) = 0 := by
+      simp only [map_sub, Finset.sum_sub_distrib]
+      rw [hrotate]
+      ring
+    have hsum : ∑ i, (y i - r) (x i - x (finRotate (n + 1) i)) =
+        ∑ i, y i (x i - x (finRotate (n + 1) i)) := by
+      calc
+        ∑ i, (y i - r) (x i - x (finRotate (n + 1) i)) =
+            (∑ i, y i (x i - x (finRotate (n + 1) i))) -
+              ∑ i, r (x i - x (finRotate (n + 1) i)) := by
+                simp only [FunLike.coe_sub, Pi.sub_apply, map_sub, Finset.sum_sub_distrib]
+                ring
+        _ = ∑ i, y i (x i - x (finRotate (n + 1) i)) := by
+          rw [hcancel, sub_zero]
+    rw [← hsum]
+    exact hcycle
+  constructor
+  · intro h
+    have hback := hshift (Δ := {p : E × StrongDual ℝ E | (p.1, p.2 - q) ∈ Γ})
+      (r := -q) h
+    simpa [sub_eq_add_neg, add_assoc] using hback
+  · intro h
+    exact hshift h
+
+/-- Maximal cyclic monotonicity is invariant under translating all dual components by one
+continuous linear functional. -/
+theorem isMaximalCyclicallyMonotone_dualTranslation_iff
+    {Γ : Set (E × StrongDual ℝ E)} (q : StrongDual ℝ E) :
+    IsMaximalCyclicallyMonotone {p : E × StrongDual ℝ E | (p.1, p.2 - q) ∈ Γ} ↔
+      IsMaximalCyclicallyMonotone Γ := by
+  constructor
+  · intro h
+    refine ⟨(isCyclicallyMonotone_dualTranslation_iff q).mp h.1, ?_⟩
+    intro Δ hΔ hsub
+    let Δq : Set (E × StrongDual ℝ E) :=
+      {p : E × StrongDual ℝ E | (p.1, p.2 - q) ∈ Δ}
+    have hΔq : IsCyclicallyMonotone Δq :=
+      (isCyclicallyMonotone_dualTranslation_iff q).2 hΔ
+    have hsubq : {p : E × StrongDual ℝ E | (p.1, p.2 - q) ∈ Γ} ⊆ Δq := by
+      intro p hp
+      change (p.1, p.2 - q) ∈ Δ
+      apply hsub
+      exact hp
+    have hback := h.2 Δq hΔq hsubq
+    intro p hp
+    have hpq : (p.1, p.2 + q) ∈ Δq := by
+      change (p.1, (p.2 + q) - q) ∈ Δ
+      rw [show (p.2 + q) - q = p.2 by abel]
+      exact hp
+    have hpq' := hback hpq
+    change (p.1, (p.2 + q) - q) ∈ Γ at hpq'
+    rw [show (p.2 + q) - q = p.2 by abel] at hpq'
+    exact hpq'
+  · intro h
+    refine ⟨(isCyclicallyMonotone_dualTranslation_iff q).2 h.1, ?_⟩
+    intro Δ hΔ hsub
+    let Δ₀ : Set (E × StrongDual ℝ E) :=
+      {p : E × StrongDual ℝ E | (p.1, p.2 + q) ∈ Δ}
+    have hΔ₀ : IsCyclicallyMonotone Δ₀ := by
+      simpa only [sub_neg_eq_add] using
+        (isCyclicallyMonotone_dualTranslation_iff (-q)).2 hΔ
+    have hsub₀ : Γ ⊆ Δ₀ := by
+      intro p hp
+      have hpq : (p.1, p.2 + q) ∈ Δ := by
+        apply hsub
+        change (p.1, (p.2 + q) - q) ∈ Γ
+        rw [show (p.2 + q) - q = p.2 by abel]
+        exact hp
+      exact hpq
+    have hback := h.2 Δ₀ hΔ₀ hsub₀
+    intro p hp
+    have hshift : (p.1, p.2 - q) ∈ Δ₀ := by
+      change (p.1, (p.2 - q) + q) ∈ Δ
+      rw [show (p.2 - q) + q = p.2 by abel]
+      exact hp
+    have hshift' := hback hshift
+    exact hshift'
+
 private theorem IsCyclicallyMonotone.isMonotoneRelation {Γ : Set (E × StrongDual ℝ E)}
     (hΓ : IsCyclicallyMonotone Γ) : IsMonotoneRelation Γ := by
   intro x₁ x₂ p₁ p₂ hp₁ hp₂
@@ -378,6 +472,37 @@ theorem dualSubdifferentialGraph_add_affine
   simpa only [evaluationPairing_apply] using
     (TauCeti.mem_subdifferential_add_affine_iff (evaluationPairing E) q c)
 
+/-- Membership in an affine-shifted graph is membership in the original graph after translating the
+dual component by the affine functional. -/
+theorem mem_dualSubdifferentialGraph_add_affine_iff
+    {f : E → EReal} {x : E} {y q : StrongDual ℝ E} {c : ℝ} :
+    (x, y) ∈ dualSubdifferentialGraph (fun z ↦ f z + ((q z + c : ℝ) : EReal)) ↔
+      (x, y - q) ∈ dualSubdifferentialGraph f := by
+  rw [dualSubdifferentialGraph_add_affine]
+  rfl
+
+/-- Equality of two subdifferential graphs is unchanged by adding the same continuous affine
+functional to both potentials. -/
+theorem dualSubdifferentialGraph_add_affine_eq_iff
+    {f g : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
+    dualSubdifferentialGraph (fun x ↦ f x + ((q x + c : ℝ) : EReal)) =
+        dualSubdifferentialGraph (fun x ↦ g x + ((q x + c : ℝ) : EReal)) ↔
+      dualSubdifferentialGraph f = dualSubdifferentialGraph g := by
+  constructor
+  · intro h
+    rw [dualSubdifferentialGraph_add_affine f q c,
+      dualSubdifferentialGraph_add_affine g q c] at h
+    ext ⟨x, y⟩
+    have hshift := Set.ext_iff.mp h (x, y + q)
+    change (x, (y + q) - q) ∈ dualSubdifferentialGraph f ↔
+      (x, (y + q) - q) ∈ dualSubdifferentialGraph g at hshift
+    have hy : (y + q) - q = y := by abel
+    rw [hy] at hshift
+    exact hshift
+  · intro h
+    rw [dualSubdifferentialGraph_add_affine f q c,
+      dualSubdifferentialGraph_add_affine g q c, h]
+
 private theorem subdifferential_eq_of_graph_eq {f g : E → EReal}
     (h : dualSubdifferentialGraph f = dualSubdifferentialGraph g) (x : E) :
     TauCeti.subdifferential (evaluationPairing E) f x =
@@ -605,9 +730,12 @@ private theorem proper_add_real {X : Type*} {f : X → EReal} (hf : TauCeti.IsPr
     ⟨fun y h ↦ (EReal.add_eq_bot_iff.mp h).elim (hf.ne_bot y) (EReal.coe_ne_bot _),
       x, EReal.add_ne_top hx (EReal.coe_ne_top _)⟩
 
-/-- Properness, epigraph convexity, lower semicontinuity, and graph form are preserved by an affine
-perturbation of the potential. -/
-private theorem dualSubdifferentialGraph_add_affine_preserves_characterization
+/-! Affine perturbations are retained as an exported package because they transport the
+proper closed convex hypotheses and the maximality conclusions used by the Banach theorem. -/
+
+/-- Properness, epigraph convexity, lower semicontinuity, and graph form are preserved by adding a
+continuous affine functional to a potential. -/
+theorem dualSubdifferentialGraph_add_affine_preserves_characterization
     {f : E → EReal} (hf : TauCeti.IsProper f)
     (hfl : LowerSemicontinuous f)
     (hfc : Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)})
@@ -627,70 +755,25 @@ private theorem dualSubdifferentialGraph_add_affine_preserves_characterization
   · exact hfl.add' hqE.lowerSemicontinuous fun _ ↦
       EReal.continuousAt_add (.inr (EReal.coe_ne_bot _)) (.inr (EReal.coe_ne_top _))
 
-/-- Affine perturbations of proper closed convex potentials have maximal cyclically monotone
-subdifferential graphs. -/
-private theorem isMaximalCyclicallyMonotone_dualSubdifferential_add_affine
+/-- A continuous affine perturbation preserves both maximal cyclic monotonicity and maximal
+evaluation-pairing monotonicity of a proper closed convex subdifferential graph. -/
+theorem dualSubdifferentialGraph_add_affine_preserves_maximality
     [CompleteSpace E] {f : E → EReal} (hf : TauCeti.IsProper f)
     (hfl : LowerSemicontinuous f)
     (hfc : Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)})
     (q : StrongDual ℝ E) (c : ℝ) :
     IsMaximalCyclicallyMonotone
-      (dualSubdifferentialGraph (fun x ↦ f x + ((q x + c : ℝ) : EReal))) := by
+        (dualSubdifferentialGraph (fun x ↦ f x + ((q x + c : ℝ) : EReal))) ∧
+      IsMaximalMonotoneRelation
+        (dualSubdifferentialGraph (fun x ↦ f x + ((q x + c : ℝ) : EReal))) := by
   obtain ⟨hf', hfc', hfl', _⟩ :=
     dualSubdifferentialGraph_add_affine_preserves_characterization hf hfl hfc q c
-  exact isMaximalCyclicallyMonotone_dualSubdifferential hf' hfl' hfc'
+  exact ⟨isMaximalCyclicallyMonotone_dualSubdifferential hf' hfl' hfc',
+    isMaximalMonotoneRelation_dualSubdifferential hf' hfl' hfc'⟩
 
-/-- Properness is invariant under adding a finite continuous affine function. -/
-private theorem isProper_iff_add_affine
-    {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
-    TauCeti.IsProper (fun x ↦ f x + ((q x + c : ℝ) : EReal)) ↔
-      TauCeti.IsProper f := by
-  constructor
-  · intro hproper
-    have hback := proper_add_real hproper (fun x : E ↦ -(q x + c))
-    have heq : (fun x : E ↦ f x + ((q x + c : ℝ) : EReal) +
-        ((-(q x + c) : ℝ) : EReal)) = f := by
-      funext x
-      rw [add_assoc, ← EReal.coe_add]
-      simp
-    rw [heq] at hback
-    exact hback
-  · intro hproper
-    exact proper_add_real hproper (fun x ↦ q x + c)
-
-/-- Convexity of the real epigraph is invariant under adding a continuous affine function. -/
-private theorem convex_epigraph_iff_add_affine
-    {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
-    Convex ℝ {z : E × ℝ | f z.1 + ((q z.1 + c : ℝ) : EReal) ≤ (z.2 : EReal)} ↔
-      Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)} := by
-  simpa only [evaluationPairing_apply] using
-    (TauCeti.convex_epigraph_add_affine_iff (evaluationPairing E) q c)
-
-/-- Lower semicontinuity is invariant under adding a continuous affine function. -/
-private theorem lowerSemicontinuous_iff_add_affine
-    {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
-    LowerSemicontinuous (fun x ↦ f x + ((q x + c : ℝ) : EReal)) ↔
-      LowerSemicontinuous f := by
-  have ha : Continuous (fun x : E ↦ ((q x + c : ℝ) : EReal)) :=
-    continuous_coe_real_ereal.comp (q.continuous.add continuous_const)
-  constructor
-  · intro hsum
-    have hneg : Continuous (fun x : E ↦ -((q x + c : ℝ) : EReal)) := ha.neg
-    have hrecover := hsum.add' hneg.lowerSemicontinuous fun _ ↦
-      EReal.continuousAt_add (.inr (EReal.coe_ne_bot _)) (.inr (EReal.coe_ne_top _))
-    have heq : (fun x : E ↦ f x + ((q x + c : ℝ) : EReal) +
-        -((q x + c : ℝ) : EReal)) = f := by
-      funext x
-      rw [add_assoc, ← EReal.coe_neg, ← EReal.coe_add]
-      simp
-    rw [heq] at hrecover
-    exact hrecover
-  · intro hf
-    exact hf.add' ha.lowerSemicontinuous fun _ ↦
-      EReal.continuousAt_add (.inr (EReal.coe_ne_bot _)) (.inr (EReal.coe_ne_top _))
-
-/-- The three proper closed convex hypotheses are invariant under an affine perturbation. -/
-private theorem characterization_iff_add_affine
+/-- The three proper closed convex hypotheses are equivalent before and after adding a finite
+continuous affine function. -/
+theorem dualSubdifferentialGraph_add_affine_iff_characterization
     {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
     (TauCeti.IsProper f ∧ Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)} ∧
       LowerSemicontinuous f) ↔
@@ -700,25 +783,32 @@ private theorem characterization_iff_add_affine
       LowerSemicontinuous (fun x ↦ f x + ((q x + c : ℝ) : EReal))) := by
   constructor
   · rintro ⟨hf, hfc, hfl⟩
-    exact ⟨(isProper_iff_add_affine q c).2 hf,
-      (convex_epigraph_iff_add_affine q c).2 hfc,
-      (lowerSemicontinuous_iff_add_affine q c).2 hfl⟩
+    obtain ⟨hf', hfc', hfl', _⟩ :=
+      dualSubdifferentialGraph_add_affine_preserves_characterization hf hfl hfc q c
+    exact ⟨hf', hfc', hfl'⟩
   · rintro ⟨hf, hfc, hfl⟩
-    exact ⟨(isProper_iff_add_affine q c).1 hf,
-      (convex_epigraph_iff_add_affine q c).1 hfc,
-      (lowerSemicontinuous_iff_add_affine q c).1 hfl⟩
-
-/-- Affine perturbations preserve maximal monotonicity of a continuous-dual subdifferential graph. -/
-private theorem isMaximalMonotoneRelation_dualSubdifferential_add_affine
-    [CompleteSpace E] {f : E → EReal} (hf : TauCeti.IsProper f)
-    (hfl : LowerSemicontinuous f)
-    (hfc : Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)})
-    (q : StrongDual ℝ E) (c : ℝ) :
-    IsMaximalMonotoneRelation
-      (dualSubdifferentialGraph (fun x ↦ f x + ((q x + c : ℝ) : EReal))) := by
-  obtain ⟨hf', hfc', hfl', _⟩ :=
-    dualSubdifferentialGraph_add_affine_preserves_characterization hf hfl hfc q c
-  exact isMaximalMonotoneRelation_dualSubdifferential hf' hfl' hfc'
+    let g : E → EReal := fun x ↦ f x + ((q x + c : ℝ) : EReal)
+    obtain ⟨hg, hgc, hgl, _⟩ :=
+      dualSubdifferentialGraph_add_affine_preserves_characterization
+        (f := g) hf hfl hfc (-q) (-c)
+    have hcancel : (fun x : E ↦ g x + (((-q) x + -c : ℝ) : EReal)) = f := by
+      funext x
+      change f x + ((q x + c : ℝ) : EReal) +
+        (((-q) x + -c : ℝ) : EReal) = f x
+      have hreal : (-q) x + -c = -(q x + c) := by
+        rw [show (-q) x = -(q x) by simp, neg_add]
+      rw [hreal, EReal.coe_neg, add_assoc]
+      have hzero : ((q x + c : ℝ) : EReal) + -((q x + c : ℝ) : EReal) = 0 := by
+        rw [← EReal.coe_neg, ← EReal.coe_add]
+        simp
+      rw [hzero, add_zero]
+    have hg' : TauCeti.IsProper (fun x : E ↦ g x + (((-q) x + -c : ℝ) : EReal)) := hg
+    have hgc' : Convex ℝ {z : E × ℝ |
+        (fun x : E ↦ g x + (((-q) x + -c : ℝ) : EReal)) z.1 ≤ (z.2 : EReal)} := hgc
+    have hgl' : LowerSemicontinuous
+        (fun x : E ↦ g x + (((-q) x + -c : ℝ) : EReal)) := hgl
+    rw [hcancel] at hg' hgc' hgl'
+    exact ⟨hg', hgc', hgl'⟩
 
 private theorem conjugate_add_norm_sq_bounds {f : E → EReal}
     {a : StrongDual ℝ E} {b : ℝ} (ha : ∀ x, ((a x + b : ℝ) : EReal) ≤ f x)
