@@ -9,6 +9,9 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # The reflected path on the normalized cube
 

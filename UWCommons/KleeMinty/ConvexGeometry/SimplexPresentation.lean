@@ -14,6 +14,9 @@ import Mathlib.Data.Fintype.Powerset
 import UWCommons.KleeMinty.ConvexGeometry.Polyhedron.AffineSpan
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronFace
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Affine facet variables of a simple polytope
 

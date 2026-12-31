@@ -8,6 +8,9 @@ import Mathlib.Analysis.Convex.Hull
 import UWCommons.KleeMinty.ConvexGeometry.PathLength
 import UWCommons.KleeMinty.Polytope
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # The graph of the deformed cube
 

@@ -6,6 +6,9 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Normalizing Chvátal's Klee–Minty linear program
 

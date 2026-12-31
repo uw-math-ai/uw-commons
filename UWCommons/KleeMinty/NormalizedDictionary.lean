@@ -4,6 +4,9 @@ public import Mathlib.Algebra.Module.Equiv.Basic
 public import UWCommons.KleeMinty.Coordinates
 public import UWCommons.KleeMinty.ChvatalDictionary
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Dictionary solutions in normalized coordinates
 

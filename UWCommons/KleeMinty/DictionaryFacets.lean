@@ -6,6 +6,9 @@ public import UWCommons.KleeMinty.ScaledFacetPresentation
 import UWCommons.KleeMinty.FaceDimension
 import Mathlib.Tactic.NormNum
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Facet variables of the normalized Chvátal program
 

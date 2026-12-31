@@ -7,6 +7,9 @@ public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.RealPolytope
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Faces of the deformed cube over the reals
 
@@ -53,9 +56,18 @@ theorem paperLib_unitCubeFaceOrderIso_apply_coordinateFace (hε₀ : 0 ≤ ε) (
 theorem vertexGraph_eq_polytopeGraph (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     vertexGraph ε n = Convex.polytopeGraph (feasibleSet ε n) := by
   ext x y
-  rw [vertexGraph_adj, Convex.polytopeGraph_adj, paperLib_isFace_iff hε₀ hε]
-  change (x.val ≠ y.val ∧ IsExtreme ℝ (feasibleSet ε n) (segment ℝ x.val y.val)) ↔ _
-  simp only [convex_segment (𝕜 := ℝ) x.val y.val, true_and]
+  rw [vertexGraph_adj]
+  change SegmentAdjacent ℝ (feasibleSet ε n) x.val y.val ↔ _
+  rw [SegmentAdjacent.isAdjacentVertex_iff
+    (isPolytope_feasibleSet hε₀ hε.le), Convex.isAdjacentVertex_iff,
+    Convex.polytopeGraph_adj]
+  rw [Convex.isEdge_segment_iff]
+  simp only [x.property, y.property, true_and]
+  constructor
+  · rintro ⟨hxy, -, hface⟩
+    exact ⟨hxy, hface⟩
+  · rintro ⟨hxy, hface⟩
+    exact ⟨hxy, hxy, hface⟩
 
 /-- The affine dimension of the feasible region is exactly its ambient dimension. -/
 theorem affineDim_feasibleSet (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :

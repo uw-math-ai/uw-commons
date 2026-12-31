@@ -9,6 +9,9 @@ import UWCommons.KleeMinty.ScaledFacetPresentation
 import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
 import Mathlib.Tactic.FieldSimp
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Symmetric simplex paths for arbitrary deformation
 

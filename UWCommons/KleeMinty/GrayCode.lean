@@ -6,7 +6,17 @@ import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
 import Mathlib.Data.Fin.Rev
 import UWCommons.KleeMinty.Bitwise
 
-/-! # Binary-reflected Gray choices -/
+/-!
+# Binary-reflected Gray choices
+
+The definitions and structural lemmas for `grayCode` and
+`binaryReflectedGrayCode` are reused from PaperLib's
+`Analysis.Holder.HilbertCurve.GrayCode` and `Combinatorics.Words.GrayCode`
+modules. Those modules are Copyright the PaperLib contributors and released
+under the Apache 2.0 license, as recorded in PaperLib's `LICENSE` file.
+This file supplies the endpoint-choice bridge used by the Klee–Minty
+construction.
+-/
 
 public section
 

@@ -4,6 +4,9 @@ public import Mathlib.Analysis.Convex.Hull
 public import UWCommons.KleeMinty.Convex
 import Mathlib.Data.Fin.Tuple.Basic
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Convex hull of the Klee–Minty endpoint points
 

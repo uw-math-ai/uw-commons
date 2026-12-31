@@ -6,6 +6,9 @@ public import Mathlib.Order.Filter.AtTopBot.Defs
 import UWCommons.KleeMinty.ExponentialGrowth
 import Mathlib.Tactic.NormNum
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Growth of a simplex-height bound linear in the number of facets
 

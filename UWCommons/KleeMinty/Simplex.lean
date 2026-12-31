@@ -190,9 +190,23 @@ theorem dantzigStep_strictly_minimizes_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n 
   have hs := ((vertexDictionary (K := K) n N).dantzigEntering_eq_some_iff.mp he).1
   obtain ⟨hleave, hpos, hmin, _⟩ :=
     ratioTest_pivots_to_neighbor (K := K) (show N < 2 ^ n by omega) hs
-  rw [hl] at hleave
-  obtain rfl := Option.some.inj hleave
-  exact ⟨hpos, hmin⟩
+  have hleave' : (vertexDictionary (K := K) n N).blandLeaving s =
+      some (endpointBasicVariable (variablePair s) (reflectedChoices n N (variablePair s))) := by
+    simpa only [frontierLeaving] using hleave
+  rw [hl] at hleave'
+  have hr : r = endpointBasicVariable (variablePair s) (reflectedChoices n N (variablePair s)) :=
+    Option.some.inj hleave'
+  have hpos' : 0 < (vertexDictionary (K := K) n N).ratio s r := by
+    rw [hr]
+    simpa only [frontierRatio] using hpos
+  have hmin' : ∀ u ∈ (vertexDictionary (K := K) n N).basis, u ≠ r →
+      (vertexDictionary (K := K) n N).coeff u s < 0 →
+        (vertexDictionary (K := K) n N).ratio s r <
+          (vertexDictionary (K := K) n N).ratio s u := by
+    intro u hu hur hneg
+    rw [hr] at hur ⊢
+    exact (by simpa only [frontierRatio, frontierCoeff] using hmin u hu hur hneg)
+  exact ⟨hpos', hmin'⟩
 
 /-- The selected dictionary ray traverses the geometric edge up to the ratio of its leaving
 row. The ratio is strictly positive for every pivot on this trajectory. -/

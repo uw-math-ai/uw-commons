@@ -6,6 +6,9 @@ import Mathlib.Analysis.Convex.Segment
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Coordinates inside the successive intervals
 

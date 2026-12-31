@@ -6,6 +6,9 @@ import Mathlib.Data.Fintype.BigOperators
 public import UWCommons.KleeMinty.Convex
 import UWCommons.KleeMinty.Hull
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Vertices of the Klee–Minty deformed cube
 

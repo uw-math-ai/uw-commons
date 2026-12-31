@@ -6,6 +6,9 @@ public import UWCommons.KleeMinty.Convex
 import UWCommons.KleeMinty.Vertices
 import Mathlib.Tactic.Ring
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Scaled facet variables of the deformed cube
 

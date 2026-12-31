@@ -9,6 +9,9 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Tactic.FinCases
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Polynomial pivot budgets for the Klee–Minty cube
 

@@ -8,6 +8,9 @@ import UWCommons.KleeMinty.ConvexGeometry.Polyhedron.AffineSpan
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
 import UWCommons.KleeMinty.Polytope
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Affine dimensions of the Klee–Minty faces
 

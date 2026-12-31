@@ -4,6 +4,9 @@ public import UWCommons.KleeMinty.ConvexGeometry.RealSimplex
 import UWCommons.KleeMinty.RealPolytope
 import UWCommons.KleeMinty.Simplex
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Exponential lower bounds for real simplex height
 

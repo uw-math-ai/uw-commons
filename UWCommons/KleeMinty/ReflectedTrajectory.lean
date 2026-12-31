@@ -4,6 +4,9 @@ public import UWCommons.KleeMinty.NormalizedDictionary
 public import UWCommons.KleeMinty.ReflectedPath
 public import UWCommons.KleeMinty.DictionaryBasis
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-! # The normalized dictionary trajectory in reflected vertex order -/
 
 public section

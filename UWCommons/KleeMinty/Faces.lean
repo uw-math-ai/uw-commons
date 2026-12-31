@@ -7,6 +7,9 @@ import Mathlib.Tactic.NormNum
 import UWCommons.KleeMinty.Parameters
 import UWCommons.KleeMinty.ConvexGeometry.Polyhedron.Face
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Face lattice of the Klee–Minty cube
 

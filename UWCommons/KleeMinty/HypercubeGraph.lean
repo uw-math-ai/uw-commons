@@ -4,6 +4,9 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import PaperLib.Combinatorics.SimpleGraph.HammingGraph
 public import UWCommons.KleeMinty.Graph
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Neighbors of a deformed cube vertex
 

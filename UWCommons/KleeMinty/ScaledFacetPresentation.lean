@@ -5,6 +5,9 @@ public import UWCommons.KleeMinty.ConvexGeometry.SimplexPresentation
 import UWCommons.KleeMinty.FaceDimension
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-! # The simplex presentation by scaled cube facets -/
 
 public section

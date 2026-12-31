@@ -4,6 +4,9 @@ public import PaperLib.Combinatorics.SimpleGraph.HammingSubcube
 public import UWCommons.KleeMinty.Faces
 import Mathlib.Order.Hom.WithTopBot
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Hamming subcubes and geometric faces
 

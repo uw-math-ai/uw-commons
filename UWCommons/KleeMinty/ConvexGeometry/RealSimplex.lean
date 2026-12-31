@@ -7,6 +7,9 @@ import Mathlib.Order.Lattice.Nat
 import UWCommons.KleeMinty.ConvexGeometry.PathLength
 import UWCommons.KleeMinty.ConvexGeometry.RealFacetPresentation
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Class heights of real polytopes
 

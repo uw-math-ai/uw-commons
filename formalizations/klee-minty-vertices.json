@@ -360,6 +360,16 @@
           "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's KleeMinty.dantzigEntering_dict and KleeMinty.dict_objCoeff. At every preterminal dictionary the slope of the normalized objective per unit of the actual entering variable is positive and strictly larger than those of all other nonbasic rays. This is the dictionary counterpart of Klee–Minty §7, pp. 171–172.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_strictly_maximizes_ray_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
+          "reference": "Chapter 4, the Klee–Minty example. The adapter exports feasibility of every indexed Frontier dictionary as a stable library theorem for the normalized geometric development.",
+          "declaration": "UWCommons.KleeMinty.Chvatal.frontier_dict_feasible",
+          "file": "UWCommons/KleeMinty/FrontierAdapter.lean"
+        },
+        {
+          "reference": "Chapter 4, the Klee–Minty example. The adapter exposes the Dantzig pivot specification, including equivalence, feasibility, and objective monotonicity, without exposing Frontier implementation equations to geometry clients.",
+          "declaration": "UWCommons.KleeMinty.Chvatal.frontier_dantzigStep_eq_pivot_spec",
+          "file": "UWCommons/KleeMinty/FrontierAdapter.lean"
         }
       ]
     }

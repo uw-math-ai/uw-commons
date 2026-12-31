@@ -3,6 +3,9 @@ module
 public import UWCommons.KleeMinty.ConvexGeometry.SimplexPresentation
 public import UWCommons.KleeMinty.ConvexGeometry.SimplexPath
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Simplex paths with affine facet presentations
 

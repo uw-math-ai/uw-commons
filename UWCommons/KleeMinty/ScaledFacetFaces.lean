@@ -4,6 +4,9 @@ public import UWCommons.KleeMinty.Faces
 public import UWCommons.KleeMinty.Hull
 public import UWCommons.KleeMinty.ScaledFacets
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-! # Faces given by scaled facet variables -/
 
 public section

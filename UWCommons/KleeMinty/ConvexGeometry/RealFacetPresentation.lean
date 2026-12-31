@@ -7,6 +7,9 @@ import PaperLib.Analysis.PolyhedralBanach.FacePoly
 import PaperLib.Optimization.LatticeFree.Polyhedron
 import UWCommons.KleeMinty.ConvexGeometry.RealFacet
 
+/-! This module is part of the normalized Klee--Minty source mapping recorded
+in `formalizations/klee-minty-vertices.json`. -/
+
 /-!
 # Affine facet presentations of real polytopes
 
