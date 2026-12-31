@@ -3,7 +3,8 @@ import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Analysis.Convex.Continuous
 public import UWCommons.RockafellarCyclicMonotonicity.ChainPotential
 import PaperLib.Analysis.Convex.BrondstedRockafellar
-public import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
+import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
+public import PaperLib.Analysis.Variational.MoreauDecomposition
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.EffectiveDomain
 import TauCeti.Analysis.Convex.FenchelMoreau
@@ -32,7 +33,8 @@ The graph and finite-chain construction are factored into
 `UWCommons/RockafellarCyclicMonotonicity/ChainPotential.lean`, which can be imported without the
 Banach maximal-monotonicity bridge.
 For graph statements of ordinary monotonicity we use the UWCommons relation predicates below.
-Their internal bridge to the canonical PaperLib predicates is implementation detail. The Banach
+The public `relationFibers` definition and its monotonicity equivalences provide the graph-to-fiber
+bridge to the canonical PaperLib predicates. The Banach
 maximal-monotonicity declaration and `TauCeti.brondsted_rockafellar` are provided by PaperLib at
 FormalPapers revision `e40841e338ca701766205118b02a9f4339ceef94`. The latter is in
 `PaperLib/Analysis/Convex/BrondstedRockafellar.lean`, while the former is in
@@ -104,18 +106,20 @@ private theorem evaluationPairing_eq_topDualPairing_flip_local :
   simp only [evaluationPairing_apply, LinearMap.flip_apply, topDualPairing_apply]
 
 
-/-- The set-valued operator whose graph is a relation `Γ`. -/
-private def relationFibers (Γ : Set (E × StrongDual ℝ E)) : E → Set (StrongDual ℝ E) :=
+/-- The set-valued operator whose graph is a relation `Γ`.
+
+This is the public graph-to-fiber bridge used to connect the evaluation-pairing relation API in
+this module with PaperLib's canonical dual-paired monotonicity predicates. -/
+@[expose] def relationFibers (Γ : Set (E × StrongDual ℝ E)) : E → Set (StrongDual ℝ E) :=
   fun x ↦ {y | (x, y) ∈ Γ}
 
 /-- Membership in a relation fiber is membership of the corresponding ordered pair. -/
-@[simp]
-private theorem mem_relationFibers_iff {Γ : Set (E × StrongDual ℝ E)} {x : E}
+@[simp] theorem mem_relationFibers_iff {Γ : Set (E × StrongDual ℝ E)} {x : E}
     {y : StrongDual ℝ E} : y ∈ relationFibers Γ x ↔ (x, y) ∈ Γ :=
   Iff.rfl
 
 /-- Inclusion of relations is equivalent to pointwise inclusion of their fibers. -/
-private theorem relation_subset_iff_fiber_subset {Γ Δ : Set (E × StrongDual ℝ E)} :
+theorem relation_subset_iff_fiber_subset {Γ Δ : Set (E × StrongDual ℝ E)} :
     Γ ⊆ Δ ↔ ∀ x, relationFibers Γ x ⊆ relationFibers Δ x := by
   constructor
   · intro hΓΔ x y hy
@@ -124,12 +128,12 @@ private theorem relation_subset_iff_fiber_subset {Γ Δ : Set (E × StrongDual �
     exact hΓΔ p.1 hp
 
 /-- Monotonicity of a relation for the evaluation pairing. -/
-def IsMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
+@[expose] def IsMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
   ∀ ⦃x₁ x₂ : E⦄ ⦃p₁ p₂ : StrongDual ℝ E⦄,
     (x₁, p₁) ∈ Γ → (x₂, p₂) ∈ Γ → 0 ≤ (p₂ - p₁) (x₂ - x₁)
 
 /-- Maximality of an evaluation-pairing monotone relation. -/
-def IsMaximalMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
+@[expose] def IsMaximalMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
   IsMonotoneRelation Γ ∧
     ∀ ⦃x₀ : E⦄ ⦃p₀ : StrongDual ℝ E⦄,
       (∀ ⦃y : E⦄ ⦃q : StrongDual ℝ E⦄,
@@ -147,7 +151,7 @@ private theorem isMaximalMonotoneRelation_iff_paperLib {Γ : Set (E × StrongDua
   rfl
 
 /-- Monotonicity written as the explicit evaluation-pairing inequality on graph points. -/
-private theorem isMonotoneRelation_iff_pairing {Γ : Set (E × StrongDual ℝ E)} :
+theorem isMonotoneRelation_iff_pairing {Γ : Set (E × StrongDual ℝ E)} :
     IsMonotoneRelation Γ ↔
       ∀ ⦃x₁ x₂ : E⦄ ⦃p₁ p₂ : StrongDual ℝ E⦄,
         (x₁, p₁) ∈ Γ → (x₂, p₂) ∈ Γ → 0 ≤ (p₂ - p₁) (x₂ - x₁) :=
