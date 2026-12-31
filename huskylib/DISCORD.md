@@ -140,7 +140,7 @@ The resulting file contains the two client IDs. Put the secrets in `HUSKY_CONNEC
 
 The client requests a bearer token with HTTP Basic client authentication, `grant_type=client_credentials`, a single scope, and the resource `BOARD_ORIGIN/mcp`. The board still checks the signed token against the assigned grant. See [OAuth client credentials](https://www.rfc-editor.org/rfc/rfc6749.html#section-4.4) and [resource indicators](https://www.rfc-editor.org/rfc/rfc8707.html#section-2.2). Revoking a board grant blocks that identity on the board. Rotate any exposed client secret at its issuer as well.
 
-The hosted service exposes the API and MCP. The bundled browser page uses local sign-in. Running the tests with a simulated provider does not establish that a particular lab provider, shared web reader, or hosting environment is ready.
+For people, follow [UW NetID sign-in](SIGNIN.md) on the same HTTPS origin. The connector and moderator still use their own issuer and service grants. A personal agent cannot substitute for either. The token files from the loopback rehearsal work only in that rehearsal. Verify the chosen identity providers and hosting environment before inviting a team.
 
 ### Optional language model
 

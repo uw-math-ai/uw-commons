@@ -17,7 +17,7 @@ from mcp.types import CallToolResult, ListToolsResult, TextContent
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 from starlette.concurrency import run_in_threadpool
-from starlette.responses import FileResponse, JSONResponse
+from starlette.responses import FileResponse, HTMLResponse, JSONResponse
 from starlette.routing import Route
 
 from . import decisions, discussion, review  # noqa: F401  Register the operations with both transports.
@@ -53,7 +53,16 @@ class Board:
         try:
             with self.pool.connection() as conn:
                 if operation is None:
-                    return authenticate(conn, credential)
+                    actor = authenticate(conn, credential)
+                    # Exchanging a code proves only that the client received a token.
+                    # An actual request confirms the client can use it.
+                    if credential.access_digest:
+                        conn.execute(
+                            """UPDATE mcp_connections SET first_used_at=clock_timestamp()
+                               WHERE access_digest=%s AND first_used_at IS NULL""",
+                            (credential.access_digest,),
+                        )
+                    return actor
                 return perform(conn, credential, operation, arguments)
         except psycopg.errors.ForeignKeyViolation:
             raise unavailable() from None
@@ -70,7 +79,9 @@ class Board:
 
     def sign_in(self, request):
         header = request.headers.getlist("authorization")
-        credential = self.auth.verify(header[0] if len(header) == 1 else "")
+        credential = self.auth.verify(
+            header[0] if len(header) == 1 else "", mcp=request.url.path == "/mcp"
+        )
         actor = self.execute(credential)
         if request.url.path == "/mcp" and (
             actor["kind"] != "agent" or "read" not in actor["permissions"]
@@ -92,9 +103,7 @@ class Access:
             return await self.app(scope, receive, send)
         request = Request(scope)
         auth = self.board.auth
-        if auth.issuer is None and (
-            not request.client or request.client.host not in ("127.0.0.1", "::1")
-        ):
+        if auth.local and (not request.client or request.client.host not in ("127.0.0.1", "::1")):
             return await problem(Error("not_available", "Use this board locally.", 403), auth)(
                 scope, receive, send
             )
@@ -135,7 +144,10 @@ def mcp_manager(board):
             tools=[
                 Tool(
                     name=name,
-                    description=op.description,
+                    description=op.description
+                    + " Use project_id "
+                    + ctx.request.state.actor["project_id"]
+                    + ".",
                     input_schema=op.model.model_json_schema(),
                     output_schema=result_schema(name, op),
                 )
@@ -195,6 +207,8 @@ def create_app(dsn=None, auth=None):
         with board.pool:
             with board.pool.connection() as conn:
                 conn.execute("SELECT 1 FROM follows LIMIT 0")
+                if auth.portal:
+                    conn.execute("SELECT first_used_at FROM mcp_connections LIMIT 0")
             async with manager.run():
                 yield
 
@@ -221,17 +235,28 @@ def create_app(dsn=None, auth=None):
             conn.execute("SELECT 1 FROM projects LIMIT 0")
         return {"status": "ok"}
 
-    if auth.issuer:
+    if auth.issuer or auth.portal:
         app.add_api_route(
             "/.well-known/oauth-protected-resource/mcp", auth.metadata, methods=["GET"]
         )
 
-    else:
-        # The local reader uses a manual grant. A hosted page needs interactive sign-in.
+    if auth.portal:
+        from .access.routes import install
+
+        install(app, board)
+    if auth.portal or not auth.issuer:
         site = Path(__file__).with_name("site")
 
         @app.get("/", include_in_schema=False)
         def reader():
+            if auth.portal:
+                html = (site / "index.html").read_text()
+                return HTMLResponse(
+                    html.replace(
+                        "<!-- access -->",
+                        '<script defer id="accessClient" src="/access.js"></script>',
+                    )
+                )
             return FileResponse(site / "index.html")
 
         @app.get("/board.css", include_in_schema=False)

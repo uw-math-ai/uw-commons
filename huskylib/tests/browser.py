@@ -53,7 +53,7 @@ def check_page(url, people, accept):
         )
         button("Preview review").click()
         button("Go back").click()
-        expect(page.locator("dialog")).to_be_hidden()
+        expect(page.locator("#confirm")).to_be_hidden()
         button("Preview review").click()
         button("Post review").click()
         expect(page.get_by_text("Review this submission")).to_have_count(0)

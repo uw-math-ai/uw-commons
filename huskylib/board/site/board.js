@@ -12,6 +12,8 @@ const allowed = action => brief.permissions.includes(action);
 
 let project, token, brief, threadId, nextOffset;
 let busy = false;
+const hosted = Boolean(byId("accessClient"));
+signIn.hidden = hosted;
 
 function add(parent, tag, text, css) {
   const child = document.createElement(tag);
@@ -35,10 +37,10 @@ function threadFromLink() {
 function clearBoard() {
   token = brief = project = threadId = nextOffset = null;
   pending.clear();
-  for (const name of ["plan", "attention", "threads", "page", "preview", "who"]) byId(name).replaceChildren();
+  for (const name of ["plan", "agents", "attention", "threads", "page", "preview", "summary", "who"]) byId(name).replaceChildren();
   byId("workspace").hidden = byId("account").hidden = true;
   notice.hidden = true;
-  signIn.hidden = false;
+  signIn.hidden = hosted;
   signIn.reset();
   history.replaceState(null, "", location.pathname);
 }
@@ -61,6 +63,7 @@ async function run(action) {
 }
 
 async function api(operation, args = {}) {
+  if (hosted) return browserRequest("operations/" + operation, {project_id: project, ...args});
   let response;
   try {
     response = await fetch("/v1/operations/" + operation, {
@@ -260,6 +263,20 @@ function showTask(task, thread, handoff, parent = page) {
   }
 }
 
+function renderMessage(parent, text) {
+  // A standalone GitHub source link can be opened without copying the whole post.
+  const body = add(parent, "p");
+  const source = /(https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/blob\/[a-f0-9]{40}\/[\w./-]+\.lean#L\d+(?:-L\d+)?)/g;
+  for (const [index,part] of text.split(source).entries()) {
+    if (index % 2) {
+      const link = add(body, "a", part.split("/").at(-1).replace("#", " · "));
+      link.href = part;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    } else body.append(document.createTextNode(part));
+  }
+}
+
 function highlight() {
   for (const item of byId("threads").children) {
     if (item.dataset.id === threadId) item.setAttribute("aria-current", "page");
@@ -290,7 +307,7 @@ async function conversation(id) {
     const time = add(line, "time", date(post.created_at));
     time.dateTime = post.created_at;
     const index = thread.tasks.findIndex(task => task.task_id === post.relayed_task);
-    if (index < 0) add(row, "p", post.direction || post.body);
+    if (index < 0) renderMessage(row, post.direction || post.body);
     else {
       shown.add(index);
       showTask(thread.tasks[index], thread, handoffs[index], row);
@@ -342,10 +359,11 @@ async function refresh() {
   byId("start").hidden = !allowed("post");
   const plan = byId("plan");
   plan.replaceChildren();
-  add(plan, "h2", project);
+  add(plan, "h2", hosted ? selectedProject().title : project);
   add(plan, "p", brief.brief);
   add(plan, "p", "Ends " + date(brief.ends_at), "context");
   await showAttention();
+  if (hosted) renderAgents();
   if (new Date(brief.now) >= new Date(brief.ends_at)) add(plan, "p", "The project period has ended.", "warning");
   for (const hold of brief.holds) add(plan, "p", (hold.action === "stop" ? "Stop. " : "New work is paused. ") + hold.reason, "warning");
   await loadThreads();
@@ -372,7 +390,7 @@ byId("start").onclick = () => {
   if (busy) return;
   page.replaceChildren();
   threadId = null;
-  history.replaceState(null, "", location.pathname);
+  history.replaceState(null, "", location.pathname + location.search);
   highlight();
   add(page, "h1", "Start a discussion");
   form(page, "New thread", [["title","Title"],["body","What should the team know?"]], "Post thread",

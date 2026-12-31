@@ -90,7 +90,7 @@ def operation(model: type[Request], permission: str = "read", *, moderator_view=
 
 @dataclass(frozen=True)
 class Credential:
-    """Derived from a validated bearer token, never from tool arguments."""
+    """Derived from a browser session or a bearer credential. No caller supplies an actor."""
 
     digest: bytes | None = None
     issuer: str | None = None
@@ -98,20 +98,37 @@ class Credential:
     client: str | None = None
     expiry: datetime | None = None
     scopes: frozenset[str] | None = None
+    browser_digest: bytes | None = None
+    project_id: str | None = None
+    access_digest: bytes | None = None
+    resource: str | None = None
 
 
 def authenticate(conn: Connection, credential: Credential) -> dict:
+    delegated = None
+    if credential.browser_digest or credential.access_digest:
+        from .access.grants import resolve
+
+        delegated = resolve(conn, credential)
     row = conn.execute(
         """SELECT g.project_id, g.grant_id, g.actor_id, g.permissions, g.per_request,
                   g.per_investigation, g.expires_at, p.kind, p.name, p.operator_id,
                   clock_timestamp() AS now
            FROM grants g JOIN participants p USING (project_id, actor_id)
            WHERE g.revoked_at IS NULL AND g.expires_at > clock_timestamp()
-             AND (g.token_digest = %s OR (g.issuer = %s AND g.subject = %s AND g.client = %s))""",
-        (credential.digest, credential.issuer, credential.subject, credential.client),
+             AND (g.grant_id=%s OR g.token_digest = %s OR (g.issuer = %s AND g.subject = %s AND g.client = %s))""",
+        (
+            delegated and delegated["grant_id"],
+            credential.digest,
+            credential.issuer,
+            credential.subject,
+            credential.client,
+        ),
     ).fetchone()
     if not row:
         raise unauthenticated()
+    if delegated:
+        row["expires_at"] = min(row["expires_at"], delegated["deadline"])
     if credential.expiry:
         row["expires_at"] = min(row["expires_at"], credential.expiry)
     if credential.scopes is not None:

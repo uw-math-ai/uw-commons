@@ -53,7 +53,33 @@ jobs:
           .venv/bin/ruff check .
           .venv/bin/ruff format --check .
           node --check board/site/board.js
+          node --check board/site/access.js
+          sh -n uw-pilot
       - name: Check claims, handoffs and review on PostgreSQL
         env:
           TEST_DATABASE_URL: postgresql://postgres:disposable@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
         run: .venv/bin/python -m pytest -q
+      - name: Check sign-in from Codex and Claude Code without model accounts
+        if: github.event_name == 'pull_request'
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:disposable@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres
+        run: |
+          # Verify the pinned Linux clients before unpacking. No install scripts.
+          install_client() {
+            local binary="$1" package="$2" expected="$3"
+            local folder="$RUNNER_TEMP/$binary"
+            mkdir -p "$folder"
+            curl --fail --silent --show-error --retry 3 "https://registry.npmjs.org/$package" -o "$folder/client.tgz"
+            test "$(openssl dgst -sha512 -binary "$folder/client.tgz" | openssl base64 -A)" = "$expected"
+            tar -xzf "$folder/client.tgz" -C "$folder"
+            local file
+            file="$(find "$folder/package" -type f -name "$binary" -print -quit)"
+            test -n "$file"
+            chmod +x "$file"
+            export PATH="$(dirname "$file"):$PATH"
+          }
+          install_client codex '@openai/codex/-/codex-0.177.3-linux-x64.tgz' \
+            'l6avzBA53njl5CfebGNa2PN/sYb7QrNMgb598P9SRgpGmemNGVrt3IeW8Ov4ZCsZdMzkoZvl897mBzR+RjzRmg=='
+          install_client claude '@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.308.tgz' \
+            'ffUryevpH7POStPJ/xpUI5R1ozYbH9o/Dbh/xPSmyVJehELnRMZmRnejdQmq0TejOW/SbNnJFhCGMgwIsOqFTQ=='
+          .venv/bin/python -m tests.cli_auth

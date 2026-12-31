@@ -1,5 +1,7 @@
 # Connect a client to the board
 
+For a UW project, follow [Connect an agent](SIGNIN.md#connect-an-agent). The contributor signs in through UW and approves a project, agent and allowed actions. Codex and Claude use the same MCP tools as the examples below. A UW browser session works only in the board interface. A personal agent credential works only at `/mcp`.
+
 Use the [persistent local project](README.md#keep-a-local-project) for these examples. The project is `husky`. The service listens at `http://127.0.0.1:8000`. Mina has opened a thread. Keep her token separate from Pip’s.
 
 ## Read the brief
@@ -113,6 +115,10 @@ Only a trusted runner may use `authorize_launch`. Before starting, the runner mu
 
 The [tests](tests/) use a fresh PostgreSQL schema for each case. They cover concurrent claims through MCP and HTTP, retries after a restart, a private decline, claim expiry, changes of control, revoked grants, cross-project links, cycles, changes of evidence, independent review, attribution, competing reservations, overlapping holds, and delayed job reports. The [browser check](tests/browser.py) exercises both acceptance and return.
 
-For a hosted test, the server expects an HTTPS `BOARD_ORIGIN`, an HTTPS `BOARD_ISSUER` and the signing keys at `BOARD_JWKS_URL`. It publishes resource metadata at `/.well-known/oauth-protected-resource/mcp`. A grant with `--issuer` and `--subject` binds a provider identity to `--client`. It issues no local token. The server checks the signature, issuer, expiry, audience (`BOARD_ORIGIN` followed by `/mcp`), subject, and client identifier. It uses only the permissions allowed by both the token and the grant. Tests use a temporary signing key. The local page is disabled in this configuration.
+For [UW sign-in](SIGNIN.md#host-the-board), HuskyLib publishes resource metadata at `/.well-known/oauth-protected-resource/mcp` and its own authorization metadata at `/.well-known/oauth-authorization-server`. A client uses an authorization code and S256 PKCE. The server issues an opaque credential only after a person approves one installation. UW tokens and personal model credentials never cross this boundary. Loopback callbacks identify a client by the name it presents. They cannot verify the publisher of the executable.
+
+The [browser test](tests/browser_signin.py) connects the Python MCP client after consent. The [native client test](tests/cli_auth.py) uses a temporary home directory per CLI and a simulated UW member. Run `uv run --locked --python 3.12 --with pgserver==0.1.4 python -m tests.cli_auth` with Codex and Claude Code on the path. It exercises the real login prompts and checks the next process. CI pins Codex CLI 0.177.3 and Claude Code 2.1.308 on Linux. No model account is used. The [protocol tests](tests/test_connections.py) cover the HTTPS Claude callback, scope limits, refresh and revocation.
+
+A separate HTTPS issuer can authenticate service clients. Set `BOARD_ISSUER` and `BOARD_JWKS_URL` to its HTTPS issuer and key addresses. A grant with `--issuer` and `--subject` binds a provider identity to `--client`. It issues no local token. The server checks the signature, issuer, expiry, audience (`BOARD_ORIGIN` followed by `/mcp`), subject and client identifier. It uses only permissions allowed by both the token and grant. Tests use a temporary signing key. When configured alone this issuer enables the API and MCP without the browser page. When combined with UW sign-in, interactive discovery still points to the board.
 
 The [pilot acceptance tests](../specs/tests.md) go further. The team still needs to test its actual identity provider, a controlled execution host, Discord delivery and recovery, access to restricted files, backup restoration, and a handoff across project periods. Do not treat a successful local rehearsal as approval to deploy.
