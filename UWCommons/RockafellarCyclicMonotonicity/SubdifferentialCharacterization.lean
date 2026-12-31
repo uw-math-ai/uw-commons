@@ -2,7 +2,8 @@ module
 import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Analysis.Convex.Continuous
 public import UWCommons.RockafellarCyclicMonotonicity.ChainPotential
-public import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
+public import PaperLib.Analysis.Convex.BrondstedRockafellar
+import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.EffectiveDomain
 import TauCeti.Analysis.Convex.FenchelMoreau
@@ -30,10 +31,16 @@ We use the negative evaluation cost and the chain potential from Tau Ceti
 The graph and finite-chain construction are factored into
 `UWCommons/RockafellarCyclicMonotonicity/ChainPotential.lean`, which can be imported without the
 Banach maximal-monotonicity bridge.
-For graph statements of ordinary monotonicity we apply the canonical PaperLib
-predicates to the fibers of the relation. The Banach maximal-monotonicity
-declaration and `TauCeti.brondsted_rockafellar` are available at FormalPapers
-revision `e40841e338ca701766205118b02a9f4339ceef94`.
+For graph statements of ordinary monotonicity we use the UWCommons relation predicates below.
+Their internal bridge to the canonical PaperLib predicates is implementation detail. The Banach
+maximal-monotonicity declaration and `TauCeti.brondsted_rockafellar` are provided by PaperLib at
+FormalPapers revision `e40841e338ca701766205118b02a9f4339ceef94`. The latter is in
+`PaperLib/Analysis/Convex/BrondstedRockafellar.lean`, while the former is in
+`PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean`.
+The pinned source for the approximation declaration is
+https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Analysis/Convex/BrondstedRockafellar.lean#L483-L490.
+The checkout's `lake-manifest.json` records this same FormalPapers revision, and the cited
+BanachSubdifferential lines contain `MonotoneOperator.isDualMaximalMonotone_subdifferential`.
 The Banach uniqueness proof is defined in this module. It uses squared-norm regularization,
 Brøndsted–Rockafellar approximation from the pinned FormalPapers revision, and Tau Ceti's
 `ConvexOn.sub_eq_sub_of_slope_le`.
@@ -49,7 +56,8 @@ https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b0
   Pacific J. Math. 17 (1966), 497–510.
 
 The assigned numbered source results are Rockafellar (1966), Theorems 1, 3, and 4. The paper's
-intervening Theorem 2 extension result is outside this assigned theorem scope.
+intervening Theorem 2 directional-derivative formula via approximate subgradients is not
+formalized here because it is outside this assigned theorem scope.
 Rockafellar's Theorem 4 is stated for Banach spaces and gives the
 maximal-monotonicity characterization in the continuous dual. This module proves that
 statement through the pinned PaperLib Banach-space declaration
@@ -76,9 +84,9 @@ The CI `#print axioms` audit for the capstones
 `isMaximalCyclicallyMonotone_dualSubdifferential`,
 `dualSubdifferentialGraph_eq_iff_exists_add_const`,
 `isMaximalMonotoneRelation_dualSubdifferential`, and
-`isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonotoneRelation` reports
-`[propext, Classical.choice, Quot.sound]` for each declaration. The same audit reports
-`[propext, Classical.choice, Quot.sound]` for the pinned upstream declaration
+`isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonotoneRelation` is checked
+in the guarded `#print axioms` commands at the end of this module. Each reports only
+`[propext, Classical.choice, Quot.sound]`, as does the pinned upstream declaration
 `MonotoneOperator.isDualMaximalMonotone_subdifferential`.
 -/
 
@@ -115,14 +123,35 @@ theorem relation_subset_iff_fiber_subset {Γ Δ : Set (E × StrongDual ℝ E)} :
   · intro hΓΔ p hp
     exact hΓΔ p.1 hp
 
-/-- Dual monotonicity of the fibers of a relation, using the evaluation pairing. -/
-abbrev IsMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
-  MonotoneOperator.IsDualSetMonotone (relationFibers Γ)
+/-- Monotonicity of a relation for the evaluation pairing. -/
+def IsMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
+  ∀ ⦃x₁ x₂ : E⦄ ⦃p₁ p₂ : StrongDual ℝ E⦄,
+    (x₁, p₁) ∈ Γ → (x₂, p₂) ∈ Γ → 0 ≤ (p₂ - p₁) (x₂ - x₁)
 
-/-- Maximal dual monotonicity of the fibers of a relation.
-PaperLib's criterion tests every pair monotonically related to the graph. -/
-abbrev IsMaximalMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
-  MonotoneOperator.IsDualMaximalMonotone (relationFibers Γ)
+/-- Maximality of an evaluation-pairing monotone relation. -/
+def IsMaximalMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
+  IsMonotoneRelation Γ ∧
+    ∀ ⦃x₀ : E⦄ ⦃p₀ : StrongDual ℝ E⦄,
+      (∀ ⦃y : E⦄ ⦃q : StrongDual ℝ E⦄,
+        (y, q) ∈ Γ → 0 ≤ (q - p₀) (y - x₀)) →
+        (x₀, p₀) ∈ Γ
+
+private theorem isMonotoneRelation_iff_paperLib {Γ : Set (E × StrongDual ℝ E)} :
+    IsMonotoneRelation Γ ↔
+      MonotoneOperator.IsDualSetMonotone (relationFibers Γ) := by
+  rfl
+
+private theorem isMaximalMonotoneRelation_iff_paperLib {Γ : Set (E × StrongDual ℝ E)} :
+    IsMaximalMonotoneRelation Γ ↔
+      MonotoneOperator.IsDualMaximalMonotone (relationFibers Γ) := by
+  rfl
+
+/-- Monotonicity written as the explicit evaluation-pairing inequality on graph points. -/
+theorem isMonotoneRelation_iff_pairing {Γ : Set (E × StrongDual ℝ E)} :
+    IsMonotoneRelation Γ ↔
+      ∀ ⦃x₁ x₂ : E⦄ ⦃p₁ p₂ : StrongDual ℝ E⦄,
+        (x₁, p₁) ∈ Γ → (x₂, p₂) ∈ Γ → 0 ≤ (p₂ - p₁) (x₂ - x₁) :=
+  Iff.rfl
 
 /-- Graph form of maximal dual monotonicity. The second clause is Rockafellar's explicit pairing
 inequality for a point monotonically related to every point of the graph, as used in Theorem 4. -/
@@ -159,6 +188,7 @@ theorem isMaximalMonotoneRelation_dualSubdifferential {f : E → EReal} [Complet
     (hf : TauCeti.IsProper f) (hlsc : LowerSemicontinuous f)
     (hconv : Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)}) :
     IsMaximalMonotoneRelation (dualSubdifferentialGraph f) := by
+  apply isMaximalMonotoneRelation_iff_paperLib.mpr
   change MonotoneOperator.IsDualMaximalMonotone
     (TauCeti.subdifferential (evaluationPairing E) f)
   rw [evaluationPairing_eq_topDualPairing_flip_local]
@@ -167,6 +197,7 @@ theorem isMaximalMonotoneRelation_dualSubdifferential {f : E → EReal} [Complet
 /-- Every continuous-dual subdifferential graph is monotone for the evaluation pairing. -/
 theorem isMonotoneRelation_dualSubdifferential (f : E → EReal) :
     IsMonotoneRelation (dualSubdifferentialGraph f) := by
+  apply isMonotoneRelation_iff_paperLib.mpr
   change MonotoneOperator.IsDualSetMonotone
     (TauCeti.subdifferential (evaluationPairing E) f)
   rw [evaluationPairing_eq_topDualPairing_flip_local]
@@ -177,13 +208,15 @@ private theorem eq_of_monotone_extension {Γ Δ : Set (E × StrongDual ℝ E)}
     Γ = Δ := by
   have hsubfib : ∀ x, relationFibers Γ x ⊆ relationFibers Δ x :=
     relation_subset_iff_fiber_subset.mp hsub
-  have hfibers := MonotoneOperator.IsDualMaximalMonotone.eq_of_subset hΓ hΔ
+  have hΓ' := isMaximalMonotoneRelation_iff_paperLib.mp hΓ
+  have hΔ' := isMonotoneRelation_iff_paperLib.mp hΔ
+  have hfibers := MonotoneOperator.IsDualMaximalMonotone.eq_of_subset hΓ' hΔ'
     hsubfib
   ext ⟨x, y⟩
   exact Set.ext_iff.mp (congrFun hfibers x) y
 
-/-! The next characterization records maximality both as the pointwise pairing test used by
-PaperLib and as the absence of a larger monotone graph. -/
+/-! The next characterization records maximality both as the pointwise pairing test and as the
+absence of a larger monotone graph. -/
 
 /-- Maximal evaluation-pairing monotonicity is equivalent to having no larger monotone relation. -/
 theorem isMaximalMonotoneRelation_iff_no_monotone_extension
@@ -945,7 +978,9 @@ theorem rockafellarDualPotential_subdifferentialGraph_eq_sub
   rw [hbase, congrFun hc x, EReal.add_sub_cancel_right]
 
 /-! This public bundle theorem exposes the construction and its least normalized potential without
-requiring callers to unpack the individual construction lemmas. -/
+requiring callers to unpack the individual construction lemmas. Although the comparison function
+`f` is arbitrary, `hsub hp` puts the chosen base point in its subdifferential graph. Thus
+`f p.1` is neither `⊥` nor `⊤`, so the normalization subtraction is finite at the base point. -/
 
 theorem rockafellarDualPotential_is_normalized_least
     {Γ : Set (E × StrongDual ℝ E)}
@@ -1045,21 +1080,48 @@ theorem rockafellarDualPotential_eq_of_graph_eq
 
 end UWCommons.RockafellarCyclicMonotonicity
 
-#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq
-#print axioms UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const
-#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential
-#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_dualSubdifferential
-#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonotoneRelation
-#print axioms MonotoneOperator.isDualMaximalMonotone_subdifferential
-
-/- Verified output from `lake build UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean`:
-
-`isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq` uses axioms
-`[propext, Classical.choice, Quot.sound]`.
-`dualSubdifferentialGraph_eq_iff_exists_add_const` uses axioms
-`[propext, Classical.choice, Quot.sound]`.
-`isMaximalMonotoneRelation_dualSubdifferential` uses axioms
-`[propext, Classical.choice, Quot.sound]`.
-The pinned PaperLib `MonotoneOperator.isDualMaximalMonotone_subdifferential` uses axioms
-`[propext, Classical.choice, Quot.sound]`.
+/--
+info: 'UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
+#guard_msgs in
+#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq
+
+/--
+info: 'UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const
+
+/--
+info: 'UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_dualSubdifferential
+
+/--
+info: 'UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_dualSubdifferential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_dualSubdifferential
+
+/--
+info: 'UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonotoneRelation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_isCyclicallyMonotone_and_isMaximalMonotoneRelation
+
+/--
+info: 'MonotoneOperator.isDualMaximalMonotone_subdifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MonotoneOperator.isDualMaximalMonotone_subdifferential

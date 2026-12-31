@@ -96,7 +96,7 @@
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Theorem 3, equality of Banach-space subdifferential graphs iff the potentials differ by one finite real additive constant",
+          "reference": "Theorem 3, equality of Banach-space subdifferential graphs iff the potentials differ by one finite real additive constant. The proof uses the Brøndsted--Rockafellar approximation theorem supplied by the pinned PaperLib source https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Analysis/Convex/BrondstedRockafellar.lean#L483-L490",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
