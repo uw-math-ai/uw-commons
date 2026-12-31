@@ -44,9 +44,8 @@ https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b0
   https://sites.math.washington.edu/~rtr/papers/rtr010-CharSubdiffConvexFn.pdf),
   Pacific J. Math. 17 (1966), 497–510.
 
-The theorem statements and constructions are on the author's-copy printed pages 498–500 for
-Theorem 1, 501–503 for Theorem 3, and 504–505 for Theorem 4.
-The assigned numbered source results are Rockafellar (1966), Theorems 1, 3, and 4.
+The assigned numbered source results are Rockafellar (1966), Theorems 1, 3, and 4. The paper's
+intervening Theorem 2 extension result is outside this assigned theorem scope.
 Rockafellar's Theorem 4 is stated for Banach spaces and gives the
 maximal-monotonicity characterization in the continuous dual. This module proves that
 statement through the pinned PaperLib Banach-space declaration
@@ -149,8 +148,7 @@ private theorem IsCyclicallyMonotone.isMonotoneRelation {Γ : Set (E × StrongDu
 in graph notation. The proof is
 `MonotoneOperator.isDualMaximalMonotone_subdifferential` in
 `PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean`, pinned at FormalPapers
-revision `e40841e338ca701766205118b02a9f4339ceef94` and matching printed pp. 504--505 of the
-author's copy. -/
+revision `e40841e338ca701766205118b02a9f4339ceef94`. -/
 theorem isMaximalMonotoneRelation_dualSubdifferential {f : E → EReal} [CompleteSpace E]
     (hf : TauCeti.IsProper f) (hlsc : LowerSemicontinuous f)
     (hconv : Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)}) :
@@ -973,13 +971,15 @@ whole relation as a subdifferential graph. -/
 theorem isMaximalCyclicallyMonotone_iff_exists_rockafellarDualPotential
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] :
     IsMaximalCyclicallyMonotone Γ ↔
-      IsCyclicallyMonotone Γ ∧
-        ∃ p : E × StrongDual ℝ E, p ∈ Γ ∧
-          Γ = dualSubdifferentialGraph (rockafellarDualPotential Γ p) := by
+      ∃ p : E × StrongDual ℝ E, p ∈ Γ ∧
+        Γ = dualSubdifferentialGraph (rockafellarDualPotential Γ p) := by
   constructor
   · intro hΓ
-    exact ⟨hΓ.1, hΓ.exists_rockafellarDualPotential_graph_eq⟩
-  · rintro ⟨hΓ, ⟨p, hp, hEq⟩⟩
+    exact hΓ.exists_rockafellarDualPotential_graph_eq
+  · rintro ⟨p, hp, hEq⟩
+    have hΓ : IsCyclicallyMonotone Γ := by
+      rw [hEq]
+      exact dualSubdifferentialGraph_isCyclicallyMonotone _
     have hproper := TauCeti.isProper_iff.mpr (isProper_rockafellarDualPotential hΓ hp)
     have hconv := convex_epigraph_rockafellarDualPotential Γ p
     have hlsc := lowerSemicontinuous_rockafellarDualPotential Γ p

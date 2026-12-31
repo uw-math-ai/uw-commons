@@ -2,6 +2,7 @@ module
 
 public import UWCommons.RockafellarCyclicMonotonicity.ContinuousDual
 import Mathlib.Analysis.Convex.Continuous
+public import TauCeti.MeasureTheory.OptimalTransport.CTransform.CyclicalMonotonicity
 public import TauCeti.Analysis.Convex.Subdifferential
 import TauCeti.Analysis.Convex.EffectiveDomain
 
@@ -13,10 +14,10 @@ It deliberately has no dependency on the Banach maximal-monotonicity bridge, so 
 only the cyclic relation and its chain potential can import it independently.
 
 The construction uses the negative evaluation cost from Tau Ceti. The potential is defined for an
-arbitrary relation and base point. Its normalization, graph containment, properness, lower
-semicontinuity, convex epigraph, and least-potential comparison require cyclic monotonicity and a
-chosen graph point. A maximal cyclically monotone relation is then equal to the subdifferential
-graph of this potential.
+arbitrary relation and base point. Its lower semicontinuity and convex epigraph hold for every
+relation and base point. Its normalization, graph containment, properness, and least-potential
+comparison require cyclic monotonicity and a chosen graph point. A maximal cyclically monotone
+relation is then equal to the subdifferential graph of this potential.
 -/
 
 public section
