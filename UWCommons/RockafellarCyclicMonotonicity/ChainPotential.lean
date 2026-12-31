@@ -4,6 +4,7 @@ public import UWCommons.RockafellarCyclicMonotonicity.ContinuousDual
 import Mathlib.Analysis.Convex.Continuous
 public import TauCeti.MeasureTheory.OptimalTransport.CTransform.CyclicalMonotonicity
 public import TauCeti.Analysis.Convex.Subdifferential
+public import PaperLib.Analysis.Variational.MoreauDecomposition
 
 /-!
 # Rockafellar chain potentials for continuous-dual cyclic monotonicity
@@ -331,6 +332,37 @@ theorem rockafellarDualPotential_le_sub_of_subset
     linarith [hcomb]
   rw [← EReal.coe_toReal hxtop hfxbot, ← EReal.coe_toReal hfptop hfpbot, ← EReal.coe_sub]
   exact_mod_cast hchain
+
+/-- This bundle exposes the chain construction and its least normalized potential. Although the
+comparison function `f` is arbitrary, `hsub hp` puts the chosen base point in its subdifferential
+graph, so the normalization subtraction is finite at that point. -/
+theorem rockafellarDualPotential_is_normalized_least
+    {Γ : Set (E × StrongDual ℝ E)}
+    (hΓ : IsCyclicallyMonotone Γ) {p : E × StrongDual ℝ E} (hp : p ∈ Γ) :
+    TauCeti.IsProper (rockafellarDualPotential Γ p) ∧
+      Convex ℝ {z : E × ℝ | rockafellarDualPotential Γ p z.1 ≤ z.2} ∧
+      LowerSemicontinuous (rockafellarDualPotential Γ p) ∧
+      Γ ⊆ dualSubdifferentialGraph (rockafellarDualPotential Γ p) ∧
+      rockafellarDualPotential Γ p p.1 = 0 ∧
+      ∀ {f : E → EReal}, Γ ⊆ dualSubdifferentialGraph f →
+        ∀ x, rockafellarDualPotential Γ p x ≤ f x - f p.1 := by
+  refine ⟨TauCeti.isProper_iff.mpr (isProper_rockafellarDualPotential hΓ hp),
+    convex_epigraph_rockafellarDualPotential Γ p,
+    lowerSemicontinuous_rockafellarDualPotential Γ p,
+    isCyclicallyMonotone_subset_rockafellarDualPotential hΓ hp, ?_⟩
+  refine ⟨rockafellarDualPotential_self hΓ hp, ?_⟩
+  intro f hsub x
+  exact rockafellarDualPotential_le_sub_of_subset hp hsub x
+
+/-- A maximal cyclic relation has a graph point whose normalized chain potential presents the whole
+relation as a subdifferential graph. -/
+theorem IsMaximalCyclicallyMonotone.exists_rockafellarDualPotential_graph_eq
+    {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ) :
+    ∃ p : E × StrongDual ℝ E, p ∈ Γ ∧
+      Γ = dualSubdifferentialGraph (rockafellarDualPotential Γ p) := by
+  have hne := hΓ.graph_nonempty
+  obtain ⟨p, hp⟩ := hne
+  exact ⟨p, hp, hΓ.eq_rockafellarDualPotential hp⟩
 
 
 private theorem isCyclicallyMonotone_dualSubdifferentialGraph (f : E → EReal) :

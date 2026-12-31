@@ -63,7 +63,7 @@
         {
           "reference": "Theorem 1 bundled normalized least-potential construction",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.rockafellarDualPotential_is_normalized_least",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
+          "file": "UWCommons/RockafellarCyclicMonotonicity/ChainPotential.lean"
         },
         {
           "reference": "Theorem 3, maximal cyclic relation equals the subdifferential graph of the chain potential with a chosen base-point normalization",
@@ -101,11 +101,6 @@
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
-          "reference": "Supporting interface for Theorem 4, explicit dual-pairing formulation of graph maximality",
-          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_iff_pairing",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
-        },
-        {
           "reference": "Supporting interface for Theorem 4, exclusion of every larger dual-monotone relation",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalMonotoneRelation_iff_no_monotone_extension",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
@@ -118,7 +113,7 @@
         {
           "reference": "Theorem 3 chain-potential existence and graph equality",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.IsMaximalCyclicallyMonotone.exists_rockafellarDualPotential_graph_eq",
-          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
+          "file": "UWCommons/RockafellarCyclicMonotonicity/ChainPotential.lean"
         },
         {
           "reference": "Theorem 4 maximal-monotonicity consequence for a maximal cyclic relation (upstream coverage)",

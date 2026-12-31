@@ -3,8 +3,7 @@ import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Analysis.Convex.Continuous
 public import UWCommons.RockafellarCyclicMonotonicity.ChainPotential
 import PaperLib.Analysis.Convex.BrondstedRockafellar
-import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
-public import PaperLib.Analysis.Variational.MoreauDecomposition
+public import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.EffectiveDomain
 import TauCeti.Analysis.Convex.FenchelMoreau
@@ -33,8 +32,8 @@ The graph and finite-chain construction are factored into
 `UWCommons/RockafellarCyclicMonotonicity/ChainPotential.lean`, which can be imported without the
 Banach maximal-monotonicity bridge.
 For graph statements of ordinary monotonicity we use the UWCommons relation predicates below.
-The public `relationFibers` definition and its monotonicity equivalences provide the graph-to-fiber
-bridge to the canonical PaperLib predicates. The Banach
+The public `relationFibers` definition and the `IsMonotoneRelation` abbreviations provide the
+graph-to-fiber bridge to the canonical PaperLib predicates. The Banach
 maximal-monotonicity declaration and `TauCeti.brondsted_rockafellar` are provided by PaperLib at
 FormalPapers revision `e40841e338ca701766205118b02a9f4339ceef94`. The latter is in
 `PaperLib/Analysis/Convex/BrondstedRockafellar.lean`, while the former is in
@@ -127,47 +126,19 @@ theorem relation_subset_iff_fiber_subset {Γ Δ : Set (E × StrongDual ℝ E)} :
   · intro hΓΔ p hp
     exact hΓΔ p.1 hp
 
-/-- Monotonicity of a relation for the evaluation pairing. -/
-@[expose] def IsMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
-  ∀ ⦃x₁ x₂ : E⦄ ⦃p₁ p₂ : StrongDual ℝ E⦄,
-    (x₁, p₁) ∈ Γ → (x₂, p₂) ∈ Γ → 0 ≤ (p₂ - p₁) (x₂ - x₁)
+/-- Monotonicity of a relation, represented by its set-valued fibers.
 
-/-- Maximality of an evaluation-pairing monotone relation. -/
-@[expose] def IsMaximalMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
-  IsMonotoneRelation Γ ∧
-    ∀ ⦃x₀ : E⦄ ⦃p₀ : StrongDual ℝ E⦄,
-      (∀ ⦃y : E⦄ ⦃q : StrongDual ℝ E⦄,
-        (y, q) ∈ Γ → 0 ≤ (q - p₀) (y - x₀)) →
-        (x₀, p₀) ∈ Γ
+This is an abbreviation for PaperLib's canonical dual-paired predicate. Consequently a theorem
+about `IsMonotoneRelation Γ` can be passed directly to PaperLib APIs after unfolding only the
+public `relationFibers` graph representation. -/
+abbrev IsMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
+  MonotoneOperator.IsDualSetMonotone (relationFibers Γ)
 
-private theorem isMonotoneRelation_iff_paperLib {Γ : Set (E × StrongDual ℝ E)} :
-    IsMonotoneRelation Γ ↔
-      MonotoneOperator.IsDualSetMonotone (relationFibers Γ) := by
-  rfl
+/-- Maximal monotonicity of a relation, represented by its set-valued fibers.
 
-private theorem isMaximalMonotoneRelation_iff_paperLib {Γ : Set (E × StrongDual ℝ E)} :
-    IsMaximalMonotoneRelation Γ ↔
-      MonotoneOperator.IsDualMaximalMonotone (relationFibers Γ) := by
-  rfl
-
-/-- Monotonicity written as the explicit evaluation-pairing inequality on graph points. -/
-theorem isMonotoneRelation_iff_pairing {Γ : Set (E × StrongDual ℝ E)} :
-    IsMonotoneRelation Γ ↔
-      ∀ ⦃x₁ x₂ : E⦄ ⦃p₁ p₂ : StrongDual ℝ E⦄,
-        (x₁, p₁) ∈ Γ → (x₂, p₂) ∈ Γ → 0 ≤ (p₂ - p₁) (x₂ - x₁) :=
-  Iff.rfl
-
-/-- Graph form of maximal dual monotonicity. The second clause is Rockafellar's explicit pairing
-inequality for a point monotonically related to every point of the graph, as used in Theorem 4. -/
-theorem isMaximalMonotoneRelation_iff_pairing {Γ : Set (E × StrongDual ℝ E)} :
-    IsMaximalMonotoneRelation Γ ↔
-      (∀ ⦃x₁ x₂ : E⦄ ⦃p₁ p₂ : StrongDual ℝ E⦄,
-          (x₁, p₁) ∈ Γ → (x₂, p₂) ∈ Γ → 0 ≤ (p₂ - p₁) (x₂ - x₁)) ∧
-        ∀ ⦃x₀ : E⦄ ⦃p₀ : StrongDual ℝ E⦄,
-          (∀ ⦃y : E⦄ ⦃q : StrongDual ℝ E⦄,
-            (y, q) ∈ Γ → 0 ≤ (q - p₀) (y - x₀)) →
-            (x₀, p₀) ∈ Γ := by
-  rfl
+This is an abbreviation for PaperLib's canonical maximal dual-monotonicity predicate. -/
+abbrev IsMaximalMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
+  MonotoneOperator.IsDualMaximalMonotone (relationFibers Γ)
 
 private theorem IsCyclicallyMonotone.isMonotoneRelation {Γ : Set (E × StrongDual ℝ E)}
     (hΓ : IsCyclicallyMonotone Γ) : IsMonotoneRelation Γ := by
@@ -192,7 +163,6 @@ theorem isMaximalMonotoneRelation_dualSubdifferential {f : E → EReal} [Complet
     (hf : TauCeti.IsProper f) (hlsc : LowerSemicontinuous f)
     (hconv : Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)}) :
     IsMaximalMonotoneRelation (dualSubdifferentialGraph f) := by
-  apply isMaximalMonotoneRelation_iff_paperLib.mpr
   change MonotoneOperator.IsDualMaximalMonotone
     (TauCeti.subdifferential (evaluationPairing E) f)
   rw [evaluationPairing_eq_topDualPairing_flip_local]
@@ -201,7 +171,6 @@ theorem isMaximalMonotoneRelation_dualSubdifferential {f : E → EReal} [Complet
 /-- Every continuous-dual subdifferential graph is monotone for the evaluation pairing. -/
 theorem isMonotoneRelation_dualSubdifferential (f : E → EReal) :
     IsMonotoneRelation (dualSubdifferentialGraph f) := by
-  apply isMonotoneRelation_iff_paperLib.mpr
   change MonotoneOperator.IsDualSetMonotone
     (TauCeti.subdifferential (evaluationPairing E) f)
   rw [evaluationPairing_eq_topDualPairing_flip_local]
@@ -212,9 +181,7 @@ private theorem eq_of_monotone_extension {Γ Δ : Set (E × StrongDual ℝ E)}
     Γ = Δ := by
   have hsubfib : ∀ x, relationFibers Γ x ⊆ relationFibers Δ x :=
     relation_subset_iff_fiber_subset.mp hsub
-  have hΓ' := isMaximalMonotoneRelation_iff_paperLib.mp hΓ
-  have hΔ' := isMonotoneRelation_iff_paperLib.mp hΔ
-  have hfibers := MonotoneOperator.IsDualMaximalMonotone.eq_of_subset hΓ' hΔ'
+  have hfibers := MonotoneOperator.IsDualMaximalMonotone.eq_of_subset hΓ hΔ
     hsubfib
   ext ⟨x, y⟩
   exact Set.ext_iff.mp (congrFun hfibers x) y
@@ -980,39 +947,6 @@ theorem rockafellarDualPotential_subdifferentialGraph_eq_sub
   have hbase : f p.1 = (c : EReal) := by
     simpa only [g, rockafellarDualPotential_self hΓ.1 hp, zero_add] using congrFun hc p.1
   rw [hbase, congrFun hc x, EReal.add_sub_cancel_right]
-
-/-- This public bundle theorem exposes the construction and its least normalized potential without
-requiring callers to unpack the individual construction lemmas. Although the comparison function
-`f` is arbitrary, `hsub hp` puts the chosen base point in its subdifferential graph. Thus
-`f p.1` is neither `⊥` nor `⊤`, so the normalization subtraction is finite at the base point. -/
-
-theorem rockafellarDualPotential_is_normalized_least
-    {Γ : Set (E × StrongDual ℝ E)}
-    (hΓ : IsCyclicallyMonotone Γ) {p : E × StrongDual ℝ E} (hp : p ∈ Γ) :
-    TauCeti.IsProper (rockafellarDualPotential Γ p) ∧
-      Convex ℝ {z : E × ℝ | rockafellarDualPotential Γ p z.1 ≤ z.2} ∧
-      LowerSemicontinuous (rockafellarDualPotential Γ p) ∧
-      Γ ⊆ dualSubdifferentialGraph (rockafellarDualPotential Γ p) ∧
-      rockafellarDualPotential Γ p p.1 = 0 ∧
-      ∀ {f : E → EReal}, Γ ⊆ dualSubdifferentialGraph f →
-        ∀ x, rockafellarDualPotential Γ p x ≤ f x - f p.1 := by
-  refine ⟨TauCeti.isProper_iff.mpr (isProper_rockafellarDualPotential hΓ hp),
-    convex_epigraph_rockafellarDualPotential Γ p,
-    lowerSemicontinuous_rockafellarDualPotential Γ p,
-    isCyclicallyMonotone_subset_rockafellarDualPotential hΓ hp, ?_⟩
-  refine ⟨rockafellarDualPotential_self hΓ hp, ?_⟩
-  intro f hsub x
-  exact rockafellarDualPotential_le_sub_of_subset hp hsub x
-
-/-- Rockafellar's Theorem 3 construction for a maximal relation. A graph point normalizes the
-chain potential and its graph is exactly the original relation. -/
-theorem IsMaximalCyclicallyMonotone.exists_rockafellarDualPotential_graph_eq
-    {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ) :
-    ∃ p : E × StrongDual ℝ E, p ∈ Γ ∧
-      Γ = dualSubdifferentialGraph (rockafellarDualPotential Γ p) := by
-  have hne := hΓ.graph_nonempty
-  obtain ⟨p, hp⟩ := hne
-  exact ⟨p, hp, hΓ.eq_rockafellarDualPotential hp⟩
 
 /-- A cyclic relation is maximal exactly when one of its normalized chain potentials presents the
 whole relation as a subdifferential graph. -/
