@@ -95,6 +95,54 @@ theorem isCyclicallyMonotone_iff_pairingCost (Γ : Set (E × StrongDual ℝ E)) 
           (Equiv.sum_comp (finRotate (n + 1)).symm (fun i ↦ y i (x (finRotate (n + 1) i)))).symm
       _ ≤ _ := hsum
 
+/-- The empty relation satisfies Rockafellar's finite-cycle condition vacuously.
+
+This specializes Tau Ceti's cost-level empty-set theorem through the pairing-cost bridge. -/
+theorem isCyclicallyMonotone_empty :
+    IsCyclicallyMonotone (∅ : Set (E × StrongDual ℝ E)) := by
+  rw [isCyclicallyMonotone_iff_pairingCost]
+  exact TauCeti.isCyclicallyMonotone_empty _
+
+/-- Cyclic monotonicity is inherited by subsets of a relation.
+
+This specializes Tau Ceti's cost-level subset theorem through the pairing-cost bridge. -/
+theorem IsCyclicallyMonotone.mono {Γ Δ : Set (E × StrongDual ℝ E)}
+    (hΔ : IsCyclicallyMonotone Δ) (hΓ : Γ ⊆ Δ) : IsCyclicallyMonotone Γ := by
+  rw [isCyclicallyMonotone_iff_pairingCost] at hΔ ⊢
+  exact TauCeti.IsCyclicallyMonotone.mono hΔ hΓ
+
+/-- Every permutation of a finite cyclically monotone family has nonnegative total increment. -/
+theorem IsCyclicallyMonotone.sum_sub_nonneg {Γ : Set (E × StrongDual ℝ E)}
+    (hΓ : IsCyclicallyMonotone Γ) {n : ℕ} (x : Fin n → E)
+    (y : Fin n → StrongDual ℝ E) (hmem : ∀ i, (x i, y i) ∈ Γ)
+    (σ : Equiv.Perm (Fin n)) :
+    0 ≤ ∑ i, y i (x i - x (σ i)) :=
+  sum_sub_nonneg_of_isCyclicallyMonotone hΓ x y hmem σ
+
+/-- The finite-cycle condition in pairing form bounds every permuted pairing sum. -/
+theorem IsCyclicallyMonotone.pairing_sum_le {Γ : Set (E × StrongDual ℝ E)}
+    (hΓ : IsCyclicallyMonotone Γ) (n : ℕ) (x : Fin n → E)
+    (y : Fin n → StrongDual ℝ E) (hmem : ∀ i, (x i, y i) ∈ Γ)
+    (σ : Equiv.Perm (Fin n)) :
+    ∑ i, y (σ i) (x i) ≤ ∑ i, y i (x i) := by
+  have hpair := (isCyclicallyMonotone_iff_pairingCost Γ).mp hΓ
+  rw [TauCeti.isCyclicallyMonotone_iff] at hpair
+  simpa only [TauCeti.pairingCost_apply, evaluationPairing_apply,
+    Finset.sum_neg_distrib, neg_le_neg_iff] using hpair n x y hmem σ
+
+/-- A singleton relation is cyclically monotone. -/
+theorem isCyclicallyMonotone_singleton (q : E × StrongDual ℝ E) :
+    IsCyclicallyMonotone ({q} : Set (E × StrongDual ℝ E)) := by
+  apply (isCyclicallyMonotone_iff_pairingCost _).2
+  rw [TauCeti.isCyclicallyMonotone_iff]
+  intro n x y hmem σ
+  have hy (i : Fin n) : y i = q.2 := by
+    have hi : (x i, y i) = q := Set.mem_singleton_iff.mp (hmem i)
+    exact congrArg Prod.snd hi
+  simp only [TauCeti.pairingCost_apply, evaluationPairing_apply]
+  simp only [hy]
+  exact le_rfl
+
 /-- The pairing subdifferential consists of the continuous linear functionals satisfying
 Rockafellar's subgradient inequality at a point where the potential is finite. -/
 theorem mem_subdifferential_iff {f : E → EReal} {x : E} {y : StrongDual ℝ E} :
@@ -104,7 +152,8 @@ theorem mem_subdifferential_iff {f : E → EReal} {x : E} {y : StrongDual ℝ E}
 
 /-- **Rockafellar's Theorem 1, subdifferential inclusion.**
 A relation is cyclically monotone exactly when it is contained in the subdifferential graph of a
-proper, convex, lower semicontinuous extended-real function. -/
+proper, convex, lower semicontinuous extended-real function. This is the baseline declaration
+mapped as upstream coverage for the 1966 paper in the completion record. -/
 theorem isCyclicallyMonotone_iff_exists_subdifferential (Γ : Set (E × StrongDual ℝ E)) :
     IsCyclicallyMonotone Γ ↔
       ∃ f : E → EReal,
