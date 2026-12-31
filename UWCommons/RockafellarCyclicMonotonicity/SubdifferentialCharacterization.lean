@@ -79,6 +79,7 @@ the equality `Γ = graph (∂ f)` for maximal cyclically monotone `Γ` and the a
 uniqueness of proper closed convex potentials. Theorem 4 gives the Banach-space maximal-
 monotonicity theorem used in that bridge and its consequence for maximal cyclic relations.
 The CI `#print axioms` audit for the capstones
+`isMaximalCyclicallyMonotone_iff_exists_proper_lsc_convex_subdifferential`,
 `isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq`,
 `isMaximalCyclicallyMonotone_dualSubdifferential`,
 `dualSubdifferentialGraph_eq_iff_exists_add_const`,
@@ -386,13 +387,13 @@ theorem isMaximalCyclicallyMonotone_dualSubdifferential
   exact (isMaximalMonotoneRelation_dualSubdifferentialGraph_eq_of_subset hf hlsc hconv
     hsub hΔ.isMonotoneRelation).subset
 
-/-! The following private equivalence is an internal helper for the public endpoint-expanded and
-Fenchel–Young formulations. It is not a separately mapped source result in the completion record. -/
+/-! The following equivalence is the direct properness formulation of the source theorem. The
+endpoint-expanded and Fenchel–Young formulations below expose equivalent public interfaces. -/
 
 /-- Rockafellar's Theorem 3 existence and converse, in the continuous-dual Banach specialization.
 The potential is proper, lower semicontinuous, and convex, and the relation is its full
 subdifferential graph. -/
-private theorem isMaximalCyclicallyMonotone_iff_exists_proper_lsc_convex_subdifferential
+theorem isMaximalCyclicallyMonotone_iff_exists_proper_lsc_convex_subdifferential
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] :
     IsMaximalCyclicallyMonotone Γ ↔
       ∃ f : E → EReal, TauCeti.IsProper f ∧
@@ -1135,6 +1136,14 @@ info: 'UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_e
 -/
 #guard_msgs in
 #print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq
+
+/--
+info: 'UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_proper_lsc_convex_subdifferential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_proper_lsc_convex_subdifferential
 
 /--
 info: 'UWCommons.RockafellarCyclicMonotonicity.dualSubdifferentialGraph_eq_iff_exists_add_const' depends on axioms: [propext,

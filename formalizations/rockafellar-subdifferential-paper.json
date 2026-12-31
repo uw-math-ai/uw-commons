@@ -131,6 +131,11 @@
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
         },
         {
+          "reference": "Theorem 3, both directions, pp. 501--503: maximal cyclically monotone relations are exactly proper lower-semicontinuous convex continuous-dual subdifferential graphs",
+          "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_iff_exists_proper_lsc_convex_subdifferential",
+          "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
+        },
+        {
           "reference": "Theorem 3, converse direction, pp. 501--503: every proper lower-semicontinuous convex subdifferential graph is maximal cyclically monotone",
           "declaration": "UWCommons.RockafellarCyclicMonotonicity.isMaximalCyclicallyMonotone_dualSubdifferential",
           "file": "UWCommons/RockafellarCyclicMonotonicity/SubdifferentialCharacterization.lean"
