@@ -76,6 +76,8 @@ continuous dual, with no completeness assumption. PaperLib's
 through its `relationFibers` definition. The nonemptiness fact here mirrors PaperLib's
 `graph_nonempty` API for this dual-pair relation. -/
 
+/-- A maximal cyclically monotone relation is nonempty. This supplies the graph point
+needed to instantiate `exists_rockafellarDualPotential_graph_eq`. -/
 theorem IsMaximalCyclicallyMonotone.graph_nonempty
     {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ) :
     Γ.Nonempty := by
