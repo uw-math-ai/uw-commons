@@ -29,17 +29,17 @@
   <div id="notice" role="alert" hidden></div>
   <main>
     <form id="signIn" method="post" class="card" autocomplete="off">
-      <p class="eyebrow">Local board</p>
       <h1>Open a project</h1>
       <p>Read a question, see what the team has checked, or leave a note for the next person.</p>
       <label>Project<input name="project" value="husky" required maxlength="100"></label>
       <label>Access token<input name="token" type="password" autocomplete="off" required></label>
       <button class="primary">Open board</button>
-      <small>Use the token from your local rehearsal. Signing out or closing this page clears it.</small>
+      <p>Use your board token. Signing out or closing this page clears it.</p>
     </form>
     <div id="workspace" hidden>
       <aside>
         <section id="plan"></section>
+        <section id="attention" hidden></section>
         <nav aria-label="Conversations">
           <div class="row">
             <h2>Discussions</h2>

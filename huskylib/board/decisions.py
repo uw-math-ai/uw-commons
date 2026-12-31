@@ -116,7 +116,13 @@ def recheck_dependents(c, question_id):
 def decide_question(c: Context, a: Ruling):
     """Resolve or supersede a research question as the appointed human expert."""
     q = c.one("SELECT * FROM questions WHERE project_id=%s AND question_id=%s", a.question_id)
-    if q["revision"] != a.expected_revision:
+    if (
+        q["revision"] != a.expected_revision
+        or c.execute(
+            "SELECT 1 FROM withdrawn_questions WHERE project_id=%s AND question_id=%s",
+            a.question_id,
+        ).fetchone()
+    ):
         raise stale()
     if c.execute(
         "SELECT 1 FROM participants WHERE project_id=%s AND actor_id=%s AND operator_id=%s",

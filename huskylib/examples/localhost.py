@@ -16,9 +16,9 @@ from examples.team import seed
 
 
 @contextmanager
-def server(dsn):
+def server(dsn, port=0):
     with socket.socket() as listener:
-        listener.bind(("127.0.0.1", 0))
+        listener.bind(("127.0.0.1", port))
         url = "http://127.0.0.1:" + str(listener.getsockname()[1])
         app = create_app(dsn, Auth(url))
         instance = uvicorn.Server(uvicorn.Config(app, log_level="warning", access_log=False))

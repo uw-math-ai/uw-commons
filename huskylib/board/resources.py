@@ -438,9 +438,32 @@ class Change(Request):
     request_id: Id
 
 
-@operation(Change, "lead")
+@operation(Change, "lead", moderator_view=True)
 def preview_change(c: Context, a: Change):
     """Read the requested extension, affected work, available balance and lead's limits."""
+    if "moderate" in c.actor["permissions"]:
+        from .channels.common import related_request
+
+        request = related_request(c, a.request_id)
+        task = c.task(request["task_id"])
+        current = (
+            request["approved"] is None
+            and request["expires_at"] > c.now
+            and request["terms_revision"] == task["terms_revision"]
+            and request["task_version"] == task["state_version"]
+            and request["project_revision"] == c.project["revision"]
+        )
+        return {
+            "request": request,
+            "task": {k: task[k] for k in ("task_id", "state", "goal")},
+            "current": current,
+            "restricted": True,
+            "expected_free": None,
+            "allocation": {},
+            "holds": [{"action": x["action"]} for x in c.holds()],
+            "reservations": [],
+            "jobs": [],
+        }
     request = c.one("SELECT * FROM extensions WHERE project_id=%s AND request_id=%s", a.request_id)
     task = c.task(request["task_id"])
     limits = allowances(c, task)

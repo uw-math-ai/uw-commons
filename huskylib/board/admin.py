@@ -15,9 +15,23 @@ PERMISSIONS = {
 }
 
 
+SERVICE_PERMISSIONS = {"bridge", "moderate"}
+
+
+def upgrade(conn):
+    """Apply the additive Discord migration once, including on an existing board."""
+    with conn.transaction():
+        conn.execute("LOCK TABLE projects IN SHARE ROW EXCLUSIVE MODE")
+        if not conn.execute(
+            "SELECT 1 FROM pg_class WHERE relnamespace=current_schema()::regnamespace AND relname='discord_connections'"
+        ).fetchone():
+            conn.execute(Path(__file__).with_name("channels").joinpath("schema.sql").read_text())
+
+
 def initialize(conn):
     with conn.transaction():
         conn.execute(Path(__file__).with_name("schema.sql").read_text())
+        upgrade(conn)
 
 
 def project(conn, key: Key, brief: str, ends_at: datetime, minutes=0):
@@ -59,8 +73,14 @@ def grant(
     issuer=None,
     subject=None,
 ):
-    permissions = set(permissions) | {"read"}
-    if not permissions <= PERMISSIONS[kind]:
+    permissions = set(permissions)
+    service = bool(permissions & SERVICE_PERMISSIONS)
+    if service:
+        if kind != "agent" or len(permissions) != 1:
+            raise ValueError("A Discord service needs a dedicated agent and one permission.")
+    else:
+        permissions.add("read")
+    if not service and not permissions <= PERMISSIONS[kind]:
         raise ValueError(f"The actions allowed for {kind} are {sorted(PERMISSIONS[kind])}.")
     if (kind == "human") != (operator is None):
         raise ValueError("Specify a human operator for each agent or runner only.")
@@ -83,6 +103,14 @@ def grant(
         person = conn.execute(
             "SELECT * FROM participants WHERE project_id=%s AND name=%s", (key, name)
         ).fetchone()
+        if person and (
+            service
+            or conn.execute(
+                "SELECT 1 FROM grants WHERE project_id=%s AND actor_id=%s AND permissions && %s::text[]",
+                (key, person["actor_id"], list(SERVICE_PERMISSIONS)),
+            ).fetchone()
+        ):
+            raise ValueError("Choose a separate identity for each Discord service.")
         actor_id = person["actor_id"] if person else uuid4()
         operator_id = actor_id
         if operator is not None:

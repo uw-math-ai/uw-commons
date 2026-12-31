@@ -11,12 +11,14 @@ import psycopg
 from psycopg.rows import dict_row
 
 from . import admin
+from .channels import config
 
 
 def main():
     parser = argparse.ArgumentParser(description="Prepare a private HuskyLib board.")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init", help="Create the tables once in an empty database.")
+    commands.add_parser("upgrade", help="Add Discord support to an existing board.")
     plan = commands.add_parser("project", help="Approve a manually configured project period.")
     plan.add_argument("key")
     plan.add_argument("--brief", required=True)
@@ -36,12 +38,15 @@ def main():
     grant.add_argument("--issuer")
     grant.add_argument("--subject")
     commands.add_parser("revoke", help="Revoke one grant.").add_argument("grant_id", type=UUID)
+    config.commands(commands)
     args = parser.parse_args()
     try:
         with psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row) as conn:
             match args.command:
                 case "init":
                     admin.initialize(conn)
+                case "upgrade":
+                    admin.upgrade(conn)
                 case "project":
                     admin.project(conn, args.key, args.brief, args.until, args.minutes)
                 case "grant":
@@ -61,9 +66,20 @@ def main():
                         subject=args.subject,
                     )
                     print(json.dumps(result, default=str))
+                case "connect":
+                    config.provision(conn, args)
+                case (
+                    "disconnect"
+                    | "reconnect"
+                    | "discord-status"
+                    | "reconcile"
+                    | "discord-settings"
+                    | "withdraw-promise"
+                ):
+                    config.manage(conn, args)
                 case "revoke":
                     admin.revoke(conn, args.grant_id)
-    except (ValueError, psycopg.Error, KeyError) as exc:
+    except (ValueError, psycopg.Error, KeyError, OSError) as exc:
         message = (
             str(exc)
             if isinstance(exc, ValueError)

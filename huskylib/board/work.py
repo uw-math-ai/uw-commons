@@ -94,7 +94,13 @@ def prerequisites(c, task_id):
         {f"decision:{q['question_id']}": q["revision"] for q in questions if q["revision"]}
     )
     ready = all(r["state"] == "accepted" for r in rows) and all(q["revision"] for q in questions)
-    return inputs, ready
+    # A worker handing off after a Discord edit cannot reopen the old terms.
+    withdrawn = c.execute(
+        """SELECT 1 FROM discord_messages WHERE project_id=%s AND task_id=%s AND owns_task
+           AND (deleted OR NOT handled OR intent IS DISTINCT FROM 'task')""",
+        task_id,
+    ).fetchone()
+    return inputs, ready and not withdrawn
 
 
 def ready_state(c, task_id):

@@ -1,5 +1,7 @@
 """Run one board operation and all of its effects in one transaction."""
 
+import hashlib
+import json
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -65,6 +67,7 @@ class Operation:
     model: type[Request]
     permission: str
     run: Callable
+    moderator_view: bool = False
 
     @property
     def description(self):
@@ -74,11 +77,12 @@ class Operation:
 operations: dict[str, Operation] = {}
 
 
-def operation(model: type[Request], permission: str = "read"):
+def operation(model: type[Request], permission: str = "read", *, moderator_view=False):
     def register(fn):
         assert fn.__doc__ and fn.__name__ not in operations
         assert not issubclass(model, Write) or permission != "read"
-        operations[fn.__name__] = Operation(model, permission, fn)
+        assert not moderator_view or (permission == "lead" and not issubclass(model, Write))
+        operations[fn.__name__] = Operation(model, permission, fn, moderator_view)
         return fn
 
     return register
@@ -112,7 +116,9 @@ def authenticate(conn: Connection, credential: Credential) -> dict:
         row["expires_at"] = min(row["expires_at"], credential.expiry)
     if credential.scopes is not None:
         row["permissions"] = set(row["permissions"]) & credential.scopes
-    if row["now"] >= row["expires_at"] or "read" not in row["permissions"]:
+    if row["now"] >= row["expires_at"] or not {"read", "bridge", "moderate"}.intersection(
+        row["permissions"]
+    ):
         raise unauthenticated()
     return row
 
@@ -199,7 +205,12 @@ def perform(conn: Connection, credential: Credential, name: str, data: dict) -> 
         op = operations.get(name)
         if not op:
             raise Error("unsupported_operation", "Check the tools offered by this server.", 404)
-        if op.permission not in actor["permissions"]:
+        permission = (
+            "moderate"
+            if op.moderator_view and "moderate" in actor["permissions"]
+            else op.permission
+        )
+        if permission not in actor["permissions"]:
             raise unavailable()
         try:
             args = op.model.model_validate(data)
@@ -215,9 +226,14 @@ def perform(conn: Connection, credential: Credential, name: str, data: dict) -> 
         ).fetchone()
         # A grant or deadline may have changed while this request waited.
         ctx = Context(conn, project, authenticate(conn, credential))
-        ctx.require(op.permission)
+        ctx.require(permission)
         if isinstance(args, Write):
             values = args.model_dump(mode="json")
+            # A receipt must not become a second archive of a Discord conversation.
+            # Service writes return identifiers and states. Read excerpts under the live grant.
+            if op.permission in ("bridge", "moderate"):
+                encoded = json.dumps(values, sort_keys=True, separators=(",", ":")).encode()
+                values = {"sha256": hashlib.sha256(encoded).hexdigest()}
             receipt = ctx.execute(
                 """SELECT operation, arguments, reply FROM receipts
                    WHERE project_id=%s AND actor_id=%s AND operation_id=%s""",

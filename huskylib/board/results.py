@@ -5,6 +5,26 @@ from .core import Write
 # A field listed here is always present on success. It can be expanded without
 # changing the protocol version. Receipts belong to every successful write.
 FIELDS = {
+    "get_channel_position": "created_at history_gap",
+    "record_history_scan": "history_gap",
+    "record_channel_event": "status",
+    "resume_channel": "now zone history_gap messages summary pending tasks promises replies deliveries board_changes board_cursor",
+    "get_moderator_clock": "due now",
+    "begin_moderator_review": "status",
+    "reserve_interpretation": "status",
+    "finish_moderator_review": "status board_cursor",
+    "get_governance_brief": "interventions requests",
+    "get_change_status": "request_id task_id expires_at",
+    "relay_direction": "status",
+    "schedule_follow_up": "status",
+    "queue_channel_update": "status",
+    "resolve_direction": "proposal_id decision decided_at",
+    "announce_finding": "task_id submission_id status",
+    "prioritize_task": "task_id review_at",
+    "pending_delivery": "due",
+    "claim_delivery": "status",
+    "prepare_delivery": "status",
+    "report_delivery": "status",
     "get_brief": "project_id brief revision starts_at ends_at now holds allocations actor_id name permissions",
     "get_project_cycle": "project_id revision starts_at ends_at now holds new_work_permitted",
     "get_handoff": "cycle task checkpoints",
@@ -62,7 +82,7 @@ FIELDS["start_experiment"] = FIELDS["claim_task"] = (
 def field_schema(name):
     if name in ("acknowledged_cursor", "snapshot_cursor"):
         return {"type": ["string", "null"]}
-    if name in ("next_offset", "used"):
+    if name in ("next_offset", "used", "expected_free"):
         return {"type": ["integer", "null"]}
     if name in (
         "revision",
@@ -72,17 +92,33 @@ def field_schema(name):
         "sequence",
         "checkpoint_sequence",
         "tasks_to_recheck",
+        "board_cursor",
         "minutes",
-        "expected_free",
     ):
         return {"type": "integer"}
-    if name in ("enabled", "new_work_permitted", "more", "approved", "current"):
+    if name in (
+        "due",
+        "history_gap",
+        "enabled",
+        "new_work_permitted",
+        "more",
+        "approved",
+        "current",
+    ):
         return {"type": "boolean"}
     if name in ("cycle", "task", "evidence", "inputs", "checkpoint", "request", "allocation"):
         return {"type": "object"}
     if name in ("actions", "capabilities", "page", "permissions"):
         return {"type": "array", "items": {"type": "string"}}
     if name in (
+        "messages",
+        "summary",
+        "pending",
+        "promises",
+        "replies",
+        "deliveries",
+        "board_changes",
+        "interventions",
         "holds",
         "allocations",
         "checkpoints",
