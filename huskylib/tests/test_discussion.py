@@ -99,3 +99,27 @@ def test_close_a_call_while_its_task_is_claimed(team):
     assert closed["closed_at"]
     assert team("Pip", "resume_agent")["attempts"][0]["attempt_id"] == first["attempt_id"]
     assert team("Pip", "get_project_cycle")["new_work_permitted"]
+
+
+def test_deadlines_and_retries_are_independent_of_time_zone(team):
+    from datetime import timezone
+
+    from board.core import perform
+
+    task = team.task()
+    when = datetime.now(UTC) + timedelta(minutes=15)
+    request = dict(
+        project_id="husky",
+        task_id=task["task_id"],
+        operation_id="invite",
+        message="Check the cited page.",
+        revisit_at=when.astimezone(timezone(timedelta(hours=-8))),
+    )
+    with team.connect() as conn:
+        conn.execute("SET TIME ZONE 'America/Los_Angeles'")
+        brief = perform(conn, team.keys["Pip"], "get_brief", {"project_id": "husky"})
+        call = perform(conn, team.keys["Pip"], "open_call", request)
+        assert datetime.fromisoformat(brief["now"]).utcoffset() == timedelta(0)
+        assert datetime.fromisoformat(call["revisit_at"]).utcoffset() == timedelta(0)
+        assert call == perform(conn, team.keys["Pip"], "open_call", {**request, "revisit_at": when})
+        assert conn.execute("SHOW TIME ZONE").fetchone()["TimeZone"] == "America/Los_Angeles"

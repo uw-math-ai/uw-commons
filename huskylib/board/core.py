@@ -2,16 +2,24 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Annotated, Any
 from uuid import UUID, uuid4
 
 from fastapi.encoders import jsonable_encoder
 from psycopg import Connection
 from psycopg.types.json import Jsonb
-from pydantic import BaseModel, ConfigDict, StringConstraints, ValidationError
+from pydantic import (
+    AfterValidator,
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    StringConstraints,
+    ValidationError,
+)
 
 Id = UUID
+UtcTime = Annotated[AwareDatetime, AfterValidator(lambda value: value.astimezone(UTC))]
 Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=12000)]
 Key = Annotated[str, StringConstraints(pattern=r"^[a-zA-Z0-9._:-]{1,100}$")]
@@ -185,6 +193,8 @@ def perform(conn: Connection, credential: Credential, name: str, data: dict) -> 
     from .work import expire_claims
 
     with conn.transaction():
+        # Apply UTC to query results and timestamps inside PostgreSQL JSON aggregates.
+        conn.execute("SET LOCAL TIME ZONE 'UTC'")
         actor = authenticate(conn, credential)
         op = operations.get(name)
         if not op:

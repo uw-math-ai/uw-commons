@@ -4,7 +4,7 @@ from datetime import timedelta
 from typing import Literal
 
 from psycopg.types.json import Jsonb
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, PositiveInt
+from pydantic import BaseModel, ConfigDict, Field, PositiveInt
 
 from . import resources
 from .core import (
@@ -14,6 +14,7 @@ from .core import (
     Label,
     Request,
     Text,
+    UtcTime,
     Write,
     invalid,
     operation,
@@ -328,7 +329,7 @@ def controlled(c, a):
 
 class Renew(Control):
     activity: Literal["working", "supervising_job", "handoff"]
-    next_check_at: AwareDatetime
+    next_check_at: UtcTime
 
 
 @operation(Renew, "work")
@@ -383,7 +384,7 @@ class Evidence(BaseModel):
     observation: Text
     limitations: Text
     next_step: Text
-    next_update_at: AwareDatetime | None = None
+    next_update_at: UtcTime | None = None
 
 
 class Checkpoint(Control):

@@ -1,9 +1,9 @@
 """The project conversation, invitations and a returning agent's brief."""
 
-from pydantic import AwareDatetime, Field
+from pydantic import Field
 
 from . import resources, review
-from .core import Context, Id, Label, Request, Text, Write, invalid, operation, stale
+from .core import Context, Id, Label, Request, Text, UtcTime, Write, invalid, operation, stale
 
 
 class Thread(Write):
@@ -73,7 +73,7 @@ def follow(c: Context, a: Follow):
 class Call(Write):
     task_id: Id
     message: Text
-    revisit_at: AwareDatetime
+    revisit_at: UtcTime
 
 
 @operation(Call, "post")
