@@ -914,17 +914,17 @@ theorem IsMaximalCyclicallyMonotone.existsUnique_normalized_potential
       Convex ℝ {z : E × ℝ | f z.1 ≤ z.2} ∧ LowerSemicontinuous f ∧
       Γ = dualSubdifferentialGraph f ∧ f p.1 = 0 := by
   let g := rockafellarDualPotential Γ p
-  have hg := TauCeti.isProper_iff.mpr (isProper_rockafellarDualPotential hΓ.1 hp)
-  have hgc := convex_epigraph_rockafellarDualPotential Γ p
-  have hgl := lowerSemicontinuous_rockafellarDualPotential Γ p
+  obtain ⟨hg', hgc, hgl, -, hg₀, -⟩ :=
+    rockafellarDualPotential_is_normalized_least hΓ.1 hp
+  have hg : TauCeti.IsProper g := TauCeti.isProper_iff.mpr hg'
+  have hg₀' : g p.1 = 0 := by simpa [g] using hg₀
   have hgraph := hΓ.eq_rockafellarDualPotential hp
-  have hg₀ := rockafellarDualPotential_self hΓ.1 hp
-  refine ⟨g, ⟨hg, hgc, hgl, hgraph, hg₀⟩, ?_⟩
+  refine ⟨g, ⟨hg, hgc, hgl, hgraph, hg₀'⟩, ?_⟩
   rintro f ⟨hf, hfc, hfl, heq, hf₀⟩
   obtain ⟨c, hc⟩ := (dualSubdifferentialGraph_eq_iff_exists_add_const hf hg
     hfl hgl hfc hgc).mp (heq.symm.trans hgraph)
   have hc₀ := congrFun hc p.1
-  rw [hf₀, hg₀, zero_add] at hc₀
+  rw [hf₀, hg₀', zero_add] at hc₀
   rw [hc, ← hc₀]
   exact funext fun x ↦ add_zero (g x)
 
