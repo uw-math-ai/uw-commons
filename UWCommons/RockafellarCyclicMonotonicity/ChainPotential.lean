@@ -2,8 +2,6 @@ module
 
 public import UWCommons.RockafellarCyclicMonotonicity.ContinuousDual
 import Mathlib.Analysis.Convex.Continuous
-public import TauCeti.MeasureTheory.OptimalTransport.CTransform.CyclicalMonotonicity
-public import TauCeti.Analysis.Convex.Subdifferential
 
 /-!
 # Rockafellar chain potentials for continuous-dual cyclic monotonicity

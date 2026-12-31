@@ -3,7 +3,8 @@ import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Analysis.Convex.Continuous
 public import UWCommons.RockafellarCyclicMonotonicity.ChainPotential
 import PaperLib.Analysis.Convex.BrondstedRockafellar
-public import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
+import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
+public import PaperLib.Analysis.Variational.MoreauDecomposition
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.EffectiveDomain
 import TauCeti.Analysis.Convex.FenchelMoreau
@@ -32,8 +33,8 @@ The graph and finite-chain construction are factored into
 `UWCommons/RockafellarCyclicMonotonicity/ChainPotential.lean`, which can be imported without the
 Banach maximal-monotonicity bridge.
 For graph statements of ordinary monotonicity we use the UWCommons relation predicates below.
-The public `relationFibers` definition and the `IsMonotoneRelation` abbreviations provide the
-graph-to-fiber bridge to the canonical PaperLib predicates. The Banach
+The public `relationFibers` definition and private bridge lemmas connect these graph predicates to
+the canonical PaperLib predicates. The Banach
 maximal-monotonicity declaration and `TauCeti.brondsted_rockafellar` are provided by PaperLib at
 FormalPapers revision `e40841e338ca701766205118b02a9f4339ceef94`. The latter is in
 `PaperLib/Analysis/Convex/BrondstedRockafellar.lean`, while the former is in
@@ -126,19 +127,32 @@ theorem relation_subset_iff_fiber_subset {Γ Δ : Set (E × StrongDual ℝ E)} :
   · intro hΓΔ p hp
     exact hΓΔ p.1 hp
 
-/-- Monotonicity of a relation, represented by its set-valued fibers.
+/-- Monotonicity of a relation for the evaluation pairing.
 
-This is an abbreviation for PaperLib's canonical dual-paired predicate. Consequently a theorem
-about `IsMonotoneRelation Γ` can be passed directly to PaperLib APIs after unfolding only the
-public `relationFibers` graph representation. -/
-abbrev IsMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
-  MonotoneOperator.IsDualSetMonotone (relationFibers Γ)
+The graph-level definition keeps this module's public relation API independent of the implementation
+used by the Banach maximal-monotonicity bridge. -/
+@[expose] def IsMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
+  ∀ ⦃x₁ x₂ : E⦄ ⦃p₁ p₂ : StrongDual ℝ E⦄,
+    (x₁, p₁) ∈ Γ → (x₂, p₂) ∈ Γ → 0 ≤ (p₂ - p₁) (x₂ - x₁)
 
-/-- Maximal monotonicity of a relation, represented by its set-valued fibers.
+/-- Maximal monotonicity of a relation for the evaluation pairing. -/
+@[expose] def IsMaximalMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
+  IsMonotoneRelation Γ ∧
+    ∀ ⦃x₀ : E⦄ ⦃p₀ : StrongDual ℝ E⦄,
+      (∀ ⦃y : E⦄ ⦃q : StrongDual ℝ E⦄, (y, q) ∈ Γ →
+        0 ≤ (q - p₀) (y - x₀)) → (x₀, p₀) ∈ Γ
 
-This is an abbreviation for PaperLib's canonical maximal dual-monotonicity predicate. -/
-abbrev IsMaximalMonotoneRelation (Γ : Set (E × StrongDual ℝ E)) : Prop :=
-  MonotoneOperator.IsDualMaximalMonotone (relationFibers Γ)
+private theorem isMonotoneRelation_iff_paper
+    {Γ : Set (E × StrongDual ℝ E)} :
+    IsMonotoneRelation Γ ↔
+      MonotoneOperator.IsDualSetMonotone (relationFibers Γ) := by
+  rfl
+
+private theorem isMaximalMonotoneRelation_iff_paper
+    {Γ : Set (E × StrongDual ℝ E)} :
+    IsMaximalMonotoneRelation Γ ↔
+      MonotoneOperator.IsDualMaximalMonotone (relationFibers Γ) := by
+  rfl
 
 /-- Translating every dual component by one continuous linear functional preserves the finite-cycle
 inequality. -/
@@ -257,6 +271,7 @@ theorem isMaximalMonotoneRelation_dualSubdifferential {f : E → EReal} [Complet
     (hf : TauCeti.IsProper f) (hlsc : LowerSemicontinuous f)
     (hconv : Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)}) :
     IsMaximalMonotoneRelation (dualSubdifferentialGraph f) := by
+  rw [isMaximalMonotoneRelation_iff_paper]
   change MonotoneOperator.IsDualMaximalMonotone
     (TauCeti.subdifferential (evaluationPairing E) f)
   rw [evaluationPairing_eq_topDualPairing_flip_local]
@@ -265,6 +280,7 @@ theorem isMaximalMonotoneRelation_dualSubdifferential {f : E → EReal} [Complet
 /-- Every continuous-dual subdifferential graph is monotone for the evaluation pairing. -/
 theorem isMonotoneRelation_dualSubdifferential (f : E → EReal) :
     IsMonotoneRelation (dualSubdifferentialGraph f) := by
+  rw [isMonotoneRelation_iff_paper]
   change MonotoneOperator.IsDualSetMonotone
     (TauCeti.subdifferential (evaluationPairing E) f)
   rw [evaluationPairing_eq_topDualPairing_flip_local]
@@ -273,9 +289,13 @@ theorem isMonotoneRelation_dualSubdifferential (f : E → EReal) :
 private theorem eq_of_monotone_extension {Γ Δ : Set (E × StrongDual ℝ E)}
     (hΓ : IsMaximalMonotoneRelation Γ) (hΔ : IsMonotoneRelation Δ) (hsub : Γ ⊆ Δ) :
     Γ = Δ := by
+  have hΓ' : MonotoneOperator.IsDualMaximalMonotone (relationFibers Γ) :=
+    isMaximalMonotoneRelation_iff_paper.mp hΓ
+  have hΔ' : MonotoneOperator.IsDualSetMonotone (relationFibers Δ) :=
+    isMonotoneRelation_iff_paper.mp hΔ
   have hsubfib : ∀ x, relationFibers Γ x ⊆ relationFibers Δ x :=
     relation_subset_iff_fiber_subset.mp hsub
-  have hfibers := MonotoneOperator.IsDualMaximalMonotone.eq_of_subset hΓ hΔ
+  have hfibers := MonotoneOperator.IsDualMaximalMonotone.eq_of_subset hΓ' hΔ'
     hsubfib
   ext ⟨x, y⟩
   exact Set.ext_iff.mp (congrFun hfibers x) y
