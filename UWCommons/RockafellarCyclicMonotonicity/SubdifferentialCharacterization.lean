@@ -3,7 +3,6 @@ import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Analysis.Convex.Continuous
 public import UWCommons.RockafellarCyclicMonotonicity.ChainPotential
 import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
-public import PaperLib.Analysis.Variational.MoreauDecomposition
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.EffectiveDomain
 import TauCeti.Analysis.Convex.FenchelMoreau
@@ -371,9 +370,10 @@ theorem IsMaximalCyclicallyMonotone.exists_proper_lsc_convex_subdifferential
     ∃ f : E → EReal, TauCeti.IsProper f ∧
       Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)} ∧ LowerSemicontinuous f ∧
       Γ = dualSubdifferentialGraph f := by
-  obtain ⟨f, hbot, htop, hconv, hlsc, hsub⟩ :=
-    (isCyclicallyMonotone_iff_exists_subdifferential Γ).mp hΓ.1
-  exact ⟨f, TauCeti.isProper_iff.mpr ⟨hbot, htop⟩, hconv, hlsc, hΓ.eq_subdifferential hsub⟩
+  obtain ⟨p, hp, hgraph⟩ := hΓ.exists_rockafellarDualPotential_graph_eq
+  obtain ⟨hproper, hconv, hlsc, -, -, -⟩ :=
+    rockafellarDualPotential_is_normalized_least hΓ.1 hp
+  exact ⟨rockafellarDualPotential Γ p, hproper, hconv, hlsc, hgraph⟩
 
 /-- The subdifferential graph of a proper lower semicontinuous convex function on a real Banach
 space is maximal cyclically monotone, the converse direction of Rockafellar's 1966 Theorem 3. -/
