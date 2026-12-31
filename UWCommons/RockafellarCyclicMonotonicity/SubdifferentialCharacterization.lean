@@ -2,9 +2,8 @@ module
 import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Analysis.Convex.Continuous
 public import UWCommons.RockafellarCyclicMonotonicity.ChainPotential
-import PaperLib.Analysis.Convex.BrondstedRockafellar
 import PaperLib.Optimization.MonotoneOperator.BanachSubdifferential
-import PaperLib.Analysis.Variational.MoreauDecomposition
+public import PaperLib.Analysis.Variational.MoreauDecomposition
 import TauCeti.Analysis.Convex.Deriv
 import TauCeti.Analysis.Convex.EffectiveDomain
 import TauCeti.Analysis.Convex.FenchelMoreau
@@ -34,18 +33,17 @@ The graph and finite-chain construction are factored into
 Banach maximal-monotonicity bridge.
 For graph statements of ordinary monotonicity we use the UWCommons relation predicates below.
 The public `relationFibers` definition and private bridge lemmas connect these graph predicates to
-the canonical PaperLib predicates. The Banach
-maximal-monotonicity declaration and `TauCeti.brondsted_rockafellar` are provided by PaperLib at
-FormalPapers revision `e40841e338ca701766205118b02a9f4339ceef94`. The latter is in
-`PaperLib/Analysis/Convex/BrondstedRockafellar.lean`, while the former is in
+the canonical PaperLib predicates. The Banach maximal-monotonicity declaration is provided by
+PaperLib at FormalPapers revision `e40841e338ca701766205118b02a9f4339ceef94` in
 `PaperLib/Optimization/MonotoneOperator/BanachSubdifferential.lean`.
-The pinned source for the approximation declaration is
+The uniqueness proof calls the pinned PaperLib declaration `TauCeti.brondsted_rockafellar`, defined
+at
 https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/Analysis/Convex/BrondstedRockafellar.lean#L483-L490.
 The checkout's `lake-manifest.json` records this same FormalPapers revision, and the cited
 BanachSubdifferential lines contain `MonotoneOperator.isDualMaximalMonotone_subdifferential`.
 The Banach uniqueness proof is defined in this module. It uses squared-norm regularization,
-Brøndsted–Rockafellar approximation from the pinned FormalPapers revision, and Tau Ceti's
-`ConvexOn.sub_eq_sub_of_slope_le`.
+Brøndsted–Rockafellar approximation from that declaration, the Tau Ceti continuous sum rule
+`TauCeti.subdifferential_add_coe_of_continuous`, and `ConvexOn.sub_eq_sub_of_slope_le`.
 The Banach maximal-monotonicity declaration used here is Rockafellar's Theorem A from
 R. T. Rockafellar, *On the maximal monotonicity of subdifferential mappings*, Pacific J. Math.
 33 (1970), 209–216. The author copy is
@@ -99,31 +97,6 @@ open Set Filter Topology
 namespace UWCommons.RockafellarCyclicMonotonicity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-/-! The public interface uses the endpoint formulation of properness.  The Moreau module is a
-private implementation dependency, so its equivalent predicate is converted only in private
-lemmas. -/
-
-/-- An extended-real potential is proper when it avoids `⊥` everywhere and `⊤` somewhere. -/
-def IsProper {X : Type*} (f : X → EReal) : Prop :=
-  (∀ x, f x ≠ ⊥) ∧ ∃ x, f x ≠ ⊤
-
-/-- The endpoint characterization of the local properness predicate. -/
-theorem isProper_iff {X : Type*} {f : X → EReal} :
-    IsProper f ↔ (∀ x, f x ≠ ⊥) ∧ ∃ x, f x ≠ ⊤ :=
-  Iff.rfl
-
-/-- A proper potential never takes the bottom endpoint. -/
-theorem IsProper.ne_bot {X : Type*} {f : X → EReal} (hf : IsProper f) (x : X) :
-    f x ≠ ⊥ := hf.1 x
-
-/-- A proper potential is finite at some point. -/
-theorem IsProper.exists_ne_top {X : Type*} {f : X → EReal} (hf : IsProper f) :
-    ∃ x, f x ≠ ⊤ := hf.2
-
-private theorem IsProper.toTauCeti {X : Type*} {f : X → EReal} (hf : IsProper f) :
-    TauCeti.IsProper f :=
-  TauCeti.isProper_iff.mpr hf
 
 private theorem evaluationPairing_eq_topDualPairing_flip_local :
     evaluationPairing E = (topDualPairing ℝ E).flip := by
@@ -293,14 +266,14 @@ his 1970 paper *On the maximal monotonicity of subdifferential mappings*, Pacifi
 The PaperLib source is pinned at FormalPapers revision
 `e40841e338ca701766205118b02a9f4339ceef94`. -/
 theorem isMaximalMonotoneRelation_dualSubdifferential {f : E → EReal} [CompleteSpace E]
-    (hf : IsProper f) (hlsc : LowerSemicontinuous f)
+    (hf : TauCeti.IsProper f) (hlsc : LowerSemicontinuous f)
     (hconv : Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)}) :
     IsMaximalMonotoneRelation (dualSubdifferentialGraph f) := by
   rw [isMaximalMonotoneRelation_iff_paper]
   change MonotoneOperator.IsDualMaximalMonotone
     (TauCeti.subdifferential (evaluationPairing E) f)
   rw [evaluationPairing_eq_topDualPairing_flip_local]
-  exact MonotoneOperator.isDualMaximalMonotone_subdifferential hf.toTauCeti hlsc hconv
+  exact MonotoneOperator.isDualMaximalMonotone_subdifferential hf hlsc hconv
 
 /-- Every continuous-dual subdifferential graph is monotone for the evaluation pairing. -/
 theorem isMonotoneRelation_dualSubdifferential (f : E → EReal) :
@@ -372,7 +345,7 @@ theorem isMaximalMonotoneRelation_iff_no_monotone_extension
 /-- In graph inclusion form, Rockafellar's 1966 Theorem 4 excludes every strict dual-monotone
 extension of a continuous-dual subdifferential graph. -/
 theorem isMaximalMonotoneRelation_dualSubdifferentialGraph_eq_of_subset
-    {f : E → EReal} [CompleteSpace E] (hf : IsProper f)
+    {f : E → EReal} [CompleteSpace E] (hf : TauCeti.IsProper f)
     (hlsc : LowerSemicontinuous f)
     (hconv : Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)})
     {Γ : Set (E × StrongDual ℝ E)}
@@ -390,22 +363,22 @@ private theorem IsMaximalCyclicallyMonotone.eq_subdifferential
 
 /-- A maximal cyclically monotone relation on a real normed space is a subdifferential graph.
 Existence follows from the containment direction of Rockafellar (1966), Theorem 1. The returned
-properness statement is `isProper_iff`, namely that the potential never takes `⊥` and is
+properness statement is `TauCeti.isProper_iff`, namely that the potential never takes `⊥` and is
 finite at some point. The graph is the explicit `dualSubdifferentialGraph` definition from
 `ChainPotential.lean`, whose membership condition also forces finiteness at every graph base point. -/
 theorem IsMaximalCyclicallyMonotone.exists_proper_lsc_convex_subdifferential
     {Γ : Set (E × StrongDual ℝ E)} (hΓ : IsMaximalCyclicallyMonotone Γ) :
-    ∃ f : E → EReal, IsProper f ∧
+    ∃ f : E → EReal, TauCeti.IsProper f ∧
       Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)} ∧ LowerSemicontinuous f ∧
       Γ = dualSubdifferentialGraph f := by
   obtain ⟨f, hbot, htop, hconv, hlsc, hsub⟩ :=
     (isCyclicallyMonotone_iff_exists_subdifferential Γ).mp hΓ.1
-  exact ⟨f, isProper_iff.mpr ⟨hbot, htop⟩, hconv, hlsc, hΓ.eq_subdifferential hsub⟩
+  exact ⟨f, TauCeti.isProper_iff.mpr ⟨hbot, htop⟩, hconv, hlsc, hΓ.eq_subdifferential hsub⟩
 
 /-- The subdifferential graph of a proper lower semicontinuous convex function on a real Banach
 space is maximal cyclically monotone, the converse direction of Rockafellar's 1966 Theorem 3. -/
 theorem isMaximalCyclicallyMonotone_dualSubdifferential
-    {f : E → EReal} [CompleteSpace E] (hf : IsProper f)
+    {f : E → EReal} [CompleteSpace E] (hf : TauCeti.IsProper f)
     (hlsc : LowerSemicontinuous f)
     (hconv : Convex ℝ {p : E × ℝ | f p.1 ≤ (p.2 : EReal)}) :
     IsMaximalCyclicallyMonotone (dualSubdifferentialGraph f) := by
@@ -422,7 +395,7 @@ subdifferential graph. -/
 private theorem isMaximalCyclicallyMonotone_iff_exists_proper_lsc_convex_subdifferential
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] :
     IsMaximalCyclicallyMonotone Γ ↔
-      ∃ f : E → EReal, IsProper f ∧
+      ∃ f : E → EReal, TauCeti.IsProper f ∧
         Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)} ∧
         LowerSemicontinuous f ∧ Γ = dualSubdifferentialGraph f := by
   constructor
@@ -446,7 +419,7 @@ theorem isMaximalCyclicallyMonotone_iff_exists_subdifferential_eq
   · rintro ⟨f, hf, hconv, hlsc, heq⟩
     exact ⟨f, hf.ne_bot, hf.exists_ne_top, hconv, hlsc, heq⟩
   · rintro ⟨f, hbot, htop, hconv, hlsc, heq⟩
-    exact ⟨f, isProper_iff.mpr ⟨hbot, htop⟩, hconv, hlsc, heq⟩
+    exact ⟨f, TauCeti.isProper_iff.mpr ⟨hbot, htop⟩, hconv, hlsc, heq⟩
 
 /-- Rockafellar's Theorems 3 and 4 imply that maximal cyclic monotonicity is equivalent to cyclic
 monotonicity together with maximal monotonicity for the evaluation pairing. -/
@@ -498,7 +471,7 @@ theorem dualSubdifferentialGraph_eq_fenchelYoung
 
 /-- Properness gives the Fenchel--Young inequality for every primal-dual pair. -/
 theorem fenchelYoung_le_of_proper
-    {f : E → EReal} (hf : IsProper f) (x : E) (y : StrongDual ℝ E) :
+    {f : E → EReal} (hf : TauCeti.IsProper f) (x : E) (y : StrongDual ℝ E) :
     (y x : EReal) ≤ f x + TauCeti.fenchelConjugate (evaluationPairing E) f y := by
   obtain ⟨z, hz⟩ := hf.exists_ne_top
   simpa only [evaluationPairing_apply] using
@@ -768,11 +741,12 @@ private theorem convex_epigraph_add_real {f : E → EReal} {q : E → ℝ}
   rw [← EReal.coe_add, EReal.coe_le_coe_iff]
   linarith
 
-private theorem proper_add_real {X : Type*} {f : X → EReal} (hf : IsProper f) (q : X → ℝ) :
-    IsProper (fun x ↦ f x + (q x : EReal)) := by
+private theorem proper_add_real {X : Type*} {f : X → EReal} (hf : TauCeti.IsProper f) (q : X → ℝ) :
+    TauCeti.IsProper (fun x ↦ f x + (q x : EReal)) := by
   obtain ⟨x, hx⟩ := hf.exists_ne_top
-  exact ⟨fun y h ↦ (EReal.add_eq_bot_iff.mp h).elim (hf.ne_bot y) (EReal.coe_ne_bot _),
-    x, EReal.add_ne_top hx (EReal.coe_ne_top _)⟩
+  exact TauCeti.isProper_iff.mpr
+    ⟨fun y h ↦ (EReal.add_eq_bot_iff.mp h).elim (hf.ne_bot y) (EReal.coe_ne_bot _),
+      x, EReal.add_ne_top hx (EReal.coe_ne_top _)⟩
 
 /-! Affine perturbations are retained as an exported package because they transport the
 proper closed convex hypotheses and the maximality conclusions used by the Banach theorem. -/
@@ -780,11 +754,11 @@ proper closed convex hypotheses and the maximality conclusions used by the Banac
 /-- Properness, epigraph convexity, lower semicontinuity, and graph form are preserved by adding a
 continuous affine functional to a potential. -/
 theorem dualSubdifferentialGraph_add_affine_preserves_characterization
-    {f : E → EReal} (hf : IsProper f)
+    {f : E → EReal} (hf : TauCeti.IsProper f)
     (hfl : LowerSemicontinuous f)
     (hfc : Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)})
     (q : StrongDual ℝ E) (c : ℝ) :
-    IsProper (fun x ↦ f x + ((q x + c : ℝ) : EReal)) ∧
+    TauCeti.IsProper (fun x ↦ f x + ((q x + c : ℝ) : EReal)) ∧
       Convex ℝ {z : E × ℝ | f z.1 + ((q z.1 + c : ℝ) : EReal) ≤ (z.2 : EReal)} ∧
       LowerSemicontinuous (fun x ↦ f x + ((q x + c : ℝ) : EReal)) ∧
       dualSubdifferentialGraph (fun x ↦ f x + ((q x + c : ℝ) : EReal)) =
@@ -802,7 +776,7 @@ theorem dualSubdifferentialGraph_add_affine_preserves_characterization
 /-- A continuous affine perturbation preserves both maximal cyclic monotonicity and maximal
 evaluation-pairing monotonicity of a proper closed convex subdifferential graph. -/
 theorem dualSubdifferentialGraph_add_affine_preserves_maximality
-    [CompleteSpace E] {f : E → EReal} (hf : IsProper f)
+    [CompleteSpace E] {f : E → EReal} (hf : TauCeti.IsProper f)
     (hfl : LowerSemicontinuous f)
     (hfc : Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)})
     (q : StrongDual ℝ E) (c : ℝ) :
@@ -819,9 +793,9 @@ theorem dualSubdifferentialGraph_add_affine_preserves_maximality
 continuous affine function. -/
 theorem dualSubdifferentialGraph_add_affine_iff_characterization
     {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
-    (IsProper f ∧ Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)} ∧
+    (TauCeti.IsProper f ∧ Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)} ∧
       LowerSemicontinuous f) ↔
-    (IsProper (fun x ↦ f x + ((q x + c : ℝ) : EReal)) ∧
+    (TauCeti.IsProper (fun x ↦ f x + ((q x + c : ℝ) : EReal)) ∧
       Convex ℝ {z : E × ℝ |
         f z.1 + ((q z.1 + c : ℝ) : EReal) ≤ (z.2 : EReal)} ∧
       LowerSemicontinuous (fun x ↦ f x + ((q x + c : ℝ) : EReal))) := by
@@ -846,7 +820,7 @@ theorem dualSubdifferentialGraph_add_affine_iff_characterization
         rw [← EReal.coe_neg, ← EReal.coe_add]
         simp
       rw [hzero, add_zero]
-    have hg' : IsProper (fun x : E ↦ g x + (((-q) x + -c : ℝ) : EReal)) := hg
+    have hg' : TauCeti.IsProper (fun x : E ↦ g x + (((-q) x + -c : ℝ) : EReal)) := hg
     have hgc' : Convex ℝ {z : E × ℝ |
         (fun x : E ↦ g x + (((-q) x + -c : ℝ) : EReal)) z.1 ≤ (z.2 : EReal)} := hgc
     have hgl' : LowerSemicontinuous
@@ -871,7 +845,7 @@ private theorem conjugate_add_norm_sq_bounds {f : E → EReal}
   nlinarith [sq_nonneg (‖x‖ - N / 2)]
 
 private theorem conjugate_add_norm_sq_finite_continuous {f : E → EReal}
-    (hf : IsProper f) (hlsc : LowerSemicontinuous f)
+    (hf : TauCeti.IsProper f) (hlsc : LowerSemicontinuous f)
     (hconv : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2}) :
     let F := TauCeti.fenchelConjugate (evaluationPairing E) (fun x ↦ f x + (‖x‖ ^ 2 : ℝ))
     (∀ y, F y ≠ ⊤) ∧ (∀ y, F y ≠ ⊥) ∧ Continuous (fun y ↦ (F y).toReal) := by
@@ -914,7 +888,7 @@ private theorem conjugate_add_norm_sq_finite_continuous {f : E → EReal}
   exact continuousOn_univ.mp hcontOn
 
 private theorem near_dual_subgradient_of_finite_conjugate
-    [CompleteSpace E] {f : E → EReal} (hf : IsProper f)
+    [CompleteSpace E] {f : E → EReal} (hf : TauCeti.IsProper f)
     (hlsc : LowerSemicontinuous f) (hconv : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     {y : StrongDual ℝ E}
     (hy : TauCeti.fenchelConjugate (evaluationPairing E) f y ≠ ⊤)
@@ -948,7 +922,7 @@ private theorem near_dual_subgradient_of_finite_conjugate
     simpa only [B, TauCeti.mem_epsSubdifferential_iff, evaluationPairing_apply,
       LinearMap.flip_apply, topDualPairing_apply] using heps
   obtain ⟨x', w, -, hw, -, hnorm, -⟩ :=
-    TauCeti.brondsted_rockafellar hf.toTauCeti hlsc hconv hε zero_lt_one heps'
+    TauCeti.brondsted_rockafellar hf hlsc hconv hε zero_lt_one heps'
   refine ⟨x', w, ?_, hnorm.trans_lt ?_⟩
   · simpa only [TauCeti.mem_subdifferential_iff, evaluationPairing_apply, LinearMap.flip_apply,
       topDualPairing_apply] using hw
@@ -964,7 +938,7 @@ constancy theorem is `ConvexOn.sub_eq_sub_of_slope_le` from Tau Ceti revision
 `aa3cfad1274c06cff25f2b58848498b3c3f68d0f`. -/
 theorem dualSubdifferentialGraph_eq_iff_exists_add_const
     [CompleteSpace E] {f g : E → EReal}
-    (hf : IsProper f) (hg : IsProper g)
+    (hf : TauCeti.IsProper f) (hg : TauCeti.IsProper g)
     (hfl : LowerSemicontinuous f) (hgl : LowerSemicontinuous g)
     (hfc : Convex ℝ {p : E × ℝ | f p.1 ≤ p.2})
     (hgc : Convex ℝ {p : E × ℝ | g p.1 ≤ p.2}) :
@@ -995,8 +969,8 @@ theorem dualSubdifferentialGraph_eq_iff_exists_add_const
     change TauCeti.subdifferential (evaluationPairing E) f₁ x =
       TauCeti.subdifferential (evaluationPairing E) g₁ x
     rw [evaluationPairing_eq_topDualPairing_flip_local] at h ⊢
-    rw [TauCeti.subdifferential_add_coe_of_continuous hf.toTauCeti hfc hqc hql x,
-      TauCeti.subdifferential_add_coe_of_continuous hg.toTauCeti hgc hqc hql x, h]
+    rw [TauCeti.subdifferential_add_coe_of_continuous hf hfc hqc hql x,
+      TauCeti.subdifferential_add_coe_of_continuous hg hgc hqc hql x, h]
   have hd : (univ : Set (StrongDual ℝ E)) ⊆ closure {w | ∃ u : StrongDual ℝ (StrongDual ℝ E),
       u ∈ TauCeti.subdifferential (evaluationPairing (StrongDual ℝ E)) F w ∧
       u ∈ TauCeti.subdifferential (evaluationPairing (StrongDual ℝ E)) G w} := by
@@ -1020,7 +994,7 @@ theorem dualSubdifferentialGraph_eq_iff_exists_add_const
     (TauCeti.convex_epigraph_fenchelConjugate B g₁) hGbot
     (fun y _ ↦ hFtop y) (fun y _ ↦ hGtop y) hFcont.continuousOn hGcont.continuousOn hd
   have hFG : F = fun y ↦ G y + (c : EReal) := funext fun y ↦ hc (mem_univ y)
-  have hbiconj {v : E → EReal} (hv : IsProper v) (hvl : LowerSemicontinuous v)
+  have hbiconj {v : E → EReal} (hv : TauCeti.IsProper v) (hvl : LowerSemicontinuous v)
       (hvc : Convex ℝ {p : E × ℝ | v p.1 ≤ p.2}) :
       TauCeti.fenchelConjugate B.flip (TauCeti.fenchelConjugate B v) = v :=
     TauCeti.fenchelConjugate_flip_fenchelConjugate_eq
@@ -1044,13 +1018,12 @@ construction realizes the normalization. -/
 theorem IsMaximalCyclicallyMonotone.existsUnique_normalized_potential
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] (hΓ : IsMaximalCyclicallyMonotone Γ)
     {p : E × StrongDual ℝ E} (hp : p ∈ Γ) :
-    ∃! f : E → EReal, IsProper f ∧
+    ∃! f : E → EReal, TauCeti.IsProper f ∧
       Convex ℝ {z : E × ℝ | f z.1 ≤ z.2} ∧ LowerSemicontinuous f ∧
       Γ = dualSubdifferentialGraph f ∧ f p.1 = 0 := by
   let g := rockafellarDualPotential Γ p
-  obtain ⟨hg', hgc, hgl, -, hg₀, -⟩ :=
+  obtain ⟨hg, hgc, hgl, -, hg₀, -⟩ :=
     rockafellarDualPotential_is_normalized_least hΓ.1 hp
-  have hg : IsProper g := isProper_iff.mpr hg'
   have hg₀' : g p.1 = 0 := by simpa [g] using hg₀
   have hgraph := hΓ.eq_rockafellarDualPotential hp
   refine ⟨g, ⟨hg, hgc, hgl, hgraph, hg₀'⟩, ?_⟩
@@ -1058,22 +1031,25 @@ theorem IsMaximalCyclicallyMonotone.existsUnique_normalized_potential
   obtain ⟨c, hc⟩ := (dualSubdifferentialGraph_eq_iff_exists_add_const hf hg
     hfl hgl hfc hgc).mp (heq.symm.trans hgraph)
   have hc₀ := congrFun hc p.1
-  rw [hf₀, hg₀', zero_add] at hc₀
-  rw [hc, ← hc₀]
-  exact funext fun x ↦ add_zero (g x)
+  rw [hf₀] at hc₀
+  have hc₀' : (c : EReal) = 0 := by
+    simpa [rockafellarDualPotential_self hΓ.1 hp] using hc₀.symm
+  rw [hc]
+  funext x
+  simp [g, hc₀']
 
 /-- The chain formula reconstructs a proper lower semicontinuous convex Banach-space
 potential from its whole subdifferential, with the value at the chosen base point subtracted.  No
 additional subgradient-existence hypothesis on the effective domain is required. -/
 theorem rockafellarDualPotential_subdifferentialGraph_eq_sub
-    [CompleteSpace E] {f : E → EReal} (hf : IsProper f)
+    [CompleteSpace E] {f : E → EReal} (hf : TauCeti.IsProper f)
     (hfl : LowerSemicontinuous f) (hfc : Convex ℝ {z : E × ℝ | f z.1 ≤ z.2})
     {p : E × StrongDual ℝ E} (hp : p ∈ dualSubdifferentialGraph f) (x : E) :
     rockafellarDualPotential (dualSubdifferentialGraph f) p x = f x - f p.1 := by
   let Γ := dualSubdifferentialGraph f
   let g := rockafellarDualPotential Γ p
   have hΓ := isMaximalCyclicallyMonotone_dualSubdifferential hf hfl hfc
-  have hg := isProper_iff.mpr (isProper_rockafellarDualPotential hΓ.1 hp)
+  have hg := isProper_rockafellarDualPotential hΓ.1 hp
   have hgc := convex_epigraph_rockafellarDualPotential Γ p
   have hgl := lowerSemicontinuous_rockafellarDualPotential Γ p
   obtain ⟨c, hc⟩ := (dualSubdifferentialGraph_eq_iff_exists_add_const hf hg
@@ -1096,7 +1072,7 @@ theorem isMaximalCyclicallyMonotone_iff_exists_rockafellarDualPotential
     have hΓ : IsCyclicallyMonotone Γ := by
       rw [hEq]
       exact dualSubdifferentialGraph_isCyclicallyMonotone _
-    have hproper := isProper_iff.mpr (isProper_rockafellarDualPotential hΓ hp)
+    have hproper := isProper_rockafellarDualPotential hΓ hp
     have hconv := convex_epigraph_rockafellarDualPotential Γ p
     have hlsc := lowerSemicontinuous_rockafellarDualPotential Γ p
     have hmax := isMaximalCyclicallyMonotone_dualSubdifferential hproper hlsc hconv
@@ -1118,7 +1094,7 @@ subdifferential equality graphs written as Fenchel--Young equality sets. -/
 theorem isMaximalCyclicallyMonotone_iff_exists_fenchelYoung_graph
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E] :
     IsMaximalCyclicallyMonotone Γ ↔
-      ∃ f : E → EReal, IsProper f ∧
+      ∃ f : E → EReal, TauCeti.IsProper f ∧
         Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)} ∧
         LowerSemicontinuous f ∧
         Γ = {p : E × StrongDual ℝ E |
@@ -1139,7 +1115,7 @@ because `rockafellarDualPotential_subdifferentialGraph_eq_sub` supplies the iden
 theorem rockafellarDualPotential_eq_of_graph_eq
     {Γ : Set (E × StrongDual ℝ E)} [CompleteSpace E]
     {p : E × StrongDual ℝ E} (hp : p ∈ Γ)
-    {f : E → EReal} (hf : IsProper f)
+    {f : E → EReal} (hf : TauCeti.IsProper f)
     (hconv : Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)})
     (hlsc : LowerSemicontinuous f) (hgraph : Γ = dualSubdifferentialGraph f)
     (hbase : f p.1 = 0) :

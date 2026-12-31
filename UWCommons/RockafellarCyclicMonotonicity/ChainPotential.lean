@@ -1,6 +1,8 @@
 module
 
 public import UWCommons.RockafellarCyclicMonotonicity.ContinuousDual
+public import TauCeti.MeasureTheory.OptimalTransport.CTransform.Rockafellar
+public import PaperLib.Analysis.Variational.MoreauDecomposition
 import Mathlib.Analysis.Convex.Continuous
 
 /-!
@@ -233,10 +235,9 @@ theorem convex_epigraph_rockafellarDualPotential
 /-- The explicit graph-based chain potential is proper for a cyclically monotone relation. -/
 theorem isProper_rockafellarDualPotential {Γ : Set (E × StrongDual ℝ E)}
     {p : E × StrongDual ℝ E} (hΓ : IsCyclicallyMonotone Γ) (hp : p ∈ Γ) :
-    (∀ x, rockafellarDualPotential Γ p x ≠ ⊥) ∧
-      ∃ x, rockafellarDualPotential Γ p x ≠ ⊤ := by
-  refine ⟨rockafellarDualPotential_ne_bot hp, ?_⟩
-  exact ⟨p.1, by rw [rockafellarDualPotential_self hΓ hp]; simp⟩
+    TauCeti.IsProper (rockafellarDualPotential Γ p) := by
+  exact TauCeti.isProper_iff.mpr ⟨rockafellarDualPotential_ne_bot hp,
+    ⟨p.1, by rw [rockafellarDualPotential_self hΓ hp]; simp⟩⟩
 
 /-- The chain potential is bounded above by every convex potential whose subdifferential
 contains the relation, after normalizing at a graph point. This is the direct telescoping
@@ -341,8 +342,7 @@ graph, so the normalization subtraction is finite at that point. -/
 theorem rockafellarDualPotential_is_normalized_least
     {Γ : Set (E × StrongDual ℝ E)}
     (hΓ : IsCyclicallyMonotone Γ) {p : E × StrongDual ℝ E} (hp : p ∈ Γ) :
-    ((∀ x, rockafellarDualPotential Γ p x ≠ ⊥) ∧
-      ∃ x, rockafellarDualPotential Γ p x ≠ ⊤) ∧
+    TauCeti.IsProper (rockafellarDualPotential Γ p) ∧
       Convex ℝ {z : E × ℝ | rockafellarDualPotential Γ p z.1 ≤ z.2} ∧
       LowerSemicontinuous (rockafellarDualPotential Γ p) ∧
       Γ ⊆ dualSubdifferentialGraph (rockafellarDualPotential Γ p) ∧
