@@ -148,7 +148,7 @@ private theorem isMaximalMonotoneRelation_iff_paperLib {Γ : Set (E × StrongDua
   rfl
 
 /-- Monotonicity written as the explicit evaluation-pairing inequality on graph points. -/
-theorem isMonotoneRelation_iff_pairing {Γ : Set (E × StrongDual ℝ E)} :
+private theorem isMonotoneRelation_iff_pairing {Γ : Set (E × StrongDual ℝ E)} :
     IsMonotoneRelation Γ ↔
       ∀ ⦃x₁ x₂ : E⦄ ⦃p₁ p₂ : StrongDual ℝ E⦄,
         (x₁, p₁) ∈ Γ → (x₂, p₂) ∈ Γ → 0 ≤ (p₂ - p₁) (x₂ - x₁) :=
@@ -637,7 +637,7 @@ private theorem proper_add_real {X : Type*} {f : X → EReal} (hf : TauCeti.IsPr
 
 /-- Properness, epigraph convexity, lower semicontinuity, and graph form are preserved by an affine
 perturbation of the potential. -/
-theorem dualSubdifferentialGraph_add_affine_preserves_characterization
+private theorem dualSubdifferentialGraph_add_affine_preserves_characterization
     {f : E → EReal} (hf : TauCeti.IsProper f)
     (hfl : LowerSemicontinuous f)
     (hfc : Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)})
@@ -659,7 +659,7 @@ theorem dualSubdifferentialGraph_add_affine_preserves_characterization
 
 /-- Affine perturbations of proper closed convex potentials have maximal cyclically monotone
 subdifferential graphs. -/
-theorem isMaximalCyclicallyMonotone_dualSubdifferential_add_affine
+private theorem isMaximalCyclicallyMonotone_dualSubdifferential_add_affine
     [CompleteSpace E] {f : E → EReal} (hf : TauCeti.IsProper f)
     (hfl : LowerSemicontinuous f)
     (hfc : Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)})
@@ -671,7 +671,7 @@ theorem isMaximalCyclicallyMonotone_dualSubdifferential_add_affine
   exact isMaximalCyclicallyMonotone_dualSubdifferential hf' hfl' hfc'
 
 /-- Properness is invariant under adding a finite continuous affine function. -/
-theorem isProper_iff_add_affine
+private theorem isProper_iff_add_affine
     {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
     TauCeti.IsProper (fun x ↦ f x + ((q x + c : ℝ) : EReal)) ↔
       TauCeti.IsProper f := by
@@ -689,7 +689,7 @@ theorem isProper_iff_add_affine
     exact proper_add_real hproper (fun x ↦ q x + c)
 
 /-- Convexity of the real epigraph is invariant under adding a continuous affine function. -/
-theorem convex_epigraph_iff_add_affine
+private theorem convex_epigraph_iff_add_affine
     {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
     Convex ℝ {z : E × ℝ | f z.1 + ((q z.1 + c : ℝ) : EReal) ≤ (z.2 : EReal)} ↔
       Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)} := by
@@ -697,7 +697,7 @@ theorem convex_epigraph_iff_add_affine
     (TauCeti.convex_epigraph_add_affine_iff (evaluationPairing E) q c)
 
 /-- Lower semicontinuity is invariant under adding a continuous affine function. -/
-theorem lowerSemicontinuous_iff_add_affine
+private theorem lowerSemicontinuous_iff_add_affine
     {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
     LowerSemicontinuous (fun x ↦ f x + ((q x + c : ℝ) : EReal)) ↔
       LowerSemicontinuous f := by
@@ -720,7 +720,7 @@ theorem lowerSemicontinuous_iff_add_affine
       EReal.continuousAt_add (.inr (EReal.coe_ne_bot _)) (.inr (EReal.coe_ne_top _))
 
 /-- The three proper closed convex hypotheses are invariant under an affine perturbation. -/
-theorem characterization_iff_add_affine
+private theorem characterization_iff_add_affine
     {f : E → EReal} (q : StrongDual ℝ E) (c : ℝ) :
     (TauCeti.IsProper f ∧ Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)} ∧
       LowerSemicontinuous f) ↔
@@ -739,7 +739,7 @@ theorem characterization_iff_add_affine
       (lowerSemicontinuous_iff_add_affine q c).1 hfl⟩
 
 /-- Affine perturbations preserve maximal monotonicity of a continuous-dual subdifferential graph. -/
-theorem isMaximalMonotoneRelation_dualSubdifferential_add_affine
+private theorem isMaximalMonotoneRelation_dualSubdifferential_add_affine
     [CompleteSpace E] {f : E → EReal} (hf : TauCeti.IsProper f)
     (hfl : LowerSemicontinuous f)
     (hfc : Convex ℝ {z : E × ℝ | f z.1 ≤ (z.2 : EReal)})
