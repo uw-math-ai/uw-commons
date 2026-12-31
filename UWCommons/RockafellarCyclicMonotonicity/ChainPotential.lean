@@ -36,6 +36,9 @@ point `(x, y)` forces `f x ≠ ⊥` and `f x ≠ ⊤` through
 @[expose] def dualSubdifferentialGraph (f : E → EReal) : Set (E × StrongDual ℝ E) :=
   {p | p.2 ∈ TauCeti.subdifferential (evaluationPairing E) f p.1}
 
+/-- Membership in `dualSubdifferentialGraph f` unfolds to membership of `y` in the
+continuous-dual subdifferential at `x` for the evaluation pairing.  This definitional rewrite
+exposes the Tau Ceti subdifferential API used by the chain-potential and maximality theorems. -/
 @[simp]
 theorem mem_dualSubdifferentialGraph_iff {f : E → EReal} {x : E} {y : StrongDual ℝ E} :
     (x, y) ∈ dualSubdifferentialGraph f ↔
@@ -365,6 +368,9 @@ theorem IsMaximalCyclicallyMonotone.exists_rockafellarDualPotential_graph_eq
   exact ⟨p, hp, hΓ.eq_rockafellarDualPotential hp⟩
 
 
+/-- Every continuous-dual subdifferential graph is cyclically monotone for the evaluation pairing.
+The proof transports Tau Ceti's pairing-cost cyclic-monotonicity theorem through the bridge that
+identifies the finite-cycle inequality with the negative evaluation cost. -/
 theorem dualSubdifferentialGraph_isCyclicallyMonotone (f : E → EReal) :
     IsCyclicallyMonotone (dualSubdifferentialGraph f) :=
   (isCyclicallyMonotone_iff_pairingCost _).2
