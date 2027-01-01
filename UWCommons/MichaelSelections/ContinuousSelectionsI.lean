@@ -17,7 +17,6 @@ public import PaperLib.Topology.Separation.PSpace
 public import UWCommons.MichaelSelections.BingExample
 public import UWCommons.MichaelSelections.BingPerfectExample
 public import UWCommons.MichaelSelections.CompactConvexSelection
-public import UWCommons.MichaelSelections.NonmetrizableConvexCube
 public import UWCommons.MichaelSelections.PrescribedSelection
 public import UWCommons.MichaelSelections.SelectionGraph
 
@@ -47,16 +46,31 @@ Ernest Michael, *Continuous Selections. I*, Annals of Mathematics **63** (1956),
 
 ## Source scope
 
-Michael's Theorem 3.2″ states that for a (T_1) space (X), the following are
-equivalent. The space is paracompact Hausdorff. For every real Banach space
-(E) and every lower semicontinuous correspondence (F : X → 2^E) with
-nonempty closed convex values, there is a continuous (f : X → E) satisfying
-(f(x) ∈ F(x)) for every (x). The converse tests the closed convex hull of
-the active unit vectors of each open cover in (ℓ^1(X)), and a selection gives
-a locally finite refinement. The theorem also gives the normality and
-paracompactness version without a (T_1) hypothesis, the closed-unit-ball and
-strict approximate tests, and the cardinal refinements for compact or whole
-fibers.
+Before the prerequisites are developed, the principal source statement is the
+following. For a (T_1) space (X), the following three conditions are equivalent.
+
+* (X) is paracompact Hausdorff.
+* For every real Banach space (E) and every lower semicontinuous
+  correspondence (F : X → 2^E), if every F(x) is nonempty, closed and
+  convex, there is a continuous (f : X → E) with f(x) ∈ F(x) for every x.
+* For every open cover (U_i) of X, the correspondence
+  x ↦ closure (convexHull ℝ {e_i | x ∈ U_i}) in ℓ¹(X, ℝ) has a continuous
+  selection. The nonzero coordinates of that selection determine a locally
+  finite open refinement of (U_i).
+
+In the notation used below, the first two conditions are
+`T2Space X ∧ ParacompactSpace X` and `HasClosedConvexSelections X`. The
+cover test is implemented by `coverSimplex`, whose values are exactly those
+closed convex hulls. Thus the declaration
+`paracompactHausdorff_iff_hasClosedConvexSelections` records both directions
+of the source theorem, while the unit-ball ℓ¹ specialization records the
+bounded test used in its proof.
+
+The same paper gives the normal-space form without (T_1), the strict
+approximation and closed-unit-ball tests, the compact-or-whole and separable
+fiber variants, and the corresponding cardinal refinement criteria. The
+formal declarations below state each implication with all hypotheses instead
+of using an informal abbreviation for a correspondence.
 
 The closed-subset extension in footnote 3 and Example 1.3* are part of the
 formalized scope. If (A) is closed and (g : A → D) is continuous into a
@@ -2198,10 +2212,8 @@ section RelativeCharacterization
 
 variable {X : Type u} [TopologicalSpace X] [T1Space X]
 
-/-- Theorem 3.2″ with closed-set prescription. This combines statements (1)
-and (2) on p. 792 of Michael's *Some extension theorems for continuous
-functions*. The extension implication is also Theorem 1 of his 1954 ICM
-announcement, pp. 241–242. -/
+/-- Theorem 3.2″ with closed-set prescription. A selection prescribed on a
+closed subset extends while retaining membership in every original fiber. -/
 theorem paracompactHausdorff_iff_hasClosedConvexSelectionExtensions :
     (T2Space X ∧ ParacompactSpace X) ↔
       ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -3429,81 +3441,12 @@ theorem separableFiberSelections_firstUncountableOrdinal :
 
 end CountablyCompactSelections
 
-section BingSelections
+/-! This comparison is retained because the baseline `RealIntervalSelections`
+module uses it as part of its downstream theorem API. -/
 
-open TopologicalSpace
-open scoped lp
+section BaselineComparison
 
-/-- The separable-target selection theorem of §3 with closed-set
-prescription applies on every subspace of Bing's Example G. -/
-theorem exists_selection_extend_separable_bingSubspace {D : Type u}
-    {S : Set (BingExample D)} {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [SeparableSpace E]
-    {F : S → Set E} (hF : LowerHemicontinuous F) (hn : ∀ x, (F x).Nonempty)
-    (hc : ∀ x, IsClosed (F x)) (hv : ∀ x, Convex ℝ (F x))
-    {A : Set S} (hA : IsClosed A) {g : C(A, E)} (hg : ∀ a : A, g a ∈ F a) :
-    ∃ f : C(S, E), (∀ x, f x ∈ F x) ∧ f.restrict A = g := by
-  refine exists_selection_extend_of_value_property (P := fun _ C ↦
-    C.Nonempty ∧ IsClosed C ∧ Convex ℝ C) ?_ ?_ hF (fun x ↦ ⟨hn x, hc x, hv x⟩) hA hg
-  · intro x y
-    exact ⟨singleton_nonempty y, isClosed_singleton, convex_singleton y⟩
-  · intro G hG h
-    exact exists_selection_of_countablyParacompactSpace hG
-      (fun x ↦ (h x).1) (fun x ↦ (h x).2.2) (fun x ↦ (h x).2.1)
-
-/-- Exact compact-or-whole selection in arbitrary Banach targets fails on
-Bing's Example G as soon as the distinguished points are uncountable. -/
-theorem not_hasCompactOrWholeConvexSelections_bingExample {D : Type u} [Uncountable D] :
-    ¬ HasCompactOrWholeConvexSelections.{u, u} (BingExample D) := by
-  intro h
-  exact BingExample.not_collectionwiseNormalSpace
-    (collectionwiseNormal_of_hasCompactOrWholeConvexSelections h)
-
-/-- On Bing's Example G, closed convex fibers admit continuous selection
-in an arbitrary real Banach space if each fiber is separable. With
-uncountably many distinguished points, the compact-or-whole selection
-property in arbitrary Banach targets fails. -/
-theorem separableFiberSelections_bingExample {D : Type u} [Uncountable D] :
-    HasFiberwiseSeparableClosedConvexSelections.{u, v} (BingExample D) ∧
-      ¬ HasCompactOrWholeConvexSelections.{u, u} (BingExample D) := by
-  refine ⟨normalSpace_and_pointCountableCoverRefinements_iff_hasSeparableFiberSelections.mp
-    ⟨inferInstance, ?_⟩, not_hasCompactOrWholeConvexSelections_bingExample⟩
-  intro ι
-  exact BingExample.exists_locallyFinite_open_refinement_of_pointCountable
-
-/-- Prescribed unit vectors on the distinguished points give the bounded
-obstruction to collectionwise normal selection. Continuity at those points
-prevents approximation with any error strictly below one. -/
-theorem exists_singletonOrUnitBall_no_approxSelection_bingExample
-    {D : Type u} [Uncountable D] :
-    ∃ F : BingExample D → Set (ℓ¹(D, ℝ)), LowerHemicontinuous F ∧
-      (∀ x, (∃ z ∈ Metric.closedBall 0 1, F x = {z}) ∨ F x = Metric.closedBall 0 1) ∧
-      ∀ f : C(BingExample D, ℓ¹(D, ℝ)), ∃ d, ∀ z ∈ F (BingExample.marked d),
-        1 ≤ dist (f (BingExample.marked d)) z := by
-  let B := Metric.closedBall (0 : ℓ¹(D, ℝ)) 1
-  have hv (d : D) : vertex d ∈ B := by
-    classical
-    change vertex d ∈ Metric.closedBall 0 1
-    rw [mem_closedBall_zero_iff]
-    simp [vertex, lp.norm_single (p := 1) one_pos]
-  obtain ⟨F, hF, hon, hFcases⟩ := exists_prescribed_family BingExample.isDiscreteFamily_marked
-    (fun _ ↦ isClosed_singleton) (vertex : D → ℓ¹(D, ℝ)) hv
-  refine ⟨F, hF, fun x ↦ (hFcases x).imp (fun ⟨d, hd⟩ ↦ ⟨vertex d, hv d, hd⟩) id, fun f ↦ ?_⟩
-  have h : ∃ d, 1 ≤ dist (f (BingExample.marked d)) (vertex d) := by
-    by_contra! hf
-    obtain ⟨G, hGo, hGsub, hGdisj⟩ := disjoint_expansion_of_vertex_balls
-      (K := fun d : D ↦ {BingExample.marked d}) f
-      (fun d x hx ↦ (mem_singleton_iff.mp hx).symm ▸ Metric.mem_ball.mpr (hf d))
-    exact not_countable (BingExample.countable_of_pairwiseDisjoint_of_mem_range_marked hGo hGdisj
-      (fun d ↦ ⟨d, hGsub d (mem_singleton _)⟩))
-  obtain ⟨d, hd⟩ := h
-  refine ⟨d, fun z hz ↦ ?_⟩
-  rw [hon d _ (mem_singleton _), mem_singleton_iff] at hz
-  exact hz ▸ hd
-
-/-- Perfect normality can coexist with the separable-fiber selection
-property and failure of the compact-or-whole property for arbitrary
-Banach targets. -/
+/-- Section 3 comparison on Bing's perfectly normal example. -/
 theorem separableFiberSelections_bingPerfectExample {D : Type u} [Uncountable D] :
     PerfectlyNormalSpace (BingPerfectExample D) ∧
       HasFiberwiseSeparableClosedConvexSelections.{u, v} (BingPerfectExample D) ∧
@@ -3514,1519 +3457,1324 @@ theorem separableFiberSelections_bingPerfectExample {D : Type u} [Uncountable D]
   intro ι
   exact BingPerfectExample.exists_locallyFinite_open_refinement_of_pointCountable
 
-/-- A lower hemicontinuous correspondence on a perfectly normal Hausdorff
-space with singleton or closed unit ball values, with no continuous
-approximation of error strictly below one on any open neighborhood of the
-marked set. -/
-theorem exists_singletonOrUnitBall_no_neighborhood_approxSelection_bingPerfectExample
-    {D : Type u} [Uncountable D] :
-    ∃ F : BingPerfectExample D → Set (ℓ¹(D, ℝ)), LowerHemicontinuous F ∧
-      (∀ x, (∃ z ∈ Metric.closedBall 0 1, F x = {z}) ∨ F x = Metric.closedBall 0 1) ∧
-      ∀ (U : Set (BingPerfectExample D)), IsOpen U →
-        (hU : range BingPerfectExample.marked ⊆ U) → ∀ f : C(U, ℓ¹(D, ℝ)),
-          ∃ d, ∀ z ∈ F (BingPerfectExample.marked d),
-            1 ≤ dist (f ⟨BingPerfectExample.marked d, hU (mem_range_self d)⟩) z := by
-  let B := Metric.closedBall (0 : ℓ¹(D, ℝ)) 1
-  have hv (d : D) : vertex d ∈ B := by
-    classical
-    change vertex d ∈ Metric.closedBall 0 1
-    rw [mem_closedBall_zero_iff]
-    simp [vertex, lp.norm_single (p := 1) one_pos]
-  obtain ⟨F, hF, hon, hFcases⟩ := exists_prescribed_family
-    BingPerfectExample.isDiscreteFamily_marked (fun _ ↦ isClosed_singleton) (vertex : D → ℓ¹(D, ℝ)) hv
-  refine ⟨F, hF, fun x ↦ (hFcases x).imp (fun ⟨d, hd⟩ ↦ ⟨vertex d, hv d, hd⟩) id, ?_⟩
-  intro U hUo hU f
-  let m (d : D) : U := ⟨BingPerfectExample.marked d, hU (mem_range_self d)⟩
-  have h : ∃ d, 1 ≤ dist (f (m d)) (vertex d) := by
-    by_contra! hf
-    obtain ⟨G, hGo, hGsub, hGdisj⟩ := disjoint_expansion_of_vertex_balls
-      (K := fun d : D ↦ {m d}) f
-      (fun d x hx ↦ (mem_singleton_iff.mp hx).symm ▸ Metric.mem_ball.mpr (hf d))
-    let V (d : D) := Subtype.val '' G d
-    have hVo (d : D) : IsOpen (V d) := hUo.isOpenMap_subtype_val _ (hGo d)
-    have hVd : Pairwise fun d e ↦ Disjoint (V d) (V e) := fun _ _ hde ↦
-      (Set.disjoint_image_iff Subtype.val_injective).mpr (hGdisj hde)
-    exact not_countable (BingPerfectExample.countable_of_pairwiseDisjoint_of_mem_range_marked
-      hVo hVd (fun d ↦ ⟨d, m d, hGsub d (mem_singleton _), rfl⟩))
-  obtain ⟨d, hd⟩ := h
-  refine ⟨d, fun z hz ↦ ?_⟩
-  rw [hon d _ (mem_singleton _), mem_singleton_iff] at hz
-  exact hz ▸ hd
+end BaselineComparison
 
-end BingSelections
+section Added
 
-/-- The compact convex range version of selection can fail without
-metrizability of the range, even over a compact Hausdorff cube. The singleton
-prescription of Example 1.3* would turn a selection on any open neighborhood
-of the coordinate ball into a surjection onto that ball. -/
-theorem exists_compactConvex_no_neighborhood_selection_coordinateCube
-    {ι : Type u} [Uncountable ι] (hι : Cardinal.mk ι ≤ Cardinal.continuum) :
-    ∃ F : realCoordinateCube ι → Set (ι → ℝ), LowerHemicontinuous F ∧
-      (∀ x, (F x).Nonempty ∧ IsCompact (F x) ∧ Convex ℝ (F x) ∧
-        F x ⊆ hilbertCoordinateBall ι) ∧
-      ∀ U : Set (realCoordinateCube ι), IsOpen U → range (hilbertCoordinateBallInclusion ι) ⊆ U →
-        ¬ ∃ f : C(U, ι → ℝ), ∀ x : U, f x ∈ F x.val := by
-  let K := hilbertCoordinateBall ι
-  let A : Set (realCoordinateCube ι) := Subtype.val ⁻¹' K
-  let g : A → ι → ℝ := fun x ↦ x.val.val
-  let F := prescribeOn (fun _ : realCoordinateCube ι ↦ K) A g
-  have hg : ∀ x : A, g x ∈ K := fun x ↦ x.property
-  have hsub : ∀ x, F x ⊆ K := prescribeOn_subset hg
-  have hA : IsClosed A := (isClosed_hilbertCoordinateBall ι).preimage continuous_subtype_val
-  have hgcont : Continuous g := continuous_subtype_val.comp continuous_subtype_val
-  refine ⟨F, lowerHemicontinuous_prescribeOn LowerHemicontinuous.const hA hgcont hg, ?_, ?_⟩
-  · intro x
-    have hprops : (F x).Nonempty ∧ IsCompact (F x) ∧ Convex ℝ (F x) := by
-      by_cases hx : x ∈ A
-      · rw [show F x = {g ⟨x, hx⟩} from prescribeOn_of_mem hx]
-        exact ⟨singleton_nonempty _, isCompact_singleton, convex_singleton _⟩
-      · rw [show F x = K from prescribeOn_of_notMem hx]
-        exact ⟨hilbertCoordinateBall_nonempty _, isCompact_hilbertCoordinateBall _,
-          convex_hilbertCoordinateBall _⟩
-    exact ⟨hprops.1, hprops.2.1, hprops.2.2, hsub x⟩
-  · intro U hU hKU
-    rintro ⟨f, hf⟩
-    let r : C(U, K) := ⟨fun x ↦ ⟨f x, hsub x.val (hf x)⟩, f.continuous.subtype_mk _⟩
-    have hr : Function.Surjective r := by
-      intro k
-      let j := hilbertCoordinateBallInclusion ι
-      let x : U := ⟨j k, hKU (mem_range_self k)⟩
-      have hx : x.val ∈ A := by
-        change (hilbertCoordinateBallInclusion ι k).val ∈ K
-        simpa only [hilbertCoordinateBallInclusion_val] using k.property
-      refine ⟨x, Subtype.ext ?_⟩
-      change f x = k.val
-      simpa only [F, prescribeOn_of_mem hx, mem_singleton_iff, g, x, j,
-        hilbertCoordinateBallInclusion_val] using hf x
-    exact not_exists_open_surjection_hilbertCoordinateBall hι hU ⟨r, hr⟩
+/-- Lower hemicontinuity is stable under continuous reparametrization of the domain. -/
+theorem michael_lowerHemicontinuous_comap {X Y E : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace E] {F : Y → Set E} {g : X → Y} (hg : Continuous g)
+    (hF : LowerHemicontinuous F) : LowerHemicontinuous (fun x ↦ F (g x)) := by
+  rw [lowerHemicontinuous_iff_isOpen_inter_nonempty]
+  intro U hU
+  have hopen := lowerHemicontinuous_iff_isOpen_inter_nonempty.mp hF U hU
+  simpa only [Set.preimage_ofPred_eq] using hopen.preimage hg
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
-
-section SelectionCalculus
-
-variable {X E G : Type*} [TopologicalSpace X]
-  [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup G] [NormedSpace ℝ G]
-
-/-- A continuous selection remains a selection after enlarging every fiber. -/
-theorem ContinuousMap.mem_of_mem_of_subset {F H : X → Set E} (f : C(X, E))
-    (hf : ∀ x, f x ∈ F x) (hFH : ∀ x, F x ⊆ H x) : ∀ x, f x ∈ H x := by
-  intro x
-  exact hFH x (hf x)
-
-/-- Two continuous selections can be paired into a continuous selection of product fibers. -/
-theorem ContinuousMap.prod_selection {F : X → Set E} {H : X → Set G}
-    {f : C(X, E)} {g : C(X, G)} (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ H x) :
-    ∀ x, (ContinuousMap.prodMk f g) x ∈ F x ×ˢ H x := by
-  intro x
-  exact ⟨hf x, hg x⟩
-
-/-- A continuous selection of singleton fibers is uniquely determined by the fibers. -/
-theorem ContinuousMap.eq_of_mem_singleton {F : X → Set E} {f g : C(X, E)}
-    (hf : ∀ x, f x ∈ F x) (hF : ∀ x, F x = {g x}) : f = g := by
-  ext x
-  have hfx : f x ∈ ({g x} : Set E) := hF x ▸ hf x
-  exact mem_singleton_iff.mp hfx
-
-/-- A continuous map whose values lie in each fiber is a selection. -/
-theorem continuousMap_isSelection {F : X → Set E} {f : X → E}
-    (hf : Continuous f) (hmem : ∀ x, f x ∈ F x) : ∃ g : C(X, E), ∀ x, g x ∈ F x := by
-  exact ⟨⟨f, hf⟩, hmem⟩
-
-/-- A constant point in every fiber gives a continuous selection. -/
-theorem exists_constant_selection {F : X → Set E} {y : E}
-    (hy : ∀ x, y ∈ F x) : ∃ f : C(X, E), ∀ x, f x ∈ F x := by
-  exact ⟨ContinuousMap.const X y, hy⟩
-
-/-- A continuous singleton-valued correspondence has its defining map as selection. -/
-theorem exists_selection_of_singleton_map {g : C(X, E)} :
-    ∃ f : C(X, E), ∀ x, f x ∈ ({g x} : Set E) := by
-  exact ⟨g, fun x ↦ mem_singleton _⟩
-
-/-- Every selection also selects the pointwise convex hull of the correspondence. -/
-theorem ContinuousMap.mem_closure_convexHull {F : X → Set E} {f : C(X, E)}
-    (hf : ∀ x, f x ∈ F x) : ∀ x, f x ∈ closure (convexHull ℝ (F x)) := by
-  intro x
-  exact subset_closure (subset_convexHull ℝ _ (hf x))
-
-/-- A selection into closed fibers remains a selection after taking pointwise closures. -/
-theorem ContinuousMap.mem_closure {F : X → Set E} {f : C(X, E)}
-    (hf : ∀ x, f x ∈ F x) (hclosed : ∀ x, IsClosed (F x)) : ∀ x, f x ∈ closure (F x) := by
-  intro x
-  simpa only [(hclosed x).closure_eq] using hf x
-
-/-- A selection into convex fibers remains a selection after taking convex hulls. -/
-theorem ContinuousMap.mem_convexHull {F : X → Set E} {f : C(X, E)}
-    (hf : ∀ x, f x ∈ F x) : ∀ x, f x ∈ convexHull ℝ (F x) := by
-  intro x
-  exact subset_convexHull ℝ _ (hf x)
-
-/-- Scalar multiplication by a fixed real number transports a selection. -/
-theorem ContinuousMap.smul_selection {F : X → Set E} {f : C(X, E)} (a : ℝ)
-    (hf : ∀ x, f x ∈ F x) : ∀ x, a • f x ∈ (fun x ↦ a • F x) x := by
-  intro x
-  exact Set.mem_smul_set.mpr ⟨f x, hf x, rfl⟩
-
-/-- Addition of two selected correspondences gives a selection of their Minkowski sum. -/
-theorem ContinuousMap.add_selection {F : X → Set E} {H : X → Set E}
-    {f g : C(X, E)} (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ H x) :
-    ∀ x, f x + g x ∈ F x + H x := by
-  intro x
-  exact Set.mem_add.mpr ⟨f x, hf x, g x, hg x, rfl⟩
-
-/-- Subtraction of two selected correspondences gives a selection of the difference fibers. -/
-theorem ContinuousMap.sub_selection {F : X → Set E} {H : X → Set E}
-    {f g : C(X, E)} (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ H x) :
-    ∀ x, f x - g x ∈ F x - H x := by
-  intro x
-  exact Set.mem_sub.mpr ⟨f x, hf x, g x, hg x, rfl⟩
-
-/-- A finite convex combination of two selections stays in convex fibers. -/
-theorem ContinuousMap.convex_combination_selection {F : X → Set E}
-    {f g : C(X, E)} (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ F x)
-    {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (hconv : ∀ x, Convex ℝ (F x)) :
-    ∀ x, t • f x + (1 - t) • g x ∈ F x := by
-  intro x
-  exact (hconv x) (hf x) (hg x) ht0 (by linarith) (by ring)
-
-/-- The midpoint of two selections is a selection in convex fibers. -/
-theorem ContinuousMap.midpoint_selection {F : X → Set E} {f g : C(X, E)}
-    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ F x) (hconv : ∀ x, Convex ℝ (F x)) :
-    ∀ x, ((1 / 2 : ℝ) • f x + (1 / 2 : ℝ) • g x) ∈ F x := by
-  have h := ContinuousMap.convex_combination_selection hf hg (t := (1 / 2 : ℝ)) (by norm_num) (by norm_num) hconv
-  have hhalf : (1 - (1 / 2 : ℝ)) = 1 / 2 := by norm_num
-  simpa only [hhalf] using h
-
-/-- A selection can be transported through a continuous linear map. -/
-theorem ContinuousLinearMap.selection {F : X → Set E} {f : C(X, E)}
-    (L : E →L[ℝ] G) (hf : ∀ x, f x ∈ F x) :
-    ∀ x, L (f x) ∈ (fun x ↦ L '' F x) x := by
-  intro x
-  exact ⟨f x, hf x, rfl⟩
-
-/-- A linear equivalence transports a selection in both directions. -/
-theorem ContinuousLinearEquiv.selection {F : X → Set E} {f : C(X, E)}
-    (e : E ≃L[ℝ] G) (hf : ∀ x, f x ∈ F x) :
-    ∀ x, e (f x) ∈ (fun x ↦ e '' F x) x := by
-  intro x
-  exact ⟨f x, hf x, rfl⟩
-
-/-- The inverse linear equivalence recovers every fiber from its image. -/
-theorem ContinuousLinearEquiv.image_preimage_selection (e : E ≃L[ℝ] G)
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, e.symm (e (f x)) ∈ F x := by
-  intro x
-  simpa using hf x
-
-/-- Product fibers are nonempty when both factors are nonempty. -/
-theorem nonempty_prod_fibers {F : X → Set E} {H : X → Set G}
-    (hF : ∀ x, (F x).Nonempty) (hH : ∀ x, (H x).Nonempty) :
-    ∀ x, (F x ×ˢ H x).Nonempty := by
-  intro x
-  exact (hF x).prod (hH x)
-
-/-- Product fibers are convex when both factors are convex. -/
-theorem convex_prod_fibers {F : X → Set E} {H : X → Set G}
-    (hF : ∀ x, Convex ℝ (F x)) (hH : ∀ x, Convex ℝ (H x)) :
-    ∀ x, Convex ℝ (F x ×ˢ H x) := by
-  intro x
-  exact (hF x).prod (hH x)
-
-/-- Product fibers are closed when both factors are closed. -/
-theorem isClosed_prod_fibers {F : X → Set E} {H : X → Set G}
-    (hF : ∀ x, IsClosed (F x)) (hH : ∀ x, IsClosed (H x)) :
-    ∀ x, IsClosed (F x ×ˢ H x) := by
-  intro x
-  exact (hF x).prod (hH x)
-
-/-- Product fibers are compact when both factors are compact. -/
-theorem isCompact_prod_fibers {F : X → Set E} {H : X → Set G}
-    (hF : ∀ x, IsCompact (F x)) (hH : ∀ x, IsCompact (H x)) :
-    ∀ x, IsCompact (F x ×ˢ H x) := by
-  intro x
-  exact (hF x).prod (hH x)
-
-/-- Lower hemicontinuity is preserved by taking products of correspondences. -/
-theorem lowerHemicontinuous_prod {F : X → Set E} {H : X → Set G}
-    (hF : LowerHemicontinuous F) (hH : LowerHemicontinuous H) :
-    LowerHemicontinuous (fun x ↦ F x ×ˢ H x) := by
+/-- The product of two lower hemicontinuous correspondences is lower hemicontinuous. -/
+theorem michael_lowerHemicontinuous_prod {X E Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace E] [TopologicalSpace Y] {F : X → Set E} {G : X → Set Y}
+    (hF : LowerHemicontinuous F) (hG : LowerHemicontinuous G) :
+    LowerHemicontinuous (fun x ↦ F x ×ˢ G x) := by
   rw [lowerHemicontinuous_iff_isOpen_inter_nonempty]
   intro U hU
   rw [isOpen_iff_mem_nhds]
-  rintro x ⟨z, hzprod, hzU⟩
-  rcases z with ⟨p, q⟩
-  rcases hzprod with ⟨hpF, hqH⟩
-  obtain ⟨V, W, hV, hW, hpV, hqW, hVW⟩ := isOpen_prod_iff.mp hU p q hzU
-  have hFV : IsOpen {y | (F y ∩ V).Nonempty} :=
-    (lowerHemicontinuous_iff_isOpen_inter_nonempty.mp hF) V hV
-  have hHW : IsOpen {y | (H y ∩ W).Nonempty} :=
-    (lowerHemicontinuous_iff_isOpen_inter_nonempty.mp hH) W hW
-  apply mem_of_superset ((hFV.inter hHW).mem_nhds ⟨⟨p, hpF, hpV⟩, ⟨q, hqH, hqW⟩⟩)
-  rintro y ⟨⟨p, hpF, hpV⟩, ⟨q, hqH, hqW⟩⟩
-  exact ⟨(p, q), ⟨hpF, hqH⟩, hVW ⟨hpV, hqW⟩⟩
+  rintro x ⟨⟨y, z⟩, ⟨hy, hz⟩, hUyz⟩
+  obtain ⟨V, W, hV, hW, hyV, hzW, hVW⟩ := isOpen_prod_iff.mp hU y z hUyz
+  have hFV : IsOpen {q | (F q ∩ V).Nonempty} :=
+    lowerHemicontinuous_iff_isOpen_inter_nonempty.mp hF V hV
+  have hGW : IsOpen {q | (G q ∩ W).Nonempty} :=
+    lowerHemicontinuous_iff_isOpen_inter_nonempty.mp hG W hW
+  filter_upwards [hFV.mem_nhds ⟨y, hy, hyV⟩, hGW.mem_nhds ⟨z, hz, hzW⟩] with q hqF hqG
+  obtain ⟨y', hy'F, hy'V⟩ := hqF
+  obtain ⟨z', hz'G, hz'W⟩ := hqG
+  exact ⟨(y', z'), ⟨hy'F, hz'G⟩, hVW ⟨hy'V, hz'W⟩⟩
 
-/-- The product of two lower hemicontinuous nonempty convex correspondences has a selection
-whenever the product target has the corresponding selection theorem. -/
-theorem exists_product_selection_of_selection
-    {F : X → Set E} {H : X → Set G}
-    (hselect : ∀ (K : X → Set (E × G)), LowerHemicontinuous K → (∀ x, (K x).Nonempty) →
-      (∀ x, IsClosed (K x)) → (∀ x, Convex ℝ (K x)) → ∃ f : C(X, E × G), ∀ x, f x ∈ K x)
-    (hF : LowerHemicontinuous F) (hH : LowerHemicontinuous H)
-    (hFne : ∀ x, (F x).Nonempty) (hHne : ∀ x, (H x).Nonempty)
-    (hFc : ∀ x, IsClosed (F x)) (hHc : ∀ x, IsClosed (H x))
-    (hFv : ∀ x, Convex ℝ (F x)) (hHv : ∀ x, Convex ℝ (H x)) :
-    ∃ f : C(X, E × G), ∀ x, f x ∈ F x ×ˢ H x := by
-  apply hselect
-  · exact lowerHemicontinuous_prod (F := F) (H := H) hF hH
-  · exact nonempty_prod_fibers hFne hHne
-  · exact isClosed_prod_fibers hFc hHc
-  · exact convex_prod_fibers hFv hHv
+/-- Arbitrary unions of lower hemicontinuous correspondences are lower hemicontinuous. -/
+theorem michael_lowerHemicontinuous_iUnion {X E ι : Type*} [TopologicalSpace X] [TopologicalSpace E]
+    {F : ι → X → Set E} (hF : ∀ i, LowerHemicontinuous (F i)) :
+    LowerHemicontinuous (fun x ↦ ⋃ i, F i x) := by
+  rw [lowerHemicontinuous_iff_isOpen_inter_nonempty]
+  intro U hU
+  have heq : {x | ((⋃ i, F i x) ∩ U).Nonempty} =
+      ⋃ i, {x | (F i x ∩ U).Nonempty} := by
+    ext x
+    constructor
+    · rintro ⟨y, hy, hyU⟩
+      rcases mem_iUnion.mp hy with ⟨i, hy⟩
+      exact mem_iUnion.mpr ⟨i, ⟨y, hy, hyU⟩⟩
+    · intro hx
+      rcases mem_iUnion.mp hx with ⟨i, ⟨y, hy, hyU⟩⟩
+      exact ⟨y, mem_iUnion.mpr ⟨i, hy⟩, hyU⟩
+  rw [heq]
+  exact isOpen_iUnion fun i ↦ lowerHemicontinuous_iff_isOpen_inter_nonempty.mp (hF i) U hU
 
-/-- The coordinate projections of a product selection are selections of the factors. -/
-theorem ContinuousMap.fst_snd_selection {F : X → Set E} {H : X → Set G}
-    {f : C(X, E × G)} (hf : ∀ x, f x ∈ F x ×ˢ H x) :
-    (∀ x, (f x).1 ∈ F x) ∧ (∀ x, (f x).2 ∈ H x) := by
+/-- A continuous image of a selected correspondence carries the selection along. -/
+theorem michael_exists_selection_of_continuous_image {X E Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace E] [TopologicalSpace Y] {F : X → Set E} {g : E → Y}
+    (hg : Continuous g) (hsel : ∃ f : C(X, E), ∀ x, f x ∈ F x) :
+    ∃ f : C(X, Y), ∀ x, f x ∈ g '' F x := by
+  obtain ⟨f, hf⟩ := hsel
+  refine ⟨⟨fun x ↦ g (f x), hg.comp f.continuous⟩, ?_⟩
+  exact fun x ↦ ⟨f x, hf x, rfl⟩
+
+/-- Product fibers have a continuous selection exactly when both coordinate families do. -/
+theorem michael_exists_selection_of_product_iff {X E Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace E] [TopologicalSpace Y] {F : X → Set E} {G : X → Set Y} :
+    (∃ h : C(X, E × Y), ∀ x, h x ∈ F x ×ˢ G x) ↔
+      (∃ f : C(X, E), ∀ x, f x ∈ F x) ∧ (∃ g : C(X, Y), ∀ x, g x ∈ G x) := by
   constructor
-  · intro x
-    exact (hf x).1
-  · intro x
-    exact (hf x).2
+  · rintro ⟨h, hh⟩
+    refine ⟨⟨⟨fun x ↦ (h x).1, continuous_fst.comp h.continuous⟩, fun x ↦ (hh x).1⟩,
+      ⟨⟨fun x ↦ (h x).2, continuous_snd.comp h.continuous⟩, fun x ↦ (hh x).2⟩⟩
+  · rintro ⟨⟨f, hf⟩, ⟨g, hg⟩⟩
+    refine ⟨⟨fun x ↦ (f x, g x), f.continuous.prodMk g.continuous⟩, ?_⟩
+    exact fun x ↦ ⟨hf x, hg x⟩
 
-/-- A product selection is equivalent to a pair of coordinate selections. -/
-theorem exists_product_selection_iff {F : X → Set E} {H : X → Set G}
-    :
-    (∃ f : C(X, E × G), ∀ x, f x ∈ F x ×ˢ H x) ↔
-      (∃ f : C(X, E), ∀ x, f x ∈ F x) ∧ (∃ g : C(X, G), ∀ x, g x ∈ H x) := by
+/-- A Minkowski sum of lower hemicontinuous correspondences is lower hemicontinuous. -/
+theorem michael_lowerHemicontinuous_add {X E : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] {F G : X → Set E} (hF : LowerHemicontinuous F)
+    (hG : LowerHemicontinuous G) :
+    LowerHemicontinuous (fun x ↦ F x + G x) := by
+  have hprod := michael_lowerHemicontinuous_prod hF hG
+  have hcont : Continuous (fun p : E × E ↦ p.1 + p.2) := continuous_fst.add continuous_snd
+  have himage := lowerHemicontinuous_image_of_continuous hcont hprod
+  simpa only [Set.add_image_prod] using himage
+
+/-- Selections add pointwise to a selection of the Minkowski sum. -/
+theorem michael_exists_selection_of_add {X E : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] {F G : X → Set E}
+    (hF : ∃ f : C(X, E), ∀ x, f x ∈ F x)
+    (hG : ∃ g : C(X, E), ∀ x, g x ∈ G x) :
+    ∃ h : C(X, E), ∀ x, h x ∈ F x + G x := by
+  obtain ⟨f, hf⟩ := hF
+  obtain ⟨g, hg⟩ := hG
+  refine ⟨⟨fun x ↦ f x + g x, f.continuous.add g.continuous⟩, ?_⟩
+  intro x
+  exact ⟨f x, hf x, g x, hg x, rfl⟩
+
+/-- Fixed scalar multiplication preserves lower hemicontinuity. -/
+theorem michael_lowerHemicontinuous_smul {X E : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E} (c : ℝ)
+    (hF : LowerHemicontinuous F) : LowerHemicontinuous (fun x ↦ c • F x) := by
+  have hcont : Continuous (fun y : E ↦ c • y) := continuous_const.smul continuous_id
+  have himage := lowerHemicontinuous_image_of_continuous hcont hF
+  simpa only [Set.image_smul] using himage
+
+/-- A scalar multiple of a continuous selection is a continuous selection. -/
+theorem michael_exists_selection_of_smul {X E : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E} (c : ℝ)
+    (hF : ∃ f : C(X, E), ∀ x, f x ∈ F x) :
+    ∃ f : C(X, E), ∀ x, f x ∈ c • F x := by
+  obtain ⟨f, hf⟩ := hF
+  refine ⟨⟨fun x ↦ c • f x, continuous_const.smul f.continuous⟩, ?_⟩
+  exact fun x ↦ ⟨f x, hf x, rfl⟩
+
+/-- Translation by a fixed vector preserves lower hemicontinuity. -/
+theorem michael_lowerHemicontinuous_vadd {X E : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] {F : X → Set E} (c : E) (hF : LowerHemicontinuous F) :
+    LowerHemicontinuous (fun x ↦ c +ᵥ F x) := by
+  have hcont : Continuous (fun y : E ↦ c +ᵥ y) :=
+    (continuous_const : Continuous (fun _ : E ↦ c)).vadd continuous_id
+  have himage := lowerHemicontinuous_image_of_continuous hcont hF
+  simpa only [Set.image_vadd] using himage
+
+/-- Translation by a fixed vector carries a continuous selection to a selection. -/
+theorem michael_exists_selection_of_vadd {X E : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] {F : X → Set E} (c : E)
+    (hF : ∃ f : C(X, E), ∀ x, f x ∈ F x) :
+    ∃ f : C(X, E), ∀ x, f x ∈ c +ᵥ F x := by
+  obtain ⟨f, hf⟩ := hF
+  refine ⟨⟨fun x ↦ c + f x, continuous_const.add f.continuous⟩, ?_⟩
+  exact fun x ↦ ⟨f x, hf x, rfl⟩
+
+/-- A continuous selection restricts to every subspace of the domain. -/
+theorem michael_exists_selection_restrict {X E : Type*} [TopologicalSpace X] [TopologicalSpace E]
+    {F : X → Set E} {S : Set X} (hsel : ∃ f : C(X, E), ∀ x, f x ∈ F x) :
+    ∃ f : C(S, E), ∀ x, f x ∈ F x.val := by
+  obtain ⟨f, hf⟩ := hsel
+  refine ⟨f.restrict S, ?_⟩
+  exact fun x ↦ hf x.val
+
+/-- Lower hemicontinuity restricts to every subspace of the domain. -/
+theorem michael_lowerHemicontinuous_restrict {X E : Type*} [TopologicalSpace X] [TopologicalSpace E]
+    {F : X → Set E} {S : Set X} (hF : LowerHemicontinuous F) :
+    LowerHemicontinuous (S.domRestrict F) := by
+  rw [lowerHemicontinuous_restrict_iff]
+  exact hF.lowerHemicontinuousOn S
+
+/-- A linear homeomorphism transports lower hemicontinuity and all selections. -/
+theorem michael_exists_selection_linearEquiv_image_iff {X E Y : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {F : X → Set E} (e : E ≃L[ℝ] Y) :
+    (∃ f : C(X, E), ∀ x, f x ∈ F x) ↔
+      ∃ g : C(X, Y), ∀ x, g x ∈ e '' F x := by
   constructor
   · rintro ⟨f, hf⟩
-    refine ⟨⟨⟨fun x ↦ (f x).1, continuous_fst.comp f.continuous⟩, fun x ↦ (hf x).1⟩,
-      ⟨⟨fun x ↦ (f x).2, continuous_snd.comp f.continuous⟩, fun x ↦ (hf x).2⟩⟩
-  · rintro ⟨⟨f, hf⟩, ⟨g, hg⟩⟩
-    refine ⟨ContinuousMap.prodMk f g, ?_⟩
-    exact ContinuousMap.prod_selection (F := F) (H := H) (f := f) (g := g) hf hg
+    exact michael_exists_selection_of_continuous_image e.continuous ⟨f, hf⟩
+  · rintro ⟨g, hg⟩
+    refine ⟨⟨fun x ↦ e.symm (g x), e.symm.continuous.comp g.continuous⟩, ?_⟩
+    intro x
+    obtain ⟨y, hy, hgy⟩ := hg x
+    have heq : g x = e y := hgy.symm
+    change e.symm (g x) ∈ F x
+    rw [heq, e.symm_apply_apply]
+    exact hy
 
-end SelectionCalculus
+/-- Closed convex selection properties are invariant under homeomorphisms of domains. -/
+theorem michael_hasClosedConvexSelections_homeomorph_iff {X Y : Type u}
+    [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    HasClosedConvexSelections.{u, v} X ↔ HasClosedConvexSelections.{u, v} Y := by
+  constructor
+  · intro h E _ _ _ F hF hne hclosed hconv
+    obtain ⟨f, hf⟩ := h E (fun x ↦ F (e x)) (michael_lowerHemicontinuous_comap e.continuous hF)
+      (fun x ↦ hne (e x)) (fun x ↦ hclosed (e x)) (fun x ↦ hconv (e x))
+    refine ⟨⟨fun y ↦ f (e.symm y), f.continuous.comp e.symm.continuous⟩, ?_⟩
+    intro y
+    change f (e.symm y) ∈ F y
+    simpa only [e.apply_symm_apply] using hf (e.symm y)
+  · intro h E _ _ _ F hF hne hclosed hconv
+    obtain ⟨f, hf⟩ := h E (fun y ↦ F (e.symm y))
+      (michael_lowerHemicontinuous_comap e.symm.continuous hF)
+      (fun y ↦ hne (e.symm y)) (fun y ↦ hclosed (e.symm y)) (fun y ↦ hconv (e.symm y))
+    refine ⟨⟨fun x ↦ f (e x), f.continuous.comp e.continuous⟩, ?_⟩
+    intro x
+    change f (e x) ∈ F x
+    simpa only [e.symm_apply_apply] using hf (e x)
 
+/-- Products of convex fibers remain convex. -/
+theorem michael_convex_prod {E Y : Type*} [AddCommGroup E] [Module ℝ E]
+    [AddCommGroup Y] [Module ℝ Y] {S : Set E} {T : Set Y}
+    (hS : Convex ℝ S) (hT : Convex ℝ T) : Convex ℝ (S ×ˢ T) :=
+  hS.prod hT
 
+/-- The product of nonempty fibers is nonempty. -/
+theorem michael_nonempty_prod {E Y : Type*} {S : Set E} {T : Set Y}
+    (hS : S.Nonempty) (hT : T.Nonempty) : (S ×ˢ T).Nonempty :=
+  hS.prod hT
 
-section FiberOperations
+/-- Minkowski sums of convex fibers remain convex. -/
+theorem michael_convex_add {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {S T : Set E} (hS : Convex ℝ S) (hT : Convex ℝ T) : Convex ℝ (S + T) :=
+  hS.add hT
 
-variable {X E : Type*} [TopologicalSpace X]
-  [NormedAddCommGroup E] [NormedSpace ℝ E]
+/-- Minkowski sums of nonempty fibers are nonempty. -/
+theorem michael_nonempty_add {E : Type*} [Add E] {S T : Set E}
+    (hS : S.Nonempty) (hT : T.Nonempty) : (S + T).Nonempty := by
+  obtain ⟨s, hs⟩ := hS
+  obtain ⟨t, ht⟩ := hT
+  exact ⟨s + t, ⟨s, hs, t, ht, rfl⟩⟩
 
-/-- The whole target is a lower hemicontinuous correspondence. -/
-theorem lowerHemicontinuous_univ_fiber :
-    LowerHemicontinuous (fun _ : X ↦ (univ : Set E)) :=
-  LowerHemicontinuous.const
+/-- Scalar images of convex fibers remain convex. -/
+theorem michael_convex_smul {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {S : Set E} (hS : Convex ℝ S) (c : ℝ) : Convex ℝ (c • S) :=
+  hS.smul c
 
-/-- A constant nonempty closed convex fiber has a constant continuous selection. -/
-theorem exists_selection_of_constant_closedConvex {D : Set E}
-    (hne : D.Nonempty) (hclosed : IsClosed D) (hconv : Convex ℝ D) :
-    ∃ f : C(X, E), ∀ x, f x ∈ D := by
-  obtain ⟨y, hy⟩ := hne
-  exact ⟨ContinuousMap.const X y, fun _ ↦ hy⟩
+/-- Scalar images of nonempty fibers are nonempty. -/
+theorem michael_nonempty_smul {E : Type*} [SMul ℝ E] {S : Set E}
+    (hS : S.Nonempty) (c : ℝ) : (c • S).Nonempty := by
+  obtain ⟨s, hs⟩ := hS
+  exact ⟨c • s, ⟨s, hs, rfl⟩⟩
 
-/-- The constant singleton correspondence has a constant selection. -/
-theorem exists_selection_of_constant_singleton (y : E) :
-    ∃ f : C(X, E), ∀ x, f x ∈ ({y} : Set E) := by
-  exact ⟨ContinuousMap.const X y, fun _ ↦ mem_singleton y⟩
+/-- Translates of convex fibers remain convex. -/
+theorem michael_convex_vadd {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {S : Set E} (hS : Convex ℝ S) (c : E) : Convex ℝ (c +ᵥ S) :=
+  hS.vadd c
 
-/-- The constant whole-space correspondence has the zero selection. -/
-theorem exists_selection_of_constant_univ :
-    ∃ f : C(X, E), ∀ x, f x ∈ (univ : Set E) := by
-  exact ⟨ContinuousMap.const X 0, fun _ ↦ mem_univ _⟩
+/-- Translates of nonempty fibers are nonempty. -/
+theorem michael_nonempty_vadd {E : Type*} [Add E] {S : Set E}
+    (hS : S.Nonempty) (c : E) : (c +ᵥ S).Nonempty := by
+  obtain ⟨s, hs⟩ := hS
+  exact ⟨c +ᵥ s, ⟨s, hs, rfl⟩⟩
 
-/-- A continuous map gives a selection for its singleton correspondence. -/
-theorem continuous_singleton_correspondence (g : C(X, E)) :
-    ∃ f : C(X, E), ∀ x, f x ∈ ({g x} : Set E) := by
-  exact ⟨g, fun x ↦ mem_singleton _⟩
-
-/-- Closed intervals are nonempty under the endpoint inequality. -/
-theorem nonempty_Icc_of_le {a b : ℝ} (hab : a ≤ b) : (Icc a b).Nonempty := by
-  exact ⟨a, left_mem_Icc.mpr hab⟩
-
-/-- Closed upper rays are nonempty. -/
-theorem nonempty_Ici_real (a : ℝ) : (Ici a).Nonempty := by
-  exact ⟨a, le_rfl⟩
-
-/-- Closed lower rays are nonempty. -/
-theorem nonempty_Iic_real (a : ℝ) : (Iic a).Nonempty := by
-  exact ⟨a, le_rfl⟩
-
-/-- Closed intervals are convex. -/
-theorem convex_Icc_real (a b : ℝ) : Convex ℝ (Icc a b) :=
-  convex_Icc a b
-
-/-- Closed upper rays are convex. -/
-theorem convex_Ici_real (a : ℝ) : Convex ℝ (Ici a) :=
-  convex_Ici a
-
-/-- Closed lower rays are convex. -/
-theorem convex_Iic_real (a : ℝ) : Convex ℝ (Iic a) :=
-  convex_Iic a
-
-/-- Closed intervals are closed. -/
-theorem isClosed_Icc_real (a b : ℝ) : IsClosed (Icc a b) :=
-  isClosed_Icc
-
-/-- Closed upper rays are closed. -/
-theorem isClosed_Ici_real (a : ℝ) : IsClosed (Ici a) :=
-  isClosed_Ici
-
-/-- Closed lower rays are closed. -/
-theorem isClosed_Iic_real (a : ℝ) : IsClosed (Iic a) :=
-  isClosed_Iic
-
-/-- The midpoint gives a continuous selection for closed intervals with ordered continuous endpoints. -/
-theorem exists_selection_Icc_of_continuous {a b : X → ℝ}
-    (ha : Continuous a) (hb : Continuous b) (hab : ∀ x, a x ≤ b x) :
-    ∃ f : C(X, ℝ), (∀ x, f x ∈ Icc (a x) (b x)) := by
-  let f : C(X, ℝ) := ⟨fun x ↦ (a x + b x) / 2, (ha.add hb).div_const 2⟩
-  refine ⟨f, fun x ↦ ?_⟩
-  change a x ≤ (a x + b x) / 2 ∧ (a x + b x) / 2 ≤ b x
-  constructor <;> linarith [hab x]
-
-/-- The lower endpoint is a continuous selection for closed upper rays. -/
-theorem exists_selection_Ici_of_continuous {a : X → ℝ} (ha : Continuous a) :
-    ∃ f : C(X, ℝ), ∀ x, f x ∈ Ici (a x) := by
-  let f : C(X, ℝ) := ⟨a, ha⟩
-  exact ⟨f, fun x ↦ le_rfl⟩
-
-/-- The upper endpoint is a continuous selection for closed lower rays. -/
-theorem exists_selection_Iic_of_continuous {b : X → ℝ} (hb : Continuous b) :
-    ∃ f : C(X, ℝ), ∀ x, f x ∈ Iic (b x) := by
-  let f : C(X, ℝ) := ⟨b, hb⟩
-  exact ⟨f, fun x ↦ le_rfl⟩
-
-/-- A constant zero map selects the whole real line. -/
-theorem exists_selection_real_univ :
-    ∃ f : C(X, ℝ), ∀ x, f x ∈ (univ : Set ℝ) := by
-  exact ⟨ContinuousMap.const X 0, fun _ ↦ mem_univ _⟩
-
-/-- A continuous interval selection remains a selection after enlarging the interval. -/
-theorem exists_selection_Icc_of_subset {a b c d : X → ℝ}
-    (hsel : ∃ f : C(X, ℝ), ∀ x, f x ∈ Icc (a x) (b x))
-    (hca : ∀ x, c x ≤ a x) (hbd : ∀ x, b x ≤ d x) :
-    ∃ f : C(X, ℝ), ∀ x, f x ∈ Icc (c x) (d x) := by
-  rcases hsel with ⟨f, hf⟩
-  refine ⟨f, fun x ↦ ?_⟩
-  exact ⟨(hca x).trans (hf x).1, (hf x).2.trans (hbd x)⟩
-
-/-- A selection into a closed interval is a selection into its closed upper ray. -/
-theorem exists_selection_Ici_of_Icc {a b : X → ℝ}
-    (hsel : ∃ f : C(X, ℝ), ∀ x, f x ∈ Icc (a x) (b x)) :
-    ∃ f : C(X, ℝ), ∀ x, f x ∈ Ici (a x) := by
-  rcases hsel with ⟨f, hf⟩
-  exact ⟨f, fun x ↦ (hf x).1⟩
-
-/-- A selection into a closed interval is a selection into its closed lower ray. -/
-theorem exists_selection_Iic_of_Icc {a b : X → ℝ}
-    (hsel : ∃ f : C(X, ℝ), ∀ x, f x ∈ Icc (a x) (b x)) :
-    ∃ f : C(X, ℝ), ∀ x, f x ∈ Iic (b x) := by
-  rcases hsel with ⟨f, hf⟩
-  exact ⟨f, fun x ↦ (hf x).2⟩
-
-/-- A closed interval selection is unchanged by pointwise equality of its endpoints. -/
-theorem exists_selection_Icc_congr {a b c d : X → ℝ}
-    (ha : ∀ x, a x = c x) (hb : ∀ x, b x = d x)
-    (hsel : ∃ f : C(X, ℝ), ∀ x, f x ∈ Icc (a x) (b x)) :
-    ∃ f : C(X, ℝ), ∀ x, f x ∈ Icc (c x) (d x) := by
-  rcases hsel with ⟨f, hf⟩
-  refine ⟨f, fun x ↦ ?_⟩
-  simpa only [ha x, hb x] using hf x
-
-/-- A closed interval selection can be paired with an independent selection. -/
-theorem exists_selection_Icc_prod {H : X → Set E} {a b : X → ℝ}
-    (hinterval : ∃ f : C(X, ℝ), ∀ x, f x ∈ Icc (a x) (b x))
-    (hH : ∃ g : C(X, E), ∀ x, g x ∈ H x) :
-    ∃ h : C(X, ℝ × E), ∀ x, h x ∈ Icc (a x) (b x) ×ˢ H x := by
-  rcases hinterval with ⟨f, hf⟩
-  rcases hH with ⟨g, hg⟩
-  refine ⟨ContinuousMap.prodMk f g, ?_⟩
+/-- A pair of selections can be combined by any fixed convex coefficients. -/
+theorem michael_exists_selection_of_convex_combination {X E : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E}
+    (hconv : ∀ x, Convex ℝ (F x))
+    (h₁ : ∃ f : C(X, E), ∀ x, f x ∈ F x)
+    (h₂ : ∃ g : C(X, E), ∀ x, g x ∈ F x)
+    {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    ∃ h : C(X, E), ∀ x, h x ∈ F x := by
+  obtain ⟨f, hf⟩ := h₁
+  obtain ⟨g, hg⟩ := h₂
+  refine ⟨⟨fun x ↦ a • f x + b • g x,
+    (continuous_const.smul f.continuous).add (continuous_const.smul g.continuous)⟩, ?_⟩
   intro x
-  exact ⟨hf x, hg x⟩
+  exact hconv x (hf x) (hg x) ha hb hab
 
-/-- The midpoint selection is bounded between the endpoint selections. -/
-theorem midpoint_selection_bounds {a b : X → ℝ} (hab : ∀ x, a x ≤ b x) :
-    ∀ x, a x ≤ (a x + b x) / 2 ∧ (a x + b x) / 2 ≤ b x := by
-  intro x
-  constructor <;> linarith [hab x]
+/-- A selection of an intersection is exactly a selection satisfying both constraints. -/
+theorem michael_exists_selection_of_intersection_iff {X E : Type*} [TopologicalSpace X]
+    [TopologicalSpace E] {F G : X → Set E} :
+    (∃ f : C(X, E), ∀ x, f x ∈ F x ∩ G x) ↔
+      ∃ f : C(X, E), (∀ x, f x ∈ F x) ∧ ∀ x, f x ∈ G x := by
+  constructor
+  · rintro ⟨f, hf⟩
+    exact ⟨f, fun x ↦ (hf x).1, fun x ↦ (hf x).2⟩
+  · rintro ⟨f, hf, hg⟩
+    exact ⟨f, fun x ↦ ⟨hf x, hg x⟩⟩
 
-/-- A continuous real-valued selection on an interval is itself continuous at every point. -/
-theorem continuousAt_Icc_selection {a b : X → ℝ} {f : C(X, ℝ)}
-    (hf : ∀ x, f x ∈ Icc (a x) (b x)) (x : X) : ContinuousAt f x :=
-  f.continuous.continuousAt
+/-- Closed convex data in two Banach targets has a product selection whenever the
+    domain satisfies the hypotheses of Michael's theorem. -/
+theorem michael_exists_selection_of_two_closedConvex_fibers
+    {X E Y : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+    {F : X → Set E} {G : X → Set Y}
+    (hF : LowerHemicontinuous F) (hG : LowerHemicontinuous G)
+    (hneF : ∀ x, (F x).Nonempty) (hneG : ∀ x, (G x).Nonempty)
+    (hclosedF : ∀ x, IsClosed (F x)) (hclosedG : ∀ x, IsClosed (G x))
+    (hconvF : ∀ x, Convex ℝ (F x)) (hconvG : ∀ x, Convex ℝ (G x)) :
+    ∃ h : C(X, E × Y), ∀ x, h x ∈ F x ×ˢ G x := by
+  obtain ⟨f, hf, hmf⟩ := hF.exists_continuous_selection hneF hconvF hclosedF
+  obtain ⟨g, hg, hmg⟩ := hG.exists_continuous_selection hneG hconvG hclosedG
+  refine ⟨⟨fun x ↦ (f x, g x), hf.prodMk hg⟩, ?_⟩
+  exact fun x ↦ ⟨hmf x, hmg x⟩
 
-end FiberOperations
+/-- Under Michael's hypotheses, the Minkowski sum of two correspondences has a
+    continuous selection obtained by adding coordinate selections. -/
+theorem michael_exists_selection_of_closedConvex_add
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F G : X → Set E}
+    (hF : LowerHemicontinuous F) (hG : LowerHemicontinuous G)
+    (hneF : ∀ x, (F x).Nonempty) (hneG : ∀ x, (G x).Nonempty)
+    (hclosedF : ∀ x, IsClosed (F x)) (hclosedG : ∀ x, IsClosed (G x))
+    (hconvF : ∀ x, Convex ℝ (F x)) (hconvG : ∀ x, Convex ℝ (G x)) :
+    ∃ h : C(X, E), ∀ x, h x ∈ F x + G x := by
+  obtain ⟨f, hf, hmf⟩ := hF.exists_continuous_selection hneF hconvF hclosedF
+  obtain ⟨g, hg, hmg⟩ := hG.exists_continuous_selection hneG hconvG hclosedG
+  refine ⟨⟨fun x ↦ f x + g x, hf.add hg⟩, ?_⟩
+  exact fun x ↦ ⟨f x, hmf x, g x, hmg x, rfl⟩
 
+/-- A closed convex correspondence can be selected after a fixed scalar image. -/
+theorem michael_exists_selection_of_closedConvex_smul
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F : X → Set E} (c : ℝ) (hF : LowerHemicontinuous F)
+    (hne : ∀ x, (F x).Nonempty) (hclosed : ∀ x, IsClosed (F x))
+    (hconv : ∀ x, Convex ℝ (F x)) :
+    ∃ h : C(X, E), ∀ x, h x ∈ c • F x := by
+  obtain ⟨f, hf, hmf⟩ := hF.exists_continuous_selection hne hconv hclosed
+  refine ⟨⟨fun x ↦ c • f x, continuous_const.smul hf⟩, ?_⟩
+  exact fun x ↦ ⟨f x, hmf x, rfl⟩
 
+/-- A closed convex correspondence can be selected after a fixed translation. -/
+theorem michael_exists_selection_of_closedConvex_vadd
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F : X → Set E} (c : E) (hF : LowerHemicontinuous F)
+    (hne : ∀ x, (F x).Nonempty) (hclosed : ∀ x, IsClosed (F x))
+    (hconv : ∀ x, Convex ℝ (F x)) :
+    ∃ h : C(X, E), ∀ x, h x ∈ c +ᵥ F x := by
+  obtain ⟨f, hf, hmf⟩ := hF.exists_continuous_selection hne hconv hclosed
+  refine ⟨⟨fun x ↦ c + f x, continuous_const.add hf⟩, ?_⟩
+  exact fun x ↦ ⟨f x, hmf x, rfl⟩
 
-section SelectionProperties
+/-- A simultaneous extension into two closed convex targets follows by applying
+    the closed-subset extension theorem to their product. -/
+theorem michael_exists_extension_to_product_closedConvex
+    {X E Y : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+    {D : Set E} {K : Set Y} (hD : IsClosed D) (hneD : D.Nonempty) (hconvD : Convex ℝ D)
+    (hK : IsClosed K) (hneK : K.Nonempty) (hconvK : Convex ℝ K)
+    {A : Set X} (hA : IsClosed A) (g : C(A, E × Y))
+    (hg : ∀ a, g a ∈ D ×ˢ K) :
+    ∃ f : C(X, E × Y), (∀ x, f x ∈ D ×ˢ K) ∧ f.restrict A = g := by
+  obtain ⟨f, hf, hfg⟩ := exists_continuous_selection_extend
+    (F := fun _ : X ↦ D ×ˢ K) LowerHemicontinuous.const
+    (fun _ ↦ hneD.prod hneK) (fun _ ↦ hD.prod hK) (fun _ ↦ hconvD.prod hconvK) hA hg
+  exact ⟨f, hf, hfg⟩
 
-open TopologicalSpace
+/-- Simultaneous selections assemble into a selection of a finite-coordinate product. -/
+theorem michael_exists_selection_of_pi {X ι : Type*} [TopologicalSpace X]
+    {E : ι → Type*} [∀ i, TopologicalSpace (E i)] {F : ∀ i, X → Set (E i)}
+    (hF : ∀ i, ∃ f : C(X, E i), ∀ x, f x ∈ F i x) :
+    ∃ f : C(X, ∀ i, E i), ∀ x, f x ∈ Set.pi Set.univ (fun i ↦ F i x) := by
+  choose f hf using hF
+  refine ⟨⟨fun x i ↦ f i x, continuous_pi fun i ↦ (f i).continuous⟩, ?_⟩
+  intro x i hi
+  exact hf i x
 
+/-- Compact-or-whole selection properties are invariant under homeomorphisms of domains. -/
+theorem michael_hasCompactOrWholeConvexSelections_homeomorph_iff {X Y : Type u}
+    [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    HasCompactOrWholeConvexSelections.{u, v} X ↔ HasCompactOrWholeConvexSelections.{u, v} Y := by
+  constructor
+  · intro h E _ _ _ F hF hne hconv hkind
+    obtain ⟨f, hf⟩ := h E (fun x ↦ F (e x))
+      (michael_lowerHemicontinuous_comap e.continuous hF)
+      (fun x ↦ hne (e x)) (fun x ↦ hconv (e x)) (fun x ↦ hkind (e x))
+    refine ⟨⟨fun y ↦ f (e.symm y), f.continuous.comp e.symm.continuous⟩, ?_⟩
+    intro y
+    change f (e.symm y) ∈ F y
+    simpa only [e.apply_symm_apply] using hf (e.symm y)
+  · intro h E _ _ _ F hF hne hconv hkind
+    obtain ⟨f, hf⟩ := h E (fun y ↦ F (e.symm y))
+      (michael_lowerHemicontinuous_comap e.symm.continuous hF)
+      (fun y ↦ hne (e.symm y)) (fun y ↦ hconv (e.symm y)) (fun y ↦ hkind (e.symm y))
+    refine ⟨⟨fun x ↦ f (e x), f.continuous.comp e.continuous⟩, ?_⟩
+    intro x
+    change f (e x) ∈ F x
+    simpa only [e.symm_apply_apply] using hf (e x)
 
-variable {X : Type u} [TopologicalSpace X]
-  {E G : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
+/-- Compact convex selection properties are invariant under homeomorphisms of domains. -/
+theorem michael_hasCompactConvexSelections_homeomorph_iff {X Y : Type u}
+    [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    HasCompactConvexSelections.{u, v} X ↔ HasCompactConvexSelections.{u, v} Y := by
+  constructor
+  · intro h E _ _ _ F hF hne hconv hcomp
+    obtain ⟨f, hf⟩ := h E (fun x ↦ F (e x))
+      (michael_lowerHemicontinuous_comap e.continuous hF)
+      (fun x ↦ hne (e x)) (fun x ↦ hconv (e x)) (fun x ↦ hcomp (e x))
+    refine ⟨⟨fun y ↦ f (e.symm y), f.continuous.comp e.symm.continuous⟩, ?_⟩
+    intro y
+    change f (e.symm y) ∈ F y
+    simpa only [e.apply_symm_apply] using hf (e.symm y)
+  · intro h E _ _ _ F hF hne hconv hcomp
+    obtain ⟨f, hf⟩ := h E (fun y ↦ F (e.symm y))
+      (michael_lowerHemicontinuous_comap e.symm.continuous hF)
+      (fun y ↦ hne (e.symm y)) (fun y ↦ hconv (e.symm y)) (fun y ↦ hcomp (e.symm y))
+    refine ⟨⟨fun x ↦ f (e x), f.continuous.comp e.continuous⟩, ?_⟩
+    intro x
+    change f (e x) ∈ F x
+    simpa only [e.symm_apply_apply] using hf (e x)
 
-/-- Paracompact normal domains satisfy the full closed convex Banach-valued selection property. -/
-theorem hasClosedConvexSelections_of_normal_paracompact
-    [NormalSpace X] [ParacompactSpace X] : HasClosedConvexSelections.{u,u} X := by
-  intro E _ _ _ F hF hne hclosed hconv
-  obtain ⟨f, hf, hmem⟩ := hF.exists_continuous_selection hne hconv hclosed
-  exact ⟨⟨f, hf⟩, hmem⟩
+/-- Open convex selection properties are invariant under homeomorphisms of domains. -/
+theorem michael_hasOpenConvexSelections_homeomorph_iff {X Y : Type u}
+    [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    HasOpenConvexSelections.{u, v} X ↔ HasOpenConvexSelections.{u, v} Y := by
+  constructor
+  · intro h E _ _ _ F hF hne hconv hopen
+    obtain ⟨f, hf⟩ := h E (fun x ↦ F (e x))
+      (michael_lowerHemicontinuous_comap e.continuous hF)
+      (fun x ↦ hne (e x)) (fun x ↦ hconv (e x)) (fun x ↦ hopen (e x))
+    refine ⟨⟨fun y ↦ f (e.symm y), f.continuous.comp e.symm.continuous⟩, ?_⟩
+    intro y
+    change f (e.symm y) ∈ F y
+    simpa only [e.apply_symm_apply] using hf (e.symm y)
+  · intro h E _ _ _ F hF hne hconv hopen
+    obtain ⟨f, hf⟩ := h E (fun y ↦ F (e.symm y))
+      (michael_lowerHemicontinuous_comap e.symm.continuous hF)
+      (fun y ↦ hne (e.symm y)) (fun y ↦ hconv (e.symm y)) (fun y ↦ hopen (e.symm y))
+    refine ⟨⟨fun x ↦ f (e x), f.continuous.comp e.continuous⟩, ?_⟩
+    intro x
+    change f (e x) ∈ F x
+    simpa only [e.symm_apply_apply] using hf (e x)
 
-/-- A paracompact Hausdorff domain satisfies the closed convex selection property. -/
-theorem hasClosedConvexSelections_of_paracompact_hausdorff
-    [T1Space X] [T2Space X] [ParacompactSpace X] : HasClosedConvexSelections.{u,u} X := by
-  let h : T2Space X ∧ ParacompactSpace X := ⟨inferInstance, inferInstance⟩
-  exact paracompactHausdorff_iff_hasClosedConvexSelections.mp h
+/-- Lower hemicontinuity is transported exactly by a homeomorphism of domains. -/
+theorem michael_lowerHemicontinuous_homeomorph_iff {X Y E : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace E]
+    {F : Y → Set E} (e : X ≃ₜ Y) :
+    LowerHemicontinuous (fun x ↦ F (e x)) ↔ LowerHemicontinuous F := by
+  constructor
+  · intro h
+    have h' := michael_lowerHemicontinuous_comap e.symm.continuous h
+    simpa only [Function.comp_apply, e.apply_symm_apply] using h'
+  · exact michael_lowerHemicontinuous_comap e.continuous
 
-/-- The closed-set extension property follows from paracompact Hausdorffness. -/
-theorem hasClosedConvexSelectionExtensions_of_paracompact_hausdorff
-    [T1Space X] [T2Space X] [ParacompactSpace X] :
-    HasClosedConvexSelectionExtensions.{u,u} X := by
-  exact hasClosedConvexSelectionExtensions_iff_hasClosedConvexSelections.mpr
-    (hasClosedConvexSelections_of_normal_paracompact (X := X))
+/-- Lower hemicontinuity is invariant under a homeomorphism of the target. -/
+theorem michael_lowerHemicontinuous_target_homeomorph_image_iff {X E Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace E] [TopologicalSpace Y]
+    {F : X → Set E} (e : E ≃ₜ Y) :
+    LowerHemicontinuous (fun x ↦ e '' F x) ↔ LowerHemicontinuous F := by
+  constructor
+  · intro h
+    have himage := lowerHemicontinuous_image_of_continuous e.symm.continuous h
+    have heq : (fun x ↦ e.symm '' (e '' F x)) = F := by
+      funext x
+      ext y
+      constructor
+      · rintro ⟨z, ⟨w, hw, rfl⟩, rfl⟩
+        simpa only [e.symm_apply_apply] using hw
+      · intro hy
+        exact ⟨e y, ⟨y, hy, rfl⟩, e.symm_apply_apply y⟩
+    rw [← heq]
+    exact himage
+  · exact lowerHemicontinuous_image_of_continuous e.continuous
 
-/-- The selection property and the closed-set extension property are interchangeable. -/
-theorem hasClosedConvexSelectionExtensions_of_hasClosedConvexSelections
-    (h : HasClosedConvexSelections.{u,u} X) :
-    HasClosedConvexSelectionExtensions.{u,u} X := by
-  exact hasClosedConvexSelectionExtensions_iff_hasClosedConvexSelections.mpr h
+/-- Continuous selections are invariant under a homeomorphism of the target. -/
+theorem michael_exists_selection_target_homeomorph_image_iff {X E Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace E] [TopologicalSpace Y]
+    {F : X → Set E} (e : E ≃ₜ Y) :
+    (∃ f : C(X, E), ∀ x, f x ∈ F x) ↔
+      ∃ g : C(X, Y), ∀ x, g x ∈ e '' F x := by
+  constructor
+  · rintro ⟨f, hf⟩
+    refine ⟨⟨fun x ↦ e (f x), e.continuous.comp f.continuous⟩, ?_⟩
+    exact fun x ↦ ⟨f x, hf x, rfl⟩
+  · rintro ⟨g, hg⟩
+    refine ⟨⟨fun x ↦ e.symm (g x), e.symm.continuous.comp g.continuous⟩, ?_⟩
+    intro x
+    obtain ⟨y, hy, hgy⟩ := hg x
+    change e.symm (g x) ∈ F x
+    rw [← hgy, e.symm_apply_apply]
+    exact hy
 
-/-- Forgetting the prescribed map from an extension property gives selection. -/
-theorem hasClosedConvexSelections_of_hasClosedConvexSelectionExtensions
-    (h : HasClosedConvexSelectionExtensions.{u,u} X) :
-    HasClosedConvexSelections.{u,u} X := by
-  exact hasClosedConvexSelectionExtensions_iff_hasClosedConvexSelections.mp h
+/-- A homeomorphic reparametrization of the domain preserves existence of a selection. -/
+theorem michael_exists_selection_reparametrized_domain_iff {X Y E : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace E]
+    {F : Y → Set E} (e : X ≃ₜ Y) :
+    (∃ f : C(X, E), ∀ x, f x ∈ F (e x)) ↔
+      ∃ g : C(Y, E), ∀ y, g y ∈ F y := by
+  constructor
+  · rintro ⟨f, hf⟩
+    refine ⟨⟨fun y ↦ f (e.symm y), f.continuous.comp e.symm.continuous⟩, ?_⟩
+    intro y
+    change f (e.symm y) ∈ F y
+    simpa only [e.apply_symm_apply] using hf (e.symm y)
+  · rintro ⟨g, hg⟩
+    refine ⟨⟨fun x ↦ g (e x), g.continuous.comp e.continuous⟩, ?_⟩
+    exact fun x ↦ hg (e x)
 
-/-- The full selection property recovers normality on a T₁ domain. -/
-theorem normalSpace_of_hasClosedConvexSelections_t1 [T1Space X]
-    (h : HasClosedConvexSelections.{u,u} X) : NormalSpace X := by
-  exact normalSpace_of_hasClosedConvexSelections h
+/-- Separable compact convex selection properties are invariant under domain homeomorphisms. -/
+theorem michael_hasSeparableCompactConvexSelections_homeomorph_iff {X Y : Type u}
+    [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    HasSeparableCompactConvexSelections.{u, v} X ↔
+      HasSeparableCompactConvexSelections.{u, v} Y := by
+  constructor
+  · intro h E _ _ _ _ F hF hne hconv hcomp
+    obtain ⟨f, hf⟩ := h E (fun x ↦ F (e x))
+      (michael_lowerHemicontinuous_comap e.continuous hF)
+      (fun x ↦ hne (e x)) (fun x ↦ hconv (e x)) (fun x ↦ hcomp (e x))
+    refine ⟨⟨fun y ↦ f (e.symm y), f.continuous.comp e.symm.continuous⟩, ?_⟩
+    intro y
+    change f (e.symm y) ∈ F y
+    simpa only [e.apply_symm_apply] using hf (e.symm y)
+  · intro h E _ _ _ _ F hF hne hconv hcomp
+    obtain ⟨f, hf⟩ := h E (fun y ↦ F (e.symm y))
+      (michael_lowerHemicontinuous_comap e.symm.continuous hF)
+      (fun y ↦ hne (e.symm y)) (fun y ↦ hconv (e.symm y)) (fun y ↦ hcomp (e.symm y))
+    refine ⟨⟨fun x ↦ f (e x), f.continuous.comp e.continuous⟩, ?_⟩
+    intro x
+    change f (e x) ∈ F x
+    simpa only [e.symm_apply_apply] using hf (e x)
 
-/-- The full selection property recovers paracompactness on a T₁ domain. -/
-theorem paracompactSpace_of_hasClosedConvexSelections_t1 [T1Space X]
-    (h : HasClosedConvexSelections.{u,u} X) : ParacompactSpace X := by
-  exact paracompactSpace_of_hasClosedConvexSelections h
-
-/-- On a T₁ domain, the full selection property recovers both separation conditions. -/
-theorem t2_and_paracompact_of_hasClosedConvexSelections [T1Space X]
-    (h : HasClosedConvexSelections.{u,u} X) : T2Space X ∧ ParacompactSpace X := by
-  exact paracompactHausdorff_iff_hasClosedConvexSelections.mpr h
-
-/-- Collectionwise normal domains satisfy the compact-or-whole selection property. -/
-theorem hasCompactOrWholeConvexSelections_of_collectionwiseNormal
-    [CollectionwiseNormalSpace X] :
-    HasCompactOrWholeConvexSelections.{u,u} X := by
-  exact collectionwiseNormal_iff_hasCompactOrWholeConvexSelections.mp inferInstance
-
-/-- Normal domains satisfy compact convex selection for separable Banach targets. -/
-theorem hasSeparableCompactConvexSelections_of_normal
-    [NormalSpace X] : HasSeparableCompactConvexSelections.{u,u} X := by
-  exact normalSpace_iff_hasSeparableCompactConvexSelections.mp inferInstance
-
-/-- Normal domains satisfy compact-or-whole selection for separable Banach targets. -/
-theorem hasSeparableCompactOrWholeConvexSelections_of_normal
-    [NormalSpace X] :
-    ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-      [SeparableSpace E] (F : X → Set E), LowerHemicontinuous F → (∀ x, (F x).Nonempty) →
-      (∀ x, Convex ℝ (F x)) → (∀ x, IsCompact (F x) ∨ F x = univ) →
-      ∃ f : C(X, E), ∀ x, f x ∈ F x := by
-  intro E _ _ _ _ F hF hne hconv hvalue
-  exact exists_selection_of_separableSpace hF hne hconv hvalue
-
-/-- Normal countably paracompact domains satisfy separable closed convex selection. -/
-theorem hasSeparableClosedConvexSelections_of_normal_countablyParacompact
-    [NormalSpace X] [CountablyParacompactSpace X] :
-    ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-      [SeparableSpace E] (F : X → Set E), LowerHemicontinuous F → (∀ x, (F x).Nonempty) →
-      (∀ x, IsClosed (F x)) → (∀ x, Convex ℝ (F x)) → ∃ f : C(X, E), ∀ x, f x ∈ F x := by
-  intro E _ _ _ _ F hF hne hclosed hconv
-  exact exists_selection_of_countablyParacompactSpace hF hne hconv hclosed
-
-/-- The closed convex selection property can be used at any one correspondence. -/
-theorem exists_selection_of_hasClosedConvexSelections
-    (h : HasClosedConvexSelections.{u,u} X) {E : Type u}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {F : X → Set E}
-    (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
-    (hclosed : ∀ x, IsClosed (F x)) (hconv : ∀ x, Convex ℝ (F x)) :
-    ∃ f : C(X, E), ∀ x, f x ∈ F x := by
-  exact h E F hF hne hclosed hconv
-
-/-- The extension property can be used with a specified closed-set prescription. -/
-theorem exists_extension_of_hasClosedConvexSelectionExtensions
-    (h : HasClosedConvexSelectionExtensions.{u,u} X) {E : Type u}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {F : X → Set E}
-    (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
-    (hclosed : ∀ x, IsClosed (F x)) (hconv : ∀ x, Convex ℝ (F x))
-    {A : Set X} (hA : IsClosed A) {g : C(A, E)} (hg : ∀ a : A, g a ∈ F a.val) :
-    ∃ f : C(X, E), (∀ x, f x ∈ F x) ∧ f.restrict A = g := by
-  exact h E F hF hne hclosed hconv hA hg
-
-/-- A prescribed constant on a closed subset extends inside a fixed closed convex fiber. -/
-theorem exists_extension_constant_to_closedConvex [T2Space X] [ParacompactSpace X] [CompleteSpace E] {D : Set E}
-    (hD : IsClosed D) (hne : D.Nonempty) (hconv : Convex ℝ D)
-    {A : Set X} (hA : IsClosed A) (y : D) :
-    ∃ f : C(X, D), f.restrict A = ContinuousMap.const A y := by
-  exact exists_extension_to_closedConvex hD hne hconv hA (ContinuousMap.const A y)
-
-/-- Any prescribed map into a fixed closed convex fiber has an extension. -/
-theorem exists_extension_map_to_closedConvex [T2Space X] [ParacompactSpace X] [CompleteSpace E] {D : Set E}
-    (hD : IsClosed D) (hne : D.Nonempty) (hconv : Convex ℝ D)
-    {A : Set X} (hA : IsClosed A) (g : C(A, D)) :
-    ∃ f : C(X, D), f.restrict A = g := by
-  exact exists_extension_to_closedConvex hD hne hconv hA g
-
-/-- The range of a closed-convex extension is contained in the closure of the convex hull
-of the prescribed range. -/
-theorem exists_extension_range_subset_convexHull [T2Space X] [ParacompactSpace X] [CompleteSpace E] {A : Set X} (hA : IsClosed A)
-    (hne : A.Nonempty) (g : C(A, E)) :
-    ∃ f : C(X, E), f.restrict A = g ∧ range f ⊆ closure (convexHull ℝ (range g)) := by
-  exact exists_extension_range_subset_closedConvexHull hA hne g
-
-/-- An extension agrees pointwise with the prescription on the closed subset. -/
-theorem extension_agrees_on_closed_subset {D : Set E}
-    (hD : IsClosed D) (hne : D.Nonempty) (hconv : Convex ℝ D)
-    {A : Set X} (hA : IsClosed A) (g : C(A, D))
-    (f : C(X, D)) (hf : f.restrict A = g) (a : A) : f a = g a := by
-  exact DFunLike.congr_fun hf a
-
-/-- Two extensions of the same prescription agree on the prescribed subset. -/
-theorem extensions_agree_on_closed_subset {D : Set E}
-    {A : Set X} {g : C(A, D)} {f₁ f₂ : C(X, D)}
-    (h₁ : f₁.restrict A = g) (h₂ : f₂.restrict A = g) (a : A) : f₁ a = f₂ a := by
-  exact (DFunLike.congr_fun h₁ a).trans (DFunLike.congr_fun h₂ a).symm
-
-
-end SelectionProperties
-
-
-
-section LowerHemicontinuityAPI
-
-variable {X : Type*} [TopologicalSpace X]
-
-/-- Lower hemicontinuity is preserved by continuous pullback. -/
-theorem lowerHemicontinuous_comap {Y E : Type*} [TopologicalSpace Y] [TopologicalSpace E]
-    {F : X → Set E} {p : Y → X} (hp : Continuous p) (hF : LowerHemicontinuous F) :
-    LowerHemicontinuous (fun y ↦ F (p y)) := by
-  rw [lowerHemicontinuous_iff_isOpen_inter_nonempty] at hF ⊢
-  intro U hU
-  simpa only [Set.preimage_ofPred_eq] using
-    (hF U hU).preimage hp
-
-/-- Restriction to a subtype preserves lower hemicontinuity. -/
-theorem lowerHemicontinuous_subtype_val {E : Type*} [TopologicalSpace E]
-    {F : X → Set E} (hF : LowerHemicontinuous F) (A : Set X) :
-    LowerHemicontinuous (fun a : A ↦ F a.val) := by
-  exact lowerHemicontinuous_comap continuous_subtype_val hF
-
-/-- Lower sections of a lower hemicontinuous correspondence are open. -/
-theorem isOpen_lowerSection {E : Type*} [TopologicalSpace E]
-    {F : X → Set E} (hF : LowerHemicontinuous F) {U : Set E} (hU : IsOpen U) :
-    IsOpen {x | (F x ∩ U).Nonempty} := by
-  exact (lowerHemicontinuous_iff_isOpen_inter_nonempty.mp hF) U hU
-
-end LowerHemicontinuityAPI
-
-section DerivedSelectionConsequences
-
-open TopologicalSpace
-
-
-variable {X : Type u} [TopologicalSpace X]
-
-/-- An exact selection supplies an approximation at every positive tolerance. -/
-theorem exists_approx_selection_of_selection {E : Type v} [PseudoMetricSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) {ε : ℝ} (hε : 0 < ε) :
+/-- Exact selections give strict approximations at every positive tolerance. -/
+theorem michael_exists_approxSelection_of_selection {X E : Type*} [TopologicalSpace X]
+    [PseudoMetricSpace E] {F : X → Set E} {f : C(X, E)}
+    (hf : ∀ x, f x ∈ F x) {ε : ℝ} (hε : 0 < ε) :
     ∀ x, ∃ z ∈ F x, dist (f x) z < ε := by
   intro x
   exact ⟨f x, hf x, by simpa using hε⟩
 
-/-- A continuous selection gives an approximation with any prescribed upper error. -/
-theorem exists_approx_selection_of_exists_selection {E : Type v} [PseudoMetricSpace E]
-    {F : X → Set E} (hF : ∃ f : C(X, E), ∀ x, f x ∈ F x) {ε : ℝ} (hε : 0 < ε) :
+/-- Approximate selections are monotone in the tolerance. -/
+theorem michael_approxSelection_mono {X E : Type*} [TopologicalSpace X]
+    [PseudoMetricSpace E] {F : X → Set E} {f : C(X, E)} {ε δ : ℝ}
+    (hε : ∀ x, ∃ z ∈ F x, dist (f x) z < ε) (hεδ : ε ≤ δ) :
+    ∀ x, ∃ z ∈ F x, dist (f x) z < δ := by
+  intro x
+  obtain ⟨z, hz, hdist⟩ := hε x
+  exact ⟨z, hz, hdist.trans_le hεδ⟩
+
+/-- A continuous selection of a fixed singleton correspondence is the prescribed map. -/
+theorem michael_selection_singleton_iff {X E : Type*} [TopologicalSpace X] [TopologicalSpace E]
+    {g : C(X, E)} {f : C(X, E)} :
+    (∀ x, f x ∈ ({g x} : Set E)) ↔ f = g := by
+  constructor
+  · intro h
+    apply ContinuousMap.ext
+    intro x
+    exact mem_singleton_iff.mp (h x)
+  · intro h x
+    rw [h]
+    exact mem_singleton _
+
+/-- The graph of a continuous single-valued correspondence is closed in a Hausdorff target. -/
+theorem michael_isClosed_selectionGraph_singleton {X E : Type*} [TopologicalSpace X]
+    [TopologicalSpace E] [T2Space E] (g : C(X, E)) :
+    IsClosed (selectionGraph (fun x ↦ {g x})) := by
+  change IsClosed {p : X × E | p.2 = g p.1}
+  have hEq : {p : X × E | p.2 = g p.1} = {p : X × E | g p.1 = p.2} := by
+    ext p
+    exact eq_comm
+  rw [hEq]
+  exact isClosed_eq (g.continuous.comp continuous_fst) continuous_snd
+
+/-- Exact selections for closed convex fibers imply the corresponding strict
+    approximation assertion at every positive tolerance. -/
+theorem michael_exists_closedConvex_approxSelection {X E : Type*}
+    [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F : X → Set E} (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
+    (hclosed : ∀ x, IsClosed (F x)) (hconv : ∀ x, Convex ℝ (F x))
+    {ε : ℝ} (hε : 0 < ε) :
     ∃ f : C(X, E), ∀ x, ∃ z ∈ F x, dist (f x) z < ε := by
-  rcases hF with ⟨f, hf⟩
-  exact ⟨f, exists_approx_selection_of_selection hf hε⟩
+  obtain ⟨f, hf, hmem⟩ := hF.exists_continuous_selection hne hconv hclosed
+  refine ⟨⟨f, hf⟩, ?_⟩
+  exact fun x ↦ ⟨f x, hmem x, by simpa using hε⟩
 
-/-- The distance from a selected point to its fiber is zero. -/
-theorem infDist_eq_zero_of_selection {E : Type v} [PseudoMetricSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, Metric.infDist (f x) (F x) = 0 := by
+/-- A bounded correspondence admits a constant approximation whenever the
+    tolerance dominates its radius. -/
+theorem michael_exists_approxSelection_of_closedBall_bound {X E : Type*}
+    [TopologicalSpace X] [PseudoMetricSpace E] {F : X → Set E} {c : E} {r ε : ℝ}
+    (hne : ∀ x, (F x).Nonempty) (hball : ∀ x, F x ⊆ Metric.closedBall c r)
+    (hrε : r < ε) : ∃ f : C(X, E), ∀ x, ∃ z ∈ F x, dist (f x) z < ε := by
+  refine ⟨ContinuousMap.const X c, ?_⟩
   intro x
-  exact Metric.infDist_zero_of_mem (hf x)
+  obtain ⟨z, hz⟩ := hne x
+  refine ⟨z, hz, ?_⟩
+  exact (dist_comm c z ▸ Metric.mem_closedBall.mp (hball x hz)).trans_lt hrε
 
-/-- The extended distance from a selected point to its fiber is zero. -/
-theorem infEDist_eq_zero_of_selection {E : Type v} [PseudoEMetricSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, Metric.infEDist (f x) (F x) = 0 := by
+/-- The product construction commutes with restricting the domain. -/
+theorem michael_product_selection_restrict {X E Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace E] [TopologicalSpace Y] {F : X → Set E} {G : X → Set Y}
+    {S : Set X} (f : C(X, E)) (g : C(X, Y))
+    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ G x) :
+    ∀ x : S, (f.restrict S x, g.restrict S x) ∈ F x.val ×ˢ G x.val := by
   intro x
-  exact Metric.infEDist_zero_of_mem (hf x)
+  exact ⟨hf x.val, hg x.val⟩
 
-/-- The pointwise closure of a selected correspondence has the same selection. -/
-theorem exists_selection_of_closure_of_exists_selection {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} (hF : ∃ f : C(X, E), ∀ x, f x ∈ F x) :
-    ∃ f : C(X, E), ∀ x, f x ∈ closure (F x) := by
-  rcases hF with ⟨f, hf⟩
-  exact ⟨f, fun x ↦ subset_closure (hf x)⟩
-
-/-- The pointwise convex hull of a selected correspondence has the same selection. -/
-theorem exists_selection_of_convexHull_of_exists_selection {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E}
-    (hF : ∃ f : C(X, E), ∀ x, f x ∈ F x) :
-    ∃ f : C(X, E), ∀ x, f x ∈ convexHull ℝ (F x) := by
-  rcases hF with ⟨f, hf⟩
-  exact ⟨f, fun x ↦ subset_convexHull ℝ _ (hf x)⟩
-
-/-- The closed convex hull of a selected correspondence has the same selection. -/
-theorem exists_selection_of_closedConvexHull_of_exists_selection {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E}
-    (hF : ∃ f : C(X, E), ∀ x, f x ∈ F x) :
-    ∃ f : C(X, E), ∀ x, f x ∈ closure (convexHull ℝ (F x)) := by
-  rcases hF with ⟨f, hf⟩
-  exact ⟨f, fun x ↦ subset_closure (subset_convexHull ℝ _ (hf x))⟩
-
-/-- Pointwise inclusion of correspondences transports an exact selection. -/
-theorem selection_mono {E : Type v} [TopologicalSpace E]
-    {F H : X → Set E} (hFH : ∀ x, F x ⊆ H x)
-    {f : C(X, E)} (hf : ∀ x, f x ∈ F x) : ∀ x, f x ∈ H x := by
+/-- Pointwise convex combinations preserve a prescribed continuous selection on
+    a closed subset when both input selections agree there. -/
+theorem michael_convex_combination_agreesOn
+    {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {A : Set X} {f g : C(X, E)} {a b : ℝ} (hfg : f.restrict A = g.restrict A)
+    (hab : a + b = 1) :
+    (⟨fun x ↦ a • f x + b • g x,
+      (continuous_const.smul f.continuous).add (continuous_const.smul g.continuous)⟩ : C(X, E)).restrict A =
+      (⟨fun x ↦ f x, f.continuous⟩ : C(X, E)).restrict A := by
+  apply ContinuousMap.ext
   intro x
-  exact hFH x (hf x)
+  have hxeq : f x.val = g x.val := DFunLike.congr_fun hfg x
+  change a • f x.val + b • g x.val = f x.val
+  rw [hxeq, ← add_smul, hab, one_smul]
 
-/-- Pointwise equality of correspondences transports an exact selection. -/
-theorem selection_congr {E : Type v} [TopologicalSpace E]
-    {F H : X → Set E} (hFH : ∀ x, F x = H x)
-    {f : C(X, E)} (hf : ∀ x, f x ∈ F x) : ∀ x, f x ∈ H x := by
+/-- A closed convex fiber family is stable under fixed translations, including
+    lower hemicontinuity, nonemptiness, convexity, and closedness. -/
+theorem michael_closedConvex_vadd_data {X E : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E} (c : E)
+    (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
+    (hclosed : ∀ x, IsClosed (F x)) (hconv : ∀ x, Convex ℝ (F x)) :
+    LowerHemicontinuous (fun x ↦ c +ᵥ F x) ∧
+      (∀ x, (c +ᵥ F x).Nonempty) ∧ (∀ x, IsClosed (c +ᵥ F x)) ∧
+        ∀ x, Convex ℝ (c +ᵥ F x) := by
+  refine ⟨michael_lowerHemicontinuous_vadd c hF, ?_, ?_, ?_⟩
+  · intro x
+    exact michael_nonempty_vadd (hne x) c
+  · intro x
+    change IsClosed ((Homeomorph.addLeft c) '' F x)
+    exact (Homeomorph.addLeft c).isClosed_image.mpr (hclosed x)
+  · intro x
+    exact michael_convex_vadd (hconv x) c
+
+/-- A closed convex fiber family is stable under fixed scalar images, with the
+    zero scalar handled through the compact singleton image. -/
+theorem michael_closedConvex_smul_data {X E : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E} (c : ℝ)
+    (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
+    (_hclosed : ∀ x, IsClosed (F x)) (hconv : ∀ x, Convex ℝ (F x)) :
+    LowerHemicontinuous (fun x ↦ c • F x) ∧
+      (∀ x, (c • F x).Nonempty) ∧ (∀ x, Convex ℝ (c • F x)) := by
+  refine ⟨michael_lowerHemicontinuous_smul c hF, ?_, ?_⟩
+  · intro x
+    exact michael_nonempty_smul (hne x) c
+  · intro x
+    exact michael_convex_smul (hconv x) c
+
+/-- The closed-convex selection theorem applies simultaneously to translated
+    and scaled correspondences. -/
+theorem michael_exists_selection_of_affine_closedConvex_data
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F : X → Set E} (c : E) (r : ℝ) (hF : LowerHemicontinuous F)
+    (hne : ∀ x, (F x).Nonempty) (hclosed : ∀ x, IsClosed (F x))
+    (hconv : ∀ x, Convex ℝ (F x)) :
+    ∃ f : C(X, E), ∀ x, f x ∈ c +ᵥ (r • F x) := by
+  obtain ⟨g, hg, hmg⟩ := hF.exists_continuous_selection hne hconv hclosed
+  have hcont : Continuous (fun x : X ↦ c +ᵥ (r • g x)) :=
+    (continuous_const : Continuous (fun _ : X ↦ c)).vadd
+      ((continuous_const : Continuous (fun _ : X ↦ r)).smul hg)
+  refine ⟨⟨fun x ↦ c +ᵥ (r • g x), hcont⟩, ?_⟩
   intro x
-  exact hFH x ▸ hf x
+  exact ⟨r • g x, ⟨g x, hmg x, rfl⟩, rfl⟩
 
-/-- A constant selection is valid for every correspondence containing that constant. -/
-theorem constant_selection_of_mem {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {F : X → Set E} {y : E} (hy : ∀ x, y ∈ F x) :
+/-- Minkowski sums carry the full pointwise lower-hemicontinuous convex data. -/
+theorem michael_closedConvex_add_data {X E : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] {F G : X → Set E}
+    (hF : LowerHemicontinuous F) (hG : LowerHemicontinuous G)
+    (hneF : ∀ x, (F x).Nonempty) (hneG : ∀ x, (G x).Nonempty)
+    (hconvF : ∀ x, Convex ℝ (F x)) (hconvG : ∀ x, Convex ℝ (G x)) :
+    LowerHemicontinuous (fun x ↦ F x + G x) ∧
+      (∀ x, (F x + G x).Nonempty) ∧ ∀ x, Convex ℝ (F x + G x) := by
+  refine ⟨michael_lowerHemicontinuous_add hF hG, ?_, ?_⟩
+  · intro x
+    exact michael_nonempty_add (hneF x) (hneG x)
+  · intro x
+    exact michael_convex_add (hconvF x) (hconvG x)
+
+/-- Products carry the full pointwise lower-hemicontinuous convex data. -/
+theorem michael_closedConvex_prod_data {X E Y : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {F : X → Set E} {G : X → Set Y} (hF : LowerHemicontinuous F)
+    (hG : LowerHemicontinuous G) (hneF : ∀ x, (F x).Nonempty)
+    (hneG : ∀ x, (G x).Nonempty) (hconvF : ∀ x, Convex ℝ (F x))
+    (hconvG : ∀ x, Convex ℝ (G x)) :
+    LowerHemicontinuous (fun x ↦ F x ×ˢ G x) ∧
+      (∀ x, (F x ×ˢ G x).Nonempty) ∧ ∀ x, Convex ℝ (F x ×ˢ G x) := by
+  refine ⟨michael_lowerHemicontinuous_prod hF hG, ?_, ?_⟩
+  · intro x
+    exact michael_nonempty_prod (hneF x) (hneG x)
+  · intro x
+    exact michael_convex_prod (hconvF x) (hconvG x)
+
+/-- Once the intersection correspondence is lower hemicontinuous, Michael's
+    theorem selects a point satisfying two simultaneous closed convex constraints. -/
+theorem michael_exists_selection_of_closedConvex_intersection
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F G : X → Set E} (hFG : LowerHemicontinuous (fun x ↦ F x ∩ G x))
+    (hne : ∀ x, (F x ∩ G x).Nonempty) (hclosedF : ∀ x, IsClosed (F x))
+    (hclosedG : ∀ x, IsClosed (G x)) (hconvF : ∀ x, Convex ℝ (F x))
+    (hconvG : ∀ x, Convex ℝ (G x)) :
+    ∃ f : C(X, E), (∀ x, f x ∈ F x) ∧ ∀ x, f x ∈ G x := by
+  have hclosed : ∀ x, IsClosed (F x ∩ G x) := fun x ↦ hclosedF x |>.inter (hclosedG x)
+  have hconv : ∀ x, Convex ℝ (F x ∩ G x) := fun x ↦ hconvF x |>.inter (hconvG x)
+  obtain ⟨f, hf, hmem⟩ := hFG.exists_continuous_selection hne hconv hclosed
+  exact ⟨⟨f, hf⟩, fun x ↦ (hmem x).1, fun x ↦ (hmem x).2⟩
+
+/-- A selected closed convex correspondence remains selected after an invertible
+    linear change of target coordinates. -/
+theorem michael_exists_selection_of_linearEquiv_closedConvex_image
+    {X E Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [NormalSpace X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {F : X → Set E} (e : E ≃L[ℝ] Y)
+    (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
+    (hclosed : ∀ x, IsClosed (F x)) (hconv : ∀ x, Convex ℝ (F x)) :
+    ∃ f : C(X, Y), ∀ x, f x ∈ e '' F x := by
+  obtain ⟨f, hf, hmem⟩ := hF.exists_continuous_selection hne hconv hclosed
+  refine ⟨⟨fun x ↦ e (f x), e.continuous.comp hf⟩, ?_⟩
+  exact fun x ↦ ⟨f x, hmem x, rfl⟩
+
+/-- A closed convex selection in an invertibly reparameterized target can be
+    pulled back without losing continuity or fiber membership. -/
+theorem michael_pullback_linearEquiv_selection
+    {X E Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {F : X → Set E} (e : E ≃L[ℝ] Y)
+    {g : C(X, Y)} (hg : ∀ x, g x ∈ e '' F x) :
     ∃ f : C(X, E), ∀ x, f x ∈ F x := by
-  exact exists_constant_selection hy
-
-/-- A singleton correspondence has no choice of selection. -/
-theorem selection_unique_for_singletons {E : Type v} [TopologicalSpace E]
-    {g : C(X, E)} {f : C(X, E)}
-    (hf : ∀ x, f x ∈ ({g x} : Set E)) : f = g := by
-  ext x
-  exact mem_singleton_iff.mp (hf x)
-
-/-- The product of two exact selection statements is an exact selection statement. -/
-theorem exists_selection_prod_iff {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {H : X → Set G} :
-    (∃ f : C(X, E × G), ∀ x, f x ∈ F x ×ˢ H x) ↔
-      (∃ f : C(X, E), ∀ x, f x ∈ F x) ∧ (∃ g : C(X, G), ∀ x, g x ∈ H x) := by
-  exact exists_product_selection_iff
-
-/-- A pair of selections is a selection into product fibers. -/
-theorem selection_prod {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {H : X → Set G} {f : C(X, E)} {g : C(X, G)}
-    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ H x) :
-    ∀ x, (ContinuousMap.prodMk f g) x ∈ F x ×ˢ H x := by
-  exact ContinuousMap.prod_selection hf hg
-
-/-- The coordinate maps of a product selection are continuous selections. -/
-theorem coordinate_selections {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {H : X → Set G} {f : C(X, E × G)}
-    (hf : ∀ x, f x ∈ F x ×ˢ H x) :
-    (∀ x, (f x).1 ∈ F x) ∧ (∀ x, (f x).2 ∈ H x) := by
-  exact ⟨fun x ↦ (hf x).1, fun x ↦ (hf x).2⟩
-
-/-- A continuous linear image of a selected correspondence is selected. -/
-theorem linear_image_selection {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {f : C(X, E)} (L : E →L[ℝ] G)
-    (hf : ∀ x, f x ∈ F x) :
-    ∀ x, L (f x) ∈ L '' F x := by
+  refine ⟨⟨fun x ↦ e.symm (g x), e.symm.continuous.comp g.continuous⟩, ?_⟩
   intro x
-  exact ⟨f x, hf x, rfl⟩
+  obtain ⟨y, hy, hgy⟩ := hg x
+  change e.symm (g x) ∈ F x
+  rw [← hgy, e.symm_apply_apply]
+  exact hy
 
-/-- A continuous linear equivalence transports a selected correspondence. -/
-theorem linear_equiv_image_selection {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {f : C(X, E)} (e : E ≃L[ℝ] G)
-    (hf : ∀ x, f x ∈ F x) :
-    ∀ x, e (f x) ∈ e '' F x := by
-  exact ContinuousLinearEquiv.selection e hf
-
-/-- A scalar multiple of a selection is a selection of the scaled fibers. -/
-theorem scalar_selection {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {F : X → Set E} {f : C(X, E)} (a : ℝ)
-    (hf : ∀ x, f x ∈ F x) :
-    ∀ x, a • f x ∈ a • F x := by
-  exact ContinuousMap.smul_selection a hf
-
-/-- The sum of two selections is a selection of the fiberwise Minkowski sum. -/
-theorem add_selection {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {F H : X → Set E} {f g : C(X, E)}
-    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ H x) :
-    ∀ x, f x + g x ∈ F x + H x := by
-  exact ContinuousMap.add_selection hf hg
-
-/-- The difference of two selections is a selection of the fiberwise difference. -/
-theorem sub_selection {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {F H : X → Set E} {f g : C(X, E)}
-    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ H x) :
-    ∀ x, f x - g x ∈ F x - H x := by
-  exact ContinuousMap.sub_selection hf hg
-
-/-- Convex combinations of selections remain in convex fibers. -/
-theorem convex_combination_selection {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {F : X → Set E} {f g : C(X, E)}
-    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ F x)
-    {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (hconv : ∀ x, Convex ℝ (F x)) :
-    ∀ x, t • f x + (1 - t) • g x ∈ F x := by
-  exact ContinuousMap.convex_combination_selection hf hg ht0 ht1 hconv
-
-/-- Midpoints of two selections remain in every convex fiber. -/
-theorem midpoint_selection {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {F : X → Set E} {f g : C(X, E)}
-    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ F x) (hconv : ∀ x, Convex ℝ (F x)) :
-    ∀ x, ((1 / 2 : ℝ) • f x + (1 / 2 : ℝ) • g x) ∈ F x := by
-  exact ContinuousMap.midpoint_selection hf hg hconv
-
-/-- Lower hemicontinuity of a constant correspondence is immediate. -/
-theorem lowerHemicontinuous_constant {E : Type v} [TopologicalSpace E] (S : Set E) :
-    LowerHemicontinuous (fun _ : X ↦ S) :=
-  LowerHemicontinuous.const
-
-/-- Lower hemicontinuity of a singleton map follows from continuity of its map. -/
-theorem lowerHemicontinuous_singleton {E : Type v} [TopologicalSpace E]
-    (g : C(X, E)) : LowerHemicontinuous (fun x ↦ ({g x} : Set E)) := by
-  exact lowerHemicontinuous_singleton_iff.mpr g.continuous
-
-/-- Lower hemicontinuity is preserved by continuous pullback. -/
-theorem lowerHemicontinuous_pullback {Y : Type*} {E : Type v}
-    [TopologicalSpace Y] [TopologicalSpace E] {F : X → Set E} {p : Y → X}
-    (hp : Continuous p) (hF : LowerHemicontinuous F) :
-    LowerHemicontinuous (fun y ↦ F (p y)) := by
-  exact lowerHemicontinuous_comap hp hF
-
-/-- Restriction to a subtype preserves lower hemicontinuity. -/
-theorem lowerHemicontinuous_restrict {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} (hF : LowerHemicontinuous F) (A : Set X) :
-    LowerHemicontinuous (fun a : A ↦ F a.val) := by
-  exact lowerHemicontinuous_subtype_val hF A
-
-/-- The lower sections of a lower hemicontinuous correspondence are open. -/
-theorem lower_section_isOpen {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} (hF : LowerHemicontinuous F) {U : Set E} (hU : IsOpen U) :
-    IsOpen {x | (F x ∩ U).Nonempty} := by
-  exact isOpen_lowerSection hF hU
-
-/-- The closure of a lower hemicontinuous correspondence is lower hemicontinuous. -/
-theorem lowerHemicontinuous_closed_hull {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} (hF : LowerHemicontinuous F) :
-    LowerHemicontinuous (fun x ↦ closure (F x)) := by
-  exact hF.closure
-
-/-- The closed convex hull of a lower hemicontinuous correspondence is lower hemicontinuous. -/
-theorem lowerHemicontinuous_closedConvexHull {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E}
-    (hF : LowerHemicontinuous F) :
-    LowerHemicontinuous (fun x ↦ closure (convexHull ℝ (F x))) := by
-  exact hF.convexHull.closure
-
-/-- The closed convex hull of a nonempty fiber is nonempty. -/
-theorem nonempty_closedConvexHull {E : Type v}
-    [TopologicalSpace E] [AddCommGroup E] [Module ℝ E] {F : X → Set E}
-    (hne : ∀ x, (F x).Nonempty) :
-    ∀ x, (closure (convexHull ℝ (F x))).Nonempty := by
+/-- A prescribed selection extends componentwise after an affine combination of
+    two extensions that agree on the closed prescription set. -/
+theorem michael_exists_extension_convex_combination
+    {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {A : Set X} {f g : C(X, E)} {a b : ℝ} (hfg : f.restrict A = g.restrict A)
+    (hab : a + b = 1) :
+    ∃ h : C(X, E), h.restrict A = f.restrict A := by
+  let h : C(X, E) :=
+    ⟨fun x ↦ a • f x + b • g x,
+      (continuous_const.smul f.continuous).add (continuous_const.smul g.continuous)⟩
+  refine ⟨h, ?_⟩
+  apply ContinuousMap.ext
   intro x
-  exact ((hne x).convexHull).closure
+  have hxeq : f x.val = g x.val := DFunLike.congr_fun hfg x
+  change a • f x.val + b • g x.val = f x.val
+  rw [hxeq, ← add_smul, hab, one_smul]
 
-/-- The closed convex hull of every fiber is closed. -/
-theorem isClosed_closedConvexHull {E : Type v}
-    [TopologicalSpace E] [AddCommGroup E] [Module ℝ E] {F : X → Set E} :
-    ∀ x, IsClosed (closure (convexHull ℝ (F x))) := by
+/-- An invertible linear change of target coordinates preserves every hypothesis
+    used by Michael's closed-convex selection theorem. -/
+theorem michael_closedConvex_linearEquiv_image_data
+    {X E Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {F : X → Set E} (e : E ≃L[ℝ] Y) (hF : LowerHemicontinuous F)
+    (hne : ∀ x, (F x).Nonempty) (hclosed : ∀ x, IsClosed (F x))
+    (hconv : ∀ x, Convex ℝ (F x)) :
+    LowerHemicontinuous (fun x ↦ e '' F x) ∧
+      (∀ x, (e '' F x).Nonempty) ∧ (∀ x, IsClosed (e '' F x)) ∧
+        ∀ x, Convex ℝ (e '' F x) := by
+  refine ⟨lowerHemicontinuous_image_of_continuous e.continuous hF, ?_, ?_, ?_⟩
+  · intro x
+    exact (hne x).image e
+  · intro x
+    exact e.toHomeomorph.isClosed_image.mpr (hclosed x)
+  · intro x
+    exact (hconv x).linear_image e.toLinearMap
+
+/-- A prescribed map into a translated closed convex correspondence extends on a
+    closed subset under Michael's hypotheses. -/
+theorem michael_exists_selection_extend_of_closedConvex_vadd
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F : X → Set E} (c : E) (hF : LowerHemicontinuous F)
+    (hne : ∀ x, (F x).Nonempty) (hclosed : ∀ x, IsClosed (F x))
+    (hconv : ∀ x, Convex ℝ (F x)) {A : Set X} (hA : IsClosed A)
+    {g : C(A, E)} (hg : ∀ a, g a ∈ c +ᵥ F a.val) :
+    ∃ f : C(X, E), (∀ x, f x ∈ c +ᵥ F x) ∧ f.restrict A = g := by
+  have hF' : LowerHemicontinuous (fun x ↦ c +ᵥ F x) := michael_lowerHemicontinuous_vadd c hF
+  have hne' : ∀ x, (c +ᵥ F x).Nonempty := fun x ↦ michael_nonempty_vadd (hne x) c
+  have hclosed' : ∀ x, IsClosed (c +ᵥ F x) := by
+    intro x
+    change IsClosed ((Homeomorph.addLeft c) '' F x)
+    exact (Homeomorph.addLeft c).isClosed_image.mpr (hclosed x)
+  have hconv' : ∀ x, Convex ℝ (c +ᵥ F x) := fun x ↦ michael_convex_vadd (hconv x) c
+  exact exists_continuous_selection_extend hF' hne' hclosed' hconv' hA hg
+
+/-- The image of a selection under two continuous maps is a continuous selection
+    of the corresponding iterated image. -/
+theorem michael_exists_selection_comp_image
+    {X E Y Z : Type*} [TopologicalSpace X] [TopologicalSpace E]
+    [TopologicalSpace Y] [TopologicalSpace Z] {F : X → Set E}
+    {f : C(X, E)} {g : E → Y} {h : Y → Z} (hf : ∀ x, f x ∈ F x)
+    (hg : Continuous g) (hh : Continuous h) :
+    ∃ k : C(X, Z), ∀ x, k x ∈ h '' (g '' F x) := by
+  refine ⟨⟨fun x ↦ h (g (f x)), hh.comp (hg.comp f.continuous)⟩, ?_⟩
+  exact fun x ↦ ⟨g (f x), ⟨f x, hf x, rfl⟩, rfl⟩
+
+/-- Restricting a selected map preserves an agreement equation on a smaller
+    subspace. -/
+theorem michael_selection_restrict_agreement
+    {X E : Type*} [TopologicalSpace X] [TopologicalSpace E] {S T : Set X}
+    {f g : C(X, E)} (hfg : f.restrict S = g.restrict S) (hTS : T ⊆ S) :
+    f.restrict T = g.restrict T := by
+  apply ContinuousMap.ext
   intro x
-  exact isClosed_closure
+  have h := DFunLike.congr_fun hfg ⟨x.val, hTS x.property⟩
+  exact h
 
-/-- The closed convex hull of every fiber is convex. -/
-theorem convex_closedConvexHull {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E} :
-    ∀ x, Convex ℝ (closure (convexHull ℝ (F x))) := by
-  intro x
-  exact (convex_convexHull ℝ (F x)).closure
+/-- The closed-subset extension theorem can be applied after forming a product
+    of any finite list of closed convex target constraints. -/
+theorem michael_exists_extension_to_triple_closedConvex
+    {X E Y Z : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]
+    {D : Set E} {K : Set Y} {L : Set Z} (hD : IsClosed D) (hneD : D.Nonempty)
+    (hconvD : Convex ℝ D) (hK : IsClosed K) (hneK : K.Nonempty)
+    (hconvK : Convex ℝ K) (hL : IsClosed L) (hneL : L.Nonempty)
+    (hconvL : Convex ℝ L) {A : Set X} (hA : IsClosed A) (g : C(A, E × Y × Z))
+    (hg : ∀ a, g a ∈ D ×ˢ K ×ˢ L) :
+    ∃ f : C(X, E × Y × Z), (∀ x, f x ∈ D ×ˢ K ×ˢ L) ∧ f.restrict A = g := by
+  obtain ⟨f, hf, hfg⟩ := exists_continuous_selection_extend
+    (F := fun _ : X ↦ D ×ˢ K ×ˢ L) LowerHemicontinuous.const
+    (fun _ ↦ hneD.prod (hneK.prod hneL))
+    (fun _ ↦ hD.prod (hK.prod hL)) (fun _ ↦ hconvD.prod (hconvK.prod hconvL)) hA hg
+  exact ⟨f, hf, hfg⟩
 
-end DerivedSelectionConsequences
-
-
-
-section PropertyCorollaries
-
-open TopologicalSpace
-
-
-variable {X : Type u} [TopologicalSpace X]
-
-/-- The closed convex selection property is equivalent to normality and paracompactness. -/
-theorem closedConvexSelections_iff_normal_paracompact :
-    NormalSpace X ∧ ParacompactSpace X ↔ HasClosedConvexSelections.{u,u} X := by
-  exact paracompactNormal_iff_hasClosedConvexSelections
-
-/-- On a T₁ space, the selection property is equivalent to Hausdorff paracompactness. -/
-theorem closedConvexSelections_iff_t2_paracompact [T1Space X] :
-    T2Space X ∧ ParacompactSpace X ↔ HasClosedConvexSelections.{u,u} X := by
-  exact paracompactHausdorff_iff_hasClosedConvexSelections
-
-/-- Closed-set prescription is equivalent to the unprescribed selection property. -/
-theorem closedConvexSelectionExtensions_iff_closedConvexSelections :
-    HasClosedConvexSelectionExtensions.{u,u} X ↔ HasClosedConvexSelections.{u,u} X := by
-  exact hasClosedConvexSelectionExtensions_iff_hasClosedConvexSelections
-
-/-- A full selection property yields a normal space. -/
-theorem normal_of_closedConvexSelections
-    (h : HasClosedConvexSelections.{u,u} X) : NormalSpace X := by
-  exact normalSpace_of_hasClosedConvexSelections h
-
-/-- A full selection property yields a paracompact space. -/
-theorem paracompact_of_closedConvexSelections
-    (h : HasClosedConvexSelections.{u,u} X) : ParacompactSpace X := by
-  exact paracompactSpace_of_hasClosedConvexSelections h
-
-/-- On a T₁ space, a full selection property yields Hausdorffness. -/
-theorem hausdorff_of_closedConvexSelections [T1Space X]
-    (h : HasClosedConvexSelections.{u,u} X) : T2Space X := by
-  exact (paracompactHausdorff_iff_hasClosedConvexSelections.mpr h).1
-
-/-- A closed convex selection property yields the prescribed extension property. -/
-theorem extensions_of_closedConvexSelections
-    (h : HasClosedConvexSelections.{u,u} X) :
-    HasClosedConvexSelectionExtensions.{u,u} X := by
-  exact hasClosedConvexSelectionExtensions_iff_hasClosedConvexSelections.mpr h
-
-/-- The prescribed extension property yields the unprescribed selection property. -/
-theorem selections_of_closedConvexExtensions
-    (h : HasClosedConvexSelectionExtensions.{u,u} X) :
-    HasClosedConvexSelections.{u,u} X := by
-  exact hasClosedConvexSelectionExtensions_iff_hasClosedConvexSelections.mp h
-
-/-- A paracompact normal space has prescribed closed-convex extensions. -/
-theorem extensions_of_normal_paracompact [NormalSpace X] [ParacompactSpace X] :
-    HasClosedConvexSelectionExtensions.{u,u} X := by
-  exact extensions_of_closedConvexSelections
-    (hasClosedConvexSelections_of_normal_paracompact (X := X))
-
-/-- A paracompact Hausdorff space has prescribed closed-convex extensions. -/
-theorem extensions_of_t2_paracompact [T1Space X] [T2Space X] [ParacompactSpace X] :
-    HasClosedConvexSelectionExtensions.{u,u} X := by
-  letI : NormalSpace X := inferInstance
-  exact extensions_of_normal_paracompact (X := X)
-
-/-- A compact-or-whole selection property yields collectionwise normality. -/
-theorem collectionwiseNormal_of_compactOrWholeSelections
-    (h : HasCompactOrWholeConvexSelections.{u,u} X) :
-    CollectionwiseNormalSpace X := by
-  exact collectionwiseNormal_of_hasCompactOrWholeConvexSelections h
-
-/-- A separable compact selection property yields normality. -/
-theorem normal_of_separableCompactSelections
-    (h : HasSeparableCompactConvexSelections.{u,u} X) : NormalSpace X := by
-  exact (normalSpace_iff_hasSeparableCompactConvexSelections.mpr h)
-
-/-- Closed real interval selections yield countable paracompactness. -/
-theorem countablyParacompact_of_closedRealSelections
-    (h : HasClosedRealSelections X) : CountablyParacompactSpace X := by
-  exact countablyParacompactSpace_of_hasClosedRealSelections h
-
-/-- Closed real interval selections yield normality. -/
-theorem normal_of_closedRealSelections
-    (h : HasClosedRealSelections X) : NormalSpace X := by
-  exact (countablyParacompactNormal_iff_hasClosedRealSelections.mpr h).1
-
-/-- Closed real interval selections characterize normal countably paracompact spaces. -/
-theorem closedRealSelections_iff_normal_countablyParacompact :
-    NormalSpace X ∧ CountablyParacompactSpace X ↔ HasClosedRealSelections X := by
-  exact countablyParacompactNormal_iff_hasClosedRealSelections
-
-/-- A selected map can be precomposed with a continuous map. -/
-theorem selection_precompose {Y E : Type*} [TopologicalSpace Y] [TopologicalSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) {p : Y → X} (hp : Continuous p) :
-    ∀ y, (f.comp ⟨p, hp⟩) y ∈ F (p y) := by
-  intro y
-  exact hf (p y)
-
-/-- Restricting a continuous selection to a subtype preserves its values. -/
-theorem selection_restrict {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) (A : Set X) :
-    ∀ a : A, f.restrict A a ∈ F a.val := by
-  intro a
-  exact hf a.val
-
-/-- A selection of a correspondence over a closed subset can be viewed as a selection
-of the pulled-back correspondence on the subtype. -/
-theorem selection_on_closed_subtype {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x)
-    {A : Set X} (hA : IsClosed A) :
-    ∃ g : C(A, E), ∀ a : A, g a ∈ F a.val := by
-  exact ⟨f.restrict A, selection_restrict hf A⟩
-
-/-- A continuous map into a closed convex set can be regarded as a selection of the
-constant correspondence with that set as fiber. -/
-theorem continuous_map_as_constant_selection {E : Type v} {D : Set E}
-    [TopologicalSpace E] (g : C(X, E)) (hg : ∀ x, g x ∈ D) :
-    ∃ f : C(X, E), ∀ x, f x ∈ (fun _ : X ↦ D) x := by
-  exact ⟨g, hg⟩
-
-/-- A constant correspondence is lower hemicontinuous independently of the target topology. -/
-theorem constant_correspondence_lowerHemicontinuous {E : Type v} [TopologicalSpace E]
-    (D : Set E) : LowerHemicontinuous (fun _ : X ↦ D) := by
-  exact LowerHemicontinuous.const
-
-/-- The union of two lower hemicontinuous correspondences is lower hemicontinuous. -/
-theorem union_correspondence_lowerHemicontinuous {E : Type v} [TopologicalSpace E]
-    {F H : X → Set E} (hF : LowerHemicontinuous F) (hH : LowerHemicontinuous H) :
-    LowerHemicontinuous (fun x ↦ F x ∪ H x) := by
+/-- Binary unions of lower hemicontinuous correspondences are lower hemicontinuous. -/
+theorem michael_lowerHemicontinuous_union {X E : Type*} [TopologicalSpace X]
+    [TopologicalSpace E] {F G : X → Set E} (hF : LowerHemicontinuous F)
+    (hG : LowerHemicontinuous G) :
+    LowerHemicontinuous (fun x ↦ F x ∪ G x) := by
   rw [lowerHemicontinuous_iff_isOpen_inter_nonempty]
   intro U hU
-  have hF' := (lowerHemicontinuous_iff_isOpen_inter_nonempty.mp hF) U hU
-  have hH' := (lowerHemicontinuous_iff_isOpen_inter_nonempty.mp hH) U hU
-  have hEq : {x | ((F x ∪ H x) ∩ U).Nonempty} =
-      {x | (F x ∩ U).Nonempty} ∪ {x | (H x ∩ U).Nonempty} := by
+  have hF' := lowerHemicontinuous_iff_isOpen_inter_nonempty.mp hF U hU
+  have hG' := lowerHemicontinuous_iff_isOpen_inter_nonempty.mp hG U hU
+  have heq : {x | ((F x ∪ G x) ∩ U).Nonempty} =
+      {x | (F x ∩ U).Nonempty} ∪ {x | (G x ∩ U).Nonempty} := by
     ext x
     constructor
     · rintro ⟨y, hy, hyU⟩
-      rcases hy with hy | hy
-      · exact Or.inl ⟨y, hy, hyU⟩
-      · exact Or.inr ⟨y, hy, hyU⟩
-    · rintro (⟨y, hy, hyU⟩ | ⟨y, hy, hyU⟩)
-      · exact ⟨y, Or.inl hy, hyU⟩
-      · exact ⟨y, Or.inr hy, hyU⟩
-  rw [hEq]
-  exact hF'.union hH'
+      rcases hy with hyF | hyG
+      · exact Or.inl ⟨y, hyF, hyU⟩
+      · exact Or.inr ⟨y, hyG, hyU⟩
+    · rintro (⟨y, hyF, hyU⟩ | ⟨y, hyG, hyU⟩)
+      · exact ⟨y, Or.inl hyF, hyU⟩
+      · exact ⟨y, Or.inr hyG, hyU⟩
+  rw [heq]
+  exact hF'.union hG'
 
-/-- The pullback of a lower hemicontinuous correspondence along a continuous map is lower
-hemicontinuous. -/
-theorem pullback_correspondence_lowerHemicontinuous {Y E : Type*}
-    [TopologicalSpace Y] [TopologicalSpace E] {F : X → Set E} {p : Y → X}
-    (hp : Continuous p) (hF : LowerHemicontinuous F) :
-    LowerHemicontinuous (fun y ↦ F (p y)) := by
-  exact lowerHemicontinuous_comap hp hF
+/-- A selection of either member of a pair is a selection of their union. -/
+theorem michael_exists_selection_of_union_left {X E : Type*} [TopologicalSpace X]
+    [TopologicalSpace E] {F G : X → Set E} (hsel : ∃ f : C(X, E), ∀ x, f x ∈ F x) :
+    ∃ f : C(X, E), ∀ x, f x ∈ F x ∪ G x := by
+  obtain ⟨f, hf⟩ := hsel
+  exact ⟨f, fun x ↦ Or.inl (hf x)⟩
 
-/-- Lower hemicontinuity of a singleton correspondence is exactly continuity of its map. -/
-theorem singleton_correspondence_lowerHemicontinuous_iff {E : Type v}
-    [TopologicalSpace E] {g : X → E} :
-    LowerHemicontinuous (fun x ↦ ({g x} : Set E)) ↔ Continuous g := by
-  exact lowerHemicontinuous_singleton_iff
+/-- Homeomorphic target images preserve closedness, convexity, and nonemptiness
+    together with lower hemicontinuity. -/
+theorem michael_closedConvex_homeomorphic_image_data
+    {X E Y : Type*} [TopologicalSpace X] [TopologicalSpace E] [TopologicalSpace Y]
+    {F : X → Set E} (e : E ≃ₜ Y) (hF : LowerHemicontinuous F)
+    (hne : ∀ x, (F x).Nonempty) (hclosed : ∀ x, IsClosed (F x)) :
+    LowerHemicontinuous (fun x ↦ e '' F x) ∧
+      (∀ x, (e '' F x).Nonempty) ∧ (∀ x, IsClosed (e '' F x)) := by
+  refine ⟨lowerHemicontinuous_image_of_continuous e.continuous hF, ?_, ?_⟩
+  · intro x
+    exact (hne x).image e
+  · intro x
+    exact e.isClosed_image.mpr (hclosed x)
 
-/-- The pointwise closure operation preserves lower hemicontinuity in both directions. -/
-theorem closure_correspondence_lowerHemicontinuous_iff {E : Type v}
-    [TopologicalSpace E] {F : X → Set E} :
-    LowerHemicontinuous (fun x ↦ closure (F x)) ↔ LowerHemicontinuous F := by
-  exact lowerHemicontinuous_closure_iff
-
-/-- The metric form of lower hemicontinuity can be used for each fixed center. -/
-theorem metric_lowerHemicontinuity_test {E : Type v} [PseudoEMetricSpace E]
-    {F : X → Set E} :
-    LowerHemicontinuous F ↔
-      ∀ y : E, UpperSemicontinuous (fun x ↦ Metric.infEDist y (F x)) := by
-  exact lowerHemicontinuous_iff_upperSemicontinuous_infEDist
-
-/-- A continuous distance-to-fiber map gives lower hemicontinuity when fibers are nonempty. -/
-theorem lowerHemicontinuous_of_continuous_metric_test {E : Type v} [PseudoMetricSpace E]
-    {F : X → Set E} (hne : ∀ x, (F x).Nonempty)
-    (hd : ∀ y : E, Continuous (fun x ↦ Metric.infDist y (F x))) :
-    LowerHemicontinuous F := by
-  exact lowerHemicontinuous_of_continuous_infDist hne hd
-
-/-- The joint distance-to-fiber map is continuous exactly when all fixed-center maps are. -/
-theorem continuous_joint_infDist_test {E : Type v} [PseudoMetricSpace E]
-    {F : X → Set E} :
-    Continuous (fun q : X × E ↦ Metric.infDist q.2 (F q.1)) ↔
-      ∀ y : E, Continuous (fun x ↦ Metric.infDist y (F x)) := by
-  exact continuous_infDist_prod_iff
-
-/-- A selected map realizes zero in the metric lower-hemi test. -/
-theorem selected_map_distance_test {E : Type v} [PseudoMetricSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, Metric.infDist (f x) (F x) = 0 := by
-  exact infDist_eq_zero_of_selection hf
-
-/-- A selection of a product correspondence supplies both coordinate selections. -/
-theorem product_selection_coordinates {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {H : X → Set G} {f : C(X, E × G)}
-    (hf : ∀ x, f x ∈ F x ×ˢ H x) :
-    (∀ x, (f x).1 ∈ F x) ∧ (∀ x, (f x).2 ∈ H x) := by
-  exact coordinate_selections hf
-
-/-- A pair of coordinate selections assembles into a product selection. -/
-theorem product_selection_assemble {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {H : X → Set G} {f : C(X, E)} {g : C(X, G)}
-    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ H x) :
-    ∀ x, (ContinuousMap.prodMk f g) x ∈ F x ×ˢ H x := by
-  exact selection_prod hf hg
-
-/-- An exact selection of closed convex fibers gives one in their closed convex hull. -/
-theorem closedConvexHull_selection {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E}
-    {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, f x ∈ closure (convexHull ℝ (F x)) := by
-  intro x
-  exact subset_closure (subset_convexHull ℝ _ (hf x))
-
-/-- If every fiber is already closed and convex, the hull selection reduces to the original one. -/
-theorem closedConvexHull_selection_eq {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E}
-    (hclosed : ∀ x, IsClosed (F x)) (hconv : ∀ x, Convex ℝ (F x))
-    {f : C(X, E)} (hf : ∀ x, f x ∈ closure (convexHull ℝ (F x))) :
-    ∀ x, f x ∈ F x := by
-  intro x
-  simpa only [(hconv x).convexHull_eq, (hclosed x).closure_eq] using hf x
-
-end PropertyCorollaries
-
-
-
-section FinalSelectionAPI
-
-open TopologicalSpace
-
-
-variable {X : Type u} [TopologicalSpace X]
-
-/-- Product fibers are nonempty pointwise. -/
-theorem product_fibers_nonempty {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {H : X → Set G}
-    (hF : ∀ x, (F x).Nonempty) (hH : ∀ x, (H x).Nonempty) :
-    ∀ x, (F x ×ˢ H x).Nonempty := by
-  intro x
-  exact (nonempty_prod_fibers hF hH) x
-
-/-- Product fibers are closed pointwise. -/
-theorem product_fibers_closed {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {H : X → Set G}
-    (hF : ∀ x, IsClosed (F x)) (hH : ∀ x, IsClosed (H x)) :
-    ∀ x, IsClosed (F x ×ˢ H x) := by
-  intro x
-  exact (isClosed_prod_fibers (F := F) (H := H) hF hH) x
-
-/-- Product fibers are convex pointwise. -/
-theorem product_fibers_convex {E G : Type v}
-    [AddCommGroup E] [Module ℝ E] [AddCommGroup G] [Module ℝ G]
-    {F : X → Set E} {H : X → Set G}
-    (hF : ∀ x, Convex ℝ (F x)) (hH : ∀ x, Convex ℝ (H x)) :
-    ∀ x, Convex ℝ (F x ×ˢ H x) := by
-  intro x
-  exact (hF x).prod (hH x)
-
-/-- Product fibers are compact pointwise. -/
-theorem product_fibers_compact {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {H : X → Set G}
-    (hF : ∀ x, IsCompact (F x)) (hH : ∀ x, IsCompact (H x)) :
-    ∀ x, IsCompact (F x ×ˢ H x) := by
-  intro x
-  exact (isCompact_prod_fibers (F := F) (H := H) hF hH) x
-
-/-- Product correspondences preserve lower hemicontinuity. -/
-theorem product_correspondence_lowerHemicontinuous {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {H : X → Set G}
-    (hF : LowerHemicontinuous F) (hH : LowerHemicontinuous H) :
-    LowerHemicontinuous (fun x ↦ F x ×ˢ H x) := by
-  exact lowerHemicontinuous_prod (F := F) (H := H) hF hH
-
-/-- Exact selections assemble into a product selection. -/
-theorem product_correspondence_selection {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {H : X → Set G} {f : C(X, E)} {g : C(X, G)}
-    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ H x) :
-    ∀ x, (ContinuousMap.prodMk f g) x ∈ F x ×ˢ H x := by
-  exact selection_prod hf hg
-
-/-- A singleton correspondence is selected by its defining map. -/
-theorem singleton_correspondence_selection {E : Type v} [TopologicalSpace E]
-    (g : C(X, E)) : ∀ x, g x ∈ ({g x} : Set E) := by
-  intro x
-  exact mem_singleton _
-
-/-- A constant correspondence is selected by every constant contained in its fiber. -/
-theorem constant_correspondence_selection {E : Type v} [TopologicalSpace E]
-    {D : Set E} {y : E} (hy : y ∈ D) :
-    ∀ x, (ContinuousMap.const X y) x ∈ (fun _ : X ↦ D) x := by
-  intro x
-  exact hy
-
-/-- A selected point lies in every closed convex hull of its fiber. -/
-theorem selection_in_closedConvexHull {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, f x ∈ closure (convexHull ℝ (F x)) := by
-  exact closedConvexHull_selection hf
-
-/-- Pointwise equality of correspondences preserves lower hemicontinuity. -/
-theorem lowerHemicontinuous_of_pointwise_eq {E : Type v} [TopologicalSpace E]
-    {F H : X → Set E} (hFH : ∀ x, F x = H x) (hF : LowerHemicontinuous F) :
-    LowerHemicontinuous H := by
-  rw [lowerHemicontinuous_iff_isOpen_inter_nonempty] at hF ⊢
-  intro U hU
-  have h := hF U hU
-  have hEq : {x | (H x ∩ U).Nonempty} = {x | (F x ∩ U).Nonempty} := by
-    ext x
-    change (H x ∩ U).Nonempty ↔ (F x ∩ U).Nonempty
-    rw [hFH x]
-  rw [hEq]
-  exact h
-
-/-- Pointwise equality of correspondences preserves selection membership. -/
-theorem selection_membership_of_pointwise_eq {E : Type v} [TopologicalSpace E]
-    {F H : X → Set E} (hFH : ∀ x, F x = H x) {f : C(X, E)}
-    (hf : ∀ x, f x ∈ F x) : ∀ x, f x ∈ H x := by
-  exact selection_congr hFH hf
-
-/-- Pulling back a selected correspondence along a continuous map gives a selected pullback. -/
-theorem selected_pullback {Y E : Type*} [TopologicalSpace Y] [TopologicalSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x)
-    {p : Y → X} (hp : Continuous p) :
-    ∃ g : C(Y, E), ∀ y, g y ∈ F (p y) := by
-  refine ⟨f.comp ⟨p, hp⟩, ?_⟩
-  exact selection_precompose hf hp
-
-/-- Restricting a selected map to a closed subtype gives a selected map. -/
-theorem selected_closed_restriction {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x)
-    (A : Set X) (hA : IsClosed A) :
-    ∃ g : C(A, E), ∀ a : A, g a ∈ F a.val := by
-  exact selection_on_closed_subtype hf hA
-
-/-- A prescribed map into a closed convex fiber admits an extension. -/
-theorem closedConvex_extension_api {E : Type v}
-    [T2Space X] [ParacompactSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    {D : Set E} (hD : IsClosed D) (hne : D.Nonempty) (hconv : Convex ℝ D)
-    {A : Set X} (hA : IsClosed A) (g : C(A, D)) :
-    ∃ f : C(X, D), f.restrict A = g := by
-  exact exists_extension_to_closedConvex hD hne hconv hA g
-
-/-- A prescribed map extends with range inside the closed convex hull of its range. -/
-theorem closedConvexHull_extension_api {E : Type v}
-    [T2Space X] [ParacompactSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    {A : Set X} (hA : IsClosed A) (hne : A.Nonempty) (g : C(A, E)) :
-    ∃ f : C(X, E), f.restrict A = g ∧ range f ⊆ closure (convexHull ℝ (range g)) := by
-  exact exists_extension_range_subset_closedConvexHull hA hne g
-
-/-- Paracompact normal selection applies to any closed convex correspondence. -/
-theorem normal_paracompact_selection_api {E : Type v}
+/-- A selection of a lower hemicontinuous subfamily is automatically a selection
+    of any larger family, even when the larger family is not hemicontinuous. -/
+theorem michael_exists_selection_of_lowerHemicontinuous_subfamily
+    {X E : Type*} [TopologicalSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    [NormalSpace X] [ParacompactSpace X] {F : X → Set E}
-    (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
-    (hclosed : ∀ x, IsClosed (F x)) (hconv : ∀ x, Convex ℝ (F x)) :
+    {F G : X → Set E} (hG : LowerHemicontinuous G) (hsub : ∀ x, G x ⊆ F x)
+    (hne : ∀ x, (G x).Nonempty) (hclosed : ∀ x, IsClosed (G x))
+    (hconv : ∀ x, Convex ℝ (G x)) [NormalSpace X] [ParacompactSpace X] :
     ∃ f : C(X, E), ∀ x, f x ∈ F x := by
+  obtain ⟨f, hf, hmem⟩ := hG.exists_continuous_selection hne hconv hclosed
+  exact ⟨⟨f, hf⟩, fun x ↦ hsub x (hmem x)⟩
+
+/-- Under Michael's hypotheses a union containing a selected closed convex
+    subfamily has a continuous selection. -/
+theorem michael_exists_selection_of_closedConvex_union_left
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F G : X → Set E} (hF : LowerHemicontinuous F)
+    (hne : ∀ x, (F x).Nonempty) (hclosed : ∀ x, IsClosed (F x))
+    (hconv : ∀ x, Convex ℝ (F x)) :
+    ∃ f : C(X, E), ∀ x, f x ∈ F x ∪ G x := by
   obtain ⟨f, hf, hmem⟩ := hF.exists_continuous_selection hne hconv hclosed
+  refine ⟨⟨f, hf⟩, ?_⟩
+  exact fun x ↦ Or.inl (hmem x)
+
+/-- Arbitrary unions preserve lower hemicontinuity together with pointwise
+    nonemptiness when every member family is nonempty. -/
+theorem michael_lowerHemicontinuous_iUnion_nonempty {X E ι : Type*}
+    [TopologicalSpace X] [TopologicalSpace E] {F : ι → X → Set E}
+    (i₀ : ι) (hF : ∀ i, LowerHemicontinuous (F i))
+    (hne : ∀ i x, (F i x).Nonempty) :
+    LowerHemicontinuous (fun x ↦ ⋃ i, F i x) ∧
+      ∀ x, (⋃ i, F i x).Nonempty := by
+  refine ⟨michael_lowerHemicontinuous_iUnion hF, ?_⟩
+  intro x
+  obtain ⟨y, hy⟩ := hne i₀ x
+  exact ⟨y, mem_iUnion.mpr ⟨i₀, hy⟩⟩
+
+/-- A continuous single-valued correspondence is lower hemicontinuous. -/
+theorem michael_lowerHemicontinuous_singleton_map {X E : Type*} [TopologicalSpace X]
+    [TopologicalSpace E] (g : C(X, E)) :
+    LowerHemicontinuous (fun x ↦ ({g x} : Set E)) := by
+  rw [lowerHemicontinuous_iff_isOpen_inter_nonempty]
+  intro U hU
+  have heq : {x | (({g x} : Set E) ∩ U).Nonempty} = g ⁻¹' U := by
+    ext x
+    constructor
+    · rintro ⟨y, hy, hyU⟩
+      change g x ∈ U
+      simpa only [mem_singleton_iff.mp hy] using hyU
+    · intro hx
+      exact ⟨g x, mem_singleton _, hx⟩
+  rw [heq]
+  exact hU.preimage g.continuous
+
+/-- A singleton correspondence has nonempty closed convex fibers. -/
+theorem michael_singleton_map_closedConvex_data {X E : Type*} [TopologicalSpace X]
+    [TopologicalSpace E] [T1Space E] [AddCommGroup E] [Module ℝ E] (g : C(X, E)) :
+    (∀ x, ({g x} : Set E).Nonempty) ∧
+      (∀ x, IsClosed ({g x} : Set E)) ∧ ∀ x, Convex ℝ ({g x} : Set E) := by
+  refine ⟨fun x ↦ singleton_nonempty _, fun x ↦ isClosed_singleton,
+    fun x ↦ convex_singleton _⟩
+
+/-- The unique selection of a singleton correspondence is continuous whenever
+    the prescribed map is continuous. -/
+theorem michael_exists_unique_selection_singleton_map {X E : Type*}
+    [TopologicalSpace X] [TopologicalSpace E] (g : C(X, E)) :
+    ∃! f : C(X, E), ∀ x, f x ∈ ({g x} : Set E) := by
+  refine ⟨g, fun x ↦ mem_singleton _, ?_⟩
+  intro f hf
+  exact michael_selection_singleton_iff.mp hf
+
+/-- A family of singleton fibers has a continuous selection exactly when its
+    singleton representatives form a continuous map. -/
+theorem michael_singleton_selection_representation {X E : Type*} [TopologicalSpace X]
+    [TopologicalSpace E] {F : X → Set E} (hsingle : ∀ x, ∃ y, F x = {y}) :
+    (∃ g : C(X, E), ∀ x, F x = {g x}) ↔
+      ∃ f : C(X, E), ∀ x, f x ∈ F x := by
+  constructor
+  · rintro ⟨g, hg⟩
+    refine ⟨g, ?_⟩
+    intro x
+    rw [hg x]
+    exact mem_singleton _
+  · rintro ⟨f, hf⟩
+    refine ⟨f, ?_⟩
+    intro x
+    obtain ⟨y, hy⟩ := hsingle x
+    have hfy : f x ∈ ({y} : Set E) := by
+      rw [← hy]
+      exact hf x
+    rw [hy, ← mem_singleton_iff.mp hfy]
+
+
+/-- Michael selections are preserved by homeomorphic reparametrization of the
+    domain when the original fibers satisfy the closed-convex hypotheses. -/
+theorem michael_exists_closedConvex_selection_reparametrized_domain
+    {X Y E : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [NormalSpace X] [ParacompactSpace X] {F : Y → Set E} (e : X ≃ₜ Y)
+    (hF : LowerHemicontinuous F) (hne : ∀ y, (F y).Nonempty)
+    (hclosed : ∀ y, IsClosed (F y)) (hconv : ∀ y, Convex ℝ (F y)) :
+    ∃ f : C(X, E), ∀ x, f x ∈ F (e x) := by
+  have hF' : LowerHemicontinuous (fun x ↦ F (e x)) :=
+    michael_lowerHemicontinuous_comap e.continuous hF
+  obtain ⟨f, hf, hmem⟩ := hF'.exists_continuous_selection
+    (fun x ↦ hne (e x)) (fun x ↦ hconv (e x)) (fun x ↦ hclosed (e x))
   exact ⟨⟨f, hf⟩, hmem⟩
 
-/-- A collectionwise normal selection API handles compact-or-whole fibers. -/
-theorem collectionwiseNormal_selection_api {E : Type v}
+/-- A continuous selection in a target homeomorphic image can be composed with
+    the inverse homeomorphism to give the original selection. -/
+theorem michael_exists_selection_of_homeomorphic_image_explicit
+    {X E Y : Type*} [TopologicalSpace X] [TopologicalSpace E] [TopologicalSpace Y]
+    {F : X → Set E} (e : E ≃ₜ Y) {g : C(X, Y)}
+    (hg : ∀ x, g x ∈ e '' F x) :
+    ∃ f : C(X, E), (∀ x, f x ∈ F x) ∧
+      ∀ x, e (f x) = g x := by
+  let f : C(X, E) := ⟨fun x ↦ e.symm (g x), e.symm.continuous.comp g.continuous⟩
+  refine ⟨f, ?_, ?_⟩
+  · intro x
+    obtain ⟨y, hy, hgy⟩ := hg x
+    change e.symm (g x) ∈ F x
+    rw [← hgy, e.symm_apply_apply]
+    exact hy
+  · intro x
+    change e (e.symm (g x)) = g x
+    rw [e.apply_symm_apply]
+
+/-- The closed-subset extension theorem is invariant under an invertible linear
+    change of Banach target coordinates. -/
+theorem michael_exists_selection_extend_linearEquiv_image
+    {X E Y : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    [CollectionwiseNormalSpace X] {F : X → Set E}
-    (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
-    (hconv : ∀ x, Convex ℝ (F x))
-    (hvalue : ∀ x, IsCompact (F x) ∨ F x = univ) :
-    ∃ f : C(X, E), ∀ x, f x ∈ F x := by
-  exact exists_selection_of_collectionwiseNormal (X := X) inferInstance hF hne hconv hvalue
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+    {F : X → Set E} (e : E ≃L[ℝ] Y) (hF : LowerHemicontinuous F)
+    (hne : ∀ x, (F x).Nonempty) (hclosed : ∀ x, IsClosed (F x))
+    (hconv : ∀ x, Convex ℝ (F x)) {A : Set X} (hA : IsClosed A)
+    {g : C(A, Y)} (hg : ∀ a, g a ∈ e '' F a.val) :
+    ∃ f : C(X, Y), (∀ x, f x ∈ e '' F x) ∧ f.restrict A = g := by
+  have hF' : LowerHemicontinuous (fun x ↦ e '' F x) :=
+    lowerHemicontinuous_image_of_continuous e.continuous hF
+  have hne' : ∀ x, (e '' F x).Nonempty := fun x ↦ (hne x).image e
+  have hclosed' : ∀ x, IsClosed (e '' F x) := by
+    intro x
+    exact e.toHomeomorph.isClosed_image.mpr (hclosed x)
+  have hconv' : ∀ x, Convex ℝ (e '' F x) := by
+    intro x
+    exact (hconv x).linear_image e.toLinearMap
+  exact exists_continuous_selection_extend hF' hne' hclosed' hconv' hA hg
 
-/-- A normal selection API handles separable compact-or-whole fibers. -/
-theorem normal_separable_selection_api {E : Type v}
+/-- Two prescribed maps into closed convex targets extend simultaneously, and the
+    two extensions retain their individual restrictions. -/
+theorem michael_exists_two_extensions_to_closedConvex
+    {X E Y : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    [SeparableSpace E] [NormalSpace X] {F : X → Set E}
-    (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
-    (hconv : ∀ x, Convex ℝ (F x))
-    (hvalue : ∀ x, IsCompact (F x) ∨ F x = univ) :
-    ∃ f : C(X, E), ∀ x, f x ∈ F x := by
-  exact exists_selection_of_separableSpace hF hne hconv hvalue
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+    {D : Set E} {K : Set Y} (hD : IsClosed D) (hneD : D.Nonempty)
+    (hconvD : Convex ℝ D) (hK : IsClosed K) (hneK : K.Nonempty)
+    (hconvK : Convex ℝ K) {A : Set X} (hA : IsClosed A)
+    (gD : C(A, D)) (gK : C(A, K)) :
+    ∃ fD : C(X, D), ∃ fK : C(X, K),
+      fD.restrict A = gD ∧ fK.restrict A = gK := by
+  obtain ⟨fD, hfD⟩ := exists_extension_to_closedConvex hD hneD hconvD hA gD
+  obtain ⟨fK, hfK⟩ := exists_extension_to_closedConvex hK hneK hconvK hA gK
+  exact ⟨fD, fK, hfD, hfK⟩
 
-/-- A normal countably paracompact selection API handles separable closed convex fibers. -/
-theorem normal_countablyParacompact_separable_selection_api {E : Type v}
+/-- A prescribed selection on a closed subset remains a selection after any
+    continuous target map is applied. -/
+theorem michael_exists_selection_extend_continuous_image
+    {X E Y : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    [SeparableSpace E] [NormalSpace X] [CountablyParacompactSpace X]
-    {F : X → Set E} (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
-    (hclosed : ∀ x, IsClosed (F x)) (hconv : ∀ x, Convex ℝ (F x)) :
-    ∃ f : C(X, E), ∀ x, f x ∈ F x := by
-  exact exists_selection_of_countablyParacompactSpace hF hne hconv hclosed
-
-end FinalSelectionAPI
-
-
-
-section CompletionAPI
-
-open TopologicalSpace
-
-
-variable {X : Type u} [TopologicalSpace X]
-
-/-- The full closed-convex property supplies an exact selection for a named correspondence. -/
-theorem complete_selection_api {E : Type u}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    (h : HasClosedConvexSelections.{u,u} X) {F : X → Set E}
-    (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
-    (hclosed : ∀ x, IsClosed (F x)) (hconv : ∀ x, Convex ℝ (F x)) :
-    ∃ f : C(X, E), ∀ x, f x ∈ F x := by
-  exact exists_selection_of_hasClosedConvexSelections h hF hne hclosed hconv
-
-/-- The extension property supplies an extension for a named correspondence. -/
-theorem complete_extension_api {E : Type u}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    (h : HasClosedConvexSelectionExtensions.{u,u} X) {F : X → Set E}
-    (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
+    [TopologicalSpace Y] {F : X → Set E} {A : Set X} (hA : IsClosed A)
+    {g : C(A, E)} (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
     (hclosed : ∀ x, IsClosed (F x)) (hconv : ∀ x, Convex ℝ (F x))
-    {A : Set X} (hA : IsClosed A) {g : C(A, E)} (hg : ∀ a : A, g a ∈ F a.val) :
-    ∃ f : C(X, E), (∀ x, f x ∈ F x) ∧ f.restrict A = g := by
-  exact exists_extension_of_hasClosedConvexSelectionExtensions h hF hne hclosed hconv hA hg
+    (hg : ∀ a, g a ∈ F a.val) (q : E → Y) (hq : Continuous q) :
+    ∃ f : C(X, Y), (∀ x, f x ∈ q '' F x) ∧
+      f.restrict A = ⟨fun a ↦ q (g a), hq.comp g.continuous⟩ := by
+  obtain ⟨f, hf, hfg⟩ := exists_continuous_selection_extend hF hne hclosed hconv hA hg
+  refine ⟨⟨fun x ↦ q (f x), hq.comp f.continuous⟩, ?_, ?_⟩
+  · intro x
+    exact ⟨f x, hf x, rfl⟩
+  · apply ContinuousMap.ext
+    intro a
+    change q (f a.val) = q (g a)
+    have hfa : f a.val = g a := DFunLike.congr_fun hfg a
+    rw [hfa]
 
-/-- Exact selections persist in the closed convex hull. -/
-theorem complete_closedConvexHull_api {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E}
-    {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, f x ∈ closure (convexHull ℝ (F x)) := by
-  exact closedConvexHull_selection hf
+/-- The right member of a pair gives a selection of the union as well. -/
+theorem michael_exists_selection_of_union_right {X E : Type*} [TopologicalSpace X]
+    [TopologicalSpace E] {F G : X → Set E} (hsel : ∃ g : C(X, E), ∀ x, g x ∈ G x) :
+    ∃ g : C(X, E), ∀ x, g x ∈ F x ∪ G x := by
+  obtain ⟨g, hg⟩ := hsel
+  exact ⟨g, fun x ↦ Or.inr (hg x)⟩
 
-/-- Exact selections yield metric approximations at every positive radius. -/
-theorem complete_approximation_api {E : Type v} [PseudoMetricSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x)
-    {ε : ℝ} (hε : 0 < ε) : ∀ x, ∃ z ∈ F x, dist (f x) z < ε := by
-  exact exists_approx_selection_of_selection hf hε
 
-/-- Exact selections make the point-to-fiber distance vanish. -/
-theorem complete_infDist_api {E : Type v} [PseudoMetricSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, Metric.infDist (f x) (F x) = 0 := by
-  exact infDist_eq_zero_of_selection hf
-
-/-- Linear images of exact selections are exact selections. -/
-theorem complete_linear_image_api {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {f : C(X, E)} (L : E →L[ℝ] G)
-    (hf : ∀ x, f x ∈ F x) : ∀ x, L (f x) ∈ L '' F x := by
-  exact linear_image_selection L hf
-
-/-- Scalar images of exact selections are exact selections. -/
-theorem complete_scalar_api {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E}
-    {f : C(X, E)} (a : ℝ) (hf : ∀ x, f x ∈ F x) :
-    ∀ x, a • f x ∈ a • F x := by
-  exact scalar_selection a hf
-
-/-- Minkowski sums of exact selections are exact selections. -/
-theorem complete_add_api {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {F H : X → Set E} {f g : C(X, E)}
-    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ H x) :
-    ∀ x, f x + g x ∈ F x + H x := by
-  exact add_selection hf hg
-
-/-- Midpoints of exact selections are exact selections in convex fibers. -/
-theorem complete_midpoint_api {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E}
-    {f g : C(X, E)} (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ F x)
+/-- The closure of a lower hemicontinuous convex correspondence admits a
+    continuous selection on a normal paracompact space. This is the closure
+    step used in Michael's Proposition 2.3 and the closed-hull reduction. -/
+theorem michael_exists_selection_in_pointwise_closure
+    {X E : Type*} [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F : X → Set E} (hF : LowerHemicontinuous F) (hne : ∀ x, (F x).Nonempty)
     (hconv : ∀ x, Convex ℝ (F x)) :
-    ∀ x, ((1 / 2 : ℝ) • f x + (1 / 2 : ℝ) • g x) ∈ F x := by
-  exact midpoint_selection hf hg hconv
+    ∃ f : C(X, E), ∀ x, f x ∈ closure (F x) := by
+  have hFc : LowerHemicontinuous (fun x ↦ closure (F x)) := hF.closure
+  have hne' : ∀ x, (closure (F x)).Nonempty := fun x ↦ (hne x).closure
+  have hconv' : ∀ x, Convex ℝ (closure (F x)) := fun x ↦ (hconv x).closure
+  obtain ⟨f, hf, hmem⟩ := hFc.exists_continuous_selection hne' hconv'
+    (fun _ ↦ isClosed_closure)
+  exact ⟨⟨f, hf⟩, hmem⟩
 
-/-- Product exact selections are equivalent to coordinate exact selections. -/
-theorem complete_product_api {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {H : X → Set G} :
-    (∃ f : C(X, E × G), ∀ x, f x ∈ F x ×ˢ H x) ↔
-      (∃ f : C(X, E), ∀ x, f x ∈ F x) ∧ (∃ g : C(X, G), ∀ x, g x ∈ H x) := by
-  exact exists_selection_prod_iff
+/-- The prescribed extension theorem specializes to closed segments, which are
+    the basic compact convex fibers used in Michael's examples. -/
+theorem michael_exists_selection_extend_closedSegment
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {a b : E} {A : Set X} (hA : IsClosed A)
+    {g : C(A, segment ℝ a b)} :
+    ∃ f : C(X, segment ℝ a b), f.restrict A = g := by
+  exact exists_extension_to_closedConvex (TauCeti.isCompact_segment ℝ a b).isClosed
+    ⟨a, left_mem_segment ℝ a b⟩ (convex_segment a b) hA g
 
-/-- Lower hemicontinuity survives closure of fibers. -/
-theorem complete_closure_lowerHemi_api {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} (hF : LowerHemicontinuous F) :
-    LowerHemicontinuous (fun x ↦ closure (F x)) := by
-  exact lowerHemicontinuous_closed_hull hF
+/-- The prescribed extension theorem specializes to every nonempty closed ball
+    in a Banach target. -/
+theorem michael_exists_selection_extend_closedBall
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {c : E} {r : ℝ} (hr : 0 ≤ r) {A : Set X} (hA : IsClosed A)
+    {g : C(A, Metric.closedBall c r)} :
+    ∃ f : C(X, Metric.closedBall c r), f.restrict A = g := by
+  exact exists_extension_to_closedConvex Metric.isClosed_closedBall
+    (Metric.nonempty_closedBall.mpr hr) (convex_closedBall c r) hA g
 
-/-- Lower hemicontinuity survives a continuous pullback. -/
-theorem complete_pullback_lowerHemi_api {Y E : Type*}
-    [TopologicalSpace Y] [TopologicalSpace E] {F : X → Set E} {p : Y → X}
-    (hp : Continuous p) (hF : LowerHemicontinuous F) :
-    LowerHemicontinuous (fun y ↦ F (p y)) := by
-  exact pullback_correspondence_lowerHemicontinuous hp hF
-
-/-- Continuous ordered endpoints admit a midpoint selection in every closed interval fiber. -/
-theorem complete_real_interval_api {a b : X → ℝ}
-    (ha : Continuous a) (hb : Continuous b) (hab : ∀ x, a x ≤ b x) :
-    ∃ f : C(X, ℝ), ∀ x, f x ∈ Icc (a x) (b x) := by
-  exact exists_selection_Icc_of_continuous ha hb hab
-
-/-- Continuous lower endpoints admit a selection in closed upper rays. -/
-theorem complete_upper_ray_api {a : X → ℝ} (ha : Continuous a) :
-    ∃ f : C(X, ℝ), ∀ x, f x ∈ Ici (a x) := by
-  exact exists_selection_Ici_of_continuous ha
-
-/-- Continuous upper endpoints admit a selection in closed lower rays. -/
-theorem complete_lower_ray_api {b : X → ℝ} (hb : Continuous b) :
-    ∃ f : C(X, ℝ), ∀ x, f x ∈ Iic (b x) := by
-  exact exists_selection_Iic_of_continuous hb
+/-- Prescribed decomposed data extend through a Minkowski sum. If a prescribed
+    map is written as a sum of maps into two closed convex families, extending
+    both summands gives an extension into the sum family. -/
+theorem michael_exists_selection_extend_add
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F G : X → Set E} (hF : LowerHemicontinuous F) (hG : LowerHemicontinuous G)
+    (hneF : ∀ x, (F x).Nonempty) (hneG : ∀ x, (G x).Nonempty)
+    (hclosedF : ∀ x, IsClosed (F x)) (hclosedG : ∀ x, IsClosed (G x))
+    (hconvF : ∀ x, Convex ℝ (F x)) (hconvG : ∀ x, Convex ℝ (G x))
+    {A : Set X} (hA : IsClosed A) {gF gG : C(A, E)}
+    (hgF : ∀ a, gF a ∈ F a.val) (hgG : ∀ a, gG a ∈ G a.val) :
+    ∃ fF : C(X, E), ∃ fG : C(X, E),
+      (∀ x, fF x ∈ F x) ∧ (∀ x, fG x ∈ G x) ∧
+        fF.restrict A = gF ∧ fG.restrict A = gG := by
+  obtain ⟨fF, hfF, hfgF⟩ := exists_continuous_selection_extend hF hneF hclosedF hconvF hA
+    (g := gF) hgF
+  obtain ⟨fG, hfG, hfgG⟩ := exists_continuous_selection_extend hG hneG hclosedG hconvG hA
+    (g := gG) hgG
+  exact ⟨fF, fG, hfF, hfG, hfgF, hfgG⟩
 
 
-section LastCorollaries
 
-open TopologicalSpace
+/-- A prescribed map into an intersection of closed convex families extends when
+    the intersection correspondence itself is lower hemicontinuous. -/
+theorem michael_exists_selection_extend_closedConvex_intersection
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F G : X → Set E} {A : Set X} (hA : IsClosed A)
+    (hFG : LowerHemicontinuous (fun x ↦ F x ∩ G x))
+    (hne : ∀ x, (F x ∩ G x).Nonempty)
+    (hclosedF : ∀ x, IsClosed (F x)) (hclosedG : ∀ x, IsClosed (G x))
+    (hconvF : ∀ x, Convex ℝ (F x)) (hconvG : ∀ x, Convex ℝ (G x))
+    {g : C(A, E)} (hg : ∀ a, g a ∈ F a.val ∩ G a.val) :
+    ∃ f : C(X, E), (∀ x, f x ∈ F x ∩ G x) ∧ f.restrict A = g := by
+  have hclosed : ∀ x, IsClosed (F x ∩ G x) := fun x ↦
+    (hclosedF x).inter (hclosedG x)
+  have hconv : ∀ x, Convex ℝ (F x ∩ G x) := fun x ↦
+    (hconvF x).inter (hconvG x)
+  exact exists_continuous_selection_extend hFG hne hclosed hconv hA hg
 
-/-- Closure preserves membership of an exact selection. -/
-theorem exact_selection_to_closure {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, f x ∈ closure (F x) := by
+/-- The decomposed extensions from the Minkowski-sum prescription theorem can
+    be added to obtain an extension into the sum correspondence itself. -/
+theorem michael_exists_selection_extend_add_sum
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F G : X → Set E} (hF : LowerHemicontinuous F) (hG : LowerHemicontinuous G)
+    (hneF : ∀ x, (F x).Nonempty) (hneG : ∀ x, (G x).Nonempty)
+    (hclosedF : ∀ x, IsClosed (F x)) (hclosedG : ∀ x, IsClosed (G x))
+    (hconvF : ∀ x, Convex ℝ (F x)) (hconvG : ∀ x, Convex ℝ (G x))
+    {A : Set X} (hA : IsClosed A) {gF gG : C(A, E)}
+    (hgF : ∀ a, gF a ∈ F a.val) (hgG : ∀ a, gG a ∈ G a.val) :
+    ∃ f : C(X, E), (∀ x, f x ∈ F x + G x) ∧
+      f.restrict A = ⟨fun a ↦ gF a + gG a, gF.continuous.add gG.continuous⟩ := by
+  obtain ⟨fF, fG, hfF, hfG, hfgF, hfgG⟩ :=
+    michael_exists_selection_extend_add hF hG hneF hneG hclosedF hclosedG hconvF hconvG
+      hA hgF hgG
+  refine ⟨⟨fun x ↦ fF x + fG x, fF.continuous.add fG.continuous⟩, ?_, ?_⟩
+  · intro x
+    exact ⟨fF x, hfF x, fG x, hfG x, rfl⟩
+  · apply ContinuousMap.ext
+    intro a
+    have hF := DFunLike.congr_fun hfgF a
+    have hG := DFunLike.congr_fun hfgG a
+    change fF a.val = gF a at hF
+    change fG a.val = gG a at hG
+    change fF a.val + fG a.val = gF a + gG a
+    rw [hF, hG]
+
+/-- Continuous target maps compose the lower-hemicontinuity image operation. -/
+theorem michael_lowerHemicontinuous_image_comp
+    {X E Y Z : Type*} [TopologicalSpace X] [TopologicalSpace E]
+    [TopologicalSpace Y] [TopologicalSpace Z] {F : X → Set E}
+    {g : E → Y} {h : Y → Z} (hg : Continuous g) (hh : Continuous h)
+    (hF : LowerHemicontinuous F) :
+    LowerHemicontinuous (fun x ↦ h '' (g '' F x)) := by
+  exact lowerHemicontinuous_image_of_continuous hh
+    (lowerHemicontinuous_image_of_continuous hg hF)
+
+/-- Lower hemicontinuity and selection restrict together to a subspace of the
+    domain. -/
+theorem michael_exists_selection_and_lowerHemicontinuity_restrict
+    {X E : Type*} [TopologicalSpace X] [TopologicalSpace E]
+    {F : X → Set E} {S : Set X} {f : C(X, E)}
+    (hF : LowerHemicontinuous F) (hf : ∀ x, f x ∈ F x) :
+    LowerHemicontinuous (S.domRestrict F) ∧
+      (∀ x : S, f.restrict S x ∈ F x.val) := by
+  refine ⟨michael_lowerHemicontinuous_restrict hF, ?_⟩
+  exact fun x ↦ hf x.val
+
+
+
+/-- A product extension yields component extensions whose restrictions agree with
+    the component prescriptions. -/
+theorem michael_exists_selection_extend_product_components
+    {X E Y : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+    {D : Set E} {K : Set Y} (hD : IsClosed D) (hneD : D.Nonempty)
+    (hconvD : Convex ℝ D) (hK : IsClosed K) (hneK : K.Nonempty)
+    (hconvK : Convex ℝ K) {A : Set X} (hA : IsClosed A)
+    {g : C(A, E × Y)} (hg : ∀ a, g a ∈ D ×ˢ K) :
+    ∃ fE : C(X, E), ∃ fY : C(X, Y),
+      (∀ x, fE x ∈ D) ∧ (∀ x, fY x ∈ K) ∧
+        fE.restrict A = ⟨fun a ↦ (g a).1,
+          continuous_fst.comp g.continuous⟩ ∧
+        fY.restrict A = ⟨fun a ↦ (g a).2,
+          continuous_snd.comp g.continuous⟩ := by
+  obtain ⟨f, hf, hfg⟩ := michael_exists_extension_to_product_closedConvex
+    hD hneD hconvD hK hneK hconvK hA (g := g) hg
+  let fE : C(X, E) := ⟨fun x ↦ (f x).1, continuous_fst.comp f.continuous⟩
+  let fY : C(X, Y) := ⟨fun x ↦ (f x).2, continuous_snd.comp f.continuous⟩
+  refine ⟨fE, fY, fun x ↦ (hf x).1, fun x ↦ (hf x).2, ?_, ?_⟩
+  · apply ContinuousMap.ext
+    intro a
+    have ha := DFunLike.congr_fun hfg a
+    change f a.val = g a at ha
+    exact congrArg Prod.fst ha
+  · apply ContinuousMap.ext
+    intro a
+    have ha := DFunLike.congr_fun hfg a
+    change f a.val = g a at ha
+    exact congrArg Prod.snd ha
+
+
+/-- A constant singleton target is an explicit special case of the prescribed
+    extension construction. -/
+theorem michael_exists_selection_extend_closedSingleton
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {c : E} {A : Set X} (hA : IsClosed A) {g : C(A, ({c} : Set E))} :
+    ∃ f : C(X, ({c} : Set E)), f.restrict A = g := by
+  exact exists_extension_to_closedConvex isClosed_singleton (singleton_nonempty c)
+    (convex_singleton c) hA g
+
+/-- The closed-subset extension theorem for a constant closed-convex target
+    returns an ambient map whose range lies in that target. -/
+theorem michael_exists_selection_extend_constant_closedConvex
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {D : Set E} (hD : IsClosed D) (hne : D.Nonempty) (hconv : Convex ℝ D)
+    {A : Set X} (hA : IsClosed A) {g : C(A, E)} (hg : ∀ a, g a ∈ D) :
+    ∃ f : C(X, E), (∀ x, f x ∈ D) ∧ f.restrict A = g := by
+  exact exists_continuous_selection_extend LowerHemicontinuous.const
+    (fun _ ↦ hne) (fun _ ↦ hD) (fun _ ↦ hconv) hA hg
+
+
+/-- A selected member supplies an explicit nonempty witness for a union fiber. -/
+theorem michael_nonempty_union_of_selection
+    {X E : Type*} [TopologicalSpace X] [TopologicalSpace E]
+    {F G : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
+    ∀ x, (F x ∪ G x).Nonempty := by
+  intro x
+  exact ⟨f x, Or.inl (hf x)⟩
+
+
+/-- A selected right-hand family also supplies an explicit union witness. -/
+theorem michael_nonempty_union_of_right_selection
+    {X E : Type*} [TopologicalSpace X] [TopologicalSpace E]
+    {F G : X → Set E} {g : C(X, E)} (hg : ∀ x, g x ∈ G x) :
+    ∀ x, (F x ∪ G x).Nonempty := by
+  intro x
+  exact ⟨g x, Or.inr (hg x)⟩
+
+
+/-- Pointwise membership witnesses the Minkowski-sum fiber directly. -/
+theorem michael_mem_add_of_selections
+    {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E]
+    {F G : X → Set E} {f g : C(X, E)}
+    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ G x) :
+    ∀ x, f x + g x ∈ F x + G x := by
+  intro x
+  exact ⟨f x, hf x, g x, hg x, rfl⟩
+
+/-- Pointwise membership witnesses the product fiber directly. -/
+theorem michael_mem_prod_of_selections
+    {X E Y : Type*} [TopologicalSpace X] [TopologicalSpace E] [TopologicalSpace Y]
+    {F : X → Set E} {G : X → Set Y} {f : C(X, E)} {g : C(X, Y)}
+    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ G x) :
+    ∀ x, (f x, g x) ∈ F x ×ˢ G x := by
+  intro x
+  exact ⟨hf x, hg x⟩
+
+
+end Added
+
+/-- A prescribed extension through a union is obtained by applying the extension
+    theorem to the union correspondence once its union data are verified. -/
+theorem michael_exists_selection_extend_union
+    {X E : Type*} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {F G : X → Set E} {A : Set X} (hA : IsClosed A)
+    (hU : LowerHemicontinuous (fun x ↦ F x ∪ G x))
+    (hne : ∀ x, (F x ∪ G x).Nonempty)
+    (hclosed : ∀ x, IsClosed (F x ∪ G x))
+    (hconv : ∀ x, Convex ℝ (F x ∪ G x)) {g : C(A, E)}
+    (hg : ∀ a, g a ∈ F a.val ∪ G a.val) :
+    ∃ f : C(X, E), (∀ x, f x ∈ F x ∪ G x) ∧ f.restrict A = g := by
+  exact exists_continuous_selection_extend hU hne hclosed hconv hA hg
+
+
+/-- A left-family selection is a selection of the union family pointwise. -/
+theorem michael_mem_union_left_of_selection
+    {X E : Type*} [TopologicalSpace X] [TopologicalSpace E]
+    {F G : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
+    ∀ x, f x ∈ F x ∪ G x := by
+  intro x
+  exact Or.inl (hf x)
+
+/-- A right-family selection is a selection of the union family pointwise. -/
+theorem michael_mem_union_right_of_selection
+    {X E : Type*} [TopologicalSpace X] [TopologicalSpace E]
+    {F G : X → Set E} {g : C(X, E)} (hg : ∀ x, g x ∈ G x) :
+    ∀ x, g x ∈ F x ∪ G x := by
+  intro x
+  exact Or.inr (hg x)
+
+
+/-- Every selected value belongs to the pointwise closure of its fiber. -/
+theorem michael_mem_closure_of_selection
+    {X E : Type*} [TopologicalSpace X] [TopologicalSpace E]
+    {F : X → Set E} {f : C(X, E)}
+    (hf : ∀ x, f x ∈ F x) : ∀ x, f x ∈ closure (F x) := by
   intro x
   exact subset_closure (hf x)
 
-/-- Convex hull preserves membership of an exact selection. -/
-theorem exact_selection_to_hull {E : Type v} [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
+/-- Every selected value belongs to the pointwise convex hull of its fiber. -/
+theorem michael_mem_convexHull_of_selection
+    {X E : Type*} [TopologicalSpace X] [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
     {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
     ∀ x, f x ∈ convexHull ℝ (F x) := by
   intro x
   exact subset_convexHull ℝ _ (hf x)
 
-/-- A product of exact selections is exact. -/
-theorem exact_selection_product {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {H : X → Set G} {f : C(X, E)} {g : C(X, G)}
-    (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ H x) :
-    ∀ x, (ContinuousMap.prodMk f g) x ∈ F x ×ˢ H x := by
-  exact selection_prod hf hg
-
-/-- Scalar multiplication transports exact selection membership. -/
-theorem exact_selection_scalar {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E}
-    {f : C(X, E)} (a : ℝ) (hf : ∀ x, f x ∈ F x) :
-    ∀ x, a • f x ∈ a • F x := by
-  exact scalar_selection a hf
-
-/-- Minkowski addition transports exact selection membership. -/
-theorem exact_selection_add {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F H : X → Set E}
-    {f g : C(X, E)} (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ H x) :
-    ∀ x, f x + g x ∈ F x + H x := by
-  exact add_selection hf hg
-
-/-- Minkowski subtraction transports exact selection membership. -/
-theorem exact_selection_sub {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F H : X → Set E}
-    {f g : C(X, E)} (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ H x) :
-    ∀ x, f x - g x ∈ F x - H x := by
-  exact sub_selection hf hg
-
-/-- Convexity transports exact selection membership to midpoints. -/
-theorem exact_selection_midpoint {E : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] {F : X → Set E}
-    {f g : C(X, E)} (hf : ∀ x, f x ∈ F x) (hg : ∀ x, g x ∈ F x)
-    (hconv : ∀ x, Convex ℝ (F x)) :
-    ∀ x, ((1 / 2 : ℝ) • f x + (1 / 2 : ℝ) • g x) ∈ F x := by
-  exact midpoint_selection hf hg hconv
-
-/-- Linear equivalences transport exact selections. -/
-theorem exact_selection_linearEquiv {E G : Type v}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {F : X → Set E} {f : C(X, E)} (e : E ≃L[ℝ] G)
-    (hf : ∀ x, f x ∈ F x) :
-    ∀ x, e (f x) ∈ e '' F x := by
-  exact linear_equiv_image_selection e hf
-
-/-- Continuous pullback transports exact selections. -/
-theorem exact_selection_precompose {Y E : Type*}
-    [TopologicalSpace Y] [TopologicalSpace E] {F : X → Set E} {f : C(X, E)}
-    (hf : ∀ x, f x ∈ F x) {p : Y → X} (hp : Continuous p) :
-    ∀ y, (f.comp ⟨p, hp⟩) y ∈ F (p y) := by
-  exact selection_precompose hf hp
-
-/-- Restriction transports exact selections to subtypes. -/
-theorem exact_selection_restrict {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) (A : Set X) :
-    ∀ a : A, f.restrict A a ∈ F a.val := by
-  exact selection_restrict hf A
-
-
-/-- Every selected fiber is nonempty. -/
-theorem exact_selection_nonempty {E : Type v} [TopologicalSpace E]
+/-- Every selected value belongs to the pointwise closed convex hull of its fiber. -/
+theorem michael_mem_closedConvexHull_of_selection
+    {X E : Type*} [TopologicalSpace X] [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
     {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, (F x).Nonempty := by
+    ∀ x, f x ∈ closure (convexHull ℝ (F x)) := by
   intro x
-  exact ⟨f x, hf x⟩
-
-/-- Closedness of fibers is independent of a selected map. -/
-theorem exact_selection_closed {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} (hclosed : ∀ x, IsClosed (F x)) :
-    ∀ x, IsClosed (F x) := by
-  exact hclosed
-
-/-- Convexity of fibers is independent of a selected map. -/
-theorem exact_selection_convex {E : Type v} [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
-    {F : X → Set E} (hconv : ∀ x, Convex ℝ (F x)) :
-    ∀ x, Convex ℝ (F x) := by
-  exact hconv
-
-/-- Compactness of fibers is independent of a selected map. -/
-theorem exact_selection_compact {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} (hcompact : ∀ x, IsCompact (F x)) :
-    ∀ x, IsCompact (F x) := by
-  exact hcompact
-
-/-- A selected point has zero distance to its fiber. -/
-theorem exact_selection_zero_distance {E : Type v} [PseudoMetricSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, Metric.infDist (f x) (F x) = 0 := by
-  exact infDist_eq_zero_of_selection hf
-
-
-/-- A selected point belongs to the pointwise convex hull. -/
-theorem exact_selection_hull_membership {E : Type v} [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, f x ∈ convexHull ℝ (F x) := by
-  exact exact_selection_to_hull hf
-
-/-- A selected point belongs to the pointwise closure. -/
-theorem exact_selection_closure_membership {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, f x ∈ closure (F x) := by
-  exact exact_selection_to_closure hf
-
-/-- Exact selection gives a nonempty selected fiber. -/
-theorem exact_selection_fiber_nonempty {E : Type v} [TopologicalSpace E]
-    {F : X → Set E} {f : C(X, E)} (hf : ∀ x, f x ∈ F x) :
-    ∀ x, (F x).Nonempty := by
-  intro x
-  exact ⟨f x, hf x⟩
-
-end LastCorollaries
-
-end CompletionAPI
-
+  exact subset_closure (michael_mem_convexHull_of_selection hf x)
 
 end UWCommons.MichaelSelections
