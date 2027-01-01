@@ -2,7 +2,6 @@ module
 
 public import PaperLib.Analysis.Holder.HilbertCurve.GrayCode
 public import PaperLib.Combinatorics.Words.GrayCode
-import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
 import Mathlib.Data.Fin.Rev
 import UWCommons.KleeMinty.Bitwise
 

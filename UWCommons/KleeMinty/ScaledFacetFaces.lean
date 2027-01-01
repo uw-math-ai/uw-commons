@@ -18,7 +18,6 @@ namespace UWCommons.KleeMinty.DeformedCube
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {n : ℕ} {ε : K} {w : Fin n → K}
 
-omit [IsStrictOrderedRing K] in
 /-- Intersecting the zero set of a scaled variable with the cube gives its bound face. -/
 theorem scaledFacetVariable_zero_face (j : Fin n × Bool) (hw : w j.1 ≠ 0) :
     {x ∈ feasibleSet ε n | scaledFacetVariable ε w (facetIndex n j) x = 0} = singleBoundFace ε j := by

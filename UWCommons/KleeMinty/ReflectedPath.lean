@@ -8,6 +8,7 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Init.Omega
 
 /-! This module is part of the normalized Klee--Minty source mapping recorded
 in `formalizations/klee-minty-vertices.json`. -/

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Data.Set.Card
 public import UWCommons.KleeMinty.ConvexGeometry.Facet
+public import UWCommons.KleeMinty.ConvexGeometry.Polyhedron
 public import UWCommons.KleeMinty.Vertices
 import Mathlib.Tactic.NormNum
 import UWCommons.KleeMinty.Parameters
@@ -34,17 +35,14 @@ variable {n : ℕ} {ε : K}
 
 /-- A collection of bounds that are all required to be tight, inside the feasible region. -/
 @[expose] def faceByBounds (ε : K) (s : Set (Fin n × Bool)) : Set (Fin n → K) :=
-  {x ∈ feasibleSet ε n | s ⊆ TauCeti.activeSet (constraintNormal ε) constraintThreshold x}
+  UWCommons.ConvexGeometry.tightFace (constraintNormal ε) constraintThreshold s
 
 theorem isExtreme_faceByBounds (ε : K) (s : Set (Fin n × Bool)) :
     IsExtreme K (feasibleSet ε n) (faceByBounds ε s) := by
-  unfold faceByBounds
   rw [feasibleSet_eq_polyhedron]
   exact isExtreme_tightFace _ _ s
 
 theorem convex_faceByBounds (ε : K) (s : Set (Fin n × Bool)) : Convex K (faceByBounds ε s) := by
-  unfold faceByBounds
-  rw [feasibleSet_eq_polyhedron]
   exact convex_tightFace _ _ s
 
 /-- Each nonempty convex extreme subset is cut out by the constraints active
@@ -53,7 +51,7 @@ theorem exists_faceByBounds_eq {F : Set (Fin n → K)} (hF : F.Nonempty)
     (hc : Convex K F) (he : IsExtreme K (feasibleSet ε n) F) :
     ∃ x ∈ F, F = faceByBounds ε (TauCeti.activeSet (constraintNormal ε) constraintThreshold x) := by
   rw [feasibleSet_eq_polyhedron] at he
-  simpa only [faceByBounds, feasibleSet_eq_polyhedron, tightFace] using
+  simpa only [faceByBounds] using
     UWCommons.ConvexGeometry.exists_eq_polyhedron_inter_activeSet hF hc he
 
 /-- The bounds specified by a partial endpoint assignment. The value `none` leaves the
@@ -126,8 +124,11 @@ theorem activeSet_facePoint (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n �
     faceParameters_eq_endpointParameter_iff, mem_specifiedBounds]
 
 theorem facePoint_mem_coordinateFace (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) (a : Fin n → Option Bool) :
-    facePoint ε a ∈ coordinateFace ε a :=
-  ⟨feasible_parameterPoint hε₀ hε (faceParameters_mem_Icc a),
+    facePoint ε a ∈ coordinateFace ε a := by
+  rw [coordinateFace, faceByBounds]
+  change facePoint ε a ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold ∧ _
+  rw [← feasibleSet_eq_polyhedron]
+  exact ⟨feasible_parameterPoint hε₀ hε (faceParameters_mem_Icc a),
     (activeSet_facePoint hε₀ hε a).symm.subset⟩
 
 /-- Inclusion of nonempty faces reverses inclusion of their specified active bounds. -/
@@ -185,6 +186,9 @@ theorem endpointPoint_mem_coordinateFace_iff (hε₀ : 0 ≤ ε) (hε : ε < 1 /
   · intro h i c hi
     exact (tight_endpointPoint_iff hε₀ hε b i c).mp (h.2 (mem_specifiedBounds.mpr hi))
   · intro h
+    rw [coordinateFace, faceByBounds]
+    change endpointPointOver ε b ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold ∧ _
+    rw [← feasibleSet_eq_polyhedron]
     refine ⟨endpointPoint_feasible_of_lt_half hε₀ hε b, ?_⟩
     rintro ⟨i, c⟩ hi
     exact (tight_endpointPoint_iff hε₀ hε b i c).mpr (h i c (mem_specifiedBounds.mp hi))
@@ -212,11 +216,10 @@ private theorem specifiedBounds_none :
   ext ⟨i, b⟩
   simp [specifiedBounds]
 
-omit [IsStrictOrderedRing K] in
 @[simp] theorem coordinateFace_none (ε : K) (n : ℕ) :
     coordinateFace ε (fun _ : Fin n => none) = feasibleSet ε n := by
-  ext x
-  simp [coordinateFace, specifiedBounds_none, faceByBounds]
+  rw [coordinateFace, faceByBounds, specifiedBounds_none, tightFace_empty,
+    ← feasibleSet_eq_polyhedron]
 
 /-- The proper faces of the deformed cube. -/
 abbrev IsProperFace (ε : K) (F : Set (Fin n → K)) : Prop := IsProperFaceOf K (feasibleSet ε n) F
@@ -258,11 +261,12 @@ private theorem specifiedBounds_update_none (j : Fin n × Bool) :
   · simp [eq_comm]
   · simp [hki]
 
-omit [IsStrictOrderedRing K] in
 theorem mem_singleBoundFace_iff {x : Fin n → K} {i : Fin n} {b : Bool} :
     x ∈ singleBoundFace ε (i, b) ↔ x ∈ feasibleSet ε n ∧
       x i = if b then 1 - lowerBound ε i x else lowerBound ε i x := by
   unfold singleBoundFace coordinateFace faceByBounds
+  change (x ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold ∧ _) ↔ _
+  rw [← feasibleSet_eq_polyhedron]
   rw [specifiedBounds_update_none, mem_ofPred_eq, singleton_subset_iff,
     mem_activeSet_iff_bound]
 

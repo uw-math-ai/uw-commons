@@ -383,6 +383,22 @@
       "license": "Apache-2.0",
       "copyright": "Copyright (c) 2026 Samuel Schlesinger. All rights reserved.",
       "attribution": "Samuel Schlesinger, whose Klee–Minty simplex implementation supplies the run theorem and dictionary lemmas."
+    },
+    {
+      "name": "Mathlib",
+      "source": "https://github.com/leanprover-community/mathlib4",
+      "revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "license": "Apache-2.0",
+      "copyright": "Copyright (c) 2020 Microsoft Corporation and contributors. All rights reserved.",
+      "attribution": "Mathlib contributors, whose convexity, finite-coordinate, linear-algebra, order, and tactic APIs are used throughout the formalization."
+    },
+    {
+      "name": "lean-pool",
+      "source": "https://github.com/LeanPool/lean-pool",
+      "revision": "31d0a61798db2e960caa174c04ab7ba440a7962d",
+      "license": "Apache-2.0",
+      "copyright": "Copyright (c) 2026 Lean Pool contributors. All rights reserved.",
+      "attribution": "Lean Pool contributors, whose pinned package is part of the checkout dependency set."
     }
   ]
 }

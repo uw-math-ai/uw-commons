@@ -3,7 +3,6 @@ module
 public import UWCommons.KleeMinty.ReflectedDictionary
 import Mathlib.Data.Finset.Card
 import UWCommons.KleeMinty.NormalizedDictionary
-public import UWCommons.KleeMinty.FrontierAdapter
 
 /-!
 # Bases of the normalized Chvátal dictionaries

@@ -2,7 +2,6 @@ module
 
 import UWCommons.KleeMinty.DictionaryFacets
 import UWCommons.KleeMinty.DictionaryBasis
-public import UWCommons.KleeMinty.FrontierAdapter
 import UWCommons.KleeMinty.FrontierAPI
 public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.FrontierPivot

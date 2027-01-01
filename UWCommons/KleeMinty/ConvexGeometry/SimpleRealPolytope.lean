@@ -40,14 +40,6 @@ theorem SimpleRealPolytope.vertexFacetCount {E : Type*}
     rw [hspan, finrank_top]
   simpa only [Set.ncard_ofPred, hfinrank] using h.paperlib.2 x hx
 
-/-- Compatibility accessor for the ambient vertex-facet count in the original class API. -/
-theorem SimpleRealPolytope.simple {E : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {P : Set E} {m : ℕ} (h : SimpleRealPolytope P m) (x : E)
-    (hx : x ∈ P.extremePoints ℝ) :
-    Nat.card {F : Set E // Convex.IsFacet P F ∧ x ∈ F} = Module.finrank ℝ E :=
-  h.vertexFacetCount hx
-
 theorem SimpleRealPolytope.isSimplePolytope_iff {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {P : Set E} {m : ℕ} :
