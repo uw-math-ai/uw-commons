@@ -35,6 +35,11 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {E ι : Type*} [AddCommGroup E] [Module K E]
 variable {P : Set E} {facetVar : ι → E →ᵃ[K] K}
 
+/-- The canonical finite sum associated with a `Finite` index type. This keeps
+finite-coordinate statements independent of a caller's choice of `Fintype`. -/
+noncomputable def finiteSum {α β : Type*} [Finite α] [AddCommMonoid β] (f : α → β) : β :=
+  (@Finset.univ α (Fintype.ofFinite α)).sum f
+
 /-- A full-dimensional simple region with one affine inequality for each facet.
 The presentation can be specified independently of an objective or path. -/
 structure SimplexPresentation [Module.Finite K E] [Finite ι] (P : Set E)
@@ -48,7 +53,7 @@ structure SimplexPresentation [Module.Finite K E] [Finite ι] (P : Set E)
 
 section SimplePresentation
 
-variable [Module.Finite K E] [Fintype ι]
+variable [Module.Finite K E] [Finite ι]
 
 /-- A facet is the zero set of exactly one presentation variable. -/
 theorem SimplexPresentation.isFacetOf_iff_existsUnique (hP : SimplexPresentation P facetVar)
@@ -83,6 +88,7 @@ theorem SimplexPresentation.facets (hP : SimplexPresentation P facetVar) :
 theorem SimplexPresentation.ncard_vanishing (hP : SimplexPresentation P facetVar)
     {a : E} (ha : a ∈ P.extremePoints K) :
     {u : ι | facetVar u a = 0}.ncard = Module.finrank K E := by
+  let _ := Fintype.ofFinite ι
   let e := hP.facetEquiv
   have hval (u : ι) : (e u).val = {p ∈ P | facetVar u p = 0} := hP.facetEquiv_apply_val u
   have hmem (u : ι) : facetVar u a = 0 ↔ a ∈ (e u).val := by
@@ -109,6 +115,7 @@ theorem SimplexPresentation.facetVariable_image_nontrivial (hP : SimplexPresenta
 of the facet index type. This bound applies to the whole vertex set. -/
 theorem SimplexPresentation.finite_extremePoints_and_ncard_le_choose (hP : SimplexPresentation P facetVar) :
     (P.extremePoints K).Finite ∧ (P.extremePoints K).ncard ≤ (Nat.card ι).choose (Module.finrank K E) := by
+  let _ := Fintype.ofFinite ι
   classical
   let active (x : E) := {u : ι | facetVar u x = 0}
   have hinj : Set.InjOn active (P.extremePoints K) :=
@@ -127,6 +134,7 @@ linear coordinates on the ambient space. -/
 theorem SimplexPresentation.activeLinear_bijective (hP : SimplexPresentation P facetVar)
     {a : E} (ha : a ∈ P.extremePoints K) :
     Function.Bijective (LinearMap.pi fun u : {u : ι | facetVar u a = 0} => (facetVar u).linear) := by
+  let _ := Fintype.ofFinite ι
   classical
   let A := {u : ι | facetVar u a = 0}
   let L : (E) →ₗ[K] (A → K) := LinearMap.pi fun u => (facetVar u).linear
@@ -142,6 +150,7 @@ would lie in the line of the edge, so it must change the other candidate too. -/
 theorem SimplexPresentation.existsUnique_enteringVariable (hP : SimplexPresentation P facetVar)
     {a b : E} (hab : SegmentAdjacent K P a b) :
     ∃! u, facetVar u a = 0 ∧ 0 < facetVar u b := by
+  let _ := Fintype.ofFinite ι
   classical
   have ha := hab.mem_extremePoints.1
   have hb := hab.mem_extremePoints.2.1
@@ -199,6 +208,7 @@ theorem SimplexPresentation.segmentAdjacent_iff_existsUnique_enteringVariable
     (hP : SimplexPresentation P facetVar) {a b : E}
     (ha : a ∈ P.extremePoints K) (hb : b ∈ P.extremePoints K) :
     SegmentAdjacent K P a b ↔ ∃! i, facetVar i a = 0 ∧ 0 < facetVar i b := by
+  let _ := Fintype.ofFinite ι
   refine ⟨hP.existsUnique_enteringVariable, ?_⟩
   rintro ⟨i, ⟨hiₐ, hiᵦ⟩, huniq⟩
   have hab : a ≠ b := fun h => hiᵦ.ne' (h ▸ hiₐ)
@@ -256,9 +266,11 @@ theorem SimplexPresentation.existsUnique_nonbasicObjective
     (hP : SimplexPresentation P facetVar) {a : E} (ha : a ∈ P.extremePoints K)
     (objective : (E) →ᵃ[K] K) :
     let A := {u : ι // facetVar u a = 0}
-    ∃! γ : A → K, ∀ x, objective x = objective a + ∑ u : A, γ u * facetVar u.val x := by
+    ∃! γ : A → K, ∀ x, objective x = objective a +
+      finiteSum (fun u : A => γ u * facetVar u.val x) := by
   classical
   let A := {u : ι // facetVar u a = 0}
+  let _ := Fintype.ofFinite A
   let e : E ≃ₗ[K] (A → K) :=
     LinearEquiv.ofBijective (LinearMap.pi fun u : A => (facetVar u.val).linear) (hP.activeLinear_bijective ha)
   let g := objective.linear.comp e.symm.toLinearMap
@@ -270,10 +282,11 @@ theorem SimplexPresentation.existsUnique_nonbasicObjective
     rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
       ← vsub_eq_sub, objective.linear_apply_vsub, vsub_eq_sub]
   have hsum (γ : A → K) (x : E) :
-      coefficients.symm γ (e (x - a)) = ∑ u : A, γ u * facetVar u.val x := by
-    simp only [coefficients, LinearEquiv.piRing_symm_apply, heval, smul_eq_mul, mul_comm]
+      coefficients.symm γ (e (x - a)) = finiteSum (fun u : A => γ u * facetVar u.val x) := by
+    simp only [coefficients, LinearEquiv.piRing_symm_apply, heval, smul_eq_mul, mul_comm,
+      finiteSum]
   have hexpand (γ : A → K) (x : E) :
-      (objective x = objective a + ∑ u : A, γ u * facetVar u.val x) ↔
+      (objective x = objective a + finiteSum (fun u : A => γ u * facetVar u.val x)) ↔
         coefficients.symm γ (e (x - a)) = g (e (x - a)) := by
     rw [hsum, hg, eq_sub_iff_add_eq, add_comm, eq_comm]
   refine ⟨coefficients g, fun x => (hexpand _ x).mpr (by rw [coefficients.symm_apply_apply]), ?_⟩
@@ -290,20 +303,27 @@ per unit increase along the edge. Its denominator is strictly positive. -/
 theorem SimplexPresentation.nonbasicObjective_coeff_of_adjacent
     (hP : SimplexPresentation P facetVar) {a b : E} (hab : SegmentAdjacent K P a b)
     (objective : (E) →ᵃ[K] K) {γ : {u : ι // facetVar u a = 0} → K}
-    (hγ : ∀ x, objective x = objective a + ∑ u, γ u * facetVar u.val x)
+    (hγ : ∀ x, objective x = objective a +
+      finiteSum (fun u => γ u * facetVar u.val x))
     {i : ι} (hiₐ : facetVar i a = 0) (hiᵦ : 0 < facetVar i b) :
     γ ⟨i, hiₐ⟩ = (objective b - objective a) / facetVar i b := by
+  let _ := Fintype.ofFinite ι
   classical
   obtain ⟨j, _, huniq⟩ := hP.existsUnique_enteringVariable hab
   have hi := huniq i ⟨hiₐ, hiᵦ⟩
   let u : {u : ι // facetVar u a = 0} := ⟨i, hiₐ⟩
-  have hsum : (∑ w : {u : ι // facetVar u a = 0}, γ w * facetVar w.val b) = γ u * facetVar i b := by
-    rw [Finset.sum_eq_single u _ (by simp)]
-    intro w _ hw
-    have hzero : facetVar w.val b = 0 := le_antisymm
-      (le_of_not_gt fun h => hw (Subtype.ext ((huniq w.val ⟨w.property, h⟩).trans hi.symm)))
-      ((hP.presentation b).mp hab.mem_extremePoints.2.1 w.val)
-    rw [hzero, mul_zero]
+  let _ := Fintype.ofFinite {u : ι // facetVar u a = 0}
+  have hsum : finiteSum (fun w : {u : ι // facetVar u a = 0} =>
+      γ w * facetVar w.val b) = γ u * facetVar i b := by
+    rw [finiteSum]
+    apply Finset.sum_eq_single u
+    · intro w _ hw
+      have hzero : facetVar w.val b = 0 := le_antisymm
+        (le_of_not_gt fun h => hw (Subtype.ext ((huniq w.val ⟨w.property, h⟩).trans hi.symm)))
+        ((hP.presentation b).mp hab.mem_extremePoints.2.1 w.val)
+      rw [hzero, mul_zero]
+    · intro hnot
+      exact (hnot (Fintype.complete u)).elim
   rw [hγ b, hsum, add_sub_cancel_left, mul_div_cancel_right₀ _ hiᵦ.ne']
 
 end Objective

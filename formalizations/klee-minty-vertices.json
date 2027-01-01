@@ -402,14 +402,6 @@
       "license": "Apache-2.0",
       "copyright": "Copyright (c) 2020 Microsoft Corporation and contributors. All rights reserved.",
       "attribution": "Mathlib contributors, whose convexity, finite-coordinate, linear-algebra, order, and tactic APIs are used throughout the formalization."
-    },
-    {
-      "name": "lean-pool",
-      "source": "https://github.com/LeanPool/lean-pool",
-      "revision": "31d0a61798db2e960caa174c04ab7ba440a7962d",
-      "license": "Apache-2.0",
-      "copyright": "Copyright (c) 2026 Lean Pool contributors. All rights reserved.",
-      "attribution": "Lean Pool contributors, whose pinned package is part of the checkout dependency set."
     }
   ]
 }

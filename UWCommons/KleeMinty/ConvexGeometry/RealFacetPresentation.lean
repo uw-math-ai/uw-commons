@@ -27,7 +27,7 @@ open Set Matrix Optimization.LatticeFree
 /-- Transport the simplicity hypothesis of an affine facet presentation to
 PaperLib's exposed faces, with one facet per presentation variable. -/
 theorem SimplexPresentation.simpleRealPolytope {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] {ι : Type*} [Fintype ι] {P : Set E} {v : ι → E →ᵃ[ℝ] ℝ}
+    [FiniteDimensional ℝ E] {ι : Type*} [Finite ι] {P : Set E} {v : ι → E →ᵃ[ℝ] ℝ}
     (h : SimplexPresentation P v) (hP : Convex.IsPolytope P) :
     SimpleRealPolytope P (Nat.card ι) where
   polytope := hP

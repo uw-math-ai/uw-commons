@@ -22,7 +22,7 @@ namespace UWCommons.ConvexGeometry
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {E ι : Type*} [AddCommGroup E] [Module K E]
-variable [Module.Finite K E] [Fintype ι]
+variable [Module.Finite K E] [Finite ι]
 variable {length : ℕ} {P : Set E} {objective : E →ᵃ[K] K}
 variable {facetVar : ι → E →ᵃ[K] K} {path : Fin (length + 1) → E}
 
@@ -32,7 +32,8 @@ Use `(· ≤ ·)` for the simplex rule and `(· < ·)` for the unambiguous rule.
 theorem SimplexPresentation.isSimplexStepWith_iff_coefficients
     (hP : SimplexPresentation P facetVar) {x z : E}
     (compare : K → K → Prop) {γ : {u : ι // facetVar u x = 0} → K}
-    (hγ : ∀ p, objective p = objective x + ∑ u, γ u * facetVar u.val p) :
+    (hγ : ∀ p, objective p = objective x +
+      finiteSum (fun u => γ u * facetVar u.val p)) :
     IsSimplexStepWith compare P objective facetVar x z ↔
       ∃ s : {u : ι // facetVar u x = 0}, SegmentAdjacent K P x z ∧ 0 < facetVar s.val z ∧
         0 < γ s ∧ ∀ y, SegmentAdjacent K P x y → y ≠ z →
