@@ -23,7 +23,7 @@ span. Their free coordinates are linear coordinates on that span.
 
 public section
 
-open Set SimpleGraph
+open Set SimpleGraph UWCommons.ConvexGeometry
 
 namespace UWCommons.KleeMinty.DeformedCube
 

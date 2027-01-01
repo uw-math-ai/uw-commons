@@ -7,6 +7,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.Data.Nat.Bitwise
+import Init.Omega
 import CslibFrontier.Foundations.Data.Nat.Bitwise.Carry
 import Mathlib.Data.Nat.Find
 

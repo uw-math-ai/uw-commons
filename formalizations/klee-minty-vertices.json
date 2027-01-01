@@ -4,6 +4,7 @@
     {
       "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press, 1972, pp. 159–175. An earlier version appeared as University of Washington Mathematics Technical Report 22, 1970.",
       "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf",
+      "attribution": "The auxiliary convex-hull lemma in UWCommons/KleeMinty/ConvexGeometry/ExtremeHull.lean is original UW Commons code by Yegor Gorodzha, Copyright (c) 2026 Yegor Gorodzha. All rights reserved.",
       "results": [
         {
           "reference": "§4, pp. 162–163. The successive-interval region is the convex hull of the recursively lifted endpoint points.",
@@ -146,9 +147,14 @@
           "file": "UWCommons/KleeMinty/ScaledFacetPresentation.lean"
         },
         {
-          "reference": "§7, pp. 172–173, (34). For each inherited prefix facet variable, the pullback along the cast-successor coordinate map equals the corresponding prefix functional on the segment component.",
+          "reference": "§7, pp. 172–173, (34). For each inherited prefix facet variable, the pullback along the cast-successor coordinate map equals the corresponding prefix functional on `Fin.init x`.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.scaledFacetVariable_castSucc",
           "file": "UWCommons/KleeMinty/ScaledFacets.lean"
+        },
+        {
+          "reference": "§7, p. 173, the algebraic zero-face identity before the feasible-set/polyhedron identification. A nonzero scaled facet variable cuts out the corresponding single bound face already in the ambient polyhedron representation, without an ordered-ring compatibility hypothesis.",
+          "declaration": "UWCommons.KleeMinty.DeformedCube.scaledFacetVariable_zero_face_polyhedron",
+          "file": "UWCommons/KleeMinty/ScaledFacetFaces.lean"
         },
         {
           "reference": "§7, p. 173, the lifts before (31) and the two new facet variables in (34)–(35). The two endpoint lifts have the expected lower and upper affine facet variables, and their zero faces are the corresponding affine images of the prefix feasible set.",
@@ -178,6 +184,11 @@
         {
           "reference": "§4, pp. 162–164, §7, pp. 171–172, and §8, p. 174, (36). The normalized Chvátal realization projects Frontier's actual slack-start Dantzig run. It takes exactly 2^d − 1 edge pivots and visits every geometric vertex once. The entering reduced-cost and geometric gradient maxima and the leaving ratio minimum are strict at every pivot. In positive dimension the last coordinate strictly increases from its unique global minimum at zero to its unique global maximum of one at the terminal point. Frontier supplies the run length, indexed dictionaries, and optimum in Chvátal coordinates.",
           "declaration": "UWCommons.KleeMinty.normalized_dantzig_worst_case",
+          "file": "UWCommons/KleeMinty/Simplex.lean"
+        },
+        {
+          "reference": "§4, pp. 162–164, and §8, p. 174, (36). In positive dimension the normalized capstone exposes the exact slack-start run equation, the terminal last-coordinate value, and the global last-coordinate optimum in one theorem.",
+          "declaration": "UWCommons.KleeMinty.normalized_dantzig_run_length_and_optimality",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
@@ -226,7 +237,7 @@
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
         {
-          "reference": "§8, p. 174, (36). The scan displays “Ξ(d, 2d) ≥ 2^d − 1” and §7, p. 172, defines Ξ as the maximum simplex height over simple polytopes in the class. Lean proves the bound in each positive dimension. The length set allows maximizing ties and finite prefixes. Its witness real_symmetric_simplex_path_lower_bound is a completed run from the global minimum to the global maximum with strict comparisons in both directions.",
+          "reference": "§8, p. 174, (36). The scan displays “Ξ(d, 2d) ≥ 2^d − 1” and §7, p. 172, defines Ξ as the maximum simplex height over simple polytopes in the class. Lean proves the bound in each positive dimension for the weak length set, which allows maximizing ties and finite prefixes. The strict counterpart is mapped separately by `two_pow_sub_one_le_realSymmetricSimplexHeight`, witnessed by the completed run in `real_symmetric_simplex_path_lower_bound`.",
           "declaration": "UWCommons.KleeMinty.two_pow_sub_one_le_realSimplexHeight",
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },

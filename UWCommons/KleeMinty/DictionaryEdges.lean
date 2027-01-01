@@ -4,7 +4,7 @@ import UWCommons.KleeMinty.DictionaryFacets
 import UWCommons.KleeMinty.DictionaryBasis
 import UWCommons.KleeMinty.FrontierAPI
 public import UWCommons.KleeMinty.Graph
-public import UWCommons.KleeMinty.FrontierPivot
+public import UWCommons.KleeMinty.Pivot
 public import UWCommons.KleeMinty.ReflectedTrajectory
 import Mathlib.Tactic.Linarith
 
@@ -151,8 +151,8 @@ theorem ratioTest_pivots_to_neighbor (hN : N < 2 ^ n) {s : Fin (n + n)}
     let i := variablePair s
     let r := endpointBasicVariable i (a i)
     let y := endpointPointOver (1 / 10 : K) (Function.update a i (!a i))
-    frontierLeaving D s = some r ∧ 0 < frontierRatio D s r ∧
-      (∀ u ∈ D.basis, u ≠ r → frontierCoeff D u s < 0 → frontierRatio D s r < frontierRatio D s u) ∧
+    D.blandLeaving s = some r ∧ 0 < D.ratio s r ∧
+      (∀ u ∈ D.basis, u ≠ r → D.coeff u s < 0 → D.ratio s r < D.ratio s u) ∧
       dictionaryPoint (D.pivot r s) = y := by
   let D := vertexDictionary (K := K) n N
   let a := reflectedChoices n N
@@ -161,7 +161,7 @@ theorem ratioTest_pivots_to_neighbor (hN : N < 2 ^ n) {s : Fin (n + n)}
   let b := Function.update a i (!a i)
   let y := endpointPointOver (1 / 10 : K) b
   let t := liftDictionary y s
-  change frontierLeaving D s = some r ∧ 0 < frontierRatio D s r ∧ _ ∧ dictionaryPoint (D.pivot r s) = y
+  change D.blandLeaving s = some r ∧ 0 < D.ratio s r ∧ _ ∧ dictionaryPoint (D.pivot r s) = y
   have hD := equivalent_vertexDictionary (K := K) hN
   have hy : Adjacent (1 / 10) (vertex (K := K) n N) y := by
     rw [vertex_eq_endpointPoint hN]
@@ -172,11 +172,10 @@ theorem ratioTest_pivots_to_neighbor (hN : N < 2 ^ n) {s : Fin (n + n)}
   have hline := eq_dictionaryRayPoint_of_adjacent hN hy hs ht
   have hr : r ∈ D.basis := (endpointBasicVariable_mem_basis_iff i (a i)).mpr rfl
   have hvalue (u : Fin (n + n)) (hu : u ∈ D.basis) :
-      liftDictionary y u = D.rhs u + t * frontierCoeff D u s := by
+      liftDictionary y u = D.rhs u + t * D.coeff u s := by
     rw [show y = dictionaryRayPoint D s t from hline, liftDictionary_dictionaryRayPoint hD hs]
-    change D.basicSolution u + t * D.ray s u = D.rhs u + t * frontierCoeff D u s
+    change D.basicSolution u + t * D.ray s u = D.rhs u + t * D.coeff u s
     rw [D.basicSolution_of_mem hu, D.ray_of_mem hu hs]
-    simp only [frontierCoeff]
   have hx : liftDictionary (vertex (K := K) n N) = D.basicSolution :=
     liftDictionary_projectDictionary hD D.isSolution_basicSolution
   have hrhs : 0 < D.rhs r := by
@@ -191,17 +190,17 @@ theorem ratioTest_pivots_to_neighbor (hN : N < 2 ^ n) {s : Fin (n + n)}
   have hz : liftDictionary y r = 0 := by
     apply (liftDictionary_var_endpointPoint_eq_zero_iff b i (a i)).mpr
     simpa only [b, Function.update_self] using Bool.not_ne_self (a i)
-  have hrow : D.rhs r = t * (-frontierCoeff D r s) := by
+  have hrow : D.rhs r = t * (-D.coeff r s) := by
     rw [hvalue r hr] at hz
     linarith
-  have hcoeff : frontierCoeff D r s < 0 := by
+  have hcoeff : D.coeff r s < 0 := by
     rw [hrow] at hrhs
     exact neg_pos.mp (pos_of_mul_pos_right hrhs ht.le)
-  have hratio : frontierRatio D s r = t := by
-    rw [frontier_ratio_eq]
+  have hratio : D.ratio s r = t := by
+    rw [Dictionary.ratio]
     exact (div_eq_iff (neg_pos.mpr hcoeff).ne').mpr hrow
-  have hstrict (u : Fin (n + n)) (hu : u ∈ D.basis) (hur : u ≠ r) (hneg : frontierCoeff D u s < 0) :
-      frontierRatio D s r < frontierRatio D s u := by
+  have hstrict (u : Fin (n + n)) (hu : u ∈ D.basis) (hur : u ≠ r) (hneg : D.coeff u s < 0) :
+      D.ratio s r < D.ratio s u := by
     have hnonzero : liftDictionary y u ≠ 0 := by
       obtain ⟨⟨j, c⟩, rfl⟩ := (endpointBasicVariableEquiv n).surjective u
       have hc := (endpointBasicVariable_mem_basis_iff j c).mp hu
@@ -214,17 +213,17 @@ theorem ratioTest_pivots_to_neighbor (hN : N < 2 ^ n) {s : Fin (n + n)}
     have hfeas := (liftDictionary_mem_feasibleSet_iff hD _).mpr hy.mem_extremePoints.2.1
     have hpos := ((D.mem_feasibleSet.mp hfeas).2 u).lt_of_ne hnonzero.symm
     rw [hvalue u hu] at hpos
-    change (0 : K) < D.rhs u + t * frontierCoeff D u s at hpos
+    change (0 : K) < D.rhs u + t * D.coeff u s at hpos
     rw [hratio]
     exact (lt_div_iff₀ (neg_pos.mpr hneg)).mpr (by linarith only [hpos])
-  have hleave := (frontier_blandLeaving_eq_some_iff D).mpr ⟨hr, hcoeff, fun u hu hneg => by
+  have hleave := D.blandLeaving_eq_some_iff.mpr ⟨hr, hcoeff, fun u hu hneg => by
     rcases eq_or_ne u r with rfl | hne
     · rfl
     · exact (hstrict u hu hne hneg).le, fun u hu hneg heq => by
     by_contra! hlt
     exact (hstrict u hu hlt.ne hneg).ne heq.symm⟩
   refine ⟨hleave, hratio.symm ▸ ht, hstrict, ?_⟩
-  rw [frontier_dictionaryPoint_pivot hr hs hcoeff.ne, hratio]
+  rw [dictionaryPoint_pivot hr hs hcoeff.ne, hratio]
   exact hline.symm
 
 /-- Each geometric gradient in dictionary units is the reduced cost, divided

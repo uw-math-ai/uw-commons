@@ -364,3 +364,27 @@ theorem coordinateFace_subset_iff_undeformed (hε₀ : 0 ≤ ε) (hε : ε < 1 /
   rw [coordinateFace_subset_iff hε₀ hε, coordinateFace_subset_iff (ε := (0 : K)) le_rfl (by norm_num)]
 
 end UWCommons.KleeMinty.DeformedCube
+
+namespace UWCommons.KleeMinty.DeformedCube
+
+variable {K : Type*} [Field K] [LinearOrder K]
+variable {n : ℕ} {ε : K}
+
+/-- Membership in a single bound face before identifying the polyhedron with the
+recursive feasible region. This algebraic form does not require an ordered-ring
+compatibility instance. -/
+theorem mem_singleBoundFace_iff_polyhedron {x : Fin n → K} {i : Fin n} {b : Bool} :
+    x ∈ singleBoundFace ε (i, b) ↔
+      x ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold ∧
+        x i = if b then 1 - lowerBound ε i x else lowerBound ε i x := by
+  unfold singleBoundFace coordinateFace faceByBounds UWCommons.ConvexGeometry.tightFace
+  change (x ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold ∧ _) ↔ _
+  have hspec : specifiedBounds (Function.update (fun _ : Fin n => none) i (some b)) = {(i, b)} := by
+    ext ⟨k, c⟩
+    by_cases hki : k = i
+    · subst k
+      simp [eq_comm]
+    · simp [specifiedBounds, hki]
+  rw [hspec, singleton_subset_iff, mem_activeSet_iff_bound]
+
+end UWCommons.KleeMinty.DeformedCube

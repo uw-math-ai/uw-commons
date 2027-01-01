@@ -35,11 +35,6 @@ def dictionaryRayPoint (D : Dictionary (Fin (n + n)) K) (s : Fin (n + n)) (t : K
     Fin n → K :=
   dictionaryPoint D + t • projectDictionary n (D.ray s)
 
-/-! Stable name used by the public normalized pivot specification. -/
-
-abbrev frontierDictionaryRayPoint (D : Dictionary (Fin (n + n)) K) (s : Fin (n + n)) (t : K) :
-    Fin n → K := dictionaryRayPoint D s t
-
 @[simp] theorem dictionaryRayPoint_zero (D : Dictionary (Fin (n + n)) K) (s : Fin (n + n)) :
     dictionaryRayPoint D s 0 = dictionaryPoint D := by
   simp [dictionaryRayPoint]
@@ -193,9 +188,6 @@ At a zero denominator the totalized quotient is zero. -/
 @[expose] def nonbasicGradient (D : Dictionary (Fin (n + n)) K)
     (i : Fin n) (s : Fin (n + n)) (y : Fin n → K) : K :=
   (y i - dictionaryPoint D i) / liftDictionary y s
-
-abbrev frontierNonbasicGradient (D : Dictionary (Fin (n + n)) K)
-    (i : Fin n) (s : Fin (n + n)) (y : Fin n → K) : K := nonbasicGradient D i s y
 
 theorem nonbasicGradient_eq_zero_of_lift_eq_zero (D : Dictionary (Fin (n + n)) K)
     (i : Fin n) (s : Fin (n + n)) {y : Fin n → K} (hy : liftDictionary y s = 0) :

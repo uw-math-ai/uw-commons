@@ -22,11 +22,6 @@ structure SimpleRealPolytope {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 /-! The class used by Klee and Minty is the full-dimensional, facet-counted
 version of PaperLib's reusable `Convex.IsSimplePolytope` predicate. -/
 
-theorem SimpleRealPolytope.isSimplePolytope {E : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {P : Set E} {m : ℕ} (h : SimpleRealPolytope P m) : Convex.IsSimplePolytope P := by
-  exact h.paperlib
-
 /-- Full dimensionality turns PaperLib's intrinsic facet count into the ambient count used by
 Klee and Minty's class `(d, m)`. -/
 theorem SimpleRealPolytope.vertexFacetCount {E : Type*}

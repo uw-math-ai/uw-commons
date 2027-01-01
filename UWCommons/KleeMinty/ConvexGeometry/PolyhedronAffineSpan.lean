@@ -10,7 +10,7 @@ import UWCommons.KleeMinty.Parameters
 # Full dimensionality of the normalized cube
 
 The normalized cube's full-dimensionality theorem lives in the canonical
-`ConvexGeometry` namespace.  Keeping the geometric statement here avoids a
+`ConvexGeometry` namespace. Keeping the geometric statement here avoids a
 second top-level compatibility module for the same result.
 -/
 
@@ -18,7 +18,9 @@ public section
 
 open Set
 
-namespace UWCommons.KleeMinty.DeformedCube
+namespace UWCommons.ConvexGeometry
+
+open UWCommons.KleeMinty.DeformedCube
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {ε : K} {n : ℕ}
 
@@ -38,4 +40,4 @@ theorem affineSpan_feasibleSet_eq_top (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
   have he := (mem_activeSet_parameterPoint_iff hε₀ hε ht i b).mp hib
   cases b <;> norm_num [t, endpointParameter] at he
 
-end UWCommons.KleeMinty.DeformedCube
+end UWCommons.ConvexGeometry

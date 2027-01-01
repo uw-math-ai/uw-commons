@@ -18,7 +18,20 @@ namespace UWCommons.KleeMinty.DeformedCube
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {n : ℕ} {ε : K} {w : Fin n → K}
 
-/-- Intersecting the zero set of a scaled variable with the cube gives its bound face. -/
+/-- Intersecting the zero set of a scaled variable with the ambient polyhedron
+already gives its bound face. The statement is algebraic and uses no ordered-ring
+compatibility assumption. -/
+theorem scaledFacetVariable_zero_face_polyhedron {K : Type*} [Field K] [LinearOrder K]
+    {n : ℕ} {ε : K} {w : Fin n → K} (j : Fin n × Bool) (hw : w j.1 ≠ 0) :
+    {x ∈ TauCeti.polyhedron (constraintNormal ε) constraintThreshold |
+      scaledFacetVariable ε w (facetIndex n j) x = 0} = singleBoundFace ε j := by
+  rcases j with ⟨i, b⟩
+  ext x
+  rw [mem_ofPred_eq, mem_singleBoundFace_iff_polyhedron,
+    scaledFacetVariable_eq_zero_iff _ _ _ hw]
+
+/-- Intersecting the zero set of a scaled variable with the feasible cube gives
+its bound face. -/
 theorem scaledFacetVariable_zero_face (j : Fin n × Bool) (hw : w j.1 ≠ 0) :
     {x ∈ feasibleSet ε n | scaledFacetVariable ε w (facetIndex n j) x = 0} = singleBoundFace ε j := by
   rcases j with ⟨i, b⟩

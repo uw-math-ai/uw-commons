@@ -105,11 +105,11 @@ theorem two_pow_sub_one_mem_realSimplexPathLengths (d : ℕ) (hd : 0 < d) :
     (two_pow_sub_one_mem_realSymmetricSimplexPathLengths d hd)
 
 /-- Klee–Minty (36) in the paper's class-height notation,
-`2 ^ d - 1 ≤ Ξ(d, 2d)` for every positive dimension `d`. The length set
-allows ties as in the ordinary rule on pp. 171–172. For the unambiguous rule,
-`real_symmetric_simplex_path_lower_bound` supplies a completed strict run
-between global extrema, and `two_pow_sub_one_le_realSymmetricSimplexHeight`
-gives the bound even with the strict reversal requirement. -/
+`2 ^ d - 1 ≤ Ξ(d, 2d)` for every positive dimension `d`. The Lean `Ξ`
+length set allows ties and finite prefixes, as in the ordinary rule on
+pp. 171–172. The separate symmetric-height theorem records the strict rule
+in both directions, with the completed run between global extrema supplied
+by `real_symmetric_simplex_path_lower_bound`. -/
 theorem two_pow_sub_one_le_realSimplexHeight (d : ℕ) (hd : 0 < d) :
     2 ^ d - 1 ≤ realSimplexHeight d (2 * d) := by
   have h := two_pow_sub_one_mem_realSimplexPathLengths d hd

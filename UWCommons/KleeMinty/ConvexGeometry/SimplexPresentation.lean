@@ -48,7 +48,7 @@ structure SimplexPresentation [Module.Finite K E] [Finite ι] (P : Set E)
 
 section SimplePresentation
 
-variable [Module.Finite K E] [Finite ι]
+variable [Module.Finite K E] [Fintype ι]
 
 /-- A facet is the zero set of exactly one presentation variable. -/
 theorem SimplexPresentation.isFacetOf_iff_existsUnique (hP : SimplexPresentation P facetVar)
@@ -131,7 +131,6 @@ theorem SimplexPresentation.activeLinear_bijective (hP : SimplexPresentation P f
   let A := {u : ι | facetVar u a = 0}
   let L : (E) →ₗ[K] (A → K) := LinearMap.pi fun u => (facetVar u).linear
   have hinj : Function.Injective L := activeLinear_injective hP.presentation ha
-  let : Fintype A := Fintype.ofFinite _
   have hdim : Module.finrank K (E) = Module.finrank K (A → K) := by
     rw [Module.finrank_pi, ← Nat.card_eq_fintype_card, Nat.card_coe_set_eq]
     exact (hP.ncard_vanishing ha).symm
@@ -256,10 +255,8 @@ variables there. The expansion holds on the whole ambient space. -/
 theorem SimplexPresentation.existsUnique_nonbasicObjective
     (hP : SimplexPresentation P facetVar) {a : E} (ha : a ∈ P.extremePoints K)
     (objective : (E) →ᵃ[K] K) :
-    letI : Fintype ι := Fintype.ofFinite ι
     let A := {u : ι // facetVar u a = 0}
     ∃! γ : A → K, ∀ x, objective x = objective a + ∑ u : A, γ u * facetVar u.val x := by
-  let : Fintype ι := Fintype.ofFinite ι
   classical
   let A := {u : ι // facetVar u a = 0}
   let e : E ≃ₗ[K] (A → K) :=
@@ -293,12 +290,9 @@ per unit increase along the edge. Its denominator is strictly positive. -/
 theorem SimplexPresentation.nonbasicObjective_coeff_of_adjacent
     (hP : SimplexPresentation P facetVar) {a b : E} (hab : SegmentAdjacent K P a b)
     (objective : (E) →ᵃ[K] K) {γ : {u : ι // facetVar u a = 0} → K}
-    (hγ : letI : Fintype ι := Fintype.ofFinite ι
-      ∀ x, objective x = objective a + ∑ u, γ u * facetVar u.val x)
+    (hγ : ∀ x, objective x = objective a + ∑ u, γ u * facetVar u.val x)
     {i : ι} (hiₐ : facetVar i a = 0) (hiᵦ : 0 < facetVar i b) :
-    letI : Fintype ι := Fintype.ofFinite ι
     γ ⟨i, hiₐ⟩ = (objective b - objective a) / facetVar i b := by
-  let : Fintype ι := Fintype.ofFinite ι
   classical
   obtain ⟨j, _, huniq⟩ := hP.existsUnique_enteringVariable hab
   have hi := huniq i ⟨hiₐ, hiᵦ⟩
