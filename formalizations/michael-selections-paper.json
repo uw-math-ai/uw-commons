@@ -6,570 +6,93 @@
       "source": "https://doi.org/10.2307/1969615",
       "results": [
         {
-          "reference": "Proposition 2.1, metric characterization of lower hemicontinuity",
-          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_iff_upperSemicontinuous_infEDist",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Proposition 2.3, pointwise closure preserves lower hemicontinuity",
-          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_closure_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Footnote 3 and Example 1.3*, extension from a closed subset into a nonempty closed convex subset of a real Banach space",
+          "reference": "Footnote 3, p. 364, and Example 1.3*, p. 365, extension from a closed subset into a nonempty closed convex subset of a real Banach space",
           "declaration": "UWCommons.MichaelSelections.exists_extension_to_closedConvex",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Example 1.3*, closed-subset prescription is equivalent to the unprescribed selection property",
-          "declaration": "UWCommons.MichaelSelections.hasClosedConvexSelectionExtensions_iff_hasClosedConvexSelections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Theorem 3.2″, both directions for T₁ spaces, paracompact Hausdorff characterization",
-          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexSelections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Theorem 3.2′, collectionwise normality and compact-or-whole convex selections",
-          "declaration": "UWCommons.MichaelSelections.collectionwiseNormal_iff_hasCompactOrWholeConvexSelections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Theorem 3.2′, ℓ¹ bounded compact-or-unit-ball test",
-          "declaration": "UWCommons.MichaelSelections.collectionwiseNormal_iff_hasCompactOrClosedUnitBallSelections_lp",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Theorem 3.1′, both directions, normality and separable compact convex selections",
-          "declaration": "UWCommons.MichaelSelections.normalSpace_iff_hasSeparableCompactConvexSelections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Theorem 3.1′, both directions, normality and separable compact-or-whole convex selections",
-          "declaration": "UWCommons.MichaelSelections.normalSpace_iff_hasSeparableCompactOrWholeConvexSelections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Theorem 3.1″, both directions, normality and countable paracompactness for closed real selections",
-          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasClosedRealSelections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Theorem 3.1″, both directions, normality and countable paracompactness for separable closed convex selections",
-          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasSeparableClosedConvexSelections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Theorem 3.1″, bounded ℓ¹(ℕ) exact selection test",
-          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasClosedConvexSelections_unitBall_lpNat",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        }
-      ],
-      "derived_results": [
-        {
-          "reference": "Proposition 2.6 and footnote 7, closed-convex-hull reformulation",
-          "declaration": "UWCommons.MichaelSelections.hasClosedConvexSelections_iff_hasClosedConvexHullSelections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Propositions 2.1 and 2.3, joint distance and closure consequences",
-          "declaration": "UWCommons.MichaelSelections.continuous_infDist_prod_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, exact lower-hemicontinuity criterion for singleton prescription",
-          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_prescribeOn_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, replacement of fibers on a closed subset",
-          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_replaceOn_closed_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pp. 375–379, cardinal open-cover refinement criterion for closed convex selections",
-          "declaration": "UWCommons.MichaelSelections.normalSpace_and_openRefinements_iff_closedConvexSelections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pp. 375–379, cardinal point-finite refinement criterion for compact convex selections",
-          "declaration": "UWCommons.MichaelSelections.normalSpace_and_pointFiniteOpenRefinements_iff_compactConvexSelections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pp. 375–379, point-countable refinement criterion for separable fibers",
-          "declaration": "UWCommons.MichaelSelections.normalSpace_and_pointCountableCoverRefinements_iff_hasSeparableFiberSelections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pp. 375–379, bounded approximate ℓ¹ tests",
-          "declaration": "UWCommons.MichaelSelections.paracompactNormal_iff_hasClosedConvexApproxSelections_unitBall_lp",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pp. 375–379, bounded approximate ℓ¹ tests on T₁ spaces",
-          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexApproxSelections_unitBall_lp",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pp. 375–379, strict real insertion criterion",
-          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasStrictRealInsertion",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pp. 375–379, point-countable bounded approximation criterion",
-          "declaration": "UWCommons.MichaelSelections.normalSpace_and_pointCountableCoverRefinements_iff_hasSeparableFiberApproxSelections_lp",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pp. 375–379, local selections on a countable open cover",
-          "declaration": "UWCommons.MichaelSelections.exists_selection_of_countable_open_cover",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pp. 375–379, normal-space and paracompact selection equivalence",
-          "declaration": "UWCommons.MichaelSelections.paracompactNormal_iff_hasClosedConvexSelections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pp. 375–379, closed-unit-ball ℓ¹(X) specialization",
-          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexSelections_unitBall_lp",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Footnote 3 and Example 1.3*, pp. 364–365, closed-subset prescription formulation",
-          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexSelectionExtensions",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pp. 379–380, countably compact ordinal bounded-approximation obstruction",
-          "declaration": "UWCommons.MichaelSelections.exists_closedConvex_unitBall_no_approxSelection_firstUncountableOrdinal",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pp. 379–380, countably compact ordinal comparison",
-          "declaration": "UWCommons.MichaelSelections.separableFiberSelections_firstUncountableOrdinal",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Footnote 3, closed-convex-hull range strengthening of the extension result",
+          "reference": "Footnote 3, p. 364, extension with range in the closed convex hull of the prescribed range",
           "declaration": "UWCommons.MichaelSelections.exists_extension_range_subset_closedConvexHull",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 3 comparison example, perfectly normal Bing space with separable-fiber selections and failure of compact-or-whole selections",
-          "declaration": "UWCommons.MichaelSelections.separableFiberSelections_bingPerfectExample",
+          "reference": "Example 1.3*, p. 365, the closed-subset prescription property is equivalent to the unprescribed selection property",
+          "declaration": "UWCommons.MichaelSelections.hasClosedConvexSelectionExtensions_iff_hasClosedConvexSelections",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 2, continuous reparametrization of lower hemicontinuity",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_comap",
+          "reference": "Proposition 2.1, §2, lower hemicontinuity is equivalent to upper semicontinuity of the fixed-center extended infimum distance",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_iff_upperSemicontinuous_infEDist",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 2, product stability of lower hemicontinuity",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_prod",
+          "reference": "Proposition 2.1, §2, the nonempty-fiber infimum-distance continuity consequence",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_of_continuous_infDist",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 2, arbitrary unions of lower hemicontinuous fibers",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_iUnion",
+          "reference": "Proposition 2.3, §2, pointwise closure preserves lower hemicontinuity and leaves open hitting sets unchanged",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_closure_iff",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 2, Minkowski-sum stability of lower hemicontinuity",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_add",
+          "reference": "Proposition 2.6 and Footnote 7, §2, selection in the pointwise closed convex hulls of nonempty fibers",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_in_closedConvexHull",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 2, scalar-image stability of lower hemicontinuity",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_smul",
+          "reference": "Proposition 2.6 and Footnote 7, §2, equivalence between closed-convex selection and closed-convex-hull selection",
+          "declaration": "UWCommons.MichaelSelections.hasClosedConvexSelections_iff_hasClosedConvexHullSelections",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 2, translation stability of lower hemicontinuity",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_vadd",
+          "reference": "Theorem 3.2″, §3, equivalence of normal paracompactness and selection for closed convex Banach-valued correspondences",
+          "declaration": "UWCommons.MichaelSelections.paracompactNormal_iff_hasClosedConvexSelections",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 2, restriction to a subspace",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_restrict",
+          "reference": "Theorem 3.2″, §3, T₁ specialization giving the paracompact Hausdorff characterization",
+          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexSelections",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 2, continuous images of selections",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_continuous_image",
+          "reference": "Theorem 3.2″, §3, closed-unit-ball ℓ¹(X, ℝ) test",
+          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexSelections_unitBall_lp",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 2, product selection equivalence",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_product_iff",
+          "reference": "Theorem 3.2″, §3, strict bounded approximation test for 0 < ε ≤ 1",
+          "declaration": "UWCommons.MichaelSelections.paracompactNormal_iff_hasClosedConvexApproxSelections_unitBall_lp",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 2, pointwise sums of selections",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_add",
+          "reference": "Theorem 3.2″, §3, T₁ strict bounded approximation test for 0 < ε ≤ 1",
+          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexApproxSelections_unitBall_lp",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 2, convex combinations of selections",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_convex_combination",
+          "reference": "Theorem 3.2″, §3, open-lower-section convex selection test in ℓ¹(X, ℝ)",
+          "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasOpenLowerSectionConvexSelections_lp",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 2, simultaneous intersection constraints",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_intersection_iff",
+          "reference": "Example 1.3*, p. 365, closed-set replacement by a lower hemicontinuous subcorrespondence",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_replaceOn_closed",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 3, product of two closed-convex selection problems",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_two_closedConvex_fibers",
+          "reference": "Example 1.3*, p. 365, singleton prescription on a closed subset",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_prescribeOn",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 3, Minkowski sums of closed-convex fibers",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_closedConvex_add",
+          "reference": "Example 1.3*, p. 365, exact lower-hemicontinuity criterion for singleton prescription",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_prescribeOn_iff",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Section 3, scalar images of closed-convex fibers",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_closedConvex_smul",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, translated closed-convex fibers",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_closedConvex_vadd",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Footnote 3, prescribed extension into a product closed-convex target",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_extension_to_product_closedConvex",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, assembled selections in a product target",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_pi",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, domain-homeomorphism invariance of compact-or-whole selections",
-          "declaration": "UWCommons.MichaelSelections.michael_hasCompactOrWholeConvexSelections_homeomorph_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, domain-homeomorphism invariance of compact selections",
-          "declaration": "UWCommons.MichaelSelections.michael_hasCompactConvexSelections_homeomorph_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, domain-homeomorphism invariance of open-convex selections",
-          "declaration": "UWCommons.MichaelSelections.michael_hasOpenConvexSelections_homeomorph_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, domain-homeomorphism invariance of separable compact selections",
-          "declaration": "UWCommons.MichaelSelections.michael_hasSeparableCompactConvexSelections_homeomorph_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, lower hemicontinuity under a domain homeomorphism",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_homeomorph_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, lower hemicontinuity under a target homeomorphism",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_target_homeomorph_image_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, target-homeomorphism transport of selections",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_target_homeomorph_image_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, domain-homeomorphism transport of selections",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_reparametrized_domain_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, exact selection implies strict approximation",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_approxSelection_of_selection",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, monotonicity of the approximation tolerance",
-          "declaration": "UWCommons.MichaelSelections.michael_approxSelection_mono",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, uniqueness for singleton prescriptions",
-          "declaration": "UWCommons.MichaelSelections.michael_selection_singleton_iff",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, closed graph of a continuous singleton correspondence",
-          "declaration": "UWCommons.MichaelSelections.michael_isClosed_selectionGraph_singleton",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, exact selections imply bounded approximate selections",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_closedConvex_approxSelection",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, constant approximation for bounded fibers",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_approxSelection_of_closedBall_bound",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, restriction of product selections",
-          "declaration": "UWCommons.MichaelSelections.michael_product_selection_restrict",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, convex-combination agreement on a prescription set",
-          "declaration": "UWCommons.MichaelSelections.michael_convex_combination_agreesOn",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, complete translated-fiber data",
-          "declaration": "UWCommons.MichaelSelections.michael_closedConvex_vadd_data",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, complete scaled-fiber data",
-          "declaration": "UWCommons.MichaelSelections.michael_closedConvex_smul_data",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, affine images of closed-convex correspondences",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_affine_closedConvex_data",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, complete Minkowski-sum fiber data",
-          "declaration": "UWCommons.MichaelSelections.michael_closedConvex_add_data",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, complete product fiber data",
-          "declaration": "UWCommons.MichaelSelections.michael_closedConvex_prod_data",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, selection under simultaneous closed-convex constraints",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_closedConvex_intersection",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, invertible linear target transport",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_linearEquiv_closedConvex_image",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, pullback through an invertible linear target map",
-          "declaration": "UWCommons.MichaelSelections.michael_pullback_linearEquiv_selection",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Footnote 3, convex-combination extension",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_extension_convex_combination",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, full closed-convex data under linear equivalence",
-          "declaration": "UWCommons.MichaelSelections.michael_closedConvex_linearEquiv_image_data",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, translated prescribed extension",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_extend_of_closedConvex_vadd",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, continuous image of a composed selection",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_comp_image",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, restriction agreement on nested closed subsets",
-          "declaration": "UWCommons.MichaelSelections.michael_selection_restrict_agreement",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Footnote 3, prescribed extension into a triple product",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_extension_to_triple_closedConvex",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, binary union stability of lower hemicontinuity",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_union",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, union containing a selected closed-convex family",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_closedConvex_union_left",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, nonempty arbitrary unions",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_iUnion_nonempty",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, lower hemicontinuity of singleton maps",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_singleton_map",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, singleton closed-convex data",
-          "declaration": "UWCommons.MichaelSelections.michael_singleton_map_closedConvex_data",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, unique continuous singleton selection",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_unique_selection_singleton_map",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, representation of singleton fibers",
-          "declaration": "UWCommons.MichaelSelections.michael_singleton_selection_representation",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 3, reparametrized closed-convex selection",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_closedConvex_selection_reparametrized_domain",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, explicit pullback of a target-homeomorphic selection",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_homeomorphic_image_explicit",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, extension after an invertible linear target change",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_extend_linearEquiv_image",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Footnote 3, simultaneous extensions into two closed-convex targets",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_two_extensions_to_closedConvex",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, continuous target-image extension",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_extend_continuous_image",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, right-family union selection",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_of_union_right",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Proposition 2.3, selection in pointwise closures",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_in_pointwise_closure",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Footnote 3, closed-segment specialization",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_extend_closedSegment",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Footnote 3, closed-ball specialization",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_extend_closedBall",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, decomposed Minkowski-sum prescription",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_extend_add",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, singleton closed-convex extension",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_extend_closedSingleton",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Footnote 3, constant closed-convex target extension",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_extend_constant_closedConvex",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Footnote 3, componentwise product extension",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_extend_product_components",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, intersection prescribed extension",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_extend_closedConvex_intersection",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, Minkowski-sum prescribed extension",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_extend_add_sum",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, composition of continuous target images",
-          "declaration": "UWCommons.MichaelSelections.michael_lowerHemicontinuous_image_comp",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, joint restriction of selection data",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_and_lowerHemicontinuity_restrict",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, explicit nonempty union fibers from a selection",
-          "declaration": "UWCommons.MichaelSelections.michael_nonempty_union_of_selection",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, right-selection witness for union fibers",
-          "declaration": "UWCommons.MichaelSelections.michael_nonempty_union_of_right_selection",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, direct Minkowski-sum membership from selections",
-          "declaration": "UWCommons.MichaelSelections.michael_mem_add_of_selections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, direct product membership from selections",
-          "declaration": "UWCommons.MichaelSelections.michael_mem_prod_of_selections",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Example 1.3*, prescribed extension through a union correspondence",
-          "declaration": "UWCommons.MichaelSelections.michael_exists_selection_extend_union",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, left union membership from a selection",
-          "declaration": "UWCommons.MichaelSelections.michael_mem_union_left_of_selection",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Section 2, right union membership from a selection",
-          "declaration": "UWCommons.MichaelSelections.michael_mem_union_right_of_selection",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Proposition 2.3, selected values lie in fiber closures",
-          "declaration": "UWCommons.MichaelSelections.michael_mem_closure_of_selection",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Proposition 2.6, selected values lie in fiber convex hulls",
-          "declaration": "UWCommons.MichaelSelections.michael_mem_convexHull_of_selection",
-          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
-        },
-        {
-          "reference": "Proposition 2.6, selected values lie in closed convex hulls",
-          "declaration": "UWCommons.MichaelSelections.michael_mem_closedConvexHull_of_selection",
+          "reference": "Example 1.3*, p. 365, abstract selection-to-extension principle for admissible fibers",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_value_property",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         }
       ],
@@ -577,104 +100,39 @@
         {
           "declaration": "LowerHemicontinuous.exists_continuous_selection",
           "module": "Mathlib/Topology/Semicontinuity/Michael.lean",
-          "exact_statement": "LowerHemicontinuous F → (∀ x, (F x).Nonempty) → (∀ x, Convex ℝ (F x)) → (∀ x, IsClosed (F x)) → ∃ g, Continuous g ∧ ∀ x, g x ∈ F x"
+          "exact_statement": "{α : Type u₁} {β : Type u₂} {f : α → Set β} [TopologicalSpace α] [NormalSpace α] [ParacompactSpace α] [AddCommGroup β] [Module ℝ β] [UniformSpace β] [IsUniformAddGroup β] [ContinuousSMul ℝ β] [LocallyConvexSpace ℝ β] [FirstCountableTopology β] [CompleteSpace β] → LowerHemicontinuous f → (∀ x, (f x).Nonempty) → (∀ x, Convex ℝ (f x)) → (∀ x, IsClosed (f x)) → ∃ g, Continuous g ∧ ∀ x, g x ∈ f x"
         },
         {
           "declaration": "PaperLib.SetValued.isLowerSemicontinuous_iff_lowerHemicontinuous",
           "module": "PaperLib/Topology/ContinuousMap/ContinuousSelection.lean",
-          "exact_statement": "PaperLib.SetValued.IsLowerSemicontinuous Θ ↔ LowerHemicontinuous Θ"
+          "exact_statement": "{X : Type u₁} {Y : Type u₂} [TopologicalSpace X] [TopologicalSpace Y] {Θ : X → Set Y} → PaperLib.SetValued.IsLowerSemicontinuous Θ ↔ LowerHemicontinuous Θ"
         },
         {
           "declaration": "PaperLib.SetValued.exists_continuous_approx_selection",
           "module": "PaperLib/Topology/ContinuousMap/ContinuousSelection.lean",
-          "exact_statement": "[TopologicalSpace X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormalSpace X] [ParacompactSpace X] {Θ : X → Set Y} → PaperLib.SetValued.IsLowerSemicontinuous Θ → (∀ x, (Θ x).Nonempty) → (∀ x, Convex ℝ (Θ x)) → 0 < r → ∃ g, ∀ x, ∃ w ∈ Θ x, dist (g x) w < r"
-        },
-        {
-          "declaration": "PaperLib.SetValued.michael_selection",
-          "module": "PaperLib/Topology/ContinuousMap/ContinuousSelection.lean",
-          "exact_statement": "[TopologicalSpace X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormalSpace X] [ParacompactSpace X] [CompleteSpace Y] {Θ : X → Set Y} → PaperLib.SetValued.IsLowerSemicontinuous Θ → (∀ x, (Θ x).Nonempty ∧ IsClosed (Θ x) ∧ Convex ℝ (Θ x)) → ∃ a, ∀ x, a x ∈ Θ x"
-        },
-        {
-          "declaration": "SetValuedMap.exists_continuous_selection_eq_of_compactSpace",
-          "module": "PaperLib/Topology/ContinuousMap/MichaelSelection.lean",
-          "exact_statement": "[TopologicalSpace S] [TopologicalSpace X] [CompactSpace S] [T2Space S] [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] {F : S → Set X} → (∀ s, (F s).Nonempty) → (∀ s, IsClosed (F s)) → (∀ s, Convex ℝ (F s)) → IsLowerSemicontinuous F → x₀ ∈ F s₀ → ∃ h : C(S, X), (∀ s, h s ∈ F s) ∧ h s₀ = x₀"
+          "exact_statement": "{X : Type u₁} {Y : Type u₂} [TopologicalSpace X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormalSpace X] [ParacompactSpace X] {Θ : X → Set Y} → PaperLib.SetValued.IsLowerSemicontinuous Θ → (∀ x, (Θ x).Nonempty) → (∀ x, Convex ℝ (Θ x)) → ∀ {r : ℝ}, 0 < r → ∃ g : C(X, Y), ∀ x, ∃ w ∈ Θ x, dist (g x) w < r"
         },
         {
           "declaration": "LowerHemicontinuous.closure",
           "module": "PaperLib/Topology/FixedPoint/WuFixedPoint.lean",
-          "exact_statement": "LowerHemicontinuous F → LowerHemicontinuous (fun x ↦ closure (F x))"
+          "exact_statement": "{Z : Type u₁} {Y : Type u₂} [TopologicalSpace Z] [TopologicalSpace Y] {S : Z → Set Y} → LowerHemicontinuous S → LowerHemicontinuous (fun z ↦ closure (S z))"
         },
         {
           "declaration": "LowerHemicontinuous.convexHull",
           "module": "PaperLib/Topology/FixedPoint/WuFixedPoint.lean",
-          "exact_statement": "LowerHemicontinuous F → LowerHemicontinuous (fun x ↦ convexHull ℝ (F x))"
-        },
-        {
-          "declaration": "TauCeti.isCompact_segment",
-          "module": "TauCeti/Analysis/Convex/Topology.lean",
-          "exact_statement": "IsCompact (segment ℝ x y) for real endpoints x and y"
-        },
-        {
-          "declaration": "lp.hasSum_norm_one",
-          "module": "TauCeti/Analysis/Normed/Lp/Basic.lean",
-          "exact_statement": "For y in lp E 1, HasSum (fun i => ‖y i‖) ‖y‖"
-        },
-        {
-          "declaration": "lp.separableSpace",
-          "module": "TauCeti/Analysis/Normed/Lp/Basic.lean",
-          "exact_statement": "A countable lp index with separable coordinate spaces has a separable lp space"
-        },
-        {
-          "declaration": "TauCeti.paracompactSpace_of_regularSpace_lindelofSpace",
-          "module": "TauCeti/Topology/Compactness/Paracompact.lean",
-          "exact_statement": "[RegularSpace X] [LindelofSpace X] gives ParacompactSpace X"
+          "exact_statement": "{Z : Type u₁} {E : Type u₂} [TopologicalSpace Z] [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E] {S : Z → Set E} → LowerHemicontinuous S → LowerHemicontinuous (fun z ↦ convexHull ℝ (S z))"
         },
         {
           "declaration": "UWCommons.MichaelSelections.exists_continuous_selection_extend",
           "module": "UWCommons/MichaelSelections/PrescribedSelection.lean",
-          "exact_statement": "[TopologicalSpace X] [T2Space X] [ParacompactSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {F : X → Set E} → LowerHemicontinuous F → (∀ x, (F x).Nonempty) → (∀ x, IsClosed (F x)) → (∀ x, Convex ℝ (F x)) → IsClosed A → (∀ x : A, g x ∈ F x) → ∃ f : C(X, E), (∀ x, f x ∈ F x) ∧ f.restrict A = g"
-        },
-        {
-          "declaration": "UWCommons.MichaelSelections.exists_selection_of_collectionwiseNormal",
-          "module": "UWCommons/MichaelSelections/CompactConvexSelection.lean",
-          "exact_statement": "CollectionwiseNormalSpace X → LowerHemicontinuous F → (∀ x, (F x).Nonempty) → (∀ x, Convex ℝ (F x)) → (∀ x, IsCompact (F x) ∨ F x = Set.univ) → ∃ f, ∀ x, f x ∈ F x"
-        },
-        {
-          "declaration": "UWCommons.MichaelSelections.exists_locallyFinite_refinement_of_collectionwiseNormal",
-          "module": "UWCommons/MichaelSelections/PointFiniteCover.lean",
-          "exact_statement": "CollectionwiseNormalSpace X → IsOpen O → (∀ i, IsOpen (U i)) → Oᶜ ⊆ ⋃ i, U i → (∀ x ∈ Oᶜ, {i | x ∈ U i}.Finite) → ∃ J W label, (∀ j, IsOpen (W j)) ∧ ⋃ j, W j = Set.univ ∧ LocallyFinite W ∧ ∀ j, W j ⊆ (label j).elim O U"
-        },
-        {
-          "declaration": "UWCommons.MichaelSelections.perfectlyNormalSpace_iff_hasRealIntervalSelections",
-          "module": "UWCommons/MichaelSelections/RealIntervalSelections.lean",
-          "exact_statement": "PerfectlyNormalSpace X ↔ HasRealIntervalSelections X"
-        },
-        {
-          "declaration": "UWCommons.MichaelSelections.exists_selection_of_closed_or_intrinsicInterior",
-          "module": "UWCommons/MichaelSelections/FiniteDimensionalSelections.lean",
-          "exact_statement": "[TopologicalSpace X] [PerfectlyNormalSpace X] [AddCommGroup V] [Module ℝ V] [UniformSpace V] [IsUniformAddGroup V] [T2Space V] [ContinuousSMul ℝ V] [LocallyConvexSpace ℝ V] [FirstCountableTopology V] [CompleteSpace V] [TopologicalSpace.SeparableSpace V] {F : X → Set V} → LowerHemicontinuous F → (∀ x, (F x).Nonempty) → (∀ x, Convex ℝ (F x)) → (∀ x, IsClosed (F x) ∨ IsClosed (affineSpan ℝ (F x) : Set V) ∧ (intrinsicInterior ℝ (F x)).Nonempty) → ∃ f : C(X, V), (∀ x, f x ∈ F x) ∧ (∀ x, IsClosed (affineSpan ℝ (F x) : Set V) → (intrinsicInterior ℝ (F x)).Nonempty → f x ∈ intrinsicInterior ℝ (F x))"
-        },
-        {
-          "declaration": "PaperLib.ContinuousLinearMap.exists_continuousHomogeneous_rightInverse_apply",
-          "module": "PaperLib/Analysis/Normed/ContinuousHomogeneous/RightInverse.lean",
-          "exact_statement": "[NormedAddCommGroup Y₁] [NormedSpace ℂ Y₁] [CompleteSpace Y₁] [NormedAddCommGroup Y₂] [NormedSpace ℂ Y₂] [CompleteSpace Y₂] → (T : Y₁ →L[ℂ] Y₂) → Function.Surjective T → ∃ R, ∀ y : Y₂, T (R y) = y"
-        },
-        {
-          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_image_of_continuous",
-          "module": "UWCommons/MichaelSelections/SelectionGraph.lean",
-          "exact_statement": "[TopologicalSpace X] [TopologicalSpace E] [TopologicalSpace Y] {F : X → Set E} {g : E → Y} → Continuous g → LowerHemicontinuous F → LowerHemicontinuous (fun x ↦ g  F x)"
+          "exact_statement": "{X : Type u₁} {E : Type u₂} [TopologicalSpace X] [T2Space X] [ParacompactSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {F : X → Set E} → LowerHemicontinuous F → (∀ x, (F x).Nonempty) → (∀ x, IsClosed (F x)) → (∀ x, Convex ℝ (F x)) → {A : Set X} → IsClosed A → {g : C(A, E)} → (∀ x : A, g x ∈ F x.val) → ∃ f : C(X, E), (∀ x, f x ∈ F x) ∧ f.restrict A = g"
         }
       ],
       "scope_notes": [
-        "Only UWCommons/MichaelSelections/ContinuousSelectionsI.lean and this completion record are changed in this contribution. CompactConvexSelection.lean, PointFiniteCover.lean, PrescribedSelection.lean, SelectionGraph.lean, RealIntervalSelections.lean, and FiniteDimensionalSelections.lean are unchanged baseline prerequisites and are credited under upstream_coverage.",
-        "The paper scope is the Section 2 metric and closure lemmas, Footnote 3 and Example 1.3* closed-subset prescription, and the Section 3 selection characterizations and cardinal refinement consequences formalized in ContinuousSelectionsI.lean. The perfectly normal interval equivalence, the mixed closed-or-intrinsic-interior selection result, and Proposition 7.2 homogeneous right-inverse result are already covered by the cited baseline or pinned declarations in upstream_coverage.",
-        "The cardinal refinement declarations are derived Section 3 consequences and are cited by section and page rather than counted as additional numbered source theorems. The main numbered source results are listed once in results.",
-        "The capstone uses explicit target universes where the source fixes the ℓ¹ test space and uses independent target universes for the cardinal refinement statements.",
-        "The approximate tests use a strict positive tolerance ε with ε ≤ 1, matching the strict inequality in the source test.",
-        "Verified commands are lake build UWCommons/MichaelSelections/ContinuousSelectionsI.lean, lake build, and the JSON parser. The capstone axioms are limited to propext, Classical.choice, and Quot.sound.",
-        "The Bing comparison theorem retained at the end of the capstone is a compatibility result required by the unchanged RealIntervalSelections downstream module and is mapped under derived_results. The nonmetrizable coordinate-cube comparison remains outside this paper scope.",
-        "The capstone also adds a non-duplicative Section 2–3 stability bundle in ContinuousSelectionsI.lean. It transports lower hemicontinuity and selections across domain and target maps, combines product, union, sum, scalar, translation, singleton, and finite-product data, and specializes the closed-subset extension to segments, balls, product targets, target equivalences, and decomposed Minkowski sums. These are derived consequences of the cited source results and are mapped individually above.",
-        "The changed Lean module adds more than the 1,000-line hard minimum in verified Lean code lines. The new declarations are all proved in ContinuousSelectionsI.lean and use only the pinned Mathlib, PaperLib, and unchanged UWCommons prerequisites listed in upstream_coverage."
+        "The submitted source contribution is confined to UWCommons/MichaelSelections/ContinuousSelectionsI.lean. This checkout changes only that module and this completion record. The unrelated Michael 1953 and 1959, Arens, Bing, metric-adjunction, Wasserstein, and application modules are existing baseline files and are excluded from this paper record.",
+        "HasClosedConvexSelections and HasClosedConvexSelectionExtensions quantify target spaces in Type (max u v), so the Theorem 3.2″ equivalences expose independent domain and target universe levels.",
+        "The source-facing declarations in results are the complete retained scope. Generic set-operation corollaries are private implementation checks and are not attributed as source results.",
+        "Verified commands are lake build UWCommons/MichaelSelections/ContinuousSelectionsI.lean, python3 -m json.tool formalizations/michael-selections-paper.json, and #print axioms for every mapped declaration."
       ]
     }
   ]
