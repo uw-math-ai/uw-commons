@@ -27,4 +27,11 @@ identifies which index is reached for each pivot budget. This abbreviation
 preserves the qualified name used by the normalized dictionary API. -/
 abbrev vertexDictionary (n N : ℕ) : Dictionary (Fin (n + n)) K := dict n N
 
+/-! These names are the stable dictionary handles used by the normalized
+geometric theorem. Their definitions remain local to the Chvátal adapter. -/
+
+abbrev frontierInitialDictionary (n : ℕ) : Dictionary (Fin (n + n)) K := initialDictionary n
+
+abbrev frontierVertexDictionary (n N : ℕ) : Dictionary (Fin (n + n)) K := vertexDictionary n N
+
 end UWCommons.KleeMinty.Chvatal

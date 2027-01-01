@@ -137,16 +137,6 @@ theorem SimplexPresentation.activeLinear_bijective (hP : SimplexPresentation P f
     exact (hP.ncard_vanishing ha).symm
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hinj⟩
 
-/-- The facet variables embed a presented region as the intersection of the
-nonnegative orthant with a `d`-dimensional affine subspace. The embedding
-keeps the units of the variables used in the gradient comparisons. -/
-theorem SimplexPresentation.standardForm (hP : SimplexPresentation P facetVar)
-    {a : E} (ha : a ∈ P.extremePoints K) :
-    let lift := AffineMap.pi facetVar
-    Function.Injective lift ∧ Module.finrank K lift.range.direction = Module.finrank K E ∧
-      lift '' P = {p ∈ lift.range | 0 ≤ p} :=
-  affineMap_pi_standardForm hP.presentation ha
-
 /-- Along an edge out of a simple vertex exactly one vanishing facet variable
 becomes positive. For uniqueness, a direction changing only one candidate
 would lie in the line of the edge, so it must change the other candidate too. -/

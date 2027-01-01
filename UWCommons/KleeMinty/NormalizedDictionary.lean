@@ -56,6 +56,10 @@ the scaled distances to the lower and upper coordinate bounds, respectively. -/
 def liftDictionary (y : Fin n → K) : Fin (n + n) → K :=
   withSlack (kleeMintyMatrix n) (kleeMintyRhs n) (denormalize y)
 
+/-! Stable name used by the public normalized pivot specification. -/
+
+abbrev frontierLiftDictionary (y : Fin n → K) : Fin (n + n) → K := liftDictionary y
+
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 @[simp] theorem liftDictionary_castAdd (y : Fin n → K) (i : Fin n) :
     liftDictionary y (Fin.castAdd n i) = scale i * (y i - lowerBound (1 / 10) i y) := by

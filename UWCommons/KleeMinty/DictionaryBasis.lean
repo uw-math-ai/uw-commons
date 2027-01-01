@@ -16,7 +16,7 @@ of any feasible equivalent dictionary of this size.
 
 public section
 
-open Cslib.Algorithms.Lean.Simplex
+open Cslib.Algorithms.Lean.Simplex Cslib.Algorithms.Lean.Simplex.KleeMinty
 
 namespace UWCommons.KleeMinty.Chvatal
 
@@ -29,7 +29,7 @@ variable {n N : ℕ}
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem vertexDictionary_zero (n : ℕ) :
     vertexDictionary (K := K) n 0 = initialDictionary (K := K) n :=
-  frontier_slackDictionary_kleeMinty.symm
+  slackDictionary_kleeMinty.symm
 
 /-- Each visited dictionary has the original feasible solutions and objective. -/
 theorem equivalent_vertexDictionary (hN : N < 2 ^ n) :
@@ -39,10 +39,9 @@ theorem equivalent_vertexDictionary (hN : N < 2 ^ n) :
     rw [vertexDictionary_zero]
   | succ N ih =>
     have hstep : N < 2 ^ n - 1 := by omega
-    obtain ⟨r, s, h, hp⟩ := frontier_dantzigStep_dict (K := K) hstep
+    obtain ⟨r, s, h, hp⟩ := dantzigStep_dict (K := K) hstep
     let D := vertexDictionary (K := K) n N
-    have hEquivalent := (frontier_dantzigStep_eq_pivot_spec D
-      (frontier_feasible_dict (n := n) (N := N)) h).1
+    have hEquivalent := (D.dantzigStep_eq_pivot_spec (feasible_dict (N := N)) h).1
     change D.pivot r s = vertexDictionary (K := K) n (N + 1) at hp
     rw [← hp]
     exact (ih (by omega)).trans hEquivalent

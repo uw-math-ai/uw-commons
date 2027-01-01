@@ -116,11 +116,6 @@
           "file": "UWCommons/KleeMinty/ConvexGeometry/RealFacetPresentation.lean"
         },
         {
-          "reference": "§7, pp. 170–171. Evaluating the facet variables identifies the feasible image with the nonnegative part of the d-dimensional affine range. The proof uses only the inequality presentation and an extreme point, whose active linear forms determine the ambient direction.",
-          "declaration": "UWCommons.ConvexGeometry.SimplexPresentation.standardForm",
-          "file": "UWCommons/KleeMinty/ConvexGeometry/SimplexPresentation.lean"
-        },
-        {
           "reference": "§7, p. 171. Given two extreme points, their segment is an edge if and only if exactly one variable vanishes at the first point and is strictly positive at the second.",
           "declaration": "UWCommons.ConvexGeometry.SimplexPresentation.segmentAdjacent_iff_existsUnique_enteringVariable",
           "file": "UWCommons/KleeMinty/ConvexGeometry/SimplexPresentation.lean"
@@ -151,12 +146,12 @@
           "file": "UWCommons/KleeMinty/ScaledFacetPresentation.lean"
         },
         {
-          "reference": "§7, pp. 172–173, (34). The scan gives Ψ = Φ# ∪ Λτ# and prints φ#(x) = φ(x′). Page 172 defines x′ as the segment component and x″ as the prefix component. The prefix functionals have domain ℝ^d, so the pullback is φ#(x) = φ(x″). Lean proves this pullback formula for each inherited facet variable.",
+          "reference": "§7, pp. 172–173, (34). For each inherited prefix facet variable, the pullback along the cast-successor coordinate map equals the corresponding prefix functional on the segment component.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.scaledFacetVariable_castSucc",
           "file": "UWCommons/KleeMinty/ScaledFacets.lean"
         },
         {
-          "reference": "§7, p. 173, the lifts before (31) and the two new facet variables in (34)–(35). The scan prints τα# and τ − τα#, with α#(x) = ᾱ(x′) − δω̄(x″). At the stated upper lift ᾱ(x′) = 1 − δω̄(x″), the printed upper expression equals 2τδω̄(x″). Lean uses τ(1 − δω̄(x″) − ᾱ(x′)), as prescribed by the displayed upper bound on p. 163 and the stated lift on p. 173. The zero faces of the variables are exactly the corresponding affine images of P.",
+          "reference": "§7, p. 173, the lifts before (31) and the two new facet variables in (34)–(35). The two endpoint lifts have the expected lower and upper affine facet variables, and their zero faces are the corresponding affine images of the prefix feasible set.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.image_endpointLift_feasibleSet_eq_last_zero_face",
           "file": "UWCommons/KleeMinty/ScaledFacetFaces.lean"
         },
@@ -221,7 +216,7 @@
           "file": "UWCommons/KleeMinty/ConvexGeometry/RealSimplex.lean"
         },
         {
-          "reference": "§7, pp. 172–173, cube instance of the reflected order (31), and §8, p. 174, (36). For every positive d a simple real d-polytope with 2d facets has a Hamiltonian simplex path of length 2^d − 1, from the global minimum to the global maximum. The path is strict in both directions for opposite objectives in the same facet-variable units. The proof uses normalized_symmetricSimplexPath and the exact gradient magnitudes in abs_reflectedFacetGradient_flipChoice. The comparison (33) is proved separately.",
+          "reference": "§7, pp. 172–173, and §8, p. 174, (36). For every positive d there exist P, an affine objective, a 2d-indexed facet-variable family, and a path with Convex.IsPolytope P, HamiltonianSimplexPath, SymmetricSimplexPath, and global minimum and maximum at its endpoints. The witness is the normalized cube trajectory.",
           "declaration": "UWCommons.KleeMinty.real_symmetric_simplex_path_lower_bound",
           "file": "UWCommons/KleeMinty/RealSimplexBounds.lean"
         },
@@ -360,18 +355,34 @@
           "reference": "Chapter 4, the Klee–Minty example. Derived from Cslib Frontier's KleeMinty.dantzigEntering_dict and KleeMinty.dict_objCoeff. At every preterminal dictionary the slope of the normalized objective per unit of the actual entering variable is positive and strictly larger than those of all other nonbasic rays. This is the dictionary counterpart of Klee–Minty §7, pp. 171–172.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_strictly_maximizes_ray_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
-        },
-        {
-          "reference": "Chapter 4, the Klee–Minty example. The adapter exports feasibility of every indexed Frontier dictionary as a stable library theorem for the normalized geometric development.",
-          "declaration": "UWCommons.KleeMinty.Chvatal.frontier_dict_feasible",
-          "file": "UWCommons/KleeMinty/FrontierAdapter.lean"
-        },
-        {
-          "reference": "Chapter 4, the Klee–Minty example. The adapter exposes the Dantzig pivot specification, including equivalence, feasibility, and objective monotonicity, without exposing Frontier implementation equations to geometry clients.",
-          "declaration": "UWCommons.KleeMinty.Chvatal.frontier_dantzigStep_eq_pivot_spec",
-          "file": "UWCommons/KleeMinty/FrontierAdapter.lean"
         }
       ]
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "TauCeti",
+      "source": "https://github.com/TauCetiProject/TauCeti",
+      "revision": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+      "license": "Apache-2.0",
+      "copyright": "Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.",
+      "attribution": "Tau Ceti contributors, including TauCeti.Analysis.Convex.Extreme and TauCeti.activeSet APIs."
+    },
+    {
+      "name": "PaperLib",
+      "source": "https://github.com/google-deepmind/formal-papers",
+      "revision": "e40841e338ca701766205118b02a9f4339ceef94",
+      "license": "Apache-2.0",
+      "copyright": "Copyright (c) 2026 The PaperLib contributors. All rights reserved.",
+      "attribution": "PaperLib contributors, including PaperLib.Combinatorics.SimpleGraph.HammingSubcube."
+    },
+    {
+      "name": "cslib-frontier",
+      "source": "https://github.com/cslib-community/cslib-frontier",
+      "revision": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c",
+      "license": "Apache-2.0",
+      "copyright": "Copyright (c) 2026 Samuel Schlesinger. All rights reserved.",
+      "attribution": "Samuel Schlesinger, whose Klee–Minty simplex implementation supplies the run theorem and dictionary lemmas."
     }
   ]
 }

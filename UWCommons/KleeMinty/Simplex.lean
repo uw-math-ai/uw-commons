@@ -2,9 +2,8 @@ module
 
 public import UWCommons.KleeMinty.DictionaryEdges
 public import UWCommons.KleeMinty.DictionaryFacets
+public import UWCommons.KleeMinty.FrontierAPI
 public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
-import UWCommons.KleeMinty.FrontierEncoding
-import UWCommons.KleeMinty.ReflectedDictionary
 import UWCommons.KleeMinty.Vertices
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
 import UWCommons.KleeMinty.ScaledSimplex
@@ -78,9 +77,9 @@ structure NormalizedWorstCase (n : ℕ) : Prop where
   simple {y : Fin n → K} (hy : y ∈ (feasibleSet (1 / 10 : K) n).extremePoints K) :
     Nat.card {F : Set (Fin n → K) // IsFacet (1 / 10) F ∧ y ∈ F} = n
   run (fuel : ℕ) :
-    (initialDictionary (K := K) n).dantzigRun fuel =
-      if fuel < 2 ^ n - 1 then .outOfFuel (Chvatal.vertexDictionary (K := K) n fuel)
-      else .optimal (Chvatal.vertexDictionary (K := K) n (2 ^ n - 1))
+    (Chvatal.frontierInitialDictionary (K := K) n).dantzigRun fuel =
+      if fuel < 2 ^ n - 1 then .outOfFuel (Chvatal.frontierVertexDictionary (K := K) n fuel)
+      else .optimal (Chvatal.frontierVertexDictionary (K := K) n (2 ^ n - 1))
   start : normalizedVisit (K := K) n 0 = 0
   start_strict_minimum (i : Fin n) (hi : i.val + 1 = n) {y : Fin n → K}
       (hy : y ∈ feasibleSet (1 / 10 : K) n) (hne : y ≠ normalizedVisit (K := K) n 0) :
@@ -92,37 +91,40 @@ structure NormalizedWorstCase (n : ℕ) : Prop where
   polytope : feasibleSet (1 / 10 : K) n =
     convexHull K (range (fun i : Fin (2 ^ n) => normalizedVisit (K := K) n i))
   nonbasic_ray (k : Fin (2 ^ n)) {u : Fin (n + n)}
-      (hu : u ∉ (Chvatal.vertexDictionary (K := K) n k).basis) :
-    let D := Chvatal.vertexDictionary (K := K) n k
-    ∃! y, Adjacent (1 / 10) (normalizedVisit (K := K) n k) y ∧ 0 < liftDictionary y u ∧
-      y = dictionaryRayPoint D u (liftDictionary y u) ∧
-      ∀ t, dictionaryRayPoint D u t ∈ feasibleSet (1 / 10 : K) n ↔
-        t ∈ Icc 0 (liftDictionary y u)
+      (hu : u ∉ frontierBasis (Chvatal.frontierVertexDictionary (K := K) n k)) :
+    let D := Chvatal.frontierVertexDictionary (K := K) n k
+    ∃! y, Adjacent (1 / 10) (normalizedVisit (K := K) n k) y ∧ 0 < frontierLiftDictionary y u ∧
+      y = frontierDictionaryRayPoint D u (frontierLiftDictionary y u) ∧
+      ∀ t, frontierDictionaryRayPoint D u t ∈ feasibleSet (1 / 10 : K) n ↔
+        t ∈ Icc 0 (frontierLiftDictionary y u)
   pivot_edge {k : ℕ} (hk : k < 2 ^ n - 1) :
-    ∃ r s, (Chvatal.vertexDictionary (K := K) n k).dantzigStep = .pivot r s ∧
-      (Chvatal.vertexDictionary (K := K) n k).pivot r s = Chvatal.vertexDictionary (K := K) n (k + 1) ∧
+    ∃ r s, frontierDantzigStep (Chvatal.frontierVertexDictionary (K := K) n k) = .pivot r s ∧
+      frontierPivot (Chvatal.frontierVertexDictionary (K := K) n k) r s =
+        Chvatal.frontierVertexDictionary (K := K) n (k + 1) ∧
       Adjacent (1 / 10) (normalizedVisit (K := K) n k) (normalizedVisit (K := K) n (k + 1))
   pivot_entering {k : ℕ} (hk : k < 2 ^ n - 1) {r s : Fin (n + n)}
-      (hs : (Chvatal.vertexDictionary (K := K) n k).dantzigStep = .pivot r s) :
-    let D := Chvatal.vertexDictionary (K := K) n k
-    s ∉ D.basis ∧ 0 < D.objCoeff s ∧
-      ∀ u ∉ D.basis, u ≠ s → D.objCoeff u < D.objCoeff s
+      (hs : frontierDantzigStep (Chvatal.frontierVertexDictionary (K := K) n k) = .pivot r s) :
+    let D := Chvatal.frontierVertexDictionary (K := K) n k
+    s ∉ frontierBasis D ∧ 0 < frontierObjectiveCoefficient D s ∧
+      ∀ u ∉ frontierBasis D, u ≠ s → frontierObjectiveCoefficient D u < frontierObjectiveCoefficient D s
   pivot_ratio {k : ℕ} (hk : k < 2 ^ n - 1) {r s : Fin (n + n)}
-      (hs : (Chvatal.vertexDictionary (K := K) n k).dantzigStep = .pivot r s) :
-    let D := Chvatal.vertexDictionary (K := K) n k
-    0 < D.ratio s r ∧
-      ∀ u ∈ D.basis, u ≠ r → D.coeff u s < 0 → D.ratio s r < D.ratio s u
+      (hs : frontierDantzigStep (Chvatal.frontierVertexDictionary (K := K) n k) = .pivot r s) :
+    let D := Chvatal.frontierVertexDictionary (K := K) n k
+    0 < frontierRatio D s r ∧
+      ∀ u ∈ frontierBasis D, u ≠ r → frontierCoeff D u s < 0 → frontierRatio D s r < frontierRatio D s u
   pivot_gradient {k : ℕ} (hk : k < 2 ^ n - 1) {r s : Fin (n + n)}
-      (hs : (Chvatal.vertexDictionary (K := K) n k).dantzigStep = .pivot r s)
+      (hs : frontierDantzigStep (Chvatal.frontierVertexDictionary (K := K) n k) = .pivot r s)
       (i : Fin n) (hi : i.val + 1 = n) :
-    0 < liftDictionary (normalizedVisit (K := K) n (k + 1)) s ∧
-      0 < nonbasicGradient (Chvatal.vertexDictionary (K := K) n k) i s
+    0 < frontierLiftDictionary (normalizedVisit (K := K) n (k + 1)) s ∧
+      0 < frontierNonbasicGradient (Chvatal.frontierVertexDictionary (K := K) n k) i s
         (normalizedVisit (K := K) n (k + 1)) ∧
       ∀ ⦃y⦄, Adjacent (1 / 10) (normalizedVisit (K := K) n k) y →
         y ≠ normalizedVisit (K := K) n (k + 1) →
-        ∀ u ∉ (Chvatal.vertexDictionary (K := K) n k).basis, 0 < liftDictionary y u →
-          nonbasicGradient (Chvatal.vertexDictionary (K := K) n k) i u y <
-            nonbasicGradient (Chvatal.vertexDictionary (K := K) n k) i s (normalizedVisit (K := K) n (k + 1))
+        ∀ u ∉ frontierBasis (Chvatal.frontierVertexDictionary (K := K) n k),
+          0 < frontierLiftDictionary y u →
+          frontierNonbasicGradient (Chvatal.frontierVertexDictionary (K := K) n k) i u y <
+            frontierNonbasicGradient (Chvatal.frontierVertexDictionary (K := K) n k) i s
+              (normalizedVisit (K := K) n (k + 1))
   optimal (i : Fin n) (hi : i.val + 1 = n) :
     IsGreatest ((fun y : Fin n → K => y i) '' feasibleSet (1 / 10 : K) n) 1
   terminal (i : Fin n) (hi : i.val + 1 = n) :
