@@ -10,7 +10,9 @@ import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Tactic.FinCases
 
 /-! This module is part of the normalized Klee--Minty source mapping recorded
-in `formalizations/klee-minty-vertices.json`. -/
+in `formalizations/klee-minty-vertices.json`. The exact run equation is supplied
+by cslib-frontier's `dantzigRun_kleeMinty`; the polynomial-budget corollary is
+proved here. -/
 
 /-!
 # Polynomial pivot budgets for the Klee–Minty cube

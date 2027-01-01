@@ -3,6 +3,7 @@ module
 import UWCommons.KleeMinty.DictionaryFacets
 import UWCommons.KleeMinty.DictionaryBasis
 import UWCommons.KleeMinty.FrontierAPI
+import all CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.Pivot
 public import UWCommons.KleeMinty.ReflectedTrajectory
@@ -19,7 +20,7 @@ single coordinate choice has flipped.
 
 public section
 
-open Set Cslib.Algorithms.Lean.Simplex
+open Set Cslib.Algorithms.Lean.Simplex Cslib.Algorithms.Lean.Simplex.KleeMinty
 
 namespace UWCommons.KleeMinty.Chvatal
 
@@ -27,6 +28,44 @@ open DeformedCube
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {n N : ℕ}
+
+private theorem frontier_pair_eq {n : ℕ} (u : Fin (n + n)) :
+    pair u = variablePair u := by
+  cases u using Fin.addCases with
+  | left i => rw [variablePair_castAdd, pair, Fin.append_left, id]
+  | right i => rw [variablePair_natAdd, pair, Fin.append_right, id]
+
+private theorem frontier_bitSign_abs_eq_one (N k : ℕ) : |(bitSign N k : K)| = 1 := by
+  rw [bitSign]
+  split <;> simp
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+private theorem frontier_cost_eq {n N p : ℕ} :
+    cost (K := K) n N p = 10 ^ (n - 1 - p) * bitSign N p * bitSign N n := by
+  rfl
+
+private theorem abs_objCoeff_eq_pow {u : Fin (n + n)}
+    (hu : u ∉ (vertexDictionary (K := K) n N).basis) :
+    |(vertexDictionary (K := K) n N).objCoeff u| = 10 ^ (n - 1 - (variablePair u : ℕ)) := by
+  have hu' := fun h => hu (mem_dict_basis.mpr h)
+  rw [dict_objCoeff hu', frontier_pair_eq, frontier_cost_eq, abs_mul, abs_mul,
+    frontier_bitSign_abs_eq_one, frontier_bitSign_abs_eq_one,
+    mul_one, mul_one, abs_of_nonneg (pow_nonneg (by norm_num : (0 : K) ≤ 10) _)]
+
+/-- Distinct nonbasic variables in a Frontier Klee--Minty dictionary have
+distinct absolute reduced costs. This injectivity is the tie-breaking fact
+used to turn Dantzig's maximum reduced-cost choice into a strict comparison. -/
+theorem objCoeff_abs_injective_on_nonbasic {u v : Fin (n + n)}
+    (hu : u ∉ (vertexDictionary (K := K) n N).basis) (hv : v ∉ (vertexDictionary (K := K) n N).basis)
+    (h : |(vertexDictionary (K := K) n N).objCoeff u| = |(vertexDictionary (K := K) n N).objCoeff v|) : u = v := by
+  rw [abs_objCoeff_eq_pow hu, abs_objCoeff_eq_pow hv] at h
+  have he := (pow_right_inj₀ (by norm_num : (0 : K) < 10) (by norm_num)).mp h
+  have hp : variablePair u = variablePair v := by
+    apply Fin.ext
+    have := (variablePair u).isLt
+    have := (variablePair v).isLt
+    omega
+  rw [eq_nonbasic_endpointBasicVariable_of_notMem hu, eq_nonbasic_endpointBasicVariable_of_notMem hv, hp]
 
 theorem vertex_mem_extremePoints (hN : N < 2 ^ n) :
     vertex (K := K) n N ∈ (feasibleSet (1 / 10 : K) n).extremePoints K := by

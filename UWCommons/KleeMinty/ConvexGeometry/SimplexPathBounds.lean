@@ -11,7 +11,7 @@ public section
 namespace UWCommons.ConvexGeometry
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-variable {E ι : Type*} [AddCommGroup E] [Module K E] [Fintype ι]
+variable {E ι : Type*} [AddCommGroup E] [Module K E] [Finite ι]
 variable {length : ℕ} {P : Set E} {objective : E →ᵃ[K] K}
 variable {facetVar : ι → E →ᵃ[K] K} {path : Fin (length + 1) → E}
 variable {compare : K → K → Prop}
@@ -31,6 +31,7 @@ theorem SimplexPathWith.length_succ_le_two_pow
     (h : SimplexPathWith compare P objective facetVar path)
     (hP : ∀ x, x ∈ P ↔ ∀ u, 0 ≤ facetVar u x) :
     length + 1 ≤ 2 ^ Nat.card ι := by
+  let _ := Fintype.ofFinite ι
   classical
   simpa only [Fintype.card_fin, Fintype.card_set, Nat.card_eq_fintype_card] using
     Fintype.card_le_of_injective _ (h.injective_vanishingSets hP)

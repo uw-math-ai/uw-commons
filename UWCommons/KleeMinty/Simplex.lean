@@ -224,21 +224,6 @@ theorem dantzigStep_sweeps_edge (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
   rw [hp] at hsegment
   exact hsegment
 
-/-- Distinct nonbasic variables in a Frontier Klee--Minty dictionary have
-distinct absolute reduced costs. This injectivity is the tie-breaking fact
-used to turn Dantzig's maximum reduced-cost choice into a strict comparison. -/
-theorem objCoeff_abs_injective_on_nonbasic {u v : Fin (n + n)}
-    (hu : u ∉ (vertexDictionary (K := K) n N).basis) (hv : v ∉ (vertexDictionary (K := K) n N).basis)
-    (h : |(vertexDictionary (K := K) n N).objCoeff u| = |(vertexDictionary (K := K) n N).objCoeff v|) : u = v := by
-  rw [abs_objCoeff_eq_pow hu, abs_objCoeff_eq_pow hv] at h
-  have he := (pow_right_inj₀ (by norm_num : (0 : K) < 10) (by norm_num)).mp h
-  have hp : variablePair u = variablePair v := by
-    apply Fin.ext
-    have := (variablePair u).isLt
-    have := (variablePair v).isLt
-    omega
-  rw [eq_nonbasic_endpointBasicVariable_of_notMem hu, eq_nonbasic_endpointBasicVariable_of_notMem hv, hp]
-
 private theorem dantzigStep_strictly_maximizes_objCoeff {r s : Fin (n + n)}
     (hstep : (vertexDictionary (K := K) n N).dantzigStep = .pivot r s) :
     let D := vertexDictionary (K := K) n N

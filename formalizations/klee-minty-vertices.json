@@ -272,7 +272,7 @@
           "file": "UWCommons/KleeMinty/HeightGrowth.lean"
         },
         {
-          "reference": "§1, p. 159, and §8, pp. 174–175. No polynomial in the two standard-form size parameters bounds the number of pivots. A positive-dimensional Chvátal instance has pivot count above each given polynomial evaluated at its row and variable counts.",
+          "reference": "§1, p. 159, and §8, pp. 174–175. No polynomial in the two standard-form size parameters bounds the number of pivots. The exact run equation is supplied by cslib-frontier's `dantzigRun_kleeMinty`; UW Commons proves that a positive-dimensional Chvátal instance has pivot count above each given polynomial evaluated at its row and variable counts.",
           "declaration": "UWCommons.KleeMinty.bivariate_polynomial_fuel_exhausted",
           "file": "UWCommons/KleeMinty/FuelBound.lean"
         }
@@ -384,8 +384,8 @@
       "source": "https://github.com/google-deepmind/formal-papers",
       "revision": "e40841e338ca701766205118b02a9f4339ceef94",
       "license": "Apache-2.0",
-      "copyright": "Copyright (c) 2026 The PaperLib contributors. All rights reserved.",
-      "attribution": "PaperLib contributors, including PaperLib.Combinatorics.SimpleGraph.HammingSubcube."
+      "copyright": "Copyright (c) 2026 Google LLC. All rights reserved.",
+      "attribution": "Google DeepMind, the PaperLib authors, including PaperLib.Combinatorics.SimpleGraph.HammingSubcube."
     },
     {
       "name": "cslib-frontier",

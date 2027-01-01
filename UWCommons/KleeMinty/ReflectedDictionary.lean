@@ -3,6 +3,7 @@ module
 public import UWCommons.KleeMinty.ChvatalDictionary
 public import UWCommons.KleeMinty.FacetIndex
 public import UWCommons.KleeMinty.GrayCode
+import all CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 import UWCommons.KleeMinty.FrontierEncoding
 
 /-!
@@ -27,14 +28,14 @@ private theorem choices_eq_testBit_xor (i : Fin n) :
   rw [reflectedChoices, PaperLib.Nat.testBit_grayCode]
 
 private theorem choices_eq_flipped (i : Fin n) : reflectedChoices n N i = flipped N i := by
-  rw [choices_eq_testBit_xor, frontier_flipped_eq]
+  rw [choices_eq_testBit_xor]
+  simp only [Cslib.Algorithms.Lean.Simplex.KleeMinty.flipped]
 
 private theorem endpointBasicVariable_eq_var (i : Fin n) (c : Bool) :
     endpointBasicVariable i c = var i c := by
-  rw [frontier_var_eq]
   cases c
-  · exact endpointBasicVariable_false i
-  · exact endpointBasicVariable_true i
+  · simp [endpointBasicVariable_false, Cslib.Algorithms.Lean.Simplex.KleeMinty.var]
+  · simp [endpointBasicVariable_true, Cslib.Algorithms.Lean.Simplex.KleeMinty.var]
 
 /-- The Gray bit of a coordinate specifies which variable in its pair is basic. -/
 theorem endpointBasicVariable_mem_basis_iff (i : Fin n) (c : Bool) :
