@@ -129,7 +129,7 @@
         }
       ],
       "scope_notes": [
-        "The submitted source contribution is confined to UWCommons/MichaelSelections/ContinuousSelectionsI.lean. This checkout changes only that module and this completion record. The unrelated Michael 1953 and 1959, Arens, Bing, metric-adjunction, Wasserstein, and application modules are existing baseline files and are excluded from this paper record.",
+        "The submitted source contribution is confined to UWCommons/MichaelSelections/ContinuousSelectionsI.lean. Shared characterization declarations retained in that module support downstream baseline imports and are excluded from this paper mapping. ClosedAttachment.lean and LocallyFiniteClosedCover.lean receive universe-elaboration repairs required by the checkout build, and are excluded from this paper record. The unrelated Michael 1953 and 1959, Arens, Bing, metric-adjunction, Wasserstein, and application modules are excluded from this paper record.",
         "HasClosedConvexSelections and HasClosedConvexSelectionExtensions quantify target spaces in Type (max u v), so the Theorem 3.2″ equivalences expose independent domain and target universe levels.",
         "The source-facing declarations in results are the complete retained scope. Generic set-operation corollaries are private implementation checks and are not attributed as source results.",
         "Verified commands are lake build UWCommons/MichaelSelections/ContinuousSelectionsI.lean, python3 -m json.tool formalizations/michael-selections-paper.json, and #print axioms for every mapped declaration."
