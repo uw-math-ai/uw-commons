@@ -4,6 +4,9 @@ public import Mathlib.Analysis.Convex.Extreme
 public import PaperLib.Analysis.PolyhedralBanach.PolytopeSkeleton
 public import PaperLib.Analysis.PolyhedralBanach.Skeleton
 
+/- `Convex.isEdge_segment_iff` from PaperLib's Skeleton module identifies
+   the segment-face relation used by `SegmentAdjacent.isAdjacentVertex_iff`. -/
+
 /-! # Adjacency by segment faces -/
 
 public section

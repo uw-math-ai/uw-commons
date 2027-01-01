@@ -25,7 +25,7 @@ open DeformedCube
 /-- The actual basic solution satisfies the endpoint bound encoded by each Gray bit. -/
 theorem vertex_eq_endpointPoint (hN : N < 2 ^ n) :
     vertex (K := K) n N = endpointPointOver (1 / 10 : K) (reflectedChoices n N) := by
-  have hD := equivalent_vertexDictionary (K := K) hN
+  have hD := equivalent_indexedDictionary (K := K) hN
   apply eq_endpointPoint_of_eq_bound
   intro i
   cases h : reflectedChoices n N i

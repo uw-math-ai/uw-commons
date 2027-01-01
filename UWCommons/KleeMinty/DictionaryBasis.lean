@@ -26,36 +26,36 @@ open DeformedCube
 variable {n N : ℕ}
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-theorem vertexDictionary_zero (n : ℕ) :
-    vertexDictionary (K := K) n 0 = initialDictionary (K := K) n :=
+theorem indexedDictionary_zero (n : ℕ) :
+    indexedDictionary (K := K) n 0 = initialDictionary (K := K) n :=
   slackDictionary_kleeMinty.symm
 
 /-- Each visited dictionary has the original feasible solutions and objective. -/
-theorem equivalent_vertexDictionary (hN : N < 2 ^ n) :
-    (initialDictionary (K := K) n).Equivalent (vertexDictionary (K := K) n N) := by
+theorem equivalent_indexedDictionary (hN : N < 2 ^ n) :
+    (initialDictionary (K := K) n).Equivalent (indexedDictionary (K := K) n N) := by
   induction N with
   | zero =>
-    rw [vertexDictionary_zero]
+    rw [indexedDictionary_zero]
   | succ N ih =>
     have hstep : N < 2 ^ n - 1 := by omega
     obtain ⟨r, s, h, hp⟩ := dantzigStep_dict (K := K) hstep
-    let D := vertexDictionary (K := K) n N
+    let D := indexedDictionary (K := K) n N
     have hEquivalent := (D.dantzigStep_eq_pivot_spec (feasible_dict (N := N)) h).1
-    change D.pivot r s = vertexDictionary (K := K) n (N + 1) at hp
+    change D.pivot r s = indexedDictionary (K := K) n (N + 1) at hp
     rw [← hp]
     exact (ih (by omega)).trans hEquivalent
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The Gray bit selects exactly one member of each variable pair in the basis. -/
-theorem card_vertexDictionary_basis (n N : ℕ) :
-    (vertexDictionary (K := K) n N).basis.card = n := by
+theorem card_indexedDictionary_basis (n N : ℕ) :
+    (indexedDictionary (K := K) n N).basis.card = n := by
   let basic : Fin n ↪ Fin (n + n) :=
     ⟨fun i => endpointBasicVariable i (reflectedChoices n N i), fun i j h => by
       simpa only [variablePair_endpointBasicVariable] using congrArg variablePair h⟩
-  have hbasis : (vertexDictionary (K := K) n N).basis = Finset.univ.map basic := by
+  have hbasis : (indexedDictionary (K := K) n N).basis = Finset.univ.map basic := by
     ext u
     obtain ⟨⟨i, b⟩, rfl⟩ := (endpointBasicVariableEquiv n).surjective u
-    change endpointBasicVariable i b ∈ (vertexDictionary (K := K) n N).basis ↔ _
+    change endpointBasicVariable i b ∈ (indexedDictionary (K := K) n N).basis ↔ _
     rw [endpointBasicVariable_mem_basis_iff, Finset.mem_map]
     constructor
     · intro h
@@ -71,12 +71,12 @@ theorem card_vertexDictionary_basis (n N : ℕ) :
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The slack start has one basic slack per coordinate. -/
 theorem card_initialDictionary_basis (n : ℕ) : (initialDictionary (K := K) n).basis.card = n := by
-  rw [← vertexDictionary_zero]
-  exact card_vertexDictionary_basis n 0
+  rw [← indexedDictionary_zero]
+  exact card_indexedDictionary_basis n 0
 
 /-- The basis of a feasible dictionary of size `n` equivalent to the start
 has precisely one variable in each coordinate pair. -/
-theorem existsUnique_basic_endpointVariable {D : Dictionary (Fin (n + n)) K}
+theorem existsUnique_basic_endpointVariable {D : ChvatalDictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) (hfeas : D.Feasible) (hcard : D.basis.card = n)
     (i : Fin n) : ∃! b, endpointBasicVariable i b ∈ D.basis := by
   have hexists (i : Fin n) : ∃ b, endpointBasicVariable i b ∈ D.basis := by

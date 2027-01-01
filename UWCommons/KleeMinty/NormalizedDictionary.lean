@@ -85,13 +85,13 @@ theorem withSlack_mem_initialDictionary_feasibleSet_iff (x : Fin n → K) :
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The lifted point satisfies the dictionary equations even if it lies outside the cube. -/
-theorem isSolution_liftDictionary {D : Dictionary (Fin (n + n)) K}
+theorem isSolution_liftDictionary {D : ChvatalDictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) (y : Fin n → K) :
     D.IsSolution (liftDictionary y) :=
   (hD.isSolution_iff _).mp (isSolution_withSlack _ _ _ _)
 
 /-- Projecting and lifting recovers every solution of a dictionary equivalent to the start. -/
-theorem liftDictionary_projectDictionary {D : Dictionary (Fin (n + n)) K}
+theorem liftDictionary_projectDictionary {D : ChvatalDictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) {z : Fin (n + n) → K} (hz : D.IsSolution z) :
     liftDictionary (projectDictionary n z) = z := by
   rw [projectDictionary_apply, liftDictionary, denormalize_normalize]
@@ -99,14 +99,14 @@ theorem liftDictionary_projectDictionary {D : Dictionary (Fin (n + n)) K}
 
 /-- The lifted point is nonnegative and satisfies the dictionary exactly when it is feasible
 in the normalized intervals. -/
-theorem liftDictionary_mem_feasibleSet_iff {D : Dictionary (Fin (n + n)) K}
+theorem liftDictionary_mem_feasibleSet_iff {D : ChvatalDictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) (y : Fin n → K) :
     liftDictionary y ∈ D.feasibleSet ↔ FeasibleOver (1 / 10) y := by
   rw [← (initialDictionary n).feasibleSet_eq hD, liftDictionary,
     withSlack_mem_initialDictionary_feasibleSet_iff, chvatalFeasible_iff, normalize_denormalize]
 
 /-- Projection preserves feasibility for every equivalent dictionary. -/
-theorem feasible_projectDictionary {D : Dictionary (Fin (n + n)) K}
+theorem feasible_projectDictionary {D : ChvatalDictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) {z : Fin (n + n) → K}
     (hz : z ∈ D.feasibleSet) :
     FeasibleOver (1 / 10) (projectDictionary n z) := by
@@ -115,7 +115,7 @@ theorem feasible_projectDictionary {D : Dictionary (Fin (n + n)) K}
   exact hz
 
 /-- In normalized coordinates, every equivalent dictionary parametrizes the same feasible set. -/
-theorem projectDictionary_image_feasibleSet {D : Dictionary (Fin (n + n)) K}
+theorem projectDictionary_image_feasibleSet {D : ChvatalDictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) :
     projectDictionary n '' D.feasibleSet = feasibleSet (1 / 10) n := by
   refine Set.Subset.antisymm (fun y ⟨z, hz, hzy⟩ => hzy ▸ feasible_projectDictionary hD hz) ?_
@@ -135,7 +135,7 @@ theorem liftDictionary_natAdd_eq_zero_iff (y : Fin n → K) (i : Fin n) :
 
 /-- On every solution of an equivalent dictionary, its objective is the scaled last
 normalized coordinate. -/
-theorem value_eq_scale_mul_projectDictionary_last {D : Dictionary (Fin ((n + 1) + (n + 1))) K}
+theorem value_eq_scale_mul_projectDictionary_last {D : ChvatalDictionary (Fin ((n + 1) + (n + 1))) K}
     (hD : (initialDictionary (n + 1)).Equivalent D) {z : Fin ((n + 1) + (n + 1)) → K}
     (hz : D.IsSolution z) :
     D.value z = scale n * projectDictionary (n + 1) z (Fin.last n) := by
@@ -145,11 +145,11 @@ theorem value_eq_scale_mul_projectDictionary_last {D : Dictionary (Fin ((n + 1) 
   rw [initialDictionary, value_withSlack, kleeMintyObj_eq_scale_mul_last]
 
 /-- The normalized point of a feasible dictionary is the projection of its basic solution. -/
-@[expose] def dictionaryPoint (D : Dictionary (Fin (n + n)) K) : Fin n → K :=
+@[expose] def dictionaryPoint (D : ChvatalDictionary (Fin (n + n)) K) : Fin n → K :=
   projectDictionary n D.basicSolution
 
 /-- The normalized basic point of the dictionary with index `N`. -/
-@[expose] def Chvatal.vertex (n N : ℕ) : Fin n → K := dictionaryPoint (vertexDictionary (K := K) n N)
+@[expose] def Chvatal.vertex (n N : ℕ) : Fin n → K := dictionaryPoint (indexedDictionary (K := K) n N)
 
 /-- The normalized basic point returned by Frontier's `runWith dantzigStep`
 from the slack dictionary with the given pivot budget. After termination it
@@ -176,7 +176,7 @@ theorem normalizedVisit_eq_vertex {k : ℕ} (hk : k < 2 ^ n) :
   rw [normalizedVisit_eq_frontier_dictionary, min_eq_left (by omega)]
   rfl
 
-theorem feasible_dictionaryPoint {D : Dictionary (Fin (n + n)) K}
+theorem feasible_dictionaryPoint {D : ChvatalDictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) (hfeas : D.Feasible) :
     FeasibleOver (1 / 10) (dictionaryPoint D) :=
   feasible_projectDictionary hD (D.mem_feasibleSet.mpr ⟨D.isSolution_basicSolution,
@@ -184,7 +184,7 @@ theorem feasible_dictionaryPoint {D : Dictionary (Fin (n + n)) K}
 
 /-- The dictionary objective constant records the value at its normalized basic point. -/
 theorem objConst_eq_scale_mul_dictionaryPoint_last
-    {D : Dictionary (Fin ((n + 1) + (n + 1))) K}
+    {D : ChvatalDictionary (Fin ((n + 1) + (n + 1))) K}
     (hD : (initialDictionary (n + 1)).Equivalent D) :
     D.objConst = scale n * dictionaryPoint D (Fin.last n) := by
   rw [← D.value_basicSolution]
@@ -192,7 +192,7 @@ theorem objConst_eq_scale_mul_dictionaryPoint_last
 
 /-- For an equivalent dictionary, a nonbasic original variable makes the lower bound tight. -/
 theorem dictionaryPoint_eq_lowerBound_of_notMem_basis
-    {D : Dictionary (Fin (n + n)) K} (hD : (initialDictionary n).Equivalent D) {i : Fin n}
+    {D : ChvatalDictionary (Fin (n + n)) K} (hD : (initialDictionary n).Equivalent D) {i : Fin n}
     (hi : Fin.castAdd n i ∉ D.basis) :
     dictionaryPoint D i = lowerBound (1 / 10) i (dictionaryPoint D) := by
   apply (liftDictionary_castAdd_eq_zero_iff _ _).mp
@@ -201,7 +201,7 @@ theorem dictionaryPoint_eq_lowerBound_of_notMem_basis
 
 /-- For an equivalent dictionary, a nonbasic upper-row slack makes the upper bound tight. -/
 theorem dictionaryPoint_eq_upperBound_of_notMem_basis
-    {D : Dictionary (Fin (n + n)) K} (hD : (initialDictionary n).Equivalent D) {i : Fin n}
+    {D : ChvatalDictionary (Fin (n + n)) K} (hD : (initialDictionary n).Equivalent D) {i : Fin n}
     (hi : Fin.natAdd n i ∉ D.basis) :
     dictionaryPoint D i = 1 - lowerBound (1 / 10) i (dictionaryPoint D) := by
   apply (liftDictionary_natAdd_eq_zero_iff _ _).mp

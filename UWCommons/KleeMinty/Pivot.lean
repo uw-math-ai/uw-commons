@@ -28,18 +28,18 @@ open Chvatal
 
 open DeformedCube
 
-variable {n : ℕ} {D : Dictionary (Fin (n + n)) K} {r s : Fin (n + n)}
+variable {n : ℕ} {D : ChvatalDictionary (Fin (n + n)) K} {r s : Fin (n + n)}
 
 /-- Move by `t` in the normalized direction associated with a nonbasic variable. -/
-def dictionaryRayPoint (D : Dictionary (Fin (n + n)) K) (s : Fin (n + n)) (t : K) :
+def dictionaryRayPoint (D : ChvatalDictionary (Fin (n + n)) K) (s : Fin (n + n)) (t : K) :
     Fin n → K :=
   dictionaryPoint D + t • projectDictionary n (D.ray s)
 
-@[simp] theorem dictionaryRayPoint_zero (D : Dictionary (Fin (n + n)) K) (s : Fin (n + n)) :
+@[simp] theorem dictionaryRayPoint_zero (D : ChvatalDictionary (Fin (n + n)) K) (s : Fin (n + n)) :
     dictionaryRayPoint D s 0 = dictionaryPoint D := by
   simp [dictionaryRayPoint]
 
-private theorem project_along_dictionaryRay (D : Dictionary (Fin (n + n)) K)
+private theorem project_along_dictionaryRay (D : ChvatalDictionary (Fin (n + n)) K)
     (s : Fin (n + n)) (t : K) :
     projectDictionary n (D.basicSolution + t • D.ray s) = dictionaryRayPoint D s t := by
   rw [map_add, map_smul, dictionaryRayPoint, dictionaryPoint]
@@ -185,11 +185,11 @@ theorem eq_dictionaryRayPoint_of_other_nonbasic_zero
 For an edge direction, `y` is a positive move along the dictionary ray of
 the nonbasic variable `s`, with all other nonbasic variables held at zero.
 At a zero denominator the totalized quotient is zero. -/
-@[expose] def nonbasicGradient (D : Dictionary (Fin (n + n)) K)
+@[expose] def nonbasicGradient (D : ChvatalDictionary (Fin (n + n)) K)
     (i : Fin n) (s : Fin (n + n)) (y : Fin n → K) : K :=
   (y i - dictionaryPoint D i) / liftDictionary y s
 
-theorem nonbasicGradient_eq_zero_of_lift_eq_zero (D : Dictionary (Fin (n + n)) K)
+theorem nonbasicGradient_eq_zero_of_lift_eq_zero (D : ChvatalDictionary (Fin (n + n)) K)
     (i : Fin n) (s : Fin (n + n)) {y : Fin n → K} (hy : liftDictionary y s = 0) :
     nonbasicGradient D i s y = 0 := by
   rw [nonbasicGradient, hy, div_zero]
@@ -205,7 +205,7 @@ theorem nonbasicGradient_eq_projected_ray (hD : (initialDictionary n).Equivalent
 /-- The normalized last-coordinate objective changes at the dictionary's reduced
 cost divided by the final coordinate's scale. -/
 theorem scaled_objective_change_along_ray
-    {D : Dictionary (Fin ((n + 1) + (n + 1))) K} {s : Fin ((n + 1) + (n + 1))}
+    {D : ChvatalDictionary (Fin ((n + 1) + (n + 1))) K} {s : Fin ((n + 1) + (n + 1))}
     (hD : (initialDictionary (n + 1)).Equivalent D) (hs : s ∉ D.basis) (t : K) :
     scale n * (dictionaryRayPoint D s t (Fin.last n) - dictionaryPoint D (Fin.last n)) =
       t * D.objCoeff s := by
@@ -218,7 +218,7 @@ theorem scaled_objective_change_along_ray
 /-- On a nonzero move along a nonbasic line, the gradient is the positively rescaled
 reduced cost, independent of the step length. -/
 theorem nonbasicGradient_dictionaryRayPoint
-    {D : Dictionary (Fin ((n + 1) + (n + 1))) K} {s : Fin ((n + 1) + (n + 1))}
+    {D : ChvatalDictionary (Fin ((n + 1) + (n + 1))) K} {s : Fin ((n + 1) + (n + 1))}
     (hD : (initialDictionary (n + 1)).Equivalent D) (hs : s ∉ D.basis) {t : K} (ht : t ≠ 0) :
     nonbasicGradient D (Fin.last n) s (dictionaryRayPoint D s t) = D.objCoeff s / scale n := by
   rw [nonbasicGradient_eq_projected_ray hD hs _ ht, eq_div_iff (scale_pos n).ne', mul_comm]

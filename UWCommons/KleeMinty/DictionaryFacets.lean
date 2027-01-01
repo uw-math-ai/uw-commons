@@ -76,7 +76,7 @@ def dictionaryAffineSpace (n : ℕ) : AffineSubspace K (Fin (n + n) → K) :=
   (dictionaryFacetMap n).range
 
 /-- Every equivalent dictionary gives the same affine space in standard form. -/
-theorem mem_dictionaryAffineSpace_iff {D : Dictionary (Fin (n + n)) K}
+theorem mem_dictionaryAffineSpace_iff {D : ChvatalDictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) (z : Fin (n + n) → K) :
     z ∈ dictionaryAffineSpace (K := K) n ↔ D.IsSolution z := by
   rw [dictionaryAffineSpace, AffineMap.mem_range]
@@ -87,7 +87,7 @@ theorem mem_dictionaryAffineSpace_iff {D : Dictionary (Fin (n + n)) K}
 /-- In the affine space of dictionary solutions the normalized cube is exactly the
 intersection with the nonnegative orthant. Each facet variable is a coordinate of
 this embedding. -/
-theorem image_dictionaryFacetMap_feasibleSet {D : Dictionary (Fin (n + n)) K}
+theorem image_dictionaryFacetMap_feasibleSet {D : ChvatalDictionary (Fin (n + n)) K}
     (hD : (initialDictionary n).Equivalent D) :
     dictionaryFacetMap (K := K) n '' feasibleSet (1 / 10 : K) n = D.feasibleSet := by
   have h := affineMap_pi_image_eq_nonnegative

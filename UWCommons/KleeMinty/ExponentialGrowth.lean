@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Filter.AtTopBot.Defs
 import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
