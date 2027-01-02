@@ -7,11 +7,10 @@ import all CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 /-!
 # Implementation shim for the pinned Frontier Klee--Minty encoding
 
-This module is the only place where UW Commons unfolds Frontier's opaque
-encoding definitions. Its public equations are re-exported by ordinary UW
-Commons imports, while the broad `import all` remains confined to this
-implementation shim. Downstream geometry uses the stable equations below
-instead of unfolding Frontier implementation names itself.
+This module contains the equations that unfold Frontier's opaque encoding
+definitions. The broad `import all` remains confined to this implementation
+shim. Downstream geometry uses the stable equations below instead of unfolding
+Frontier implementation names itself.
 -/
 
 public section

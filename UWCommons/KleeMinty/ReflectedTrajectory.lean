@@ -31,11 +31,13 @@ theorem vertex_eq_endpointPoint (hN : N < 2 ^ n) :
   cases h : reflectedChoices n N i
   · rw [ite_eq_right Bool.false_ne_true]
     apply dictionaryPoint_eq_lowerBound_of_notMem_basis hD
-    rw [← endpointBasicVariable_true i, endpointBasicVariable_mem_basis_iff, h]
+    change endpointBasicVariable i true ∉ dictionaryBasis (indexedDictionary (K := K) n N)
+    rw [endpointBasicVariable_mem_basis_iff, h]
     exact Bool.false_ne_true
   · rw [ite_eq_left rfl]
     apply dictionaryPoint_eq_upperBound_of_notMem_basis hD
-    rw [← endpointBasicVariable_false i, endpointBasicVariable_mem_basis_iff, h]
+    change endpointBasicVariable i false ∉ dictionaryBasis (indexedDictionary (K := K) n N)
+    rw [endpointBasicVariable_mem_basis_iff, h]
     exact Bool.false_ne_true.symm
 
 end Chvatal

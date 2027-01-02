@@ -1,6 +1,5 @@
 module
 
-import UWCommons.KleeMinty.FrontierImplementation
 public import UWCommons.KleeMinty.ChvatalDictionary
 public import UWCommons.KleeMinty.FacetIndex
 public import UWCommons.KleeMinty.GrayCode
@@ -39,8 +38,9 @@ private theorem endpointBasicVariable_eq_var (i : Fin n) (c : Bool) :
 
 /-- The Gray bit of a coordinate specifies which variable in its pair is basic. -/
 theorem endpointBasicVariable_mem_basis_iff (i : Fin n) (c : Bool) :
-    endpointBasicVariable i c ∈ (indexedDictionary (K := K) n N).basis ↔ reflectedChoices n N i = c := by
-  rw [endpointBasicVariable_eq_var, mem_dict_basis, choices_eq_flipped]
+    endpointBasicVariable i c ∈ dictionaryBasis (indexedDictionary (K := K) n N) ↔
+      reflectedChoices n N i = c := by
+  rw [dictionaryBasis, endpointBasicVariable_eq_var, mem_dict_basis, choices_eq_flipped]
   refine ⟨fun hb => ?_, fun hc => ?_⟩
   · by_contra hne
     have he : c = !flipped N i := Bool.eq_not_iff.mpr (Ne.symm hne)
@@ -50,7 +50,7 @@ theorem endpointBasicVariable_mem_basis_iff (i : Fin n) (c : Bool) :
 
 /-- The nonbasic member of a pair uses the complement of its Gray bit. -/
 theorem eq_nonbasic_endpointBasicVariable_of_notMem {u : Fin (n + n)}
-    (hu : u ∉ (indexedDictionary (K := K) n N).basis) :
+    (hu : u ∉ dictionaryBasis (indexedDictionary (K := K) n N)) :
     u = endpointBasicVariable (variablePair u) (!reflectedChoices n N (variablePair u)) := by
   obtain ⟨⟨i, c⟩, rfl⟩ := (endpointBasicVariableEquiv n).surjective u
   change endpointBasicVariable i c ∉ (indexedDictionary (K := K) n N).basis at hu
@@ -63,7 +63,8 @@ theorem eq_nonbasic_endpointBasicVariable_of_notMem {u : Fin (n + n)}
 /-- Any pivot between two indexed dictionaries changes endpoint choices only
 in the coordinate of the leaving variable. -/
 theorem choices_eq_off_leaving_pair {M : ℕ}
-    {r s : Fin (n + n)} (hp : (indexedDictionary (K := K) n N).pivot r s = indexedDictionary (K := K) n M)
+    {r s : Fin (n + n)}
+    (hp : dictionaryPivot (indexedDictionary (K := K) n N) r s = indexedDictionary (K := K) n M)
     {i : Fin n} (hi : i ≠ variablePair r) : reflectedChoices n N i = reflectedChoices n M i := by
   let v := endpointBasicVariable i (reflectedChoices n N i)
   have hv : v ∈ (indexedDictionary (K := K) n N).basis := (endpointBasicVariable_mem_basis_iff _ _).mpr rfl
@@ -78,9 +79,9 @@ variable [LinearOrder K] [IsStrictOrderedRing K]
 /-- Frontier's pivot in the pair of the lowest zero bit, in endpoint-variable notation. -/
 theorem dantzigStep_dict_eq_pivot_endpointVariables (hN : N < 2 ^ n) {i : Fin n}
     (hi : N.testBit i = false) (hfirst : ∀ j < (i : ℕ), N.testBit j = true) :
-    (indexedDictionary (K := K) n N).dantzigStep =
+    dictionaryStep (indexedDictionary (K := K) n N) =
       .pivot (endpointBasicVariable i (reflectedChoices n N i)) (endpointBasicVariable i (!reflectedChoices n N i)) := by
-  rw [endpointBasicVariable_eq_var, endpointBasicVariable_eq_var, choices_eq_flipped,
+  rw [dictionaryStep, endpointBasicVariable_eq_var, endpointBasicVariable_eq_var, choices_eq_flipped,
     Dictionary.dantzigStep_eq_pivot_iff]
   exact ⟨dantzigEntering_dict hN hi hfirst, blandLeaving_dict hi⟩
 

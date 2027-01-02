@@ -16,8 +16,8 @@ module that consumes them.
 
 `Chvatal.indexedDictionary` and `Chvatal.initialDictionary` are UW Commons
 names defined in `ChvatalDictionary`. Public trajectory results use
-`normalizedVisit`, `dictionaryPoint`, and the wrapper operations from
-`FrontierAdapter`, while the Frontier encoding is consumed inside the
+`normalizedVisit`, `dictionaryPoint`, and the stable dictionary operations
+from `FrontierAdapter`, while the Frontier encoding is consumed inside the
 implementation layer.
 -/
 

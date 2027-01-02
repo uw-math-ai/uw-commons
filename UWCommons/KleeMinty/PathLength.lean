@@ -2,5 +2,5 @@ module
 
 public import UWCommons.KleeMinty.ConvexGeometry.PathLength
 
-/-! Historical public compatibility import for finite strict-path counting
-lemmas. The implementation lives in `UWCommons.KleeMinty.ConvexGeometry.PathLength`. -/
+/-! Public compatibility import for finite strict-path counting
+lemmas. The declarations are provided by `UWCommons.KleeMinty.ConvexGeometry.PathLength`. -/

@@ -257,7 +257,7 @@ section Objective
 as its value at the vertex plus a linear combination of the nonbasic
 variables there. The expansion holds on the whole ambient space. -/
 theorem SimplexPresentation.existsUnique_nonbasicObjective
-    (hP : SimplexPresentation P facetVar) {a : E} (ha : a ∈ P.extremePoints K)
+    [Fintype ι] (hP : SimplexPresentation P facetVar) {a : E} (ha : a ∈ P.extremePoints K)
     (objective : (E) →ᵃ[K] K) :
     let A := {u : ι // facetVar u a = 0}
     ∃! γ : A → K, ∀ x, objective x = objective a +
@@ -294,7 +294,7 @@ theorem SimplexPresentation.existsUnique_nonbasicObjective
 /-- The coefficient of the unique entering variable is the objective gain
 per unit increase along the edge. Its denominator is strictly positive. -/
 theorem SimplexPresentation.nonbasicObjective_coeff_of_adjacent
-    (hP : SimplexPresentation P facetVar) {a b : E} (hab : SegmentAdjacent K P a b)
+    [Fintype ι] (hP : SimplexPresentation P facetVar) {a b : E} (hab : SegmentAdjacent K P a b)
     (objective : (E) →ᵃ[K] K) {γ : {u : ι // facetVar u a = 0} → K}
     (hγ : ∀ x, objective x = objective a +
       (∑ u, γ u * facetVar u.val x))

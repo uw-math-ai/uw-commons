@@ -2,5 +2,5 @@ module
 
 public import UWCommons.KleeMinty.ConvexGeometry.Polyhedron.Face
 
-/-! Historical public compatibility import for polyhedron face lemmas. The
-implementation lives in `UWCommons.KleeMinty.ConvexGeometry.Polyhedron.Face`. -/
+/-! Public compatibility import for polyhedron face lemmas. The declarations
+are provided by `UWCommons.KleeMinty.ConvexGeometry.Polyhedron.Face`. -/

@@ -40,15 +40,19 @@ def scaledFacetVariable (ε : K) (w : Fin n → K) (u : Fin (n + n)) : (Fin n �
   let j := (facetIndex n).symm u
   w j.1 • constraintSlack ε j
 
+/-- Evaluation at a facet index is the coordinate weight times its interval
+slack. -/
 theorem scaledFacetVariable_apply (w : Fin n → K) (j : Fin n × Bool) (x : Fin n → K) :
     scaledFacetVariable ε w (facetIndex n j) x = w j.1 * constraintSlack ε j x := by
   simp only [scaledFacetVariable, Equiv.symm_apply_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
 
+/-- The lower facet variable is the weighted distance from the lower bound. -/
 @[simp] theorem scaledFacetVariable_lower (w : Fin n → K) (i : Fin n) (x : Fin n → K) :
     scaledFacetVariable ε w (facetIndex n (i, false)) x = w i * (x i - lowerBound ε i x) := by
   rw [scaledFacetVariable_apply]
   simp
 
+/-- The upper facet variable is the weighted distance from the upper bound. -/
 @[simp] theorem scaledFacetVariable_upper (w : Fin n → K) (i : Fin n) (x : Fin n → K) :
     scaledFacetVariable ε w (facetIndex n (i, true)) x = w i * (1 - lowerBound ε i x - x i) := by
   rw [scaledFacetVariable_apply]
@@ -64,6 +68,8 @@ theorem scaledFacetVariable_castSucc (w : Fin (n + 1) → K) (i : Fin n) (b : Bo
       scaledFacetVariable ε (Fin.init w) (facetIndex n (i, b)) (Fin.init x) := by
   cases b <;> simp only [scaledFacetVariable_lower, scaledFacetVariable_upper, lowerBound_castSucc, Fin.init]
 
+/-- With a nonzero weight, a scaled facet variable vanishes exactly on its
+corresponding lower or upper bound. -/
 theorem scaledFacetVariable_eq_zero_iff (x : Fin n → K) (i : Fin n) (b : Bool) (hw : w i ≠ 0) :
     scaledFacetVariable ε w (facetIndex n (i, b)) x = 0 ↔
       x i = if b then 1 - lowerBound ε i x else lowerBound ε i x := by

@@ -23,10 +23,10 @@ namespace UWCommons.KleeMinty.Chvatal
 
 /-!
 The following names are the UW Commons boundary for dictionary consumers.
-They are aliases and wrappers with stable names, so trajectory statements can
-refer to the Chvátal model without importing Frontier's Klee--Minty encoding.
+They are wrappers with stable names, so trajectory statements can refer to the
+Chvátal model without exposing Frontier's record fields in their public types.
 The concrete Frontier encoding is consumed by `ChvatalDictionary`'s
-implementation and by the private implementation shim.
+implementation layer.
 -/
 
 /- The named type boundary is the stable UW Commons name for Frontier's
@@ -37,17 +37,53 @@ abbrev ChvatalDictionary (ι K : Type*) := Cslib.Algorithms.Lean.Simplex.Diction
 abbrev ChvatalEquivalent {ι K : Type*} [Field K] [Fintype ι] [DecidableEq ι]
     (D D' : ChvatalDictionary ι K) := D.Equivalent D'
 
-def dictionaryPivot {ι K : Type*} [Field K] [DecidableEq ι]
+/-- The basic-variable set exposed by the Chvátal dictionary facade. -/
+@[expose] def dictionaryBasis {ι K : Type*} (D : ChvatalDictionary ι K) : Finset ι := D.basis
+
+/-- The row coefficient exposed by the Chvátal dictionary facade. -/
+@[expose] def dictionaryCoefficient {ι K : Type*} (D : ChvatalDictionary ι K) (i j : ι) : K := D.coeff i j
+
+/-- The right-hand side exposed by the Chvátal dictionary facade. -/
+@[expose] def dictionaryRhs {ι K : Type*} (D : ChvatalDictionary ι K) (i : ι) : K := D.rhs i
+
+/-- The objective constant exposed by the Chvátal dictionary facade. -/
+@[expose] def dictionaryObjectiveConstant {ι K : Type*} (D : ChvatalDictionary ι K) : K := D.objConst
+
+/-- Feasibility exposed by the Chvátal dictionary facade. -/
+@[expose] def dictionaryFeasible {ι K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] (D : ChvatalDictionary ι K) : Prop := D.Feasible
+
+/-- The feasible set exposed by the Chvátal dictionary facade. -/
+@[expose] def dictionaryFeasibleSet {ι K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] [Fintype ι] [DecidableEq ι]
+    (D : ChvatalDictionary ι K) : Set (ι → K) := D.feasibleSet
+
+@[expose] def dictionaryPivot {ι K : Type*} [Field K] [DecidableEq ι]
     (D : ChvatalDictionary ι K) (r s : ι) : ChvatalDictionary ι K := D.pivot r s
 
-def dictionaryRatio {ι K : Type*} [Field K]
+@[expose] def dictionaryRatio {ι K : Type*} [Field K]
     (D : ChvatalDictionary ι K) (s i : ι) : K := D.ratio s i
 
-def dictionaryObjectiveCoefficient {ι K : Type*}
+@[expose] def dictionaryObjectiveCoefficient {ι K : Type*}
     (D : ChvatalDictionary ι K) (i : ι) : K := D.objCoeff i
 
-def dictionaryStep {ι K : Type*} [Fintype ι] [LinearOrder ι] [Field K]
+@[expose] def dictionaryStep {ι K : Type*} [Fintype ι] [LinearOrder ι] [Field K]
     [LinearOrder K] [IsStrictOrderedRing K] (D : ChvatalDictionary ι K) : Step ι :=
   D.dantzigStep
+
+/-- The Bland ratio-test choice exposed by the Chvátal dictionary facade. -/
+@[expose] def dictionaryLeaving {ι K : Type*} [Fintype ι] [LinearOrder ι] [Field K]
+    [LinearOrder K] [IsStrictOrderedRing K] (D : ChvatalDictionary ι K) (s : ι) : Option ι :=
+  D.blandLeaving s
+
+/-- The finite-fuel Dantzig run exposed by the Chvátal dictionary facade. -/
+@[expose] def dictionaryRun {ι K : Type*} [Fintype ι] [LinearOrder ι] [Field K]
+    [LinearOrder K] [IsStrictOrderedRing K] (D : ChvatalDictionary ι K) (fuel : ℕ) :
+    Outcome ι K := D.dantzigRun fuel
+
+/-- The basic solution exposed by the Chvátal dictionary facade. -/
+@[expose] def dictionaryBasicSolution {ι K : Type*} [Field K] [DecidableEq ι]
+    (D : ChvatalDictionary ι K) (i : ι) : K :=
+  D.basicSolution i
 
 end UWCommons.KleeMinty.Chvatal
