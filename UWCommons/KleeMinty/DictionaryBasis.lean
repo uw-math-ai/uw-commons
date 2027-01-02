@@ -48,14 +48,14 @@ theorem equivalent_indexedDictionary (hN : N < 2 ^ n) :
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The Gray bit selects exactly one member of each variable pair in the basis. -/
 theorem card_indexedDictionary_basis (n N : ℕ) :
-    (dictionaryBasis (indexedDictionary (K := K) n N)).card = n := by
+    ((indexedDictionary (K := K) n N).basis).card = n := by
   let basic : Fin n ↪ Fin (n + n) :=
     ⟨fun i => endpointBasicVariable i (reflectedChoices n N i), fun i j h => by
       simpa only [variablePair_endpointBasicVariable] using congrArg variablePair h⟩
-  have hbasis : dictionaryBasis (indexedDictionary (K := K) n N) = Finset.univ.map basic := by
+  have hbasis : (indexedDictionary (K := K) n N).basis = Finset.univ.map basic := by
     ext u
     obtain ⟨⟨i, b⟩, rfl⟩ := (endpointBasicVariableEquiv n).surjective u
-    change endpointBasicVariable i b ∈ dictionaryBasis (indexedDictionary (K := K) n N) ↔ _
+    change endpointBasicVariable i b ∈ (indexedDictionary (K := K) n N).basis ↔ _
     rw [endpointBasicVariable_mem_basis_iff, Finset.mem_map]
     constructor
     · intro h
@@ -71,20 +71,18 @@ theorem card_indexedDictionary_basis (n N : ℕ) :
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The slack start has one basic slack per coordinate. -/
 theorem card_initialDictionary_basis (n : ℕ) :
-    (dictionaryBasis (initialDictionary (K := K) n)).card = n := by
-  rw [dictionaryBasis, ← indexedDictionary_zero]
+    ((initialDictionary (K := K) n).basis).card = n := by
+  rw [← indexedDictionary_zero]
   exact card_indexedDictionary_basis n 0
 
 /-- The basis of a feasible dictionary of size `n` equivalent to the start
 has precisely one variable in each coordinate pair. -/
 theorem existsUnique_basic_endpointVariable {D : ChvatalDictionary (Fin (n + n)) K}
-    (hD : ChvatalEquivalent (initialDictionary n) D) (hfeas : dictionaryFeasible D)
-    (hcard : (dictionaryBasis D).card = n)
-    (i : Fin n) : ∃! b, endpointBasicVariable i b ∈ dictionaryBasis D := by
-  have hfeas' : D.Feasible := by
-    simpa only [dictionaryFeasible] using hfeas
-  have hcard' : D.basis.card = n := by
-    simpa only [dictionaryBasis] using hcard
+    (hD : ChvatalEquivalent (initialDictionary n) D) (hfeas : D.Feasible)
+    (hcard : (D.basis).card = n)
+    (i : Fin n) : ∃! b, endpointBasicVariable i b ∈ D.basis := by
+  have hfeas' : D.Feasible := hfeas
+  have hcard' : D.basis.card = n := hcard
   have hexists (i : Fin n) : ∃ b, endpointBasicVariable i b ∈ D.basis := by
     by_cases h : Fin.castAdd n i ∈ D.basis
     · exact ⟨true, (endpointBasicVariable_true i).symm ▸ h⟩

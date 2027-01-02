@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.Data.Set.Card
-import Mathlib.Data.Fintype.BigOperators
 public import UWCommons.KleeMinty.Convex
 import UWCommons.KleeMinty.Hull
 
@@ -110,7 +109,7 @@ theorem finite_extremePoints (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
 theorem ncard_extremePoints (hε₀ : 0 ≤ ε) (hε : ε < 1 / 2) :
     ((feasibleSet ε n).extremePoints K).ncard = 2 ^ n := by
   rw [← Nat.card_coe_set_eq, ← Nat.card_congr (endpointVertexEquiv hε₀ hε),
-    Nat.card_eq_fintype_card, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin]
+    Nat.card_fun, Nat.card_eq_fintype_card, Fintype.card_bool, Nat.card_fin]
 
 /-- For the normalized successive-interval construction, the
 chosen bound is active in Tau Ceti's sense, and positive interval width

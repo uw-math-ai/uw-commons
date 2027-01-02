@@ -14,8 +14,8 @@ namespace UWCommons.KleeMinty.DeformedCube
 theorem isPolytope_feasibleSet {n : ℕ} {ε : ℝ} (hε₀ : 0 ≤ ε) (hε : ε ≤ 1 / 2) :
     Convex.IsPolytope (feasibleSet ε n) := by
   classical
-  let h := Set.finite_range (endpointPointOver ε (n := n))
-  refine ⟨h.toFinset, ?_⟩
-  rw [Set.Finite.coe_toFinset, feasibleSet_eq_convexHull_endpointPoints hε₀ hε]
+  have h := Set.finite_range (endpointPointOver ε (n := n))
+  rw [feasibleSet_eq_convexHull_endpointPoints hε₀ hε, ← h.coe_toFinset]
+  exact Convex.isPolytope_convexHull_finset h.toFinset
 
 end UWCommons.KleeMinty.DeformedCube

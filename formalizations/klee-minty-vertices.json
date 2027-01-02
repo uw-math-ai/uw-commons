@@ -4,7 +4,7 @@
     {
       "citation": "Victor Klee and George J. Minty, How Good Is the Simplex Algorithm?, Inequalities III, ed. Oved Shisha, Academic Press, 1972, pp. 159–175. An earlier version appeared as University of Washington Mathematics Technical Report 22, 1970.",
       "source": "https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf",
-      "attribution": "UW Commons code by Vasily Ilin. The auxiliary convex-hull lemma in UWCommons/KleeMinty/ConvexGeometry/ExtremeHull.lean is original UW Commons code by Yegor Gorodzha, Copyright (c) 2026 Yegor Gorodzha. All rights reserved.",
+      "attribution": "UW Commons code by Vasily Ilin. The auxiliary convex-hull lemma in UWCommons/KleeMinty/ConvexGeometry/ExtremeHull.lean is original UW Commons code by Yegor Gorodzha, Copyright (c) 2026 Yegor Gorodzha. All rights reserved. Verification note: the page, equation, and quotation locators in this record are recorded for the assigned source mapping and were not independently checked against the original scan in this pass.",
       "results": [
         {
           "reference": "§4, pp. 162–163. The successive-interval region is the convex hull of the recursively lifted endpoint points.",
@@ -326,89 +326,90 @@
     {
       "citation": "Vašek Chvátal, Linear Programming, W. H. Freeman, 1983, Chapter 4. The program and its indexing are taken from Samuel Schlesinger’s Cslib Frontier formalization at revision 3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c (Apache 2.0).",
       "source": "https://books.google.com/books?vid=ISBN9780716715870",
+      "attribution": "Verification note: the page and equation locators in this record are recorded for the assigned source mapping and were not independently checked against the original scan in this pass. `initialDictionary` and `indexedDictionary` now use Frontier's `slackDictionary` and `dict` directly, while the run correspondence is supported by the run unfolding and `normalizedVisit` equations. The record does not separately assert that `simplexPresentation_scaledFacetVariable` discharges every `SimplexPresentation` field or that `realSimplexPathLengths` fixes exactly the facet count.",
       "results": [
         {
-          "reference": "Roadmap §3 normalization of Chvátal's triangular program; Klee–Minty §4, pp. 162–164. It satisfies 100^i yᵢ = ∑_{j≤i} 10^(i−j)xⱼ, using zero-based indices. This normalization is the UW Commons coordinate change, not a separately attributed theorem of the book.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Roadmap §3 normalization of Chvátal's triangular program; Klee–Minty §4, pp. 162–164. It satisfies 100^i yᵢ = ∑_{j≤i} 10^(i−j)xⱼ, using zero-based indices. This normalization is the UW Commons coordinate change, not a separately attributed theorem of the book.",
           "declaration": "UWCommons.KleeMinty.Chvatal.scale_mul_normalize",
           "file": "UWCommons/KleeMinty/Normalization.lean"
         },
         {
-          "reference": "UW Commons roadmap §3 inverse recurrence; Klee–Minty §4, pp. 162–164. Derived from Cslib Frontier's kleeMintyMatrix and kleeMintyRhs, the inverse of normalization in every positive coordinate takes the difference of consecutive rescaled coordinates. The initial coordinate is covered by denormalize_zero. The recurrence is the inverse of the UW Commons normalization.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; UW Commons roadmap §3 inverse recurrence; Klee–Minty §4, pp. 162–164. Derived from Cslib Frontier's kleeMintyMatrix and kleeMintyRhs, the inverse of normalization in every positive coordinate takes the difference of consecutive rescaled coordinates. The initial coordinate is covered by denormalize_zero. The recurrence is the inverse of the UW Commons normalization.",
           "declaration": "UWCommons.KleeMinty.Chvatal.denormalize_succ",
           "file": "UWCommons/KleeMinty/Normalization.lean"
         },
         {
-          "reference": "Klee–Minty §4, pp. 162–164. Derived from Cslib Frontier's kleeMintyMatrix and kleeMintyRhs. The matrix program x ≥ 0 and xᵢ + 2 ∑_{j<i} 10^(i−j)xⱼ ≤ 100^i is feasible exactly when its normalized image lies in the successive-interval cube with ε = 1/10.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §4, pp. 162–164. Derived from Cslib Frontier's kleeMintyMatrix and kleeMintyRhs. The matrix program x ≥ 0 and xᵢ + 2 ∑_{j<i} 10^(i−j)xⱼ ≤ 100^i is feasible exactly when its normalized image lies in the successive-interval cube with ε = 1/10.",
           "declaration": "UWCommons.KleeMinty.Chvatal.chvatalFeasible_iff",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
         {
-          "reference": "Klee–Minty §4, pp. 162–164. Derived from Cslib Frontier's kleeMintyMatrix and kleeMintyRhs. The triangular linear equivalence sends the matrix feasible region onto the normalized successive-interval cube.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §4, pp. 162–164. Derived from Cslib Frontier's kleeMintyMatrix and kleeMintyRhs. The triangular linear equivalence sends the matrix feasible region onto the normalized successive-interval cube.",
           "declaration": "UWCommons.KleeMinty.Chvatal.normalization_image_feasibleSet",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
         {
-          "reference": "Klee–Minty §4, pp. 162–164, and §7, pp. 171–173. Evaluating the lifted facet variables maps the normalized feasible region onto the feasible set of every dictionary equivalent to Frontier's slack dictionary for the imported matrix program.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §4, pp. 162–164, and §7, pp. 171–173. Evaluating the lifted facet variables maps the normalized feasible region onto the feasible set of every dictionary equivalent to Frontier's slack dictionary for the imported matrix program.",
           "declaration": "UWCommons.KleeMinty.Chvatal.image_dictionaryFacetMap_feasibleSet",
           "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
         },
         {
-          "reference": "Klee–Minty §4, pp. 162–164. Derived from Cslib Frontier's kleeMintyObj. In dimension d > 0 the encoded objective is exactly 100^(d−1) times the last normalized coordinate.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §4, pp. 162–164. Derived from Cslib Frontier's kleeMintyObj. In dimension d > 0 the encoded objective is exactly 100^(d−1) times the last normalized coordinate.",
           "declaration": "UWCommons.KleeMinty.Chvatal.kleeMintyObj_eq_scale_mul_last",
           "file": "UWCommons/KleeMinty/Coordinates.lean"
         },
         {
-          "reference": "Klee–Minty §7, pp. 171–173. Derived from Cslib Frontier's kleeMintyMatrix and slackDictionary. Each geometric facet is the zero set of exactly one lifted original coordinate or slack, in the sense of Klee–Minty §7, p. 171.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §7, pp. 171–173. Derived from Cslib Frontier's kleeMintyMatrix and slackDictionary. Each geometric facet is the zero set of exactly one lifted original coordinate or slack, in the sense of Klee–Minty §7, p. 171.",
           "declaration": "UWCommons.KleeMinty.Chvatal.isFacetOf_iff_existsUnique_dictionaryFacet",
           "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
         },
         {
-          "reference": "Klee–Minty §4, pp. 162–164, and §7, pp. 171–173. At ε = 1/10, Chvátal's original variables and row slacks agree with the reflected facet variables of weight ε^(−2i), so the geometric comparisons use the actual dictionary units.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §4, pp. 162–164, and §7, pp. 171–173. At ε = 1/10, Chvátal's original variables and row slacks agree with the reflected facet variables of weight ε^(−2i), so the geometric comparisons use the actual dictionary units.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dictionaryFacetVariable_eq_reflected",
           "file": "UWCommons/KleeMinty/DictionaryFacets.lean"
         },
         {
-          "reference": "Klee–Minty §4, pp. 162–164, and §7, pp. 171–173. Derived from Cslib Frontier's dantzigRun_kleeMinty. Projecting the basic solution of the actual slack-start run gives the indexed vertex up to the terminal index and stays there with additional fuel.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §4, pp. 162–164, and §7, pp. 171–173. Derived from Cslib Frontier's dantzigRun_kleeMinty. Projecting the basic solution of the actual slack-start run gives the indexed vertex up to the terminal index and stays there with additional fuel.",
           "declaration": "UWCommons.KleeMinty.normalizedVisit_eq_frontier_dictionary",
           "file": "UWCommons/KleeMinty/NormalizedDictionary.lean"
         },
         {
-          "reference": "Klee–Minty §4, pp. 162–164, and §7, pp. 171–173. Derived from Cslib Frontier's KleeMinty.dict and KleeMinty.mem_dict_basis. Each indexed dictionary projects to the corresponding reflected vertex, matching the reflected order of Klee–Minty (31), p. 173.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §4, pp. 162–164, and §7, pp. 171–173. Derived from Cslib Frontier's KleeMinty.dict and KleeMinty.mem_dict_basis. Each indexed dictionary projects to the corresponding reflected vertex, matching the reflected order of Klee–Minty (31), p. 173.",
           "declaration": "UWCommons.KleeMinty.reflectedEndpointPoint_eq_dantzig_vertex",
           "file": "UWCommons/KleeMinty/ReflectedTrajectory.lean"
         },
         {
-          "reference": "Klee–Minty §7, pp. 171–173. Derived from Cslib Frontier's KleeMinty.dantzigStep_dict and KleeMinty.pivot_dict. Varying the entering nonbasic variable from zero to the pivot ratio sweeps the whole corresponding normalized edge.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §7, pp. 171–173. Derived from Cslib Frontier's KleeMinty.dantzigStep_dict and KleeMinty.pivot_dict. Varying the entering nonbasic variable from zero to the pivot ratio sweeps the whole corresponding normalized edge.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_sweeps_edge",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "Klee–Minty §7, pp. 171–173. Derived from Cslib Frontier's KleeMinty.dict and KleeMinty.mem_dict_basis. At every indexed dictionary each nonbasic variable parametrizes an incident normalized edge. Its feasible parameters run from zero to its value at the unique adjacent vertex, in the sense of Klee–Minty §7, p. 171.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §7, pp. 171–173. Derived from Cslib Frontier's KleeMinty.dict and KleeMinty.mem_dict_basis. At every indexed dictionary each nonbasic variable parametrizes an incident normalized edge. Its feasible parameters run from zero to its value at the unique adjacent vertex, in the sense of Klee–Minty §7, p. 171.",
           "declaration": "UWCommons.KleeMinty.Chvatal.nonbasic_ray_ends_at_unique_neighbor",
           "file": "UWCommons/KleeMinty/DictionaryEdges.lean"
         },
         {
-          "reference": "Klee–Minty §7, pp. 171–173, correspondence between incident edges and entering variables. For every nonbasic entrant at an indexed dictionary, Frontier’s minimum-ratio rule uniquely selects the old basic variable from the same coordinate pair. The positive pivot reaches the endpoint with exactly that choice flipped.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §7, pp. 171–173, correspondence between incident edges and entering variables. For every nonbasic entrant at an indexed dictionary, Frontier’s minimum-ratio rule uniquely selects the old basic variable from the same coordinate pair. The positive pivot reaches the endpoint with exactly that choice flipped.",
           "declaration": "UWCommons.KleeMinty.Chvatal.ratioTest_pivots_to_neighbor",
           "file": "UWCommons/KleeMinty/DictionaryEdges.lean"
         },
         {
-          "reference": "Klee–Minty §7, pp. 171–173. Derived from Cslib Frontier's KleeMinty.blandLeaving_dict and KleeMinty.dict_coeff. At each actual nonterminal pivot the leaving row has a positive minimum ratio strictly smaller than any competing eligible row.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §7, pp. 171–173. Derived from Cslib Frontier's KleeMinty.blandLeaving_dict and KleeMinty.dict_coeff. At each actual nonterminal pivot the leaving row has a positive minimum ratio strictly smaller than any competing eligible row.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_strictly_minimizes_ratio",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "Klee–Minty §7, pp. 171–173. In the lifted dictionary units, a neighbor is a geometric simplex step if and only if it is the projection of the actual Dantzig pivot. Each geometric comparison is the corresponding reduced-cost comparison divided by the same positive scale. The equivalence covers all indexed dictionaries, including the terminal one.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §7, pp. 171–173. In the lifted dictionary units, a neighbor is a geometric simplex step if and only if it is the projection of the actual Dantzig pivot. Each geometric comparison is the corresponding reduced-cost comparison divided by the same positive scale. The equivalence covers all indexed dictionaries, including the terminal one.",
           "declaration": "UWCommons.KleeMinty.Chvatal.isSimplexStep_iff_dantzigPivot",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "Klee–Minty §7, pp. 171–173. Derived from Cslib Frontier's KleeMinty.dantzigEntering_dict and KleeMinty.dict_objCoeff. Along the selected edge the lifted entering variable increases strictly. The nonbasic gradient of Klee–Minty §7, p. 171, is positive and strictly larger than every alternative.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §7, pp. 171–173. Derived from Cslib Frontier's KleeMinty.dantzigEntering_dict and KleeMinty.dict_objCoeff. Along the selected edge the lifted entering variable increases strictly. The nonbasic gradient of Klee–Minty §7, p. 171, is positive and strictly larger than every alternative.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_strictly_maximizes_nonbasic_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "Klee–Minty §7, pp. 171–173. Derived from Cslib Frontier's KleeMinty.dantzigEntering_dict and KleeMinty.dict_objCoeff. At every preterminal dictionary the slope of the normalized objective per unit of the actual entering variable is positive and strictly larger than those of all other nonbasic rays. This is the dictionary counterpart of Klee–Minty §7, pp. 171–172.",
+          "reference": "Chvátal, Linear Programming, Chapter 4; Klee–Minty §7, pp. 171–173. Derived from Cslib Frontier's KleeMinty.dantzigEntering_dict and KleeMinty.dict_objCoeff. At every preterminal dictionary the slope of the normalized objective per unit of the actual entering variable is positive and strictly larger than those of all other nonbasic rays. This is the dictionary counterpart of Klee–Minty §7, pp. 171–172.",
           "declaration": "UWCommons.KleeMinty.Chvatal.dantzigStep_strictly_maximizes_ray_gradient",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         }

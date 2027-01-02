@@ -5,6 +5,7 @@ public import UWCommons.KleeMinty.ConvexGeometry.RealFacet
 public import UWCommons.KleeMinty.FaceDimension
 public import UWCommons.KleeMinty.Graph
 public import UWCommons.KleeMinty.RealPolytope
+public import PaperLib.Analysis.PolyhedralBanach.Skeleton
 import UWCommons.KleeMinty.ConvexGeometry.PolyhedronAffineSpan
 
 /-! This module is part of the normalized Klee--Minty source mapping recorded

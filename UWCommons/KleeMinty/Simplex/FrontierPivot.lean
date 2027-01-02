@@ -1,6 +1,6 @@
 module
 
-public import UWCommons.KleeMinty.Simplex
+public import UWCommons.KleeMinty.Pivot
 
 /-! Public compatibility import for the nested Frontier pivot API.
-The declarations are provided by `UWCommons.KleeMinty.Simplex`. -/
+The pivot-segment declarations are provided by the lower-level `Pivot` module. -/

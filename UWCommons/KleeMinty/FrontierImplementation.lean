@@ -10,7 +10,9 @@ import all CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 This module contains the equations that unfold Frontier's opaque encoding
 definitions. The broad `import all` remains confined to this implementation
 shim. Downstream geometry uses the stable equations below instead of unfolding
-Frontier implementation names itself.
+Frontier implementation names itself. It is imported privately by the two
+geometric modules that consume those equations and is not reexported by the
+Chvátal dictionary boundary.
 -/
 
 public section
@@ -18,16 +20,6 @@ public section
 open Cslib.Algorithms.Lean.Simplex Cslib.Algorithms.Lean.Simplex.KleeMinty
 
 namespace UWCommons.KleeMinty.Chvatal
-
-/-- Frontier's slack-start dictionary for the Chvátal program. -/
-abbrev frontierSlackDictionary {K : Type*} [Field K] (n : ℕ) :
-    Cslib.Algorithms.Lean.Simplex.Dictionary (Fin (n + n)) K :=
-  slackDictionary (kleeMintyMatrix n) (kleeMintyRhs n) (kleeMintyObj n)
-
-/-- Frontier's closed-form dictionary at an indexed Klee--Minty vertex. -/
-abbrev frontierIndexedDictionary {K : Type*} [Field K] (n N : ℕ) :
-    Cslib.Algorithms.Lean.Simplex.Dictionary (Fin (n + n)) K :=
-  dict n N
 
 /-- The bit-flip encoding used by Frontier is the xor of adjacent test bits. -/
 theorem frontier_flipped_eq (N k : ℕ) :

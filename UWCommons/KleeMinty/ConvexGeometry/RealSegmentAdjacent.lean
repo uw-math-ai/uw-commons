@@ -2,7 +2,7 @@ module
 
 public import UWCommons.KleeMinty.ConvexGeometry.SegmentAdjacent
 public import PaperLib.Analysis.PolyhedralBanach.PolytopeSkeleton
-public import PaperLib.Analysis.PolyhedralBanach.Skeleton
+import PaperLib.Analysis.PolyhedralBanach.Skeleton
 
 /-!
 # Real segment adjacency
