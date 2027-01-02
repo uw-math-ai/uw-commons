@@ -1,5 +1,6 @@
 module
 
+import UWCommons.KleeMinty.FrontierImplementation
 public import UWCommons.KleeMinty.ChvatalDictionary
 public import UWCommons.KleeMinty.FacetIndex
 public import UWCommons.KleeMinty.GrayCode

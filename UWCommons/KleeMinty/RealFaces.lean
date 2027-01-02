@@ -1,6 +1,6 @@
 module
 
-public import PaperLib.Analysis.PolyhedralBanach.Skeleton
+public import UWCommons.KleeMinty.ConvexGeometry.RealSegmentAdjacent
 public import UWCommons.KleeMinty.ConvexGeometry.RealFacet
 public import UWCommons.KleeMinty.FaceDimension
 public import UWCommons.KleeMinty.Graph

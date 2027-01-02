@@ -197,8 +197,8 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§4, pp. 162–164. The normalized trajectory is Hamiltonian and visits every extreme point exactly once.",
-          "declaration": "UWCommons.KleeMinty.Normalized.normalized_trajectory_hamiltonian",
+          "reference": "§4, pp. 162–164. The normalized projected trajectory is Hamiltonian and visits every extreme point exactly once.",
+          "declaration": "UWCommons.KleeMinty.normalized_hamiltonian_simplex_path",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
@@ -237,13 +237,8 @@
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
-          "reference": "§7, pp. 171–172, applied to the normalized Chvátal instance. A supplied Frontier pivot at a nonterminal indexed dictionary projects to the corresponding adjacent normalized-cube vertices.",
+          "reference": "§7, pp. 171–172, applied to the normalized Chvátal instance. A supplied Frontier pivot at a nonterminal indexed dictionary reaches the next indexed dictionary and its projection is the corresponding adjacent normalized-cube edge.",
           "declaration": "UWCommons.KleeMinty.Normalized.run_pivot_is_geometric_edge",
-          "file": "UWCommons/KleeMinty/Simplex.lean"
-        },
-        {
-          "reference": "§7, pp. 171–173. The normalized trajectory satisfies the symmetric simplex-path condition for the opposite objective with the same facet variables.",
-          "declaration": "UWCommons.KleeMinty.Normalized.normalized_trajectory_symmetric",
           "file": "UWCommons/KleeMinty/Simplex.lean"
         },
         {
@@ -307,7 +302,7 @@
           "file": "UWCommons/KleeMinty/FuelBound.lean"
         },
         {
-          "reference": "§4, pp. 162–164. The last coordinate has a unique minimum at the all-lower endpoint and a unique maximum at the endpoint with lower choices before the final coordinate and the upper final choice.",
+          "reference": "§4, pp. 162–164. For a feasible point, the last coordinate is zero exactly at the all-lower endpoint.",
           "declaration": "UWCommons.KleeMinty.DeformedCube.last_eq_zero_iff",
           "file": "UWCommons/KleeMinty/Objective.lean"
         },
@@ -317,7 +312,7 @@
           "file": "UWCommons/KleeMinty/Objective.lean"
         },
         {
-          "reference": "§7, pp. 171–172, and the displayed pivot step (4.24) in Chvátal Chapter 4. The Dantzig pivot segment is the geometric edge swept by the entering dictionary variable up to the minimum-ratio endpoint.",
+          "reference": "§7, pp. 171–172, and the displayed pivot step (4.24) in Chvátal Chapter 4. The Dantzig pivot segment is parametrized by the entering dictionary variable from zero to the minimum-ratio endpoint.",
           "declaration": "UWCommons.KleeMinty.segment_dictionaryPoint_dantzigPivot",
           "file": "UWCommons/KleeMinty/Pivot.lean"
         },

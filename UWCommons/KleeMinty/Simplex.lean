@@ -766,19 +766,19 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The projected Frontier vertex at an admissible run index is a feasible point
 of the normalized successive-interval cube. -/
-theorem visit_mem_feasible {d k : ℕ} (hk : k < 2 ^ d) :
+private theorem visit_mem_feasible {d k : ℕ} (hk : k < 2 ^ d) :
     normalizedVisit (K := K) d k ∈ feasibleSet (1 / 10 : K) d := by
   rw [normalizedVisit_eq_vertex hk]
   exact (Chvatal.vertex_mem_extremePoints hk).1
 
 /-- Every projected run point is an extreme point of the normalized cube. -/
-theorem visit_mem_extremePoints {d k : ℕ} (hk : k < 2 ^ d) :
+private theorem visit_mem_extremePoints {d k : ℕ} (hk : k < 2 ^ d) :
     normalizedVisit (K := K) d k ∈ (feasibleSet (1 / 10 : K) d).extremePoints K := by
   rw [normalizedVisit_eq_vertex hk]
   exact Chvatal.vertex_mem_extremePoints hk
 
 /-- The normalized run is the reflected endpoint enumeration. -/
-theorem visit_eq_reflectedEndpointPoint {d k : ℕ} (hk : k < 2 ^ d) :
+private theorem visit_eq_reflectedEndpointPoint {d k : ℕ} (hk : k < 2 ^ d) :
     normalizedVisit (K := K) d k = reflectedEndpointPoint (1 / 10 : K) d k := by
   exact normalizedVisit_eq_reflectedEndpointPoint hk
 
@@ -1006,7 +1006,7 @@ theorem visit_start_mem {n : ℕ} :
   exact visit_mem_feasible (K := K) (Nat.two_pow_pos _)
 
 /-- The normalized trajectory ends at the unique last-coordinate maximizer. -/
-theorem visit_terminal_isGreatest {n : ℕ} :
+private theorem visit_terminal_isGreatest {n : ℕ} :
     IsGreatest ((fun y : Fin (n + 1) → K => y (Fin.last n)) ''
       feasibleSet (1 / 10 : K) (n + 1))
       (normalizedVisit (K := K) (n + 1) (2 ^ (n + 1) - 1) (Fin.last n)) := by
@@ -1102,7 +1102,7 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- A forward simplex path from the origin agrees with the normalized run at
 all of its valid indices. -/
-theorem forward_path_prefix {n length : ℕ}
+private theorem forward_path_prefix {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (hpath : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable path)
@@ -1112,7 +1112,7 @@ theorem forward_path_prefix {n length : ℕ}
 
 /-- A forward simplex path from the origin cannot use more than the number of
 cube vertices minus one edges. -/
-theorem forward_path_length_le {n length : ℕ}
+private theorem forward_path_length_le {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (hpath : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable path)
@@ -1122,7 +1122,7 @@ theorem forward_path_length_le {n length : ℕ}
 
 /-- The last point of a forward simplex path is the corresponding projected
 run point. -/
-theorem forward_path_last {n length : ℕ}
+private theorem forward_path_last {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (hpath : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable path)
@@ -1132,7 +1132,7 @@ theorem forward_path_last {n length : ℕ}
 
 /-- A forward path reaches the terminal vertex exactly at the full exponential
 length. -/
-theorem forward_path_last_eq_terminal_iff {n length : ℕ}
+private theorem forward_path_last_eq_terminal_iff {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (hpath : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable path)
@@ -1161,7 +1161,7 @@ theorem forward_path_last_eq_terminal_iff {n length : ℕ}
 
 /-- The final objective of a forward path is the objective value at its run
 index. -/
-theorem forward_path_objective {n length : ℕ}
+private theorem forward_path_objective {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (hpath : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable path)
@@ -1172,7 +1172,7 @@ theorem forward_path_objective {n length : ℕ}
 
 /-- A forward path has an available improving step exactly before the terminal
 run index. -/
-theorem forward_path_extendible_iff {n length : ℕ}
+private theorem forward_path_extendible_iff {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (hpath : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable path)
@@ -1183,7 +1183,7 @@ theorem forward_path_extendible_iff {n length : ℕ}
   exact simplexPath_from_zero_extendible_iff (K := K) hpath hstart
 
 /-- A forward path has the global optimum exactly at the terminal run index. -/
-theorem forward_path_optimal_iff {n length : ℕ}
+private theorem forward_path_optimal_iff {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (hpath : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable path)
@@ -1196,7 +1196,7 @@ theorem forward_path_optimal_iff {n length : ℕ}
 
 /-- A forward path's objective is strictly below one at every nonterminal
 index. -/
-theorem forward_path_objective_lt_one {n length : ℕ}
+private theorem forward_path_objective_lt_one {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (hpath : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable path)
@@ -1210,7 +1210,7 @@ theorem forward_path_objective_lt_one {n length : ℕ}
 
 /-- The reverse objective path from a visited vertex follows decreasing run
 indices. -/
-theorem backward_path_prefix {n length : ℕ}
+private theorem backward_path_prefix {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (hpath : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       (-(LinearMap.proj (Fin.last n)).toAffineMap) dictionaryFacetVariable path)
@@ -1220,7 +1220,7 @@ theorem backward_path_prefix {n length : ℕ}
   exact (simplexPath_eq_normalizedVisit_sub (K := K) hpath a hstart).2 i
 
 /-- A reverse simplex path cannot have more steps than its starting run index. -/
-theorem backward_path_length_le {n length : ℕ}
+private theorem backward_path_length_le {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (hpath : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       (-(LinearMap.proj (Fin.last n)).toAffineMap) dictionaryFacetVariable path)
@@ -1231,7 +1231,7 @@ theorem backward_path_length_le {n length : ℕ}
 
 /-- The last point of a reverse path is the run point obtained by subtracting
 its length from the starting index. -/
-theorem backward_path_last {n length : ℕ}
+private theorem backward_path_last {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (hpath : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       (-(LinearMap.proj (Fin.last n)).toAffineMap) dictionaryFacetVariable path)
@@ -1242,7 +1242,7 @@ theorem backward_path_last {n length : ℕ}
 
 /-- A reverse path from the terminal vertex reaches the origin exactly after
 all exponential pivots. -/
-theorem backward_terminal_to_origin_iff {n length : ℕ}
+private theorem backward_terminal_to_origin_iff {n length : ℕ}
     {path : Fin (length + 1) → Fin (n + 1) → K}
     (hpath : SimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       (-(LinearMap.proj (Fin.last n)).toAffineMap) dictionaryFacetVariable path)
@@ -1341,21 +1341,21 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The indexed dictionary point is the normalized run point at every
 preterminal index. -/
-theorem indexed_dictionary_point_eq_visit {n k : ℕ} (hk : k < 2 ^ (n + 1)) :
+private theorem indexed_dictionary_point_eq_visit {n k : ℕ} (hk : k < 2 ^ (n + 1)) :
     dictionaryPoint (indexedDictionary (K := K) (n + 1) k) =
       normalizedVisit (K := K) (n + 1) k := by
   rw [normalizedVisit_eq_vertex hk]
   rfl
 
 /-- Every indexed Chvátal dictionary has a feasible normalized basic point. -/
-theorem indexed_dictionary_point_feasible {n k : ℕ} (hk : k < 2 ^ (n + 1)) :
+private theorem indexed_dictionary_point_feasible {n k : ℕ} (hk : k < 2 ^ (n + 1)) :
     dictionaryPoint (indexedDictionary (K := K) (n + 1) k) ∈
       feasibleSet (1 / 10 : K) (n + 1) := by
   exact feasible_dictionaryPoint (equivalent_indexedDictionary hk) (feasible_dict k)
 
 /-- The indexed dictionary's objective constant is the scaled final
 coordinate of its normalized vertex. -/
-theorem indexed_dictionary_objConst_eq_visit {n k : ℕ} (hk : k < 2 ^ (n + 1)) :
+private theorem indexed_dictionary_objConst_eq_visit {n k : ℕ} (hk : k < 2 ^ (n + 1)) :
     (indexedDictionary (K := K) (n + 1) k).objConst =
       scale n * normalizedVisit (K := K) (n + 1) k (Fin.last n) := by
   calc
@@ -1367,21 +1367,21 @@ theorem indexed_dictionary_objConst_eq_visit {n k : ℕ} (hk : k < 2 ^ (n + 1)) 
 
 /-- The indexed dictionary objective constant is nonnegative on the
 normalized run. -/
-theorem indexed_dictionary_objConst_nonneg {n k : ℕ} (hk : k < 2 ^ (n + 1)) :
+private theorem indexed_dictionary_objConst_nonneg {n k : ℕ} (hk : k < 2 ^ (n + 1)) :
     0 ≤ (indexedDictionary (K := K) (n + 1) k).objConst := by
   rw [indexed_dictionary_objConst_eq_visit hk]
   exact mul_nonneg (scale_pos n).le (visit_last_nonneg (K := K) hk)
 
 /-- The indexed dictionary objective constant is bounded by its terminal
 value. -/
-theorem indexed_dictionary_objConst_le_terminal {n k : ℕ} (hk : k < 2 ^ (n + 1)) :
+private theorem indexed_dictionary_objConst_le_terminal {n k : ℕ} (hk : k < 2 ^ (n + 1)) :
     (indexedDictionary (K := K) (n + 1) k).objConst ≤ scale n := by
   rw [indexed_dictionary_objConst_eq_visit hk]
   have hle := visit_last_le_one (K := K) hk
   simpa only [mul_one] using mul_le_mul_of_nonneg_left hle (scale_pos n).le
 
 /-- The slack-start run is out of fuel at every strict prefix budget. -/
-theorem run_outOfFuel_of_lt {n fuel : ℕ} (hfuel : fuel < 2 ^ (n + 1) - 1) :
+private theorem run_outOfFuel_of_lt {n fuel : ℕ} (hfuel : fuel < 2 ^ (n + 1) - 1) :
     (initialDictionary (K := K) (n + 1)).dantzigRun fuel =
       .outOfFuel (indexedDictionary (K := K) (n + 1) fuel) := by
   have h := (normalized_dantzig_worst_case (K := K) (n + 1)).run fuel
@@ -1390,7 +1390,7 @@ theorem run_outOfFuel_of_lt {n fuel : ℕ} (hfuel : fuel < 2 ^ (n + 1) - 1) :
 
 /-- The slack-start run is optimal once its exponential pivot budget is
 available. -/
-theorem run_optimal_of_ge {n fuel : ℕ} (hfuel : 2 ^ (n + 1) - 1 ≤ fuel) :
+private theorem run_optimal_of_ge {n fuel : ℕ} (hfuel : 2 ^ (n + 1) - 1 ≤ fuel) :
     (initialDictionary (K := K) (n + 1)).dantzigRun fuel =
       .optimal (indexedDictionary (K := K) (n + 1) (2 ^ (n + 1) - 1)) := by
   have h := (normalized_dantzig_worst_case (K := K) (n + 1)).run fuel
@@ -1398,7 +1398,7 @@ theorem run_optimal_of_ge {n fuel : ℕ} (hfuel : 2 ^ (n + 1) - 1 ≤ fuel) :
   exact h
 
 /-- The run's nonterminal dictionary has a Dantzig pivot. -/
-theorem run_has_pivot {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1)) :
+private theorem run_has_pivot {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1)) :
     ∃ r s, (indexedDictionary (K := K) (n + 1) k).dantzigStep = .pivot r s := by
   have hN : k < 2 ^ (n + 1) - 1 := by
     have hp : 0 < 2 ^ (n + 1) := Nat.two_pow_pos _
@@ -1409,7 +1409,7 @@ theorem run_has_pivot {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1)) :
 
 /-- The pivot chosen at a nonterminal run index reaches the next indexed
 Chvátal dictionary. -/
-theorem run_pivot_reaches_next {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
+private theorem run_pivot_reaches_next {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
     {r s : Fin ((n + 1) + (n + 1))}
     (hstep : (indexedDictionary (K := K) (n + 1) k).dantzigStep = .pivot r s) :
     (indexedDictionary (K := K) (n + 1) k).pivot r s =
@@ -1419,7 +1419,7 @@ theorem run_pivot_reaches_next {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
 
 /-- The entering variable of a nonterminal run pivot has positive value at
 its next normalized vertex. -/
-theorem run_entering_positive {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
+private theorem run_entering_positive {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
     {r s : Fin ((n + 1) + (n + 1))}
     (hstep : (indexedDictionary (K := K) (n + 1) k).dantzigStep = .pivot r s) :
     0 < liftDictionary (normalizedVisit (K := K) (n + 1) (k + 1)) s := by
@@ -1428,7 +1428,7 @@ theorem run_entering_positive {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
     (K := K) (n := n + 1) (by have hp := Nat.two_pow_pos (n + 1); omega) hstep
 
 /-- The selected ratio in a nonterminal run pivot is positive. -/
-theorem run_ratio_positive {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
+private theorem run_ratio_positive {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
     {r s : Fin ((n + 1) + (n + 1))}
     (hstep : (indexedDictionary (K := K) (n + 1) k).dantzigStep = .pivot r s) :
     0 < (indexedDictionary (K := K) (n + 1) k).ratio s r := by
@@ -1437,7 +1437,7 @@ theorem run_ratio_positive {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
 
 /-- The selected ratio is exactly the entering variable's normalized value at
 its next vertex. -/
-theorem run_entering_eq_ratio {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
+private theorem run_entering_eq_ratio {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
     {r s : Fin ((n + 1) + (n + 1))}
     (hstep : (indexedDictionary (K := K) (n + 1) k).dantzigStep = .pivot r s) :
     liftDictionary (normalizedVisit (K := K) (n + 1) (k + 1)) s =
@@ -1446,18 +1446,20 @@ theorem run_entering_eq_ratio {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
   exact Chvatal.dantzigStep_entering_eq_ratio
     (K := K) (n := n + 1) (by have hp := Nat.two_pow_pos (n + 1); omega) hstep
 
-/-- A nonterminal indexed dictionary pivot traverses the corresponding
-geometric edge of the normalized cube. -/
+/-- A nonterminal indexed dictionary pivot reaches the next indexed dictionary
+and traverses the corresponding geometric edge of the normalized cube. -/
 theorem run_pivot_is_geometric_edge {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
     {r s : Fin ((n + 1) + (n + 1))}
     (hstep : (indexedDictionary (K := K) (n + 1) k).dantzigStep = .pivot r s) :
-    Adjacent (1 / 10 : K) (normalizedVisit (K := K) (n + 1) k)
-      (normalizedVisit (K := K) (n + 1) (k + 1)) := by
+    (indexedDictionary (K := K) (n + 1) k).pivot r s =
+        indexedDictionary (K := K) (n + 1) (k + 1) ∧
+      Adjacent (1 / 10 : K) (normalizedVisit (K := K) (n + 1) k)
+        (normalizedVisit (K := K) (n + 1) (k + 1)) := by
   have hN : k < 2 ^ (n + 1) - 1 := by
     have hp : 0 < 2 ^ (n + 1) := Nat.two_pow_pos _
     omega
   rw [normalizedVisit_eq_vertex (by omega), normalizedVisit_eq_vertex (by omega)]
-  exact (Chvatal.pivot_eq_next_and_adjacent (K := K) (n := n + 1) hN hstep).2
+  exact Chvatal.pivot_eq_next_and_adjacent (K := K) (n := n + 1) hN hstep
 
 /-- The selected entering variable has strictly maximal normalized gradient
 among all positive nonbasic rays at a nonterminal run index. -/
@@ -1479,7 +1481,7 @@ theorem run_entering_strict_gradient {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
 
 /-- The ratio test at a nonterminal indexed dictionary is strict, so no tie in
 its eligible leaving rows can alter the pivot. -/
-theorem run_ratio_strict {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
+private theorem run_ratio_strict {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
     {r s : Fin ((n + 1) + (n + 1))}
     (hstep : (indexedDictionary (K := K) (n + 1) k).dantzigStep = .pivot r s) :
     ∀ u ∈ (indexedDictionary (K := K) (n + 1) k).basis, u ≠ r →
@@ -1491,14 +1493,14 @@ theorem run_ratio_strict {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
 
 /-- The terminal indexed dictionary is the dictionary returned by every run
 with enough fuel. -/
-theorem terminal_dictionary_of_ge {n fuel : ℕ}
+private theorem terminal_dictionary_of_ge {n fuel : ℕ}
     (hfuel : 2 ^ (n + 1) - 1 ≤ fuel) :
     (initialDictionary (K := K) (n + 1)).dantzigRun fuel =
       .optimal (indexedDictionary (K := K) (n + 1) (2 ^ (n + 1) - 1)) :=
   run_optimal_of_ge (K := K) hfuel
 
 /-- The terminal projected point is the unique normalized optimum. -/
-theorem terminal_visit_unique_optimum {n : ℕ} {y : Fin (n + 1) → K}
+private theorem terminal_visit_unique_optimum {n : ℕ} {y : Fin (n + 1) → K}
     (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
     y (Fin.last n) =
       normalizedVisit (K := K) (n + 1) (2 ^ (n + 1) - 1) (Fin.last n) ↔
@@ -1521,7 +1523,7 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The initial projected point is the unique global minimum of the last
 coordinate in positive dimension. -/
-theorem visit_start_is_minimum {n : ℕ} {y : Fin (n + 1) → K}
+private theorem visit_start_is_minimum {n : ℕ} {y : Fin (n + 1) → K}
     (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) (hne : y ≠ 0) :
     0 < y (Fin.last n) := by
   have h := (normalized_dantzig_worst_case (K := K) (n + 1)).start_strict_minimum
@@ -1530,36 +1532,36 @@ theorem visit_start_is_minimum {n : ℕ} {y : Fin (n + 1) → K}
     simpa [visit_zero (K := K)] using hne
   simpa [visit_zero (K := K)] using h hne'
 
-/-- The terminal projected point is the unique global maximum of the last
-coordinate in positive dimension. -/
-theorem visit_terminal_is_maximum {n : ℕ} {y : Fin (n + 1) → K}
+/-- Every feasible point has last coordinate at most the terminal projected
+point. -/
+private theorem visit_terminal_is_maximum {n : ℕ} {y : Fin (n + 1) → K}
     (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
     y (Fin.last n) ≤
       normalizedVisit (K := K) (n + 1) (2 ^ (n + 1) - 1) (Fin.last n) := by
   exact feasible_last_le_terminal (K := K) hy
 
 /-- The terminal projected point has last coordinate one. -/
-theorem visit_terminal_value_one {n : ℕ} :
+private theorem visit_terminal_value_one {n : ℕ} :
     normalizedVisit (K := K) (n + 1) (2 ^ (n + 1) - 1) (Fin.last n) = 1 := by
   exact visit_terminal_last (K := K) (n := n)
 
 /-- The normalized last-coordinate objective is bounded by one on the entire
 feasible region. -/
-theorem normalized_objective_le_one {n : ℕ} {y : Fin (n + 1) → K}
+private theorem normalized_objective_le_one {n : ℕ} {y : Fin (n + 1) → K}
     (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
     y (Fin.last n) ≤ 1 := by
   exact (isGreatest_normalized (K := K) n).2 ⟨y, hy, rfl⟩
 
 /-- The normalized last-coordinate objective is nonnegative on the entire
 feasible region. -/
-theorem normalized_objective_nonneg {n : ℕ} {y : Fin (n + 1) → K}
+private theorem normalized_objective_nonneg {n : ℕ} {y : Fin (n + 1) → K}
     (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
     0 ≤ y (Fin.last n) := by
   exact ((mem_feasibleSet.mp hy).mem_unitInterval_of_nonneg Chvatal.tenth_nonneg
     (Fin.last n)).1
 
 /-- The terminal normalized objective is unique among feasible points. -/
-theorem normalized_objective_eq_one_iff {n : ℕ} {y : Fin (n + 1) → K}
+private theorem normalized_objective_eq_one_iff {n : ℕ} {y : Fin (n + 1) → K}
     (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
     y (Fin.last n) = 1 ↔
       y = normalizedVisit (K := K) (n + 1) (2 ^ (n + 1) - 1) := by
@@ -1567,14 +1569,14 @@ theorem normalized_objective_eq_one_iff {n : ℕ} {y : Fin (n + 1) → K}
 
 /-- The terminal normalized objective is equivalent to the endpoint with lower
 choices before the final coordinate and the upper final choice. -/
-theorem normalized_objective_eq_one_iff_lastUnit {n : ℕ} {y : Fin (n + 1) → K}
+private theorem normalized_objective_eq_one_iff_lastUnit {n : ℕ} {y : Fin (n + 1) → K}
     (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
     y (Fin.last n) = 1 ↔ y = lastUnit n := by
   exact feasible_last_eq_one_iff_lastUnit (K := K) hy
 
 /-- The full slack-start run equation is available in normalized coordinates.
 This is the exact finite-fuel statement, including the terminal case. -/
-theorem normalized_run_equation {n fuel : ℕ} :
+private theorem normalized_run_equation {n fuel : ℕ} :
     (initialDictionary (K := K) (n + 1)).dantzigRun fuel =
       if fuel < 2 ^ (n + 1) - 1 then
         .outOfFuel (indexedDictionary (K := K) (n + 1) fuel)
@@ -1597,20 +1599,20 @@ theorem normalized_run_length {n fuel : ℕ} :
     simp [hbudget]
 
 /-- Every smaller fuel budget returns an out-of-fuel outcome. -/
-theorem normalized_run_length_lower_bound {n fuel : ℕ}
+private theorem normalized_run_length_lower_bound {n fuel : ℕ}
     (hfuel : fuel < 2 ^ (n + 1) - 1) :
     (initialDictionary (K := K) (n + 1)).dantzigRun fuel =
       .outOfFuel (indexedDictionary (K := K) (n + 1) fuel) := by
   exact run_outOfFuel_of_lt (K := K) hfuel
 
 /-- The normalized Hamiltonian path starts at the origin. -/
-theorem normalized_hamiltonian_start {n : ℕ} :
+private theorem normalized_hamiltonian_start {n : ℕ} :
     (fun i : Fin (2 ^ (n + 1) - 1 + 1) =>
       normalizedVisit (K := K) (n + 1) i) 0 = 0 := by
   simpa using visit_zero (K := K) (d := n + 1)
 
 /-- The normalized Hamiltonian path has no repeated points. -/
-theorem normalized_hamiltonian_injective {n : ℕ} :
+private theorem normalized_hamiltonian_injective {n : ℕ} :
     Function.Injective (fun i : Fin (2 ^ (n + 1) - 1 + 1) =>
       normalizedVisit (K := K) (n + 1) i) := by
   intro i j h
@@ -1624,18 +1626,18 @@ theorem normalized_hamiltonian_injective {n : ℕ} :
   apply Fin.ext
   simpa using congrArg Fin.val hfin
 
-/-- The normalized run satisfies the strict simplex rule at every edge, and
-therefore also the weak rule used by the simplex-height definitions. -/
+/-- The normalized run satisfies the strict simplex rule at every nonterminal
+edge. -/
 theorem normalized_edge_is_simplexStep {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1)) :
-    IsSimplexStep (feasibleSet (1 / 10 : K) (n + 1))
+    IsStrictSimplexStep (feasibleSet (1 / 10 : K) (n + 1))
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable
       (normalizedVisit (K := K) (n + 1) k)
       (normalizedVisit (K := K) (n + 1) (k + 1)) := by
-  exact run_simplex_step (K := K) hk
+  exact run_strict_simplex_step (K := K) hk
 
 /-- The normalized trajectory is simultaneously a strict path for the last
 coordinate and for the reverse direction with the negated objective. -/
-theorem normalized_trajectory_symmetric {n : ℕ} :
+private theorem normalized_trajectory_symmetric {n : ℕ} :
     SymmetricSimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       ((LinearMap.proj (R := K) (φ := fun _ : Fin (n + 1) => K) (Fin.last n)).toAffineMap)
       dictionaryFacetVariable
@@ -1644,7 +1646,7 @@ theorem normalized_trajectory_symmetric {n : ℕ} :
   exact normalized_symmetricSimplexPath (K := K) n
 
 /-- The normalized trajectory visits every extreme point exactly once. -/
-theorem normalized_trajectory_hamiltonian {n : ℕ} :
+private theorem normalized_trajectory_hamiltonian {n : ℕ} :
     HamiltonianSimplexPath (feasibleSet (1 / 10 : K) (n + 1))
       ((LinearMap.proj (R := K) (φ := fun _ : Fin (n + 1) => K) (Fin.last n)).toAffineMap)
       dictionaryFacetVariable
@@ -1664,32 +1666,32 @@ open UWCommons.KleeMinty.Chvatal
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The origin belongs to every positive-dimensional normalized feasible cube. -/
-theorem normalized_origin_feasible {n : ℕ} :
+private theorem normalized_origin_feasible {n : ℕ} :
     (0 : Fin (n + 1) → K) ∈ feasibleSet (1 / 10 : K) (n + 1) := by
   simpa [visit_zero (K := K)] using visit_start_mem (K := K) (n := n)
 
 /-- The endpoint with lower choices before the final coordinate and the upper
 final choice belongs to every positive-dimensional normalized feasible cube. -/
-theorem normalized_lastUnit_feasible {n : ℕ} :
+private theorem normalized_lastUnit_feasible {n : ℕ} :
     lastUnit (K := K) n ∈ feasibleSet (1 / 10 : K) (n + 1) := by
   exact feasible_lastUnit (1 / 10 : K) n
 
 /-- The normalized final coordinate ranges inside the unit interval. -/
-theorem normalized_last_coordinate_range {n : ℕ} {y : Fin (n + 1) → K}
+private theorem normalized_last_coordinate_range {n : ℕ} {y : Fin (n + 1) → K}
     (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
     y (Fin.last n) ∈ Set.Icc 0 1 := by
   exact ⟨normalized_objective_nonneg (K := K) hy,
     normalized_objective_le_one (K := K) hy⟩
 
 /-- The projected run enumerates the complete extreme-point set. -/
-theorem normalized_run_enumerates_vertices (n : ℕ) :
+private theorem normalized_run_enumerates_vertices (n : ℕ) :
     Set.range (fun k : Fin (2 ^ (n + 1)) =>
       normalizedVisit (K := K) (n + 1) k) =
       (feasibleSet (1 / 10 : K) (n + 1)).extremePoints K := by
   exact visit_range_eq_extremePoints (K := K) (n + 1)
 
 /-- The projected run generates the whole feasible region by convex hull. -/
-theorem normalized_run_generates_region (n : ℕ) :
+private theorem normalized_run_generates_region (n : ℕ) :
     feasibleSet (1 / 10 : K) (n + 1) =
       convexHull K (Set.range (fun k : Fin (2 ^ (n + 1)) =>
         normalizedVisit (K := K) (n + 1) k)) := by
@@ -1697,7 +1699,7 @@ theorem normalized_run_generates_region (n : ℕ) :
 
 /-- The endpoint with lower choices before the final coordinate and the upper
 final choice is the unique feasible point whose final coordinate is one. -/
-theorem normalized_lastUnit_unique {n : ℕ} {y : Fin (n + 1) → K}
+private theorem normalized_lastUnit_unique {n : ℕ} {y : Fin (n + 1) → K}
     (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
     y (Fin.last n) = 1 ↔ y = lastUnit n := by
   exact normalized_objective_eq_one_iff_lastUnit (K := K) hy
@@ -1714,7 +1716,7 @@ open UWCommons.KleeMinty.DeformedCube
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The normalized run's terminal point is feasible. -/
-theorem normalized_terminal_feasible {n : ℕ} :
+private theorem normalized_terminal_feasible {n : ℕ} :
     normalizedVisit (K := K) (n + 1) (2 ^ (n + 1) - 1) ∈
       feasibleSet (1 / 10 : K) (n + 1) := by
   exact visit_mem_feasible (K := K) (Nat.sub_lt (Nat.two_pow_pos _) Nat.one_pos)
