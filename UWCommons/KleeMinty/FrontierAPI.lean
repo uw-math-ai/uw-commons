@@ -1,7 +1,6 @@
 module
 
 public import UWCommons.KleeMinty.FrontierAdapter
-public import UWCommons.KleeMinty.FrontierImplementation
 
 /-!
 # Stable equations for the pinned Frontier simplex module

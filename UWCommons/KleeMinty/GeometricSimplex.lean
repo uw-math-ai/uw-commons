@@ -2,4 +2,5 @@ module
 
 public import UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex
 
-/-! # Import for geometric simplex paths -/
+/-! Public compatibility import for geometric simplex paths. The implementation
+lives in `UWCommons.KleeMinty.ConvexGeometry.GeometricSimplex`. -/

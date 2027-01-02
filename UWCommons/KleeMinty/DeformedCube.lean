@@ -19,9 +19,9 @@ defined by the first interval `[0, 1]` and each subsequent interval
 feasible point, and distinct sequences give distinct points. The definitions
 and coordinate equations take the deformation parameter `ε` explicitly.
 
-The `*Over` definitions are the canonical APIs over an ordered field. The
-rational names below are explicit compatibility aliases for the original
-normalized milestone statements.
+The `*Over` definitions are the canonical APIs over a ring, with feasibility
+using a partially ordered ring. The rational names below are explicit
+compatibility aliases for the original normalized milestone statements.
 
 [KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/

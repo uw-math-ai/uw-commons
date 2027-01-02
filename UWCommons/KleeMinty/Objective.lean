@@ -4,13 +4,17 @@ public import UWCommons.KleeMinty.DeformedCube
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.Linarith
 
-/-!
+/-! This module is part of the source mapping for Klee and Minty, *How Good Is
+the Simplex Algorithm?*, §4, pp. 162–164 ([source scan][KleeMinty]).
+
 # The final-coordinate objective
 
 For every positive deformation less than one half, the minimum of the last
 coordinate is attained only at the origin. Its maximum is attained only at the
 last unit vector. These statements concern the feasible region itself and are
 independent of the simplex rule.
+
+[KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
 
 public section

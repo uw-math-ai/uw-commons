@@ -818,7 +818,8 @@ theorem visit_zero_eq_endpointPoint {n : ℕ} :
     rw [lowerEndpointOver, ← ih]
     simp
 
-/-- The terminal run point is the all-upper endpoint. -/
+/-- The terminal run point is the endpoint with lower choices before the final
+coordinate and the upper choice at the final coordinate. -/
 theorem visit_terminal_eq_lastUnit {n : ℕ} :
     normalizedVisit (K := K) (n + 1) (2 ^ (n + 1) - 1) = lastUnit n := by
   rw [normalizedVisit_eq_vertex (Nat.sub_lt (Nat.two_pow_pos _) Nat.one_pos)]
@@ -936,17 +937,6 @@ open Cslib.Algorithms.Lean.Simplex.KleeMinty
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- The reverse of every projected run edge is an edge of the same normalized cube. -/
-theorem visit_adjacent_prev {d k : ℕ} (hk : k + 1 < 2 ^ d) :
-    Adjacent (1 / 10 : K) (normalizedVisit (K := K) d (k + 1))
-      (normalizedVisit (K := K) d k) := by
-  exact (visit_adjacent_succ (K := K) hk).symm
-
-/-- Consecutive projected run vertices are distinct. -/
-theorem visit_succ_ne {d k : ℕ} (hk : k + 1 < 2 ^ d) :
-    normalizedVisit (K := K) d k ≠ normalizedVisit (K := K) d (k + 1) := by
-  exact visit_ne_of_ne (K := K) (by omega) hk (by omega)
-
 /-- The projected run edge has both endpoints among the geometric extreme points. -/
 theorem visit_adjacent_mem_extremePoints {d k : ℕ} (hk : k + 1 < 2 ^ d) :
     normalizedVisit (K := K) d k ∈ (feasibleSet (1 / 10 : K) d).extremePoints K ∧
@@ -1047,7 +1037,9 @@ theorem feasible_last_eq_one_iff_terminal {n : ℕ} {y : Fin (n + 1) → K}
   exact (normalized_dantzig_worst_case (K := K) (n + 1)).unique_optimum
     (Fin.last n) (by simp) hy
 
-/-- A feasible point at the terminal objective is the all-upper endpoint. -/
+/-- A feasible point at the terminal objective is the endpoint with lower
+choices before the final coordinate and the upper choice at the final
+coordinate. -/
 theorem feasible_last_eq_one_iff_lastUnit {n : ℕ} {y : Fin (n + 1) → K}
     (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
     y (Fin.last n) = 1 ↔ y = lastUnit n := by
@@ -1077,21 +1069,23 @@ theorem visit_last_mem_unitInterval {n k : ℕ} (hk : k < 2 ^ (n + 1)) :
     normalizedVisit (K := K) (n + 1) k (Fin.last n) ∈ Icc 0 1 := by
   exact ⟨visit_last_nonneg (K := K) hk, visit_last_le_one (K := K) hk⟩
 
-/-- Every strict objective improvement from a run point is bounded by a later index. -/
+/-- A strict objective improvement from a run point is below the terminal visit.
+The terminal visit is a later run index and dominates every feasible objective
+value. -/
 theorem visit_index_of_strict_improvement {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
     {y : Fin (n + 1) → K} (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1))
-    (_hgt : normalizedVisit (K := K) (n + 1) k (Fin.last n) < y (Fin.last n)) :
+    (hgt : normalizedVisit (K := K) (n + 1) k (Fin.last n) < y (Fin.last n)) :
     ∃ l : Fin (2 ^ (n + 1)),
+      (⟨k, by omega⟩ : Fin (2 ^ (n + 1))) < l ∧
       normalizedVisit (K := K) (n + 1) k (Fin.last n) <
         normalizedVisit (K := K) (n + 1) l (Fin.last n) ∧
-      y (Fin.last n) ≤ normalizedVisit (K := K) (n + 1) (2 ^ (n + 1) - 1) (Fin.last n) := by
+      y (Fin.last n) ≤ normalizedVisit (K := K) (n + 1) l (Fin.last n) := by
   have hp : 0 < 2 ^ (n + 1) := Nat.two_pow_pos _
-  refine ⟨⟨k + 1, by omega⟩, ?_, ?_⟩
-  · have h := (visit_last_strictMono (K := K) n)
-      (Fin.mk_lt_mk.mpr (show k < k + 1 by omega) :
-        (⟨k, by omega⟩ : Fin (2 ^ (n + 1))) <
-          ⟨k + 1, hk⟩)
-    simpa using h
+  let terminal : Fin (2 ^ (n + 1)) := ⟨2 ^ (n + 1) - 1, by omega⟩
+  refine ⟨terminal, ?_, ?_, ?_⟩
+  · change k < 2 ^ (n + 1) - 1
+    omega
+  · exact hgt.trans_le (feasible_last_le_terminal (K := K) hy)
   · exact feasible_last_le_terminal (K := K) hy
 
 end UWCommons.KleeMinty.Normalized
@@ -1456,10 +1450,14 @@ theorem run_entering_eq_ratio {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
 geometric edge of the normalized cube. -/
 theorem run_pivot_is_geometric_edge {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
     {r s : Fin ((n + 1) + (n + 1))}
-    (_hstep : (indexedDictionary (K := K) (n + 1) k).dantzigStep = .pivot r s) :
+    (hstep : (indexedDictionary (K := K) (n + 1) k).dantzigStep = .pivot r s) :
     Adjacent (1 / 10 : K) (normalizedVisit (K := K) (n + 1) k)
       (normalizedVisit (K := K) (n + 1) (k + 1)) := by
-  exact visit_adjacent_succ (K := K) hk
+  have hN : k < 2 ^ (n + 1) - 1 := by
+    have hp : 0 < 2 ^ (n + 1) := Nat.two_pow_pos _
+    omega
+  rw [normalizedVisit_eq_vertex (by omega), normalizedVisit_eq_vertex (by omega)]
+  exact (Chvatal.pivot_eq_next_and_adjacent (K := K) (n := n + 1) hN hstep).2
 
 /-- The selected entering variable has strictly maximal normalized gradient
 among all positive nonbasic rays at a nonterminal run index. -/
@@ -1521,23 +1519,6 @@ open Cslib.Algorithms.Lean.Simplex.KleeMinty
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- The projected run has an undirected edge between every pair of consecutive
-indices. -/
-theorem visit_consecutive_edge_symm {d k : ℕ} (hk : k + 1 < 2 ^ d) :
-    Adjacent (1 / 10 : K) (normalizedVisit (K := K) d (k + 1))
-      (normalizedVisit (K := K) d k) := by
-  exact (visit_adjacent_succ (K := K) hk).symm
-
-/-- Every admissible projected run point is feasible. -/
-theorem visit_feasible {d k : ℕ} (hk : k < 2 ^ d) :
-    normalizedVisit (K := K) d k ∈ feasibleSet (1 / 10 : K) d := by
-  exact visit_mem_feasible (K := K) hk
-
-/-- Every admissible projected run point is an extreme point. -/
-theorem visit_extreme {d k : ℕ} (hk : k < 2 ^ d) :
-    normalizedVisit (K := K) d k ∈ (feasibleSet (1 / 10 : K) d).extremePoints K := by
-  exact visit_mem_extremePoints (K := K) hk
-
 /-- The initial projected point is the unique global minimum of the last
 coordinate in positive dimension. -/
 theorem visit_start_is_minimum {n : ℕ} {y : Fin (n + 1) → K}
@@ -1584,8 +1565,8 @@ theorem normalized_objective_eq_one_iff {n : ℕ} {y : Fin (n + 1) → K}
       y = normalizedVisit (K := K) (n + 1) (2 ^ (n + 1) - 1) := by
   exact feasible_last_eq_one_iff_terminal (K := K) hy
 
-/-- The terminal normalized objective is equivalent to the all-upper endpoint
-point. -/
+/-- The terminal normalized objective is equivalent to the endpoint with lower
+choices before the final coordinate and the upper final choice. -/
 theorem normalized_objective_eq_one_iff_lastUnit {n : ℕ} {y : Fin (n + 1) → K}
     (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
     y (Fin.last n) = 1 ↔ y = lastUnit n := by
@@ -1600,14 +1581,20 @@ theorem normalized_run_equation {n fuel : ℕ} :
       else .optimal (indexedDictionary (K := K) (n + 1) (2 ^ (n + 1) - 1)) := by
   exact (normalized_dantzig_worst_case (K := K) (n + 1)).run fuel
 
-/-- The slack-start run takes exactly `2^(n+1)-1` pivots before it is
-optimal. -/
-theorem normalized_run_length {n : ℕ} :
-    ∃ fuel, (initialDictionary (K := K) (n + 1)).dantzigRun fuel =
-      .optimal (indexedDictionary (K := K) (n + 1) (2 ^ (n + 1) - 1)) ∧
-      fuel = 2 ^ (n + 1) - 1 := by
-  refine ⟨2 ^ (n + 1) - 1, ?_, rfl⟩
-  exact run_optimal_of_ge (K := K) le_rfl
+/-- The slack-start run is optimal exactly once its exponential pivot budget is
+available. -/
+theorem normalized_run_length {n fuel : ℕ} :
+    (initialDictionary (K := K) (n + 1)).dantzigRun fuel =
+      .optimal (indexedDictionary (K := K) (n + 1) (2 ^ (n + 1) - 1)) ↔
+      2 ^ (n + 1) - 1 ≤ fuel := by
+  rw [normalized_run_equation]
+  constructor
+  · intro h
+    by_contra hbudget
+    have hlt : fuel < 2 ^ (n + 1) - 1 := Nat.lt_of_not_ge hbudget
+    simp [hlt] at h
+  · intro hbudget
+    simp [hbudget]
 
 /-- Every smaller fuel budget returns an out-of-fuel outcome. -/
 theorem normalized_run_length_lower_bound {n fuel : ℕ}
@@ -1616,25 +1603,11 @@ theorem normalized_run_length_lower_bound {n fuel : ℕ}
       .outOfFuel (indexedDictionary (K := K) (n + 1) fuel) := by
   exact run_outOfFuel_of_lt (K := K) hfuel
 
-/-- The terminal run point is the last point of the normalized Hamiltonian
-simplex path. -/
-theorem normalized_hamiltonian_terminal {n : ℕ} :
-    (fun i : Fin (2 ^ (n + 1) - 1 + 1) =>
-      normalizedVisit (K := K) (n + 1) i) (Fin.last (2 ^ (n + 1) - 1)) =
-      normalizedVisit (K := K) (n + 1) (2 ^ (n + 1) - 1) := by
-  rfl
-
 /-- The normalized Hamiltonian path starts at the origin. -/
 theorem normalized_hamiltonian_start {n : ℕ} :
     (fun i : Fin (2 ^ (n + 1) - 1 + 1) =>
       normalizedVisit (K := K) (n + 1) i) 0 = 0 := by
   simpa using visit_zero (K := K) (d := n + 1)
-
-/-- The normalized Hamiltonian path has the exact number of edge steps. -/
-theorem normalized_hamiltonian_length {n : ℕ} :
-    2 ^ (n + 1) - 1 =
-      (2 ^ (n + 1) - 1 + 1) - 1 := by
-  omega
 
 /-- The normalized Hamiltonian path has no repeated points. -/
 theorem normalized_hamiltonian_injective {n : ℕ} :
@@ -1695,8 +1668,8 @@ theorem normalized_origin_feasible {n : ℕ} :
     (0 : Fin (n + 1) → K) ∈ feasibleSet (1 / 10 : K) (n + 1) := by
   simpa [visit_zero (K := K)] using visit_start_mem (K := K) (n := n)
 
-/-- The all-upper endpoint belongs to every positive-dimensional normalized
-feasible cube. -/
+/-- The endpoint with lower choices before the final coordinate and the upper
+final choice belongs to every positive-dimensional normalized feasible cube. -/
 theorem normalized_lastUnit_feasible {n : ℕ} :
     lastUnit (K := K) n ∈ feasibleSet (1 / 10 : K) (n + 1) := by
   exact feasible_lastUnit (1 / 10 : K) n
@@ -1722,8 +1695,8 @@ theorem normalized_run_generates_region (n : ℕ) :
         normalizedVisit (K := K) (n + 1) k)) := by
   exact visit_convexHull (K := K) (n + 1)
 
-/-- The all-upper endpoint is the unique feasible point whose final
-coordinate is one. -/
+/-- The endpoint with lower choices before the final coordinate and the upper
+final choice is the unique feasible point whose final coordinate is one. -/
 theorem normalized_lastUnit_unique {n : ℕ} {y : Fin (n + 1) → K}
     (hy : y ∈ feasibleSet (1 / 10 : K) (n + 1)) :
     y (Fin.last n) = 1 ↔ y = lastUnit n := by
@@ -1744,6 +1717,6 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 theorem normalized_terminal_feasible {n : ℕ} :
     normalizedVisit (K := K) (n + 1) (2 ^ (n + 1) - 1) ∈
       feasibleSet (1 / 10 : K) (n + 1) := by
-  exact visit_feasible (K := K) (Nat.sub_lt (Nat.two_pow_pos _) Nat.one_pos)
+  exact visit_mem_feasible (K := K) (Nat.sub_lt (Nat.two_pow_pos _) Nat.one_pos)
 
 end UWCommons.KleeMinty.Normalized

@@ -5,7 +5,11 @@ public import PaperLib.Analysis.PolyhedralBanach.PolytopeSkeleton
 public import PaperLib.Analysis.PolyhedralBanach.Skeleton
 
 /- `Convex.isEdge_segment_iff` from PaperLib's Skeleton module identifies
-   the segment-face relation used by `SegmentAdjacent.isAdjacentVertex_iff`. -/
+   the segment-face relation used by `SegmentAdjacent.isAdjacentVertex_iff`.
+   The private endpoint-extremality argument below is adapted from
+   `Convex.left_mem_extremePoints_segment` in
+   `PaperLib/Analysis/PolyhedralBanach/Skeleton.lean`, FormalPapers revision
+   `e40841e338ca701766205118b02a9f4339ceef94`, under its Apache-2.0 license. -/
 
 /-! # Adjacency by segment faces -/
 

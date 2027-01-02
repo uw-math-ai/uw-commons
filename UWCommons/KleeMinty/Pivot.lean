@@ -6,7 +6,10 @@ import Mathlib.Algebra.Order.Group.Pointwise.Interval
 import Mathlib.Tactic.Linarith
 import UWCommons.KleeMinty.Convex
 
-/-!
+/-! This module is part of the source mapping for Chvátal, *Linear
+Programming*, Chapter 4, displayed pivot step (4.24), and Klee and Minty,
+*How Good Is the Simplex Algorithm?*, §7, pp. 171–172 ([source scan][KleeMinty]).
+
 # Transporting a Dantzig pivot to a normalized edge segment
 
 The dictionary chooses the entering variable and the leaving row. Normalization
@@ -14,6 +17,8 @@ takes its ray to a direction in the deformed cube. Exactly the step lengths
 between zero and the minimum ratio are feasible on this line. The result
 describes the entire pivot segment, including zero-length steps for general
 equivalent dictionaries.
+
+[KleeMinty]: https://sophie.huiberts.me/files/Klee-Minty-How-Good-Is-the-Simplex-Algorithm-1970.pdf
 -/
 
 public section

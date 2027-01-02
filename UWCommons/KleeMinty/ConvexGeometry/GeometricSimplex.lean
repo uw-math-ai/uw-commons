@@ -23,6 +23,10 @@ namespace UWCommons.ConvexGeometry
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {E ι : Type*} [AddCommGroup E] [Module K E]
 variable [Module.Finite K E] [Finite ι]
+noncomputable section
+
+local instance fintypeOfFiniteGeom {α : Type*} [Finite α] : Fintype α := Fintype.ofFinite α
+
 variable {length : ℕ} {P : Set E} {objective : E →ᵃ[K] K}
 variable {facetVar : ι → E →ᵃ[K] K} {path : Fin (length + 1) → E}
 
@@ -33,7 +37,7 @@ theorem SimplexPresentation.isSimplexStepWith_iff_coefficients
     (hP : SimplexPresentation P facetVar) {x z : E}
     (compare : K → K → Prop) {γ : {u : ι // facetVar u x = 0} → K}
     (hγ : ∀ p, objective p = objective x +
-      finiteSum (fun u => γ u * facetVar u.val p)) :
+      (∑ u, γ u * facetVar u.val p)) :
     IsSimplexStepWith compare P objective facetVar x z ↔
       ∃ s : {u : ι // facetVar u x = 0}, SegmentAdjacent K P x z ∧ 0 < facetVar s.val z ∧
         0 < γ s ∧ ∀ y, SegmentAdjacent K P x y → y ≠ z →
@@ -83,5 +87,7 @@ theorem HamiltonianSimplexPath.visits {length : ℕ} {P : Set E} {objective : E 
   refine Subset.antisymm (range_subset_iff.mpr h.vertices) ?_
   rw [h.polytope]
   exact extremePoints_convexHull_subset
+
+end
 
 end UWCommons.ConvexGeometry

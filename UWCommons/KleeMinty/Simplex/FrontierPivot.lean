@@ -2,4 +2,5 @@ module
 
 public import UWCommons.KleeMinty.Simplex
 
-/-! Compatibility import for the former nested Frontier pivot module. -/
+/-! Public compatibility import for the former nested Frontier pivot module.
+The implementation lives in `UWCommons.KleeMinty.Simplex`. -/

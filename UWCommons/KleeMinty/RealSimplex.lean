@@ -2,4 +2,5 @@ module
 
 public import UWCommons.KleeMinty.ConvexGeometry.RealSimplex
 
-/-! # Import for real simplex and increasing-path heights -/
+/-! Public compatibility import for real simplex and increasing-path heights.
+The implementation lives in `UWCommons.KleeMinty.ConvexGeometry.RealSimplex`. -/

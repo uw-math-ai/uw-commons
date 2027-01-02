@@ -7,5 +7,6 @@ public import UWCommons.KleeMinty.FrontierAPI
 
 This module reexports the stable type-facing boundary used by UW Commons
 geometry. Frontier's opaque encoding details are kept private to the geometric
-dictionary modules.
+dictionary modules. The path is retained as a public compatibility import for
+downstream users of the first Klee--Minty milestone.
 -/

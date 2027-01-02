@@ -3,17 +3,16 @@ module
 public import CslibFrontier.Algorithms.Lean.Simplex.Dictionary
 public import CslibFrontier.Algorithms.Lean.Simplex.Dantzig
 public import UWCommons.KleeMinty.FacetIndex
-import UWCommons.KleeMinty.FrontierImplementation
 
 /-!
 # Adapter for the pinned Frontier Klee–Minty encoding
 
 The pinned Frontier module keeps the bodies of its encoding definitions
 unexposed to an ordinary import. Geometric dictionary modules unfold those
-definitions privately when needed. This public adapter exposes the stable
-type-facing API used by the normalized geometric development while keeping
-Frontier implementation names private. Dictionary fields and operations are
-used directly at their Frontier types.
+definitions privately when needed. This adapter gives the normalized
+development stable UW Commons names for the dictionary type and operations.
+The type remains definitionally Frontier's `Dictionary` so its public theorem
+API can be reused without conversion lemmas.
 -/
 
 public section
@@ -30,6 +29,9 @@ The concrete Frontier encoding is consumed by `ChvatalDictionary`'s
 implementation and by the private implementation shim.
 -/
 
+/- The named type boundary is the stable UW Commons name for Frontier's
+dictionary type. Downstream statements use the Chvátal model name and do not
+depend on Frontier's Klee–Minty encoding definitions. -/
 abbrev ChvatalDictionary (ι K : Type*) := Cslib.Algorithms.Lean.Simplex.Dictionary ι K
 
 abbrev ChvatalEquivalent {ι K : Type*} [Field K] [Fintype ι] [DecidableEq ι]
