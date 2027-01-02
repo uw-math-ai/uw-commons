@@ -12,7 +12,6 @@ public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 import Mathlib.Analysis.Convex.PartitionOfUnity
 import Mathlib.Topology.EMetricSpace.Paracompact
 import PaperLib.Dynamics.Topological.SetValued.Defs
-import PaperLib.Topology.InfiniteDimensionalManifolds.AbsoluteRetract
 
 /-!
 # Linear extension in the compact-open topology

@@ -212,7 +212,11 @@ theorem exists_compactRealInterval_affineSpanning_no_denseSelections {A : Set X}
     intro U _
     by_cases h : (s ∩ U).Nonempty <;> simp [h]
   have hF : LowerHemicontinuous F := by
-    simpa only [F, dite_eq_ite] using lowerHemicontinuous_replaceOn_closed
+    have hreplace : replaceOn (fun _ : X ↦ Icc 0 2) A (fun _ ↦ Icc 0 1) = F := by
+      funext x
+      by_cases hx : x ∈ A <;> simp [replaceOn, F, hx]
+    rw [← hreplace]
+    exact lowerHemicontinuous_replaceOn_closed
       (hconst (Icc 0 2)) hA (hconst (Icc 0 1)) (fun _ ↦ h12)
   have hval (x : X) : IsCompact (F x) ∧ Convex ℝ (F x) ∧ Icc 0 1 ⊆ F x ∧ F x ⊆ Icc 0 2 := by
     by_cases hx : x ∈ A

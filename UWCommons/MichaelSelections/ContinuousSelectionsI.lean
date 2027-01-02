@@ -1862,9 +1862,9 @@ theorem exists_extension_range_subset_closedConvexHull {A : Set X} (hA : IsClose
 
 end ClosedConvexExtension
 
-/-- The closed convex selection property for Banach targets in universe `v`. -/
+/-- The closed convex selection property for Banach targets in universe `max u v`. -/
 @[expose] def HasClosedConvexSelections (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  ∀ (E : Type (max u v)) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (F : X → Set E), LowerHemicontinuous F → (∀ x, (F x).Nonempty) →
       (∀ x, IsClosed (F x)) → (∀ x, Convex ℝ (F x)) →
         ∃ f : C(X, E), ∀ x, f x ∈ F x
@@ -1873,25 +1873,11 @@ end ClosedConvexExtension
 The predicate is separated from the selection property so that the relative theorem can be
 used directly by later applications. -/
 @[expose] def HasClosedConvexSelectionExtensions (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  ∀ (E : Type (max u v)) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (F : X → Set E), LowerHemicontinuous F → (∀ x, (F x).Nonempty) →
       (∀ x, IsClosed (F x)) → (∀ x, Convex ℝ (F x)) →
       ∀ {A : Set X}, IsClosed A → ∀ {g : C(A, E)}, (∀ a : A, g a ∈ F a.val) →
         ∃ f : C(X, E), (∀ x, f x ∈ F x) ∧ f.restrict A = g
-
-/-- On a paracompact Hausdorff domain, the prescribed form of Michael's theorem is equivalent
-to the unprescribed form. The forward implication specializes the closed set to `∅`, while the
-reverse implication is the singleton replacement from Example 1.3*. -/
-theorem hasClosedConvexSelectionExtensions_iff_hasClosedConvexSelections
-    {X : Type u} [TopologicalSpace X] [T2Space X] [ParacompactSpace X] :
-    HasClosedConvexSelectionExtensions.{u, v} X ↔ HasClosedConvexSelections.{u, v} X := by
-  constructor
-  · intro h E _ _ _ F hF hne hclosed hconv
-    obtain ⟨f, hf, _⟩ := h E F hF hne hclosed hconv (A := ∅) isClosed_empty
-      (g := ContinuousMap.const (∅ : Set X) 0) (fun a ↦ a.property.elim)
-    exact ⟨f, hf⟩
-  · intro h E _ _ _ F hF hne hclosed hconv A hA g hg
-    exact exists_continuous_selection_extend hF hne hclosed hconv hA hg
 
 /-- The equivalence underlying footnote 7 of *Continuous Selections. I*,
 restated in Michael's *Paraconvex Sets*, p. 374, Theorem B′. The closed
@@ -1900,7 +1886,7 @@ closed convex hulls of arbitrary nonempty lower hemicontinuous fibers. -/
 theorem hasClosedConvexSelections_iff_hasClosedConvexHullSelections
     {X : Type u} [TopologicalSpace X] :
     HasClosedConvexSelections.{u, v} X ↔
-      ∀ (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+      ∀ (E : Type (max u v)) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
         (F : X → Set E), LowerHemicontinuous F → (∀ x, (F x).Nonempty) →
           ∃ f : C(X, E), ∀ x, f x ∈ closure (convexHull ℝ (F x)) := by
   constructor
@@ -2697,27 +2683,43 @@ theorem normalSpace_and_openRefinements_iff_openLowerSectionConvexSelections
       exact locallyFinite_refinement_of_coverSimplex_selection hf
 
 private theorem coverSimplex_selections_of_hasClosedConvexSelections
-    (h : HasClosedConvexSelections.{u, u} X) (U : X → Set X) (hU : ∀ i, IsOpen (U i))
+    (h : HasClosedConvexSelections.{u, v} X) (U : X → Set X) (hU : ∀ i, IsOpen (U i))
     (hUc : ⋃ i, U i = univ) :
-    ∃ f : C(X, ℓ¹(X, ℝ)), ∀ x, f x ∈ coverSimplex U x :=
-  h _ (coverSimplex U) (coverSimplex_lowerHemicontinuous hU) (coverSimplex_nonempty hUc)
-    (fun _ ↦ isClosed_closure) (fun _ ↦ (convex_convexHull _ _).closure)
+    ∃ f : C(X, ℓ¹(X, ℝ)), ∀ x, f x ∈ coverSimplex U x := by
+  let e : ULift.{v} (ℓ¹(X, ℝ)) ≃L[ℝ] ℓ¹(X, ℝ) := ContinuousLinearEquiv.ulift
+  let F : X → Set (ULift.{v} (ℓ¹(X, ℝ))) := fun x ↦ e.symm '' coverSimplex U x
+  have hF : LowerHemicontinuous F :=
+    lowerHemicontinuous_image_of_continuous e.symm.continuous
+      (coverSimplex_lowerHemicontinuous hU)
+  have hne (x : X) : (F x).Nonempty :=
+    (coverSimplex_nonempty hUc x).image _
+  have hclosed (x : X) : IsClosed (F x) :=
+    e.symm.isClosed_image.mpr isClosed_closure
+  have hconv (x : X) : Convex ℝ (F x) :=
+    (convex_convexHull ℝ _).closure.linear_image e.symm.toLinearMap
+  obtain ⟨f, hf⟩ := h (ULift.{v} (ℓ¹(X, ℝ))) F hF hne hclosed hconv
+  refine ⟨⟨fun x ↦ e (f x), e.continuous.comp f.continuous⟩, ?_⟩
+  intro x
+  have hz : f x ∈ e.symm '' coverSimplex U x := hf x
+  have hz' : (e.symm.toLinearEquiv.toEquiv).symm (f x) ∈ coverSimplex U x :=
+    Set.mem_image_equiv.mp hz
+  simpa using hz'
 
 /-- The converse in Michael's Theorem 3.2″. The tests needed for this direction
 are the closed convex hulls of the active unit vectors of open covers. -/
 theorem paracompactSpace_of_hasClosedConvexSelections
-    (h : HasClosedConvexSelections.{u, u} X) : ParacompactSpace X :=
+    (h : HasClosedConvexSelections.{u, v} X) : ParacompactSpace X :=
   paracompactSpace_of_coverSimplex_selections (coverSimplex_selections_of_hasClosedConvexSelections h)
 
 /-- The closed convex selection property separates arbitrary disjoint closed pairs. -/
-theorem normalSpace_of_hasClosedConvexSelections (h : HasClosedConvexSelections.{u, u} X) :
+theorem normalSpace_of_hasClosedConvexSelections (h : HasClosedConvexSelections.{u, v} X) :
     NormalSpace X :=
   normalSpace_of_coverSimplex_selections (coverSimplex_selections_of_hasClosedConvexSelections h)
 
 /-- The closed convex selection property characterizes the simultaneous
 covering and separation properties on an arbitrary topological space. -/
 theorem paracompactNormal_iff_hasClosedConvexSelections :
-    NormalSpace X ∧ ParacompactSpace X ↔ HasClosedConvexSelections.{u, u} X := by
+    NormalSpace X ∧ ParacompactSpace X ↔ HasClosedConvexSelections.{u, v} X := by
   constructor
   · rintro ⟨hX, hpc⟩ E _ _ _ F hF hne hclosed hconv
     let : NormalSpace X := hX
@@ -2730,7 +2732,7 @@ theorem paracompactNormal_iff_hasClosedConvexSelections :
 /-- Michael's Theorem 3.2″ for a $T_1$ space. The separation condition is explicit
 because Mathlib's `ParacompactSpace` only asserts the covering property. -/
 theorem paracompactHausdorff_iff_hasClosedConvexSelections [T1Space X] :
-    T2Space X ∧ ParacompactSpace X ↔ HasClosedConvexSelections.{u, u} X := by
+    T2Space X ∧ ParacompactSpace X ↔ HasClosedConvexSelections.{u, v} X := by
   rw [← paracompactNormal_iff_hasClosedConvexSelections]
   exact ⟨fun ⟨_, hpc⟩ ↦ ⟨inferInstance, hpc⟩, fun ⟨_, hpc⟩ ↦ ⟨inferInstance, hpc⟩⟩
 
@@ -2862,18 +2864,41 @@ theorem prescribeOn_subset {F : X → Set E} {A : Set X} {g : A → E}
 
 variable [TopologicalSpace X] [TopologicalSpace E]
 
+/-- Replace the fibers on `A` by a set-valued prescription. The definition is
+noncomputable so callers do not need to carry a decidability instance for membership in `A`. -/
+@[expose] noncomputable def replaceOn (F : X → Set E) (A : Set X) (G : A → Set E) : X → Set E :=
+  by
+    classical
+    exact fun x ↦ if hx : x ∈ A then G ⟨x, hx⟩ else F x
+
+omit [TopologicalSpace X] [TopologicalSpace E] in
+theorem replaceOn_of_mem {F : X → Set E} {A : Set X} {G : A → Set E} {x : X}
+    (hx : x ∈ A) : replaceOn F A G x = G ⟨x, hx⟩ := by
+  classical
+  simp [replaceOn, hx]
+
+omit [TopologicalSpace X] [TopologicalSpace E] in
+theorem replaceOn_of_notMem {F : X → Set E} {A : Set X} {G : A → Set E} {x : X}
+    (hx : x ∉ A) : replaceOn F A G x = F x := by
+  classical
+  simp [replaceOn, hx]
+
 /-- A sharp version of the closed-set construction in Example 1.3*. Let `A` be closed.
 The correspondence given by `G` on `A` and `F` on its complement is lower
 hemicontinuous exactly when both restrictions are lower hemicontinuous and every open
 set hit by `G a` is eventually hit by `F` as the parameter approaches `a` from outside `A`. -/
 theorem lowerHemicontinuous_replaceOn_closed_iff {F : X → Set E}
-    {A : Set X} [DecidablePred (· ∈ A)] (hA : IsClosed A) {G : A → Set E} :
-    LowerHemicontinuous (fun x ↦ if hx : x ∈ A then G ⟨x, hx⟩ else F x) ↔
+    {A : Set X} (hA : IsClosed A) {G : A → Set E} :
+    LowerHemicontinuous (replaceOn F A G) ↔
       LowerHemicontinuousOn F Aᶜ ∧ LowerHemicontinuous G ∧
         ∀ (a : A) (U : Set E), IsOpen U → (G a ∩ U).Nonempty →
           ∀ᶠ x in 𝓝[Aᶜ] a.val, (F x ∩ U).Nonempty := by
+  classical
   let H (x : X) := if hx : x ∈ A then G ⟨x, hx⟩ else F x
-  change LowerHemicontinuous H ↔ _
+  have hH : H = replaceOn F A G := by
+    funext x
+    by_cases hx : x ∈ A <;> simp [H, replaceOn, hx]
+  rw [← hH]
   have hOn : LowerHemicontinuousOn H A ↔ LowerHemicontinuous G := by
     rw [← lowerHemicontinuous_restrict_iff]
     have heq : A.domRestrict H = G := by
@@ -2913,9 +2938,10 @@ theorem lowerHemicontinuous_replaceOn_closed_iff {F : X → Set E}
 A lower hemicontinuous subcorrespondence on a closed subset can replace the
 original fibers there, preserving lower hemicontinuity on the whole space. -/
 theorem lowerHemicontinuous_replaceOn_closed {F : X → Set E} (hF : LowerHemicontinuous F)
-    {A : Set X} [DecidablePred (· ∈ A)] (hA : IsClosed A) {G : A → Set E}
+    {A : Set X} (hA : IsClosed A) {G : A → Set E}
     (hG : LowerHemicontinuous G) (hsub : ∀ a : A, G a ⊆ F a.val) :
-    LowerHemicontinuous (fun x ↦ if hx : x ∈ A then G ⟨x, hx⟩ else F x) := by
+    LowerHemicontinuous (replaceOn F A G) := by
+  classical
   refine (lowerHemicontinuous_replaceOn_closed_iff hA).mpr
     ⟨hF.lowerHemicontinuousOn _, hG, fun a U hU ha ↦ ?_⟩
   exact lowerHemicontinuousWithinAt_iff.mp (hF.lowerHemicontinuousWithinAt Aᶜ a.val) U hU
@@ -2927,6 +2953,10 @@ theorem lowerHemicontinuous_prescribeOn {F : X → Set E} (hF : LowerHemicontinu
     {A : Set X} (hA : IsClosed A) {g : A → E} (hg : Continuous g)
     (hgF : ∀ x : A, g x ∈ F x) : LowerHemicontinuous (prescribeOn F A g) := by
   classical
+  have heq : prescribeOn F A g = replaceOn F A (fun a ↦ {g a}) := by
+    funext x
+    by_cases hx : x ∈ A <;> simp [replaceOn, hx]
+  rw [heq]
   exact lowerHemicontinuous_replaceOn_closed hF hA hg.lowerHemicontinuous
     (fun a ↦ singleton_subset_iff.mpr (hgF a))
 
@@ -2939,9 +2969,9 @@ theorem lowerHemicontinuous_prescribeOn_iff {F : X → Set E} {A : Set X}
       ∀ (a : A) (U : Set E), IsOpen U → g a ∈ U →
         ∀ᶠ x in 𝓝[Aᶜ] a.val, (F x ∩ U).Nonempty := by
   classical
-  have heq : prescribeOn F A g = fun x ↦ if hx : x ∈ A then {g ⟨x, hx⟩} else F x := by
+  have heq : prescribeOn F A g = replaceOn F A (fun a ↦ {g a}) := by
     funext x
-    by_cases hx : x ∈ A <;> simp [hx]
+    by_cases hx : x ∈ A <;> simp [replaceOn, hx]
   rw [heq]
   simpa only [lowerHemicontinuous_singleton_iff, singleton_inter_nonempty] using
     (lowerHemicontinuous_replaceOn_closed_iff (F := F) (G := fun a ↦ {g a}) hA)
@@ -2967,6 +2997,25 @@ theorem exists_selection_extend_of_value_property {P : X → Set E → Prop}
   have ha := hf a.val
   rw [show G a.val = {g a} from prescribeOn_of_mem a.property] at ha
   exact mem_singleton_iff.mp ha
+
+/-- The prescribed and unprescribed closed-convex selection properties are equivalent. The
+forward implication specializes the closed set to `∅`, while the reverse implication applies
+the singleton replacement from Example 1.3* to the given selection property. -/
+theorem hasClosedConvexSelectionExtensions_iff_hasClosedConvexSelections
+    {X : Type u} [TopologicalSpace X] :
+    HasClosedConvexSelectionExtensions.{u, v} X ↔ HasClosedConvexSelections.{u, v} X := by
+  constructor
+  · intro h E _ _ _ F hF hne hclosed hconv
+    obtain ⟨f, hf, _⟩ := h E F hF hne hclosed hconv (A := ∅) isClosed_empty
+      (g := ContinuousMap.const (∅ : Set X) 0) (fun a ↦ a.property.elim)
+    exact ⟨f, hf⟩
+  · intro h E _ _ _ F hF hne hclosed hconv A hA g hg
+    exact exists_selection_extend_of_value_property
+      (P := fun _ S ↦ S.Nonempty ∧ IsClosed S ∧ Convex ℝ S)
+      (fun _ y ↦ ⟨singleton_nonempty y, isClosed_singleton, convex_singleton y⟩)
+      (fun G hG hP ↦ h E G hG (fun x ↦ (hP x).1) (fun x ↦ (hP x).2.1)
+        (fun x ↦ (hP x).2.2)) hF
+      (fun x ↦ ⟨hne x, hclosed x, hconv x⟩) hA hg
 
 end Prescribe
 
@@ -3931,7 +3980,7 @@ variable {X : Type u} [TopologicalSpace X]
 /-- The compact-or-whole selection property used in Michael's characterization
 of collectionwise normality. -/
 @[expose] def HasCompactOrWholeConvexSelections (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  ∀ (E : Type (max u v)) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (F : X → Set E), LowerHemicontinuous F → (∀ x, (F x).Nonempty) →
       (∀ x, Convex ℝ (F x)) → (∀ x, IsCompact (F x) ∨ F x = univ) →
         ∃ f : C(X, E), ∀ x, f x ∈ F x
@@ -3946,14 +3995,14 @@ of collectionwise normality. -/
 /-- The selection property for nonempty compact convex values in arbitrary
 Banach targets. -/
 @[expose] def HasCompactConvexSelections (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  ∀ (E : Type (max u v)) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (F : X → Set E), LowerHemicontinuous F → (∀ x, (F x).Nonempty) →
       (∀ x, Convex ℝ (F x)) → (∀ x, IsCompact (F x)) →
         ∃ f : C(X, E), ∀ x, f x ∈ F x
 
 /-- The selection property for nonempty open convex values in Banach targets. -/
 @[expose] def HasOpenConvexSelections (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  ∀ (E : Type (max u v)) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     (F : X → Set E), LowerHemicontinuous F → (∀ x, (F x).Nonempty) →
       (∀ x, Convex ℝ (F x)) → (∀ x, IsOpen (F x)) → ∃ f : C(X, E), ∀ x, f x ∈ F x
 

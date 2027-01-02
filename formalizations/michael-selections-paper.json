@@ -16,17 +16,17 @@
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Example 1.3*, p. 365, the closed-subset prescription property is equivalent to the unprescribed selection property",
+          "reference": "Example 1.3*, p. 365, closed-subset prescription property equivalent to unprescribed selection property without extra domain instances",
           "declaration": "UWCommons.MichaelSelections.hasClosedConvexSelectionExtensions_iff_hasClosedConvexSelections",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Proposition 2.1, §2, lower hemicontinuity is equivalent to upper semicontinuity of the fixed-center extended infimum distance",
+          "reference": "Proposition 2.1, §2, derived fixed-center infEDist characterization of lower hemicontinuity",
           "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_iff_upperSemicontinuous_infEDist",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Proposition 2.1, §2, the nonempty-fiber infimum-distance continuity consequence",
+          "reference": "Proposition 2.1, §2, derived nonempty-fiber infDist continuity consequence",
           "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_of_continuous_infDist",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
@@ -56,23 +56,28 @@
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Theorem 3.2″, §3, closed-unit-ball ℓ¹(X, ℝ) test",
+          "reference": "Theorem 3.2″, §3, derived closed-unit-ball ℓ¹(X, ℝ) selection test",
           "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexSelections_unitBall_lp",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Theorem 3.2″, §3, strict bounded approximation test for 0 < ε ≤ 1",
+          "reference": "Theorem 3.2″, §3, derived strict bounded approximation test for 0 < ε ≤ 1",
           "declaration": "UWCommons.MichaelSelections.paracompactNormal_iff_hasClosedConvexApproxSelections_unitBall_lp",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Theorem 3.2″, §3, T₁ strict bounded approximation test for 0 < ε ≤ 1",
+          "reference": "Theorem 3.2″, §3, derived T₁ strict bounded approximation test for 0 < ε ≤ 1",
           "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasClosedConvexApproxSelections_unitBall_lp",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
-          "reference": "Theorem 3.2″, §3, open-lower-section convex selection test in ℓ¹(X, ℝ)",
+          "reference": "Theorem 3.2″, §3, derived open-lower-section convex selection test in ℓ¹(X, ℝ)",
           "declaration": "UWCommons.MichaelSelections.paracompactHausdorff_iff_hasOpenLowerSectionConvexSelections_lp",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Example 1.3*, p. 365, exact lower-hemicontinuity criterion for a closed-set replacement by set-valued fibers",
+          "declaration": "UWCommons.MichaelSelections.lowerHemicontinuous_replaceOn_closed_iff",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
         },
         {
@@ -94,6 +99,41 @@
           "reference": "Example 1.3*, p. 365, abstract selection-to-extension principle for admissible fibers",
           "declaration": "UWCommons.MichaelSelections.exists_selection_extend_of_value_property",
           "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Theorem 3.1′, compact-or-whole selection implication on a collectionwise normal space",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_collectionwiseNormal",
+          "file": "UWCommons/MichaelSelections/CompactConvexSelection.lean"
+        },
+        {
+          "reference": "Theorem 3.1″, normality characterization for separable compact convex fibers",
+          "declaration": "UWCommons.MichaelSelections.normalSpace_iff_hasSeparableCompactConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Theorem 3.1‴, normality and countable paracompactness characterization for separable closed convex fibers",
+          "declaration": "UWCommons.MichaelSelections.countablyParacompactNormal_iff_hasSeparableClosedConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Theorem 3.1⁗, collectionwise-normal characterization for compact-or-whole fibers",
+          "declaration": "UWCommons.MichaelSelections.collectionwiseNormal_iff_hasCompactOrWholeConvexSelections",
+          "file": "UWCommons/MichaelSelections/ContinuousSelectionsI.lean"
+        },
+        {
+          "reference": "Theorem 3.2′, compact-convex selection from locally finite refinements of point-finite covers",
+          "declaration": "UWCommons.MichaelSelections.exists_selection_of_pointFiniteCoverRefinements",
+          "file": "UWCommons/MichaelSelections/CompactConvexSelection.lean"
+        },
+        {
+          "reference": "Proposition 7.2, homogeneous homeomorphism identifying fibers of a surjective operator with kernel translates",
+          "declaration": "UWCommons.MichaelSelections.exists_homogeneous_homeomorph_kerProd",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
+        },
+        {
+          "reference": "Theorem 3.2″, prescribed extension in complete-convex Fréchet targets",
+          "declaration": "UWCommons.MichaelSelections.exists_continuous_selection_extend_frechet",
+          "file": "UWCommons/MichaelSelections/SelectionApplications.lean"
         }
       ],
       "upstream_coverage": [
@@ -126,13 +166,30 @@
           "declaration": "UWCommons.MichaelSelections.exists_continuous_selection_extend",
           "module": "UWCommons/MichaelSelections/PrescribedSelection.lean",
           "exact_statement": "{X : Type u₁} {E : Type u₂} [TopologicalSpace X] [T2Space X] [ParacompactSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {F : X → Set E} → LowerHemicontinuous F → (∀ x, (F x).Nonempty) → (∀ x, IsClosed (F x)) → (∀ x, Convex ℝ (F x)) → {A : Set X} → IsClosed A → {g : C(A, E)} → (∀ x : A, g x ∈ F x.val) → ∃ f : C(X, E), (∀ x, f x ∈ F x) ∧ f.restrict A = g"
+        },
+        {
+          "declaration": "PaperLib.SetValued.michael_selection",
+          "module": "PaperLib/Topology/ContinuousMap/ContinuousSelection.lean",
+          "exact_statement": "{X : Type u₁} {Y : Type u₂} [TopologicalSpace X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormalSpace X] [ParacompactSpace X] [CompleteSpace Y] {Θ : X → Set Y} → PaperLib.SetValued.IsLowerSemicontinuous Θ → (∀ x, (Θ x).Nonempty ∧ IsClosed (Θ x) ∧ Convex ℝ (Θ x)) → ∃ a : C(X, Y), ∀ x, a x ∈ Θ x"
+        },
+        {
+          "declaration": "SetValuedMap.exists_continuous_selection_eq_of_compactSpace",
+          "module": "PaperLib/Topology/ContinuousMap/MichaelSelection.lean",
+          "exact_statement": "{S X : Type*} [TopologicalSpace S] [CompactSpace S] [T2Space S] [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] {F : S → Set X} → (∀ s, (F s).Nonempty) → (∀ s, IsClosed (F s)) → (∀ s, Convex ℝ (F s)) → SetValuedMap.IsLowerSemicontinuous F → {s₀ : S} → {x₀ : X} → x₀ ∈ F s₀ → ∃ h : C(S, X), (∀ s, h s ∈ F s) ∧ h s₀ = x₀"
+        },
+        {
+          "declaration": "TauCeti.isometry_kuratowskiEmbedding",
+          "module": "TauCeti/Topology/MetricSpace/Kuratowski.lean",
+          "exact_statement": "{X : Type u} [PseudoMetricSpace X] (x₀ : X) → Isometry (TauCeti.kuratowskiEmbedding x₀)"
         }
       ],
       "scope_notes": [
-        "The submitted source contribution is confined to UWCommons/MichaelSelections/ContinuousSelectionsI.lean. Shared characterization declarations retained in that module support downstream baseline imports and are excluded from this paper mapping. ClosedAttachment.lean and LocallyFiniteClosedCover.lean receive universe-elaboration repairs required by the checkout build, and are excluded from this paper record. The unrelated Michael 1953 and 1959, Arens, Bing, metric-adjunction, Wasserstein, and application modules are excluded from this paper record.",
-        "HasClosedConvexSelections and HasClosedConvexSelectionExtensions quantify target spaces in Type (max u v), so the Theorem 3.2″ equivalences expose independent domain and target universe levels.",
-        "The source-facing declarations in results are the complete retained scope. Generic set-operation corollaries are private implementation checks and are not attributed as source results.",
-        "Verified commands are lake build UWCommons/MichaelSelections/ContinuousSelectionsI.lean, python3 -m json.tool formalizations/michael-selections-paper.json, and #print axioms for every mapped declaration."
+        "The paper-scope record maps the complete source-facing bundle. Theorem 3.2″ and Example 1.3* declarations are in ContinuousSelectionsI.lean. The §3 compact/separable corollaries and Proposition 7.2 are mapped to the support modules that define them, with their exact declaration names and source references.",
+        "PaperLib.SetValued.michael_selection is the full Banach-valued selection theorem used for the forward direction. PaperLib.SetValued.exists_continuous_approx_selection is the approximation lemma. SetValuedMap.exists_continuous_selection_eq_of_compactSpace is the prescribed-selection result for compact domains. The local UWCommons prescribed-selection theorem is reused for the closed-subset extension.",
+        "The definitions HasClosedConvexSelections and HasClosedConvexSelectionExtensions quantify E : Type (max u v), so the capstone equivalences support independent domain and target universe parameters. The simplex converse lifts the ℓ¹(X, ℝ) test through ULift before applying the property.",
+        "The infEDist, bounded approximation, and open-lower-section entries are derived variants of the printed Theorem 3.2″ tests. Their references are labelled accordingly and do not claim that the variants are verbatim source statements.",
+        "TauCeti metric and compactness declarations are reused through the pinned dependency modules. The mapped metric dependency is TauCeti.isometry_kuratowskiEmbedding. Unrelated 1953, 1959, Arens, Bing, Wasserstein, and application developments remain support material and are not counted as additional claims in this record.",
+        "Verified commands are lake build UWCommons/MichaelSelections/ContinuousSelectionsI.lean, lake build UWCommons/MichaelSelections/LinearMetricExtension.lean, python3 -m json.tool formalizations/michael-selections-paper.json, and #print axioms for every mapped declaration."
       ]
     }
   ]

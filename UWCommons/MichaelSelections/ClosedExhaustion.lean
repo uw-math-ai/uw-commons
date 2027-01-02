@@ -122,10 +122,10 @@ theorem paracompactHausdorff_iff_closedExhaustion :
     have : T1Space X := ⟨fun x ↦ hweak {x} fun n ↦ by
       have : T2Space (K n) := (hstage n).1
       exact (subsingleton_singleton.preimage Subtype.val_injective).isClosed⟩
-    apply paracompactHausdorff_iff_hasClosedConvexSelections.mpr
+    apply paracompactHausdorff_iff_hasClosedConvexSelections.{u, u}.mpr
     intro E _ _ _ F hF hne hc hv
-    refine exists_selection_of_closedExhaustion hK hmono hcover hweak
-      (P := fun S ↦ S.Nonempty ∧ IsClosed S ∧ Convex ℝ S)
+    refine exists_selection_of_closedExhaustion (E := E) hK hmono hcover hweak
+      (P := fun S : Set E ↦ S.Nonempty ∧ IsClosed S ∧ Convex ℝ S)
       (fun y ↦ ⟨singleton_nonempty y, isClosed_singleton, convex_singleton y⟩) ?_ hF
       (fun x ↦ ⟨hne x, hc x, hv x⟩)
     intro n G hG hGprops

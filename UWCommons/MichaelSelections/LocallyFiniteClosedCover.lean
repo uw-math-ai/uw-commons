@@ -36,11 +36,13 @@ public section
 
 open Filter Set Topology TopologicalSpace
 
+universe u v w
+
 namespace UWCommons.MichaelSelections
 
 section LocallyFinite
 
-variable {X ι E : Type*} {K : ι → Set X}
+variable {X : Type u} {ι : Type v} {E : Type w} {K : ι → Set X}
 
 private def coverUnion (K : ι → Set X) (J : Set ι) : Set X := ⋃ i : J, K i
 
@@ -240,7 +242,8 @@ end LocallyFinite
 
 section WellOrdered
 
-variable {X ι E : Type*} [TopologicalSpace X] [LinearOrder ι] [WellFoundedLT ι]
+variable {X : Type u} {ι : Type v} {E : Type w} [TopologicalSpace X] [LinearOrder ι]
+  [WellFoundedLT ι]
   [TopologicalSpace E] {K : ι → Set X}
 
 /-- Transfinite closed-set selection, extending the adjunction argument in
@@ -333,10 +336,10 @@ theorem paracompactHausdorff_iff_wellOrdered_closed_cover
         exact subset_coverUnion (mem_univ i) hi) (fun i _ ↦ by
         let : T2Space (K i) := (hpieces i).1
         exact (subsingleton_singleton.preimage Subtype.val_injective).isClosed)⟩
-    apply paracompactHausdorff_iff_hasClosedConvexSelections.mpr
+    apply paracompactHausdorff_iff_hasClosedConvexSelections.{u, u}.mpr
     intro V _ _ _ F hF hne hclosed hconv
     refine exists_selection_of_wellOrdered_closed_cover hK hcover hweak
-      (P := fun B ↦ B.Nonempty ∧ IsClosed B ∧ Convex ℝ B)
+      (P := fun B : Set V ↦ B.Nonempty ∧ IsClosed B ∧ Convex ℝ B)
       (fun y ↦ ⟨singleton_nonempty y, isClosed_singleton, convex_singleton y⟩) ?_ hF
       (fun x ↦ ⟨hne x, hclosed x, hconv x⟩)
     intro i G hG hvalues
@@ -468,8 +471,6 @@ theorem firstUncountableOrdinal_compact_initialSegments :
 
 section CountablyManyLayers
 
-universe u v w
-
 variable {X : Type u} [TopologicalSpace X] {ι : ℕ → Type w} {K : ∀ n, ι n → Set X}
 
 private theorem locallyFinite_finiteSigma {J : Type*} [Finite J] {I : J → Type*}
@@ -578,10 +579,10 @@ theorem paracompactHausdorff_iff_sigmaLocallyFinite_closed_cover :
       rintro _ ⟨⟨n, i⟩, rfl⟩
       have : T2Space (K n i) := (hpieces n i).1
       exact (subsingleton_singleton.preimage Subtype.val_injective).isClosed)⟩
-    apply paracompactHausdorff_iff_hasClosedConvexSelections.mpr
+    apply paracompactHausdorff_iff_hasClosedConvexSelections.{u, u}.mpr
     intro E _ _ _ F hF hne hclosed hconv
     refine exists_selection_of_sigmaLocallyFinite_closed_cover hK hfin hcover hcoherent
-      (P := fun S ↦ S.Nonempty ∧ IsClosed S ∧ Convex ℝ S)
+      (P := fun S : Set E ↦ S.Nonempty ∧ IsClosed S ∧ Convex ℝ S)
       (fun y ↦ ⟨singleton_nonempty y, isClosed_singleton, convex_singleton y⟩) ?_ hF
       (fun x ↦ ⟨hne x, hclosed x, hconv x⟩)
     intro n i G hG hPG
@@ -660,7 +661,7 @@ theorem perfectlyNormal_iff_sigmaLocallyFinite_closed_cover :
     · apply normalSpace_iff_hasSeparableCompactConvexSelections.mpr
       intro E _ _ _ _ F hF hne hv hcomp
       refine exists_selection_of_sigmaLocallyFinite_closed_cover hK hfin hcover hcoherent
-        (P := fun S ↦ S.Nonempty ∧ Convex ℝ S ∧ IsCompact S)
+        (P := fun S : Set E ↦ S.Nonempty ∧ Convex ℝ S ∧ IsCompact S)
         (fun y ↦ ⟨singleton_nonempty y, convex_singleton y, isCompact_singleton⟩) ?_ hF
         (fun x ↦ ⟨hne x, hv x, hcomp x⟩)
       intro n i G hG hPG

@@ -54,7 +54,9 @@ open Set Topology
 
 namespace UWCommons.MichaelSelections.ClosedAttachment
 
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {A : Set X}
+universe u₁ u₂
+
+variable {X : Type u₁} {Y : Type u₂} [TopologicalSpace X] [TopologicalSpace Y] {A : Set X}
   (g : C(A, Y))
 
 open PaperLib.TopologicalSpace
@@ -154,9 +156,9 @@ directions of the Banach-valued selection characterization. -/
 theorem paracompactHausdorff [T2Space X] [ParacompactSpace X] [T2Space Y] [ParacompactSpace Y]
     (hA : IsClosed A) : T2Space (Space g) ∧ ParacompactSpace (Space g) := by
   have : T1Space (Space g) := t1Space g hA
-  apply paracompactHausdorff_iff_hasClosedConvexSelections.mpr
+  apply paracompactHausdorff_iff_hasClosedConvexSelections.{max u₁ u₂, max u₁ u₂}.mpr
   intro E _ _ _ F hF hne hclosed hconv
-  refine exists_selection g hA (P := fun S ↦ S.Nonempty ∧ IsClosed S ∧ Convex ℝ S)
+  refine exists_selection (E := E) g hA (P := fun S : Set E ↦ S.Nonempty ∧ IsClosed S ∧ Convex ℝ S)
     (fun y ↦ ⟨singleton_nonempty y, isClosed_singleton, convex_singleton y⟩) ?_ ?_ hF
     (fun z ↦ ⟨hne z, hclosed z, hconv z⟩)
   all_goals
@@ -173,7 +175,8 @@ theorem normalHausdorff [T2Space X] [NormalSpace X] [T2Space Y] [NormalSpace Y]
   have hN : NormalSpace (Space g) := by
     apply normalSpace_iff_hasSeparableCompactConvexSelections.mpr
     intro E _ _ _ _ F hF hne hconv hcomp
-    refine exists_selection g hA (P := fun S ↦ S.Nonempty ∧ Convex ℝ S ∧ IsCompact S)
+    refine exists_selection (E := E) g hA
+      (P := fun S : Set E ↦ S.Nonempty ∧ Convex ℝ S ∧ IsCompact S)
       (fun y ↦ ⟨singleton_nonempty y, convex_singleton y, isCompact_singleton⟩) ?_ ?_ hF
       (fun z ↦ ⟨hne z, hconv z, hcomp z⟩)
     all_goals
