@@ -33,6 +33,7 @@ private theorem abs_objCoeff_eq_pow {u : Fin (n + n)}
     (hu : u ∉ (indexedDictionary (K := K) n N).basis) :
     |(indexedDictionary (K := K) n N).objCoeff u| =
       10 ^ (n - 1 - (variablePair u : ℕ)) := by
+  rw [indexedDictionary_eq_dict] at hu ⊢
   have hu' := fun h => hu (mem_dict_basis.mpr h)
   rw [dict_objCoeff hu', frontier_pair_eq, frontier_cost_eq, abs_mul, abs_mul,
     frontier_bitSign_abs_eq_one, frontier_bitSign_abs_eq_one,
@@ -42,10 +43,14 @@ private theorem abs_objCoeff_eq_pow {u : Fin (n + n)}
 distinct absolute reduced costs. This injectivity is the tie-breaking fact
 used to turn Dantzig's maximum reduced-cost choice into a strict comparison. -/
 theorem objCoeff_abs_injective_on_nonbasic {u v : Fin (n + n)}
-    (hu : u ∉ (indexedDictionary (K := K) n N).basis)
-    (hv : v ∉ (indexedDictionary (K := K) n N).basis)
-    (h : |(indexedDictionary (K := K) n N).objCoeff u| =
-      |(indexedDictionary (K := K) n N).objCoeff v|) : u = v := by
+    (hu : u ∉ dictionaryBasis (indexedDictionary (K := K) n N))
+    (hv : v ∉ dictionaryBasis (indexedDictionary (K := K) n N))
+    (h : |dictionaryObjectiveCoefficient (indexedDictionary (K := K) n N) u| =
+      |dictionaryObjectiveCoefficient (indexedDictionary (K := K) n N) v|) : u = v := by
+  change u ∉ (indexedDictionary (K := K) n N).basis at hu
+  change v ∉ (indexedDictionary (K := K) n N).basis at hv
+  change |(indexedDictionary (K := K) n N).objCoeff u| =
+    |(indexedDictionary (K := K) n N).objCoeff v| at h
   rw [abs_objCoeff_eq_pow hu, abs_objCoeff_eq_pow hv] at h
   have he := (pow_right_inj₀ (by norm_num : (0 : K) < 10) (by norm_num)).mp h
   have hp : variablePair u = variablePair v := by
@@ -63,7 +68,9 @@ theorem vertex_mem_extremePoints (hN : N < 2 ^ n) :
 /-- At each indexed vertex, exactly the nonbasic dictionary variables vanish. -/
 theorem liftDictionary_vertex_eq_zero_iff {u : Fin (n + n)} (hN : N < 2 ^ n) :
     liftDictionary (vertex (K := K) n N) u = 0 ↔
-      u ∉ (indexedDictionary (K := K) n N).basis := by
+      u ∉ dictionaryBasis (indexedDictionary (K := K) n N) := by
+  change liftDictionary (vertex (K := K) n N) u = 0 ↔
+    u ∉ (indexedDictionary (K := K) n N).basis
   rw [vertex_eq_endpointPoint hN]
   induction u using Fin.addCases with
   | left i =>
@@ -74,7 +81,7 @@ theorem liftDictionary_vertex_eq_zero_iff {u : Fin (n + n)} (hN : N < 2 ^ n) :
       endpointBasicVariable_mem_basis_iff]
 
 private theorem nonbasic_pos_flipChoice_iff (hN : N < 2 ^ n) (i : Fin n) (u : Fin (n + n)) :
-    (u ∉ (indexedDictionary (K := K) n N).basis ∧
+    (u ∉ dictionaryBasis (indexedDictionary (K := K) n N) ∧
       0 < liftDictionary (endpointPointOver (1 / 10 : K)
         (Function.update (reflectedChoices n N) i (!reflectedChoices n N i))) u) ↔
       u = endpointBasicVariable i (!reflectedChoices n N i) := by
@@ -93,7 +100,7 @@ private theorem nonbasic_pos_flipChoice_iff (hN : N < 2 ^ n) (i : Fin n) (u : Fi
 unique coordinate to flip at the starting vertex. -/
 theorem adjacent_eq_flip_of_nonbasic_pos (hN : N < 2 ^ n) {y : Fin n → K}
     (hy : Adjacent (1 / 10) (vertex (K := K) n N) y) {s : Fin (n + n)}
-    (hs : s ∉ (indexedDictionary (K := K) n N).basis)
+    (hs : s ∉ dictionaryBasis (indexedDictionary (K := K) n N))
     (hpos : 0 < liftDictionary y s) :
     y = endpointPointOver (1 / 10 : K)
       (Function.update (reflectedChoices n N) (variablePair s) (!reflectedChoices n N (variablePair s))) := by
@@ -105,7 +112,7 @@ theorem adjacent_eq_flip_of_nonbasic_pos (hN : N < 2 ^ n) {y : Fin n → K}
 /-- Every neighbor makes exactly one nonbasic variable positive. -/
 theorem adjacent_vertex_unique_nonbasic_pos (hN : N < 2 ^ n) {y : Fin n → K}
     (hy : Adjacent (1 / 10) (vertex (K := K) n N) y) :
-    ∃! s, s ∉ (indexedDictionary (K := K) n N).basis ∧
+    ∃! s, s ∉ dictionaryBasis (indexedDictionary (K := K) n N) ∧
       0 < liftDictionary y s := by
   simpa only [dictionaryFacetVariable_apply, liftDictionary_vertex_eq_zero_iff hN] using
     (simplexPresentation_dictionaryFacetVariable n).existsUnique_enteringVariable hy
@@ -114,9 +121,9 @@ theorem adjacent_vertex_unique_nonbasic_pos (hN : N < 2 ^ n) {y : Fin n → K}
 positive at that neighbor. The other nonbasic variables stay at zero. -/
 theorem adjacent_vertex_dictionaryRay (hN : N < 2 ^ n) {y : Fin n → K}
     (hy : Adjacent (1 / 10) (vertex (K := K) n N) y) :
-    ∃ s, s ∉ (indexedDictionary (K := K) n N).basis ∧ 0 < liftDictionary y s ∧
+    ∃ s, s ∉ dictionaryBasis (indexedDictionary (K := K) n N) ∧ 0 < liftDictionary y s ∧
       y = dictionaryRayPoint (indexedDictionary (K := K) n N) s (liftDictionary y s) ∧
-      ∀ u ∉ (indexedDictionary (K := K) n N).basis, u ≠ s →
+      ∀ u ∉ dictionaryBasis (indexedDictionary (K := K) n N), u ≠ s →
         liftDictionary y u = 0 := by
   obtain ⟨s, ⟨hs, hpos⟩, huniq⟩ := adjacent_vertex_unique_nonbasic_pos hN hy
   have hnonneg := (forall_dictionaryFacetVariable_nonneg_iff _).mpr hy.mem_extremePoints.2.1
@@ -131,7 +138,7 @@ theorem adjacent_vertex_dictionaryRay (hN : N < 2 ^ n) {y : Fin n → K}
 parameter that reaches it. -/
 theorem eq_dictionaryRayPoint_of_adjacent (hN : N < 2 ^ n) {y : Fin n → K}
     (hy : Adjacent (1 / 10) (vertex (K := K) n N) y) {u : Fin (n + n)}
-    (hu : u ∉ (indexedDictionary (K := K) n N).basis)
+    (hu : u ∉ dictionaryBasis (indexedDictionary (K := K) n N))
     (hpos : 0 < liftDictionary y u) :
     y = dictionaryRayPoint (indexedDictionary (K := K) n N) u (liftDictionary y u) := by
   obtain ⟨s, _, _, hline, hzero⟩ := adjacent_vertex_dictionaryRay hN hy
@@ -144,7 +151,7 @@ theorem eq_dictionaryRayPoint_of_adjacent (hN : N < 2 ^ n) {y : Fin n → K}
 /-- Conversely, every nonbasic variable at an indexed dictionary has a
 unique geometric neighbor where it becomes positive. -/
 theorem nonbasic_pos_at_unique_neighbor (hN : N < 2 ^ n) {u : Fin (n + n)}
-    (hu : u ∉ (indexedDictionary (K := K) n N).basis) :
+    (hu : u ∉ dictionaryBasis (indexedDictionary (K := K) n N)) :
     ∃! y, Adjacent (1 / 10) (vertex (K := K) n N) y ∧ 0 < liftDictionary y u := by
   let a := reflectedChoices n N
   let i := variablePair u
@@ -160,7 +167,7 @@ theorem nonbasic_pos_at_unique_neighbor (hN : N < 2 ^ n) {u : Fin (n + n)}
 /-- Every nonbasic variable defines an actual incident edge. The positive
 coordinate of its far endpoint gives the entire feasible ray interval. -/
 theorem nonbasic_ray_ends_at_unique_neighbor (hN : N < 2 ^ n) {u : Fin (n + n)}
-    (hu : u ∉ (indexedDictionary (K := K) n N).basis) :
+    (hu : u ∉ dictionaryBasis (indexedDictionary (K := K) n N)) :
     let D := indexedDictionary (K := K) n N
     ∃! y, Adjacent (1 / 10) (vertex (K := K) n N) y ∧ 0 < liftDictionary y u ∧
       y = dictionaryRayPoint D u (liftDictionary y u) ∧
@@ -177,16 +184,16 @@ theorem nonbasic_ray_ends_at_unique_neighbor (hN : N < 2 ^ n) {u : Fin (n + n)}
 geometric neighbor. The old basic variable in the same coordinate pair leaves,
 and its positive ratio is strictly smaller than every competing ratio. -/
 theorem ratioTest_pivots_to_neighbor (hN : N < 2 ^ n) {s : Fin (n + n)}
-    (hs : s ∉ (indexedDictionary (K := K) n N).basis) :
+    (hs : s ∉ dictionaryBasis (indexedDictionary (K := K) n N)) :
     let D := indexedDictionary (K := K) n N
     let a := reflectedChoices n N
     let i := variablePair s
     let r := endpointBasicVariable i (a i)
     let y := endpointPointOver (1 / 10 : K) (Function.update a i (!a i))
-    D.blandLeaving s = some r ∧ 0 < D.ratio s r ∧
-      (∀ u ∈ D.basis, u ≠ r → D.coeff u s < 0 →
-        D.ratio s r < D.ratio s u) ∧
-      dictionaryPoint (D.pivot r s) = y := by
+    dictionaryLeaving D s = some r ∧ 0 < dictionaryRatio D s r ∧
+      (∀ u ∈ dictionaryBasis D, u ≠ r → dictionaryCoefficient D u s < 0 →
+        dictionaryRatio D s r < dictionaryRatio D s u) ∧
+      dictionaryPoint (dictionaryPivot D r s) = y := by
   let D := indexedDictionary (K := K) n N
   let a := reflectedChoices n N
   let i := variablePair s
@@ -256,7 +263,8 @@ theorem ratioTest_pivots_to_neighbor (hN : N < 2 ^ n) {s : Fin (n + n)}
     by_contra! hlt
     exact (hstrict u hu hlt.ne hneg).ne heq.symm⟩
   refine ⟨hleave, hratio.symm ▸ ht, hstrict, ?_⟩
-  rw [dictionaryPoint_pivot hr hs hcoeff.ne, hratio]
+  rw [show dictionaryPoint (D.pivot r s) = dictionaryRayPoint D s (D.ratio s r) from
+    dictionaryPoint_pivot hr hs hcoeff.ne, hratio]
   exact hline.symm
 
 /-- Each geometric gradient in dictionary units is the reduced cost, divided
@@ -264,10 +272,10 @@ by the positive scale used to normalize the last coordinate. -/
 theorem nonbasicGradient_eq_scaled_objCoeff {N : ℕ} (hN : N < 2 ^ (n + 1))
     {y : Fin (n + 1) → K} (hy : Adjacent (1 / 10) (vertex (K := K) (n + 1) N) y)
     {u : Fin ((n + 1) + (n + 1))}
-    (hu : u ∉ (indexedDictionary (K := K) (n + 1) N).basis)
+    (hu : u ∉ dictionaryBasis (indexedDictionary (K := K) (n + 1) N))
     (hpos : 0 < liftDictionary y u) :
     nonbasicGradient (indexedDictionary (K := K) (n + 1) N) (Fin.last n) u y =
-      (indexedDictionary (K := K) (n + 1) N).objCoeff u / scale n := by
+      dictionaryObjectiveCoefficient (indexedDictionary (K := K) (n + 1) N) u / scale n := by
   rw [eq_dictionaryRayPoint_of_adjacent hN hy hu hpos]
   exact nonbasicGradient_dictionaryRayPoint (equivalent_indexedDictionary (K := K) hN) hu hpos.ne'
 
@@ -276,12 +284,14 @@ of its entering facet variable. The coordinate pair indexes the changed bound. -
 theorem abs_nonbasicGradient_eq_pow_div_scale {N : ℕ} (hN : N < 2 ^ (n + 1))
     {y : Fin (n + 1) → K} (hy : Adjacent (1 / 10) (vertex (K := K) (n + 1) N) y)
     {u : Fin ((n + 1) + (n + 1))}
-    (hu : u ∉ (indexedDictionary (K := K) (n + 1) N).basis)
+    (hu : u ∉ dictionaryBasis (indexedDictionary (K := K) (n + 1) N))
     (hpos : 0 < liftDictionary y u) :
     |nonbasicGradient (indexedDictionary (K := K) (n + 1) N) (Fin.last n) u y| =
       10 ^ (n - (variablePair u : ℕ)) / scale n := by
-  rw [nonbasicGradient_eq_scaled_objCoeff hN hy hu hpos, abs_div, abs_objCoeff_eq_pow hu,
-    abs_of_pos (scale_pos (K := K) n)]
+  rw [nonbasicGradient_eq_scaled_objCoeff hN hy hu hpos, abs_div]
+  change |(indexedDictionary (K := K) (n + 1) N).objCoeff u| / |scale n| =
+    10 ^ (n - (variablePair u : ℕ)) / scale n
+  rw [abs_objCoeff_eq_pow hu, abs_of_pos (scale_pos (K := K) n)]
   rfl
 
 end UWCommons.KleeMinty.Chvatal

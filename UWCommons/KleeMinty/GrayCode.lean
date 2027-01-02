@@ -3,6 +3,7 @@ module
 public import PaperLib.Analysis.Holder.HilbertCurve.GrayCode
 public import PaperLib.Combinatorics.Words.GrayCode
 import Mathlib.Data.Fin.Rev
+import Init.Omega
 import UWCommons.KleeMinty.Bitwise
 
 /-!

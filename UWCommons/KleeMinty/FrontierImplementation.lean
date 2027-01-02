@@ -2,6 +2,7 @@ module
 
 public import CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 public import UWCommons.KleeMinty.FacetIndex
+public import UWCommons.KleeMinty.FrontierAdapter
 import all CslibFrontier.Algorithms.Lean.Simplex.KleeMinty
 
 /-!

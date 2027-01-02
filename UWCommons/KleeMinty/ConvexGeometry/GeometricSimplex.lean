@@ -22,10 +22,8 @@ namespace UWCommons.ConvexGeometry
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {E ι : Type*} [AddCommGroup E] [Module K E]
-variable [Module.Finite K E] [Finite ι]
+variable [Module.Finite K E] [Fintype ι]
 noncomputable section
-
-local instance fintypeOfFiniteGeom {α : Type*} [Finite α] : Fintype α := Fintype.ofFinite α
 
 variable {length : ℕ} {P : Set E} {objective : E →ᵃ[K] K}
 variable {facetVar : ι → E →ᵃ[K] K} {path : Fin (length + 1) → E}

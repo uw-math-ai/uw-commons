@@ -41,7 +41,7 @@ private theorem endpointBasicVariable_eq_var (i : Fin n) (c : Bool) :
 theorem endpointBasicVariable_mem_basis_iff (i : Fin n) (c : Bool) :
     endpointBasicVariable i c ∈ (indexedDictionary (K := K) n N).basis ↔
       reflectedChoices n N i = c := by
-  rw [endpointBasicVariable_eq_var, mem_dict_basis, choices_eq_flipped]
+  rw [endpointBasicVariable_eq_var, indexedDictionary_eq_dict, mem_dict_basis, choices_eq_flipped]
   refine ⟨fun hb => ?_, fun hc => ?_⟩
   · by_contra hne
     have he : c = !flipped N i := Bool.eq_not_iff.mpr (Ne.symm hne)

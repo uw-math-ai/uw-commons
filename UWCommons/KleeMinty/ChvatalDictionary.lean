@@ -26,9 +26,16 @@ the original variables and the second block is the upper-row slacks. -/
 @[expose] def initialDictionary (n : ℕ) : ChvatalDictionary (Fin (n + n)) K :=
   slackDictionary (kleeMintyMatrix n) (kleeMintyRhs n) (kleeMintyObj n)
 
+private theorem initialDictionary_eq_slackDictionary (n : ℕ) :
+    initialDictionary (K := K) n =
+      slackDictionary (kleeMintyMatrix n) (kleeMintyRhs n) (kleeMintyObj n) := rfl
+
 /-- The indexed dictionary at a point of Samuel Schlesinger's Frontier run.
 The run theorem identifies which index is reached for each pivot budget. -/
-abbrev indexedDictionary (n N : ℕ) : ChvatalDictionary (Fin (n + n)) K :=
+@[expose] def indexedDictionary (n N : ℕ) : ChvatalDictionary (Fin (n + n)) K :=
   dict n N
+
+@[simp] theorem indexedDictionary_eq_dict (n N : ℕ) :
+    indexedDictionary (K := K) n N = dict n N := rfl
 
 end UWCommons.KleeMinty.Chvatal

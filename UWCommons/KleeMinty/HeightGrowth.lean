@@ -5,6 +5,7 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Order.Filter.AtTopBot.Defs
 import UWCommons.KleeMinty.ExponentialGrowth
 import Mathlib.Tactic.NormNum
+import Init.Omega
 
 /-! This module is part of the normalized Klee--Minty source mapping recorded
 in `formalizations/klee-minty-vertices.json`. -/

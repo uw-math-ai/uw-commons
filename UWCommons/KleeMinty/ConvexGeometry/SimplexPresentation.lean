@@ -37,11 +37,9 @@ variable {P : Set E} {facetVar : ι → E →ᵃ[K] K}
 
 noncomputable section
 
-local instance fintypeOfFinite {α : Type*} [Finite α] : Fintype α := Fintype.ofFinite α
-
 /-- A full-dimensional simple region with one affine inequality for each facet.
 The presentation can be specified independently of an objective or path. -/
-structure SimplexPresentation [Module.Finite K E] [Finite ι] (P : Set E)
+structure SimplexPresentation [Module.Finite K E] [Fintype ι] (P : Set E)
     (facetVar : ι → E →ᵃ[K] K) : Prop where
   full_dimensional : affineSpan K P = ⊤
   simple : ∀ x ∈ P.extremePoints K,
@@ -52,7 +50,7 @@ structure SimplexPresentation [Module.Finite K E] [Finite ι] (P : Set E)
 
 section SimplePresentation
 
-variable [Module.Finite K E] [Finite ι]
+variable [Module.Finite K E] [Fintype ι]
 
 /-- A facet is the zero set of exactly one presentation variable. -/
 theorem SimplexPresentation.isFacetOf_iff_existsUnique (hP : SimplexPresentation P facetVar)

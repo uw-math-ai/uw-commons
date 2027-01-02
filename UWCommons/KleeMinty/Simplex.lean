@@ -79,7 +79,7 @@ structure NormalizedWorstCase (n : ℕ) : Prop where
   simple {y : Fin n → K} (hy : y ∈ (feasibleSet (1 / 10 : K) n).extremePoints K) :
     Nat.card {F : Set (Fin n → K) // IsFacet (1 / 10) F ∧ y ∈ F} = n
   run (fuel : ℕ) :
-    (Chvatal.initialDictionary (K := K) n).dantzigRun fuel =
+    dictionaryRun (Chvatal.initialDictionary (K := K) n) fuel =
       if fuel < 2 ^ n - 1 then .outOfFuel (Chvatal.indexedDictionary (K := K) n fuel)
       else .optimal (Chvatal.indexedDictionary (K := K) n (2 ^ n - 1))
   start : normalizedVisit (K := K) n 0 = 0
@@ -93,38 +93,38 @@ structure NormalizedWorstCase (n : ℕ) : Prop where
   polytope : feasibleSet (1 / 10 : K) n =
     convexHull K (range (fun i : Fin (2 ^ n) => normalizedVisit (K := K) n i))
   nonbasic_ray (k : Fin (2 ^ n)) {u : Fin (n + n)}
-    (hu : u ∉ (Chvatal.indexedDictionary (K := K) n k).basis) :
+    (hu : u ∉ dictionaryBasis (Chvatal.indexedDictionary (K := K) n k)) :
     let D := Chvatal.indexedDictionary (K := K) n k
     ∃! y, Adjacent (1 / 10) (normalizedVisit (K := K) n k) y ∧ 0 < liftDictionary y u ∧
       y = dictionaryRayPoint D u (liftDictionary y u) ∧
       ∀ t, dictionaryRayPoint D u t ∈ feasibleSet (1 / 10 : K) n ↔
         t ∈ Icc 0 (liftDictionary y u)
   pivot_edge {k : ℕ} (hk : k < 2 ^ n - 1) :
-    ∃ r s, (Chvatal.indexedDictionary (K := K) n k).dantzigStep = .pivot r s ∧
-      (Chvatal.indexedDictionary (K := K) n k).pivot r s =
+    ∃ r s, dictionaryDantzigStep (Chvatal.indexedDictionary (K := K) n k) = .pivot r s ∧
+      dictionaryPivot (Chvatal.indexedDictionary (K := K) n k) r s =
         Chvatal.indexedDictionary (K := K) n (k + 1) ∧
       Adjacent (1 / 10) (normalizedVisit (K := K) n k) (normalizedVisit (K := K) n (k + 1))
   pivot_entering {k : ℕ} (hk : k < 2 ^ n - 1) {r s : Fin (n + n)}
-      (hs : (Chvatal.indexedDictionary (K := K) n k).dantzigStep = .pivot r s) :
+      (hs : dictionaryDantzigStep (Chvatal.indexedDictionary (K := K) n k) = .pivot r s) :
     let D := Chvatal.indexedDictionary (K := K) n k
-    s ∉ D.basis ∧ 0 < D.objCoeff s ∧
-      ∀ u ∉ D.basis, u ≠ s →
-        D.objCoeff u < D.objCoeff s
+    s ∉ dictionaryBasis D ∧ 0 < dictionaryObjectiveCoefficient D s ∧
+      ∀ u ∉ dictionaryBasis D, u ≠ s →
+        dictionaryObjectiveCoefficient D u < dictionaryObjectiveCoefficient D s
   pivot_ratio {k : ℕ} (hk : k < 2 ^ n - 1) {r s : Fin (n + n)}
-      (hs : (Chvatal.indexedDictionary (K := K) n k).dantzigStep = .pivot r s) :
+      (hs : dictionaryDantzigStep (Chvatal.indexedDictionary (K := K) n k) = .pivot r s) :
     let D := Chvatal.indexedDictionary (K := K) n k
-    0 < D.ratio s r ∧
-      ∀ u ∈ D.basis, u ≠ r → D.coeff u s < 0 →
-        D.ratio s r < D.ratio s u
+    0 < dictionaryRatio D s r ∧
+      ∀ u ∈ dictionaryBasis D, u ≠ r → dictionaryCoefficient D u s < 0 →
+        dictionaryRatio D s r < dictionaryRatio D s u
   pivot_gradient {k : ℕ} (hk : k < 2 ^ n - 1) {r s : Fin (n + n)}
-      (hs : (Chvatal.indexedDictionary (K := K) n k).dantzigStep = .pivot r s)
+      (hs : dictionaryDantzigStep (Chvatal.indexedDictionary (K := K) n k) = .pivot r s)
       (i : Fin n) (hi : i.val + 1 = n) :
     0 < liftDictionary (normalizedVisit (K := K) n (k + 1)) s ∧
       0 < nonbasicGradient (Chvatal.indexedDictionary (K := K) n k) i s
         (normalizedVisit (K := K) n (k + 1)) ∧
       ∀ ⦃y⦄, Adjacent (1 / 10) (normalizedVisit (K := K) n k) y →
         y ≠ normalizedVisit (K := K) n (k + 1) →
-      ∀ u ∉ (Chvatal.indexedDictionary (K := K) n k).basis,
+      ∀ u ∉ dictionaryBasis (Chvatal.indexedDictionary (K := K) n k),
           0 < liftDictionary y u →
           nonbasicGradient (Chvatal.indexedDictionary (K := K) n k) i u y <
             nonbasicGradient (Chvatal.indexedDictionary (K := K) n k) i s
@@ -157,8 +157,8 @@ variable {n N : ℕ}
 
 /-- An actual step before the terminal dictionary is a pivot to the next geometric vertex. -/
 theorem dantzigStep_edge (hN : N < 2 ^ n - 1) :
-    ∃ r s, (indexedDictionary (K := K) n N).dantzigStep = .pivot r s ∧
-      (indexedDictionary (K := K) n N).pivot r s = indexedDictionary (K := K) n (N + 1) ∧
+    ∃ r s, dictionaryDantzigStep (indexedDictionary (K := K) n N) = .pivot r s ∧
+      dictionaryPivot (indexedDictionary (K := K) n N) r s = indexedDictionary (K := K) n (N + 1) ∧
       Adjacent (1 / 10) (vertex (K := K) n N) (vertex (K := K) n (N + 1)) := by
   obtain ⟨r, s, hs, hp⟩ := dantzigStep_dict (K := K) hN
   refine ⟨r, s, hs, hp, ?_⟩
@@ -169,8 +169,8 @@ theorem dantzigStep_edge (hN : N < 2 ^ n - 1) :
 /-- When the selected step is the supplied pivot, it reaches the next indexed
 dictionary and traverses a geometric edge. -/
 theorem pivot_eq_next_and_adjacent (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
-    (hstep : (indexedDictionary (K := K) n N).dantzigStep = .pivot r s) :
-    (indexedDictionary (K := K) n N).pivot r s = indexedDictionary (K := K) n (N + 1) ∧
+    (hstep : dictionaryDantzigStep (indexedDictionary (K := K) n N) = .pivot r s) :
+    dictionaryPivot (indexedDictionary (K := K) n N) r s = indexedDictionary (K := K) n (N + 1) ∧
       Adjacent (1 / 10) (vertex (K := K) n N) (vertex (K := K) n (N + 1)) := by
   obtain ⟨r', s', hstep', hpivot, hadj⟩ := dantzigStep_edge (K := K) hN
   obtain ⟨rfl, rfl⟩ := Step.pivot.inj (hstep.symm.trans hstep')
@@ -180,7 +180,7 @@ theorem pivot_eq_next_and_adjacent (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
 In the normalized geometry this is precisely the endpoint choice that flips. -/
 theorem dantzigStep_at_first_zero_bit (hN : N < 2 ^ n) {i : Fin n}
     (hi : N.testBit i = false) (hfirst : ∀ j < (i : ℕ), N.testBit j = true) :
-    (indexedDictionary (K := K) n N).dantzigStep =
+    dictionaryDantzigStep (indexedDictionary (K := K) n N) =
       .pivot (endpointBasicVariable i (reflectedChoices n N i)) (endpointBasicVariable i (!reflectedChoices n N i)) ∧
       reflectedChoices n (N + 1) = Function.update (reflectedChoices n N) i (!reflectedChoices n N i) := by
   exact ⟨dantzigStep_dict_eq_pivot_endpointVariables hN hi hfirst,
@@ -189,11 +189,11 @@ theorem dantzigStep_at_first_zero_bit (hN : N < 2 ^ n) {i : Fin n}
 /-- The selected ratio is positive and strictly smaller than that of every
 other limiting basic row. -/
 theorem dantzigStep_strictly_minimizes_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
-    (hstep : (indexedDictionary (K := K) n N).dantzigStep = .pivot r s) :
+    (hstep : dictionaryDantzigStep (indexedDictionary (K := K) n N) = .pivot r s) :
     let D := indexedDictionary (K := K) n N
-    0 < D.ratio s r ∧
-      ∀ u ∈ D.basis, u ≠ r → D.coeff u s < 0 →
-        D.ratio s r < D.ratio s u := by
+    0 < dictionaryRatio D s r ∧
+      ∀ u ∈ dictionaryBasis D, u ≠ r → dictionaryCoefficient D u s < 0 →
+        dictionaryRatio D s r < dictionaryRatio D s u := by
   obtain ⟨he, hl⟩ := (indexedDictionary (K := K) n N).dantzigStep_eq_pivot_iff.mp hstep
   have hs := ((indexedDictionary (K := K) n N).dantzigEntering_eq_some_iff.mp he).1
   obtain ⟨hleave, hpos, hmin, _⟩ :=
@@ -219,11 +219,11 @@ theorem dantzigStep_strictly_minimizes_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n 
 /-- The selected dictionary ray traverses the geometric edge up to the ratio of its leaving
 row. The ratio is strictly positive for every pivot on this trajectory. -/
 theorem dantzigStep_sweeps_edge (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
-    (hstep : (indexedDictionary (K := K) n N).dantzigStep = .pivot r s) :
-    0 < (indexedDictionary (K := K) n N).ratio s r ∧
+    (hstep : dictionaryDantzigStep (indexedDictionary (K := K) n N) = .pivot r s) :
+    0 < dictionaryRatio (indexedDictionary (K := K) n N) s r ∧
       segment K (vertex (K := K) n N) (vertex (K := K) n (N + 1)) =
         dictionaryRayPoint (indexedDictionary (K := K) n N) s '' Icc 0
-          ((indexedDictionary (K := K) n N).ratio s r) := by
+          (dictionaryRatio (indexedDictionary (K := K) n N) s r) := by
   obtain ⟨hp, _⟩ := pivot_eq_next_and_adjacent hN hstep
   have hfeas := feasible_dict (K := K) (n := n) N
   refine ⟨(dantzigStep_strictly_minimizes_ratio hN hstep).1, ?_⟩
@@ -231,13 +231,14 @@ theorem dantzigStep_sweeps_edge (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
   have hp' : (indexedDictionary (K := K) n N).pivot r s =
       indexedDictionary (K := K) n (N + 1) := by
     exact hp
-  rw [hp'] at hsegment
+  rw [indexedDictionary_eq_dict] at hp'
+  rw [show dictionaryPivot (dict n N) r s = dict n (N + 1) from hp'] at hsegment
   rw [Chvatal.vertex, Chvatal.vertex]
   change segment K (dictionaryPoint (indexedDictionary (K := K) n N))
       (dictionaryPoint (indexedDictionary (K := K) n (N + 1))) =
     dictionaryRayPoint (indexedDictionary (K := K) n N) s '' Icc 0
       ((indexedDictionary (K := K) n N).ratio s r)
-  exact hsegment
+  simpa only [indexedDictionary_eq_dict, dictionaryRatio_apply] using hsegment
 
 private theorem dantzigStep_strictly_maximizes_objCoeff {r s : Fin (n + n)}
     (hstep : (indexedDictionary (K := K) n N).dantzigStep = .pivot r s) :
@@ -256,11 +257,11 @@ the original dictionary units. The selected entering variable has positive
 slope, strictly greater than that of any other nonbasic variable. -/
 theorem dantzigStep_strictly_maximizes_ray_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) - 1)
     {r s : Fin ((n + 1) + (n + 1))}
-    (hstep : (indexedDictionary (K := K) (n + 1) N).dantzigStep = .pivot r s)
+    (hstep : dictionaryDantzigStep (indexedDictionary (K := K) (n + 1) N) = .pivot r s)
     {a : K} (ha : 0 < a) :
     let D := indexedDictionary (K := K) (n + 1) N
     0 < nonbasicGradient D (Fin.last n) s (dictionaryRayPoint D s a) ∧
-      ∀ u ∉ D.basis, u ≠ s → ∀ b > 0,
+      ∀ u ∉ dictionaryBasis D, u ≠ s → ∀ b > 0,
         nonbasicGradient D (Fin.last n) u (dictionaryRayPoint D u b) <
           nonbasicGradient D (Fin.last n) s (dictionaryRayPoint D s a) := by
   have hD := equivalent_indexedDictionary (K := K) (show N < 2 ^ (n + 1) by omega)
@@ -276,14 +277,14 @@ has magnitude one divided by the scale of its facet variable. -/
 theorem abs_nonbasicGradient_eq_inv_scale_of_last {N : ℕ} (hN : N < 2 ^ (n + 1))
     {y : Fin (n + 1) → K} (hy : Adjacent (1 / 10) (vertex (K := K) (n + 1) N) y)
     {u : Fin ((n + 1) + (n + 1))}
-    (hu : u ∉ (indexedDictionary (K := K) (n + 1) N).basis)
+    (hu : u ∉ dictionaryBasis (indexedDictionary (K := K) (n + 1) N))
     (hpos : 0 < liftDictionary y u) (hlast : variablePair u = Fin.last n) :
     |nonbasicGradient (indexedDictionary (K := K) (n + 1) N) (Fin.last n) u y| = 1 / scale n := by
   rw [abs_nonbasicGradient_eq_pow_div_scale hN hy hu hpos, hlast, Fin.val_last, Nat.sub_self, pow_zero]
 
 private theorem nonbasicGradient_eq_reflectedFacetGradient {N : ℕ} (hN : N < 2 ^ (n + 1))
     {u : Fin ((n + 1) + (n + 1))}
-    (hu : u ∉ (indexedDictionary (K := K) (n + 1) N).basis)
+    (hu : u ∉ dictionaryBasis (indexedDictionary (K := K) (n + 1) N))
     (y : Fin (n + 1) → K) :
     let a := reflectedChoices (n + 1) N
     let i := variablePair u
@@ -305,9 +306,9 @@ theorem appendFacet_gradient_lt_scaled_prefix_gradient {N M : ℕ}
     {y : Fin (n + 1) → K} (hy : Adjacent (1 / 10) (vertex (K := K) (n + 1) N) y)
     {z : Fin (n + 2) → K} (hz : Adjacent (1 / 10) (vertex (K := K) (n + 2) M) z)
     {u : Fin ((n + 1) + (n + 1))}
-    (hu : u ∉ (indexedDictionary (K := K) (n + 1) N).basis)
+    (hu : u ∉ dictionaryBasis (indexedDictionary (K := K) (n + 1) N))
     {v : Fin ((n + 2) + (n + 2))}
-    (hv : v ∉ (indexedDictionary (K := K) (n + 2) M).basis)
+    (hv : v ∉ dictionaryBasis (indexedDictionary (K := K) (n + 2) M))
     (hpos : 0 < liftDictionary y u) (hvpos : 0 < liftDictionary z v)
     (hlast : variablePair v = Fin.last (n + 1)) :
     |nonbasicGradient (indexedDictionary (K := K) (n + 2) M) (Fin.last (n + 1)) v z| <
@@ -319,9 +320,9 @@ theorem appendFacet_gradient_lt_scaled_prefix_gradient {N M : ℕ}
 
 /-- The entering variable's value at the next vertex is the positive pivot ratio. -/
 theorem dantzigStep_entering_eq_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
-    (hstep : (indexedDictionary (K := K) n N).dantzigStep = .pivot r s) :
+    (hstep : dictionaryDantzigStep (indexedDictionary (K := K) n N) = .pivot r s) :
     liftDictionary (vertex (K := K) n (N + 1)) s =
-      (indexedDictionary (K := K) n N).ratio s r := by
+      dictionaryRatio (indexedDictionary (K := K) n N) s r := by
   obtain ⟨hp, _⟩ := pivot_eq_next_and_adjacent hN hstep
   obtain ⟨he, hl⟩ := (indexedDictionary (K := K) n N).dantzigStep_eq_pivot_iff.mp hstep
   have hs := ((indexedDictionary (K := K) n N).dantzigEntering_eq_some_iff.mp he).1
@@ -333,13 +334,14 @@ theorem dantzigStep_entering_eq_ratio (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
   have hp' : (indexedDictionary (K := K) n N).pivot r s =
       indexedDictionary (K := K) n (N + 1) := by
     exact hp
-  rw [hp'] at heq
+  rw [show dictionaryPivot (indexedDictionary (K := K) n N) r s =
+      indexedDictionary (K := K) n (N + 1) from hp'] at heq
   change liftDictionary (dictionaryPoint (indexedDictionary (K := K) n (N + 1))) s = _
-  rw [heq, liftDictionary_dictionaryRayPoint_self hD hs]
+  rw [heq, liftDictionary_dictionaryRayPoint_self hD hs, dictionaryRatio_apply]
 
 /-- Each actual pivot makes its entering variable strictly positive. -/
 theorem dantzigStep_entering_pos (hN : N < 2 ^ n - 1) {r s : Fin (n + n)}
-    (hstep : (indexedDictionary (K := K) n N).dantzigStep = .pivot r s) :
+    (hstep : dictionaryDantzigStep (indexedDictionary (K := K) n N) = .pivot r s) :
     0 < liftDictionary (vertex (K := K) n (N + 1)) s := by
   rw [dantzigStep_entering_eq_ratio hN hstep]
   exact (dantzigStep_strictly_minimizes_ratio hN hstep).1
@@ -372,7 +374,7 @@ theorem isSimplexStep_iff_dantzigPivot {N : ℕ} (hN : N < 2 ^ (n + 1)) {y : Fin
     let D := indexedDictionary (K := K) (n + 1) N
     IsSimplexStep (feasibleSet (1 / 10 : K) (n + 1))
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable (dictionaryPoint D) y ↔
-      ∃ r s, D.dantzigStep = .pivot r s ∧ y = dictionaryPoint (D.pivot r s) := by
+      ∃ r s, dictionaryDantzigStep D = .pivot r s ∧ y = dictionaryPoint (dictionaryPivot D r s) := by
   let D := indexedDictionary (K := K) (n + 1) N
   constructor
   · rintro ⟨_, s, hs₀, hy, hsy, hgrad, hmax⟩
@@ -408,7 +410,7 @@ theorem isSimplexStep_iff_dantzigPivot {N : ℕ} (hN : N < 2 ^ (n + 1)) {y : Fin
     have hnonterminal : N < 2 ^ (n + 1) - 1 := by
       by_contra! h
       have heq : N = 2 ^ (n + 1) - 1 := by omega
-      have hstop : D.dantzigStep = .optimal := by
+      have hstop : dictionaryDantzigStep D = .optimal := by
         change (indexedDictionary (K := K) (n + 1) N).dantzigStep = .optimal
         rw [heq]
         exact dantzigStep_dict_top
@@ -421,13 +423,13 @@ theorem isSimplexStep_iff_dantzigPivot {N : ℕ} (hN : N < 2 ^ (n + 1)) {y : Fin
 positive and strictly greater than the gradient towards every other neighbor. -/
 theorem dantzigStep_strictly_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) - 1)
     {r s : Fin ((n + 1) + (n + 1))}
-    (hstep : (indexedDictionary (K := K) (n + 1) N).dantzigStep = .pivot r s) :
+    (hstep : dictionaryDantzigStep (indexedDictionary (K := K) (n + 1) N) = .pivot r s) :
     0 < liftDictionary (vertex (K := K) (n + 1) (N + 1)) s ∧
       0 < nonbasicGradient (indexedDictionary (K := K) (n + 1) N) (Fin.last n) s
         (vertex (K := K) (n + 1) (N + 1)) ∧
       ∀ ⦃y⦄, Adjacent (1 / 10) (vertex (K := K) (n + 1) N) y →
         y ≠ vertex (K := K) (n + 1) (N + 1) →
-        ∀ u ∉ (indexedDictionary (K := K) (n + 1) N).basis,
+        ∀ u ∉ dictionaryBasis (indexedDictionary (K := K) (n + 1) N),
           0 < liftDictionary y u →
           nonbasicGradient (indexedDictionary (K := K) (n + 1) N) (Fin.last n) u y <
             nonbasicGradient (indexedDictionary (K := K) (n + 1) N) (Fin.last n) s
@@ -451,10 +453,10 @@ theorem dantzigStep_strictly_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^
 /-- The selected gradient weakly bounds all neighbor gradients, including its own. -/
 theorem dantzigStep_maximizes_nonbasic_gradient {N : ℕ} (hN : N < 2 ^ (n + 1) - 1)
     {r s : Fin ((n + 1) + (n + 1))}
-    (hstep : (indexedDictionary (K := K) (n + 1) N).dantzigStep = .pivot r s) :
+    (hstep : dictionaryDantzigStep (indexedDictionary (K := K) (n + 1) N) = .pivot r s) :
     0 < liftDictionary (vertex (K := K) (n + 1) (N + 1)) s ∧
       ∀ ⦃y⦄, Adjacent (1 / 10) (vertex (K := K) (n + 1) N) y →
-        ∀ u ∉ (indexedDictionary (K := K) (n + 1) N).basis,
+        ∀ u ∉ dictionaryBasis (indexedDictionary (K := K) (n + 1) N),
           0 < liftDictionary y u →
           nonbasicGradient (indexedDictionary (K := K) (n + 1) N) (Fin.last n) u y ≤
             nonbasicGradient (indexedDictionary (K := K) (n + 1) N) (Fin.last n) s
@@ -524,7 +526,8 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
   facets := card_facets Chvatal.tenth_nonneg Chvatal.tenth_lt_half n
   simple := card_facets_containing_vertex Chvatal.tenth_nonneg Chvatal.tenth_lt_half
   run fuel := by
-    simpa only [Chvatal.initialDictionary] using dantzigRun_kleeMinty n fuel
+    rw [dictionaryRun_apply]
+    simpa only [Chvatal.initialDictionary, indexedDictionary_eq_dict] using dantzigRun_kleeMinty n fuel
   start := (normalizedVisit_eq_vertex (Nat.two_pow_pos n)).trans (Chvatal.vertex_zero n)
   start_strict_minimum i hi y hy hne := by
     rw [normalizedVisit_eq_vertex (Nat.two_pow_pos n), Chvatal.vertex_zero] at hne ⊢
@@ -587,7 +590,7 @@ theorem normalized_dantzig_worst_case (n : ℕ) : NormalizedWorstCase (K := K) n
 terminal value, and global last-coordinate optimum together. -/
 theorem normalized_dantzig_run_length_and_optimality (n : ℕ) :
     (∀ fuel : ℕ,
-      (Chvatal.initialDictionary (K := K) (n + 1)).dantzigRun fuel =
+      dictionaryRun (Chvatal.initialDictionary (K := K) (n + 1)) fuel =
         if fuel < 2 ^ (n + 1) - 1 then
           .outOfFuel (Chvatal.indexedDictionary (K := K) (n + 1) fuel)
         else .optimal (Chvatal.indexedDictionary (K := K) (n + 1) (2 ^ (n + 1) - 1))) ∧
@@ -1130,8 +1133,8 @@ theorem run_simplex_step_iff_pivot {n k : ℕ} (hk : k < 2 ^ (n + 1))
     IsSimplexStep (feasibleSet (1 / 10 : K) (n + 1))
       (LinearMap.proj (Fin.last n)).toAffineMap dictionaryFacetVariable
       (normalizedVisit (K := K) (n + 1) k) y ↔
-      ∃ r s, (indexedDictionary (K := K) (n + 1) k).dantzigStep = .pivot r s ∧
-        y = dictionaryPoint ((indexedDictionary (K := K) (n + 1) k).pivot r s) := by
+      ∃ r s, dictionaryDantzigStep (indexedDictionary (K := K) (n + 1) k) = .pivot r s ∧
+        y = dictionaryPoint (dictionaryPivot (indexedDictionary (K := K) (n + 1) k) r s) := by
   rw [normalizedVisit_eq_vertex hk]
   simpa only [Chvatal.vertex] using
     (isSimplexStep_iff_dantzigPivot (K := K) (N := k) hk (y := y))
@@ -1158,8 +1161,8 @@ theorem run_terminal_no_simplex_step {n : ℕ} :
 and traverses the corresponding geometric edge of the normalized cube. -/
 theorem run_pivot_is_geometric_edge {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
     {r s : Fin ((n + 1) + (n + 1))}
-    (hstep : (indexedDictionary (K := K) (n + 1) k).dantzigStep = .pivot r s) :
-    (indexedDictionary (K := K) (n + 1) k).pivot r s =
+    (hstep : dictionaryDantzigStep (indexedDictionary (K := K) (n + 1) k) = .pivot r s) :
+    dictionaryPivot (indexedDictionary (K := K) (n + 1) k) r s =
         indexedDictionary (K := K) (n + 1) (k + 1) ∧
       Adjacent (1 / 10 : K) (normalizedVisit (K := K) (n + 1) k)
         (normalizedVisit (K := K) (n + 1) (k + 1)) := by
@@ -1173,12 +1176,12 @@ theorem run_pivot_is_geometric_edge {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
 among all positive nonbasic rays at a nonterminal run index. -/
 theorem run_entering_strict_gradient {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
     {r s : Fin ((n + 1) + (n + 1))}
-    (hstep : (indexedDictionary (K := K) (n + 1) k).dantzigStep = .pivot r s) :
+    (hstep : dictionaryDantzigStep (indexedDictionary (K := K) (n + 1) k) = .pivot r s) :
     0 < nonbasicGradient (indexedDictionary (K := K) (n + 1) k) (Fin.last n) s
         (normalizedVisit (K := K) (n + 1) (k + 1)) ∧
       ∀ ⦃y⦄, Adjacent (1 / 10 : K) (normalizedVisit (K := K) (n + 1) k) y →
         y ≠ normalizedVisit (K := K) (n + 1) (k + 1) →
-        ∀ u ∉ (indexedDictionary (K := K) (n + 1) k).basis,
+        ∀ u ∉ dictionaryBasis (indexedDictionary (K := K) (n + 1) k),
           0 < liftDictionary y u →
           nonbasicGradient (indexedDictionary (K := K) (n + 1) k) (Fin.last n) u y <
             nonbasicGradient (indexedDictionary (K := K) (n + 1) k) (Fin.last n) s
@@ -1191,7 +1194,7 @@ theorem run_entering_strict_gradient {n k : ℕ} (hk : k + 1 < 2 ^ (n + 1))
 /-- The slack-start normalized Dantzig run reaches its terminal dictionary exactly
 when the available pivot budget is at least `2^(n+1)-1`. -/
 theorem normalized_run_length {n fuel : ℕ} :
-    (initialDictionary (K := K) (n + 1)).dantzigRun fuel =
+    dictionaryRun (initialDictionary (K := K) (n + 1)) fuel =
       .optimal (indexedDictionary (K := K) (n + 1) (2 ^ (n + 1) - 1)) ↔
       2 ^ (n + 1) - 1 ≤ fuel := by
   have h := (normalized_dantzig_worst_case (K := K) (n + 1)).run fuel
