@@ -20,9 +20,9 @@ The proof uses the singleton prescription of Example 1.3* of *Continuous
 Selections. I*, Annals of Mathematics **63** (1956), 361–382,
 <https://doi.org/10.2307/1969615>. The closed convex, compact convex,
 compact-or-whole, and separable-fiber tests from §3 then transfer the corresponding
-domain conditions from the subspaces to their union. Tau Ceti's
-`TauCeti.TopCat.normalSpace_of_isColimit` already gives normality for sequential
-colimits along closed embeddings by assembling real separating functions.
+domain conditions from the subspaces to their union. The normality and
+selection transfer are proved directly from the closed-stage selection
+property below.
 -/
 
 public section
@@ -143,8 +143,8 @@ theorem collectionwiseNormal_iff_closedExhaustion :
   · intro hstage
     apply collectionwiseNormal_iff_hasCompactOrWholeConvexSelections.mpr
     intro E _ _ _ F hF hne hv hcomp
-    refine exists_selection_of_closedExhaustion hK hmono hcover hweak
-      (P := fun S ↦ S.Nonempty ∧ Convex ℝ S ∧ (IsCompact S ∨ S = univ))
+    refine exists_selection_of_closedExhaustion (E := E) hK hmono hcover hweak
+      (P := fun S : Set E ↦ S.Nonempty ∧ Convex ℝ S ∧ (IsCompact S ∨ S = univ))
       (fun y ↦ ⟨singleton_nonempty y, convex_singleton y, Or.inl isCompact_singleton⟩) ?_ hF
       (fun x ↦ ⟨hne x, hv x, hcomp x⟩)
     intro n G hG hGprops

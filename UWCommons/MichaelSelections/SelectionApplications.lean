@@ -1882,8 +1882,9 @@ theorem exists_continuous_linearSurjection_rightInverse
 
 /-- A surjective bounded operator between real Banach spaces is the second
 coordinate of a homogeneous homeomorphism with the product of its kernel and
-its codomain. The section in Proposition 7.2 identifies each fiber with a
-translate of the kernel. -/
+its codomain. This is a consequence of the homogeneous section proved above.
+The printed Proposition 7.2 statement is
+`exists_continuous_linearSurjection_rightInverse`. -/
 theorem exists_homogeneous_homeomorph_kerProd (T : E →L[ℝ] Y) (hT : Function.Surjective T) :
     ∃ e : E ≃ₜ (T.ker × Y), (∀ x, (e x).2 = T x) ∧ (∀ x : T.ker, e x = (x, 0)) ∧
       ∀ (a : ℝ) (x : E), e (a • x) = a • e x := by

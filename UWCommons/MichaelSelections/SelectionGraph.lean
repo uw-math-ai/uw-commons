@@ -3,6 +3,7 @@ module
 public import UWCommons.MichaelSelections.PrescribedSelection
 public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Topology.Homotopy.Lifting.Basic
+public import PaperLib.MeasureTheory.Constructions.MeasurableSelection
 
 import Mathlib.Topology.EMetricSpace.Paracompact
 import Mathlib.Topology.Semicontinuity.Hemicontinuity
@@ -41,8 +42,9 @@ namespace UWCommons.MichaelSelections
 
 variable {X E : Type*}
 
-/-- The set of point-value pairs of a correspondence. -/
-abbrev selectionGraph (F : X → Set E) : Set (X × E) := {p | p.2 ∈ F p.1}
+/-- The set of point-value pairs of a correspondence, reusing PaperLib's
+set-valued-map graph representation. -/
+abbrev selectionGraph (F : X → Set E) : Set (X × E) := SetValuedMap.graph F
 
 section OpenProjection
 

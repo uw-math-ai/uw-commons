@@ -190,9 +190,11 @@ collectionwise normality of the closed adjunction of collectionwise
 normal spaces. -/
 theorem collectionwiseNormalSpace [CollectionwiseNormalSpace X] [CollectionwiseNormalSpace Y]
     (hA : IsClosed A) : CollectionwiseNormalSpace (Space g) := by
-  apply collectionwiseNormal_iff_hasCompactOrWholeConvexSelections.mpr
+  apply (collectionwiseNormal_iff_hasCompactOrWholeConvexSelections
+    (X := Space g)).mpr
   intro E _ _ _ F hF hne hconv hcomp
-  refine exists_selection g hA (P := fun S ↦ S.Nonempty ∧ Convex ℝ S ∧ (IsCompact S ∨ S = univ))
+  refine exists_selection (E := E) g hA
+    (P := fun S : Set E ↦ S.Nonempty ∧ Convex ℝ S ∧ (IsCompact S ∨ S = univ))
     (fun y ↦ ⟨singleton_nonempty y, convex_singleton y, Or.inl isCompact_singleton⟩) ?_ ?_ hF
     (fun z ↦ ⟨hne z, hconv z, hcomp z⟩)
   all_goals

@@ -4328,12 +4328,37 @@ theorem disjointOpenExpansions_iff_banachExtensions (ι : Type v) [Infinite ι] 
 Collectionwise normality is equivalent to continuous selection for all lower
 hemicontinuous convex correspondences into Banach spaces whose values are
 nonempty compact sets or the whole space. -/
-theorem collectionwiseNormal_iff_hasCompactOrWholeConvexSelections :
-    CollectionwiseNormalSpace X ↔ HasCompactOrWholeConvexSelections.{u, u} X := by
-  refine ⟨?_, collectionwiseNormal_of_hasCompactOrWholeConvexSelections⟩
+theorem collectionwiseNormal_iff_hasCompactOrWholeConvexSelections_universe :
+    CollectionwiseNormalSpace X ↔ HasCompactOrWholeConvexSelections.{u, v} X := by
+  refine ⟨?_, ?_⟩
   intro h E _ _ _ F hF hne hconv hcap
   have : CollectionwiseNormalSpace X := h
   exact exists_selection_of_collectionwiseNormal h hF hne hconv hcap
+  · intro h
+    apply collectionwiseNormal_of_hasCompactOrWholeConvexSelections
+    intro E _ _ _ F hF hne hconv hcap
+    let e : ULift.{v} E ≃L[ℝ] E := ContinuousLinearEquiv.ulift
+    let G : X → Set (ULift.{v} E) := fun x ↦ e.symm '' F x
+    have hG : LowerHemicontinuous G :=
+      lowerHemicontinuous_image_of_continuous e.symm.continuous hF
+    have hneG (x : X) : (G x).Nonempty := (hne x).image _
+    have hconvG (x : X) : Convex ℝ (G x) :=
+      (hconv x).linear_image e.symm.toLinearMap
+    have hcapG (x : X) : IsCompact (G x) ∨ G x = univ := by
+      rcases hcap x with hcompact | hwhole
+      · exact Or.inl ((hcompact.image e.symm.continuous))
+      · exact Or.inr (by simp [G, hwhole])
+    obtain ⟨g, hg⟩ := h (ULift.{v} E) G hG hneG hconvG hcapG
+    refine ⟨⟨fun x ↦ e (g x), e.continuous.comp g.continuous⟩, fun x ↦ ?_⟩
+    obtain ⟨y, hy, hey⟩ := hg x
+    change e (g x) ∈ F x
+    rw [← hey, e.apply_symm_apply]
+    exact hy
+
+/-- The collectionwise-normal characterization at the domain universe. -/
+theorem collectionwiseNormal_iff_hasCompactOrWholeConvexSelections :
+    CollectionwiseNormalSpace X ↔ HasCompactOrWholeConvexSelections.{u, u} X :=
+  collectionwiseNormal_iff_hasCompactOrWholeConvexSelections_universe
 
 /-- The collectionwise-normal characterization in Michael's §3 still
 holds when every test fiber lies in the closed unit ball and is either

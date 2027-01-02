@@ -332,6 +332,50 @@ theorem perfectlyNormalSpace_iff_hasSeparableClosedOrFiniteDimensionalSelections
     rw [← hey, e.apply_symm_apply]
     exact hy
 
+/-- A derived perfectly-normal characterization for separable Banach-valued
+convex fibers with closed affine span and nonempty relative interior. This is
+the relative-interior criterion used by the finite-dimensional applications.
+The broader class `D(Y)` in Michael's Theorem 3.1⁗ is recorded as an omitted
+source result in the completion record because its ambient-interior condition
+is different. -/
+theorem perfectlyNormalSpace_iff_hasSeparableClosedOrIntrinsicInteriorSelections :
+    PerfectlyNormalSpace X ↔
+      ∀ (E : Type v) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+        [TopologicalSpace.SeparableSpace E] (F : X → Set E),
+        LowerHemicontinuous F → (∀ x, (F x).Nonempty) → (∀ x, Convex ℝ (F x)) →
+        (∀ x, IsClosed (F x) ∨
+          (IsClosed (affineSpan ℝ (F x) : Set E) ∧
+            (intrinsicInterior ℝ (F x)).Nonempty)) →
+        ∃ f : C(X, E), ∀ x, f x ∈ F x := by
+  constructor
+  · intro hX E _ _ _ _ F hF hne hconv hvalues
+    let : PerfectlyNormalSpace X := hX
+    obtain ⟨f, hf, _⟩ := exists_selection_of_closed_or_intrinsicInterior
+      hF hne hconv hvalues
+    exact ⟨f, hf⟩
+  · intro h
+    apply perfectlyNormalSpace_of_hasRealIntervalSelections
+    intro F hF hne hconv
+    let e : ULift.{v} ℝ ≃L[ℝ] ℝ := ContinuousLinearEquiv.ulift
+    let G : X → Set (ULift.{v} ℝ) := fun x ↦ e.symm '' F x
+    have hG : LowerHemicontinuous G :=
+      lowerHemicontinuous_image_of_continuous e.symm.continuous hF
+    have hvalues (x : X) : IsClosed (affineSpan ℝ (G x) : Set (ULift.{v} ℝ)) ∧
+        (intrinsicInterior ℝ (G x)).Nonempty := by
+      let : FiniteDimensional ℝ (ULift.{v} ℝ) := e.symm.toLinearEquiv.finiteDimensional
+      exact ⟨(affineSpan ℝ (G x)).isClosed_direction_iff.mp
+          (affineSpan ℝ (G x)).direction.isClosed_of_finiteDimensional,
+        ((hne x).image e.symm).intrinsicInterior
+          ((hconv x).linear_image e.symm.toLinearMap)⟩
+    obtain ⟨g, hg⟩ := h (ULift.{v} ℝ) G hG
+      (fun x ↦ (hne x).image _) (fun x ↦ (hconv x).linear_image e.symm.toLinearMap)
+      (fun x ↦ Or.inr (hvalues x))
+    refine ⟨⟨fun x ↦ e (g x), e.continuous.comp g.continuous⟩, fun x ↦ ?_⟩
+    obtain ⟨y, hy, hey⟩ := hg x
+    change e (g x) ∈ F x
+    rw [← hey, e.apply_symm_apply]
+    exact hy
+
 /-- The single-coordinate interval test forces perfect normality even
 with separable finite-dimensional fibers in the unit ball. -/
 private theorem perfectlyNormalSpace_of_unitBall_lp_finiteDimensionalSelections

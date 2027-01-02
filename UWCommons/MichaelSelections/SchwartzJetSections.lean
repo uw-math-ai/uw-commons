@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 
-import UWCommons.MichaelSelections.FrechetQuotients
+public import UWCommons.MichaelSelections.FrechetQuotients
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import PaperLib.Analysis.Calculus.BorelLemma
 import PaperLib.Analysis.Distribution.SchwartzSpace.Nuclear
@@ -130,9 +130,12 @@ theorem schwartzJetAtZero_has_continuous_section_no_posHomogeneous :
     have hg (a : ({0} : Set (ℕ → ℝ))) : schwartzJetAtZero (g a) = a.val := by
       rw [mem_singleton_iff.mp a.property]
       exact schwartzJetAtZero.map_zero
-    obtain ⟨s, hs, hsg⟩ := exists_continuous_section_extend_frechet schwartzJetAtZero
-      hsurj isClosed_singleton hg
-    exact ⟨s, hs, DFunLike.congr_fun hsg ⟨0, mem_singleton _⟩⟩
+    obtain ⟨s, hs, hsg⟩ := exists_continuous_section_extend_frechet
+      schwartzJetAtZero hsurj isClosed_singleton hg
+    have hzero : s 0 = (0 : 𝓢(ℝ, ℝ)) := by
+      simpa only [g, ContinuousMap.restrict_apply, ContinuousMap.const_apply]
+        using DFunLike.congr_fun hsg ⟨0, mem_singleton _⟩
+    exact ⟨s, hs, hzero⟩
   · rintro ⟨s, hsec, hs, hhom⟩
     let p := SchwartzMap.seminorm ℝ (E := ℝ) (F := ℝ) 0 0
     have hp : Continuous p := (schwartz_withSeminorms ℝ ℝ ℝ).continuous_seminorm (0, 0)
